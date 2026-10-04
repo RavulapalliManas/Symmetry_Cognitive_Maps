@@ -9,8 +9,8 @@ the three arenas, the animal result, and the folded arena that the argument pred
 \centering
 \includegraphics[width=180mm]{figures/fig1_overview.pdf}
 \caption{\textbf{Overview.} (\textbf{a}) The model. An agent at position $x_t$ in an arena (here the $C_2$
-arena) sees a $7\times7$ egocentric view $o_t$ (shaded square in the arena; the triangle marks the agent and its
-heading). A recurrent network receives the view and a five-dimensional movement input $a_t$, its speed and
+arena) sees a $7\times7$ egocentric view $o_t$ (shaded square in the arena; the rat marks the agent, its orange tip the heading,
+and the triangle in each view marks the agent's own cell). A recurrent network receives the view and a five-dimensional movement input $a_t$, its speed and
 heading (Methods), and is trained only to predict the next $k$ views. (\textbf{b}) The principle. When the
 arena has a symmetry $G$ that leaves the views and the movement input unchanged, corresponding positions give
 identical inputs, so the network gives them one state and its map is a map of $X/G$. Left: the three arenas,
@@ -18,7 +18,7 @@ named by the symmetry of their landmark layout; shades of blue mark distinct lan
 outline marks a fundamental domain. Right: under $C_4$, the four positions of an orbit are physically distinct
 but are sent by the quotient map $\pi$ to one identifiable state. A head-direction signal that differs between
 corresponding positions breaks the chain (orange). (\textbf{c}) The consequence for identical rooms (the two-room
-maze used in Results). At corresponding spots (yellow field, triangle) the head-direction signal reads the same
+maze used in Results). At corresponding spots (yellow place field, rat) the head-direction signal reads the same
 when the rooms are translated and the opposite when they are rotated, so the account predicts repeated fields in
 translated rooms and allows remapping in rotated ones; green, the animal studies that report each result.
 Colours: blue, spatial layout; orange, heading; navy, symmetry and quotient; green, animal data.}
