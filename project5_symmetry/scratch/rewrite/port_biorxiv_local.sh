@@ -16,5 +16,6 @@ s = s.replace(r"\begin{figure*}" + "\n", r"\begin{figure*}[t]" + "\n").replace(r
 s = s.replace("\\begin{abstract}\n", "\\begin{abstract}\n\\noindent\n", 1)
 open(p, "w").write(s)
 PY
-for f in fig2_dissociation.pdf fig_ceiling.pdf fig3_function.pdf; do cp Report/elife/figures/$f Report/biorxiv/figures/$f; done
+# copy every figure the ported main text includes (v5: all figures were regenerated with the new labels)
+for f in $(grep -o "figures/[A-Za-z0-9_]*\.pdf" Report/biorxiv/main.tex | sort -u); do cp "Report/elife/$f" "Report/biorxiv/$f"; done
 echo "ported; now: cd Report/biorxiv && latexmk -pdf main.tex (check the committed build engine first)"

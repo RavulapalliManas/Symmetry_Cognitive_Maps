@@ -6,6 +6,12 @@
 - Literature evidence (exact quotes, links) is in `scratch/rewrite/LIT_CHECK_novelty.md` and `scratch/rewrite/LIT_CHECK_round2.md`. The mark ✓ means that I read the quote in the source text.
 - Recompute every number before it goes into the paper (global rule §5.1). This file is a register, not a source of truth.
 
+**Terms (2026-10-04, CONTRACT_v3).** This register keeps the internal shorthand. The paper does not use it.
+Mapping to the paper: fold / folded -> aliasing / aliased (Whitehead and Ballard 1991); lift -> separate; orbit-mate
+-> partner; copy -> fundamental domain ("domain"); orbit-phase decoding -> disambiguation accuracy; compass and
+encoding -> head-direction signal. Paper title: "A learned spatial map separates symmetric places by how the
+head-direction signal transforms, not by how much it tells".
+
 ## 0. System-level objectives (user, 2026-10-04)
 The main result is not the fold by itself. It is that a network given almost no specification (one
 domain-general objective, predict the next view; no spatial prior, no built-in map) ADAPTS its
@@ -109,6 +115,7 @@ So the regime where the fold applies is the regime where most place-cell and gri
 | Rotational errors follow the group | C4 axis: 0.490 goal, 0.490 at 180, 0.000 at 90/270 (8/8); C4 const: 0.230 at each image | `checks/u1/u1_networks.csv` |
 | With blanked views the learned map matters | goal reached: trained full 0.904, untrained 0.497, memoryless 0.07 | `checks/u1b/u1b_networks_single.csv` |
 | Folded networks fold, they do not anchor | paired-goal test: quotient signature in 0.972-0.999 of trials, matched rotations 0.0 | `checks/u1b/u1b_networks_pair.csv` |
+| FAILED declared prediction: full networks in the paired test | (goal, goal) in 0.319 of trials (C2, n=10) and 0.457 (C4, n=8) vs 0.80 declared; second leg ends at the half-turn image of goal 2 in 0.414 / 0.271 (far design); near design 0.700 / 0.588; oracle 0.97. Cause not tested | `Report/data/blind_navigation_pair.csv`, `analysis/si_navigation_tables.py` |
 
 ### 2.6 Methods results
 - Path-identity leak: the orbit-held-out decoder reads 0.771-0.871 on codes with no position information; holding out whole paths gives 0.483-0.500. Source: `checks/leak_mechanism.txt`.
@@ -137,6 +144,17 @@ So the regime where the fold applies is the regime where most place-cell and gri
 9. L6 pilot (context gain, multiplicative, internal drive): the declared compromise (rate code without
    position lift) FAILED. block_logit 0.520-0.545 vs bar 0.55 (baseline 0.514-0.533); rate asymmetry flat.
    The gated context holds room information that does not reach the hidden state. L6b 2x2 pending.
+
+14. U1b paired test, full networks (found 2026-10-04 during the v5 rewrite; it was not in this list before): declared
+    (goal, goal) >= 0.80 of trials; got 0.319 (C2) and 0.457 (C4) in the far design. The readout of the full code is
+    drawn to the half-turn image of a distant goal. In the paper: one sentence in Results, full account in the SI.
+15. L1b (GRU with the five-step rollout): PARTIAL under the declared rule. parity 0.908 [0.883, 0.928], 0/5 >= 0.93;
+    paired gain over the next-step GRU +0.038, 4/5, p = 0.19.
+16. Replay (L2), declared P1 and P3: aliased confidence <= 0.10 failed in axis 10/10 and const 5/10; switch rate <= 0.05
+    failed in parity 9/10. Below the 0.25 "does not move" guard: parity 6/10, const 10/10. The claims "extent follows
+    heading information" and "the fold sets the content of replay" are withdrawn (CLAIM_REVIEW_replay_spiers.md).
+17. Spiers rate remapping: not reproduced. The cue-graded room signal is the cue present at test (2 x 2: 0.504, 0.537,
+    0.504, 0.538); the matched rate asymmetry in the networks (0.007-0.009) is below the aliased synthetic code (0.011).
 
 ### 2.8 Pending
 - Radial-arm cue-vs-noise sweep (j6, 96 nets): training done 2026-10-03 17:19 UTC; analyses running in `checks/j6/`. Predictions on file: `checks/j6_PREDICTIONS.txt`. Evaluation is noise-free, as in the original sweep (`analysis/run_weakbreak_snr.py`).

@@ -9,8 +9,13 @@ Two sources, both from CSVs:
   2. checks/L2L3/networks/l2_s2_*_seed*.csv (l2l3_replay_theta.py, replicate networks k = 5, n = 10 per
      encoding, heading input passed through the network's own encoding): within-copy coverage offline over
      held-out waking (wc_cov off / wake_dec) and offline copy confidence (copy_conf, max 0.5).
+  3. replay_ridge_replicate.csv (replay_ridge_replicate.py): the run_replay.py ridge decoders on the same
+     replicate networks, with decoded held-out waking coverage as the reference.
 The matched pair is parity vs axis (one bit each): exact two-sided Mann-Whitney per network.
-Peak memory: a few KB. usage: replay_coverage_stats.py --data Report/data --l2 <L2L3/networks dir>
+Section 2 also gives the waking baseline of domain confidence and of the domain-switch rate, and the count of
+networks below the declared 0.25 guard for a rollout that does not move (PREDICTIONS_20261003T180111Z.txt).
+Peak memory: a few KB.
+usage: replay_coverage_stats.py --data Report/data --l2 <L2L3/networks dir> [--ridge <csv>] [--export <csv>]
 """
 from __future__ import annotations
 
@@ -31,6 +36,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
     ap.add_argument("--l2", required=True)
+    ap.add_argument("--ridge", default=None)
+    ap.add_argument("--export", default=None)
     a = ap.parse_args()
 
     print("## run_replay.py coverage / wake coverage, per network then averaged (n per cell)")
@@ -58,6 +65,39 @@ def main():
     print(f"  parity vs axis: cov_ratio p={mw(r[r.enc == 'parity'].cov_ratio, r[r.enc == 'axis'].cov_ratio):.3g}"
           f" | copy_conf p={mw(c[c.enc == 'parity'].copy_conf, c[c.enc == 'axis'].copy_conf):.3g}")
     print(f"  full vs parity: cov_ratio p={mw(r[r.enc == 'full'].cov_ratio, r[r.enc == 'parity'].cov_ratio):.3g}")
+
+    print("\n## L2: waking baseline (held-out waking paths, decoded) against offline; guard: cov_ratio < 0.25")
+    for h in HD:
+        o, w = off.loc[h], wk.loc[h]
+        ratio = (o.wc_cov / w.wc_cov)
+        d = (o.copy_conf - w.copy_conf)
+        pw = stats.wilcoxon(o.copy_conf, w.copy_conf).pvalue
+        print(f"  {h}: confidence offline {o.copy_conf.mean():.3f} waking {w.copy_conf.mean():.3f} "
+              f"(offline - waking {d.mean():+.3f}, {int((d > 0).sum())}/{len(d)} positive, Wilcoxon p={pw:.3g}) | "
+              f"switch per step offline {o.switch.mean():.3f} waking {w.switch.mean():.3f} | "
+              f"below 0.25 guard: {int((ratio < 0.25).sum())}/{len(ratio)} | "
+              f"P1 folded<=0.10: {int((o.copy_conf <= 0.10).sum())}/{len(o)}; lifted>=0.30: "
+              f"{int((o.copy_conf >= 0.30).sum())}/{len(o)} | P3 switch<=0.05: {int((o.switch <= 0.05).sum())}/{len(o)}")
+    if a.export:
+        keep = rows[rows.source.isin(["off", "wake_dec"])][["arena", "enc", "seed", "source", "wc_cov", "copy_conf",
+                                                           "switch", "wc_stuck"]]
+        keep.to_csv(a.export, index=False)
+        print(f"  exported {len(keep)} rows to {a.export}")
+
+    if a.ridge:
+        g = pd.read_csv(a.ridge)
+        g["ratio_dom"] = g.off_own_dom / g.wake_dec_dom
+        g["ratio_raw"] = g.off_own_raw / g.wake_dec_raw
+        print("\n## ridge decoders on the replicate networks (k = 5): offline / decoded held-out waking coverage")
+        for h in HD:
+            x = g[g.enc == h]
+            print(f"  {h}: domain {x.ratio_dom.mean():.3f} [{x.ratio_dom.min():.3f}, {x.ratio_dom.max():.3f}] | "
+                  f"raw {x.ratio_raw.mean():.3f} | held-out R2 raw {x.r2_raw_heldout.mean():.3f} domain "
+                  f"{x.r2_dom_heldout.mean():.3f} | offline domain cells {x.off_own_dom.mean():.1f} | decoded waking "
+                  f"domain cells {x.wake_dec_dom.mean():.1f} | true waking domain cells {x.wake_true_dom.mean():.1f} "
+                  f"n={len(x)} k={sorted(x.k.unique())}")
+        print(f"  parity vs axis, domain ratio: p={mw(g[g.enc == 'parity'].ratio_dom, g[g.enc == 'axis'].ratio_dom):.3g}")
+        print(f"  full vs parity, domain ratio: p={mw(g[g.enc == 'full'].ratio_dom, g[g.enc == 'parity'].ratio_dom):.3g}")
 
 
 if __name__ == "__main__":

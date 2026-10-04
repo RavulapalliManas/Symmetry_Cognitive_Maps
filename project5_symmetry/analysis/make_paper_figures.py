@@ -101,7 +101,7 @@ def _hd_legend(fig, ncol=4, y=0.0):
     """One shared head-direction key, placed below the figure so it never covers data."""
     handles = [plt.Line2D([0], [0], color=HD_COLOR[h], marker='o', ms=4, lw=1.4) for h in HD_ORDER]
     fig.legend(handles, HD_ORDER, loc='lower center', ncol=ncol, bbox_to_anchor=(0.5, y),
-               title='head-direction encoding', title_fontsize=6.5, frameon=False)
+               title='head-direction signal', title_fontsize=6.5, frameon=False)
 
 
 # ============================================================ panel drawers (one axis each)
@@ -179,7 +179,7 @@ def _draw_phase_horizon(ax, phase, ks):
                     color=HD_COLOR[hd], elinewidth=0.6)
     ax.axhline(0.5, ls='--', lw=0.6, color='k', alpha=0.5)
     ax.text(ks[0], 0.51, 'chance', fontsize=6, ha='left', va='bottom', color='k', alpha=0.6)
-    ax.set_xlabel('prediction horizon $k$'); ax.set_ylabel('orbit-phase accuracy')
+    ax.set_xlabel('prediction horizon $k$'); ax.set_ylabel('disambiguation accuracy')
     ax.set_ylim(0.45, 1.02); ax.set_xticks(ks)
 
 
@@ -385,9 +385,9 @@ def _ov_draw_actions(ax, heading='N'):
 
 # ---- panel b: the three arenas, C1/C2/C4, real landmark geometry ------------------
 _OV_CONDS = [
-    ('s1', '$C_1$ -- no symmetry', None, '4 distinct landmarks'),
-    ('s2', '$C_2$ -- 180° rotation', 'top_half', '2 landmarks, ×2 copies each'),
-    ('s4', '$C_4$ -- 90° rotation', 'q1', '1 landmark, ×4 copies'),
+    ('s1', '$C_1$: no symmetry', None, '4 distinct landmarks'),
+    ('s2', '$C_2$: 180° rotation', 'top_half', '2 landmarks, each repeated ×2'),
+    ('s4', '$C_4$: 90° rotation', 'q1', '1 landmark, repeated ×4'),
 ]
 
 
@@ -533,7 +533,7 @@ def _ov_draw_quotient(ax):
         color = _OV_ORBIT_COLORS[i]
         p = (rep[0], rep[1] - cy)
         ax.add_patch(Circle(p, 0.22, facecolor=color, edgecolor='white', lw=0.4, zorder=3))
-    ax.annotate('$\\pi(x)$ -- the coset,\nnot the orbit element', xy=(_OV_REPS[0][0], _OV_REPS[0][1] - cy),
+    ax.annotate('$\\pi(x)$', xy=(_OV_REPS[0][0], _OV_REPS[0][1] - cy),
                 xytext=(0.4, 1.5), fontsize=6.2, color=_OV_ORBIT_COLORS[0], ha='left', va='center',
                 arrowprops=dict(arrowstyle='-', color=_OV_ORBIT_COLORS[0], lw=0.5, alpha=0.6))
     ax.set_xlim(-0.4, d + 0.4); ax.set_ylim(-0.4, d + 0.6)
@@ -541,7 +541,7 @@ def _ov_draw_quotient(ax):
     for s in ax.spines.values():
         s.set_visible(False)
     ax.set_title('quotient $X/G$', fontsize=7, pad=4)
-    ax.text(d / 2, -1.0, '(one point per orbit --\nthe fold)', fontsize=5.6, color=OV_LABEL_GREY,
+    ax.text(d / 2, -1.0, '(one point per orbit)', fontsize=5.6, color=OV_LABEL_GREY,
             ha='center', va='top')
 
 
@@ -622,11 +622,11 @@ def fig1_overview(data: Path, figs: Path):
 
     axCap = fig.add_subplot(gsc[2]); axCap.axis('off')
     axCap.set_xlim(0, 1); axCap.set_ylim(0, 1)
-    axCap.text(0.0, 0.92, 'same compass reading', fontsize=6.0, color=TWO['translation'], ha='left')
-    axCap.text(0.0, 0.82, r'$\Rightarrow$ code folds $\Rightarrow$ repeats', fontsize=6.0,
+    axCap.text(0.0, 0.92, 'same head-direction reading', fontsize=6.0, color=TWO['translation'], ha='left')
+    axCap.text(0.0, 0.82, r'$\Rightarrow$ rooms aliased $\Rightarrow$ fields repeat', fontsize=6.0,
                color=TWO['translation'], ha='left', fontweight='bold')
-    axCap.text(0.0, 0.62, 'different compass reading', fontsize=6.0, color=TWO['rotation'], ha='left')
-    axCap.text(0.0, 0.52, r'$\Rightarrow$ code lifts $\Rightarrow$ remaps', fontsize=6.0,
+    axCap.text(0.0, 0.62, 'different head-direction reading', fontsize=6.0, color=TWO['rotation'], ha='left')
+    axCap.text(0.0, 0.52, r'$\Rightarrow$ rooms separated $\Rightarrow$ fields remap', fontsize=6.0,
                color=TWO['rotation'], ha='left', fontweight='bold')
 
     for ax in fig.axes:
@@ -985,7 +985,7 @@ def fig2_dissociation(data: Path, figs: Path):
             ax[0].plot([xj - 0.11, xj + 0.11], [np.mean(v)] * 2, color=COND_SHADE[c], lw=1.6)
     ax[0].axhline(0.5, ls='--', color='#999', lw=0.8)
     ax[0].set_xticks(x); ax[0].set_xticklabels(HD_ORDER)
-    ax[0].set_ylabel('orbit-phase accuracy'); ax[0].set_ylim(0.45, 1.02)
+    ax[0].set_ylabel('disambiguation accuracy'); ax[0].set_ylim(0.45, 1.02)
     hleg = [plt.Line2D([0], [0], marker='o', ls='', ms=4, color=COND_SHADE[c], label=COND_CN[c])
             for c in conds]
     ax[0].legend(handles=hleg, fontsize=6, loc='center left', title='arena', title_fontsize=6)
@@ -1047,7 +1047,7 @@ def fig_population(data: Path, figs: Path):
     axA.axhline(1.0, ls=':', lw=0.7, color='k', alpha=0.6)
     axA.text(len(HD_ORDER) - 0.55, 1.0, 'written as one place', fontsize=6, ha='right',
              va='bottom', color='k', alpha=0.7)
-    axA.set_ylabel('remapping corr. (orbit PV)'); axA.set_ylim(0, 1.05)
+    axA.set_ylabel('PV correlation with partner'); axA.set_ylim(0, 1.05)
     axA.legend(handles=hleg, fontsize=6, loc='center left', title='arena', title_fontsize=6)
     _panel(axA, 'a', dx=-0.06, dy=1.05)
     # (b) isotypic spectrum in the C2 arena: where each encoding places its power (descriptive)
@@ -1093,7 +1093,7 @@ def figS_robustness(data: Path, figs: Path):
         ax[0].bar(x + (mi - 1) * w, vals, w * 0.9, color=HD_COLOR[hd], label=hd, edgecolor='none')
     ax[0].axhline(1.0, ls='--', color='#999', lw=0.8)
     ax[0].set_yscale('log'); ax[0].set_xticks(x); ax[0].set_xticklabels([e[1] for e in embs], rotation=20)
-    ax[0].set_ylabel('fold ratio  (<1 = folded)')
+    ax[0].set_ylabel('partner / neighbour distance  (<1 = aliased)')
     ax[0].legend(fontsize=6, loc='upper left'); _panel(ax[0], 'a')
     # (b) nonlinear decoders agree with the linear readout
     decs = ['linear', 'knn', 'mlp']; dshade = ['#2E4763', '#6E6E6E', '#9C4A2F']
@@ -1103,7 +1103,7 @@ def figS_robustness(data: Path, figs: Path):
         ax[1].bar(xb + (di - 1) * wb, m, wb * 0.9, color=dshade[di], label=dec, edgecolor='none')
     ax[1].axhline(0.5, ls='--', color='#999', lw=0.8)
     ax[1].set_xticks(xb); ax[1].set_xticklabels(HD_ORDER)
-    ax[1].set_ylabel('orbit-phase accuracy ($C_2$)'); ax[1].set_ylim(0.45, 1.02)
+    ax[1].set_ylabel('disambiguation accuracy ($C_2$)'); ax[1].set_ylim(0.45, 1.02)
     ax[1].legend(fontsize=6, loc='center left'); _panel(ax[1], 'b')
     fig.tight_layout()
     out = figs / 'figS_robustness.pdf'; fig.savefig(out); plt.close(fig)
@@ -1151,7 +1151,7 @@ def fig_ceiling(data: Path, figs: Path):
     ax.axhline(0.25, ls=':', color='#9C4A2F', lw=1.1, label='$1/4$  ($C_4$-invariant)')
     ax.axhline(0.50, ls=':', color='#3A6B6B', lw=1.1, label='$1/2$  ($C_2$-invariant)')
     ax.set_xticks(x); ax.set_xticklabels(HD_ORDER)
-    ax.set_ylabel('$C_4$ four-way phase accuracy'); ax.set_ylim(0.15, 1.02)
+    ax.set_ylabel('four-way accuracy ($C_4$)'); ax.set_ylim(0.15, 1.02)
     ax.legend(fontsize=6, loc='center right')
     fig.tight_layout()
     out = figs / 'fig_ceiling.pdf'; fig.savefig(out); plt.close(fig)
@@ -1183,7 +1183,7 @@ def fig5_generality(data: Path, figs: Path):
             ax[0].errorbar(xs, ms, yerr=es, marker='o', ms=4, color=HD_COLOR[hd],
                            label=hd, capsize=2, lw=1.3, elinewidth=0.7)
     ax[0].axhline(0.5, ls='--', color='#999', lw=0.8)
-    ax[0].set_xlabel('head-direction corruption'); ax[0].set_ylabel('orbit-phase accuracy ($C_2$)')
+    ax[0].set_xlabel('head-direction corruption'); ax[0].set_ylabel('disambiguation accuracy ($C_2$)')
     ax[0].set_ylim(0.45, 1.02); _panel(ax[0], 'a'); ax[0].legend(fontsize=6, ncol=2)
     # (b) learned (angular-velocity) compass, by arena
     lrn = _phase(data, 'phase_learned_c2')
@@ -1194,8 +1194,8 @@ def fig5_generality(data: Path, figs: Path):
               color=[COND_SHADE[c] for c in conds], edgecolor='k', lw=0.4, error_kw={'lw': 0.7})
     ax[1].axhline(0.5, ls='--', color='#999', lw=0.8)
     ax[1].set_xticks(range(len(conds))); ax[1].set_xticklabels([COND_CN[c] for c in conds])
-    ax[1].set_xlabel('arena'); ax[1].set_ylabel('orbit-phase accuracy'); ax[1].set_ylim(0.45, 1.02)
-    ax[1].set_title('learned compass', fontsize=7); _panel(ax[1], 'b')
+    ax[1].set_xlabel('arena'); ax[1].set_ylabel('disambiguation accuracy'); ax[1].set_ylim(0.45, 1.02)
+    ax[1].set_title('learned head-direction signal', fontsize=7); _panel(ax[1], 'b')
     fig.tight_layout()
     out = figs / 'fig5_generality.pdf'; fig.savefig(out); plt.close(fig)
     print(f'  wrote {out.name}')
@@ -1278,15 +1278,15 @@ def figS_coset_phase(data: Path, figs: Path):
             ax.scatter(xs, ys, s=14, marker=markers[c], color=HD_COLOR[hd], alpha=0.8,
                       edgecolors='none')
     ax.axhline(0.5, ls='--', lw=0.7, color='#999')
-    ax.text(0.02, 0.51, 'phase at chance', fontsize=6, color='#666')
+    ax.text(0.02, 0.51, 'accuracy at chance', fontsize=6, color='#666')
     ax.set_xlabel('within-domain position ($R^2_{\\mathrm{domain}}$)')
-    ax.set_ylabel('orbit-phase accuracy')
+    ax.set_ylabel('disambiguation accuracy')
     ax.set_ylim(0.45, 1.02)
     hleg = [plt.Line2D([0], [0], marker='o', ls='', ms=4, color=HD_COLOR[hd], label=hd)
             for hd in HD_ORDER]
     aleg = [plt.Line2D([0], [0], marker=markers[c], ls='', ms=4, color='#555', label=COND_CN[c])
             for c in conds]
-    leg1 = ax.legend(handles=hleg, fontsize=6, loc='center left', title='encoding',
+    leg1 = ax.legend(handles=hleg, fontsize=6, loc='center left', title='signal',
                      title_fontsize=6, bbox_to_anchor=(1.01, 0.7))
     ax.add_artist(leg1)
     ax.legend(handles=aleg, fontsize=6, loc='center left', title='arena', title_fontsize=6,
@@ -1392,14 +1392,14 @@ def fig_isometry(data: Path, figs: Path):
     aB.legend(fontsize=5, frameon=False, loc='upper left', handletextpad=0.3)
     aB.annotate('', xy=(2, 0.19), xytext=(2, 0.534),
                 arrowprops=dict(arrowstyle='<->', lw=0.6, color=INK))
-    aB.text(2.08, 0.35, 'the fold is\nsymmetry-specific', fontsize=5, color=INK, va='center')
+    aB.text(2.08, 0.35, 'aliasing is\nsymmetry-specific', fontsize=5, color=INK, va='center')
     _panel(aB, 'b')
 
     # (c) the matched test, metric-free: is H(x) = H(g.x)?  axis and parity carry the same one bit.
     _dots_by_hd(aC, rows, 'fold_cos_c2')
     aC.axhline(1.0, color='#AAAAAA', lw=0.7, ls=':', zorder=1)
     aC.text(3.35, 1.005, 'orbit is\none point', fontsize=5, color='#777777', ha='right')
-    aC.set_ylabel(r'fold coincidence  $\cos(H(x), H(R^2x))$')
+    aC.set_ylabel(r'partner similarity  $\cos(H(x), H(R^2x))$')
     aC.set_ylim(0.2, 1.06)
     aC.legend(fontsize=5, frameon=False, loc='center left', handletextpad=0.2, borderpad=0.2)
     _panel(aC, 'c')
@@ -1451,7 +1451,7 @@ def fig_bvc(data: Path, figs: Path):
                 color=HD_COLOR['parity'],
                 arrowprops=dict(arrowstyle='-', lw=0.5, color=HD_COLOR['parity']))
     aB.set_xlabel('fraction of units that are BVC-like')
-    aB.set_ylabel('orbit-phase accuracy')
+    aB.set_ylabel('disambiguation accuracy')
     aB.set_xlim(-0.02, 0.78); aB.set_ylim(0.44, 1.02)
     hs = [plt.Line2D([0], [0], marker=m, ls='', color='#555555', ms=3.5)
           for m in ('o', 's', '^')]
@@ -1507,9 +1507,9 @@ def fig_cellprops(data: Path, figs: Path):
     ax.set_yticks(range(len(METRICS)))
     ax.set_yticklabels([m[1] for m in METRICS])
     ax.set_xlabel('symmetry-specific component\n(fraction of the degradation effect)')
-    ax.text(0.60, 6.42, 'the fold', fontsize=6, color='#9C4A2F', fontweight='bold',
+    ax.text(0.60, 6.42, 'aliasing', fontsize=6, color='#9C4A2F', fontweight='bold',
             ha='center')
-    ax.text(-0.42, 3.9, 'zero = the compass\nablation does the same\nthing where nothing\ncan fold',
+    ax.text(-0.42, 3.9, 'zero = silencing the\nsignal does the same\nwhere nothing can\nbe aliased',
             fontsize=5.0, color='#777777', va='center', ha='left')
     ax.set_xlim(-0.45, 0.95)
     ax.set_ylim(-0.7, len(METRICS) - 0.15)
@@ -1567,9 +1567,9 @@ def fig_lesion(data: Path, figs: Path):
     a.text(0.99, 0.462, 'chance', fontsize=5.5, color='#B03A2E', ha='right')
     a.axhline(1.0, ls=':', lw=0.8, color='#7A7A7A')
     a.text(0.99, 1.012, 'ceiling', fontsize=5.5, color='#7A7A7A', ha='right')
-    a.set_ylim(0.44, 1.08); a.set_ylabel('orbit-phase decoding')
+    a.set_ylim(0.44, 1.08); a.set_ylabel('disambiguation accuracy')
     a.set_xlabel('lesion dose (fraction of steps)')
-    a.text(0.5, 1.035, 'equivariance loss', fontsize=6, color='#333333', ha='center',
+    a.text(0.5, 1.035, 'separation of partners', fontsize=6, color='#333333', ha='center',
            style='italic')
     a.legend(loc='lower left', fontsize=5.8, handlelength=1.0, bbox_to_anchor=(0.0, 0.06))
     _panel(a, 'a')
@@ -1585,7 +1585,7 @@ def fig_lesion(data: Path, figs: Path):
               norm=True)
     b.axhline(0, lw=0.6, color='k')
     b.set_ylim(-46, 8)
-    b.set_ylabel('quotient map, orbit variance\n(% vs sham)')
+    b.set_ylabel('map of the quotient,\nvariance explained (% vs sham)')
     b.set_xlabel('lesion dose (fraction of steps)')
     # Honest wording: the drops are NOT statistically identical (ANOVA F = 10.78, p = 0.002). What
     # they are is NOT ORDERED BY SYMMETRY -- C1 (-37.6%) and C4 (-38.1%), at opposite ends of the
@@ -1593,7 +1593,7 @@ def fig_lesion(data: Path, figs: Path):
     # degradation out as the cause of the fold, and it is a weaker claim than "matched".
     b.text(0.03, -41.5, 'C$_1$ and C$_4$ lose the same third.\nThe damage does not track symmetry.',
            fontsize=5.2, color='#555555')
-    b.text(0.5, 3.0, 'information loss', fontsize=6, color='#333333', ha='center',
+    b.text(0.5, 3.0, 'quality of the map', fontsize=6, color='#333333', ha='center',
            style='italic')
     _panel(b, 'b')
 
@@ -1609,7 +1609,7 @@ def fig_lesion(data: Path, figs: Path):
         c.set_ylim(-0.32, 1.08); c.set_ylabel('field repetition, A vs B')
         c.set_xlabel('lesion dose (fraction of steps)')
         c.legend(loc='center left', fontsize=5.5, handlelength=1.0)
-        c.text(0.3, -0.27, 'Harland: parallel 65%$\\to$63% n.s.; radial folds, p = 0.021',
+        c.text(0.3, -0.27, 'Harland: parallel 65%$\\to$63% n.s.; radial repeats, p = 0.021',
                fontsize=5.0, color='#777777', ha='center')
     else:
         c.text(0.5, 0.5, 'lesion_compartments.csv\nnot yet generated', ha='center', va='center',
@@ -1650,14 +1650,14 @@ def fig_lesion(data: Path, figs: Path):
     d.axhline(0, lw=0.7, color='k')
     d.set_xticks([0, 1, 2])
     d.set_xticklabels(['C$_1$\nnone', 'C$_2$\n180$\\degree$', 'C$_4$\n90$\\degree$'], fontsize=6)
-    d.set_xlabel('symmetry available to fold onto')
+    d.set_xlabel('symmetry of the arena')
     d.set_ylabel('fields per cell after\nfull lesion (% vs sham)')
     d.set_ylim(-22, 40)
     d.set_xlim(-0.55, 2.55)
-    d.text(0.02, 0.94, "Calton's world", fontsize=5.4, color='#8A8A8A', transform=d.transAxes)
-    d.text(0.02, 0.87, '(cue card breaks it)', fontsize=5.0, color='#A5A5A5',
+    d.text(0.02, 0.94, 'as in Calton et al. 2003', fontsize=5.4, color='#8A8A8A', transform=d.transAxes)
+    d.text(0.02, 0.87, '(cue card, no symmetry)', fontsize=5.0, color='#A5A5A5',
            transform=d.transAxes)
-    d.text(0.98, 0.94, "Harland's world", fontsize=5.4, color='#333333', ha='right',
+    d.text(0.98, 0.94, 'as in Harland et al. 2017', fontsize=5.4, color='#333333', ha='right',
            transform=d.transAxes)
     d.text(0.98, 0.87, '(identical rooms)', fontsize=5.0, color='#777777', ha='right',
            transform=d.transAxes)
@@ -1697,13 +1697,13 @@ def fig_manifold(data: Path, figs: Path):
         aA.plot([i - 0.22, i + 0.22], [m, m], color='k', lw=1.0, zorder=4)
         aA.plot([i, i], [lo, hi], color='k', lw=0.7, zorder=4)
     aA.axhline(1.0, color=INK, lw=0.8, zorder=2)
-    aA.text(3.42, 1.06, 'orbit partners as far apart\nas spatial neighbours',
+    aA.text(3.42, 1.06, 'partners as far apart\nas spatial neighbours',
             fontsize=4.6, color='#666666', ha='right')
-    aA.text(0.0, 0.80, 'FOLDED', fontsize=5.4, color=HD_COLOR['axis'], fontweight='bold',
+    aA.text(0.0, 0.80, 'ALIASED', fontsize=5.4, color=HD_COLOR['axis'], fontweight='bold',
             ha='center')
     aA.set_xticks(range(len(PANELS)))
     aA.set_xticklabels([lab[k] for k in PANELS], rotation=20, ha='right')
-    aA.set_ylabel(r'fold ratio  $d(x,\,R^2x)\ /\ d(x,\,\mathrm{neighbour})$')
+    aA.set_ylabel(r'distance ratio  $d(x,\,R^2x)\ /\ d(x,\,\mathrm{neighbour})$')
     aA.set_ylim(0, 3.1)
     _panel(aA, 'a')
 
@@ -1718,10 +1718,10 @@ def fig_manifold(data: Path, figs: Path):
             # rasterize ONLY the scatter: the panel stays a vector PDF
             ax.scatter(P[s, 0], P[s, 1], P[s, 2], s=5, color=c, alpha=0.85,
                        edgecolor='none', rasterized=True,
-                       label=f'phase {p}' if pi == 0 else None)
+                       label=f'domain {p}' if pi == 0 else None)
         fr = float(np.mean([_f(r, 'fold_ratio') for r in rs]))
         # never a manifold without its scalar printed under it
-        ax.set_title(f'{lab[key]}\nfold ratio {fr:.2f}', fontsize=6, pad=-2)
+        ax.set_title(f'{lab[key]}\ndistance ratio {fr:.2f}', fontsize=6, pad=-2)
         ax.set_xticklabels([]); ax.set_yticklabels([]); ax.set_zticklabels([])
         ax.set_xlabel('PC1', fontsize=5, labelpad=-12)
         ax.set_ylabel('PC2', fontsize=5, labelpad=-12)
@@ -1741,6 +1741,157 @@ def fig_manifold(data: Path, figs: Path):
     print(f'  {out}')
 
 
+def _jit(n, w, rng):
+    return (rng.random(n) - 0.5) * w
+
+
+def fig_learnable(data: Path, figs: Path):
+    """What an aliased code makes learnable: goal transfer, value learning, interference, lesion."""
+    need = ['goal_transfer', 'td_value_curves', 'td_value_readout']
+    if any(not (data / f'{n}.csv').exists() for n in need):
+        print('  skip fig_learnable: missing', need); return
+    gt = [r for r in _read(data / 'goal_transfer.csv') if r['condition'] == 's4']
+    cur = [r for r in _read(data / 'td_value_curves.csv') if r['code'] == 'network']
+    td = [r for r in _read(data / 'td_value_readout.csv') if r['code'] == 'network']
+    rng = np.random.default_rng(0)
+    fig, ax = plt.subplots(1, 4, figsize=(WIDE, 2.45), gridspec_kw={'width_ratios': [1.45, 1, 1, 1]})
+
+    # (a) goal value carried into each other domain, C4 arena
+    marks = [('leak_1', 'o', 'quarter turn'), ('leak_2', 's', 'half turn'), ('leak_3', '^', 'three-quarter turn')]
+    for j, hd in enumerate(HD_ORDER):
+        for i, (key, mk, _) in enumerate(marks):
+            v = [_f(r, key) for r in gt if r['hd_mode'] == hd]
+            xx = j + (i - 1) * 0.26
+            ax[0].scatter(xx + _jit(len(v), 0.12, rng), v, s=7, marker=mk, color=HD_COLOR[hd], alpha=0.85,
+                          edgecolors='none', zorder=3)
+            ax[0].plot([xx - 0.10, xx + 0.10], [np.mean(v)] * 2, color='k', lw=0.9, zorder=4)
+    for y in (0, 1):
+        ax[0].axhline(y, ls='--', color='#999', lw=0.7)
+    ax[0].set_xticks(range(4)); ax[0].set_xticklabels(HD_ORDER)
+    ax[0].set_ylabel('goal value carried into another domain'); ax[0].set_ylim(-0.18, 1.2)
+    ax[0].legend(handles=[plt.Line2D([0], [0], marker=mk, ls='', ms=3.5, color='#555', label=lab) for _, mk, lab in marks],
+                 fontsize=5.5, loc='upper left', handletextpad=0.2, borderaxespad=0.1)
+    ax[0].set_title('$C_4$ arena', fontsize=7); _panel(ax[0], 'a')
+
+    # (b) room discrimination by a value readout, against training episodes
+    for mode in ('translation', 'rotation'):
+        rows = [r for r in cur if r['mode'] == mode and r['condition'] == 'unmasked']
+        seeds = sorted({r['seed'] for r in rows})
+        eps = sorted({int(r['episodes']) for r in rows})
+        M = np.array([[_f(r, 'auc_cross') for e in eps for r in rows if r['seed'] == sd and int(r['episodes']) == e]
+                      for sd in seeds])
+        for m in M:
+            ax[1].plot(eps, m, color=TWO[mode], lw=0.4, alpha=0.35)
+        ax[1].plot(eps, np.median(M, 0), color=TWO[mode], lw=1.5, label=mode)
+    ax[1].axhline(0.5, ls='--', color='#999', lw=0.7); ax[1].axhline(0.8, ls=':', color='#999', lw=0.7)
+    ax[1].text(900, 0.815, 'criterion', fontsize=5.5, color='#777', ha='right')
+    ax[1].set_xscale('log'); ax[1].set_xlabel('training episodes'); ax[1].set_ylabel('room discrimination (AUC)')
+    ax[1].set_ylim(0.42, 1.03); ax[1].legend(fontsize=5.5, loc='center right'); _panel(ax[1], 'b')
+
+    # (c) interference: fall of the within-room AUC from its peak, with and without learning in room B
+    def drop(mode, cond):
+        out = {}
+        for sd in sorted({r['seed'] for r in cur if r['mode'] == mode and r['condition'] == cond}):
+            w = [(int(r['episodes']), _f(r, 'auc_within')) for r in cur
+                 if r['mode'] == mode and r['condition'] == cond and r['seed'] == sd]
+            w = [v for _, v in sorted(w)]
+            out[sd] = max(w) - w[-1]
+        return out
+    for k, mode in enumerate(('translation', 'rotation')):
+        a, b = drop(mode, 'unmasked'), drop(mode, 'masked')
+        for sd in a:
+            ax[2].plot([2 * k, 2 * k + 0.8], [a[sd], b[sd]], color=TWO[mode], lw=0.5, alpha=0.6, marker='o', ms=2.5)
+        for xx, d in ((2 * k, a), (2 * k + 0.8, b)):
+            ax[2].plot([xx - 0.18, xx + 0.18], [np.mean(list(d.values()))] * 2, color='k', lw=1.0, zorder=4)
+    ax[2].set_xticks([0, 0.8, 2, 2.8]); ax[2].set_xticklabels(['both\nrooms', 'room A\nonly', 'both\nrooms', 'room A\nonly'])
+    ax[2].text(0.4, 0.082, 'translation', ha='center', fontsize=6, color=TWO['translation'])
+    ax[2].text(2.4, 0.082, 'rotation', ha='center', fontsize=6, color=TWO['rotation'])
+    ax[2].set_ylabel('fall in within-room AUC'); ax[2].set_ylim(-0.003, 0.088)
+    ax[2].set_xlabel('value learned in'); _panel(ax[2], 'c')
+
+    # (d) test-time head-direction lesion
+    for mode in ('translation', 'rotation'):
+        xs, ms = [], []
+        for cond, lp in (('unmasked', 0.0), ('lesion', 0.5), ('lesion', 1.0)):
+            v = [_f(r, 'auc_cross_final') for r in td if r['mode'] == mode and r['condition'] == cond
+                 and abs(_f(r, 'lesion_p') - lp) < 1e-9]
+            ax[3].scatter(lp + _jit(len(v), 0.06, rng), v, s=6, color=TWO[mode], alpha=0.7, edgecolors='none', zorder=3)
+            xs.append(lp); ms.append(np.mean(v))
+        ax[3].plot(xs, ms, color=TWO[mode], lw=1.3, label=mode)
+    ax[3].axhline(0.5, ls='--', color='#999', lw=0.7)
+    ax[3].set_xticks([0, 0.5, 1]); ax[3].set_xlabel('steps with heading silenced')
+    ax[3].set_ylabel('room discrimination (AUC)'); ax[3].set_ylim(0.42, 1.03)
+    ax[3].legend(fontsize=5.5, loc='center left'); _panel(ax[3], 'd')
+    fig.tight_layout(w_pad=0.9)
+    out = figs / 'fig_learnable.pdf'; fig.savefig(out); plt.close(fig)
+    print(f'  wrote {out.name}')
+
+
+def fig_spectrum(data: Path, figs: Path):
+    """The spectrum of the code: invariant variance, theory vs measured learning curves, training."""
+    need = ['kernel_spectra', 'kernel_learning_curves_s2', 'training_dynamics_rooms']
+    if any(not (data / f'{n}.csv').exists() for n in need):
+        print('  skip fig_spectrum: missing', need); return
+    sp = [r for r in _read(data / 'kernel_spectra.csv') if r['kind'] == 'trained' and r['group'] == 'c2'
+          and r['arena'] in COND_CN]
+    cv = _read(data / 'kernel_learning_curves_s2.csv')
+    dy = [r for r in _read(data / 'training_dynamics_rooms.csv') if r['is_proxy'] in ('0', '0.0')]
+    rng = np.random.default_rng(0)
+    fig, ax = plt.subplots(1, 4, figsize=(WIDE, 2.45))
+
+    # (a) share of variance that differs between half-turn partners
+    for i, c in enumerate(('s1', 's2', 's4')):
+        for j, hd in enumerate(HD_ORDER):
+            v = [_f(r, 'frac_nontriv_cen_xhalf') for r in sp if r['arena'] == c and r['hd'] == hd]
+            xx = j + (i - 1) * 0.26
+            ax[0].scatter(xx + _jit(len(v), 0.10, rng), v, s=5, color=COND_SHADE[c], alpha=0.8, edgecolors='none', zorder=3)
+            ax[0].plot([xx - 0.11, xx + 0.11], [np.mean(v)] * 2, color=COND_SHADE[c], lw=1.5)
+    ax[0].axhline(0, ls='--', color='#999', lw=0.7)
+    ax[0].set_xticks(range(4)); ax[0].set_xticklabels(HD_ORDER); ax[0].set_ylim(-0.03, 0.56)
+    ax[0].set_ylabel('share of variance that differs\nbetween half-turn partners')
+    ax[0].legend(handles=[plt.Line2D([0], [0], marker='o', ls='', ms=3.5, color=COND_SHADE[c], label=COND_CN[c])
+                          for c in ('s1', 's2', 's4')], fontsize=5.5, loc='upper right', title='arena', title_fontsize=5.5)
+    _panel(ax[0], 'a', dx=-0.24)
+
+    # (b, c) learning curves of a ridge readout: measured (dots) and predicted from the spectrum (lines)
+    for k, (tg, ttl) in enumerate((('inv', 'goal the same in both domains'), ('spec', 'goal in one domain only'))):
+        a = ax[1 + k]
+        for hd in HD_ORDER:
+            rows = [r for r in cv if r['target'] == tg and r['hd'] == hd]
+            Ps = sorted({int(float(r['P'])) for r in rows})
+            em = [np.mean([_f(r, 'E_mean') for r in rows if int(float(r['P'])) == P]) for P in Ps]
+            et = [np.mean([_f(r, 'E_theory') for r in rows if int(float(r['P'])) == P]) for P in Ps]
+            a.plot(Ps, et, color=HD_COLOR[hd], lw=1.1)
+            a.scatter(Ps, em, s=7, color=HD_COLOR[hd], edgecolors='none', zorder=3)
+        a.axhline(0.1, ls=':', color='#999', lw=0.7)
+        a.set_xscale('log'); a.set_yscale('log'); a.set_xlabel('training positions $P$')
+        a.set_title(ttl, fontsize=6.5); a.set_ylim(4e-5, 4)
+        _panel(a, 'bc'[k])
+    ax[1].set_ylabel('relative error of the readout')
+    ax[2].legend(handles=[plt.Line2D([0], [0], color=HD_COLOR[h], lw=1.3, label=h) for h in HD_ORDER],
+                 fontsize=5.5, loc='lower left')
+    ax[1].legend(handles=[plt.Line2D([0], [0], marker='o', ls='', ms=3, color='#555', label='measured'),
+                          plt.Line2D([0], [0], lw=1.1, color='#555', label='predicted')], fontsize=5.5, loc='lower left')
+
+    # (d) two-room networks during training
+    a = ax[3]; b = a.twinx(); b.spines['right'].set_visible(True)
+    for mode in ('rotation', 'translation'):
+        rows = [r for r in dy if r['arena'] == mode]
+        steps = sorted({int(float(r['step'])) for r in rows})
+        xs = [max(s, 100) for s in steps]
+        rep = [np.mean([_f(r, 'repetition') for r in rows if int(float(r['step'])) == s]) for s in steps]
+        var = [np.mean([_f(r, 'room_xhalf') for r in rows if int(float(r['step'])) == s]) for s in steps]
+        a.plot(xs, rep, color=TWO[mode], lw=1.3, marker='o', ms=2.2, label=mode)
+        b.plot(xs, var, color=TWO[mode], lw=1.0, ls='--', marker='s', ms=2.0)
+    a.set_xscale('log'); a.set_xticks([100, 1000, 10000, 80000]); a.set_xticklabels(['0', '$10^3$', '$10^4$', '$8{\\times}10^4$'])
+    a.set_xlabel('training step'); a.set_ylabel('repetition (solid)'); b.set_ylabel('variance differing between rooms (dashed)')
+    a.set_ylim(-0.2, 1.05); b.set_ylim(-0.02, 0.5); a.legend(fontsize=5.5, loc='center left')
+    _panel(a, 'd')
+    fig.tight_layout(w_pad=0.7)
+    out = figs / 'fig_spectrum.pdf'; fig.savefig(out); plt.close(fig)
+    print(f'  wrote {out.name}')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data', required=True)
@@ -1758,7 +1909,7 @@ def main():
                'init': figS_init, 'units': figS_units, 'celltypes': figS_celltypes,
                'robustness': figS_robustness, 'prospective': figS_prospective, 'ca1': figS_ca1,
                'coset_phase': figS_coset_phase, 'compartments_solo': fig_compartments_solo,
-               'horizon_solo': fig_horizon_solo}
+               'horizon_solo': fig_horizon_solo, 'learnable': fig_learnable, 'spectrum': fig_spectrum}
     for name, fn in allfigs.items():
         if a.only and name not in a.only:
             continue

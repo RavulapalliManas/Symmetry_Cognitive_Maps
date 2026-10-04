@@ -1,0 +1,197 @@
+\section{Discussion}
+
+A recurrent network trained only to predict its next view represents an arena up to the symmetries that
+its inputs cannot distinguish. Which symmetries those are is decided by how the head-direction signal
+transforms and not by how much it tells. A one-bit signal that a half-turn reverses separates half-turn
+partners nearly as well as the full heading, and a one-bit signal that a half-turn leaves unchanged does
+not separate them at all. The aliased code is an accurate map of the quotient $X/G$, and it fixes what
+a downstream learner can and cannot learn. The argument is not specific to head direction. Any
+self-motion signal can separate only those symmetric positions at which it reads differently, and a
+pure speed signal separates almost none. Head direction is the signal we could vary cleanly. The limit
+is also not a property of the hippocampus. It follows from what the agent's senses and movements can
+distinguish, and how closely a learner approaches it depends on the learner: recurrent predictors
+separate nearly all the positions their inputs distinguish, and a transformer that sees a fixed window
+of the past separates none (Supplementary Information).
+
+\subsection*{Field repetition and the arrangement of rooms}
+
+The contrast between translated and rotated rooms is in the animal record. \citet{spiers2015}
+recorded CA1 place cells in four visually identical compartments in a row and found ``a high degree of
+spatial repetition with a slight degree of rate-based discrimination''; those compartments are
+related by translations, and the authors conclude ``path integration is not used, or at least not
+spontaneously'' to separate them. \citet{grieves2016} then compared two arrangements of four identical compartments. In parallel, ``place cells often exhibited repeated fields.'' At $60^\circ$ to one
+another, ``significantly less place field repetition was apparent'' (all $p < 0.0001$). The contrast
+survived removal of the orientation landmark, so it does not depend on extra-maze vision, and the
+authors attribute it to ``directional information derived from the animal's self-motion, and from the overall shape of the environment.'' The aliasing
+argument gives the reason. A head-direction signal reads the same in translated rooms and differently
+in rotated ones, so the inputs of a predictive network are identical across parallel compartments and
+differ across radial ones. The network must alias the first and may separate the second.
+
+The same study measured a behavioural cost. In a separate cohort, rats learned an odour--location
+discrimination that required telling the four compartments apart, and learning ``was significantly
+impaired'' in the parallel arrangement relative to the radial one: fewer animals reached criterion, and
+those that did needed many more sessions. \citet{grieves2016} conclude that ``place field repetition
+constrains spatial learning.'' The value readouts of Section~\ref{sec:learnable} show the same
+constraint in the model, in a more extreme form: under translation a readout never learns to tell the
+rooms apart, whereas the rats learned slowly. The model adds two things that the animal data cannot
+give. The constraint follows how the head-direction signal transforms and not how much it tells (two
+signals with the same bit give opposite results, Table~\ref{tab:phase}), and, among the objectives
+tested here, it requires prediction (reconstructing the current view leaves the head-direction signal
+unused, Table~\ref{tab:horizon}).
+
+A third experiment changed only the arrangement, within animals. \citet{fuhs2005} ran rats between two
+identical boxes in a curtained enclosure, counterbalanced within animals on the same days: side by side
+(a translation), or abutted after rotating each by $90^\circ$ in opposite senses so their orientations
+differed by $180^\circ$ (a rotation). The rats \emph{walked} between the boxes in both conditions, so
+self-motion was available throughout. Under translation there was no remapping: the median between-box
+correlation was $0.71$, identical to the within-box $0.71$ ($p > 0.5$), present already in the first
+two days. Under rotation the maps separated completely (median between-box correlation $0.06$,
+indistinguishable from complete remapping). The authors conclude that ``linear path integration appears
+easily overridden by visual landmarks, whereas angular path integration is more sensitive to cue
+discordance.'' In our terms, heading separates rotated rooms reliably and distance walked separates
+translated rooms poorly. Two qualifications apply. The remapping under rotation was \emph{delayed} in
+two of three rats, appearing only on the second or third visit, and the authors are explicit that it
+``cannot be explained as a direct consequence of a sensory manipulation''. Our networks model the state
+reached after training and not the transition to it, and before remapping the rotated box carried a
+$180^\circ$-rotated \emph{copy} of the first box's map, an anchoring of the whole map that our account
+can name but our model does not produce. And \citet{skaggs1998} report partial remapping in the
+same-orientation arrangement, which Fuhs et al.\ failed to replicate; a weak cue of this kind would be
+expected to give a graded and unreliable effect.
+
+\subsection*{Head-direction lesions}
+
+The argument makes a signed prediction for a lesion. In parallel compartments the head-direction signal
+never distinguished the rooms, so removing it should change nothing there. In radial compartments the
+signal is what distinguishes the rooms, so removing it should alias them, and repetition should appear
+where intact animals show little.
+
+\citet{harland2017} ran this experiment. Bilateral lesions of the lateral mammillary nuclei abolish the
+head-direction signal and do not merely degrade it: the anterodorsal tuning curves go flat and never
+recover \citep{blair1999}, and no cell in a lesioned animal retains direction-modulated firing \citep{bassett2007}. The lesions of \citet{harland2017} destroyed $62.7$--$100\%$ of the cells in the nuclei, and the authors note that ``animals with larger lesions tended to show more place field repetition in the radial compartments.'' In the parallel compartments the lesion did nothing detectable: mean correlations between compartments did not differ between shams and lesioned animals ($t(10) = 1.06$, $p = 0.31$), and $65\%$ of correlations were high ($r \ge 0.5$) in shams against $63\%$ in lesioned animals. In the radial compartments it restored repetition: mean correlations were higher in lesioned animals ($t(5.2) = 3.30$, $p = 0.021$); $82\%$ of sham correlations were low ($r \le 0.5$), whereas $44\%$ of cells in lesioned animals correlated at $r \ge 0.5$. The maze-by-group interaction is large ($F(1,10) = 13.60$, $p < 0.005$,
+$\eta^2 = 0.58$), and the effect sizes against the shuffle follow the prediction: repetition in the
+parallel compartments is unchanged by the lesion ($d = 1.08$ sham, $1.02$ lesioned), while repetition in
+the radial compartments rises from nothing to intermediate ($d = 0.07$ sham, $0.53$ lesioned). Two
+features make this a test of the argument and not only of the similarity of the rooms. The radial rate
+maps were rotated into alignment before being correlated, so the measure asks whether the code is
+unchanged by the rotation that relates the compartments. And the apparatus stood in a curtained
+enclosure with no polarising cue, so no landmark was available to distinguish the compartments once the
+head-direction signal was gone. The prediction, its null half included, is what the data show, with no
+parameter fitted. The intact rats of the same study add a point. They ran in the radial layout, where a
+signal unchanged by rotation would have aliased the compartments without any surgery, and their place
+fields did \emph{not} repeat. The map was reading a signal that distinguishes rotated rooms.
+
+The behavioural half of that experiment has been run in the radial arrangement. \citet{smith2019} trained
+rats with the same lesion of the lateral mammillary nuclei on an odour--location discrimination in
+compartments set at $60^\circ$ to one another. Only $7$ of $12$ lesioned rats reached criterion with
+three compartments and $6$ of $12$ with four, against $9$ of $9$ shams, and the authors noted that the
+lesioned rats performed much like intact rats learning the task in compartments that all face the same
+direction \citep{grieves2016}. The value readout in the model shows the same direction of effect
+(Section~\ref{sec:learnable}): silencing the signal leaves learning in translated rooms as it was and
+makes rotated rooms almost as hard as translated ones. Three differences limit the match. The model's
+lesion is applied after training with an intact signal, whereas the rats were lesioned before training.
+The model's rooms are related by a half-turn and not by $60^\circ$. And the model's failure is complete
+where the rats' is partial. The parallel arm, lesioned animals in translated compartments, where the
+model predicts no change in telling the rooms apart, has not been tested.
+
+A lesion in an animal removes the information the signal carries and its dependence on orientation
+together, and cannot say which of the two aliases the map. The model lesion can
+(Section~\ref{sec:lesion}): the loss of information degrades the map by a similar amount with or
+without a symmetry, and aliasing appears only where a symmetry exists.
+
+The same distinction reconciles two lesion studies that appear to disagree. Harland's lesioned place cells carried less spatial information ($1.29$ to $1.05$~b/s, in the source's notation) and had higher sparsity ($0.32$ to $0.37$), and their fields repeated. Yet anterodorsal and postsubicular lesions in a cylinder degrade place fields, lowering spatial coherence and information content and, after postsubicular lesions, leaving fields unstable from session to session; field number ($1.29$ in controls against $1.53$), size and in-field rate do not change significantly \citep{calton2003}. Read as statements about what a head-direction lesion does, these disagree. They stop
+disagreeing once the layout of each experiment is taken into account. Calton et al.\ recorded in a cylinder
+whose inside was ``featureless, except for a white card occupying $\sim 100^\circ$ of arc'', a
+polarising landmark at a definite bearing, which breaks the rotational symmetry. Harland's compartments
+were identical, behind a black curtain, with no polarising cue, so the symmetry was intact. A lesion of
+the head-direction system cannot create a symmetry; it can only stop distinguishing positions that a
+symmetry relates. Where another cue already distinguishes them, the lesion degrades the map and aliases
+nothing. Where the head-direction signal was the only thing distinguishing them, the lesion aliases
+them. Our networks show both outcomes (Fig.~\ref{fig:lesion}d). The account also predicts that
+repetition can give way with experience. \citet{carpenter2015} found that the grid code across two
+connected compartments begins repeated and becomes a single global representation with experience. In our
+terms the repeated code is the aliased one, and it separates once the animal acquires any cue (a faint
+distal landmark, a learned context) that distinguishes the compartments where the head-direction signal
+could not. We did not model this transition.
+
+\subsection*{A head-direction signal unchanged by rotation exists in cortex, and the map does not read it}
+
+Our central manipulation sets a one-bit signal that a half-turn leaves unchanged (\textit{axis}) against
+a one-bit signal that it reverses (\textit{parity}). One could object that nothing in the brain resembles
+\textit{axis}. Something does. \citet{zhang2022} recorded retrosplenial cells whose own
+tuning mirrored the layout's symmetry: bidirectional (two peaks $180^\circ$ apart) in a twofold two-box
+($48/575$ cells) and tetradirectional (four peaks at $90^\circ$) in a fourfold four-box ($67/743$).
+Three qualifications decide the weight this bears. The comparison across the two
+symmetric layouts is between cells, not within them. The comparison that \emph{is} within cell is
+against a onefold arena, and there the pattern nearly disappears: of the cells multidirectional in a
+symmetric box, only $1/8$ stayed bidirectional and $3/65$ tetradirectional above shuffle. And the
+symmetry the cells track is the visual-geometric one: the authors broke the global symmetry with odour
+(lemon in one compartment pair, vanilla in the other) and the cells stayed fourfold regardless. The
+pattern is learned rather than immediately sensory: absent in naive animals, appearing only after
+experience of the layout, and largely surviving darkness ($21/28$ cells in the first dark trial). A
+directional signal \emph{approximately} invariant under a symmetry of the environment exists in
+mammalian cortex, and every claim built on it inherits the word approximately.
+\citet{lachance2024} produce the same signal more directly, by changing the symmetry and holding the
+cells fixed: duplicating a cue card so two identical cards face each other across a square makes
+postrhinal head-direction cells fire in two opposite directions ($n = 34$, $W = 1$,
+$p = 2\times10^{-10}$) and retrosplenial ones likewise ($n = 37$, $W = 111$, $p = 1\times10^{-4}$),
+while head-direction cells in medial entorhinal cortex and parasubiculum show no detectable increase ($n = 30$, $W = 207$, $p = 0.62$, a
+failure to reject, on a test with no reported power, which we treat as such). The second peak is
+reliably weaker than the original ($p = 4\times10^{-5}$ postrhinal, $p = 7\times10^{-11}$
+retrosplenial), so this cortical signal is approximately, not exactly, invariant.
+
+The same literature supplies the strongest objection to our account. The signal that rotation leaves
+unchanged does not replace the ordinary head-direction signal; the two coexist. Classic unidirectional
+head-direction cells are recorded in the same retrosplenial tissue, electrophysiologically distinct
+(peak-to-trough $163\,\mu$s against $402\,\mu$s), and their tuning does not take on the symmetry of the
+layout. \citet{zhang2022} draw the consequence themselves: ``the
+preservation of a global HD signal also allows for the possibility of disambiguation.'' If a signal that
+distinguishes rotated positions survives, the map could read it, and aliasing need never occur. The
+answer lies in what the argument claims. It does not say that the head-direction system aliases the
+map. It says that a predictive code aliases the symmetries that the signal \emph{it reads} cannot
+distinguish. Two directional populations, one unchanged by the symmetry and one not, turn this into an
+empirical question: which one does the hippocampal map read? The lesion answers it. Destroying the
+head-direction system removes the population that distinguishes rotated positions; if the map had been
+reading the other population, the lesion would change nothing, and instead fields repeat
+\citep{harland2017}. (We flag that nobody has lesioned the
+head-direction system and recorded the multidirectional cells, so their survival through the lesion is an
+assumption of this argument, not a measurement.) Anatomy points the same way but must be stated
+narrowly. The multidirectional cells are overwhelmingly a \emph{dysgranular} population
+\citep[$76\%$;][]{zhang2022}, and the retrosplenial output characterised by anterograde tracing
+terminates in the retrohippocampal region (post-, pre- and parasubiculum and entorhinal cortex)
+rather than the subiculum that builds the place map \citep{shibata1994, vangroen1992}. What does
+\emph{not} follow is that dysgranular cortex fails to reach the hippocampus at all: \citet{li2025} report
+that its one projection to CA1 is \emph{GABAergic}, with no reciprocal excitatory route, and
+\citet{sugar2011} decline to read a missing tracing entry as a proven absence. The defensible claim is
+the narrow one, that there is no substantial direct \emph{excitatory} route from the cells carrying the
+invariant signal to the cells building the map, and even it is about Zhang's population only; postrhinal
+cortex,
+where \citeauthor{lachance2024}'s effect is strongest, \emph{does} project monosynaptically to the
+subiculum \citep{naber2001}, and there the evidence is the lesion, not the anatomy.
+
+This changes how the multidirectional cells of \citet{zhang2022} should be read, by us as by others.
+They are not the input whose reading aliases the map. They are a directional code whose own tuning has
+taken on the symmetry that its inputs cannot distinguish. Our networks separate the two cases in both
+directions. A symmetric tuning curve is \emph{not sufficient} to infer an aliased map: give a network
+the \textit{axis} signal in the
+$C_1$ arena, with no symmetry at all, and its units are already $93\%$ bidirectional while partners
+remain separated (accuracy $0.971$, orbit-held-out decoder); put the same signal in the $C_2$ arena and the
+tuning barely moves ($0.997$) while partners become aliased ($0.552$). Nor is it \emph{necessary}: the
+most completely aliased networks, \textit{const} in $C_4$, sit on the
+$1/4$ ceiling with \emph{flat} tuning ($m_1 = 0.011$, $m_2 = 0.009$), because a $C_4$-symmetric function
+of four headings is a constant. A fully aliased map can come with no directional tuning, and a
+map that separates every position with strongly bidirectional tuning. \emph{No multidirectional tuning
+curve in cortex licenses an inference about the hippocampal map}, and neither does its absence. This also
+removes the apparent paradox in
+\citet{lachance2024}, where the postrhinal head-direction signal becomes bidirectional while entorhinal
+grid maps a synapse away do not move: a symmetric signal upstream says nothing about a map that
+reads a different one. It is why the lesion, a fact about the map, carries the weight here.
+One mechanism we do \emph{not} reproduce and cannot rule out comes from \citet{alexander2020}, who propose that an egocentric boundary-vector cell, sampled by an animal that hugs
+walls, looks fourfold tuned in a square from directional occupancy alone, with no invariant
+head-direction signal. Our networks have boundary cells but not the sampling bias. Our agent samples
+headings near uniformly, and removing the occupancy correction moves tuning barely at all
+(\textit{const}/$C_1$ $0.230$ raw
+against $0.203$ corrected; \textit{axis}/$C_1$ $0.895$ against $0.929$), so their account is untested
+here rather than refuted; settling it needs a thigmotactic agent we have not built. Their mechanism,
+whatever it explains about \emph{tuning}, has no account of Harland's
+lesion, which is a fact about the \emph{map}.
+

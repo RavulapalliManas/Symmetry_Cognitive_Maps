@@ -1,0 +1,196 @@
+\section{Results}
+
+Figure~\ref{fig:overview} shows the elements used throughout: the predictive network, the three arenas,
+the animal result we set out to explain, and the quotient of an arena by its symmetry.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
+\caption{\textbf{Overview.} (\textbf{a}) The pipeline: an agent moves through a symmetric arena
+under actions drawn from a five-dimensional SpeedHD vector (Methods); a predictive RNN (pRNN)
+receives the current $7\times7\times3$ egocentric observation $o_t$ and predicts the observation
+$k$ steps ahead, $\hat{o}_{t+k}$. (\textbf{b}) The three arenas used throughout, named by their
+landmark symmetry group: $C_1$ (four distinct landmarks, no symmetry), $C_2$ (one landmark pair
+repeated under $180^\circ$ rotation), and $C_4$ (one landmark repeated four times under $90^\circ$
+rotation); dashed outline marks a fundamental domain. (\textbf{c}) The animal phenomenon this study
+explains: \citet{spiers2015} recorded a high degree of spatial repetition across four visually
+identical compartments in a row; \citet{grieves2016} showed that four such compartments arranged in parallel produce repeated place fields, while arranging them radially, so that a rotation rather
+than a translation relates them, produces remapping. (\textbf{d}) The central object of the
+Theorem: a group $G$ (here $C_4$) partitions the state space $X$ into orbits; the quotient map
+$\pi$ sends each orbit to a single point of $X/G$, discarding which physically distinct member of
+the orbit the agent occupies.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Identical rooms share one map under translation and separate under rotation}
+
+We begin with the layout in which repeated place fields were first studied. Two closed $6\times6$ rooms
+are joined by a corridor and carry identical interior landmarks, so the two rooms offer the same set of
+views: across all $144$ combinations of location and heading, the views coincide exactly. In one
+arrangement the second room is a translated copy of the first, and the head-direction signal reads the
+same at corresponding places in both. In the other the second room is rotated by a half-turn, and the
+signal reads differently. We trained eight networks with the full head-direction signal on each
+arrangement, decoded which room the agent occupied, and measured whether single units repeated their
+firing fields across the rooms (Fig.~\ref{fig:function}c).
+
+The two arrangements gave opposite maps. Under translation, fields repeated almost exactly (repetition
+score $0.997$, the median correlation of a unit's firing map between the two rooms; Methods). Under
+rotation they did not (repetition $-0.080$), and the room decoded perfectly ($0.998$). Position within a
+room decoded well in both arrangements ($R^2 = 0.95$ and $0.79$), so both sets of networks represented
+space. Every translation network differed from every rotation network on all four measures
+(Mann--Whitney $p = 1.6\times10^{-4}$, the smallest value possible with $8$ networks against $8$).
+\citet{grieves2016} report this contrast in CA1. It is also visible without a decoder: in an Isomap
+embedding of the population state, room B lies almost on top of room A under translation and an order
+of magnitude farther from it under rotation (Supplementary Information, Fig.~S12).
+
+Under translation the room is almost undecodable. A nearest-neighbour classifier tested on positions it
+had already seen reads $0.515$ against a chance of $0.5$. This small excess is reliable ($p = 0.008$,
+Wilcoxon, $n = 8$), but it reflects the path and not the room: the classifier is trained and tested on
+states from the same paths, and a path stays in one room for long stretches. In a replicate set of
+networks, a decoder tested only on paths it never saw reads $0.497$ ($n = 8$; Methods). One trace of the
+room does survive. In the first three steps after the agent enters a room, the room decodes at $0.645$
+on held-out paths, with local position balanced between the rooms. Over the next seven steps it decodes
+at $0.506$, against $0.462$ for a code with no memory analysed in the same way (Methods). Away from the
+entrance, the two rooms share one map.
+
+The same holds at the room count of the rodent experiment. Four identical rooms in a row, each a
+translation of the last, open onto a shared corridor, with every view identical across rooms at matched
+position and heading (zero pixel mismatch; Methods). Networks trained on this maze ($n = 8$) repeat
+their fields across the four rooms (repetition $0.994$) and keep position within a room ($R^2 = 0.96$;
+Fig.~\ref{fig:brain}a), in line with the ``high degree of spatial repetition'' that
+\citet{spiers2015} observed. A generalising decoder recovers the room at $0.262$ and a
+nearest-neighbour classifier at $0.268$, against a chance of $0.25$. Both exceed chance ($p = 0.008$ for
+both, Wilcoxon, $n = 8$), and neither excess is room information. A replicate set of networks ($n = 8$)
+reproduces the two values ($0.260$ and $0.264$), and a code with no memory and no room information,
+analysed on the same states, reads $0.247$ and $0.261$. With whole paths held out, the room decodes at
+$0.238$, between that code ($0.228$) and a code that carries only the identity of each path ($0.244$);
+holding out paths moves this analysis below chance even without room information (Methods). As with two
+rooms, the exception is the first steps after entry, where the room decodes above the memoryless code in
+every network ($0.273$ against $0.236$). Room identity is decoded only from states inside the rooms; the
+corridor is excluded for the reason given in Limitations.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_brain.pdf}
+\caption{\textbf{The predictive network reproduces place-field repetition.} (\textbf{a}) The
+four-room maze of \citet{spiers2015}, model ($n=8$): four translation-related identical rooms share
+one map. The room decodes at $0.262$ by a generalising decoder and $0.268$ by a
+nearest-neighbour classifier at cells it has already seen, against a chance of $0.25$ (dashed; $p = 0.008$
+for decoders that do not hold out whole paths; Results). Fields repeat across the rooms
+(repetition $0.99$) and within-room position stays intact ($R^2=0.96$). (\textbf{b}) A predictive
+network trained on a city-block maze shows the directional-repetition signature, predicted before
+any comparison to animal data: the directional index of a field ($i$) against that of its
+same-orientation partner ($j$) is positively correlated ($r=0.62$; scatter subsampled for display,
+statistic from all pairs). Line, least-squares fit. An exploratory, non-diagnostic reanalysis of
+real CA1 data testing the same prediction is in the Supplementary Information (Fig.~S10).}
+\label{fig:brain}
+\end{figure}
+
+\subsection{Why symmetric places must share a state}
+
+The result under translation needs no trained network to explain it. A path through one room and the
+corresponding path through the other produce, step for step, the same views and the same movement
+signals. A network is a fixed function of its inputs. Fed identical inputs from the same initial state,
+it reaches identical states, and no reading of those states can recover which room the agent was in. The
+statement below makes this precise for an arena whose whole layout is symmetric. Call the set of
+positions that a group $G$ of symmetries maps onto one another an \emph{orbit}, and each of them a
+\emph{partner} of the others.
+
+\noindent\textbf{Theorem} (aliasing of symmetric positions)\textbf{.} \emph{Let a finite group $G$ act
+freely on the arena's positions $X$, with a $G$-invariant start distribution, a $G$-equivariant
+observation likelihood $p(o \mid x)$, and a policy measurable with respect to the agent's belief. If
+the head-direction signal $\phi$ is $G$-invariant, $\phi(h + g) = \phi(h)$ for every $g \in G$, then the
+posterior over position given any history of observations and encoded actions is $G$-invariant, and
+any decoder of the orbit element has accuracy at most $1/|G|$.}
+
+\noindent\emph{Proof.} The action of $g \in G$ on trajectories, $\gamma \mapsto g\cdot\gamma$, is a
+measure-preserving bijection: it fixes the invariant start distribution and the equivariant
+transition and policy, and it leaves the sequence of observations and encoded actions unchanged,
+because $G$-related positions are observationally identical and $\phi$ is $G$-invariant. Histories
+ending at $x$ and at $g\cdot x$ therefore induce the same input sequence, so the network map, a
+fixed function of that sequence, assigns them the same state, and the position posterior is constant
+on each $G$-orbit. No function of the state separates positions in one orbit, so a decoder that must
+choose among the $|G|$ positions of an orbit is bounded by $1/|G|$. The argument is the belief invariance of group-invariant partially observable processes \citep[][Lemma~1]{nguyen2023equivariant}, specialised to a group under which every input is unchanged.
+
+Three remarks fix the scope of the statement. First, its hypothesis on the policy holds in every
+experiment here. Trajectories come from a random walk with fixed action probabilities (forward $0.60$,
+turn left $0.15$, turn right $0.15$, stop $0.10$; Methods), the same at every position and heading. The
+hypothesis would fail for a policy that used information the agent's belief does not hold, for example
+one that explored one room more thoroughly than its image, which would write room identity into the
+action stream. The arena side is even, so no rotation fixes a cell and every orbit has exactly $|G|$
+positions. Second, the statement does not depend on the format of the views, on the size of the network,
+or on noise that leaves the symmetry of the inputs intact, because it concerns only what the input
+stream can distinguish. A higher-resolution view of a symmetric arena is still symmetric, and a larger
+network computes a function of the same inputs. Third, the statement is an upper bound and not a
+prediction. It forbids a decoder from exceeding $1/|G|$ on aliased positions, and it leaves open whether
+a network separates the positions that its inputs do distinguish. That question is empirical, and most
+of what follows addresses it.
+
+The argument also says how to measure aliasing. If a position $x$ and its partner $R^2x$ under the
+half-turn $R^2$ share a state, no decoder can tell which of the two the agent occupies. We therefore
+train a linear decoder to make exactly this choice, holding out whole trajectories and whole orbits
+from its training, so that it must generalise to positions and paths it has never seen (Methods). We
+call its accuracy the \emph{disambiguation accuracy}; no standard name exists for this readout. Chance
+is $0.5$ for the half-turn and $0.25$ for the four positions of a quarter-turn orbit. Single-cell
+measures of symmetry cannot replace it, for reasons given in Section~\ref{sec:fingerprints}.
+
+\subsection{Two one-bit signals that differ only under a half-turn}
+
+Two hypotheses make different predictions. If what separates symmetric positions is the amount of
+heading information, any impoverished head-direction signal should weaken the separation. If it is how
+the signal transforms, only a signal that reads the same at a position and at its partner should alias
+them, and a signal with the same information that reads differently should not. A pair of signals
+matched in everything except this property tells the hypotheses apart.
+
+Each network receives a $7\times7\times3$ egocentric view and a five-dimensional movement vector,
+$[\,\text{speed},\ \mathrm{onehot}(h)\,]$ with $h \in \{\text{E},\text{S},\text{W},\text{N}\}$. We
+replace the heading block by $M\,\mathrm{onehot}(h)$ for a fixed $4\times4$ matrix $M$, which keeps its
+dimension and its column sums (Table~\ref{tab:encodings}, Fig.~\ref{fig:setup}a). \textit{full} keeps
+all four headings (two bits) and \textit{const} discards them (zero bits). \textit{axis} and
+\textit{parity} each reduce the heading to one bit, with the same entropy and the same activation
+statistics. \textit{axis} groups $\{E,W\}$ against $\{N,S\}$, so the half-turn $R^2$ leaves it
+unchanged. \textit{parity} groups $\{E,S\}$ against $\{W,N\}$, so the half-turn reverses it. Nothing
+else distinguishes the two.
+
+\begin{table}[t]
+\centering
+\caption{The four head-direction signals. \textit{axis} and \textit{parity} are matched at
+one bit and differ only in whether a half-turn leaves them unchanged.}
+\label{tab:encodings}
+\begin{tabular}{lccc}
+\toprule
+signal & bits & $C_2$-invariant & $C_4$-invariant \\
+\midrule
+\textit{full} (E,S,W,N)            & 2.0 & no  & no  \\
+\textit{parity} (\{E,S\} vs \{W,N\}) & 1.0 & no  & no  \\
+\textit{axis} (\{E,W\} vs \{N,S\})   & 1.0 & \textbf{yes} & no \\
+\textit{const}                     & 0.0 & yes & \textbf{yes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_setup.pdf}
+\caption{\textbf{Design and rate maps.} (\textbf{a}) The four head-direction signals, as
+$4\times4$ transforms of the one-hot heading block $\{$E,S,W,N$\}$; grey level is the matrix
+weight. \textit{full} is the identity (two bits); \textit{parity} and \textit{axis} reduce the
+heading to one bit with different partitions; \textit{const} discards it. \textit{axis} and
+\textit{const} are invariant under the $180^\circ$ rotation and alias the $C_2$ arena;
+\textit{const} is the only signal invariant under the full $C_4$ group. \textit{axis} and
+\textit{parity} carry identical entropy (one bit) and differ only in invariance. (\textbf{b}) Mean
+firing-rate maps (smoothed, peak-normalised) of example units. Fields are single and sharp when
+the code separates partners, and repeat at the symmetry-related locations otherwise, once under $C_2$
+(\textit{axis}) and four times under $C_4$ (\textit{const}). Units are representative;
+the complete unselected set for each condition is given in the Supplementary Information.}
+\label{fig:setup}
+\end{figure}
+
+Trained on prediction alone, the networks develop units with localised firing fields, as
+\citet{levenstein2024} reported for this objective (Fig.~\ref{fig:setup}b). In the $C_1$ arena under
+\textit{full}, about $480$ of the $500$ units carry a place field (a median of about two fields per
+unit). The effect of symmetry shows in the rate maps before any decoding. When the arena is symmetric
+and the head-direction signal is unchanged by that symmetry, fields repeat: a unit in the $C_2$ arena
+under \textit{axis} fires at a location and at its half-turn partner, and a unit in the $C_4$ arena
+under \textit{const} fires at all four positions of an orbit.
+

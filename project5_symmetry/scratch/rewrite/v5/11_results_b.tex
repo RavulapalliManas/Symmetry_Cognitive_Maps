@@ -1,0 +1,258 @@
+\subsection{The same bit of heading gives opposite maps}
+
+Disambiguation accuracy follows how each signal transforms, and not how much it tells
+(Table~\ref{tab:phase}, Fig.~\ref{fig:dissoc}). Under \textit{full} and \textit{parity} it is high in
+every arena. Under \textit{axis} and \textit{const} it falls to chance in the arenas whose symmetry
+leaves those signals unchanged.
+
+\begin{table}[t]
+\centering
+\caption{Disambiguation accuracy for the half-turn (chance $=0.500$), with whole trajectories and whole
+orbits held out of the decoder's training (Methods). $n=10$ networks per cell for s1 and s2, $n=8$ for s4.}
+\label{tab:phase}
+\begin{tabular}{lcccc}
+\toprule
+arena & \textit{full} & \textit{parity} & \textit{axis} & \textit{const} \\
+\midrule
+s1 ($C_1$, no symmetry) & 0.967 & 0.963 & 0.964 & 0.960 \\
+s2 ($C_2$)              & 0.967 & 0.952 & \textbf{0.501} & \textbf{0.502} \\
+s4 ($C_4$)              & 0.970 & 0.917 & \textbf{0.505} & \textbf{0.506} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_dissociation.pdf}
+\caption{\textbf{How the signal transforms, not how much it tells, decides whether partners are
+separated.} (\textbf{a}) Disambiguation accuracy for every trained network (one dot per network;
+horizontal bar, group mean), by head-direction signal and arena; chance $0.5$ (dashed). \textit{full}
+and \textit{parity} stay high in every arena, whereas the invariant signals \textit{axis} and
+\textit{const} fall to chance in the symmetric arenas. (\textbf{b}) The matched contrast: \textit{axis}
+and \textit{parity} carry one bit each and are indistinguishable in the $C_1$ arena (both
+$\approx0.96$) but separate completely in $C_2$ (\textit{parity} $0.952$, \textit{axis} $0.501$;
+every \textit{parity} network scores above every \textit{axis} network, Mann--Whitney
+$p = 1.1\times10^{-5}$). Data of Table~\ref{tab:phase}.}
+\label{fig:dissoc}
+\end{figure}
+
+The matched pair carries the argument. In the $C_2$ arena, \textit{axis} and \textit{parity} supply one
+bit each about the current heading, yet their accuracies differ by $0.451$ ($0.501$ against $0.952$).
+The \textit{parity} bit differs between a position and its partner, so it says which of the two the agent
+is at. The \textit{axis} bit is the same at both and says nothing about it. Every \textit{parity} network
+scores above every \textit{axis} network (Mann--Whitney $U=0$, $p = 1.1\times10^{-5}$, the smallest value
+possible with $10$ networks against $10$; $p = 3.2\times10^{-5}$ after Bonferroni correction across the
+three arenas). In the $C_1$ arena, which has no symmetry, the two signals are indistinguishable
+($\Delta = -0.001$, $p = 0.39$). So \textit{axis} does not impair spatial coding in general. It removes
+the distinction between partners in the arena whose symmetry leaves it unchanged, and only there.
+
+Two checks support this reading. The chance-level accuracy is not a limitation of the linear decoder: a
+$k$-nearest-neighbour decoder and a multi-layer perceptron also sit at chance for \textit{axis} and
+\textit{const}, and recover the partner for \textit{full} and \textit{parity} (Supplementary
+Information). And the result does not depend on a square arena. In an annulus with a
+half-turn-symmetric landmark layout, accuracy is $0.935$ under \textit{parity} and $0.492$ under
+\textit{axis}, with $0.983$ under \textit{full} and $0.494$ under \textit{const} ($n = 6$ networks each;
+\textit{parity} against \textit{axis}, $p = 0.0022$; Methods).
+
+\subsection{Each signal aliases exactly the symmetries that leave it unchanged}
+
+The theorem predicts more than chance-level decoding. If a code aliases every orbit of a group $G$, a
+decoder that must choose among the $|G|$ positions of an orbit is right with probability $1/|G|$ at
+most, a number with no free parameter. The $C_4$ arena tests this for two groups at once
+(Table~\ref{tab:c4}, Fig.~\ref{fig:ceiling}). \textit{const} is unchanged by every rotation, and its
+four-way accuracy sits on $1/4$ ($0.248$ against $0.250$; one-sample $t(7) = -1.36$, $p = 0.22$,
+$n = 8$). \textit{axis} is unchanged by the half-turn but not by the quarter-turn. It can tell the two
+half-turn pairs within an orbit apart and no more, and its four-way accuracy lies just under $1/2$
+($0.472$). \textit{full} and \textit{parity} stay high.
+
+\begin{table}[t]
+\centering
+\caption{Four-way disambiguation accuracy in the s4 arena (chance $= 0.250$), with whole trajectories and
+whole orbits held out of the decoder's training (Methods); $n = 8$ networks per signal.}
+\label{tab:c4}
+\begin{tabular}{lccc}
+\toprule
+signal & invariance & measured & predicted ceiling \\
+\midrule
+\textit{full}   & none          & 0.945 & --- \\
+\textit{parity} & none          & 0.855 & --- \\
+\textit{axis}   & $C_2$ only    & \textbf{0.472} & 0.500 \\
+\textit{const}  & $C_2$ and $C_4$ & \textbf{0.248} & 0.250 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_ceiling.pdf}
+\caption{\textbf{The $C_4$ arena reproduces the ceilings set by each group.} Four-way disambiguation
+accuracy in the $C_4$ arena (one dot per network; bar, mean; chance $0.25$). A code that aliases every
+orbit of $G$ can name the coset but not the orbit element, so a $|G|$-way decoder is bounded by $1/|G|$.
+\textit{const}, invariant under the full $C_4$ group, falls to the $1/4$ ceiling (dotted); the
+$C_2$-invariant \textit{axis} falls to the $1/2$ ceiling; \textit{full} and \textit{parity}, not
+invariant, stay high. Ceilings are the group-theoretic predictions, not fits. Trajectories and orbits held out of the
+decoder's training (Methods); $n = 8$ networks per signal.}
+\label{fig:ceiling}
+\end{figure}
+
+The \textit{const} code in the $C_4$ arena also shows why the group matters when a code is read out.
+Decoded against the half-turn alone it looks as if it carried no spatial information, yet position
+within a quarter of the arena is decodable from it ($R^2 = +0.646$, minimum $+0.535$ across the four
+\textit{const} networks of the original sweep), and its four-way accuracy sits on the $C_4$ floor
+($0.248$ in the replicate sweep, Table~\ref{tab:c4}). A code aliased by a larger group than the readout
+assumes is easily mistaken for a code that has stopped representing space.
+
+Under \textit{axis} and \textit{const}, the aliasing of half-turn partners is exact. A trajectory and its
+half-turn image present identical views and identical encoded movement signals, so from the same
+initial state the network passes through identical states, whatever its weights. The trained networks
+confirm it: the largest difference between the states of mirrored trajectories is $0.000$ in every
+network ($n = 10$ per signal in the $C_2$ arena, $n = 8$ in the $C_4$ arena; Methods). The decoder
+agrees. In the $C_2$ arena it reads $0.501$ under \textit{axis} ($t(9) = 0.39$, $p = 0.70$, $n = 10$)
+and $0.502$ under \textit{const} ($t(9) = 1.26$, $p = 0.24$). Decoded values scatter slightly around
+chance even when the states are identical. In the $C_4$ arena the half-turn accuracy reads $0.505$ under
+\textit{axis} and $0.506$ under \textit{const} (Table~\ref{tab:phase}), above $0.5$ by a one-sample test
+($p = 0.047$ and $0.035$, $n = 8$) that does not account for the sample of trajectories shared by all
+networks; on codes whose mirrored states are identical, the decoder reads between $0.477$ and $0.507$,
+depending on that sample (Methods). A measure that needs no decoder gives the same picture. The share of
+the code's variance across positions that differs between half-turn partners is $0.0001$ under
+\textit{axis} and $0.0002$ under \textit{const} in the $C_2$ arena, against $0.384$ under \textit{full}
+and $0.255$ under \textit{parity} ($n = 10$ each; Fig.~\ref{fig:spectrum}a; Methods).
+
+Where the inputs do distinguish partners, how well can a code separate them? Call two states $(x,h)$
+and $(x',h')$ \emph{input-equivalent} if they produce the same $7\times7$ view and the same encoded
+heading. A code is a function of its inputs, so no decoder can separate input-equivalent states, and
+disambiguation accuracy is bounded above by
+
+\begin{equation}
+\mathrm{acc}_{\max} \;=\; \tfrac12 + \tfrac12 \, \Pr_{(x,h)}\!\big[\,(x,h) \not\sim (R^2x,\, h+2)\,\big],
+\label{eq:bound}
+\end{equation}
+
+one half plus half the fraction of partner pairs that the inputs distinguish. The right-hand side is
+computed from the arenas alone, by enumerating all $324\times4$ states and comparing their views, with no
+training. The trained networks come close to it: the mean absolute difference across the twelve
+combinations of arena and signal is $0.024$, and no combination falls more than $0.083$ below the bound
+(Table~\ref{tab:bound}). The bound also accounts for a value that might look like a shortfall. In the
+$C_1$ arena \textit{axis} reaches $0.964$ and not $1.000$, because $6.6\%$ of states there happen to
+produce the same inputs as their half-turn partner, which puts the bound at $0.967$. \textit{axis} and
+\textit{const} ($0.960$) sit just under it.
+
+\begin{table}[t]
+\centering
+\caption{The bound of Eq.~\ref{eq:bound}, computed from the arenas with no free parameters,
+against the trained networks. The mean absolute difference across the twelve cells is $0.024$. Measured
+values are those of Table~\ref{tab:phase}. (We report the bound as a
+bound, not a fit: the predicted values are near-degenerate, clustered at $1.0$ and at the
+chance floors, so a correlation coefficient across cells would merely register that
+separation.)}
+\label{tab:bound}
+\begin{tabular}{llccc}
+\toprule
+arena & signal & distinguishable & predicted & measured \\
+\midrule
+s1 & \textit{full} / \textit{parity} & 1.000 & 1.000 & 0.967 / 0.963 \\
+s1 & \textit{axis} / \textit{const}  & 0.934 & 0.967 & 0.964 / 0.960 \\
+s2 & \textit{full} / \textit{parity} & 1.000 & 1.000 & 0.967 / 0.952 \\
+s2 & \textit{axis} / \textit{const}  & 0.000 & 0.500 & 0.501 / 0.502 \\
+s4 & \textit{full} / \textit{parity} & 1.000 & 1.000 & 0.970 / 0.917 \\
+s4 & \textit{axis} / \textit{const}  & 0.000 & 0.500 & 0.505 / 0.506 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An aliased code is an accurate map of one domain}
+
+Chance-level decoding is a negative result, and a code that had merely degraded would produce it too.
+The aliasing argument predicts something more specific: the code should remain an accurate map, of a
+smaller space. A half-turn divides the arena into two \emph{fundamental domains}, regions that the
+symmetry maps onto each other. An aliased code should say where the agent is within a domain and
+nothing about which domain it is in. The space it maps is the quotient $X/G$: the set of positions $X$
+with each orbit of the group $G$ merged into one point.
+
+The aliased networks do keep position within a domain. For $104$ of the $112$ networks,
+$\max(R^2_{\text{raw}}, R^2_{\text{domain}}) \ge 0.81$, where the two values are the accuracies of
+linear decoders for position in the arena and for position within a domain (Fig.~\ref{fig:manifold}).
+The eight exceptions are \textit{const} in the $C_4$ arena, which fails both half-turn readouts
+($R^2_{\text{raw}} = -0.069$, $R^2_{\text{domain}} = -0.589$) because it is aliased by the whole $C_4$
+group, as described above. Across networks and signals, position within a domain and disambiguation
+accuracy vary independently (Supplementary Information, Fig.~S11).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_manifold.pdf}
+\caption{\textbf{Aliasing in the geometry of the code.} (\textbf{a}) The distance between
+a cell's population state and that of its $180^\circ$ image, in units of the distance to an
+adjacent cell. One dot per network, $n=10$ per condition; bar, mean; whiskers, $95\%$ bootstrap
+interval. Below one, partners sit closer together than spatial neighbours do. Only \textit{axis} in the
+$C_2$ arena is below one ($0.457 \pm 0.004$); the same
+signal with no symmetry in the arena is not (\textit{axis}/$C_1$, $1.872$), nor is
+\textit{parity}/$C_2$ ($2.083$), nor \textit{full}/$C_2$ ($2.675$). The ratio is computed in the
+full hidden space, so it is not an artefact of the projection used to plot it: the aliased case
+reads below one and every other case above one under nonlinear embeddings
+(Isomap, t-SNE) as well as PCA. (\textbf{b}, \textbf{c}) Position-conditioned population manifold
+of the most and the least aliased condition (one point per arena cell, PCA to three dimensions,
+coloured by fundamental domain), illustrative; the ratio in (a) is the quantitative claim. The
+two domains superimpose under \textit{axis}/$C_2$ and occupy separate regions under
+\textit{full}/$C_2$. We reduce with PCA because the claim is metric, that two positions coincide,
+and unlike neighbour-graph embeddings PCA preserves distances rather than reshaping them.}
+\label{fig:manifold}
+\end{figure}
+
+A direct test compares distances. For each network we averaged the population state at every arena cell
+and computed the geodesic distances between those states. We then asked which metric these distances
+reproduce better: the arena's own metric $d_X$, or the quotient metric
+$d_{X/G}(x,y) = \min_{g \in G} \lVert x - g\!\cdot\!y \rVert$, in which a position and its partner are
+at distance zero. Fit is Kruskal stress at the best scale, since the units of neural distance are
+arbitrary (Methods).
+
+In the $C_2$ arena, the \textit{axis} code fits the quotient metric at stress $0.190$ and the arena
+metric at $0.468$. The \textit{full} code shows the reverse: $0.097$ for the arena and $0.485$ for the
+quotient (Fig.~\ref{fig:isometry}a). One artefact had to be excluded. Because $d_{X/G} \le d_X$ for
+every pair, any group shortens long distances, so a code whose neural distances merely saturate at long
+range would favour a quotient metric for a reason unrelated to symmetry. We therefore built a sham
+group of the same order, a translation by half the arena, which shortens distances as the half-turn
+does but is a symmetry of no arena here. The \textit{axis} code prefers the true symmetry over the sham
+by $0.343$ (Fig.~\ref{fig:isometry}b), and the codes that separate partners prefer neither. The same
+conclusion holds without any metric. The cosine between the population state at a position and at its
+partner is $0.990$ under \textit{axis} and $0.741$ under \textit{parity} in the $C_2$ arena
+(Mann--Whitney $U = 100$, $p = 1.1\times10^{-5}$; Fig.~\ref{fig:isometry}c). In a nonlinear Isomap
+embedding, a position and its partner lie at $0.17$--$0.18$ of the distance between a random pair under
+\textit{axis}, against $0.85$--$0.89$ under \textit{full} (Supplementary Information, Fig.~S8).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_isometry.pdf}
+\caption{\textbf{The aliased code is a map of the quotient.} One dot per network ($n=10$ per
+condition, $8$ for $C_4$); stress is Kruskal stress-1 at optimal scale, lower is a better fit.
+(\textbf{a}) Fit to the arena metric $d_X$ against fit to the quotient metric $d_{X/C_2}$, with the
+line of equal fit. \textit{full} and \textit{parity} lie above it, so they are better described as
+maps of $X$; \textit{axis} lies below it, so it is better described as a map of $X/C_2$. Dotted
+line, the stress returned when the code's spatial content is destroyed by shuffling, a reachable
+ceiling. (\textbf{b}) The control for the compression artefact: $d_{X/G} \le d_X$ pointwise, so any
+group shrinks long distances. A sham order-2 group (translation by half the arena) compresses
+identically but is not a symmetry, and the aliased code prefers the true $C_2$ over it by $0.343$.
+(\textbf{c}) The same claim without any metric: the cosine between the population state at $x$ and
+at its $180^\circ$ image. Under \textit{axis} in the $C_2$ arena it is $0.990$, so the orbit is one
+point; under \textit{parity}, which carries the same one bit, it is $0.741$.}
+\label{fig:isometry}
+\end{figure}
+
+Across all networks, the head-direction signal decides which space the code maps, with one systematic
+exception. Taking for each network whichever of $d_X$, $d_{X/C_2}$ and $d_{X/C_4}$ fits its geometry
+best, $103$ of $112$ networks are assigned by their signal alone: \textit{full} and \textit{parity} map
+$X$, \textit{axis} maps $X/C_2$, and \textit{const} maps $X/C_4$. Eight of the nine exceptions are one
+condition: every \textit{axis} network in the $C_4$ arena ($8/8$) is fitted better by $X/C_4$ than by
+the $X/C_2$ that its signal predicts. This disagrees with the decoder, which puts \textit{axis} networks
+in this arena at $0.472$, just under the half-turn ceiling (Table~\ref{tab:c4}). We trust the decoder
+here, because a larger group can always fit a compressed code better ($d_{X/G} \le d_X$ pointwise),
+which biases the stress comparison toward the larger group in exactly this nested case. We flag the
+disagreement and do not resolve it, and no claim in this paper rests on the geometry measure where it
+and the decoder differ.
+
+The geometry also separates the two conditions of the theorem, which the decoder cannot. In the $C_1$
+arena, which has no symmetry, \textit{axis} still draws half-turn partners together (it prefers
+$d_{X/C_2}$ over the sham by $0.145$, and the cosine between partner states is $0.811$), yet the
+partners remain decodable at $0.964$ (Table~\ref{tab:phase}). A head-direction signal that a rotation
+leaves unchanged pulls the states of rotated positions toward each other wherever it is used. Only when
+the views are symmetric as well do the states coincide.
+

@@ -675,3 +675,50 @@ SI sections L1, L5; Fig 3b; bioRxiv port last; stop the L40S when the queue is e
   against needs mean <= 0.905 (got 0.908) -> PARTIAL. Paired vs next-step GRU (same seeds): +0.038, 4/5, exact
   Wilcoxon p=0.19. Init weights identical to L1 GRU (20/20 hash). L40S STOPPED 06:06 UTC (all checkpoints on
   cpu-angad: L1b 20+20, L6b 72, c4r 8).
+
+## 2026-10-04 day: v5 rewrite (user: decide the five items, add the learning physics, rewrite the whole paper)
+
+Decisions taken (user delegated them):
+- Terms (CONTRACT_v3.md): aliasing/aliased, partner, fundamental domain/domain, disambiguation accuracy,
+  head-direction signal. "fold", "lift", "orbit-phase", "compass", "copy", "encoding" are out of the paper.
+- Title: "A learned spatial map separates symmetric places by how the head-direction signal transforms, not by how
+  much it tells".
+- Placement: learnability + learning physics in Results with fig_learnable and fig_spectrum; lesion moved from
+  Discussion to Results; other architectures = one Results paragraph + SI; replay = one Results paragraph + SI;
+  field size -> SI; navigation = Results paragraph + SI section.
+- Checkpoint commit ab79504d (local, no AI attribution, not pushed).
+
+Artifacts:
+- Section files scratch/rewrite/v5/*.tex -> assembled into Report/elife/main_best.tex (1,930 lines; XeLaTeX, 44 pages,
+  0 undefined). Snapshot of the old file: scratch/rewrite/main_best_pre_v5.tex.
+- SI: scratch/rewrite/apply_si_v5.py rewrites Report/elife/supplementary.tex from supplementary_pre_v5.tex
+  (71 asserted edits + cue edits + new sections; pdfLaTeX, 27 pages, 0 undefined; natbib reference list added).
+- Edit scripts: apply_cite_fixes_v5.py (28 edits), apply_review_fixes_v5.py, check_numbers_v5.py,
+  check_si_main_refs.py. Number scripts: analysis/learning_physics_stats.py, analysis/si_navigation_tables.py,
+  analysis/replay_coverage_stats.py (extended), analysis/replay_ridge_replicate.py (from the claim review).
+- Reports: CITATION_CHECK_intro.md, CLAIM_REVIEW_replay_spiers.md; cold reads and number audit of v5 pending.
+
+CLAIM CHANGES in v5 (each traced to a recomputation):
+1. Replay. Withdrawn: "extent follows the amount of heading information" and "the fold sets the content of replay".
+   Kept: replay is extensive only under full (0.836 vs 0.248 / 0.300 / 0.189, n=10 each); aliasing does not reduce
+   it (classifier: axis > parity p=7.6e-5; ridge on replicates: p=0.58). New in SI: domain confidence equals its
+   waking baseline in aliased codes (0.131/0.095 offline vs 0.106/0.103 awake); declared P1 failed (axis 10/10, const
+   5/10), P3 failed (parity 9/10); below the 0.25 guard: parity 6/10, const 10/10; the k=5 ridge difference
+   (p=0.041, n=6) does not replicate (p=0.58, n=10); coverage is not flat in k (full 0.69 -> 0.92, p=0.0022).
+2. Spiers rate remapping. Table verdict "partly, input-driven" -> "not reproduced". 2 x 2 completed: trained 0 /
+   test 0 = 0.504; trained 0 / test cue = 0.537; trained cue / test 0 = 0.504; trained cue / test cue = 0.538.
+   Trained and test cue confounded in the sweep (r = 0.976). Trained minus pass-through +0.002 (CI -0.014, +0.017).
+   Matched rate asymmetry: synthetic weak rate code 0.0295 vs aliased 0.0109; networks 0.0074 / 0.0088. Spiers numbers
+   added from the source (13 of 68 vs 3 by chance; "mild in degree").
+3. Navigation, NEW DISCLOSURE: the declared paired-goal prediction for full networks FAILED. (goal, goal) in 0.319 (C2)
+   and 0.457 (C4) of trials vs 0.80 declared; second leg ends at the half-turn image of goal 2 in 0.414 / 0.271 (far
+   design). Cause not tested. In main text (one sentence) and SI section "Navigation in closed loop". Also in SI: P3
+   failed (untrained 0.498 vs memoryless 0.07), P2 failed for const in C2. The ground-truth numbers were cited to the
+   wrong file; now blind_navigation_groundtruth.csv.
+4. Citations: 28 edits (Grieves attribution, Harland t-tests and lesion extent, Jeffery quotes, Jacob, Calton cylinder,
+   LaChance MEC/PaS and the removed "future work" claim, givan2003, li2006, stachenfeld2017, bib records).
+5. SI isomap section: "folding requires a predictive objective" corrected to "the network uses the head-direction
+   signal to separate rotated rooms only under a predictive objective" (at k=0 the two arrangements do not differ).
+6. SI fundamental-domain test is one-sided (p = 0.004 = 1/252); now labelled so.
+
+Open after this entry: fold in the two cold reads and the number audit; bioRxiv port; commit.

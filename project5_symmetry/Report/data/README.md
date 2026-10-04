@@ -344,3 +344,44 @@ come from the analysis scripts named; the scripts read these same rows.
   weakbreak/d0p00 --eval-tint 2/255). block_logit 0.537, path_logit 0.720; compare the networks trained at 2/255 and
   tested at 2/255 (context_arms.csv, j6_control t2: 0.538, 0.732; MW p=0.44, 0.067). The cue-graded signal is
   input-driven.
+- `kernel_spectra.csv`, `kernel_learning_curves_s2.csv`, `kernel_invariance_gain.csv`, `td_value_curves.csv`,
+  `annulus_phase.csv`, `gru_five_step.csv`, `blind_navigation.csv`, `blind_navigation_pair.csv` -- exported by
+  analysis/learning_physics_stats.py (2026-10-04) from ~/symm/results on cpu-angad; the script prints every number
+  of the Results sections "What an aliased map lets a downstream learner learn" and "The spectrum of the code
+  predicts how fast a readout learns" (output kept in scratch/rewrite/learning_physics_numbers.txt).
+  - `kernel_spectra.csv` (228 rows): per network, share of centred variance that differs between positions of one
+    orbit (frac_nontriv_cen_xhalf, cross-half estimate), effective dimension, share of the goal's power in the top
+    modes. s2, trained, n=10: full 0.384, parity 0.255, axis 0.0001, const 0.0002.
+  - `kernel_learning_curves_s2.csv` (720 rows): ridge-readout learning curves in the C2 arena, measured (E_mean) and
+    from kernel theory (E_theory), by number of training positions P and target (invariant goal, goal in one domain).
+  - `kernel_invariance_gain.csv` (128 rows): factor by which averaging the kernel over a group lowers the number of
+    training positions needed (gain_meas_0.1 measured, gain_th_0.1 theory). s2/c2 full 1.70; s4/c4 full 2.18.
+  - `td_value_curves.csv` (1,504 rows): TD(0) value readout on frozen two-room codes by episode; leak = goal value
+    carried into room B (1 carried in full, 0 kept).
+  - `annulus_phase.csv` (24 rows): disambiguation accuracy (phase_block: paths and orbits held out) in the annulus
+    with a half-turn-symmetric layout, n=6 per signal: full 0.983, parity 0.935, axis 0.492, const 0.494.
+  - `gru_five_step.csv` (20 rows; L1b): GRU trained with the five-step rollout, seeds 20-24 per signal; phase_block,
+    leak_1 (value carried to the half-turn partner), max_hidden_diff (mirror identity). parity 0.908, 0/5 >= 0.93.
+  - `blind_navigation.csv` (80 rows), `blind_navigation_pair.csv` (160 rows): closed-loop navigation with the view
+    blanked on 5 of every 6 steps (analysis/u1b_blind_loop.py); share of trials ending at the goal (f_true), its
+    rotated images (f_90, f_180, f_270) or none; paired-goal outcome matrix J[e1][e2] and matched/offset2 shares.
+- `blind_navigation_groundtruth.csv` (10 rows), `blind_navigation_pair_groundtruth.csv` (20 rows) -- the same test on
+  hand-built codes (u1b_blind_loop.py --selftest): oracle 0.97, memoryless 0.07, random 0.025; aliased codes give
+  offset2 = 1.0 (far design), anchored codes matched >= 0.965. analysis/si_navigation_tables.py prints both SI tables
+  and every quoted number (output kept in scratch/rewrite/si_navigation_numbers.txt). Declared predictions:
+  scratch/rewrite/u1b_predictions.txt. Failed: P3 (untrained 0.498 vs memoryless 0.07), P2 for const in C2 (quarter-turn
+  images 0.245 of reached trials vs limit 0.10), and the paired prediction for full networks (both true goals reached
+  in 0.319 (C2) and 0.457 (C4) of trials vs 0.80).
+- `replay_within_domain.csv` (80 rows) -- per-network rows of the replicate replay analysis (analysis/
+  l2l3_replay_theta.py, variant hd; s2, n=10 per signal): source off (offline rollout) and wake_dec (decoded held-out
+  waking paths); wc_cov (within-domain coverage), copy_conf (domain confidence, max 0.5), switch (domain switches per
+  step). Statistics: analysis/replay_coverage_stats.py --export. Offline/waking coverage 0.836, 0.248, 0.300, 0.189;
+  confidence offline vs waking: axis 0.131 vs 0.106, const 0.095 vs 0.103; below the declared 0.25 guard: parity 6/10,
+  const 10/10.
+- `replay_ridge_replicate.csv` (40 rows) -- analysis/replay_ridge_replicate.py (written by the claim-review agent on
+  2026-10-04, read and adopted): the run_replay.py ridge decoders on the replicate networks with decoded held-out
+  waking coverage as reference. Domain ratio (off_own_dom / wake_dec_dom) 1.07, 0.52, 0.54, 0.32; parity vs axis
+  p=0.58; held-out raw-coordinate R2 -0.12 for axis and const.
+- `cue_trained_tested_without.csv` (6 rows) -- j6 networks trained with the room-B tint at 2/255 (d1p71, seeds 20-25),
+  evaluated with no tint (l6_diagnostics.py, eval tint 0; run by the claim-review agent). block_logit 0.504, path_logit
+  0.504: with cue_passthrough.csv and context_arms.csv this completes the 2 x 2 of trained cue x test cue.

@@ -1,0 +1,14 @@
+written 2026-10-03 13:10:00 UTC by u1b_blind_loop.py --selftest, before any network job
+
+U1b declared predictions (written before any network was scored)
+P1  trained full networks clearly beat untrained ones: in each arena, mean f_true(trained full)
+    - mean f_true(untrained) >= 0.20, and min f_true(trained full) > max f_true(untrained).
+P2  axis and const still split their errors by their invariance group:
+    s2 axis, s2 const, s4 axis: f_true / (f_true + f_180) in [0.40, 0.60] and
+      f_90 + f_270 <= 0.10 x reached;
+    s4 const: every image share of reached in [0.15, 0.35].
+P3  untrained networks fall to the memoryless level: mean f_true(untrained) <= memoryless f_true
+    + 0.10 in the same arena (memoryless from u1b_groundtruth.csv).
+Paired test (far design): folded networks (axis, const) show the folding signature e2 == e1 + 2
+    in >= 0.80 of both-reached trials, not the anchoring signature e2 == e1; full networks give
+    (e1, e2) == (0, 0) in >= 0.80 of trials.

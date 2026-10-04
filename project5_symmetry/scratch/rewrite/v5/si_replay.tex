@@ -1,0 +1,83 @@
+\section{Offline replay: extensive only under the full heading, and not reduced by aliasing}
+\label{si:replay}
+
+A predictive network can be run offline, driven by its own predicted observation, to generate
+trajectories without moving through the arena \citep{levenstein2024}. In the main networks the
+sequenceness of the rollout (the rank correlation between principal-axis position and time, against
+time-shift and cell-shuffle nulls) reaches $0.53$ under \textit{full} (waking $0.56$; its own
+cell-shuffle floor $0.25$). The second readout is coverage: the number of distinct cells that an offline
+trajectory visits, relative to a waking path of equal length (main text, Fig.~\mainFigFunction b).
+
+Coverage measures extent and not structure. A shuffled rollout covers $1.57\times$ the reference waking
+path, more than any of our networks (the highest mean over networks is $1.30\times$), because a
+trajectory that teleports visits more of the arena than one that walks. Sequenceness is the readout
+that carries the claim of structured replay, and it is the one with a null that the networks clear. The
+reference in the main-text figure is one waking path, the same for every network, so those ratios are
+relative to that path and not to a mean over paths.
+
+\paragraph{Raw coordinates are not valid for an aliased code.} The main-text figure decodes position
+with a ridge readout of the raw arena coordinate. When $x$ and $R^2x$ share a state, the best linear
+estimate of position is their midpoint, the arena centre. On held-out waking paths the raw-coordinate
+readout has $R^2 = -0.12$ under \textit{axis} and \textit{const}, against $0.99$ under \textit{full}
+(\texttt{replay\_ridge\_replicate.csv}, $n = 10$ per signal), so raw coverage of an aliased code is not
+a measure of where the network goes. Raw coordinates also count a cell and its partner separately. In
+raw coordinates, coverage at $k=1$ runs $1.30$, $0.80$, $0.45$ and $0.31$ times the reference under
+\textit{full}, \textit{parity}, \textit{axis} and \textit{const}. Decoded in the fundamental domain,
+which an aliased code supports, it runs $0.69$, $0.45$, $0.49$ and $0.37$. The change of coordinates
+lowers \textit{full} and \textit{parity}, whose rollouts visit cells in both domains, and changes
+\textit{axis} and \textit{const} little.
+
+\paragraph{Replay needs prediction.} Coverage steps up between $k=0$ and $k=1$ under \textit{full} and
+\textit{parity} (Mann--Whitney $p = 0.0022$ in both coordinates, $n = 6$ per cell) and under
+\textit{axis} ($p = 0.0087$ in domain coordinates). Under \textit{const} the step is absent in raw
+coordinates ($0.30$ to $0.31$, $p = 0.82$) and small in domain coordinates ($0.32$ to $0.37$,
+$p = 0.026$). Under the autoencoder no signal exceeds $0.38\times$. Coverage is not flat beyond $k=1$:
+under \textit{full} it rises from $0.69$ to $0.92$ between $k=1$ and $k=3$ in domain coordinates
+($p = 0.0022$) and falls in raw coordinates ($1.30$, $1.11$, $1.04$ at $k = 1$, $3$, $5$).
+
+\paragraph{Aliasing does not reduce the extent of replay.} The matched pair differs only in aliasing. In
+the domain-coordinate ridge readout the pair does not separate consistently: \textit{parity} against
+\textit{axis} gives $p = 0.31$ at $k=1$ and $p = 0.59$ at $k=3$, and at $k=5$ \textit{parity} is higher
+($0.47$ against $0.42$, $p = 0.041$, not corrected for the three horizons; $n = 6$ per cell). On the
+replicate networks ($k = 5$, $n = 10$ per signal) the same readout, scored against decoded held-out
+waking paths, gives $1.07$, $0.52$, $0.54$ and $0.32$ for the four signals and no difference within the
+pair ($p = 0.58$; \texttt{analysis/replay\_ridge\_replicate.py}), so the difference at $k=5$ does not
+replicate. A second decoder, a classifier over the cells of one domain that was checked on synthetic
+codes and is scored on held-out paths (Methods), gives $0.836$ under \textit{full}, $0.248$ under
+\textit{parity}, $0.300$ under \textit{axis} and $0.189$ under \textit{const} ($n = 10$ each;
+\texttt{replay\_within\_domain.csv}). Here the aliased \textit{axis} code covers more than the
+\textit{parity} code ($p = 7.6\times10^{-5}$). The two decoders disagree on the size of the ratios by a
+factor of $1.3$ to $2.1$. They agree on two points: \textit{full} covers far more than every weaker
+signal ($p = 1.1\times10^{-5}$ against \textit{parity} in both), and the aliased code covers no less
+than the code that separates partners.
+
+\paragraph{What these data do not show.} They do not establish that the extent of replay follows the
+amount of heading information. Four signals at three levels of information cannot carry a graded
+relation, and under the classifier the two one-bit signals differ. Before scoring any network we
+declared that a rollout covering less than $0.25$ of the waking coverage would count as a rollout that
+does not move. All $10$ \textit{const} networks and $6$ of $10$ \textit{parity} networks fall below that
+level, and no \textit{axis} or \textit{full} network does. The data are therefore better described as
+extensive replay under \textit{full}, limited movement under \textit{axis}, and little or none under
+\textit{parity} and \textit{const}.
+
+\paragraph{Domain confidence.} A binary classifier reads which domain a replayed state belongs to, and
+domain confidence is its mean $|p - 0.5|$ (maximum $0.5$). For an aliased code this measure cannot
+describe replay content, because the waking code already gives a low value. Offline it reads $0.131$
+under \textit{axis} and $0.095$ under \textit{const}; on held-out waking paths, where the agent is in
+one domain by definition, it reads $0.106$ and $0.103$. The declared prediction that aliased networks
+would read at most $0.10$ offline failed in $10$ of $10$ \textit{axis} networks and $5$ of $10$
+\textit{const} networks, and under \textit{axis} the offline value exceeds the waking one in every
+network ($+0.025$, Wilcoxon $p = 0.002$). For networks that separate partners the measure can fail, and
+it does not: rollouts keep the domain ($0.491$ offline against $0.495$ awake under \textit{full};
+$0.472$ against $0.487$ under \textit{parity}). A second declared prediction failed for
+\textit{parity}. Its rollouts change domain on $0.066$ of steps against $0.028$ for its decoded waking
+paths, and $9$ of $10$ networks exceed the declared limit of $0.05$; \textit{full} rollouts change
+domain on $0.025$ of steps against $0.019$ awake.
+
+\paragraph{A limit on sequenceness.} Sequenceness is scored as $|\mathrm{Spearman}(x(t), t)|$, an
+absolute value, so it measures whether a rollout is an ordered sweep at all and cannot tell whether that
+sweep runs forward or in reverse. It also shares the raw-coordinate readout, so we do not compare it
+across signals. We make no claim about forward versus reverse replay. Reverse replay in animals is
+triggered by reward \citep{fosterwilson2006, dibabuzsaki2007} and this network has no reward signal, so
+the account predicts that its sweeps should not show that reward-linked form; testing this needs a
+directional statistic that we have not built.
