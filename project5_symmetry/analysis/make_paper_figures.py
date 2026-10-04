@@ -561,99 +561,23 @@ def _ov_draw_quotient(ax):
 
 
 def fig1_overview(data: Path, figs: Path):
-    """Fig 1 (NEW, overview): the pipeline (agent -> egocentric patch -> pRNN -> prediction),
-    the three arenas with real landmark geometry, the Spiers/Grieves animal phenomenon this
-    explains, and the X -> X/G quotient-map cartoon. Purely illustrative/geometric -- every
-    arena, patch, and footprint is pulled live from the actual environment classes, nothing
-    hand-drawn. The quantitative manipulation + phenotype panels are fig1_setup (now Fig 2)."""
-    N, tiles, path, patch_t0, patch_t3 = _ov_pipeline_data()
-    animal = _ov_animal_data()
-
-    fig = plt.figure(figsize=(WIDE, 6.7))
-    gs = GridSpec(3, 1, height_ratios=[2.05, 1.95, 1.9], hspace=0.45, figure=fig)
-
-    # -- row 1: panel a (pipeline)
-    gsa = GridSpecFromSubplotSpec(1, 4, subplot_spec=gs[0],
-                                   width_ratios=[1.35, 0.65, 1.15, 0.65], wspace=0.55)
-    axArena = fig.add_subplot(gsa[0]); axObs = fig.add_subplot(gsa[1])
-    axRNN = fig.add_subplot(gsa[2]); axPred = fig.add_subplot(gsa[3])
-    _ov_draw_arena_agent(axArena, N, tiles, path)
-    _ov_draw_patch(axObs, patch_t0, TWO['translation'], 'observation $o_t$')
-    _ov_draw_rnn(axRNN, 0.5, 0.55, 0.40)
-    axRNN.set_xlim(0, 1); axRNN.set_ylim(0, 1.05); axRNN.axis('off')
-    _ov_draw_patch(axPred, patch_t3, TWO['rotation'], r'prediction $\hat{o}_{t+k}$')
-    _panel(axArena, 'a', dx=-0.10, dy=1.06)
-
-    for (ax0, ax1, rad) in [(axArena, axObs, -0.25), (axObs, axRNN, -0.2), (axRNN, axPred, -0.2)]:
-        p0 = ax0.get_position(); p1 = ax1.get_position()
-        y = (p0.y0 + p0.y1) / 2
-        fig.patches.append(FancyArrowPatch((p0.x1 + 0.005, y), (p1.x0 - 0.005, y),
-                                            transform=fig.transFigure,
-                                            connectionstyle=f'arc3,rad={rad}',
-                                            arrowstyle='-|>', mutation_scale=8, lw=1.0,
-                                            color=OV_ARROW_GREY, shrinkA=1, shrinkB=1))
-    p_rnn = axRNN.get_position()
-    axAct = fig.add_axes([p_rnn.x0 + 0.01, p_rnn.y0 - 0.115, p_rnn.width - 0.02, 0.09])
-    _ov_draw_actions(axAct, heading='N')
-
-    # -- row 2: panel b (arenas) + panel d (quotient map)
-    gsbd = GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1], width_ratios=[1.55, 1.0], wspace=0.12)
-    gsb = GridSpecFromSubplotSpec(1, 3, subplot_spec=gsbd[0], wspace=0.30)
-    for j, (cond, title, domain_kind, caption) in enumerate(_OV_CONDS):
-        axb = fig.add_subplot(gsb[j])
-        _ov_draw_symarena(axb, cond, domain_kind, title, N=N)
-        axb.text(0.5, -0.09, caption, transform=axb.transAxes, fontsize=5.6,
-                 color=OV_LABEL_GREY, ha='center', va='top')
-        if j == 0:
-            _panel(axb, 'b', dx=-0.22, dy=1.10)
-
-    gsd = GridSpecFromSubplotSpec(1, 3, subplot_spec=gsbd[1], width_ratios=[1.0, 0.35, 0.62],
-                                   wspace=0.05)
-    axDX = fig.add_subplot(gsd[0]); axDArrow = fig.add_subplot(gsd[1]); axDQ = fig.add_subplot(gsd[2])
-    _ov_draw_X(axDX)
-    _ov_draw_quotient(axDQ)
-    axDArrow.set_xlim(0, 1); axDArrow.set_ylim(0, 1); axDArrow.axis('off')
-    axDArrow.annotate('', xy=(0.95, 0.5), xytext=(0.05, 0.5),
-                       arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.3, mutation_scale=10))
-    axDArrow.text(0.5, 0.62, r'$\pi$', fontsize=9, color=INK, ha='center', va='bottom', style='italic')
-    _panel(axDX, 'd', dx=-0.16, dy=1.10)
-
-    # -- row 3: panel c (Spiers / Grieves)
-    gsc = GridSpecFromSubplotSpec(1, 3, subplot_spec=gs[2], width_ratios=[1.05, 1.4, 0.85],
-                                   wspace=0.25)
-    axSpiers = fig.add_subplot(gsc[0])
-    _ov_draw_footprint(axSpiers, *animal['spiers'])
-    axSpiers.set_title('Spiers et al. 2015', fontsize=7, pad=4, color=INK)
-    _panel(axSpiers, 'c', dx=-0.14, dy=1.06)
-
-    gsg = GridSpecFromSubplotSpec(2, 1, subplot_spec=gsc[1], hspace=0.55)
-    axTrans = fig.add_subplot(gsg[0]); axRot = fig.add_subplot(gsg[1])
-    _ov_draw_footprint(axTrans, *animal['translation'])
-    axTrans.set_title('parallel (translation)', fontsize=6.5, pad=3, color=TWO['translation'])
-    _ov_draw_footprint(axRot, *animal['rotation'])
-    axRot.set_title('radial (rotation)', fontsize=6.5, pad=3, color=TWO['rotation'])
-    p_trans = axTrans.get_position()
-    fig.text(p_trans.x0, p_trans.y1 + 0.035, 'Grieves et al. 2016', fontsize=7, color=INK, ha='left')
-
-    axCap = fig.add_subplot(gsc[2]); axCap.axis('off')
-    axCap.set_xlim(0, 1); axCap.set_ylim(0, 1)
-    axCap.text(0.0, 0.92, 'same head-direction reading', fontsize=6.0, color=TWO['translation'], ha='left')
-    axCap.text(0.0, 0.82, r'$\Rightarrow$ map folds $\Rightarrow$ fields repeat', fontsize=6.0,
-               color=TWO['translation'], ha='left', fontweight='bold')
-    axCap.text(0.0, 0.62, 'different head-direction reading', fontsize=6.0, color=TWO['rotation'], ha='left')
-    axCap.text(0.0, 0.52, r'$\Rightarrow$ rooms separated $\Rightarrow$ fields remap', fontsize=6.0,
-               color=TWO['rotation'], ha='left', fontweight='bold')
-
-    for ax in fig.axes:
-        ax.patch.set_visible(False)
-
+    """Figure 1, redrawn as one visual system (analysis/fig1_overview_v2.py holds the drawing code).
+    The earlier panel drawers above (_ov_*) are kept for reference but no longer used."""
+    import importlib.util
+    saved = matplotlib.rcParams.copy()             # the module sets its own rcParams; restore them afterwards
+    spec = importlib.util.spec_from_file_location('fig1v2', Path(__file__).with_name('fig1_overview_v2.py'))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    W, hA, hB, hC, gap = 180.0, 44.0, 60.0, 50.0, 1.5
+    H = hA + hB + hC + 2 * gap
+    fig = plt.figure(figsize=(W * m.MM, H * m.MM))
+    m.panel_a(m.band(fig, 0, hA, W, H), hA)
+    m.panel_b(m.band(fig, hA + gap, hB, W, H), hB)
+    m.panel_c(m.band(fig, hA + hB + 2 * gap, hC, W, H), hC)
     out = figs / 'fig1_overview.pdf'
-    fig.savefig(out, pad_inches=0.10)
-    plt.close(fig)
+    fig.savefig(out); plt.close(fig)
+    matplotlib.rcParams.update(saved)
     print(f'  wrote {out.name}')
 
-
-# ================================================================= composite figures
 def fig1_setup(data: Path, figs: Path):
     """Fig 1: the manipulation (encoding matrices) and the phenotype (place fields folding)."""
     npz = data / 'rate_maps.npz'

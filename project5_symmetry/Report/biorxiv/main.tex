@@ -92,7 +92,7 @@ every step. A network driven by identical inputs from the same initial state pas
 states, whatever it has learned, and nothing that reads those states can tell corresponding positions
 apart. This is perceptual aliasing \citep{whitehead1991}, applied to every position that a symmetry
 relates. The map behaves as if the arena had been folded onto itself along the symmetry
-(Fig.~\ref{fig:overview}d). We call this a \emph{fold}, and say that the map is \emph{folded}.
+(Fig.~\ref{fig:overview}b). We call this a \emph{fold}, and say that the map is \emph{folded}.
 
 The argument sets a limit and says nothing more. It names the positions that no learner can separate. It
 does not say that a learner will separate the rest. A learner might fail for two reasons. Its
@@ -168,19 +168,20 @@ the three arenas, the animal result, and the folded arena that the argument pred
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
-\caption{\textbf{Overview.} (\textbf{a}) The pipeline: an agent moves through a symmetric arena; at
-each step a predictive recurrent network (pRNN) receives the current $7\times7\times3$ egocentric view
-$o_t$ and a five-dimensional movement vector (speed and heading; Methods), and predicts the next $k$
-views. (\textbf{b}) The three arenas used throughout, named by the symmetry of their landmark layout:
-$C_1$ (four distinct landmarks, no symmetry), $C_2$ (one landmark pair repeated under a $180^\circ$
-rotation) and $C_4$ (one landmark repeated under each $90^\circ$ rotation); the dashed outline marks a
-fundamental domain, a region that the symmetry copies onto the rest of the arena. (\textbf{c}) The
-animal result this study explains: \citet{spiers2015} recorded repeated place fields across four
-visually identical compartments in a row; \citet{grieves2016} found repeated fields when four such
-compartments were arranged in parallel, and much less repetition when they were arranged radially, so
-that a rotation rather than a translation relates them. (\textbf{d}) The fold: the positions that a
-group $G$ of rotations (here $C_4$) maps onto one another form an orbit, and a folded map sends each orbit
-to a single point of the folded arena $X/G$, losing which member of the orbit the agent occupies.}
+\caption{\textbf{Overview.} (\textbf{a}) The model. An agent at position $x_t$ in an arena (here the $C_2$
+arena) sees a $7\times7$ egocentric view $o_t$ (shaded square in the arena; the triangle marks the agent and its
+heading). A recurrent network receives the view and a five-dimensional movement input $a_t$, its speed and
+heading (Methods), and is trained only to predict the next $k$ views. (\textbf{b}) The principle. When the
+arena has a symmetry $G$ that leaves the views and the movement input unchanged, corresponding positions give
+identical inputs, so the network gives them one state and its map is a map of $X/G$. Left: the three arenas,
+named by the symmetry of their landmark layout; shades of blue mark distinct landmark identities, and the dashed
+outline marks a fundamental domain. Right: under $C_4$, the four positions of an orbit are physically distinct
+but are sent by the quotient map $\pi$ to one identifiable state. A head-direction signal that differs between
+corresponding positions breaks the chain (orange). (\textbf{c}) The consequence for identical rooms (the two-room
+maze used in Results). At corresponding spots (yellow field, triangle) the head-direction signal reads the same
+when the rooms are translated and the opposite when they are rotated, so the account predicts repeated fields in
+translated rooms and allows remapping in rotated ones; green, the animal studies that report each result.
+Colours: blue, spatial layout; orange, heading; navy, symmetry and quotient; green, animal data.}
 \label{fig:overview}
 \end{figure*}
 

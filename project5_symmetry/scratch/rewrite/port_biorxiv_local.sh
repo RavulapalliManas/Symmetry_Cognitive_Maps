@@ -14,6 +14,8 @@ import sys, re
 p = sys.argv[1]; s = open(p).read()
 s = s.replace(r"\begin{figure*}" + "\n", r"\begin{figure*}[t]" + "\n").replace(r"\begin{table*}" + "\n", r"\begin{table*}[t]" + "\n")
 s = s.replace("\\begin{abstract}\n", "\\begin{abstract}\n\\noindent\n", 1)
+s = s.replace("\\begin{fullwidth}\n", "").replace("\\end{fullwidth}\n", "")      # eLife-only margin environment
+s = s.replace("width=180mm]{figures/fig1_overview.pdf}", "width=\\textwidth]{figures/fig1_overview.pdf}")
 open(p, "w").write(s)
 PY
 # copy every figure the ported main text includes (v5: all figures were regenerated with the new labels)
