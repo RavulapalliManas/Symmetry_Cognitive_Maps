@@ -47,7 +47,9 @@ mpl.rcParams.update({
 
 # ---- semantic palette --------------------------------------------------------------------------
 BLUE = ['#1F4E79', '#4A7FB5', '#8DB3DA', '#C3D7EC']     # landmark identities, dark to light
-FLOOR, GRIDC, WALL = '#F1F2F4', '#E1E3E7', '#8C9096'
+FLOOR, GRIDC, WALL = '#FFFFFF', '#E6E9EE', '#9AA0A8'
+CARD, CARD_EDGE, SOFT = '#F5F7FB', '#E2E7EF', '#E9EEF6'
+RAT, RAT_EAR, FIELD = '#A3A8B0', '#EBC3BC', '#F2B84B'
 ORANGE, NAVY, GREEN, INK, MUTE = '#D9822B', '#1B2A49', '#2E7D5B', '#1E1E1E', '#7A7F87'
 LW_ARROW, LW_THIN = 0.9, 0.6
 FS_LETTER, FS_TITLE, FS_MAIN, FS_SUB, FS_CITE = 9.5, 8.0, 7.6, 7.2, 6.4   # pt; math subscripts of FS_SUB stay >= 5 pt
@@ -73,9 +75,43 @@ def arrow(ax, p0, p1, color=INK, lw=LW_ARROW, rad=0.0, z=5):
                                  connectionstyle=f'arc3,rad={rad}', shrinkA=0, shrinkB=0, zorder=z))
 
 
+def rat(ax, x, y, size, heading, z=8):
+    """Top-down rat, nose along heading (0 E, 1 S, 2 W, 3 N); size = body length in mm."""
+    ang = {0: 0.0, 1: -90.0, 2: 180.0, 3: 90.0}[heading] * np.pi / 180
+    R = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]])
+    T = lambda pts: [tuple(np.array([x, y]) + size * R @ np.array(p)) for p in pts]
+    t = np.linspace(0, 1, 30)                                       # tail
+    tail = T([(-0.45 - 0.55 * u, 0.10 * np.sin(u * 3.2)) for u in t])
+    ax.plot([q[0] for q in tail], [q[1] for q in tail], color=RAT, lw=max(0.5, size * 0.11),
+            solid_capstyle='round', zorder=z)
+    th = np.linspace(0, 2 * np.pi, 60)
+    body = T([(0.50 * np.cos(a) - 0.05, 0.27 * np.sin(a)) for a in th])
+    ax.add_patch(Polygon(body, closed=True, facecolor=RAT, edgecolor='white', lw=0.35, zorder=z + 0.1))
+    head = T([(0.42 + 0.24 * np.cos(a) - 0.06 * np.cos(a) ** 3 * (np.cos(a) > 0), 0.17 * np.sin(a)) for a in th])
+    ax.add_patch(Polygon(head, closed=True, facecolor=RAT, edgecolor='white', lw=0.35, zorder=z + 0.2))
+    for sgn in (1, -1):
+        ax.add_patch(Circle(T([(0.36, 0.16 * sgn)])[0], size * 0.085, facecolor=RAT_EAR, edgecolor='white',
+                            lw=0.3, zorder=z + 0.3))
+    ax.add_patch(Circle(T([(0.68, 0.0)])[0], size * 0.03, facecolor='#5A5F66', edgecolor='none', zorder=z + 0.4))
+    # heading cue: a small orange chevron ahead of the nose
+    tip = T([(0.98, 0.0), (0.84, 0.09), (0.84, -0.09)])
+    ax.add_patch(Polygon(tip, closed=True, facecolor=ORANGE, edgecolor='none', zorder=z + 0.4))
+
+
+def card(ax, x0, y0, w, h):
+    ax.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle='round,pad=0,rounding_size=2.5', facecolor=CARD,
+                                edgecolor=CARD_EDGE, lw=0.5, zorder=0))
+
+
+def glow(ax, x, y, r, color=FIELD, z=4):
+    for f, a in ((1.0, 0.18), (0.72, 0.28), (0.45, 0.45), (0.22, 0.7)):
+        ax.add_patch(Circle((x, y), r * f, facecolor=color, edgecolor='none', alpha=a, zorder=z))
+
+
 def arena(ax, x0, y0, size, tiles, N=18, ident_map=None, grid=False, wall_lw=0.7):
     c = size / N
-    ax.add_patch(Rectangle((x0, y0), size, size, facecolor=FLOOR, edgecolor='none', zorder=1))
+    ax.add_patch(FancyBboxPatch((x0, y0), size, size, boxstyle='round,pad=0,rounding_size=0.8', facecolor=FLOOR,
+                                edgecolor='none', zorder=1))
     if grid:
         for i in range(1, N):
             ax.plot([x0 + i * c] * 2, [y0, y0 + size], color=GRIDC, lw=0.25, zorder=1.5)
@@ -83,7 +119,8 @@ def arena(ax, x0, y0, size, tiles, N=18, ident_map=None, grid=False, wall_lw=0.7
     for (r, cc), rgb in tiles.items():
         ax.add_patch(Rectangle((x0 + (cc - 1) * c, y0 + (N - r) * c), c, c, facecolor=colour(rgb, ident_map),
                                edgecolor='none', zorder=2))
-    ax.add_patch(Rectangle((x0, y0), size, size, facecolor='none', edgecolor=WALL, lw=wall_lw, zorder=3))
+    ax.add_patch(FancyBboxPatch((x0, y0), size, size, boxstyle='round,pad=0,rounding_size=0.8', facecolor='none',
+                                edgecolor=WALL, lw=wall_lw, zorder=3))
 
 
 def agent(ax, x, y, s, heading, color=ORANGE, z=7):
@@ -119,9 +156,10 @@ def view(ax, x0, y0, size, V, ident_map=None):
             v = V[j, i]
             col = '#B9BDC3' if v == -2 else FLOOR if v == -1 else BLUE[ident_map[v] if ident_map else v]
             ax.add_patch(Rectangle((x0 + i * c, y0 + (F - 1 - j) * c), c, c, facecolor=col,
-                                   edgecolor='white', lw=0.25, zorder=2))
-    ax.add_patch(Rectangle((x0, y0), size, size, facecolor='none', edgecolor=WALL, lw=0.6, zorder=3))
-    agent(ax, x0 + size / 2, y0 + c * 0.5, c * 0.9, 3)
+                                   edgecolor=GRIDC if v == -1 else 'white', lw=0.3, zorder=2))
+    ax.add_patch(FancyBboxPatch((x0, y0), size, size, boxstyle='round,pad=0,rounding_size=0.8', facecolor='none',
+                                edgecolor=WALL, lw=0.6, zorder=3))
+    agent(ax, x0 + size / 2, y0 + c * 0.5, c * 0.85, 3)
 
 
 def rot_icon(ax, x, y, r, color, label, deg=300):
@@ -140,9 +178,10 @@ def band(fig, top_mm, h_mm, W_mm, H_mm):
     return ax
 
 
-def header(ax, h, letter, title):
-    ax.text(2, h - 1.5, letter, fontsize=FS_LETTER, fontweight='bold', color=INK, ha='left', va='top')
-    ax.text(7.5, h - 1.85, title, fontsize=FS_TITLE, color=INK, ha='left', va='top')
+def header(ax, h, letter, title, W=180.0):
+    card(ax, 0.6, 0.4, W - 1.2, h - 0.8)
+    ax.text(3.0, h - 2.2, letter, fontsize=FS_LETTER, fontweight='bold', color=INK, ha='left', va='top')
+    ax.text(8.0, h - 2.55, title, fontsize=FS_TITLE, color=INK, ha='left', va='top', fontweight='semibold')
 
 
 # ---- panel a -----------------------------------------------------------------------------------
@@ -158,7 +197,7 @@ def panel_a(ax, h):
     ax_x, ax_y = ex + (pos[0] - 0.5) * c, ey + (18 - pos[1] + 0.5) * c
     ax.add_patch(Rectangle((ax_x - 3.5 * c, ax_y - 0.5 * c), 7 * c, 7 * c, facecolor=ORANGE, alpha=0.13,
                            edgecolor=ORANGE, lw=0.5, ls=(0, (2, 1.5)), zorder=4))
-    agent(ax, ax_x, ax_y, c * 1.4, hd)
+    rat(ax, ax_x, ax_y - 0.2 * c, c * 3.3, hd)
     ax.text(ex + S / 2, ey - 2.2, r'environment, position $x_t$', fontsize=FS_SUB, color=MUTE, ha='center', va='top')
     # current view
     V0 = ego_view(tiles, pos, hd)
@@ -168,18 +207,28 @@ def panel_a(ax, h):
     arrow(ax, (ex + S + 2, y_mid + 4), (vx - 2, y_mid + 4))
     # world model
     bx, bw, bh = 86, 30, 17; by = y_mid + 4 - bh / 2
-    ax.add_patch(FancyBboxPatch((bx, by), bw, bh, boxstyle='round,pad=0,rounding_size=2', facecolor='white',
-                                edgecolor=INK, lw=0.8, zorder=3))
+    ax.add_patch(FancyBboxPatch((bx, by), bw, bh, boxstyle='round,pad=0,rounding_size=2.2', facecolor=SOFT,
+                                edgecolor='#5C6B7C', lw=0.7, zorder=3))
     ax.text(bx + bw / 2, by + bh - 3.2, 'recurrent network', fontsize=FS_MAIN, color=INK, ha='center', va='center')
     # latent state: small flat graph
-    gcx, gcy, gr = bx + bw / 2, by + 6, 3.6
-    ang = np.linspace(0, 2 * np.pi, 7, endpoint=False) + 0.3
-    pts = [(gcx + gr * np.cos(a), gcy + gr * 0.62 * np.sin(a)) for a in ang]
-    for i, j in [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 0), (0, 3), (1, 5), (2, 6)]:
-        ax.plot([pts[i][0], pts[j][0]], [pts[i][1], pts[j][1]], color='#9AA4B1', lw=0.45, zorder=4)
-    for p in pts:
-        ax.add_patch(Circle(p, 0.75, facecolor='#5C6B7C', edgecolor='white', lw=0.3, zorder=5))
-    ax.text(bx + bw + 1.2, gcy, r'state $h_t$', fontsize=FS_SUB, color=MUTE, ha='left', va='center')
+    gcx, gcy = bx + bw / 2, by + 6.2
+    layers = [[(gcx - 9, gcy + d) for d in (-2.6, 0, 2.6)],
+              [(gcx + 3.4 * np.cos(a), gcy + 2.9 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 6, endpoint=False) + 0.5],
+              [(gcx + 9, gcy + d) for d in (-2.6, 0, 2.6)]]
+    for a_ in layers[0]:
+        for b_ in layers[1]:
+            ax.plot([a_[0], b_[0]], [a_[1], b_[1]], color='#B7C2CF', lw=0.3, zorder=4)
+    for a_ in layers[1]:
+        for b_ in layers[2]:
+            ax.plot([a_[0], b_[0]], [a_[1], b_[1]], color='#B7C2CF', lw=0.3, zorder=4)
+    ring = layers[1] + layers[1][:1]
+    ax.plot([q[0] for q in ring], [q[1] for q in ring], color='#5C6B7C', lw=0.6, zorder=4.5)
+    for q in layers[0] + layers[2]:
+        ax.add_patch(Circle(q, 0.85, facecolor='white', edgecolor='#5C6B7C', lw=0.5, zorder=5))
+    for q in layers[1]:
+        ax.add_patch(Circle(q, 0.95, facecolor='#5C6B7C', edgecolor='white', lw=0.35, zorder=5))
+    ax.text(gcx, by - 0.2 + 0.0, '', fontsize=1)
+    ax.text(bx + bw + 1.2, gcy + 3.0, r'state $h_t$', fontsize=FS_SUB, color=MUTE, ha='left', va='center')
     # recurrence loop
     ax.add_patch(FancyArrowPatch((bx + bw - 6, by + bh), (bx + bw - 13, by + bh), arrowstyle='-|>',
                                  mutation_scale=5.5, lw=0.7, color=INK, connectionstyle='arc3,rad=0.9',
@@ -216,7 +265,7 @@ def panel_b(ax, h):
     yc = h - 10.5
     for i, (x, s) in enumerate(zip(xs, steps)):
         ax.text(x, yc, s, fontsize=FS_MAIN, color=NAVY, ha='center', va='center',
-                bbox=dict(boxstyle='round,pad=0.35,rounding_size=0.8', fc='white', ec=NAVY, lw=0.6))
+                bbox=dict(boxstyle='round,pad=0.45,rounding_size=1.0', fc=SOFT, ec=NAVY, lw=0.6))
         if i < 3:
             arrow(ax, (x + {0: 13.5, 1: 12.5, 2: 13.5}[i], yc), (xs[i + 1] - {0: 12, 1: 13.5, 2: 10}[i], yc), color=NAVY)
     ax.text(150, yc, 'unless the head-direction\nsignal differs between\ncorresponding positions', fontsize=FS_CITE,
@@ -305,16 +354,14 @@ def two_rooms(ax, x0, y0, cell, kind):
     else:
         rb, cb, hb = 22 - ra, 23 - ca, 1                         # rotated spot, opposite heading reading
     fa = xy(ra, ca); fb = xy(rb, cb)
-    ax.add_patch(Circle((fa[0] + cell / 2, fa[1] + cell / 2), 1.5 * cell, facecolor='#F2C66D', alpha=0.85,
-                        edgecolor='none', zorder=4))
+    glow(ax, fa[0] + cell / 2, fa[1] + cell / 2, 2.3 * cell)
     if kind == 'translation':
-        ax.add_patch(Circle((fb[0] + cell / 2, fb[1] + cell / 2), 1.5 * cell, facecolor='#F2C66D', alpha=0.85,
-                            edgecolor='none', zorder=4))
+        glow(ax, fb[0] + cell / 2, fb[1] + cell / 2, 2.3 * cell)
     else:
-        ax.add_patch(Circle((fb[0] + cell / 2, fb[1] + cell / 2), 1.5 * cell, facecolor='none', edgecolor='#C98A1C',
+        ax.add_patch(Circle((fb[0] + cell / 2, fb[1] + cell / 2), 2.0 * cell, facecolor='none', edgecolor='#C98A1C',
                             lw=0.6, ls=(0, (1.5, 1.2)), zorder=4))
-    agent(ax, fa[0] + cell / 2, fa[1] + cell / 2, cell * 1.3, 3)
-    agent(ax, fb[0] + cell / 2, fb[1] + cell / 2, cell * 1.3, hb)
+    rat(ax, fa[0] + cell / 2, fa[1] + cell / 2, cell * 2.4, 3)
+    rat(ax, fb[0] + cell / 2, fb[1] + cell / 2, cell * 2.4, hb)
     return (max(cols) - c0 + 1) * cell, (r1 - min(rows) + 1) * cell
 
 
@@ -323,15 +370,15 @@ def panel_c(ax, h):
     ax.text(7.5, h - 7.2, 'Prediction: at corresponding spots, the head-direction signal reads the same in translated rooms '
             'and differently in rotated rooms.', fontsize=FS_SUB, color=INK, ha='left', va='top')
     cols = [('translation', 'rooms side by side (translation)', 'same reading', 'shared directional frame',
-             'fields repeat', 'Spiers et al. 2015; Grieves et al. 2016'),
-            ('rotation', 'rooms rotated (radial arrangement)', 'opposite reading', 'distinct directional frames',
-             'fields remap', 'Grieves et al. 2016; a head-direction lesion\nrestores repetition (Harland et al. 2017)')]
+             'fields repeat', 'Spiers et al. 2015;\nGrieves et al. 2016'),
+            ('rotation', 'rooms rotated (radial)', 'opposite reading', 'distinct directional frames',
+             'fields remap', 'Grieves et al. 2016; a head-direction\nlesion restores repetition\n(Harland et al. 2017)')]
     y0 = 3.5
     for i, (kind, geom, reading, frame, outcome, cite) in enumerate(cols):
-        x0 = 10 + i * 88
-        cell = 1.45 if kind == 'translation' else 1.45
+        x0 = 10 if kind == 'translation' else 92
+        cell = 1.85 if kind == 'translation' else 1.55
         W, H = two_rooms(ax, x0, y0, cell, kind)
-        tx = x0 + (W if kind == 'translation' else W) + 6
+        tx = x0 + W + (6 if kind == 'translation' else 4)
         tc = NAVY if kind == 'translation' else ORANGE
         ax.text(tx, y0 + H - 0.5, geom, fontsize=FS_MAIN, color=INK, ha='left', va='top')
         ax.text(tx, y0 + H - 5.5, f'head direction: {reading}', fontsize=FS_SUB, color=ORANGE, ha='left', va='top')
@@ -343,7 +390,7 @@ def panel_c(ax, h):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--figs', required=True); a = ap.parse_args()
-    W, hA, hB, hC, gap = 180.0, 44.0, 60.0, 50.0, 1.5
+    W, hA, hB, hC, gap = 180.0, 44.0, 60.0, 58.0, 1.5
     H = hA + hB + hC + 2 * gap
     fig = plt.figure(figsize=(W * MM, H * MM))
     panel_a(band(fig, 0, hA, W, H), hA)
