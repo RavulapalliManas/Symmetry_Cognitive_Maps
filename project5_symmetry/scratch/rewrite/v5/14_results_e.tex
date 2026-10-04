@@ -1,7 +1,7 @@
-\subsection{Single-cell measures cannot establish aliasing, and no cell type carries it}
+\subsection{Single-cell measures cannot establish a fold, and no cell type carries it}
 \label{sec:fingerprints}
 
-The conclusion that aliasing follows how the signal transforms has rested on one kind of readout. A
+The conclusion that the fold follows how the signal transforms has rested on one kind of readout. A
 second property of the code behaves in the opposite way, and the contrast rules out a simpler reading
 in which any impoverished signal just makes the code more symmetric. We split each unit's variance into
 the part that an \emph{additive} model of place and heading explains and the part that only their
@@ -12,7 +12,7 @@ two bits, $0.292$ under \textit{parity} and $0.331$ under \textit{axis} at one b
 position-only variance falls in step ($0.505 \to 0.312$). A network that is not given its heading has to
 recover it from the conjunction of where it is and what it sees, and that mixes the two variables. The
 rise is almost indifferent to symmetry: $+0.085$ in the $C_1$ arena against $+0.096$ in $C_2$, so
-$88\%$ of it is present in an arena where no positions can be aliased.
+$88\%$ of it is present in an arena where nothing can fold.
 
 The two readouts come apart completely. Under \textit{axis} and \textit{parity}, which carry one bit
 each, disambiguation accuracy with the orbit-held-out decoder (Methods) is $0.552$ and $0.955$ (a
@@ -20,21 +20,21 @@ difference of $0.40$), while mixed selectivity is $0.331$ and $0.292$ (a differe
 the three arenas at a fixed signal, accuracy moves from $0.971$ to $0.552$ while mixed selectivity
 hardly changes ($0.310$, $0.331$, $0.325$). Disambiguation accuracy ignores the amount of heading
 information and follows how the signal transforms; mixed selectivity does the reverse. One consequence
-for the reading of recorded data is easy to get backwards. An aliased code is more mixed than a code
-that separates partners, but aliasing is not the cause. The two go together only because a signal that
+for the reading of recorded data is easy to get backwards. A folded code is more mixed than a code
+that separates partners, but the fold is not the cause. The two go together only because a signal that
 fails to distinguish partners usually also carries less information, and the missing information is
 what forces the mixing.
 
 The same caution applies to single-cell measures of symmetry. A head-direction signal that a rotation
 leaves unchanged makes the tuning of single units look symmetric whether or not the arena is. Three
 such measures (rotational autocorrelation of the rate map, isotypic odd power, and spatial
-representational similarity) each indicate aliasing in the $C_1$ arena, where none can exist
+representational similarity) each indicate a fold in the $C_1$ arena, where none can exist
 (Supplementary Information). The correlation of a unit's rate map with its own half-turn rotation, for
 instance, averages $0.61$ in the $C_1$ arena under \textit{axis} (Fig.~\ref{fig:fold}a). We therefore
 report disambiguation accuracy, whose null does hold in the $C_1$ arena, as the primary readout
 throughout.
 
-If repetition belonged to one class of cells, aliasing should be confined to a subpopulation. It is not
+If repetition belonged to one class of cells, the fold should be confined to a subpopulation. It is not
 (Fig.~\ref{fig:fold}). Scored unit by unit as the correlation of a rate map with its own $180^\circ$
 rotation, across all $56{,}000$ units of the sweep, repetition is nearly universal in the $C_2$ arena
 under \textit{axis}: $93.1\%$ of units score above $0.8$ (median $0.94$, fifth percentile $0.77$). Under
@@ -43,7 +43,7 @@ return the negative answer. Repetition does not follow cell type either. The mos
 quartile of units scores $0.947$ and the least $0.923$, a difference of $0.024$ on an effect of size
 $0.9$, and the correlation between border tuning and repetition is $r = 0.16$ (under $3\%$ of the
 variance), no larger than its correlations with spatial information ($0.25$) or nonlinear mixing
-($-0.15$). Aliasing is a property of what the whole code can distinguish, and no class of units carries
+($-0.15$). The fold is a property of what the whole code can distinguish, and no class of units carries
 it.
 
 In the measures usually applied to hippocampal recordings, the same population looks like an ordinary
@@ -67,13 +67,13 @@ environments \citep{grieves2016, derdikman2009}.
 \caption{\textbf{Single-unit measures across signals and arenas.} (\textbf{a}) Rate-map $C_2$ symmetry
 index (correlation of a unit's map with its $180^\circ$ rotation). It saturates near $0.97$ when the signal is
 invariant \emph{and} the arena is symmetric, up to the perfect-symmetry line at $1$; but note the
-$C_1$ baseline, where an invariant signal alone drives it to $0.61$ though no positions can be aliased, so this
-is a descriptive readout, not one specific to aliasing. (\textbf{b}) Mean place fields per unit; rises with both arena symmetry and
+$C_1$ baseline, where an invariant signal alone drives it to $0.61$ though nothing can fold, so this
+is a descriptive readout, not one specific to the fold. (\textbf{b}) Mean place fields per unit; rises with both arena symmetry and
 signal invariance, but also in the $C_1$ arena, so field count alone is
 confounded. (\textbf{c}) Spatial representational similarity falls as heading information is removed and
 as arena symmetry increases. Like field count, it is confounded: most of the fall is present in
 the $C_1$ arena, so it shows that the code stays spatial rather than
-that it is aliased. (\textbf{d})
+that it is folded. (\textbf{d})
 Cross-seed correlation between independently trained networks stays above $0.96$ throughout
 ($y$ zoomed to $0.9$--$1.0$): descriptive evidence that the code is reproducible rather than
 degenerate. No null is reported for this measure and none is claimed. Arenas
@@ -94,7 +94,7 @@ indices of same-orientation field pairs are positively correlated ($r = 0.62$;
 Fig.~\ref{fig:brain}b). This is a prediction of the model, made before any comparison with animal data.
 In the CA1 recordings of \citet{hockeimer2023} the same correlation is present at a smaller size
 ($r = 0.23$; $127$ pairs, $40$ cells, $5$ rats), but those data cannot separate it from a conjunctive
-code for place and direction, which would produce the same correlation without any aliasing; two
+code for place and direction, which would produce the same correlation without any fold; two
 controls make the ambiguity explicit (Supplementary Information, Fig.~S10). We therefore report the CA1
 correlation as \emph{consistent with} the account but not diagnostic of it, and this section rests on
 the model prediction, not on the reanalysis.

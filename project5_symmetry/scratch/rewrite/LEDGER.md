@@ -722,3 +722,10 @@ CLAIM CHANGES in v5 (each traced to a recomputation):
 6. SI fundamental-domain test is one-sided (p = 0.004 = 1/252); now labelled so.
 
 Open after this entry: fold in the two cold reads and the number audit; bioRxiv port; commit.
+
+- 2026-10-04 afternoon. User reviewed the term decision: "Bring back 'fold' only". apply_fold_v5.py restored the fold /
+  folded / to fold in the v5 section files (119 uses) and the SI (49 uses), with one definition in the Introduction
+  tied to perceptual aliasing; 6 literature-sense uses of alias* stay in the main text. Figure labels restored (7
+  strings), all figures regenerated. Main 42 pp, SI 27 pp, bioRxiv 38 pp, 0 undefined. Placement and citation fixes
+  unchanged (the user confirmed both). The three independent reviews of v5 (two cold reads, number audit) did not run:
+  the agents stopped on the session limit and wrote no report. They remain open and need the user's go-ahead.

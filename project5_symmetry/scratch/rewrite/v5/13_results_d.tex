@@ -1,4 +1,4 @@
-\subsection{What an aliased map lets a downstream learner learn}
+\subsection{What a folded map lets a downstream learner learn}
 \label{sec:learnable}
 
 A map matters through what is learned on top of it. If two positions share a state, any readout of that
@@ -10,7 +10,7 @@ Fig.~\ref{fig:learnable}).
 \begin{figure}[tp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_learnable.pdf}
-\caption{\textbf{Aliasing decides what a readout of the map can learn.} (\textbf{a}) Goal value carried
+\caption{\textbf{The fold decides what a readout of the map can learn.} (\textbf{a}) Goal value carried
 from one fundamental domain of the $C_4$ arena into each of the other three by a ridge readout
 (one marker per network, $n = 8$ per signal; bar, mean; $1$: carried in full, $0$: kept in its domain).
 The value reaches exactly the domains that the head-direction signal cannot tell apart: none under
@@ -72,7 +72,7 @@ is carried into room B in full ($1.001$, against $-0.092$ under rotation), alrea
 (median $0.991$). A control that needs only position within a room succeeds under both arrangements
 (AUC $0.976$ and $0.997$).
 
-Aliasing also has a cost beyond what cannot be learned. Under translation, value learned from experience
+The fold also has a cost beyond what cannot be learned. Under translation, value learned from experience
 in room B is written onto the state that room A shares, and it degrades room A's own map of value. The
 within-room AUC peaks and then falls by $0.023$ on average (range $0.002$--$0.078$), against $0.002$
 under rotation (Mann--Whitney $p = 0.0047$, $n = 8$ each; Fig.~\ref{fig:learnable}c). If experience in
@@ -90,7 +90,7 @@ Silencing the signal on half of the steps has a smaller effect (rotation $0.938$
 criterion). The lesion also lowers the within-room control ($0.997$ to $0.906$ under rotation, $0.976$
 to $0.939$ under translation), so part of its effect is not specific to room identity.
 
-Aliasing shows in behaviour in the same way. We let a readout of the frozen code steer the agent to a
+The fold shows in behaviour in the same way. We let a readout of the frozen code steer the agent to a
 goal in closed loop, with the view blanked on five of every six steps so that each decision depended on
 the network's memory and not on the current view (Methods; Supplementary Information). In the $C_2$
 arena, an agent steered by the \textit{full} code ended at the goal in $0.904$ of trials ($n = 10$
@@ -100,7 +100,7 @@ between the goal and its image ($0.476$ each) is built into the test; what the t
 often the agent reaches one of them, and where it goes when it errs. In the $C_4$ arena the pattern
 follows the group: the \textit{axis} agent ended at the goal or its half-turn image ($0.479$ each,
 $n = 8$) and almost never at a quarter-turn image ($0.001$ each), and the \textit{const} agent ended at
-each of the four images equally ($0.123$ each). An agent that navigates by an aliased map makes
+each of the four images equally ($0.123$ each). An agent that navigates by a folded map makes
 rotational errors, and only the rotations that leave its head-direction signal unchanged. A second test, with two goals in sequence, qualifies this in one respect. When the half-turn image of the second goal lay nearer than the goal itself, agents steered by the \textit{full} code ended at the image in $0.41$ of trials in the $C_2$ arena, against a declared prediction that they would reach the goal (Supplementary Information). For this readout, the separation of partners under \textit{full} is incomplete when the goal is distant.
 
 \subsection{The spectrum of the code predicts how fast a readout learns}
@@ -110,7 +110,7 @@ These consequences have a common description in the eigenvalue spectrum of the c
 sees the code only through its kernel, the matrix of inner products between the states at different
 positions. Kernel regression theory predicts the learning curve of a ridge readout from two things: the
 eigenvalues of the kernel, and how the target's power is distributed over its eigenmodes
-\citep{canatar2021}. Aliasing has a simple form in these terms. An aliased code has no variance in the
+\citep{canatar2021}. The fold has a simple form in these terms. A folded code has no variance in the
 directions that differ between partners: that share is $0.0001$ under \textit{axis} in the $C_2$ arena
 and $0.384$ under \textit{full} (Fig.~\ref{fig:spectrum}a). In the $C_1$ arena the same \textit{axis}
 signal leaves $0.203$ of the variance in those directions, so the invariant signal alone does not
@@ -120,14 +120,14 @@ variance the code has.
 \begin{figure}[tp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_spectrum.pdf}
-\caption{\textbf{The spectrum of the code predicts learning, and training passes through an aliased
+\caption{\textbf{The spectrum of the code predicts learning, and training passes through a folded
 stage.} (\textbf{a}) Share of the variance of the code across positions that differs between half-turn
 partners, by head-direction signal and arena (one dot per network; bar, mean; cross-validated estimate,
 Methods). (\textbf{b}, \textbf{c}) Learning curves of a ridge readout in the $C_2$ arena, for a goal
 that is the same in both fundamental domains (b) and for a goal placed in one domain only (c): relative
 error against the number of training positions. Dots, measured (mean of $n = 10$ networks); lines,
 predicted from the eigenvalue spectrum of each code with nothing fitted; dotted line, relative error
-$0.1$. Aliased codes (\textit{axis}, \textit{const}) cannot learn the goal in (c). (\textbf{d}) The
+$0.1$. Folded codes (\textit{axis}, \textit{const}) cannot learn the goal in (c). (\textbf{d}) The
 two-room networks during training ($n = 8$ per arrangement): repetition score (solid) and the share of
 variance that differs between the rooms (dashed). Rotated rooms first move toward a shared code and
 separate later; translated rooms share a code throughout.}
@@ -141,22 +141,21 @@ predicted from each of $20$ shuffles of the eigenvalues in $591$ (mean absolute 
 $0.143$ against $1.597$ for the best shuffle with the goal that is the same in every domain, $0.059$
 against $0.427$ with the goal confined to one domain; the ridge is that of the readouts, Methods).
 
-Two results follow from the spectrum, and both were measured. First, aliasing can speed learning. For a
+Two results follow from the spectrum, and both were measured. First, the fold can speed learning. For a
 goal that is the same in both domains of the $C_2$ arena, a readout of the \textit{axis} code reaches a
 relative error of $0.1$ from $9.7$ training positions, against $19.9$ for the \textit{full} code
-(predicted: $9.8$ and $21.6$; $n = 10$ each; Mann--Whitney $p = 1.1\times10^{-5}$). Imposing the
-aliasing by hand on the \textit{full} code, by averaging its states over each orbit, reduces the
+(predicted: $9.8$ and $21.6$; $n = 10$ each; Mann--Whitney $p = 1.1\times10^{-5}$). Imposing the fold by hand on the \textit{full} code, by averaging its states over each orbit, reduces the
 positions it needs by a factor of $1.70$ (range $1.62$--$1.77$); in the $C_4$ arena, averaging over the
 four positions of an orbit gives $2.18$. For kernels that are invariant under a group, theory gives a
 gain in sample complexity equal to the size of the group \citep{bietti2021}; the gains measured here lie
-below $2$ and $4$. Aliasing alone does not make a code learn fast, however. The \textit{const} code,
-also aliased, needs $29.6$ positions and \textit{parity} needs $35.8$ (predicted: $29.9$ and $36.6$).
+below $2$ and $4$. The fold alone does not make a code learn fast, however. The \textit{const} code,
+also folded, needs $29.6$ positions and \textit{parity} needs $35.8$ (predicted: $29.9$ and $36.6$).
 What decides the speed is how much of the target's power lies in the leading eigenmodes of the code, and
-the theory accounts for the order of all four signals. Second, aliasing rules some targets out. For a
+the theory accounts for the order of all four signals. Second, the fold rules some targets out. For a
 goal confined to one domain, the readouts of \textit{axis} and \textit{const} never reach a relative
 error of $0.1$, and their error at $16$ training positions exceeds $1$ ($1.89$ and $2.03$), whereas the
 \textit{full} code reaches $0.1$ from $20.7$ positions and \textit{parity} from $43.3$. The part of such
-a goal that differs between the domains has no counterpart in the aliased code, and components of a
+a goal that differs between the domains has no counterpart in the folded code, and components of a
 target that fall on modes with zero eigenvalue act as noise on the rest \citep{canatar2021}.
 
 The value readout obeys the same kind of account. Linear TD converges to a projected fixed point
@@ -173,7 +172,7 @@ the start: the share of variance that differs between the rooms is at most $0.00
 repetition rises from $0.929$ to $0.998$, and the room stays undecodable ($0.495$--$0.500$). In the
 rotated rooms training has two stages. Over the first $250$ steps the share of variance that differs
 between the rooms falls from $0.106$ to $0.011$ and repetition rises from $0.746$ to $0.975$, while the
-training loss falls from $0.149$ to $0.060$: the code first moves toward the aliased one. From step
+training loss falls from $0.149$ to $0.060$: the code first moves toward the folded one. From step
 $1{,}000$ on the rooms separate, and by step $8{,}000$ the differing variance is $0.398$ and repetition
 $0.139$. Room decoding rises at every checkpoint ($0.643$, $0.717$, $0.779$ and $0.993$ at steps $0$,
 $250$, $1{,}000$ and $8{,}000$), so the early convergence moves most of the variance and not the

@@ -7,7 +7,8 @@
 - Recompute every number before it goes into the paper (global rule §5.1). This file is a register, not a source of truth.
 
 **Terms (2026-10-04, CONTRACT_v3).** This register keeps the internal shorthand. The paper does not use it.
-Mapping to the paper: fold / folded -> aliasing / aliased (Whitehead and Ballard 1991); lift -> separate; orbit-mate
+Mapping to the paper: fold / folded stay (user decision 2026-10-04; defined once as perceptual aliasing,
+Whitehead and Ballard 1991, applied to positions a symmetry relates); lift -> separate; orbit-mate
 -> partner; copy -> fundamental domain ("domain"); orbit-phase decoding -> disambiguation accuracy; compass and
 encoding -> head-direction signal. Paper title: "A learned spatial map separates symmetric places by how the
 head-direction signal transforms, not by how much it tells".

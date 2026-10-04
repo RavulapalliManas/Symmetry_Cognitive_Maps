@@ -65,7 +65,7 @@ regardless of how many visits each contributed, and cross-validation folds hold 
 decoder must generalise the distinction between partners rather than memorise orbits or exploit a
 repeated visit to the same position appearing on both sides of a split. We report the accuracy of a
 logistic decoder, together with the $R^2$ of ridge decoders for the raw position and for the position
-within the fundamental domain. Codes that separate partners also carry the within-domain coordinate linearly ($R^2_{\text{domain}} = 0.916$ under \textit{full} in the $C_2$ arena), and aliased codes carry only it, so the check that a code still represents space is $\max(R^2_{\text{raw}}, R^2_{\text{domain}})$.
+within the fundamental domain. Codes that separate partners also carry the within-domain coordinate linearly ($R^2_{\text{domain}} = 0.916$ under \textit{full} in the $C_2$ arena), and folded codes carry only it, so the check that a code still represents space is $\max(R^2_{\text{raw}}, R^2_{\text{domain}})$.
 
 Holding out orbits is not enough when the code carries the identity of a trajectory. A trajectory
 stays in one half of the arena for long stretches (the agent is in the same fundamental domain $25$ steps later
@@ -83,14 +83,14 @@ $0.483$, and the untrained networks $0.488$--$0.500$. Tables~\ref{tab:phase}, \r
 and~\ref{tab:bound} and Figs.~\ref{fig:dissoc} and~\ref{fig:ceiling} use this scheme on a replicate
 sweep: the $112$ networks of the main sweep retrained from new seeds ($n=10$ per signal in $C_1$
 and $C_2$, $n=8$ in $C_4$). The other disambiguation accuracies in the paper come from the orbit-held-out
-decoder on the original networks. On aliased codes in the replicate sweep, that decoder reads
+decoder on the original networks. On folded codes in the replicate sweep, that decoder reads
 $0.02$--$0.04$ above the leak-free value ($0.540$ against $0.501$ under \textit{axis} in $C_2$), so
 we compare values only within one decoder.
 
 The leak-free scheme has low power for weak signals. On $C_1$ networks, where partners are decodable, we
 flipped each label with probability $0.446$ in training and test alike, which leaves an
 expected accuracy near $0.55$; the scheme read $0.505$--$0.514$ ($n = 4$ networks). A reading near
-$0.5$ is therefore not, by itself, evidence that aliasing is exact. Nor is a small departure from $0.5$
+$0.5$ is therefore not, by itself, evidence that the fold is exact. Nor is a small departure from $0.5$
 evidence against it: on codes whose mirrored states are identical, the scheme reads between $0.477$ and
 $0.507$ across trajectory samples (untrained networks, and trained \textit{axis} and \textit{const}
 networks in both symmetric arenas; \texttt{e1\_mirror\_untrained.csv}, \texttt{e1\_mirror\_c4.csv}). The evidence is the input identity.
@@ -113,7 +113,7 @@ is the first view. Map quality is the spatial representational similarity, the c
 neural and Euclidean distance (Supplementary Information): $0.164$--$0.180$ across signals and delays,
 against $0.243$ for untrained networks in the same arena ($n = 5$; \texttt{srsa\_reference.csv}). Disambiguation accuracy, with trajectories held out, is $0.500$--$0.506$ for every signal at both delays.
 
-\paragraph{Position relative to the start of an episode.} Aliased networks cannot report which
+\paragraph{Position relative to the start of an episode.} Folded networks cannot report which
 fundamental domain the agent occupies, but they can carry a label that the symmetry leaves unchanged:
 whether the agent is still in the domain in which the episode began. We decoded
 $z(t) = \text{domain}(t) \oplus \text{domain}(0)$ with a logistic model under
@@ -129,7 +129,7 @@ $0.66$--$0.74$ near episode start toward the across-episode baseline ($0.52$--$0
 $100+$ steps. The effect at the longest bin is markedly weaker for \textit{learned}
 ($p=0.049$, at the edge of detection) than for \textit{axis}/\textit{const} ($p \le 0.0098$),
 though none actually falls to non-significance. The label $z$ is unchanged when a trajectory is
-replaced by its half-turn image, so decoding it does not conflict with exact aliasing: it reads whether
+replaced by its half-turn image, so decoding it does not conflict with an exact fold: it reads whether
 the agent is still in the half of the arena where the episode began, a property of the path rather
 than of the absolute position. The network keeps this relative frame for a window after an episode
 starts, and the frame attenuates toward the steady-state floor rather than vanishing at the first step
@@ -168,7 +168,7 @@ five-step rollout, and the readout chooses the action. Readouts are fitted on $9
 trajectories and their three rotated images and tested on $30$ held-out ones. Each of $50$ starts is run
 together with its three rotated images, from one shared initial state ($200$ trials per network, $60$
 decisions each). A trial is scored by where it ends: at the goal, at one of the goal's rotated images, or
-at none of them. With these symmetric starts an aliased agent reaches the goal and its images equally
+at none of them. With these symmetric starts a folded agent reaches the goal and its images equally
 often by construction. On ground-truth codes, a readout of the true state ends at the goal in $0.97$ of
 trials, a memoryless policy on the current view and the head-direction signal in $0.07$, and random actions in $0.025$ (\texttt{blind\_navigation\_groundtruth.csv}; network results in \texttt{blind\_navigation.csv}). A second test steers the agent to one goal and then, with a second readout, to another; its design, ground truth and declared predictions are in the Supplementary Information.
 
@@ -256,7 +256,7 @@ room it is in, consistent with the account this maze is built to test. The corri
 asymmetry is therefore a real, small, and transient confound specific to the translation
 arrangement, not an alternative explanation for the dissociation itself: it makes the reported
 translation number (averaged over all room-interior timesteps, including the contaminated first
-few) a slightly conservative estimate of the steady-state aliasing, and it does not touch the rotation
+few) a slightly conservative estimate of the steady-state fold, and it does not touch the rotation
 result at all.
 
 \paragraph{Graded-cue sweep.} Room B's views carry a tint $\epsilon$ against fixed per-pixel Gaussian
@@ -300,7 +300,7 @@ floor is $2/\binom{20}{10} = 1.1\times10^{-5}$, and a $p$-value at that floor in
 separation (every network in one group above every network in the other). Bonferroni correction
 across the three planned arena contrasts is applied where stated. Secondary experiments carry
 their own $n$: the prediction-horizon and noisy-signal sweeps use $n = 6$ per cell (floor
-$0.00216$), the isotypic re-run $n = 5$ (floor $0.0079$). Accuracies of aliased codes are compared
+$0.00216$), the isotypic re-run $n = 5$ (floor $0.0079$). Accuracies of folded codes are compared
 to their $1/|G|$ floor by a one-sample $t$-test. No results were
 excluded; models failing a criterion are reported as such rather than dropped.
 
@@ -313,7 +313,7 @@ files from trained checkpoints, and the figure-generation scripts are openly ava
 \url{https://github.com/RavulapalliManas/Thesis_work} (\texttt{project5\_symmetry/}), and will
 be archived on Software Heritage on acceptance. The test suite pins the claims that fail
 silently: the bit-exactness of the batched ensemble against per-model training, that the $k=0$
-target is exactly the anchor observation, that a synthetic $C_2$-aliased code reads chance disambiguation accuracy
+target is exactly the anchor observation, that a synthetic $C_2$-folded code reads chance disambiguation accuracy
 while a code with no spatial signal is distinguishable from it, and that the isotypic identity
 $\mathrm{RA} = P_0 - P_2$ holds. Trained checkpoints and raw trajectories ($\sim$40\,GB) are
 available from the author on request; every published number is reproducible from the committed

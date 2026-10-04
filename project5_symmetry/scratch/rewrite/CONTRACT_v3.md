@@ -49,9 +49,9 @@ title changes. Numbers come from the files named in `v5/NUMBER_SOURCES.md`.
 ## Terminology (one term per concept; established terms only)
 | Concept | Term in the paper | Not used |
 |---|---|---|
-| two positions share one population state | aliasing; aliased (Whitehead & Ballard 1991) | fold, folded |
+| two positions share one population state | the fold; folded; to fold (defined once in the Introduction as perceptual aliasing, Whitehead & Ballard 1991, applied to all positions a symmetry relates) | aliasing as the paper's own term |
 | the opposite | separate; disambiguate | lift |
-| the space the aliased code maps | quotient X/G | folded map |
+| the space the folded code maps | quotient X/G | - |
 | a position's image under a symmetry | partner (defined at first use as "symmetry-related position") | orbit-mate |
 | region the symmetry maps onto its images | fundamental domain; "domain" | copy |
 | the decoder readout | disambiguation accuracy (described operationally; no standard name exists) | orbit-phase decoding |
@@ -66,3 +66,15 @@ title changes. Numbers come from the files named in `v5/NUMBER_SOURCES.md`.
   2026-10-02/04 evidence (residual; replay as one variable; rate remapping), logged in the edit logs.
 - Voice: plain, first-person plural, one point per paragraph stated in its first sentence, no rhetorical
   contrast pairs, no em-dashes, no discovery chronology.
+
+## Amendment, 2026-10-04 (user decision)
+
+The user chose to bring back "fold" as the paper's single named concept ("Bring back 'fold' only"). The paper defines
+it once, in the Introduction, against the established term: "This is perceptual aliasing (Whitehead and Ballard 1991),
+applied to positions that a symmetry relates. ... We call this a fold, and say that the map is folded." From there the
+paper says the fold, folded, to fold. "Aliasing" and "aliased" stay only where they carry the literature's sense
+(perceptual aliasing, aliased observations, aliased belief, aliased views, and one Methods sentence on identical views).
+The other terms of the table are unchanged: partner, fundamental domain / domain, disambiguation accuracy,
+head-direction signal, separate / disambiguate. "Lift", "orbit-phase", "compass", "copy" (as a region) and "encoding"
+(for the signal variants) stay out. Script: scratch/rewrite/apply_fold_v5.py (idempotent; run after apply_si_v5.py).
+Lines above this amendment that say "aliasing" for the paper's concept now read "the fold".

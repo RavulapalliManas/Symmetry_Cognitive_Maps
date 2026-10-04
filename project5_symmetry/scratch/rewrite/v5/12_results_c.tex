@@ -40,7 +40,7 @@ $k$ & \textit{full} & \textit{parity} & \textit{axis} & \textit{const} & \textit
 accuracy against prediction horizon $k$ in the $C_2$ arena (chance $0.5$; decoder of
 Table~\ref{tab:horizon}); \textit{full} and \textit{parity} separate partners at $k \geq 1$, the
 invariant signals (\textit{axis}, \textit{const}) stay near chance. (\textbf{b}) Coverage of the
-self-generated offline trajectory as a fraction of one reference waking path of equal length (dashed line). Coverage steps up at $k = 1$. Position is decoded in raw arena coordinates, which an aliased code does not support, so the panel does not give a valid comparison across signals (Supplementary Information); points are mean $\pm$ s.e.m., $n = 6$. (\textbf{c}) Place-field repetition across two observationally identical
+self-generated offline trajectory as a fraction of one reference waking path of equal length (dashed line). Coverage steps up at $k = 1$. Position is decoded in raw arena coordinates, which a folded code does not support, so the panel does not give a valid comparison across signals (Supplementary Information); points are mean $\pm$ s.e.m., $n = 6$. (\textbf{c}) Place-field repetition across two observationally identical
 compartments ($n = 8$ each): under translation the fields repeat and the room barely decodes
 ($0.515$ against a chance of $0.5$; $0.497$ in replicate networks with whole paths held out,
 Methods), under rotation the fields do
@@ -60,7 +60,7 @@ head-direction signal to use.
 
 Prediction is also not sufficient for every learner. We trained a GRU, an LSTM and a causal transformer
 with a fixed window of $64$ steps to predict the next view in the $C_2$ arena (Supplementary
-Information). All three alias partners under \textit{axis} and \textit{const}, as they must. The two
+Information). All three fold partners together under \textit{axis} and \textit{const}, as they must. The two
 recurrent networks separate partners under \textit{full} ($0.957$ and $0.966$) and, less well than the
 main networks, under \textit{parity} ($0.869$ and $0.905$, against $0.952$). The transformer separates
 nothing, even under \textit{full} ($0.492$), although its validation loss there is lower than that of
@@ -75,12 +75,12 @@ predicted views \citep{levenstein2024}. The number of cells that such a trajecto
 between $k=0$ and $k=1$ under \textit{full}, \textit{parity} and \textit{axis}
 (Fig.~\ref{fig:function}b). Replay is extensive only under \textit{full}: within a domain, an offline
 trajectory covers $0.84$ of what a waking path covers, against $0.25$ under \textit{parity}, $0.30$
-under \textit{axis} and $0.19$ under \textit{const} ($n = 10$ networks each). Aliasing is not what
-limits it. In both decoders we used, the aliased \textit{axis} code covers no less than the
+under \textit{axis} and $0.19$ under \textit{const} ($n = 10$ networks each). The fold is not what
+limits it. In both decoders we used, the folded \textit{axis} code covers no less than the
 \textit{parity} code. The sizes of these ratios depend on the decoder, and we draw no further conclusion
 from replay (Supplementary Information).
 
-\subsection{Aliasing survives a noisy head-direction signal and arises from a learned one}
+\subsection{The fold survives a noisy head-direction signal and arises from a learned one}
 
 The head-direction signal so far is noiseless and supplied from outside. A biological signal drifts and
 is corrected by vision. Two tests ask whether the results depend on the idealisation.
@@ -102,15 +102,15 @@ partners are decoded at $0.971$ ($n=10$). In the $C_2$ arena accuracy falls to c
 $0.504$ in a replicate sweep with trajectories also held out, $n=10$, Methods): position in the arena is
 not recoverable ($R^2 = -0.08$) while position \emph{within} a domain is ($R^2 = 0.89$). In the $C_4$
 arena the result is the same ($0.523$, $n=8$; $R^2_{\text{domain}} = -0.47$, as expected of a code
-aliased by the quarter-turn, which a half-turn decoder cannot read; Fig.~\ref{fig:generality}b).
-Aliasing is therefore not a product of the hand-built signals. It appears whenever the self-motion
+folded by the quarter-turn, which a half-turn decoder cannot read; Fig.~\ref{fig:generality}b).
+The fold is therefore not a product of the hand-built signals. It appears whenever the self-motion
 signal has no reference that the symmetry of the arena would change, which is the situation of a
 head-direction system that has lost its landmark anchor.
 
 \begin{figure}[tp]
 \centering
 \includegraphics[width=0.86\textwidth]{figures/fig5_generality.pdf}
-\caption{\textbf{Aliasing survives a corrupted and a learned head-direction signal.} (\textbf{a})
+\caption{\textbf{The fold survives a corrupted and a learned head-direction signal.} (\textbf{a})
 Corruption \emph{during training}: disambiguation accuracy in the $C_2$ arena for networks
 trained with a head-direction signal randomised on a given fraction of steps (chance $0.5$,
 dashed). \textit{full} and \textit{parity} degrade smoothly, while the invariant signals (\textit{axis},
@@ -119,17 +119,16 @@ the lesion: the lesion is modelled by \emph{silencing} the signal of a trained n
 (Fig.~\ref{fig:lesion}), because randomising the signal of a trained network contradicts
 its egocentric view rather than falling silent, and drives it away from the states it was trained on.
 (\textbf{b}) A learned head-direction signal, integrated from angular velocity, by arena: partners are
-separated in $C_1$ ($0.97$) and aliased in $C_2$ and $C_4$, with no supplied signal.}
+separated in $C_1$ ($0.97$) and folded in $C_2$ and $C_4$, with no supplied signal.}
 \label{fig:generality}
 \end{figure}
 
-\subsection{Silencing the head-direction signal aliases the map only where a symmetry exists}
+\subsection{Silencing the head-direction signal folds the map only where a symmetry exists}
 \label{sec:lesion}
 
 A lesion of the head-direction system removes two things at once: the information the signal carries,
-and its dependence on orientation. The aliasing argument predicts different consequences for the two.
-Losing the information should degrade the map everywhere. Losing the dependence on orientation should
-alias positions only where the arena has a symmetry. In the model the two can be measured separately.
+and its dependence on orientation. The symmetry argument predicts different consequences for the two.
+Losing the information should degrade the map everywhere. Losing the dependence on orientation should fold the map only where the arena has a symmetry. In the model the two can be measured separately.
 
 We silenced the head-direction signal of networks trained with it intact, by setting it to zero on a
 fraction of steps. We silenced the signal and did not randomise it, because an ablated head-direction
@@ -146,7 +145,7 @@ behaves differently and is ordered by symmetry. It falls from $0.986$ to $0.566$
 $0.985$ to $0.567$ in $C_4$, and holds at $0.862$ in $C_1$ ($t = 70.2$, $p = 3\times10^{-19}$). The
 number of fields per unit follows the same division, falling by $11\%$ in $C_1$ and rising by $16\%$ and
 $20\%$ in $C_2$ and $C_4$. The loss of information is comparable in an arena with no symmetry and in one
-with a fourfold symmetry, and aliasing appears in only one of them.
+with a fourfold symmetry, and the fold appears in only one of them.
 
 In the two-room maze the same manipulation reproduces the interaction between lesion and arrangement.
 With the signal silenced on up to $0.6$ of steps, the repetition score under translation stays at
@@ -174,7 +173,7 @@ a third in every arena. The drops are not statistically identical ($F = 10.78$, 
 are not ordered by symmetry: $C_1$ ($-37.6\%$) and $C_4$ ($-38.1\%$) sit at opposite ends of the
 symmetry range and lose indistinguishable amounts, while $C_2$ ($-30.9\%$) loses least. Panels (a) and
 (b) together are the argument: the same lesion degrades the map of the quotient without regard to symmetry
-and aliases it only where a symmetry exists. (\textbf{c}) The two-room maze under the same lesion. The
+and folds it only where a symmetry exists. (\textbf{c}) The two-room maze under the same lesion. The
 \emph{parallel} arm is the reachable null: the signal reads the same in translated rooms by construction, so it
 was never holding those rooms apart, and repetition does not move ($0.996 \to 0.996$). The \emph{radial}
 arm rises. Within-room $R^2$ (blue) is the positive control: it must stay positive, or the repetition

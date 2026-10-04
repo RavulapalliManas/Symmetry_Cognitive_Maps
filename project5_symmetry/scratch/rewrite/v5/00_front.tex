@@ -29,7 +29,7 @@ trained only to predict their next view. Two head-direction signals carried one 
 statistics. One read the same at a position and at its image under a half-turn of the arena; the other
 did not. Networks given the first could not tell a position from its image (decoding accuracy $0.501$;
 chance $0.5$), and networks given the second could ($0.952$). The networks gave one state to exactly the
-positions whose inputs coincide, and this aliasing set what could be learned from the map. A goal learned
+positions whose inputs coincide, as if the arena were folded along its symmetry, and this fold set what could be learned from the map. A goal learned
 at one position spread to its images, rooms that shared a code could not be given different values, and
 the spectrum of the code predicted how fast a linear readout learned, with nothing fitted. Silencing the
 head-direction signal made fields repeat across rotated rooms and left those rooms almost as hard to tell
@@ -71,8 +71,7 @@ trajectory starting at the symmetry-related position, feed the network identical
 A network driven by identical inputs from the same initial state passes through identical states,
 whatever it has learned. If the agent is also as likely to start at one position as at the other, and
 moves in the same way from both, nothing that reads the network's state can tell the two positions
-apart. The positions are \emph{aliased}. This is perceptual aliasing \citep{whitehead1991}, applied to
-positions that a symmetry relates. Rooms in a real maze only approximate the case, because the corridor
+apart. This is perceptual aliasing \citep{whitehead1991}, applied to positions that a symmetry relates. Because the same holds at every position, the map behaves as if the arena had been folded onto itself along the symmetry. We call this a \emph{fold}, and say that the map is \emph{folded}. Rooms in a real maze only approximate the case, because the corridor
 between them breaks the symmetry and an animal that walks from one room to the other can keep track of
 how far it has gone.
 
@@ -105,12 +104,12 @@ network and its inputs, and we silenced the head-direction signal of trained net
 The property that matters is how the signal transforms. In the arena with a half-turn symmetry,
 networks given \textit{parity} tell a position from its symmetry-related partner almost as well as
 networks given \textit{full}, and networks given \textit{axis} cannot tell the two apart at all. In the
-arena with no symmetry the two one-bit signals perform alike. Each signal aliases exactly the symmetries
+arena with no symmetry the two one-bit signals perform alike. Each signal folds the map along exactly the symmetries
 that leave it unchanged, and recurrent networks separate nearly everything else. Reaching that limit
 depends on the learner: a transformer trained on the same views predicts them at least as well and
-separates nothing. The aliased code remains an accurate map of position within one copy of the arena.
-Aliasing then decides what a downstream learner can do with the map. A goal learned at one position is
-carried in full to the positions aliased with it and to no others, a value readout cannot be taught to
+separates nothing. The folded code remains an accurate map of position within one copy of the arena.
+The fold then decides what a downstream learner can do with the map. A goal learned at one position is
+carried in full to the positions folded onto it and to no others, a value readout cannot be taught to
 tell translated rooms apart, and what it learns in one room erodes what it learned in the other. The
 eigenvalue spectrum of the code predicts how fast a linear readout learns, with nothing fitted.
 Silencing the head-direction signal reproduces, in direction, the effects of head-direction lesions on
@@ -118,7 +117,7 @@ repetition and on learning. One practical consequence concerns measurement: unde
 signal that a rotation leaves unchanged, single-cell scores of field symmetry are high even in an arena
 with no symmetry, so they cannot by themselves show that a map gives two places one code.
 
-Three limits apply throughout. The networks alias translated rooms more completely than rats do: apart
+Three limits apply throughout. The networks fold translated rooms more completely than rats do: apart
 from a brief memory of the last room entered, they hold no trace of which room they are in, and they show
 the rate differences between repeated fields that \citet{spiers2015} report only as a weak, direct
 effect of a cue. The head-direction signal is supplied as an input and not learned, except in one

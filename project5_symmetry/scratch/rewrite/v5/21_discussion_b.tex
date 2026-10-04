@@ -14,7 +14,7 @@ any place field, rising to $61.2\%$ in $C_4$). But a boundary-vector cell is tun
 networks show that dependence: removing the head-direction signal drops the boundary-cell fraction from
 $41.6\%$ to $14.0\%$ in $C_1$ and $61.2\%$ to $0.8\%$ in $C_4$ (\texttt{bvc\_tuning.csv}). The observation that matters is the matched contrast (Fig.~\ref{fig:bvc}): \textit{axis} and \textit{parity} support comparable boundary populations
 ($29.2\%$ and $22.1\%$ in $C_2$, \textit{parity} if anything the better fit, $r = 0.482$ against
-$0.449$), yet \textit{axis} aliases partners and \textit{parity} separates them. A boundary-vector model
+$0.449$), yet \textit{axis} folds partners together and \textit{parity} separates them. A boundary-vector model
 has no representation of \emph{which} bit the head-direction signal carries, so it cannot produce the
 same boundary code with opposite maps. A recent local-feature version of the objection
 \citep{lachance2024} holds that a square
@@ -24,7 +24,7 @@ that would inherit it (the head-direction null in medial entorhinal cortex and p
 grid null is weaker because a hexagonal lattice is inversion-symmetric). The local-feature account and
 ours make identical predictions in a square, and the discriminating shape, one where local features and global symmetry disagree, was not part of that study. And
 our own \textit{axis} and \textit{parity} networks see the same walls and form opposite maps. In the
-networks, boundary-vector cells are part of how the predictive code is built; the aliasing argument says
+networks, boundary-vector cells are part of how the predictive code is built; the symmetry argument says
 what any such code can and cannot tell apart.
 
 \begin{figure}[tp]
@@ -37,7 +37,7 @@ two families have the same free parameters. One dot per network. The network gro
 and they require the head-direction signal: the fraction falls from $41.6\%$ to $14.0\%$ in the $C_1$
 arena and from $61.2\%$ to $0.8\%$ in the $C_4$ arena as the signal is removed. (\textbf{b}) The matched contrast. Boundary-cell fraction against disambiguation accuracy, with the chance floor and
 the ceiling of the non-invariant signals both drawn. \textit{axis} and \textit{parity} carry the same one bit and
-support comparable boundary populations, yet only \textit{axis} aliases partners. Same boundary code,
+support comparable boundary populations, yet only \textit{axis} folds partners together. Same boundary code,
 opposite maps: a boundary-vector model has no representation of \emph{which} bit the head-direction
 signal carries, and so cannot produce this dissociation.}
 \label{fig:bvc}
@@ -49,18 +49,18 @@ that is supplied rather than inferred from aliased observations, so whether two 
 are one state or two is an assumption of that model and not a result. Our result supplies the state
 space. Under $G$-equivariance, with a $G$-invariant prior
 and a policy measurable with respect to the aliased belief, the agent's belief process descends to a
-Markov process on $X/G$, because $G$-related states are belief-indistinguishable \citep[][Lemma~1]{nguyen2023equivariant}. The equivalence is set by the observation model, the head-direction signal included, and not by the symmetry of the underlying decision process alone. The half-turn is a symmetry of that process under every signal, so a label taken from it, such as a symmetry-induced homomorphism \citep{ravindran2004, vanderpol2020}, would predict aliasing under \textit{full} and \textit{parity} as well, which the data reject. The right objects are the causal states of the observation process, the coarsest partition of histories that preserves their predicted futures \citep{shalizi2001computational}. Recurrent networks trained to predict their next observation approximate them \citep{zhang2019causal}, and histories in one causal state are bisimilar \citep{ferns2004, zhang2019causal}. The aliased code is then the coarsest partition of histories that preserves the agent's future observations; for fully observed decision processes the corresponding object is the model-irrelevance abstraction \citep{li2006}. For \textit{axis} and \textit{const} in the $C_2$ arena the observations are \emph{exactly} bisimilar (the distinguishable fraction in Table~\ref{tab:bound} is $0.000$), which is why the aliasing there is exact.
+Markov process on $X/G$, because $G$-related states are belief-indistinguishable \citep[][Lemma~1]{nguyen2023equivariant}. The equivalence is set by the observation model, the head-direction signal included, and not by the symmetry of the underlying decision process alone. The half-turn is a symmetry of that process under every signal, so a label taken from it, such as a symmetry-induced homomorphism \citep{ravindran2004, vanderpol2020}, would predict a fold under \textit{full} and \textit{parity} as well, which the data reject. The right objects are the causal states of the observation process, the coarsest partition of histories that preserves their predicted futures \citep{shalizi2001computational}. Recurrent networks trained to predict their next observation approximate them \citep{zhang2019causal}, and histories in one causal state are bisimilar \citep{ferns2004, zhang2019causal}. The folded code is then the coarsest partition of histories that preserves the agent's future observations; for fully observed decision processes the corresponding object is the model-irrelevance abstraction \citep{li2006}. For \textit{axis} and \textit{const} in the $C_2$ arena the observations are \emph{exactly} bisimilar (the distinguishable fraction in Table~\ref{tab:bound} is $0.000$), which is why the fold there is exact.
 
 Two learned-map models can be placed against the same test. The clone-structured cognitive graph \citep{george2021, raju2024} disambiguates aliased observations by transition context and reproduces repetition. Without a head-direction input, a graph trained on two rooms of the same orientation keeps repeating when it is tested on the rotated layout: ``place field repetition persists in the modified layout'' \citep{raju2024}. That is a transfer test. Retrained on the rotated layout with an asymmetric connection between the rooms, the graph separates them, and ``the place field repetition disappeared'' \citep{raju2024}, consistent with the asymmetric connection breaking the symmetry. \citet{raju2024} add that ``an external head direction input'' gives the rotated rooms unique place fields, which is our claim, reached independently in a model with no boundaries and no metric. The Tolman--Eichenbaum machine \citep{whittington2020tolman} factorises a
 structural code that is a function of the action sequence, and an action code that the arena's symmetry
-leaves unchanged aliases it as ours is aliased, so the two agree on the effect and differ in mechanism.
+leaves unchanged folds it as ours is folded, so the two agree on the effect and differ in mechanism.
 
 The role of symmetry has been noted before: \citet{jeffery2023} observes that repetition between
 same-orientation compartments ``is a translational symmetry, which echoes the translational symmetry of
 the environment,'' and that ``directional information is the prime symmetry-breaking cue for place cells.'' That is the intuition
 this paper makes precise and tests. The relevant object
 is the subgroup of the environment's symmetry that the self-motion signal fails to break; a learned
-predictive code must alias the positions that this subgroup relates; a decoder of those positions is
+predictive code must fold together the positions that this subgroup relates; a decoder of those positions is
 bounded at $1/|G|$; and what governs the outcome is how the signal transforms rather than its
 information, so two signals carrying the same single bit give opposite maps (Table~\ref{tab:models}).
 
@@ -121,14 +121,14 @@ observation in animals & source & in this model & verdict \\
 \midrule
 Fields repeat across translationally related identical compartments; path integration does not
 separate them
-& \citet{spiers2015} & translation leaves the head-direction signal unchanged, so the rooms are aliased
+& \citet{spiers2015} & translation leaves the head-direction signal unchanged, so the rooms are folded
 & reproduced \\[4pt]
 Repetition in parallel compartments, markedly less in radial ones; survives removal of the
 orientation landmark; attributed to self-motion and the shape of the environment & \citet{grieves2016} & rotation changes the head-direction signal, so the rooms are separated
 & reproduced \\[4pt]
 Place fields repeat across the arms of a hairpin maze, and the repetition is
 running-direction dependent
-& \citet{derdikman2009} & aliasing makes one unit fire at all $|G|$ positions of an orbit, and
+& \citet{derdikman2009} & the fold makes one unit fire at all $|G|$ positions of an orbit, and
 the direction dependence would enter through the head-direction signal, but we have not built and run a
 hairpin-maze arena to test this directly
 & consistent \\[4pt]
@@ -179,7 +179,7 @@ any prediction horizon; the network's predictive character shows up in offline r
 spatial lead of its fields
 & tested, not found \\[4pt]
 Rate remapping: a slight rate-based discrimination between otherwise repeated fields
-& \citet{spiers2015} & translated rooms are aliased away from the room entrance
+& \citet{spiers2015} & translated rooms are folded away from the room entrance
 (repetition $+0.997$; room decoded on held-out paths at $0.497$ against a chance of $0.5$, and at $0.645$
 in the first three steps after entry); a weak cue adds a room signal only while the cue is
 present, and no rate code that our readouts detect (Discussion)
@@ -202,7 +202,7 @@ Head-direction cells lie on a ring manifold that matures before place and grid c
 \end{tabular}
 \end{table}
 
-The rate-remapping row is where the model and the animals part on aliasing itself.
+The rate-remapping row is where the model and the animals part on the fold itself.
 \citet{spiers2015} reported repetition together with a slight rate-based discrimination between
 visually identical compartments: $13$ of $68$ cells kept the same rank order of firing across the four
 compartments in two baseline sessions, against $3$ expected by chance, and the authors describe the
@@ -223,7 +223,7 @@ as networks trained on it ($0.537$ against $0.538$, $n = 12$ and $6$; difference
 interval $-0.014$ to $0.017$), and networks trained on the cue and tested without it decode at chance
 ($0.504$, $n = 6$). The cue also produces no rate code that our readouts detect. A rate-asymmetry
 readout matched for occupancy reads $0.030$ on a synthetic code whose units change gain between rooms
-with a standard deviation of $0.1$, $0.011$ on an aliased synthetic code, and $0.007$ to $0.009$ in the
+with a standard deviation of $0.1$, $0.011$ on a folded synthetic code, and $0.007$ to $0.009$ in the
 networks without and with the cue (Supplementary Information). We therefore do not count this as the
 rate-based discrimination of \citet{spiers2015}: without a cue the model shows no room signal, and with
 a cue it shows the cue. The prediction declared before the sweep, that rate changes would precede
@@ -242,7 +242,7 @@ no non-negativity constraint \citep{sorscher2023unified}. The network has no mem
 theta, or excitatory--inhibitory separation, and is trained once on a fixed arena, so it speaks to the
 representation a predictive objective converges to, not to drift across sessions; the main results use one
 architecture (hidden size $500$, horizon $k=5$), and hidden and arena size are not swept. A GRU and an
-LSTM trained on the next view alias the same symmetries and separate partners under \textit{full},
+LSTM trained on the next view fold the same symmetries and separate partners under \textit{full},
 and more weakly than the main networks under \textit{parity}; a transformer that sees a fixed window of the
 last $64$ steps separates no partners even under \textit{full} (Supplementary Information). Reaching
 the limit the inputs set therefore depends on the learner.
@@ -259,9 +259,8 @@ minimal additions to the model (Supplementary Information). Mice keep a code for
 of a compartment for at least $5$\,s \citep{keinath2020}, whereas our networks keep one mainly in the first three steps after entry.
 Making $20\%$ of units slow (time constant $50$ steps) made the room code persist in translated rooms
 (decoding from step $10$ on $0.567$ against $0.488$, higher in all $8$ paired networks) without removing
-the aliasing, at a cost in rotated rooms at entry. Disoriented mice in a symmetric chamber adopt one of the
-symmetry-related orientations of their map \citep{keinath2017}, whereas our networks alias the
-orientations; in closed-loop navigation they choose the nearest image of a goal at each step and do not
+the fold, at a cost in rotated rooms at entry. Disoriented mice in a symmetric chamber adopt one of the
+symmetry-related orientations of their map \citep{keinath2017}, whereas our networks fold the orientations together; in closed-loop navigation they choose the nearest image of a goal at each step and do not
 keep one orientation through a trial (Supplementary Information). A
 head-direction ring reset by learned landmark associations did not commit to one orientation even
 without a network attached (at best $0.40$ of episodes against a declared bar of $0.80$), so we trained

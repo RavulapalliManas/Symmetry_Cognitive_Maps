@@ -4,7 +4,7 @@ A recurrent network trained only to predict its next view represents an arena up
 its inputs cannot distinguish. Which symmetries those are is decided by how the head-direction signal
 transforms and not by how much it tells. A one-bit signal that a half-turn reverses separates half-turn
 partners nearly as well as the full heading, and a one-bit signal that a half-turn leaves unchanged does
-not separate them at all. The aliased code is an accurate map of the quotient $X/G$, and it fixes what
+not separate them at all. The folded code is an accurate map of the quotient $X/G$, and it fixes what
 a downstream learner can and cannot learn. The argument is not specific to head direction. Any
 self-motion signal can separate only those symmetric positions at which it reads differently, and a
 pure speed signal separates almost none. Head direction is the signal we could vary cleanly. The limit
@@ -22,10 +22,9 @@ related by translations, and the authors conclude ``path integration is not used
 spontaneously'' to separate them. \citet{grieves2016} then compared two arrangements of four identical compartments. In parallel, ``place cells often exhibited repeated fields.'' At $60^\circ$ to one
 another, ``significantly less place field repetition was apparent'' (all $p < 0.0001$). The contrast
 survived removal of the orientation landmark, so it does not depend on extra-maze vision, and the
-authors attribute it to ``directional information derived from the animal's self-motion, and from the overall shape of the environment.'' The aliasing
-argument gives the reason. A head-direction signal reads the same in translated rooms and differently
+authors attribute it to ``directional information derived from the animal's self-motion, and from the overall shape of the environment.'' The symmetry argument gives the reason. A head-direction signal reads the same in translated rooms and differently
 in rotated ones, so the inputs of a predictive network are identical across parallel compartments and
-differ across radial ones. The network must alias the first and may separate the second.
+differ across radial ones. The network must fold the first and may separate the second.
 
 The same study measured a behavioural cost. In a separate cohort, rats learned an odour--location
 discrimination that required telling the four compartments apart, and learning ``was significantly
@@ -62,7 +61,7 @@ expected to give a graded and unreliable effect.
 
 The argument makes a signed prediction for a lesion. In parallel compartments the head-direction signal
 never distinguished the rooms, so removing it should change nothing there. In radial compartments the
-signal is what distinguishes the rooms, so removing it should alias them, and repetition should appear
+signal is what distinguishes the rooms, so removing it should fold them together, and repetition should appear
 where intact animals show little.
 
 \citet{harland2017} ran this experiment. Bilateral lesions of the lateral mammillary nuclei abolish the
@@ -77,7 +76,7 @@ unchanged by the rotation that relates the compartments. And the apparatus stood
 enclosure with no polarising cue, so no landmark was available to distinguish the compartments once the
 head-direction signal was gone. The prediction, its null half included, is what the data show, with no
 parameter fitted. The intact rats of the same study add a point. They ran in the radial layout, where a
-signal unchanged by rotation would have aliased the compartments without any surgery, and their place
+signal unchanged by rotation would have folded the compartments without any surgery, and their place
 fields did \emph{not} repeat. The map was reading a signal that distinguishes rotated rooms.
 
 The behavioural half of that experiment has been run in the radial arrangement. \citet{smith2019} trained
@@ -94,9 +93,9 @@ where the rats' is partial. The parallel arm, lesioned animals in translated com
 model predicts no change in telling the rooms apart, has not been tested.
 
 A lesion in an animal removes the information the signal carries and its dependence on orientation
-together, and cannot say which of the two aliases the map. The model lesion can
+together, and cannot say which of the two folds the map. The model lesion can
 (Section~\ref{sec:lesion}): the loss of information degrades the map by a similar amount with or
-without a symmetry, and aliasing appears only where a symmetry exists.
+without a symmetry, and the fold appears only where a symmetry exists.
 
 The same distinction reconciles two lesion studies that appear to disagree. Harland's lesioned place cells carried less spatial information ($1.29$ to $1.05$~b/s, in the source's notation) and had higher sparsity ($0.32$ to $0.37$), and their fields repeated. Yet anterodorsal and postsubicular lesions in a cylinder degrade place fields, lowering spatial coherence and information content and, after postsubicular lesions, leaving fields unstable from session to session; field number ($1.29$ in controls against $1.53$), size and in-field rate do not change significantly \citep{calton2003}. Read as statements about what a head-direction lesion does, these disagree. They stop
 disagreeing once the layout of each experiment is taken into account. Calton et al.\ recorded in a cylinder
@@ -104,12 +103,12 @@ whose inside was ``featureless, except for a white card occupying $\sim 100^\cir
 polarising landmark at a definite bearing, which breaks the rotational symmetry. Harland's compartments
 were identical, behind a black curtain, with no polarising cue, so the symmetry was intact. A lesion of
 the head-direction system cannot create a symmetry; it can only stop distinguishing positions that a
-symmetry relates. Where another cue already distinguishes them, the lesion degrades the map and aliases
-nothing. Where the head-direction signal was the only thing distinguishing them, the lesion aliases
+symmetry relates. Where another cue already distinguishes them, the lesion degrades the map and folds
+nothing. Where the head-direction signal was the only thing distinguishing them, the lesion folds
 them. Our networks show both outcomes (Fig.~\ref{fig:lesion}d). The account also predicts that
 repetition can give way with experience. \citet{carpenter2015} found that the grid code across two
 connected compartments begins repeated and becomes a single global representation with experience. In our
-terms the repeated code is the aliased one, and it separates once the animal acquires any cue (a faint
+terms the repeated code is the folded one, and it separates once the animal acquires any cue (a faint
 distal landmark, a learned context) that distinguishes the compartments where the head-direction signal
 could not. We did not model this transition.
 
@@ -145,9 +144,9 @@ head-direction cells are recorded in the same retrosplenial tissue, electrophysi
 (peak-to-trough $163\,\mu$s against $402\,\mu$s), and their tuning does not take on the symmetry of the
 layout. \citet{zhang2022} draw the consequence themselves: ``the
 preservation of a global HD signal also allows for the possibility of disambiguation.'' If a signal that
-distinguishes rotated positions survives, the map could read it, and aliasing need never occur. The
-answer lies in what the argument claims. It does not say that the head-direction system aliases the
-map. It says that a predictive code aliases the symmetries that the signal \emph{it reads} cannot
+distinguishes rotated positions survives, the map could read it, and the fold need never occur. The
+answer lies in what the argument claims. It does not say that the head-direction system folds the
+map. It says that a predictive code folds the map along the symmetries that the signal \emph{it reads} cannot
 distinguish. Two directional populations, one unchanged by the symmetry and one not, turn this into an
 empirical question: which one does the hippocampal map read? The lesion answers it. Destroying the
 head-direction system removes the population that distinguishes rotated positions; if the map had been
@@ -169,16 +168,16 @@ where \citeauthor{lachance2024}'s effect is strongest, \emph{does} project monos
 subiculum \citep{naber2001}, and there the evidence is the lesion, not the anatomy.
 
 This changes how the multidirectional cells of \citet{zhang2022} should be read, by us as by others.
-They are not the input whose reading aliases the map. They are a directional code whose own tuning has
+They are not the input whose reading folds the map. They are a directional code whose own tuning has
 taken on the symmetry that its inputs cannot distinguish. Our networks separate the two cases in both
-directions. A symmetric tuning curve is \emph{not sufficient} to infer an aliased map: give a network
+directions. A symmetric tuning curve is \emph{not sufficient} to infer a folded map: give a network
 the \textit{axis} signal in the
 $C_1$ arena, with no symmetry at all, and its units are already $93\%$ bidirectional while partners
 remain separated (accuracy $0.971$, orbit-held-out decoder); put the same signal in the $C_2$ arena and the
-tuning barely moves ($0.997$) while partners become aliased ($0.552$). Nor is it \emph{necessary}: the
-most completely aliased networks, \textit{const} in $C_4$, sit on the
+tuning barely moves ($0.997$) while the map folds ($0.552$). Nor is it \emph{necessary}: the
+most completely folded networks, \textit{const} in $C_4$, sit on the
 $1/4$ ceiling with \emph{flat} tuning ($m_1 = 0.011$, $m_2 = 0.009$), because a $C_4$-symmetric function
-of four headings is a constant. A fully aliased map can come with no directional tuning, and a
+of four headings is a constant. A fully folded map can come with no directional tuning, and a
 map that separates every position with strongly bidirectional tuning. \emph{No multidirectional tuning
 curve in cortex licenses an inference about the hippocampal map}, and neither does its absence. This also
 removes the apparent paradox in

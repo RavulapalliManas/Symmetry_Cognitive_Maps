@@ -54,9 +54,9 @@ half-turn-symmetric landmark layout, accuracy is $0.935$ under \textit{parity} a
 \textit{axis}, with $0.983$ under \textit{full} and $0.494$ under \textit{const} ($n = 6$ networks each;
 \textit{parity} against \textit{axis}, $p = 0.0022$; Methods).
 
-\subsection{Each signal aliases exactly the symmetries that leave it unchanged}
+\subsection{Each signal folds the map along exactly the symmetries that leave it unchanged}
 
-The theorem predicts more than chance-level decoding. If a code aliases every orbit of a group $G$, a
+The theorem predicts more than chance-level decoding. If a code folds every orbit of a group $G$, a
 decoder that must choose among the $|G|$ positions of an orbit is right with probability $1/|G|$ at
 most, a number with no free parameter. The $C_4$ arena tests this for two groups at once
 (Table~\ref{tab:c4}, Fig.~\ref{fig:ceiling}). \textit{const} is unchanged by every rotation, and its
@@ -86,7 +86,7 @@ signal & invariance & measured & predicted ceiling \\
 \centering
 \includegraphics[width=0.62\textwidth]{figures/fig_ceiling.pdf}
 \caption{\textbf{The $C_4$ arena reproduces the ceilings set by each group.} Four-way disambiguation
-accuracy in the $C_4$ arena (one dot per network; bar, mean; chance $0.25$). A code that aliases every
+accuracy in the $C_4$ arena (one dot per network; bar, mean; chance $0.25$). A code that folds every
 orbit of $G$ can name the coset but not the orbit element, so a $|G|$-way decoder is bounded by $1/|G|$.
 \textit{const}, invariant under the full $C_4$ group, falls to the $1/4$ ceiling (dotted); the
 $C_2$-invariant \textit{axis} falls to the $1/2$ ceiling; \textit{full} and \textit{parity}, not
@@ -99,10 +99,10 @@ The \textit{const} code in the $C_4$ arena also shows why the group matters when
 Decoded against the half-turn alone it looks as if it carried no spatial information, yet position
 within a quarter of the arena is decodable from it ($R^2 = +0.646$, minimum $+0.535$ across the four
 \textit{const} networks of the original sweep), and its four-way accuracy sits on the $C_4$ floor
-($0.248$ in the replicate sweep, Table~\ref{tab:c4}). A code aliased by a larger group than the readout
+($0.248$ in the replicate sweep, Table~\ref{tab:c4}). A code folded by a larger group than the readout
 assumes is easily mistaken for a code that has stopped representing space.
 
-Under \textit{axis} and \textit{const}, the aliasing of half-turn partners is exact. A trajectory and its
+Under \textit{axis} and \textit{const}, the fold of half-turn partners is exact. A trajectory and its
 half-turn image present identical views and identical encoded movement signals, so from the same
 initial state the network passes through identical states, whatever its weights. The trained networks
 confirm it: the largest difference between the states of mirrored trajectories is $0.000$ in every
@@ -160,37 +160,37 @@ s4 & \textit{axis} / \textit{const}  & 0.000 & 0.500 & 0.505 / 0.506 \\
 \end{tabular}
 \end{table}
 
-\subsection{An aliased code is an accurate map of one domain}
+\subsection{A folded code is an accurate map of one domain}
 
 Chance-level decoding is a negative result, and a code that had merely degraded would produce it too.
-The aliasing argument predicts something more specific: the code should remain an accurate map, of a
+The symmetry argument predicts something more specific: the code should remain an accurate map, of a
 smaller space. A half-turn divides the arena into two \emph{fundamental domains}, regions that the
-symmetry maps onto each other. An aliased code should say where the agent is within a domain and
+symmetry maps onto each other. A folded code should say where the agent is within a domain and
 nothing about which domain it is in. The space it maps is the quotient $X/G$: the set of positions $X$
 with each orbit of the group $G$ merged into one point.
 
-The aliased networks do keep position within a domain. For $104$ of the $112$ networks,
+The folded networks do keep position within a domain. For $104$ of the $112$ networks,
 $\max(R^2_{\text{raw}}, R^2_{\text{domain}}) \ge 0.81$, where the two values are the accuracies of
 linear decoders for position in the arena and for position within a domain (Fig.~\ref{fig:manifold}).
 The eight exceptions are \textit{const} in the $C_4$ arena, which fails both half-turn readouts
-($R^2_{\text{raw}} = -0.069$, $R^2_{\text{domain}} = -0.589$) because it is aliased by the whole $C_4$
+($R^2_{\text{raw}} = -0.069$, $R^2_{\text{domain}} = -0.589$) because it is folded by the whole $C_4$
 group, as described above. Across networks and signals, position within a domain and disambiguation
 accuracy vary independently (Supplementary Information, Fig.~S11).
 
 \begin{figure}[tp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_manifold.pdf}
-\caption{\textbf{Aliasing in the geometry of the code.} (\textbf{a}) The distance between
+\caption{\textbf{The fold in the geometry of the code.} (\textbf{a}) The distance between
 a cell's population state and that of its $180^\circ$ image, in units of the distance to an
 adjacent cell. One dot per network, $n=10$ per condition; bar, mean; whiskers, $95\%$ bootstrap
 interval. Below one, partners sit closer together than spatial neighbours do. Only \textit{axis} in the
 $C_2$ arena is below one ($0.457 \pm 0.004$); the same
 signal with no symmetry in the arena is not (\textit{axis}/$C_1$, $1.872$), nor is
 \textit{parity}/$C_2$ ($2.083$), nor \textit{full}/$C_2$ ($2.675$). The ratio is computed in the
-full hidden space, so it is not an artefact of the projection used to plot it: the aliased case
+full hidden space, so it is not an artefact of the projection used to plot it: the folded case
 reads below one and every other case above one under nonlinear embeddings
 (Isomap, t-SNE) as well as PCA. (\textbf{b}, \textbf{c}) Position-conditioned population manifold
-of the most and the least aliased condition (one point per arena cell, PCA to three dimensions,
+of the most and the least folded condition (one point per arena cell, PCA to three dimensions,
 coloured by fundamental domain), illustrative; the ratio in (a) is the quantitative claim. The
 two domains superimpose under \textit{axis}/$C_2$ and occupy separate regions under
 \textit{full}/$C_2$. We reduce with PCA because the claim is metric, that two positions coincide,
@@ -222,7 +222,7 @@ embedding, a position and its partner lie at $0.17$--$0.18$ of the distance betw
 \begin{figure}[tp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_isometry.pdf}
-\caption{\textbf{The aliased code is a map of the quotient.} One dot per network ($n=10$ per
+\caption{\textbf{The folded code is a map of the quotient.} One dot per network ($n=10$ per
 condition, $8$ for $C_4$); stress is Kruskal stress-1 at optimal scale, lower is a better fit.
 (\textbf{a}) Fit to the arena metric $d_X$ against fit to the quotient metric $d_{X/C_2}$, with the
 line of equal fit. \textit{full} and \textit{parity} lie above it, so they are better described as
@@ -230,7 +230,7 @@ maps of $X$; \textit{axis} lies below it, so it is better described as a map of 
 line, the stress returned when the code's spatial content is destroyed by shuffling, a reachable
 ceiling. (\textbf{b}) The control for the compression artefact: $d_{X/G} \le d_X$ pointwise, so any
 group shrinks long distances. A sham order-2 group (translation by half the arena) compresses
-identically but is not a symmetry, and the aliased code prefers the true $C_2$ over it by $0.343$.
+identically but is not a symmetry, and the folded code prefers the true $C_2$ over it by $0.343$.
 (\textbf{c}) The same claim without any metric: the cosine between the population state at $x$ and
 at its $180^\circ$ image. Under \textit{axis} in the $C_2$ arena it is $0.990$, so the orbit is one
 point; under \textit{parity}, which carries the same one bit, it is $0.741$.}

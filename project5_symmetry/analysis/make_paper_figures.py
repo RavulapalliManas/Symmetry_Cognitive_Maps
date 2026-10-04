@@ -623,7 +623,7 @@ def fig1_overview(data: Path, figs: Path):
     axCap = fig.add_subplot(gsc[2]); axCap.axis('off')
     axCap.set_xlim(0, 1); axCap.set_ylim(0, 1)
     axCap.text(0.0, 0.92, 'same head-direction reading', fontsize=6.0, color=TWO['translation'], ha='left')
-    axCap.text(0.0, 0.82, r'$\Rightarrow$ rooms aliased $\Rightarrow$ fields repeat', fontsize=6.0,
+    axCap.text(0.0, 0.82, r'$\Rightarrow$ map folds $\Rightarrow$ fields repeat', fontsize=6.0,
                color=TWO['translation'], ha='left', fontweight='bold')
     axCap.text(0.0, 0.62, 'different head-direction reading', fontsize=6.0, color=TWO['rotation'], ha='left')
     axCap.text(0.0, 0.52, r'$\Rightarrow$ rooms separated $\Rightarrow$ fields remap', fontsize=6.0,
@@ -1093,7 +1093,7 @@ def figS_robustness(data: Path, figs: Path):
         ax[0].bar(x + (mi - 1) * w, vals, w * 0.9, color=HD_COLOR[hd], label=hd, edgecolor='none')
     ax[0].axhline(1.0, ls='--', color='#999', lw=0.8)
     ax[0].set_yscale('log'); ax[0].set_xticks(x); ax[0].set_xticklabels([e[1] for e in embs], rotation=20)
-    ax[0].set_ylabel('partner / neighbour distance  (<1 = aliased)')
+    ax[0].set_ylabel('partner / neighbour distance  (<1 = folded)')
     ax[0].legend(fontsize=6, loc='upper left'); _panel(ax[0], 'a')
     # (b) nonlinear decoders agree with the linear readout
     decs = ['linear', 'knn', 'mlp']; dshade = ['#2E4763', '#6E6E6E', '#9C4A2F']
@@ -1392,7 +1392,7 @@ def fig_isometry(data: Path, figs: Path):
     aB.legend(fontsize=5, frameon=False, loc='upper left', handletextpad=0.3)
     aB.annotate('', xy=(2, 0.19), xytext=(2, 0.534),
                 arrowprops=dict(arrowstyle='<->', lw=0.6, color=INK))
-    aB.text(2.08, 0.35, 'aliasing is\nsymmetry-specific', fontsize=5, color=INK, va='center')
+    aB.text(2.08, 0.35, 'the fold is\nsymmetry-specific', fontsize=5, color=INK, va='center')
     _panel(aB, 'b')
 
     # (c) the matched test, metric-free: is H(x) = H(g.x)?  axis and parity carry the same one bit.
@@ -1507,9 +1507,9 @@ def fig_cellprops(data: Path, figs: Path):
     ax.set_yticks(range(len(METRICS)))
     ax.set_yticklabels([m[1] for m in METRICS])
     ax.set_xlabel('symmetry-specific component\n(fraction of the degradation effect)')
-    ax.text(0.60, 6.42, 'aliasing', fontsize=6, color='#9C4A2F', fontweight='bold',
+    ax.text(0.60, 6.42, 'the fold', fontsize=6, color='#9C4A2F', fontweight='bold',
             ha='center')
-    ax.text(-0.42, 3.9, 'zero = silencing the\nsignal does the same\nwhere nothing can\nbe aliased',
+    ax.text(-0.42, 3.9, 'zero = silencing the\nsignal does the same\nwhere nothing\ncan fold',
             fontsize=5.0, color='#777777', va='center', ha='left')
     ax.set_xlim(-0.45, 0.95)
     ax.set_ylim(-0.7, len(METRICS) - 0.15)
@@ -1699,7 +1699,7 @@ def fig_manifold(data: Path, figs: Path):
     aA.axhline(1.0, color=INK, lw=0.8, zorder=2)
     aA.text(3.42, 1.06, 'partners as far apart\nas spatial neighbours',
             fontsize=4.6, color='#666666', ha='right')
-    aA.text(0.0, 0.80, 'ALIASED', fontsize=5.4, color=HD_COLOR['axis'], fontweight='bold',
+    aA.text(0.0, 0.80, 'FOLDED', fontsize=5.4, color=HD_COLOR['axis'], fontweight='bold',
             ha='center')
     aA.set_xticks(range(len(PANELS)))
     aA.set_xticklabels([lab[k] for k in PANELS], rotation=20, ha='right')
@@ -1746,7 +1746,7 @@ def _jit(n, w, rng):
 
 
 def fig_learnable(data: Path, figs: Path):
-    """What an aliased code makes learnable: goal transfer, value learning, interference, lesion."""
+    """What a folded code makes learnable: goal transfer, value learning, interference, lesion."""
     need = ['goal_transfer', 'td_value_curves', 'td_value_readout']
     if any(not (data / f'{n}.csv').exists() for n in need):
         print('  skip fig_learnable: missing', need); return

@@ -87,7 +87,7 @@ group, and fields repeat at all four $90^\circ$-related locations.}
 \caption{The trained population is a realistic cell-type mixture, scored by the criteria applied
 to real recordings. (\textbf{a}) Fraction of units classified as place cells (Skaggs spatial
 information above threshold) and as border-modulated (a third or more of the rate-map mass in the
-outer ring), by head-direction signal, pooled across arenas. The composition is stable across signals. (\textbf{b}) Fields per place cell by signal and arena ($C_1/C_2/C_4$): it rises with both the invariance of the signal and arena symmetry, from $1.78$ to $3.39$, as expected when one unit fires at every aliased position. Aliasing rearranges where fields sit and multiplies them without changing the cell-type makeup. Bars are mean $\pm$ s.e.m.\ over networks.}
+outer ring), by head-direction signal, pooled across arenas. The composition is stable across signals. (\textbf{b}) Fields per place cell by signal and arena ($C_1/C_2/C_4$): it rises with both the invariance of the signal and arena symmetry, from $1.78$ to $3.39$, as expected when one unit fires at every folded position. The fold rearranges where fields sit and multiplies them without changing the cell-type makeup. Bars are mean $\pm$ s.e.m.\ over networks.}
 \end{figure}
 
 \clearpage
@@ -121,15 +121,15 @@ open arena shows no angular loop in the leading diffusion coordinates (loop scor
 the annulus, theta and figure-8 arenas do ($0.61$--$0.83$); the manifolds nonetheless remain
 moderately high-dimensional (intrinsic dimension $5$--$7$). \textbf{Bottom:} the $C_2$ arena, coloured by which of the two partners the agent occupies. The diffusion distance between a position and its $180^\circ$
 image, in units of the distance to a spatial neighbour, is $3.79$ under \textit{full} and $2.72$
-under \textit{parity} but collapses to $0.22$ under \textit{axis}: the aliasing is a property of the diffusion geometry, not of any linear projection.}
+under \textit{parity} but collapses to $0.22$ under \textit{axis}: the fold is a property of the diffusion geometry, not of any linear projection.}
 \end{figure}
 
 \clearpage
 \section{The wake manifold has the geometry of $X/G$, not $X$}
 
 The previous section's diffusion-distance collapse (position vs.\ $180^\circ$ image, $0.22$ under
-\textit{axis} against $2.72$--$3.79$ for the signals that are not invariant) shows that the aliasing appears in a nonlinear, density-robust metric and is not an artefact of a linear projection. It does not by
-itself say what shape the manifold has taken. We ask that question directly: is the population code, once aliased, a map of the physical arena $X$, or of the quotient $X/G$?
+\textit{axis} against $2.72$--$3.79$ for the signals that are not invariant) shows that the fold appears in a nonlinear, density-robust metric and is not an artefact of a linear projection. It does not by
+itself say what shape the manifold has taken. We ask that question directly: is the population code, once folded, a map of the physical arena $X$, or of the quotient $X/G$?
 
 If it is $X/G$, a position and its $180^\circ$ image under \textit{axis} should not merely be
 \emph{closer} than average in neural space, they should be nearly the same point, to within the
@@ -216,10 +216,10 @@ same-orientation field pairs is positively correlated ($r = 0.23$; $127$ pairs, 
 rats; Fig.~\ref{figS:ca1}), and pairs in orthogonally-oriented alleys are uncorrelated ($r =
 -0.06$).
 
-This dataset cannot, however, separate aliasing from a conjunctive place-by-direction code, which would produce the same correlation without any aliasing: a cell with a global directional
+This dataset cannot, however, separate a fold from a conjunctive place-by-direction code, which would produce the same correlation without any fold: a cell with a global directional
 preference has consistently signed directional indices across all its same-orientation fields. Two
 controls make the ambiguity explicit. The correlation is if anything stronger among
-\emph{non-repeating} cells ($r = 0.63$, though only $12$ pairs), so it does not require the field repetition that aliasing predicts; and the directional index is a stable per-cell property
+\emph{non-repeating} cells ($r = 0.63$, though only $12$ pairs), so it does not require the field repetition that the fold predicts; and the directional index is a stable per-cell property
 (mixed-effects intraclass correlation $0.31$), so a cell-scramble that preserves each cell's
 overall directionality reproduces the correlation ($r = 0.52$, above the observed value). We
 therefore report the CA1 correlation as \emph{consistent with} the account but not diagnostic of it; separating the two accounts requires per-cell head-direction tuning, or the parallel-versus-radial manipulation of \citet{grieves2016} read out directionally.
@@ -229,7 +229,7 @@ therefore report the CA1 correlation as \emph{consistent with} the account but n
 \includegraphics[width=0.72\textwidth]{figures/figS_ca1.pdf}
 \caption{Exploratory reanalysis of CA1 city-block data \citep{hockeimer2023}: consistent with the account but not diagnostic. (\textbf{a}) For repeating cells, same-orientation field-DI
 pairs are weakly positively correlated ($r=0.23$). (\textbf{b}) Non-repeating cells show a similar
-correlation ($r=0.63$), so the effect does not require the repetition that aliasing predicts, and a
+correlation ($r=0.63$), so the effect does not require the repetition that the fold predicts, and a
 directionality-matched cell-scramble reproduces it ($r=0.52$). The correlation is therefore not
 separable from a conjunctive place-by-direction code; a decisive test needs per-cell
 head-direction tuning.}
@@ -240,23 +240,23 @@ head-direction tuning.}
 \section{Position within a domain and disambiguation accuracy vary independently}
 
 Figure~\ref{figS:cosetphase} plots within-domain position ($R^2_{\text{domain}}$) against
-disambiguation accuracy for every network and signal in the main sweep. The two quantities move independently: domain position is high (typically $0.8$--$0.9$) regardless of whether the signal is invariant, while disambiguation accuracy is high only for the signals that are not invariant and sits at chance for the invariant ones in a symmetric arena. This is the pattern expected of aliasing and not of a collapse of the spatial code: the network keeps a reproducible map of the fundamental domain and loses only which domain the agent occupies.
+disambiguation accuracy for every network and signal in the main sweep. The two quantities move independently: domain position is high (typically $0.8$--$0.9$) regardless of whether the signal is invariant, while disambiguation accuracy is high only for the signals that are not invariant and sits at chance for the invariant ones in a symmetric arena. This is the pattern expected of a fold and not of a collapse of the spatial code: the network keeps a reproducible map of the fundamental domain and loses only which domain the agent occupies.
 
 \begin{figure}[h!]
 \centering
 \includegraphics[width=0.72\textwidth]{figures/figS_coset_phase.pdf}
-\caption{Within-domain position ($R^2_{\text{domain}}$) versus disambiguation accuracy, every network and signal, arenas $C_1$/$C_2$/$C_4$. High domain $R^2$ co-occurs with high accuracy for the signals that are not invariant (\textit{full}, \textit{parity}) and with chance-level accuracy for the invariant ones (\textit{axis}, \textit{const}) in a symmetric arena: position within a domain is kept while the domain is lost. The point near $R^2_{\text{domain}} = -0.6$ is \textit{const} in the $C_4$ arena, aliased by the full $C_4$ group in a way a $C_2$-based readout cannot see (main text).}
+\caption{Within-domain position ($R^2_{\text{domain}}$) versus disambiguation accuracy, every network and signal, arenas $C_1$/$C_2$/$C_4$. High domain $R^2$ co-occurs with high accuracy for the signals that are not invariant (\textit{full}, \textit{parity}) and with chance-level accuracy for the invariant ones (\textit{axis}, \textit{const}) in a symmetric arena: position within a domain is kept while the domain is lost. The point near $R^2_{\text{domain}} = -0.6$ is \textit{const} in the $C_4$ arena, folded by the full $C_4$ group in a way a $C_2$-based readout cannot see (main text).}
 \label{figS:cosetphase}
 \end{figure}
 
-\section{Aliasing in the shape of the population code: two-room maze}
+\section{The fold in the shape of the population code: two-room maze}
 
-The main text reports aliasing as a classifier's cross-validated accuracy. Figure~\ref{figS:isomap}
+The main text reports the fold as a classifier's cross-validated accuracy. Figure~\ref{figS:isomap}
 asks the same question with no decoder at all: does the shape of the population activity itself
 look like one room or two? We took the horizon-sweep networks (main text) at $k=3$ and built an
 Isomap embedding of the wake population state (cosine metric, 150 nearest neighbours, following \citet{levenstein2024}), coloured by which physical room produced each state, a label the embedding never sees. For each of the 36 matched positions in the two rooms we measured the
 distance, in the embedding, between room A's and room B's centroid for that position, normalised
-by the embedding's overall spread. Under translation, where the Theorem predicts aliasing, this matched-cell distance is $0.13 \pm 0.01$ (mean $\pm$ s.d., $n=8$ seeds): a position in room B embeds almost exactly where its partner in room A does. Under rotation, where the head-direction signal reads differently at corresponding places and the Theorem does not predict aliasing, the same distance is $1.31 \pm 0.16$, an order
+by the embedding's overall spread. Under translation, where the Theorem predicts a fold, this matched-cell distance is $0.13 \pm 0.01$ (mean $\pm$ s.d., $n=8$ seeds): a position in room B embeds almost exactly where its partner in room A does. Under rotation, where the head-direction signal reads differently at corresponding places and the Theorem does not predict a fold, the same distance is $1.31 \pm 0.16$, an order
 of magnitude larger (exact two-sided Mann--Whitney $U$, $n=8$ vs.\ $8$, $p=1.55\times10^{-4}$,
 the floor for this $n$). The result is unchanged embedding into three dimensions instead of two
 ($0.17 \pm 0.02$ vs.\ $1.72 \pm 0.22$, same $p$), so the two-dimensional panel below is not
@@ -282,35 +282,35 @@ visibly more separated regions of the embedding.}
 \clearpage
 \section{Nonlinear decoders also read chance under the invariant signals}
 
-The main text reports disambiguation accuracy from a linear (logistic) decoder, so a natural worry is that the aliased codes carry information about the partner that a linear readout cannot reach. They do not. On the same
+The main text reports disambiguation accuracy from a linear (logistic) decoder, so a natural worry is that the folded codes carry information about the partner that a linear readout cannot reach. They do not. On the same
 $C_2$ population states, a $k$-nearest-neighbour decoder and a multi-layer perceptron also sit at chance
-for the invariant signals (\textit{axis}: $0.537$ and $0.535$; \textit{const}: $0.531$ and $0.531$; $n=6$), and both separate partners under \textit{full} and \textit{parity} (every network $\ge 0.90$). The information is absent from the aliased code, not merely hidden from a linear readout.
+for the invariant signals (\textit{axis}: $0.537$ and $0.535$; \textit{const}: $0.531$ and $0.531$; $n=6$), and both separate partners under \textit{full} and \textit{parity} (every network $\ge 0.90$). The information is absent from the folded code, not merely hidden from a linear readout.
 
 \section{Three single-cell readouts fail in the same way}
 
-An invariant head-direction signal makes the code look symmetric whether or not the arena is, so single-cell measures of symmetry indicate aliasing even in the $C_1$ arena, where none can exist. Three readouts have this defect, which is why the main text reports disambiguation accuracy, whose null holds in the $C_1$ arena, as primary throughout.
+An invariant head-direction signal makes the code look symmetric whether or not the arena is, so single-cell measures of symmetry indicate a fold even in the $C_1$ arena, where none can exist. Three readouts have this defect, which is why the main text reports disambiguation accuracy, whose null holds in the $C_1$ arena, as primary throughout.
 
 \emph{Rotational autocorrelation} is $\mathrm{RA} = P_0 - P_2$ in the isotypic power spectrum
 (Fig.~\ref{figS:population}b, c), and is blind to $C_2$ structure by construction: invariance under
 $R^2$ annihilates the odd characters $P_1$ and $P_3$ while leaving $P_0$ and $P_2$ untouched, so a
-perfectly $C_2$-aliased code and pure noise both read $\mathrm{RA}\approx0$. On a clean 17-network sweep,
+perfectly $C_2$-folded code and pure noise both read $\mathrm{RA}\approx0$. On a clean 17-network sweep,
 $\mathrm{RA}$ cannot separate the $C_2$ arena from the $C_1$ one ($p=0.056$), whereas odd power
 $P_1 + P_3$ separates them completely ($p=0.0079$, the exact floor at $n=5$ vs.\ $5$).
 
 \emph{Odd power} is itself confounded. Under \textit{axis} it falls in the $C_1$ arena too, where there
 is no symmetry: the drop $\mathrm{odd}(\textit{parity}) - \mathrm{odd}(\textit{axis})$ is $0.095$ in
-$C_1$, $0.111$ in $C_2$ and $0.112$ in $C_4$, so $85\%$ of the $C_4$-sized effect is present where nothing can be aliased, and it separates completely in $C_1$ ($U=0$, $p=1.1\times10^{-5}$), a confident report of aliasing that does not exist. It conflates collapse onto the quotient with the signal merely reshaping the rate-map spectrum.
+$C_1$, $0.111$ in $C_2$ and $0.112$ in $C_4$, so $85\%$ of the $C_4$-sized effect is present where nothing can fold, and it separates completely in $C_1$ ($U=0$, $p=1.1\times10^{-5}$), a confident report of a fold that does not exist. It conflates collapse onto the quotient with the signal merely reshaping the rate-map spectrum.
 
 \emph{Spatial representational similarity} (the correlation between neural and Euclidean distance) falls
-as heading information is removed, from $0.70$ under \textit{full} to $0.32$ under \textit{const} in the $C_1$ arena. Aliasing contributes to this, but is not the main cause: the same fall occurs in $C_1$, where nothing is aliased, and the $C_1$ drop between \textit{full} and \textit{axis} ($0.33$) is more than twice the drop that aliasing itself contributes (the $0.14$ between the $C_1$ and $C_2$ arenas under \textit{axis}).
+as heading information is removed, from $0.70$ under \textit{full} to $0.32$ under \textit{const} in the $C_1$ arena. The fold contributes to this, but is not the main cause: the same fall occurs in $C_1$, where nothing folds, and the $C_1$ drop between \textit{full} and \textit{axis} ($0.33$) is more than twice the drop that the fold itself contributes (the $0.14$ between the $C_1$ and $C_2$ arenas under \textit{axis}).
 The rate-map $C_2$ symmetry index likewise already reads $0.61$ in the $C_1$ arena under \textit{axis}
-(against the $0.97$ it reaches when the map is aliased), and the directional tuning curve is
+(against the $0.97$ it reaches when the map is folded), and the directional tuning curve is
 already $93\%$ bidirectional there. All three are facts about the head-direction signal, not the map; only disambiguation accuracy keeps a null that stays where it should ($0.971$ in $C_1$, $0.552$ in $C_2$ under \textit{axis}, with the orbit-held-out decoder; $0.964$ and $0.501$ with trajectories also held out, main text Table~\mainTabPhase).
 
 \clearpage
 \section{The quotient in the population code}
 
-Cast in the metrics used to score remapping and directional structure in the hippocampus, aliasing appears as a failure to remap between symmetry-related locations where the head-direction signal is invariant, and as a suppression of the odd characters that the invariance forbids
+Cast in the metrics used to score remapping and directional structure in the hippocampus, the fold appears as a failure to remap between symmetry-related locations where the head-direction signal is invariant, and as a suppression of the odd characters that the invariance forbids
 (Fig.~\ref{figS:population}).
 
 \begin{figure}[t]
@@ -319,7 +319,7 @@ Cast in the metrics used to score remapping and directional structure in the hip
 \caption{\textbf{The quotient in the population code.} (\textbf{a}) Remapping, read as the
 population-vector correlation between a position and its symmetry image \citep{leutgeb2005} (one dot per network; bar, mean). Under the invariant signals (\textit{axis}, \textit{const}) the correlation reaches $\approx0.98$ in the $C_2$ and $C_4$ arenas, so partners are written as one place, while \textit{full} separates them ($\approx0.28$) and the matched \textit{parity} is
 intermediate ($0.58$ in $C_2$). (\textbf{b}) Isotypic power spectrum ($C_2$ arena): the invariant signals concentrate power in the even characters ($P_0$, $P_2$) and suppress the odd ones ($P_1$, $P_3$), as the invariance of the signal dictates.
-(\textbf{c}) $C_2$-odd power $P_1{+}P_3$ by signal and arena: lower for the invariant signals and falling into the symmetric arenas, a descriptive correlate of aliasing. Arenas
+(\textbf{c}) $C_2$-odd power $P_1{+}P_3$ by signal and arena: lower for the invariant signals and falling into the symmetric arenas, a descriptive correlate of the fold. Arenas
 $C_1$/$C_2$/$C_4$.}
 \label{figS:population}
 \end{figure}
@@ -340,7 +340,7 @@ size once, as it sets disambiguation accuracy; how far ahead the network predict
 scale it, at least across this range of $k$ and at fixed hidden size. This architecture therefore does
 not by itself give a discount-gradient account of the dorsoventral axis.
 
-\section{Offline replay: extensive only under the full heading, and not reduced by aliasing}
+\section{Offline replay: extensive only under the full heading, and not reduced by the fold}
 \label{si:replay}
 
 A predictive network can be run offline, driven by its own predicted observation, to generate
@@ -357,15 +357,15 @@ that carries the claim of structured replay, and it is the one with a null that 
 reference in the main-text figure is one waking path, the same for every network, so those ratios are
 relative to that path and not to a mean over paths.
 
-\paragraph{Raw coordinates are not valid for an aliased code.} The main-text figure decodes position
+\paragraph{Raw coordinates are not valid for a folded code.} The main-text figure decodes position
 with a ridge readout of the raw arena coordinate. When $x$ and $R^2x$ share a state, the best linear
 estimate of position is their midpoint, the arena centre. On held-out waking paths the raw-coordinate
 readout has $R^2 = -0.12$ under \textit{axis} and \textit{const}, against $0.99$ under \textit{full}
-(\texttt{replay\_ridge\_replicate.csv}, $n = 10$ per signal), so raw coverage of an aliased code is not
+(\texttt{replay\_ridge\_replicate.csv}, $n = 10$ per signal), so raw coverage of a folded code is not
 a measure of where the network goes. Raw coordinates also count a cell and its partner separately. In
 raw coordinates, coverage at $k=1$ runs $1.30$, $0.80$, $0.45$ and $0.31$ times the reference under
 \textit{full}, \textit{parity}, \textit{axis} and \textit{const}. Decoded in the fundamental domain,
-which an aliased code supports, it runs $0.69$, $0.45$, $0.49$ and $0.37$. The change of coordinates
+which a folded code supports, it runs $0.69$, $0.45$, $0.49$ and $0.37$. The change of coordinates
 lowers \textit{full} and \textit{parity}, whose rollouts visit cells in both domains, and changes
 \textit{axis} and \textit{const} little.
 
@@ -377,7 +377,7 @@ $p = 0.026$). Under the autoencoder no signal exceeds $0.38\times$. Coverage is 
 under \textit{full} it rises from $0.69$ to $0.92$ between $k=1$ and $k=3$ in domain coordinates
 ($p = 0.0022$) and falls in raw coordinates ($1.30$, $1.11$, $1.04$ at $k = 1$, $3$, $5$).
 
-\paragraph{Aliasing does not reduce the extent of replay.} The matched pair differs only in aliasing. In
+\paragraph{The fold does not reduce the extent of replay.} The matched pair differs only in the fold. In
 the domain-coordinate ridge readout the pair does not separate consistently: \textit{parity} against
 \textit{axis} gives $p = 0.31$ at $k=1$ and $p = 0.59$ at $k=3$, and at $k=5$ \textit{parity} is higher
 ($0.47$ against $0.42$, $p = 0.041$, not corrected for the three horizons; $n = 6$ per cell). On the
@@ -387,10 +387,10 @@ pair ($p = 0.58$; \texttt{analysis/replay\_ridge\_replicate.py}), so the differe
 replicate. A second decoder, a classifier over the cells of one domain that was checked on synthetic
 codes and is scored on held-out paths (Methods), gives $0.836$ under \textit{full}, $0.248$ under
 \textit{parity}, $0.300$ under \textit{axis} and $0.189$ under \textit{const} ($n = 10$ each;
-\texttt{replay\_within\_domain.csv}). Here the aliased \textit{axis} code covers more than the
+\texttt{replay\_within\_domain.csv}). Here the folded \textit{axis} code covers more than the
 \textit{parity} code ($p = 7.6\times10^{-5}$). The two decoders disagree on the size of the ratios by a
 factor of $1.3$ to $2.1$. They agree on two points: \textit{full} covers far more than every weaker
-signal ($p = 1.1\times10^{-5}$ against \textit{parity} in both), and the aliased code covers no less
+signal ($p = 1.1\times10^{-5}$ against \textit{parity} in both), and the folded code covers no less
 than the code that separates partners.
 
 \paragraph{What these data do not show.} They do not establish that the extent of replay follows the
@@ -403,10 +403,10 @@ extensive replay under \textit{full}, limited movement under \textit{axis}, and 
 \textit{parity} and \textit{const}.
 
 \paragraph{Domain confidence.} A binary classifier reads which domain a replayed state belongs to, and
-domain confidence is its mean $|p - 0.5|$ (maximum $0.5$). For an aliased code this measure cannot
+domain confidence is its mean $|p - 0.5|$ (maximum $0.5$). For a folded code this measure cannot
 describe replay content, because the waking code already gives a low value. Offline it reads $0.131$
 under \textit{axis} and $0.095$ under \textit{const}; on held-out waking paths, where the agent is in
-one domain by definition, it reads $0.106$ and $0.103$. The declared prediction that aliased networks
+one domain by definition, it reads $0.106$ and $0.103$. The declared prediction that folded networks
 would read at most $0.10$ offline failed in $10$ of $10$ \textit{axis} networks and $5$ of $10$
 \textit{const} networks, and under \textit{axis} the offline value exceeds the waking one in every
 network ($+0.025$, Wilcoxon $p = 0.002$). For networks that separate partners the measure can fail, and
@@ -425,10 +425,10 @@ the account predicts that its sweeps should not show that reward-linked form; te
 directional statistic that we have not built.
 
 \clearpage
-\section{Other architectures: aliasing is general, separating partners is not}
+\section{Other architectures: the fold is general, separating partners is not}
 \label{si:arch}
 
-Aliasing under \textit{axis} or \textit{const} follows from the inputs: a trajectory and its half-turn
+The fold under \textit{axis} or \textit{const} follows from the inputs: a trajectory and its half-turn
 image present identical inputs, so any deterministic network driven from the same starting state passes
 through identical states. Whether a network separates partners when its inputs allow it is a different
 question. We trained three other predictors in the $C_2$ arena with the four head-direction signals of
@@ -437,7 +437,7 @@ width $256$) that sees a strict window of the last $64$ steps. All three predict
 current view, the current movement signals and the next heading and speed, which is next-step prediction rather than the five-step rollout
 of the main networks, and start from a zero state. Five networks were trained per architecture and
 signal for $30{,}000$ steps, keeping the weights of lowest validation loss; two untrained networks per
-cell give the starting point. The predictions were written before training: under \textit{axis} and \textit{const} every network aliases partners; under \textit{full} and \textit{parity} every network separates them (disambiguation accuracy above $0.9$ and goal value carried to the half-turn partner below $0.1$). Disambiguation accuracy uses the decoder of the main text, with trajectories and orbits held out
+cell give the starting point. The predictions were written before training: under \textit{axis} and \textit{const} every network folds partners together; under \textit{full} and \textit{parity} every network separates them (disambiguation accuracy above $0.9$ and goal value carried to the half-turn partner below $0.1$). Disambiguation accuracy uses the decoder of the main text, with trajectories and orbits held out
 (Table~\ref{tabS:arch}; \texttt{checks/L1/l1\_networks.csv}).
 
 \begin{table}[h!]
@@ -470,7 +470,7 @@ pRNN        & \textit{full} / \textit{parity} / \textit{axis} / \textit{const} &
 \end{tabular}
 \end{table}
 
-Aliasing held everywhere. Among the next-step predictors, mirrored trajectories gave identical states in all $42$ networks under \textit{axis} and \textit{const}, trained and untrained, and every trained network sat at chance. Separating
+The fold held everywhere. Among the next-step predictors, mirrored trajectories gave identical states in all $42$ networks under \textit{axis} and \textit{const}, trained and untrained, and every trained network sat at chance. Separating
 partners did not hold everywhere: the prediction failed in $17$ of $30$ networks. The GRU and the LSTM
 separate partners under \textit{full} ($0.957$ and $0.966$) and, less strongly than the main networks ($0.952$), under \textit{parity} ($0.869$ and $0.905$); $4$ of $5$ GRU and $3$ of $5$ LSTM networks fell below the declared bar under \textit{parity}. The matched pair still separates completely in both (every \textit{parity} network above every \textit{axis} network; Mann--Whitney $p = 0.0079$, $n = 5$ each). The transformer separates nothing, even under \textit{full} ($0.492$), and carries the value of a goal to the half-turn partner under every signal ($0.954$--$1.020$). Untrained, it reads $0.774$ under \textit{full}, so training removes the partner information. It predicts the held-out views better than the
 recurrent networks do (validation loss $2\times10^{-6}$ under \textit{full}, against $3.2\times10^{-4}$
@@ -580,7 +580,7 @@ $C_4$ & \textit{full}, untrained & 4 & 0.488 & 0.000 & 0.025, 0.024 & 0.464 \\
 (Table~\ref{tabS:nav}). The first was that trained \textit{full} networks would exceed untrained ones by
 at least $0.20$ with no overlap. It held in both arenas: $0.904$ against $0.498$ in $C_2$ (lowest
 trained network $0.855$, highest untrained $0.545$) and $0.874$ against $0.488$ in $C_4$ ($0.805$
-and $0.580$). The second was that aliased agents would divide their endpoints by the group that leaves
+and $0.580$). The second was that folded agents would divide their endpoints by the group that leaves
 their signal unchanged. It held for \textit{axis} in both arenas and for \textit{const} in $C_4$. It
 failed for \textit{const} in $C_2$: the quarter-turn images received $0.060$ of trials each, which is
 $0.245$ of the trials that ended at any image, against a declared limit of $0.10$. The third was that
@@ -590,14 +590,14 @@ memoryless baseline in this test, and the comparison in the main text measures w
 ($0.407$ in $C_2$ and $0.387$ in $C_4$), not the presence of memory.
 
 \paragraph{Two goals in sequence.} Disoriented mice in a symmetric chamber adopt one of the
-symmetry-related orientations of their map and keep it \citep{keinath2017}. To ask whether an aliased
+symmetry-related orientations of their map and keep it \citep{keinath2017}. To ask whether a folded
 network does the same, the agent was steered first to any image of one goal and then, with a second
 readout, to any image of a second goal. In the \emph{far} design the second goal is placed so that its
 half-turn image is the image nearest to the first goal. An agent that keeps one orientation through the
 trial then ends both legs at images related by the same rotation (matched). An agent that goes to the
 nearest image at each choice ends the second leg a half-turn away from the first (offset). In the
 \emph{near} design the second goal is that half-turn image itself, both accounts predict matched
-rotations, and the design is a control. On hand-built codes, an aliased code gives the offset in $1.00$
+rotations, and the design is a control. On hand-built codes, a folded code gives the offset in $1.00$
 of the trials that reach both goals in the far design and matched rotations in $1.00$ in the near
 design, and a code that adopts one random orientation per trial gives matched rotations in at least
 $0.965$ in both designs.
@@ -635,7 +635,7 @@ $C_4$ & \textit{const} & near & 8 & 0.363 & 0.090 & 0.000 & 0.995 & 0.000 \\
 \end{tabular}
 \end{table}
 
-The aliased networks go to the nearest image at each choice (Table~\ref{tabS:navpair}). In the far
+The folded networks go to the nearest image at each choice (Table~\ref{tabS:navpair}). In the far
 design the offset appears in $0.998$ (\textit{axis}, $C_2$), $0.972$ (\textit{const}, $C_2$), $0.996$
 (\textit{axis}, $C_4$) and $0.995$ (\textit{const}, $C_4$) of the trials that reach both goals, against
 a declared bar of $0.80$, and matched rotations in $0.000$. These networks do not keep one orientation
@@ -694,9 +694,9 @@ no context state (control)    & 0.504 & 0.519 & 0.538 & --- \\
 
 No variant met the declared criterion: the rate asymmetry stayed between $0.022$ and $0.029$ in every
 cell. That readout is insensitive to a weak rate code. On synthetic codes, a rate remap with a gain
-standard deviation of $0.4$ reads $0.186$ against $0.039$ for a purely aliased code, but a weak one (standard
+standard deviation of $0.4$ reads $0.186$ against $0.039$ for a purely folded code, but a weak one (standard
 deviation $0.1$) reads $0.043$, with repetition unchanged ($0.9996$), while room decoding with paths and
-local cells held out reads $0.749$ ($n = 3$ codes each; \texttt{synthetic\_room\_readouts.csv}). A version of the readout matched for occupancy does separate the weak rate code from the aliased one ($0.030$ against $0.011$). In the networks without a context state it reads $0.007$ without the cue and $0.009$ with it ($n = 6$ each; paired difference $0.001$, positive in $4$ of $6$ seeds, Wilcoxon $p = 0.31$), so these networks hold no rate code of the size of the weak synthetic one. One context variant, hidden-state drive with additive entry, reads higher than the control at the strongest cue ($0.012$ against $0.009$; Mann--Whitney $p = 0.0043$, $n = 6$ each). A pure
+local cells held out reads $0.749$ ($n = 3$ codes each; \texttt{synthetic\_room\_readouts.csv}). A version of the readout matched for occupancy does separate the weak rate code from the folded one ($0.030$ against $0.011$). In the networks without a context state it reads $0.007$ without the cue and $0.009$ with it ($n = 6$ each; paired difference $0.001$, positive in $4$ of $6$ seeds, Wilcoxon $p = 0.31$), so these networks hold no rate code of the size of the weak synthetic one. One context variant, hidden-state drive with additive entry, reads higher than the control at the strongest cue ($0.012$ against $0.009$; Mann--Whitney $p = 0.0043$, $n = 6$ each). A pure
 global remap also reads $0.696$ on that decoder, so room decoding needs repetition beside it to tell a
 rate code from a global remap. By room decoding, one variant, hidden-state drive with additive entry,
 exceeds the control at the strongest cue ($0.573$ against $0.538$; Mann--Whitney $p = 0.0022$, $n = 6$
@@ -753,7 +753,7 @@ In the translation two-room maze the trained networks keep a memory of the last 
 strongest in the first three steps, and otherwise the two rooms share one map (main text). Mice keep a code for the most recent
 entryway of a compartment for longer: in CA1 and CA3, ``reliable remapping was observed when including
 only data recorded at least 5\,s since entering the compartment'' \citep{keinath2020}. We asked
-whether a minimal change, a fraction of units with a long time constant, lets a predictive network keep an entry code while the rooms stay aliased. In $20\%$ of units the state is a leaky average,
+whether a minimal change, a fraction of units with a long time constant, lets a predictive network keep an entry code while the rooms stay folded. In $20\%$ of units the state is a leaky average,
 $h_t = (1-\alpha)h_{t-1} + \alpha f_t$ with $\alpha = 1/50$, where $f_t$ is the standard update; all other
 units keep $\alpha = 1$, which reproduces the standard cell exactly. Slow and control networks were
 paired (identical initial weights, $8$ seeds per maze) and trained for $80{,}000$ steps
@@ -785,7 +785,7 @@ rotation    & step $10$ on    & 1.000 & 1.000 & $+0.000$ ($3/8$, $p = 0.84$) \\
 
 Slow units make the room code persist. In the translation maze, room decoding from step $10$ on rises
 from $0.488$ to $0.567$, higher in every seed, and the gain is learned: untrained networks show none
-($0.497$ and $0.506$). The rooms stay aliased. The declared bar for separating them, decoding of at least $0.60$ from step $10$ on, is missed, and field repetition is unchanged ($0.998$ and $0.997$). The added
+($0.497$ and $0.506$). The rooms stay folded. The declared bar for separating them, decoding of at least $0.60$ from step $10$ on, is missed, and field repetition is unchanged ($0.998$ and $0.997$). The added
 memory has a cost. In the rotation maze, the room decodes less well in the first three steps after
 entry ($0.785$ against $0.849$, lower in every seed); we infer that the slow units carry the previous
 room into the next one, but we did not test it. Two declared predictions failed: that the cost at entry

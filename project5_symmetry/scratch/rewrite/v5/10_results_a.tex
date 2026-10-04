@@ -96,7 +96,7 @@ statement below makes this precise for an arena whose whole layout is symmetric.
 positions that a group $G$ of symmetries maps onto one another an \emph{orbit}, and each of them a
 \emph{partner} of the others.
 
-\noindent\textbf{Theorem} (aliasing of symmetric positions)\textbf{.} \emph{Let a finite group $G$ act
+\noindent\textbf{Theorem} (the fold)\textbf{.} \emph{Let a finite group $G$ act
 freely on the arena's positions $X$, with a $G$-invariant start distribution, a $G$-equivariant
 observation likelihood $p(o \mid x)$, and a policy measurable with respect to the agent's belief. If
 the head-direction signal $\phi$ is $G$-invariant, $\phi(h + g) = \phi(h)$ for every $g \in G$, then the
@@ -122,11 +122,11 @@ positions. Second, the statement does not depend on the format of the views, on 
 or on noise that leaves the symmetry of the inputs intact, because it concerns only what the input
 stream can distinguish. A higher-resolution view of a symmetric arena is still symmetric, and a larger
 network computes a function of the same inputs. Third, the statement is an upper bound and not a
-prediction. It forbids a decoder from exceeding $1/|G|$ on aliased positions, and it leaves open whether
+prediction. It forbids a decoder from exceeding $1/|G|$ on folded positions, and it leaves open whether
 a network separates the positions that its inputs do distinguish. That question is empirical, and most
 of what follows addresses it.
 
-The argument also says how to measure aliasing. If a position $x$ and its partner $R^2x$ under the
+The argument also says how to measure the fold. If a position $x$ and its partner $R^2x$ under the
 half-turn $R^2$ share a state, no decoder can tell which of the two the agent occupies. We therefore
 train a linear decoder to make exactly this choice, holding out whole trajectories and whole orbits
 from its training, so that it must generalise to positions and paths it has never seen (Methods). We
@@ -138,8 +138,7 @@ measures of symmetry cannot replace it, for reasons given in Section~\ref{sec:fi
 
 Two hypotheses make different predictions. If what separates symmetric positions is the amount of
 heading information, any impoverished head-direction signal should weaken the separation. If it is how
-the signal transforms, only a signal that reads the same at a position and at its partner should alias
-them, and a signal with the same information that reads differently should not. A pair of signals
+the signal transforms, only a signal that reads the same at a position and at its partner should fold them together, and a signal with the same information that reads differently should not. A pair of signals
 matched in everything except this property tells the hypotheses apart.
 
 Each network receives a $7\times7\times3$ egocentric view and a five-dimensional movement vector,
@@ -176,7 +175,7 @@ signal & bits & $C_2$-invariant & $C_4$-invariant \\
 $4\times4$ transforms of the one-hot heading block $\{$E,S,W,N$\}$; grey level is the matrix
 weight. \textit{full} is the identity (two bits); \textit{parity} and \textit{axis} reduce the
 heading to one bit with different partitions; \textit{const} discards it. \textit{axis} and
-\textit{const} are invariant under the $180^\circ$ rotation and alias the $C_2$ arena;
+\textit{const} are invariant under the $180^\circ$ rotation and fold the $C_2$ arena;
 \textit{const} is the only signal invariant under the full $C_4$ group. \textit{axis} and
 \textit{parity} carry identical entropy (one bit) and differ only in invariance. (\textbf{b}) Mean
 firing-rate maps (smoothed, peak-normalised) of example units. Fields are single and sharp when
