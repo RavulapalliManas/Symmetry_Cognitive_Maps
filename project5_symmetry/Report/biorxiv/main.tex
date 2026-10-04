@@ -504,7 +504,7 @@ networks per signal.}
 A code folded by a larger group than the readout assumes is easy to mistake for a code that has stopped
 representing space. Read with a half-turn decoder, the \textit{const} code in the $C_4$ arena seems to
 carry no spatial information. Yet position within a quarter of the arena is decodable from it
-($R^2 = +0.646$, minimum $+0.535$, $n = 4$ networks of a first $C_4$ sweep; \texttt{phase\_s4\_c4.csv}),
+($R^2 = +0.646$, minimum $+0.535$, $n = 4$ networks of a first $C_4$ sweep),
 and its four-way accuracy sits on the $C_4$ ceiling (Table~\ref{tab:c4}).
 
 Under \textit{axis} and \textit{const}, the fold of positions a half-turn apart is exact, not merely
@@ -1352,7 +1352,7 @@ one fixed arena and do not model development.
 
 \section*{Methods}
 
-\paragraph{Architecture and training.} We use \texttt{pRNN\_th} \citep{levenstein2024} unchanged:
+\paragraph{Architecture and training.} We use the pRNN$_{\mathrm{th}}$ network \citep{levenstein2024} unchanged:
 a layer-normalised recurrent cell, hidden size 500, truncation $T = 200$, rollout horizon $k=5$
 unless stated, observation size 147 ($7\times7\times3$), action size 5. Training uses RMSprop
 ($\alpha = 0.95$, $\epsilon = 10^{-6}$) with four parameter groups at per-group learning rates
@@ -1402,7 +1402,7 @@ make distinct positions observationally identical, so discriminability necessari
 symmetry order. Measured over all 324 positions, $\mathrm{ODI} = 0.336$ ($C_1$), $0.288$ ($C_2$),
 $0.262$ ($C_4$). A fourth arena tests the result outside the square: an annulus (the $18\times18$
 grid with a central hole) carrying the half-turn-symmetric landmark layout of the $C_2$ arena, with six
-networks per head-direction signal (\texttt{experiments/run\_annulus\_c2.py}; \texttt{annulus\_phase.csv}).
+networks per head-direction signal.
 
 This does not confound the results, for two reasons. The central contrast, \textit{axis} vs.\ \textit{half}, is made \emph{within} one arena, on the same trajectories, so the observation
 stream and its ODI are identical between the two arms; the only difference is a $4\times4$ matrix
@@ -1421,12 +1421,9 @@ preserved, so activation magnitude is unchanged. Entropies under a uniform headi
 $2, 1, 1, 0$ bits.
 
 \paragraph{Ensemble training.} All networks sharing a computation graph (arena, signal and seed
-all leave it unchanged; the horizon $k$ does not) are trained as a single job using
-\texttt{torch.func.stack\_module\_state} with \texttt{vmap(functional\_call)}, which lowers every
-per-model matrix multiply to one batched multiply and makes the kernel-launch count independent
-of the number of models. Forward passes are bit-exact against separate runs; gradients are
+all leave it unchanged; the horizon $k$ does not) are trained as a single batched job, which lowers every per-model matrix multiply to one batched multiply and makes the number of GPU operations independent of the number of models. Forward passes are bit-exact against separate runs; gradients are
 bit-exact with noise disabled and agree to $2.3\times10^{-10}$ absolute with the production noise
-on (\texttt{bmm} reassociation). Per-model gradient clipping, the four-group RMSprop and the
+on (reordering of floating-point sums in batched multiplies). Per-model gradient clipping, the four-group RMSprop and the
 sum-of-per-model-means loss are all preserved; each is checked against the reference
 implementation by test.
 
@@ -1443,8 +1440,7 @@ different rows. Orbits are $\{x, \rho^2x\}$ under the $180^\circ$
 rotation (or the four-element $C_4$ orbits where stated); the arena side is even, so no rotation
 has an integer fixed point and every orbit has exactly $|G|$ cells (162 orbits at $C_2$, 81 at
 $C_4$). Each state is labelled by which position of its orbit the agent occupies, that is, by its
-fundamental domain, and the decoder must report that label. Labels are balanced. In the \emph{orbit-held-out decoder}, \texttt{GroupKFold} groups every row from an orbit's positions together
-regardless of how many visits each contributed, and cross-validation splits hold out whole orbits, so the
+fundamental domain, and the decoder must report that label. Labels are balanced. In the \emph{orbit-held-out decoder}, every row from an orbit's positions is assigned to the same split, regardless of how many visits each contributed, and cross-validation splits hold out whole orbits, so the
 decoder must generalise the distinction between corresponding positions rather than memorise orbits or exploit a
 repeated visit to the same position appearing on both sides of a split. We report the accuracy of a
 logistic decoder, together with the $R^2$ of ridge decoders for the raw position and for the position
@@ -1457,8 +1453,7 @@ learn which trajectory a state came from and carry that trajectory's usual label
 The standardiser is fit on the training fold only. The excess above chance comes from trajectory
 identity. Two codes with no position information at all, a one-hot trajectory label and a
 slowly drifting random vector per trajectory, read $0.771$ and $0.871$ under the orbit-held-out
-decoder. Untrained networks whose rotated hidden states are identical read $0.550$--$0.584$
-(\texttt{e1\_mirror\_untrained.csv}). The \emph{path-held-out decoder} therefore also holds out trajectories. Trajectories and orbits are each split into two halves; the decoder is trained on one trajectory half restricted to one orbit
+decoder. Untrained networks whose rotated hidden states are identical read $0.550$--$0.584$. The \emph{path-held-out decoder} therefore also holds out trajectories. Trajectories and orbits are each split into two halves; the decoder is trained on one trajectory half restricted to one orbit
 half and tested on the other trajectory half restricted to the other orbit half, and accuracy is
 averaged over the four assignments. Under the path-held-out decoder the two position-free codes read $0.500$ and
 $0.483$, and the untrained networks $0.488$--$0.500$. Tables~\ref{tab:phase}, \ref{tab:c4}
@@ -1473,11 +1468,9 @@ flipped each label with probability $0.446$ in training and test alike, which le
 expected accuracy near $0.55$; it read $0.505$--$0.514$ ($n = 4$ networks). A reading near
 $0.5$ is therefore not, by itself, evidence that the fold is exact. Nor is a small departure from $0.5$
 evidence against it: on codes whose rotated states are identical, it reads between $0.477$ and
-$0.507$ across trajectory samples (untrained networks, and trained \textit{axis} and \textit{const}
-networks in both symmetric arenas; \texttt{e1\_mirror\_untrained.csv}, \texttt{e1\_mirror\_c4.csv}). The evidence is the input identity.
+$0.507$ across trajectory samples (untrained networks, and trained \textit{axis} and \textit{const} networks in both symmetric arenas). The evidence is the input identity.
 Under \textit{axis} and \textit{const} in the $C_2$ arena, a trajectory replayed from the position a half-turn from its start, with the same egocentric actions, produces identical views and identical encoded
-actions, and from the same initial state identical hidden states (largest difference $0.000$ in every
-trained network, $n = 10$ per signal; \texttt{analysis/e1\_mirror\_test.py}). The same holds for the
+actions, and from the same initial state identical hidden states (largest difference $0.000$ in every trained network, $n = 10$ per signal). The same holds for the
 half-turn in the $C_4$ arena ($n = 8$ per signal). The trajectory
 generator is itself symmetric under the half-turn (start cell and heading uniform, actions independent
 of position), so the states at a position and at its corresponding position follow the same distribution, and no
@@ -1487,17 +1480,16 @@ sampling.
 
 \paragraph{Delayed reconstruction.} To test an objective that needs memory without prediction, the
 target at step $t$ is the view at step $t-d$ ($d = 1$ or $3$, $k = 0$), so the network must hold a past
-view but never infers one it has not seen (\texttt{experiments/run\_delay\_recon.py}). Data, signals,
+view but never infers one it has not seen. Data, signals,
 seeds and training are those of the $C_2$ sweep ($n = 6$ per signal and delay); for $t < d$ the target
 is the first view. Map quality is the spatial representational similarity, the correlation between
 neural and Euclidean distance (Supplementary Information): $0.164$--$0.180$ across signals and delays,
-against $0.243$ for untrained networks in the same arena ($n = 5$; \texttt{srsa\_reference.csv}). Disambiguation accuracy, with trajectories held out, is $0.500$--$0.506$ for every signal at both delays.
+against $0.243$ for untrained networks in the same arena ($n = 5$). Disambiguation accuracy, with trajectories held out, is $0.500$--$0.506$ for every signal at both delays.
 
 \paragraph{Position relative to the start of an episode.} Folded networks cannot report which
 fundamental domain the agent occupies, but they can carry a label that the symmetry leaves unchanged:
 whether the agent is still in the domain in which the episode began. We decoded
-$z(t) = \text{domain}(t) \oplus \text{domain}(0)$ with a logistic model under
-\texttt{GroupKFold}-by-episode and \texttt{class\_weight='balanced'}, and report balanced accuracy
+$z(t) = \text{domain}(t) \oplus \text{domain}(0)$ with a logistic model under cross-validation grouped by episode and balanced class weights, and report balanced accuracy
 (chance $=0.5$ regardless of $z$'s base rate) as a function of the time since the episode started. Raw
 accuracy cannot be used here: under a random walk, $P(z=1)$ rises from about $0.08$ near episode start
 to about $0.46$ by $100+$ steps purely from position continuity, independent of the hidden state, so a
@@ -1533,20 +1525,18 @@ on the geometry where it and the decoder disagree. In a nonlinear Isomap embeddi
 corresponding position lie at $0.17$--$0.18$ of the distance between a random pair under \textit{axis}, against
 $0.85$--$0.89$ under \textit{full} (Supplementary Information).
 
-\paragraph{Single units.} A unit's rate map is its mean activation at each arena cell. A field is a contiguous region above $50\%$ of the unit's peak rate covering at least $3$ cells; a unit is a place cell if its Skaggs spatial information is at least $0.3$ bits per unit of activation and it has at least one field (\texttt{analysis/cell\_properties.py}). Directional tuning is summarised by the strength of one-peaked ($m_1$) and two-peaked ($m_2$) modulation of the tuning curve over the four headings, the amplitudes of its first and second circular harmonics relative to its mean (\texttt{analysis/compass\_symmetry.py}).
+\paragraph{Single units.} A unit's rate map is its mean activation at each arena cell. A field is a contiguous region above $50\%$ of the unit's peak rate covering at least $3$ cells; a unit is a place cell if its Skaggs spatial information is at least $0.3$ bits per unit of activation and it has at least one field. Directional tuning is summarised by the strength of one-peaked ($m_1$) and two-peaked ($m_2$) modulation of the tuning curve over the four headings, the amplitudes of its first and second circular harmonics relative to its mean.
 
 \paragraph{Isotypic spectrum.} Each unit's rate map is decomposed into the four characters of
 $C_4$; $P_k$ is the normalised power in character $k$, $\sum_k P_k = 1$, and $P_1 = P_3$ for real
 maps. $\mathrm{RA} = P_0 - P_2$ and $\mathrm{odd} = P_1 + P_3$.
 
 \paragraph{Readouts on frozen codes.} Readouts are trained on the hidden states of frozen networks,
-standardised on training states only. \emph{Goal transfer} (\texttt{analysis/c1\_group\_transfer.py};
-replicate sweep and learned-signal networks): the target is a Gaussian goal field (width $3$ cells)
+standardised on training states only. \emph{Goal transfer} (replicate sweep and learned-signal networks): the target is a Gaussian goal field (width $3$ cells)
 on the within-domain coordinate, placed in one fundamental domain and zero in the others, and a ridge
 readout is trained on states from all domains. The spread into domain $k$ is the mean prediction in
 domain $k$'s goal region over the mean prediction in the goal's own region. Training and test states are disjoint in trajectories and in orbits (two halves of
-each, four assignments, three random splits). \emph{Value learning} (\texttt{analysis/c2\_td\_discrimination.py};
-replicate two-room networks, $n = 8$ per arrangement): a linear TD(0) value function on standardised
+each, four assignments, three random splits). \emph{Value learning} (replicate two-room networks, $n = 8$ per arrangement): a linear TD(0) value function on standardised
 states ($\gamma = 0.9$, step size $0.1$ divided by the number of units), rewarded while the agent is in a
 $3\times3$ goal zone of room A, trained on $1{,}000$ trajectories presented once each. On $200$ held-out
 trajectories, room discrimination is the AUC of value for the goal zone against the matching zone of
@@ -1556,10 +1546,9 @@ $(\bar V_{B} - \bar V_{\mathrm{far}})/(\bar V_{A} - \bar V_{\mathrm{far}})$ over
 far cells. Interference is the peak within-room AUC minus its final value. The masking test skips every
 TD update at a room-B state. The lesion silences the heading block of the action input on a fraction
 $p$ of steps ($p = 0.5$ or $1$) at test time, in networks trained with an intact head-direction signal. Repetition and room decoding
-under full silencing (Results) use the replicate cue-sweep networks trained with no cue ($n = 6$ per
-arrangement; \texttt{cue\_sweep\_replicate.csv}).
+under full silencing (Results) use the replicate cue-sweep networks trained with no cue ($n = 6$ per arrangement).
 
-\emph{Navigation in closed loop} (\texttt{analysis/u1b\_blind\_loop.py}; replicate sweep): a readout steers
+\emph{Navigation in closed loop} (replicate sweep): a readout steers
 the agent toward a goal cell. For each action, a ridge regression from the hidden state predicts
 $\gamma^{d}$, where $d$ is the distance to the goal after that action ($\gamma = 0.9$), and the agent takes
 the action with the largest prediction. The view is shown on every sixth step, on which the agent stops;
@@ -1570,7 +1559,7 @@ together with its three corresponding starts, from one shared initial state ($20
 decisions each). A trial is scored by where it ends: at the goal, at one of the goal's corresponding positions, or
 at none of them. With these symmetric starts a folded agent reaches the goal and its corresponding positions equally
 often by construction. On ground-truth codes, a readout of the true state ends at the goal in $0.97$ of
-trials, a memoryless policy on the current view and the head-direction signal in $0.07$, and random actions in $0.025$ (\texttt{blind\_navigation\_groundtruth.csv}; network results in \texttt{blind\_navigation.csv}). A second test steers the agent to one goal and then, with a second readout, to another; its design, ground truth and declared predictions are in the Supplementary Information.
+trials, a memoryless policy on the current view and the head-direction signal in $0.07$, and random actions in $0.025$. A second test steers the agent to one goal and then, with a second readout, to another; its design, ground truth and declared predictions are in the Supplementary Information.
 
 \paragraph{Kernel theory.} The kernel is linear on position-conditioned mean states (the mean hidden
 state at each cell visited at least $8$ times), $K(x,x') = h(x)\cdot h(x')/D$, with positions drawn
@@ -1583,26 +1572,24 @@ divided by the total; both are computed as products between two independent halv
 so that noise in the mean states does not inflate the share. The number of training positions needed,
 $P^*$, is the value of $P$ at which the relative error first reaches $0.1$ (log--log interpolation). The
 gain from imposing invariance on a code is $P^*$ for the code divided by $P^*$ for the same code with
-each mean state replaced by the average over its orbit (\texttt{kernel\_spectra.csv},
-\texttt{kernel\_invariance\_gain.csv}).
+each mean state replaced by the average over its orbit.
 Measured curves draw $P = 2$ to $512$ training cells with replacement ($20$ draws per $P$). A fit passes
 when the mean absolute $\log_{10}$ difference between the predicted and the measured curve is smaller
 than for each of $20$ shuffles of the eigenvalues. At a near-ridgeless $10^{-5}$ the theory passes $495$
 of $592$ fits, and $206$ of $296$ for the goal confined to one domain. For TD, the projected fixed point is the
-least-squares TD solution on the states of the TD readout (\texttt{analysis/spectral\_learning.py}).
+least-squares TD solution on the states of the TD readout.
 
 \paragraph{Offline replay.} Offline rollouts follow \citet{levenstein2024}: the network is driven by
-its own predicted observation and a random-walk action sequence (\texttt{run\_replay.py}). Coverage and
+its own predicted observation and a random-walk action sequence. Coverage and
 sequenceness decode position with a ridge readout fit on waking states, in raw arena coordinates and,
 separately, in the fundamental domain; coverage is the number of distinct cells a rollout visits over
 the number a waking path of equal length visits. These rollouts pass the heading to every network as a
-one-hot code, including networks trained on an encoded heading. The replicate analysis
-(\texttt{analysis/l2l3\_replay\_theta.py}) passes the heading through each network's own head-direction signal,
+one-hot code, including networks trained on an encoded heading. The replicate analysis passes the heading through each network's own head-direction signal,
 decodes the within-domain cell with a multinomial classifier and the domain with a binary classifier, both
 fit on waking states of training paths, and divides the within-domain coverage of offline rollouts by
 that of held-out waking paths; domain confidence is the mean $|p - 0.5|$ of the domain classifier. Passing
 the heading as a one-hot code instead changes the mean within-domain coverage of a signal by at most
-$0.010$ and its mean domain confidence by at most $0.007$ (single networks: $0.023$ and $0.015$). Before any network was scored, a rollout whose within-domain coverage is below $0.25$ of the waking coverage was declared a rollout that does not move. The ridge readouts were also run on the replicate networks and scored against decoded held-out waking paths (\texttt{analysis/replay\_ridge\_replicate.py}; \texttt{replay\_ridge\_replicate.csv}). The reference waking path of \texttt{run\_replay.py} is a single path, the same for every network.
+$0.010$ and its mean domain confidence by at most $0.007$ (single networks: $0.023$ and $0.015$). Before any network was scored, a rollout whose within-domain coverage is below $0.25$ of the waking coverage was declared a rollout that does not move. The ridge readouts were also run on the replicate networks and scored against decoded held-out waking paths. The reference waking path of the first replay analysis is a single path, the same for every network.
 
 \paragraph{Compartment mazes.} Room-interior observational identity (two and four rooms) is verified
 by direct enumeration: rendering every room-interior cell and heading and comparing pixel images
@@ -1615,7 +1602,7 @@ view depth reaches the junction column). Room-interior views therefore satisfy t
 this maze is built to test; the maze as a whole, corridor included, does not instantiate a finite
 group acting freely on the full state space the way the rotationally symmetric $C_2$/$C_4$ arenas
 do, so the two- and four-room results are an empirical demonstration of the same principle rather
-than a direct instance of the Theorem. Room decoding (\texttt{label\_rooms}) is restricted to room-interior timesteps for exactly this reason. A network's repetition score is the median, over its 100 most variable units, of the Pearson correlation between a unit's mean activity map in one room and in the other, computed over the matched room-interior cells visited at least five times in both rooms (\texttt{run\_compartments.py}).
+than a direct instance of the Theorem. Room decoding is restricted to room-interior timesteps for exactly this reason. A network's repetition score is the median, over its 100 most variable units, of the Pearson correlation between a unit's mean activity map in one room and in the other, computed over the matched room-interior cells visited at least five times in both rooms.
 
 The two-room arrangements compound this: the corridor connecting the compartments is not the same
 length in both. The translation arrangement's doors are joined by a direct link ($27$ cells,
@@ -1633,20 +1620,17 @@ corridor-memory trace is real but small and transient. A replicate set of transl
 ($n = 8$), decoded with whole paths held out of training and with local position balanced between the
 rooms inside each bin, gives $0.645$ in the first three steps after entry (every network above $0.5$,
 Wilcoxon $p = 0.0078$), $0.506$ in steps $3$--$9$ and $0.477$ from step $10$ on. A memoryless code
-(local position only) run through the same pipeline gives $0.473$, $0.462$ and $0.461$
-(\texttt{analysis/room\_dwell\_control.py}). The pipeline therefore reads below $0.5$ on a code without
+(local position only) run through the same pipeline gives $0.473$, $0.462$ and $0.461$. The pipeline therefore reads below $0.5$ on a code without
 room information, and the network exceeds the memoryless code in every network after the entry bin too
 ($+0.044$ in steps $3$--$9$ and $+0.016$ from step $10$; Wilcoxon $p = 0.0078$ each): a small trace of the
 last entry persists, measured against a floor that is itself biased. Over all room-interior states, the replicate networks decode the room at $0.497$ with whole paths held out, against $0.512$ and $0.509$ for two decoders that let one path supply training and test states. In the original two-room networks, a nearest-neighbour classifier tested on positions it had already seen reads $0.515$ (above $0.5$ by Wilcoxon $p = 0.008$, $n = 8$); because it is trained and tested on states from the same paths, and a path stays in one room for long stretches, this excess reflects the path and not the room. In the original four-room networks, a generalising decoder reads $0.262$ and a nearest-neighbour classifier $0.268$ (chance $0.25$; Wilcoxon $p = 0.008$ for both, $n = 8$); the replicate networks give $0.260$ and $0.264$, and a code with no memory and no room information, analysed on the same states, reads $0.247$ and $0.261$. With whole paths held out, the replicate networks read $0.238$, between the memoryless code ($0.228$) and a code that carries only the identity of each path ($0.244$). A replicate of the
-four-room maze ($8$ networks trained as in the main text on a new draw of trajectories;
-\texttt{analysis/room\_decoding\_block4.py}, \texttt{four\_room\_replicate.csv}) was decoded the same way.
+four-room maze ($8$ networks trained as in the main text on a new draw of trajectories) was decoded the same way.
 The declared test, held-out-path decoding within $0.25 \pm 0.01$, was inconclusive ($0.238$, every network
 below $0.25$): over $32$ samples of paths, a code with no room information reads $0.235 \pm 0.015$ under
-this analysis (\texttt{four\_room\_null\_calibration.csv}). We therefore compare the networks, post hoc,
-with codes that carry no room information, analysed on the same states and folds
-(\texttt{four\_room\_vs\_null.csv}). Under rotation, decoding is
+this analysis. We therefore compare the networks, post hoc,
+with codes that carry no room information, analysed on the same states and folds. Under rotation, decoding is
 \emph{below} its ceiling immediately on entry ($0.71$) and \emph{rises} to it over the following
-several steps ($0.92$, $0.98$, $0.99$ at $2$--$5$, $5$--$10$ and $10+$ steps; \texttt{corridor\_dwell.csv}).
+several steps ($0.92$, $0.98$, $0.99$ at $2$--$5$, $5$--$10$ and $10+$ steps).
 A corridor-memory account predicts the opposite ordering, highest immediately after the longer
 transit and decaying, so it does not explain the rotation result; the rise instead matches a
 network that needs a few steps of position-and-heading integration after entry to resolve which
@@ -1666,14 +1650,12 @@ $d'\,\mathrm{round}(255\epsilon)/(255\epsilon)$: the nominal levels $0$, $0.43$,
 $2.14$, $2.57$ and $3.00$ train at $0$, $0$, $0.95$, $0.95$, $1.90$, $1.90$, $2.85$ and $2.85$.
 Evaluation renders views in floating point with the nominal tint. We report the sweep against the
 effective training cue, and the paired difference between the two nominal levels of each effective
-level isolates the evaluation cue (\texttt{analysis/cue\_sweep\_effective.py}). A replicate sweep ($6$ seeds
+level isolates the evaluation cue. A replicate sweep ($6$ seeds
 per nominal level, $12$ networks per effective level) was decoded with whole paths and local cells held
-out (\texttt{analysis/score\_j6.py}; \texttt{cue\_sweep\_replicate.csv}). To separate learned from
-input-driven room information, networks trained with no cue were evaluated with the cue at $2/255$
-(\texttt{analysis/l6\_diagnostics.py}; \texttt{cue\_passthrough.csv}), and networks trained with the cue at $2/255$ were evaluated without it (\texttt{cue\_trained\_tested\_without.csv}).
+out. To separate learned from
+input-driven room information, networks trained with no cue were evaluated with the cue at $2/255$, and networks trained with the cue at $2/255$ were evaluated without it.
 
-\paragraph{CA1 reanalysis.} From \citet{hockeimer2023} (JHU repository doi:10.7281/T15HMQD4,
-\texttt{AlleySuperpopDirVisitFiltered.csv}) we took, for each place field, its per-visit firing
+\paragraph{CA1 reanalysis.} From \citet{hockeimer2023} (JHU repository doi:10.7281/T15HMQD4) we took, for each place field, its per-visit firing
 rates split by travel direction, and formed a directional index $\mathrm{DI} = (r_+ - r_-)/(r_+ +
 r_-)$ with $+/-$ the two directions of the field's alley (E/W for horizontal alleys, N/S for
 vertical); fields with fewer than three visits in either direction were dropped. The primary
@@ -1703,11 +1685,9 @@ excluded; models failing a criterion are reported as such rather than dropped.
 
 \section*{Data and code availability}
 
-The source data underlying every figure and table are provided as comma-separated files in
-\texttt{project5\_symmetry/Report/data/}; a per-file index maps each reported value to its
-source (\texttt{Report/data/README.md}). All code, the analysis pipeline that regenerates those
+The source data underlying every figure and table are provided as comma-separated files in the code repository; an index in the same folder maps each analysis to its data file and script. All code, the analysis pipeline that regenerates those
 files from trained checkpoints, and the figure-generation scripts are openly available at
-\url{https://github.com/RavulapalliManas/Thesis_work} (\texttt{project5\_symmetry/}), and will
+\url{https://github.com/RavulapalliManas/Thesis_work}, and will
 be archived on Software Heritage on acceptance. The test suite pins the claims that fail
 silently: the bit-exactness of the batched ensemble against per-model training, that the $k=0$
 target is exactly the anchor observation, that a synthetic $C_2$-folded code reads chance disambiguation accuracy

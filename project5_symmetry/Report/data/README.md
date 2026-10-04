@@ -385,3 +385,40 @@ come from the analysis scripts named; the scripts read these same rows.
 - `cue_trained_tested_without.csv` (6 rows) -- j6 networks trained with the room-B tint at 2/255 (d1p71, seeds 20-25),
   evaluated with no tint (l6_diagnostics.py, eval tint 0; run by the claim-review agent). block_logit 0.504, path_logit
   0.504: with cue_passthrough.csv and context_arms.csv this completes the 2 x 2 of trained cue x test cue.
+
+## Provenance index for the paper text (added 2026-10-04)
+
+The paper's text names no script or file. This index gives, for each analysis, the data file in this folder and the
+script that produced it (scripts are in `../../analysis/` unless marked). Section names are the paper's.
+
+| Where in the paper | Data file(s) here | Script |
+|---|---|---|
+| Results, annulus arena | `annulus_phase.csv` | `experiments/run_annulus_c2.py` |
+| Results, ceiling; Methods, C4 first sweep | `phase_s4_c4.csv`, `phase_s4_c4_block.csv` | `run_phase_decoding.py` |
+| Methods, mirror identity | `e1_mirror_untrained.csv`, `e1_mirror_c4.csv` | `e1_mirror_test.py` |
+| Methods, delayed reconstruction | `srsa_reference.csv` | `experiments/run_delay_recon.py`, `srsa_reference.py` |
+| Methods, single units | `cell_properties.csv`, `cell_types.csv`, `orphan_metrics.csv`, `compass_symmetry.csv` | `cell_properties.py`, `cell_types.py`, `orphan_metrics.py`, `compass_symmetry.py` |
+| Results, learning; Methods, readouts | `goal_transfer.csv`, `td_value_curves.csv` | `c1_group_transfer.py`, `c2_td_discrimination.py` |
+| Results, spectrum | `kernel_spectra.csv`, `kernel_learning_curves_s2.csv`, `kernel_invariance_gain.csv` | `spectral_learning.py`, `learning_physics_stats.py` |
+| Results, navigation; SI navigation | `blind_navigation*.csv` (four files) | `u1b_blind_loop.py`, `si_navigation_tables.py` |
+| SI, replay | `replay_k{0,1,3,5}.csv`, `replay_within_domain.csv`, `replay_ridge_replicate.csv` | `run_replay.py`, `l2l3_replay_theta.py`, `replay_ridge_replicate.py`, `replay_coverage_stats.py` |
+| SI, field size | `field_area_horizon.csv` | `make_paper_figures.py` data step |
+| SI, other architectures | `other_architectures.csv` (formerly the server file `checks/L1/l1_networks.csv`), `gru_five_step.csv` | `l1_adapter_run.py` |
+| SI, training | `training_dynamics_rooms.csv` (formerly `checks/dynamics/all_checkpoints.csv`) | `training_dynamics.py` |
+| SI, slow units | `slow_units_room.csv` (formerly `checks/L5/L5_room_networks.csv`) | `experiments/run_l5_slow_context.py` |
+| SI and Results, cue controls and context state | `cue_sweep_replicate.csv`, `cue_passthrough.csv`, `cue_trained_tested_without.csv`, `context_arms.csv`, `synthetic_room_readouts.csv`, `weakbreak_snr.csv` | `score_j6.py`, `l6_diagnostics.py`, `cue_sweep_effective.py`, `training/context_arms.py` |
+| Results, compartment mazes | `four_room_replicate.csv`, `four_room_vs_null.csv`, `four_room_null_calibration.csv`, `corridor_dwell.csv` | `room_decoding_block4.py`, `room_dwell_control.py`, `run_compartments.py`, `run_compartments4.py` |
+| SI, fundamental-domain geometry | `fundamental_domain_isomap.csv` | `fundamental_domain_isomap.py` |
+| SI, successor representation | `sr_alignment.csv` | `sr_alignment.py` |
+| SI, single-unit descriptive statistics | `cell_types.csv`, `orphan_metrics.csv` | `cell_types.py`, `orphan_metrics.py` |
+| Methods, CA1 reanalysis | external data: Hockeimer et al. 2023, JHU repository doi:10.7281/T15HMQD4 (`AlleySuperpopDirVisitFiltered.csv`) | `hockeimer_reanalysis.py` |
+| Methods, decoder calibration and geometry | `b1_readout_groundtruth.csv`, `isometry_quotient.csv`, `manifold_fold_ratio.csv` | `isometry_quotient.py`, `export_manifold.py` |
+
+Two new entries for files that had no description:
+- `fundamental_domain_isomap.csv` (10 rows): ratio of neural distance between a position and its half-turn
+  corresponding position to that between a random pair, C2 arena, five networks per signal (axis, full).
+- `orphan_metrics.csv` (112 rows): per-network field-count dispersion (Fano factor, chi-square against Poisson),
+  gridness, and opposite-heading rate-map correlation.
+- `sr_alignment.csv` (72 rows): per-network linear CKA between the learned code and the successor
+  representation of the full arena, the folded arena, a sham-folded arena and smooth Gaussian kernels;
+  predictions declared before scoring in `../../scratch/rewrite/sr_PREDICTIONS_20261004T104500Z.txt`.

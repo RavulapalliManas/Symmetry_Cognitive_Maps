@@ -41,9 +41,7 @@
 \begin{document}
 \maketitle
 
-\noindent This document collects supporting figures, tables and analyses for the main text. All panels are generated
-directly from the result files by \texttt{project5\_symmetry/analysis/make\_paper\_figures.py} and
-\texttt{rate\_maps.py}; no values are entered by hand.
+\noindent This document collects supporting figures, tables and analyses for the main text. All panels are generated directly from the released result files; no values are entered by hand.
 
 \section{Place-field rate maps, all extracted units}
 
@@ -93,9 +91,9 @@ outer ring), by head-direction signal, pooled across arenas. The composition is 
 
 \paragraph{Descriptive single-unit statistics.} Scored by the criteria used for recordings (Methods),
 $76$--$96\%$ of units are place cells and $30$--$37\%$ are border-modulated, across the twelve combinations
-of signal and arena ($112$ networks; \texttt{cell\_types.csv}); both fractions change little across
+of signal and arena ($112$ networks); both fractions change little across
 signals and arenas. The number of fields per unit departs from a Poisson distribution in every network
-($\chi^2$ test, \texttt{orphan\_metrics.csv}). Under \textit{full} in the $C_1$ arena it is
+($\chi^2$ test). Under \textit{full} in the $C_1$ arena it is
 under-dispersed (Fano factor $0.65$, $n = 10$), unlike the closer-to-Poisson statistics reported for large
 environments \citep{rich2014}, and its dispersion rises with the fold, to $2.07$ under \textit{const} in
 the $C_4$ arena ($n = 8$). Independently trained networks agree above $0.96$ in every condition (main text,
@@ -113,8 +111,7 @@ mapped smoothly in every arena, but the manifolds are high-dimensional: three pr
 components capture only $34$--$41\%$ of the variance, and no low-dimensional loop is visible even
 for the annulus ($b_1 = 1$) or the theta and figure-8 arenas ($b_1 = 2$). We do not read topology
 from these networks: a persistent-homology readout on six principal components recovers the correct
-first Betti number in only $15$ of $45$ ideal place codes of known topology
-(\texttt{b1\_readout\_groundtruth.csv}).}
+first Betti number in only $15$ of $45$ ideal place codes of known topology.}
 \end{figure}
 
 \clearpage
@@ -175,12 +172,12 @@ signal & seed 0 & seed 1 & seed 2 & seed 3 & seed 4 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Methods.} \texttt{analysis/fundamental\_domain\_isomap.py}. For each of five seeds per signal, hidden states were collected from the network's own trajectories (20{,}000 states, as for the disambiguation decoder) and averaged per arena cell to give a
+\paragraph{Methods.} For each of five seeds per signal, hidden states were collected from the network's own trajectories (20{,}000 states, as for the disambiguation decoder) and averaged per arena cell to give a
 position-conditioned population code (324 cells). The corresponding cell of each cell under the half-turn is
 $(19-\text{col}, 19-\text{row})$; the random-pair baseline pairs each cell with an independently
 shuffled cell, seeded per network. The Isomap embedding (Fig.~\ref{figS:funddomain}) uses one representative network per signal, 8 nearest neighbours, 2 components; the ratio statistics
 (Table~\ref{tabS:funddomain}) use the raw 500-dimensional hidden state, not the 2-D embedding, so
-the effect is not a projection artefact. Values in \texttt{Report/data/fundamental\_domain\_isomap.csv}.
+the effect is not a projection artefact. 
 
 \clearpage
 \section{Initialization and learning speed}
@@ -339,8 +336,7 @@ appears in place-field size, and it bears on a common reading of the predictive 
 like a successor-representation discount, place fields should widen smoothly with it, giving the kind of
 gradient in the scale of representation reported along the hippocampal dorsoventral axis
 \citep{kjelstrup2008}. Instead mean field area (\textit{full}, $C_2$) jumps once and stops:
-$33.8 \pm 1.6$ cells at $k=0$, $40.7 \pm 1.0$ at $k=1$, and no further ($42.1 \pm 1.0$ at $k=3$,
-$39.7 \pm 0.7$ at $k=5$; \texttt{field\_area\_horizon.csv}). Prediction versus no prediction sets field
+$33.8 \pm 1.6$ cells at $k=0$, $40.7 \pm 1.0$ at $k=1$, and no further ($42.1 \pm 1.0$ at $k=3$, $39.7 \pm 0.7$ at $k=5$). Prediction versus no prediction sets field
 size once, as it sets disambiguation accuracy; how far ahead the network predicts does not additionally
 scale it, at least across this range of $k$ and at fixed hidden size. This architecture therefore does
 not by itself give a discount-gradient account of the dorsoventral axis.
@@ -366,7 +362,7 @@ relative to that path and not to a mean over paths.
 with a ridge readout of the raw arena coordinate. When $x$ and $\rho^2x$ share a state, the best linear
 estimate of position is their midpoint, the arena centre. On held-out waking paths the raw-coordinate
 readout has $R^2 = -0.12$ under \textit{axis} and \textit{const}, against $0.99$ under \textit{full}
-(\texttt{replay\_ridge\_replicate.csv}, $n = 10$ per signal), so raw coverage of a folded code is not
+($n = 10$ per signal), so raw coverage of a folded code is not
 a measure of where the network goes. Raw coordinates also count a cell and its corresponding position separately. In
 raw coordinates, coverage at $k=1$ runs $1.30$, $0.80$, $0.45$ and $0.31$ times the reference under
 \textit{full}, \textit{half}, \textit{axis} and \textit{const}. Decoded in the fundamental domain,
@@ -388,11 +384,10 @@ the domain-coordinate ridge readout the pair does not separate consistently: \te
 ($0.47$ against $0.42$, $p = 0.041$, not corrected for the three horizons; $n = 6$ per cell). On the
 replicate networks ($k = 5$, $n = 10$ per signal) the same readout, scored against decoded held-out
 waking paths, gives $1.07$, $0.52$, $0.54$ and $0.32$ for the four signals and no difference within the
-pair ($p = 0.58$; \texttt{analysis/replay\_ridge\_replicate.py}), so the difference at $k=5$ does not
+pair ($p = 0.58$), so the difference at $k=5$ does not
 replicate. A second decoder, a classifier over the cells of one domain that was checked on synthetic
 codes and is scored on held-out paths (Methods), gives $0.836$ under \textit{full}, $0.248$ under
-\textit{half}, $0.300$ under \textit{axis} and $0.189$ under \textit{const} ($n = 10$ each;
-\texttt{replay\_within\_domain.csv}). Here the folded \textit{axis} code covers more than the
+\textit{half}, $0.300$ under \textit{axis} and $0.189$ under \textit{const} ($n = 10$ each). Here the folded \textit{axis} code covers more than the
 \textit{half} code ($p = 7.6\times10^{-5}$). The two decoders disagree on the size of the ratios by a
 factor of $1.3$ to $2.1$. They agree on two points: \textit{full} covers far more than every weaker
 signal ($p = 1.1\times10^{-5}$ against \textit{half} in both), and the folded code covers no less
@@ -439,8 +434,7 @@ position-heading states of each arena, for discounts $\gamma = 0.5$, $0.8$, $0.9
 to the $324$ positions. The folded SR is its average over each orbit; a sham-folded SR averages over a translation
 by half the arena instead. As a control for smoothness alone we used Gaussian kernels on the arena metric and on
 the folded metric (widths $1$ to $4$ cells). Each network's code was summarised by the linear kernel of its mean
-states at each position, and compared with each candidate by linear centred kernel alignment (CKA)
-(\texttt{analysis/sr\_alignment.py}; \texttt{sr\_alignment.csv}). On synthetic codes built from each candidate
+states at each position, and compared with each candidate by linear centred kernel alignment (CKA). On synthetic codes built from each candidate
 kernel, the method assigned every code to its own family. The predictions were written before any network was
 scored.
 
@@ -472,7 +466,7 @@ current view, the current movement signals and the next heading and speed, which
 of the main networks, and start from a zero state. Five networks were trained per architecture and
 signal for $30{,}000$ steps, keeping the weights of lowest validation loss; two untrained networks per
 cell give the starting point. The predictions were written before training: under \textit{axis} and \textit{const} every network folds corresponding positions together; under \textit{full} and \textit{half} every network separates them (disambiguation accuracy above $0.9$ and goal value carried to the position a half-turn away below $0.1$). Disambiguation accuracy uses the decoder of the main text, with trajectories and orbits held out
-(Table~\ref{tabS:arch}; \texttt{checks/L1/l1\_networks.csv}).
+(Table~\ref{tabS:arch}).
 
 \begin{table}[h!]
 \centering
@@ -513,7 +507,7 @@ the half-turn leaves unchanged, such as the turn the agent makes, together with 
 context window; we infer that the transformer takes this route, but we did not test it. In an
 exploratory analysis made after the data, its residual stream read $0.492$--$0.516$ after every block under \textit{full} ($n = 5$).
 
-The objective of these three predictors differs from that of the main networks, so we also trained the GRU with the five-step rollout of the main networks ($5$ networks per signal, from the initial weights of the next-step GRU networks; Table~\ref{tabS:arch}, \texttt{gru\_five\_step.csv}). The prediction, written before training, was that if the rollout explains the main networks' stronger result under \textit{half}, accuracy would reach $0.93$ in at least $4$ of $5$ networks, and that a mean of $0.905$ or less would count against it. The result lies between the two. Accuracy under \textit{half} is $0.908$, no network reaches $0.93$ (maximum $0.928$), and the paired gain over the next-step GRU is $0.038$, positive in $4$ of $5$ seeds (exact Wilcoxon $p = 0.19$). The rollout therefore does not close the gap to the main networks ($0.952$), and these five networks do not show that it narrows it. Under \textit{axis} and \textit{const} the rotated states are again identical in all $10$ networks.
+The objective of these three predictors differs from that of the main networks, so we also trained the GRU with the five-step rollout of the main networks ($5$ networks per signal, from the initial weights of the next-step GRU networks; Table~\ref{tabS:arch}). The prediction, written before training, was that if the rollout explains the main networks' stronger result under \textit{half}, accuracy would reach $0.93$ in at least $4$ of $5$ networks, and that a mean of $0.905$ or less would count against it. The result lies between the two. Accuracy under \textit{half} is $0.908$, no network reaches $0.93$ (maximum $0.928$), and the paired gain over the next-step GRU is $0.038$, positive in $4$ of $5$ seeds (exact Wilcoxon $p = 0.19$). The rollout therefore does not close the gap to the main networks ($0.952$), and these five networks do not show that it narrows it. Under \textit{axis} and \textit{const} the rotated states are again identical in all $10$ networks.
 
 One limit applies to the next-step predictors. The GRU and LSTM under \textit{full} had not converged:
 their mean validation loss still fell by $17\%$ and $16\%$ between steps $23{,}000$ and $30{,}000$. The
@@ -524,8 +518,7 @@ transformer's lower loss is compared with these unconverged networks.
 \label{si:dynamics}
 
 We followed the two-room networks through training, at ten checkpoints from step $0$ to step $80{,}000$
-($n = 8$ networks per arrangement; \texttt{analysis/training\_dynamics.py},
-\texttt{checks/dynamics/all\_checkpoints.csv}). Three readouts were taken at each checkpoint: the
+($n = 8$ networks per arrangement). Three readouts were taken at each checkpoint: the
 fraction of population variance that differs between a cell in one room and its corresponding cell in the other,
 estimated from two independent halves of the paths so that noise does not inflate it; the repetition
 score of the main text; and room decoding with whole paths held out. These are trajectories of model
@@ -536,7 +529,7 @@ training, not of an animal's development (Table~\ref{tabS:dyn}).
 \small
 \caption{Two-room networks during training (mean of $n = 8$). Variance differing between rooms: fraction
 of population variance that differs between corresponding cells. Room decoding: whole paths held out, chance
-$0.5$. Seven of the ten checkpoints are shown (all are in \texttt{training\_dynamics\_rooms.csv}). These are
+$0.5$. Seven of the ten checkpoints are shown (all ten are in the released data). These are
 the replicate two-room networks of the value readouts, not the networks of the main-text two-room
 figure.}
 \label{tabS:dyn}
@@ -575,8 +568,7 @@ not tested here.
 The main text reports where an agent ends when a readout of the frozen code steers it to a goal, with
 the view blanked on five of every six steps (Methods). This section gives the ground truth for that
 test, the predictions written before any network was scored, and a second test with two goals in
-sequence (\texttt{analysis/u1b\_blind\_loop.py}; \texttt{blind\_navigation.csv},
-\texttt{blind\_navigation\_pair.csv} and the two matching \texttt{\_groundtruth} files).
+sequence.
 
 \paragraph{Ground truth.} We first ran the test on codes built by hand ($200$ trials each). A readout
 of the true state ends at the goal in $0.97$ of trials. A code that gives positions a half-turn apart one state
@@ -698,8 +690,7 @@ entorhinal cortex, and the context enters the hidden state either as a multiplic
 Every variant trains the same $8{,}008$ context parameters and is identical to the standard network at
 initialisation. Four variants $\times$ three cue levels (tint $0$, $1/255$ and $2/255$; single-view
 $d' = 0$, $0.95$ and $1.90$) $\times$ $6$ seeds were trained on views that keep the tint in floating point;
-the control is the replicate sweep of networks without a context state, trained on identical inputs
-(\texttt{training/context\_arms.py}; \texttt{context\_arms.csv}). The declared criterion, written before
+the control is the replicate sweep of networks without a context state, trained on identical inputs. The declared criterion, written before
 training, was repetition of at least $0.80$, room decoding of at least $0.55$ with paths and local cells
 held out, and a rate asymmetry above the variant's own no-cue maximum (Table~\ref{tabS:context}).
 
@@ -727,7 +718,7 @@ No variant met the declared criterion: the rate asymmetry stayed between $0.022$
 cell. That readout is insensitive to a weak rate code. On synthetic codes, a rate remap with a gain
 standard deviation of $0.4$ reads $0.186$ against $0.039$ for a purely folded code, but a weak one (standard
 deviation $0.1$) reads $0.043$, with repetition unchanged ($0.9996$), while room decoding with paths and
-local cells held out reads $0.749$ ($n = 3$ codes each; \texttt{synthetic\_room\_readouts.csv}). A version of the readout matched for occupancy does separate the weak rate code from the folded one ($0.030$ against $0.011$). In the networks without a context state it reads $0.007$ without the cue and $0.009$ with it ($n = 6$ each; paired difference $0.001$, positive in $4$ of $6$ seeds, Wilcoxon $p = 0.31$), so these networks hold no rate code of the size of the weak synthetic one. One context variant, hidden-state drive with additive entry, reads higher than the control at the strongest cue ($0.012$ against $0.009$; Mann--Whitney $p = 0.0043$, $n = 6$ each). A pure
+local cells held out reads $0.749$ ($n = 3$ codes each). A version of the readout matched for occupancy does separate the weak rate code from the folded one ($0.030$ against $0.011$). In the networks without a context state it reads $0.007$ without the cue and $0.009$ with it ($n = 6$ each; paired difference $0.001$, positive in $4$ of $6$ seeds, Wilcoxon $p = 0.31$), so these networks hold no rate code of the size of the weak synthetic one. One context variant, hidden-state drive with additive entry, reads higher than the control at the strongest cue ($0.012$ against $0.009$; Mann--Whitney $p = 0.0043$, $n = 6$ each). A pure
 global remap also reads $0.696$ on that decoder, so room decoding needs repetition beside it to tell a
 rate code from a global remap. By room decoding, one variant, hidden-state drive with additive entry,
 exceeds the control at the strongest cue ($0.573$ against $0.538$; Mann--Whitney $p = 0.0022$, $n = 6$
@@ -738,8 +729,7 @@ the network without it already shows (main text, Discussion). A first version (h
 
 \paragraph{The room signal is the cue present at test.} In the networks without a context state, room
 decoding with paths and local cells held out rises with the cue, from $0.507$ to $0.573$ across the four
-trained levels of the replicate sweep (Spearman $\rho = 0.89$, $n = 48$;
-\texttt{cue\_sweep\_replicate.csv}), while repetition stays at $0.997$. In that sweep the cue used in
+trained levels of the replicate sweep (Spearman $\rho = 0.89$, $n = 48$), while repetition stays at $0.997$. In that sweep the cue used in
 training and the cue present at test rise together ($r = 0.98$), so the sweep cannot say which of the
 two drives the rise. Crossing them does (Table~\ref{tabS:cue}). Networks trained with no cue and tested
 with it decode the room as well as networks trained on it, and networks trained on the cue and tested
@@ -753,8 +743,7 @@ that decoder.
 \centering
 \small
 \caption{Room decoding with paths and local cells held out (chance $0.5$) for networks without a context
-state, by the cue in training and the cue at test (tint $2/255$; \texttt{context\_arms.csv},
-\texttt{cue\_passthrough.csv}, \texttt{cue\_trained\_tested\_without.csv}).}
+state, by the cue in training and the cue at test (tint $2/255$).}
 \label{tabS:cue}
 \begin{tabular}{lcc}
 \toprule
@@ -766,7 +755,7 @@ trained with the cue    & 0.504 ($n = 6$) & 0.538 ($n = 6$) \\
 \end{tabular}
 \end{table}
 
-The first sweep ($8$ networks per nominal level; \texttt{weakbreak\_snr.csv}) had already pointed the
+The first sweep ($8$ networks per nominal level) had already pointed the
 same way. A generalisation decoder and a within-trajectory room decoder rose with the effective cue
 (Spearman $\rho = 0.91$ and $0.97$, $n = 64$; nominal $d'=0$ against $d'=3$, $p = 0.000155$), and within
 every pair of nominal levels that trained on one cue, the level with the stronger cue at test decoded
@@ -787,11 +776,9 @@ only data recorded at least 5\,s since entering the compartment'' \citep{keinath
 whether a minimal change, a fraction of units with a long time constant, lets a predictive network keep an entry code while the rooms stay folded. In $20\%$ of units the state is a leaky average,
 $h_t = (1-\alpha)h_{t-1} + \alpha f_t$ with $\alpha = 1/50$, where $f_t$ is the standard update; all other
 units keep $\alpha = 1$, which reproduces the standard cell exactly. Slow and control networks were
-paired (identical initial weights, $8$ seeds per maze) and trained for $80{,}000$ steps
-(\texttt{experiments/run\_l5\_slow\_context.py}). The predictions were written before training. The
+paired (identical initial weights, $8$ seeds per maze) and trained for $80{,}000$ steps. The predictions were written before training. The
 time constant is an operating point, not a fit: steps are not calibrated to seconds in this model. Room
-decoding holds out whole paths, by steps since entry (\texttt{checks/L5/L5\_room\_networks.csv};
-Table~\ref{tabS:slow}).
+decoding holds out whole paths, by steps since entry (Table~\ref{tabS:slow}).
 
 \begin{table}[h!]
 \centering

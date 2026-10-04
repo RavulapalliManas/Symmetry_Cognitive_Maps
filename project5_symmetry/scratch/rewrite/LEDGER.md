@@ -743,3 +743,9 @@ Open after this entry: fold in the two cold reads and the number audit; bioRxiv 
   reproduced, 3 partly, 6 departures; two claims of prior declaration removed (no dated record predates the data).
   fig1_setup cannot be regenerated (rate_maps.npz missing locally and on cpu-angad): label patched with
   analysis/patch_fig1_setup_label.py. Second cold read (coldread_v6b.md) running.
+- 2026-10-04 evening: user: bioRxiv is the primary release; remove script and file names from the paper text.
+  strip_code_refs_v6.py removed 81 \texttt references (Methods 49, SI 32, Results 1; software function names reworded;
+  availability paragraph now points to the repository and an index). Provenance moved to the section -> data file ->
+  script table at the end of Report/data/README.md; three files that the text had cited but the repository does not
+  hold (checks/L1/l1_networks.csv, checks/L5/L5_room_networks.csv, checks/dynamics/all_checkpoints.csv) are mapped there
+  to their in-repository equivalents. eLife and bioRxiv bodies identical; both PDFs contain no file names.
