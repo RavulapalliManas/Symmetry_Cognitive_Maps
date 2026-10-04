@@ -27,8 +27,7 @@ network is silenced on a fraction of steps (dots, single networks; lines, means)
 
 A goal taught in one domain of an arena spreads to exactly the domains that the head-direction signal
 cannot tell apart (Table~\ref{tab:leak}, Fig.~\ref{fig:learnable}a). We trained a ridge readout on a
-goal field placed in one domain, and measured the value it assigns to the goal's image in each other
-domain relative to the goal itself, so that $1$ means the value is carried in full and $0$ that it stays
+goal field placed in one domain, and measured the value it assigns to the goal's corresponding position in each other domain relative to the goal itself, so that $1$ means the value is carried in full and $0$ that it stays
 in its domain. In the $C_4$ arena, the goal reaches all three other domains under \textit{const}
 ($0.976$--$1.011$), only the half-turn domain under \textit{axis} ($1.007$, against $-0.000$ and
 $-0.004$ for the quarter-turn domains), and no other domain under \textit{full} ($0.018$ or less;
@@ -95,13 +94,13 @@ goal in closed loop, with the view blanked on five of every six steps so that ea
 the network's memory and not on the current view (Methods; Supplementary Information). In the $C_2$
 arena, an agent steered by the \textit{full} code ended at the goal in $0.904$ of trials ($n = 10$
 networks), against $0.50$ for an untrained network ($n = 4$; Mann--Whitney $p = 0.002$). An agent
-steered by the \textit{axis} code ended at the goal or at its half-turn image in $0.952$ of trials and at a quarter-turn image in $0.001$. An agent steered by the \textit{parity} code, which carries the same single bit, reached the goal less often ($0.604$) and ended at the half-turn image in $0.001$ of trials. Starting positions were drawn in symmetric sets, so the equal split
-between the goal and its image ($0.476$ each) is built into the test; what the test measures is how
+steered by the \textit{axis} code ended at the goal or at the position a half-turn from it in $0.952$ of trials and at a position a quarter-turn from it in $0.001$. An agent steered by the \textit{parity} code, which carries the same single bit, reached the goal less often ($0.604$) and ended a half-turn from the goal in $0.001$ of trials. Starting positions were drawn in symmetric sets, so the equal split
+between the goal and its corresponding position ($0.476$ each) is built into the test; what the test measures is how
 often the agent reaches one of them, and where it goes when it errs. In the $C_4$ arena the pattern
-follows the group: the \textit{axis} agent ended at the goal or its half-turn image ($0.479$ each,
-$n = 8$) and almost never at a quarter-turn image ($0.001$ each), and the \textit{const} agent ended at
-each of the four images equally ($0.123$ each). An agent that navigates by a folded map makes
-rotational errors, and only the rotations that leave its head-direction signal unchanged. A second test, with two goals in sequence, qualifies this in one respect. When the half-turn image of the second goal lay nearer than the goal itself, agents steered by the \textit{full} code ended at the image in $0.41$ of trials in the $C_2$ arena, against a declared prediction that they would reach the goal (Supplementary Information). For this readout, the separation of partners under \textit{full} is incomplete when the goal is distant.
+follows the group: the \textit{axis} agent ended at the goal or at the position a half-turn from it ($0.479$ each,
+$n = 8$) and almost never at a position a quarter-turn from it ($0.001$ each), and the \textit{const} agent ended at
+each of the four corresponding positions equally ($0.123$ each). An agent that navigates by a folded map makes
+rotational errors, and only the rotations that leave its head-direction signal unchanged. A second test, with two goals in sequence, qualifies this in one respect. When the position a half-turn from the second goal lay nearer than the goal itself, agents steered by the \textit{full} code ended at that position in $0.41$ of trials in the $C_2$ arena, against a declared prediction that they would reach the goal (Supplementary Information). For this readout, the separation of corresponding positions under \textit{full} is incomplete when the goal is distant.
 
 \subsection{The spectrum of the code predicts how fast a readout learns}
 \label{sec:spectrum}
@@ -111,7 +110,7 @@ sees the code only through its kernel, the matrix of inner products between the 
 positions. Kernel regression theory predicts the learning curve of a ridge readout from two things: the
 eigenvalues of the kernel, and how the target's power is distributed over its eigenmodes
 \citep{canatar2021}. The fold has a simple form in these terms. A folded code has no variance in the
-directions that differ between partners: that share is $0.0001$ under \textit{axis} in the $C_2$ arena
+directions that differ between corresponding positions: that share is $0.0001$ under \textit{axis} in the $C_2$ arena
 and $0.384$ under \textit{full} (Fig.~\ref{fig:spectrum}a). In the $C_1$ arena the same \textit{axis}
 signal leaves $0.203$ of the variance in those directions, so the invariant signal alone does not
 remove them; the symmetry of the views must be present too. A target can be learned only through the
@@ -121,8 +120,7 @@ variance the code has.
 \centering
 \includegraphics[width=\textwidth]{figures/fig_spectrum.pdf}
 \caption{\textbf{The spectrum of the code predicts learning, and training passes through a folded
-stage.} (\textbf{a}) Share of the variance of the code across positions that differs between half-turn
-partners, by head-direction signal and arena (one dot per network; bar, mean; cross-validated estimate,
+stage.} (\textbf{a}) Share of the variance of the code across positions that differs between positions a half-turn apart, by head-direction signal and arena (one dot per network; bar, mean; cross-validated estimate,
 Methods). (\textbf{b}, \textbf{c}) Learning curves of a ridge readout in the $C_2$ arena, for a goal
 that is the same in both fundamental domains (b) and for a goal placed in one domain only (c): relative
 error against the number of training positions. Dots, measured (mean of $n = 10$ networks); lines,

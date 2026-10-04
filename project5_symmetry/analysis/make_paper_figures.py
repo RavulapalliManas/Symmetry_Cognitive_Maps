@@ -32,6 +32,21 @@ from project5_symmetry.environments.compartment_arenas import CompartmentArena  
 # Muted, formal palette (still colourblind-distinguishable), fixed per HD encoding everywhere.
 HD_COLOR = {'full': '#1F3B5C', 'parity': '#3A6B6B', 'axis': '#9C4A2F', 'const': '#8A8A8A'}
 HD_ORDER = ['full', 'parity', 'axis', 'const']
+
+# Display name of the signals (2026-10-04). The data files keep the key 'parity'; the paper calls this
+# signal 'half' (which half of the compass, {E,S} vs {W,N}). Every text artist passes through this map.
+import re as _re
+import matplotlib.text as _mtext
+_SET_TEXT = _mtext.Text.set_text
+
+
+def _display_text(self, s):
+    if isinstance(s, str):
+        s = _re.sub(r'\bparity\b', 'half', s)
+    return _SET_TEXT(self, s)
+
+
+_mtext.Text.set_text = _display_text
 TWO = {'translation': '#1F3B5C', 'rotation': '#9C4A2F'}
 COND_CN = {'s1': '$C_1$', 's2': '$C_2$', 's4': '$C_4$'}       # arena naming, everywhere
 # fig1_overview only: card-style rendering (soft shadow, floor texture) for the schematic
@@ -1047,7 +1062,7 @@ def fig_population(data: Path, figs: Path):
     axA.axhline(1.0, ls=':', lw=0.7, color='k', alpha=0.6)
     axA.text(len(HD_ORDER) - 0.55, 1.0, 'written as one place', fontsize=6, ha='right',
              va='bottom', color='k', alpha=0.7)
-    axA.set_ylabel('PV correlation with partner'); axA.set_ylim(0, 1.05)
+    axA.set_ylabel('PV correlation between\ncorresponding positions'); axA.set_ylim(0, 1.05)
     axA.legend(handles=hleg, fontsize=6, loc='center left', title='arena', title_fontsize=6)
     _panel(axA, 'a', dx=-0.06, dy=1.05)
     # (b) isotypic spectrum in the C2 arena: where each encoding places its power (descriptive)
@@ -1093,7 +1108,7 @@ def figS_robustness(data: Path, figs: Path):
         ax[0].bar(x + (mi - 1) * w, vals, w * 0.9, color=HD_COLOR[hd], label=hd, edgecolor='none')
     ax[0].axhline(1.0, ls='--', color='#999', lw=0.8)
     ax[0].set_yscale('log'); ax[0].set_xticks(x); ax[0].set_xticklabels([e[1] for e in embs], rotation=20)
-    ax[0].set_ylabel('partner / neighbour distance  (<1 = folded)')
+    ax[0].set_ylabel('corresponding / neighbour distance\n(<1 = folded)')
     ax[0].legend(fontsize=6, loc='upper left'); _panel(ax[0], 'a')
     # (b) nonlinear decoders agree with the linear readout
     decs = ['linear', 'knn', 'mlp']; dshade = ['#2E4763', '#6E6E6E', '#9C4A2F']
@@ -1399,7 +1414,7 @@ def fig_isometry(data: Path, figs: Path):
     _dots_by_hd(aC, rows, 'fold_cos_c2')
     aC.axhline(1.0, color='#AAAAAA', lw=0.7, ls=':', zorder=1)
     aC.text(3.35, 1.005, 'orbit is\none point', fontsize=5, color='#777777', ha='right')
-    aC.set_ylabel(r'partner similarity  $\cos(H(x), H(R^2x))$')
+    aC.set_ylabel(r'similarity of corresponding positions' + '\n' + r'$\cos(H(x), H(\rho^2x))$')
     aC.set_ylim(0.2, 1.06)
     aC.legend(fontsize=5, frameon=False, loc='center left', handletextpad=0.2, borderpad=0.2)
     _panel(aC, 'c')
@@ -1569,7 +1584,7 @@ def fig_lesion(data: Path, figs: Path):
     a.text(0.99, 1.012, 'ceiling', fontsize=5.5, color='#7A7A7A', ha='right')
     a.set_ylim(0.44, 1.08); a.set_ylabel('disambiguation accuracy')
     a.set_xlabel('lesion dose (fraction of steps)')
-    a.text(0.5, 1.035, 'separation of partners', fontsize=6, color='#333333', ha='center',
+    a.text(0.5, 1.035, 'separation of corresponding positions', fontsize=6, color='#333333', ha='center',
            style='italic')
     a.legend(loc='lower left', fontsize=5.8, handlelength=1.0, bbox_to_anchor=(0.0, 0.06))
     _panel(a, 'a')
@@ -1697,13 +1712,13 @@ def fig_manifold(data: Path, figs: Path):
         aA.plot([i - 0.22, i + 0.22], [m, m], color='k', lw=1.0, zorder=4)
         aA.plot([i, i], [lo, hi], color='k', lw=0.7, zorder=4)
     aA.axhline(1.0, color=INK, lw=0.8, zorder=2)
-    aA.text(3.42, 1.06, 'partners as far apart\nas spatial neighbours',
+    aA.text(3.42, 1.06, 'corresponding positions as far\napart as spatial neighbours',
             fontsize=4.6, color='#666666', ha='right')
     aA.text(0.0, 0.80, 'FOLDED', fontsize=5.4, color=HD_COLOR['axis'], fontweight='bold',
             ha='center')
     aA.set_xticks(range(len(PANELS)))
     aA.set_xticklabels([lab[k] for k in PANELS], rotation=20, ha='right')
-    aA.set_ylabel(r'distance ratio  $d(x,\,R^2x)\ /\ d(x,\,\mathrm{neighbour})$')
+    aA.set_ylabel(r'distance ratio  $d(x,\,\rho^2x)\ /\ d(x,\,\mathrm{neighbour})$')
     aA.set_ylim(0, 3.1)
     _panel(aA, 'a')
 
@@ -1848,7 +1863,7 @@ def fig_spectrum(data: Path, figs: Path):
             ax[0].plot([xx - 0.11, xx + 0.11], [np.mean(v)] * 2, color=COND_SHADE[c], lw=1.5)
     ax[0].axhline(0, ls='--', color='#999', lw=0.7)
     ax[0].set_xticks(range(4)); ax[0].set_xticklabels(HD_ORDER); ax[0].set_ylim(-0.03, 0.56)
-    ax[0].set_ylabel('share of variance that differs\nbetween half-turn partners')
+    ax[0].set_ylabel('share of variance that differs between\npositions a half-turn apart')
     ax[0].legend(handles=[plt.Line2D([0], [0], marker='o', ls='', ms=3.5, color=COND_SHADE[c], label=COND_CN[c])
                           for c in ('s1', 's2', 's4')], fontsize=5.5, loc='upper right', title='arena', title_fontsize=5.5)
     _panel(ax[0], 'a', dx=-0.24)

@@ -26,11 +26,11 @@ head-direction system restore the repetition in rotated rooms. A head-direction 
 rotated rooms apart for two reasons: it carries information about heading, and it reads differently at
 corresponding places in the two rooms. A lesion removes both. We separated them in recurrent networks
 trained only to predict their next view. Two head-direction signals carried one bit each, with identical
-statistics. One read the same at a position and at its image under a half-turn of the arena; the other
-did not. Networks given the first could not tell a position from its image (decoding accuracy $0.501$;
+statistics. One read the same at a position and at the position a half-turn away; the other
+did not. Networks given the first could not tell a position from its corresponding position (decoding accuracy $0.501$;
 chance $0.5$), and networks given the second could ($0.952$). The networks gave one state to exactly the
 positions whose inputs coincide, as if the arena were folded along its symmetry, and this fold set what could be learned from the map. A goal learned
-at one position spread to its images, rooms that shared a code could not be given different values, and
+at one position spread to its corresponding positions, rooms that shared a code could not be given different values, and
 the spectrum of the code predicted how fast a linear readout learned, with nothing fitted. Silencing the
 head-direction signal made fields repeat across rotated rooms and left those rooms almost as hard to tell
 apart as translated ones, in the direction of the lesion effects in rats.
@@ -66,8 +66,7 @@ arrangements. If one room is a translated copy of the other, your heading reads 
 corresponding places in both. If one room is rotated relative to the other, it reads differently. The
 same reasoning is exact for a network that predicts its next view from its current view and its own
 movement, in an arena whose whole layout has a symmetry. If the symmetry leaves both the views and the
-movement signals unchanged, then a trajectory that starts at one position, and the image of that
-trajectory starting at the symmetry-related position, feed the network identical inputs at every step.
+movement signals unchanged, then a trajectory that starts at one position, and the same trajectory turned by the symmetry, starting at the corresponding position, feed the network identical inputs at every step.
 A network driven by identical inputs from the same initial state passes through identical states,
 whatever it has learned. If the agent is also as likely to start at one position as at the other, and
 moves in the same way from both, nothing that reads the network's state can tell the two positions
@@ -102,7 +101,7 @@ this pair with everything else held fixed. We also changed the training objectiv
 network and its inputs, and we silenced the head-direction signal of trained networks to model a lesion.
 
 The property that matters is how the signal transforms. In the arena with a half-turn symmetry,
-networks given \textit{parity} tell a position from its symmetry-related partner almost as well as
+networks given \textit{parity} tell a position from its corresponding position almost as well as
 networks given \textit{full}, and networks given \textit{axis} cannot tell the two apart at all. In the
 arena with no symmetry the two one-bit signals perform alike. Each signal folds the map along exactly the symmetries
 that leave it unchanged, and recurrent networks separate nearly everything else. Reaching that limit

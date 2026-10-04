@@ -79,8 +79,7 @@ nearest-neighbour classifier at cells it has already seen, against a chance of $
 for decoders that do not hold out whole paths; Results). Fields repeat across the rooms
 (repetition $0.99$) and within-room position stays intact ($R^2=0.96$). (\textbf{b}) A predictive
 network trained on a city-block maze shows the directional-repetition signature, predicted before
-any comparison to animal data: the directional index of a field ($i$) against that of its
-same-orientation partner ($j$) is positively correlated ($r=0.62$; scatter subsampled for display,
+any comparison to animal data: the directional index of a field ($i$) against that of another field of the same cell in an alley of the same orientation ($j$) is positively correlated ($r=0.62$; scatter subsampled for display,
 statistic from all pairs). Line, least-squares fit. An exploratory, non-diagnostic reanalysis of
 real CA1 data testing the same prediction is in the Supplementary Information (Fig.~S10).}
 \label{fig:brain}
@@ -92,9 +91,7 @@ The result under translation needs no trained network to explain it. A path thro
 corresponding path through the other produce, step for step, the same views and the same movement
 signals. A network is a fixed function of its inputs. Fed identical inputs from the same initial state,
 it reaches identical states, and no reading of those states can recover which room the agent was in. The
-statement below makes this precise for an arena whose whole layout is symmetric. Call the set of
-positions that a group $G$ of symmetries maps onto one another an \emph{orbit}, and each of them a
-\emph{partner} of the others.
+statement below makes this precise for an arena whose whole layout is symmetric. Call the set of positions that a group $G$ of symmetries maps onto one another an \emph{orbit}. Two positions in one orbit are \emph{corresponding positions}: one is where the other lands when the arena is turned by a symmetry. In two identical rooms side by side, the corresponding position of a spot in one room is the same spot in the other room.
 
 \noindent\textbf{Theorem} (the fold)\textbf{.} \emph{Let a finite group $G$ act
 freely on the arena's positions $X$, with a $G$-invariant start distribution, a $G$-equivariant
@@ -116,7 +113,7 @@ Three remarks fix the scope of the statement. First, its hypothesis on the polic
 experiment here. Trajectories come from a random walk with fixed action probabilities (forward $0.60$,
 turn left $0.15$, turn right $0.15$, stop $0.10$; Methods), the same at every position and heading. The
 hypothesis would fail for a policy that used information the agent's belief does not hold, for example
-one that explored one room more thoroughly than its image, which would write room identity into the
+one that explored one room more thoroughly than the other, which would write room identity into the
 action stream. The arena side is even, so no rotation fixes a cell and every orbit has exactly $|G|$
 positions. Second, the statement does not depend on the format of the views, on the size of the network,
 or on noise that leaves the symmetry of the inputs intact, because it concerns only what the input
@@ -126,7 +123,7 @@ prediction. It forbids a decoder from exceeding $1/|G|$ on folded positions, and
 a network separates the positions that its inputs do distinguish. That question is empirical, and most
 of what follows addresses it.
 
-The argument also says how to measure the fold. If a position $x$ and its partner $R^2x$ under the
+The argument also says how to measure the fold. If a position $x$ and its corresponding position $R^2x$ under the
 half-turn $R^2$ share a state, no decoder can tell which of the two the agent occupies. We therefore
 train a linear decoder to make exactly this choice, holding out whole trajectories and whole orbits
 from its training, so that it must generalise to positions and paths it has never seen (Methods). We
@@ -138,7 +135,7 @@ measures of symmetry cannot replace it, for reasons given in Section~\ref{sec:fi
 
 Two hypotheses make different predictions. If what separates symmetric positions is the amount of
 heading information, any impoverished head-direction signal should weaken the separation. If it is how
-the signal transforms, only a signal that reads the same at a position and at its partner should fold them together, and a signal with the same information that reads differently should not. A pair of signals
+the signal transforms, only a signal that reads the same at a position and at its corresponding position should fold them together, and a signal with the same information that reads differently should not. A pair of signals
 matched in everything except this property tells the hypotheses apart.
 
 Each network receives a $7\times7\times3$ egocentric view and a five-dimensional movement vector,
@@ -179,7 +176,7 @@ heading to one bit with different partitions; \textit{const} discards it. \texti
 \textit{const} is the only signal invariant under the full $C_4$ group. \textit{axis} and
 \textit{parity} carry identical entropy (one bit) and differ only in invariance. (\textbf{b}) Mean
 firing-rate maps (smoothed, peak-normalised) of example units. Fields are single and sharp when
-the code separates partners, and repeat at the symmetry-related locations otherwise, once under $C_2$
+the code separates corresponding positions, and repeat at the corresponding locations otherwise, once under $C_2$
 (\textit{axis}) and four times under $C_4$ (\textit{const}). Units are representative;
 the complete unselected set for each condition is given in the Supplementary Information.}
 \label{fig:setup}
@@ -190,6 +187,6 @@ Trained on prediction alone, the networks develop units with localised firing fi
 \textit{full}, about $480$ of the $500$ units carry a place field (a median of about two fields per
 unit). The effect of symmetry shows in the rate maps before any decoding. When the arena is symmetric
 and the head-direction signal is unchanged by that symmetry, fields repeat: a unit in the $C_2$ arena
-under \textit{axis} fires at a location and at its half-turn partner, and a unit in the $C_4$ arena
+under \textit{axis} fires at a location and at the location a half-turn away, and a unit in the $C_4$ arena
 under \textit{const} fires at all four positions of an orbit.
 

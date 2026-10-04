@@ -9,7 +9,7 @@ the network is an autoencoder. At $k\ge1$ it must predict a view it has not yet 
 At $k=0$ the inputs under \textit{full} still distinguish $1228$ of the $1296$ states, yet the four
 signals give accuracies within $0.005$ of one another, at the level expected from the views alone; the
 spread across signals is $0.0052$ at $k=0$ against $0.427$ at $k=5$. With one step of prediction,
-\textit{full} and \textit{parity} separate partners and \textit{axis} and \textit{const} do not, and
+\textit{full} and \textit{parity} separate corresponding positions and \textit{axis} and \textit{const} do not, and
 longer horizons add nothing. Reconstructing the current view never requires knowing which of two
 look-alike positions the agent is at; predicting the view after a movement does.
 
@@ -17,9 +17,9 @@ look-alike positions the agent is at; predicting the view after a movement does.
 \centering
 \caption{Disambiguation accuracy in the $C_2$ arena as a function of prediction horizon $k$
 (chance $= 0.500$, $n = 6$ per cell), with the decoder that holds out orbits but not trajectories
-(Methods). That decoder reads above chance on codes that cannot distinguish partners ($0.550$--$0.584$ on
+(Methods). That decoder reads above chance on codes that cannot distinguish corresponding positions ($0.550$--$0.584$ on
 untrained networks whose mirrored states are identical), so values near $0.54$ do not indicate that
-partners are distinguished.}
+corresponding positions are distinguished.}
 \label{tab:horizon}
 \begin{tabular}{lccccc}
 \toprule
@@ -38,7 +38,7 @@ $k$ & \textit{full} & \textit{parity} & \textit{axis} & \textit{const} & \textit
 \includegraphics[width=\textwidth]{figures/fig3_function.pdf}
 \caption{\textbf{Prediction horizon, offline replay and identical rooms.} (\textbf{a}) Disambiguation
 accuracy against prediction horizon $k$ in the $C_2$ arena (chance $0.5$; decoder of
-Table~\ref{tab:horizon}); \textit{full} and \textit{parity} separate partners at $k \geq 1$, the
+Table~\ref{tab:horizon}); \textit{full} and \textit{parity} separate corresponding positions at $k \geq 1$, the
 invariant signals (\textit{axis}, \textit{const}) stay near chance. (\textbf{b}) Coverage of the
 self-generated offline trajectory as a fraction of one reference waking path of equal length (dashed line). Coverage steps up at $k = 1$. Position is decoded in raw arena coordinates, which a folded code does not support, so the panel does not give a valid comparison across signals (Supplementary Information); points are mean $\pm$ s.e.m., $n = 6$. (\textbf{c}) Place-field repetition across two observationally identical
 compartments ($n = 8$ each): under translation the fields repeat and the room barely decodes
@@ -60,12 +60,12 @@ head-direction signal to use.
 
 Prediction is also not sufficient for every learner. We trained a GRU, an LSTM and a causal transformer
 with a fixed window of $64$ steps to predict the next view in the $C_2$ arena (Supplementary
-Information). All three fold partners together under \textit{axis} and \textit{const}, as they must. The two
-recurrent networks separate partners under \textit{full} ($0.957$ and $0.966$) and, less well than the
+Information). All three fold corresponding positions together under \textit{axis} and \textit{const}, as they must. The two
+recurrent networks separate corresponding positions under \textit{full} ($0.957$ and $0.966$) and, less well than the
 main networks, under \textit{parity} ($0.869$ and $0.905$, against $0.952$). The transformer separates
 nothing, even under \textit{full} ($0.492$), although its validation loss there is lower than that of
 the GRU and the LSTM, which had not fully converged. Next-view prediction can evidently be solved
-without knowing which partner the agent is at. Training the GRU with the five-step rollout of the main
+without knowing which of two corresponding positions the agent is at. Training the GRU with the five-step rollout of the main
 networks raised its accuracy under \textit{parity} to $0.908$, a gain of $0.038$ that is not reliable
 across the five seeds (paired Wilcoxon $p = 0.19$). Reaching the limit set by the inputs therefore
 depends on the learner, and the recurrent networks studied here come close to it.
@@ -96,9 +96,9 @@ noise lowers \textit{parity} ($0.955 \to 0.922$) and leaves \textit{axis} where 
 The second replaces the supplied signal with a learned one. We withheld the heading and gave the network
 only its \emph{angular velocity}, the turn made at each step, so that it had to integrate its own heading
 with no external reference. An integrated heading is defined only up to a rotation of the whole arena,
-so no rotation changes it, and it cannot by itself separate a position from its rotated partner. The
+so no rotation changes it, and it cannot by itself separate a position from its corresponding position. The
 networks behave accordingly. In the $C_1$ arena, where distinct landmarks fix absolute position,
-partners are decoded at $0.971$ ($n=10$). In the $C_2$ arena accuracy falls to chance ($0.526$, $n=10$;
+corresponding positions are decoded at $0.971$ ($n=10$). In the $C_2$ arena accuracy falls to chance ($0.526$, $n=10$;
 $0.504$ in a replicate sweep with trajectories also held out, $n=10$, Methods): position in the arena is
 not recoverable ($R^2 = -0.08$) while position \emph{within} a domain is ($R^2 = 0.89$). In the $C_4$
 arena the result is the same ($0.523$, $n=8$; $R^2_{\text{domain}} = -0.47$, as expected of a code
@@ -118,7 +118,7 @@ dashed). \textit{full} and \textit{parity} degrade smoothly, while the invariant
 the lesion: the lesion is modelled by \emph{silencing} the signal of a trained network at test time
 (Fig.~\ref{fig:lesion}), because randomising the signal of a trained network contradicts
 its egocentric view rather than falling silent, and drives it away from the states it was trained on.
-(\textbf{b}) A learned head-direction signal, integrated from angular velocity, by arena: partners are
+(\textbf{b}) A learned head-direction signal, integrated from angular velocity, by arena: corresponding positions are
 separated in $C_1$ ($0.97$) and folded in $C_2$ and $C_4$, with no supplied signal.}
 \label{fig:generality}
 \end{figure}
@@ -166,7 +166,7 @@ silenced at test time on a fraction of steps (zeroed, not randomised: an ablated
 carries no signal, it does not carry a false one). $n = 6$ networks for $C_1$ and $C_2$, $n = 4$ for $C_4$;
 shading, $95\%$ bootstrap CI over
 networks. (\textbf{a}) Disambiguation accuracy (which of two
-symmetry-related places is the agent in?) falls to chance in $C_2$ and $C_4$ and holds at
+corresponding places is the agent in?) falls to chance in $C_2$ and $C_4$ and holds at
 $0.862$ in $C_1$, which has no symmetry ($t = 70.2$, $p = 3\times10^{-19}$). (\textbf{b})
 Orbit variance (is the map of the quotient still there at all?) falls by about
 a third in every arena. The drops are not statistically identical ($F = 10.78$, $p = 0.002$) but they

@@ -1,0 +1,184 @@
+\section{Results}
+
+We first reproduce the animal result in identical rooms, then explain it, then take it apart with a pair
+of matched signals. Figure~\ref{fig:overview} shows the pieces used throughout: the predictive network,
+the three arenas, the animal result, and the folded arena that the argument predicts.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
+\caption{\textbf{Overview.} (\textbf{a}) The pipeline: an agent moves through a symmetric arena; at
+each step a predictive recurrent network (pRNN) receives the current $7\times7\times3$ egocentric view
+$o_t$ and a five-dimensional movement vector (speed and heading; Methods), and predicts the next $k$
+views. (\textbf{b}) The three arenas used throughout, named by the symmetry of their landmark layout:
+$C_1$ (four distinct landmarks, no symmetry), $C_2$ (one landmark pair repeated under a $180^\circ$
+rotation) and $C_4$ (one landmark repeated under each $90^\circ$ rotation); the dashed outline marks a
+fundamental domain, a region that the symmetry copies onto the rest of the arena. (\textbf{c}) The
+animal result this study explains: \citet{spiers2015} recorded repeated place fields across four
+visually identical compartments in a row; \citet{grieves2016} found repeated fields when four such
+compartments were arranged in parallel, and much less repetition when they were arranged radially, so
+that a rotation rather than a translation relates them. (\textbf{d}) The fold: the positions that a
+group $G$ of rotations (here $C_4$) maps onto one another form an orbit, and a folded map sends each orbit
+to a single point of the folded arena $X/G$, losing which member of the orbit the agent occupies.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Identical rooms share one map when they are translated, and separate when they are rotated}
+\label{sec:rooms}
+
+Does a network that only predicts its views reproduce what rats do in identical rooms? We built two
+closed $6\times6$ rooms joined by a corridor, with identical landmarks inside, so that the two rooms
+offer the same set of views: across all $144$ combinations of location and heading, the views coincide
+exactly. In one arrangement the second room is a translated copy of the first, and the head-direction
+signal reads the same at matching spots in both. In the other the second room is turned by a half-turn,
+and the signal reads differently. We trained eight networks with the full head-direction signal on each
+arrangement, decoded which room the agent occupied, and measured whether single units repeated their
+firing fields across the rooms (Fig.~\ref{fig:function}c).
+
+The two arrangements gave opposite maps. Under translation, fields repeated almost exactly (repetition
+score $0.997$, the median correlation of a unit's firing map between the two rooms over the $100$ most
+variable units; Methods). Under rotation they did not (repetition $-0.080$), and the room decoded
+perfectly ($0.998$). Position within a room decoded well in both arrangements ($R^2 = 0.95$ and
+$0.79$), so both sets of networks represented space. Every translation network differed from every
+rotation network on all four measures (Mann--Whitney $p = 1.6\times10^{-4}$, the smallest value possible
+with $8$ networks against $8$). This is the contrast that \citet{grieves2016} report in CA1. It is also
+visible without a decoder: in an Isomap embedding of the population state, room B lies almost on top of
+room A under translation and an order of magnitude farther away under rotation (Supplementary
+Information, Fig.~S12).
+
+Under translation the room is undecodable away from the entrance. A decoder tested only on paths it
+never saw reads $0.497$ against a chance of $0.5$ ($n = 8$; Methods). One trace of the room survives: in
+the first three steps after the agent enters a room, the room decodes at $0.645$ on held-out paths, with
+local position balanced between the rooms. A slightly higher value for a decoder that is trained and
+tested on the same paths ($0.515$) reflects the path and not the room (Methods).
+
+The same holds with four rooms, as in the experiment of \citet{spiers2015}. Four identical rooms in a
+row, each a translation of the last, open onto a shared corridor, with every view identical across rooms
+at matched position and heading (Methods). Networks trained on this maze ($n = 8$) repeat their fields
+across the four rooms (repetition $0.994$) and keep position within a room ($R^2 = 0.96$;
+Fig.~\ref{fig:brain}a), in line with the ``high degree of spatial repetition'' that \citet{spiers2015}
+observed. With whole paths held out, the room decodes at $0.238$ against a chance of $0.25$; reference
+codes with no room information read between $0.228$ and $0.244$ in the same analysis (Methods). As with
+two rooms, the exception is the first steps after entry, where the room decodes above a code with no
+memory in every network ($0.273$ against $0.236$). Room identity is decoded only from states inside the
+rooms; Methods gives the reason for excluding the corridor.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_brain.pdf}
+\caption{\textbf{The predictive network reproduces place-field repetition.} (\textbf{a}) The four-room
+maze of \citet{spiers2015}, model ($n=8$ networks): four identical rooms related by translation share one
+map. The room decodes at $0.262$ by a generalising decoder and $0.268$ by a nearest-neighbour classifier
+at cells it has already seen, against a chance of $0.25$ (dashed); with whole paths held out it decodes
+at $0.238$ (Results). Fields repeat across the rooms (repetition $0.99$) and position within a room stays
+intact ($R^2=0.96$). (\textbf{b}) A prediction for the directional tuning of repeated fields, in a
+network trained on a city-block maze: the directional index of a field ($i$) against that of another
+field of the same unit in an alley of the same orientation ($j$) is positively correlated ($r = 0.62$;
+$8$ networks, $3{,}985$ units; scatter subsampled for display). Line, least-squares fit. Fields in
+alleys of orthogonal orientation are uncorrelated (Section~\ref{sec:fingerprints}). An exploratory,
+non-diagnostic reanalysis of CA1 data is in the Supplementary Information (Fig.~S10).}
+\label{fig:brain}
+\end{figure}
+
+\subsection{Why corresponding positions must share a state}
+\label{sec:theory}
+
+The result under translation needs no trained network to explain it. A path through one room and the
+matching path through the other produce, step for step, the same views and the same movement signals.
+A network is a fixed function of its inputs. Fed identical inputs from the same initial state, it reaches
+identical states, and no reading of those states can recover which room the agent was in. For an arena
+whose whole layout is symmetric, the argument of the Introduction becomes exact. Call the set of
+positions that a group $G$ of rotations maps onto one another an \emph{orbit}; corresponding positions
+are members of one orbit. We write $\rho$ for the quarter-turn, so that $\rho^2$ is the half-turn and
+$\rho^2x$ is the position corresponding to $x$ under it.
+
+\noindent\textbf{Theorem.} \emph{Suppose a finite group $G$ of rotations maps the arena onto itself
+and fixes no position. Suppose that the agent is equally likely to start at every member of an orbit,
+that the views at corresponding positions are identical, that the agent's policy is the same at every
+position, and that the head-direction signal is unchanged by every rotation in $G$. Then the network's
+state cannot depend on which member of an orbit the agent occupies, and a decoder that must name that
+member is right with probability at most $1/|G|$.} The formal statement and its proof are in Methods; the
+argument is the belief invariance of group-invariant partially observable processes
+\citep[][Lemma~1]{nguyen2023equivariant}, specialised to a group under which every input is unchanged.
+
+Three remarks fix what the theorem does and does not say. First, its conditions hold in every
+experiment here. Trajectories come from a random walk with fixed action probabilities, the same at every
+position and heading (Methods). The condition on the policy would fail for an agent that behaved
+differently in the two rooms, for example one that explored one room more thoroughly than the other,
+which would write room identity into its own movements. Second, the theorem does not depend on the
+format of the views, on the size of the network, or on noise that leaves the symmetry of the inputs
+intact. A higher-resolution view of a symmetric arena is still symmetric, and a larger network computes
+a function of the same inputs. Third, the theorem is an upper bound and not a prediction. It forbids a
+decoder from exceeding $1/|G|$ on folded positions, and it leaves open whether a network separates the
+positions that its inputs do distinguish. That question is empirical, and most of what follows
+addresses it.
+
+The theorem also says how to measure the fold. If $x$ and $\rho^2x$ share a state, no decoder can tell
+which of the two the agent occupies. We therefore train a linear decoder to make exactly this choice, and
+we call its accuracy the \emph{disambiguation accuracy}; we know of no standard name for this readout.
+Chance is $0.5$ for the half-turn and $0.25$ for the four positions of a quarter-turn orbit. The decoder
+must not be able to win by recognising a path it has seen. We therefore use two versions and name the one
+behind every number. The \emph{path-held-out decoder} holds whole trajectories and whole orbits out of
+its training, and it is the one we report unless stated otherwise. The \emph{orbit-held-out decoder}
+holds out orbits only. It was used for some of the earlier analyses, and it can partly recognise paths:
+on codes that carry the identity of a trajectory and nothing about position it reads $0.771$ to
+$0.871$, and on codes whose corresponding states are identical it reads $0.550$ to $0.584$ (Methods).
+Its values near $0.55$ therefore mean chance, and its high values may include path identity.
+
+\subsection{Two one-bit signals that differ only in what a half-turn does to them}
+\label{sec:design}
+
+The two accounts of the Introduction now make different predictions. If what separates corresponding
+positions is the amount of heading information, any reduced head-direction signal should weaken the
+separation. If it is what the symmetry does to the signal, a signal that reads the same at a position
+and at its corresponding position should fold them together, and a signal with the same information
+that reads differently should not. A pair of signals matched in everything except this property tells
+the two accounts apart.
+
+Each network receives a $7\times7\times3$ egocentric view and a five-dimensional movement vector,
+$[\,\text{speed},\ \mathrm{onehot}(h)\,]$ with $h \in \{\text{E},\text{S},\text{W},\text{N}\}$. We
+replace the heading part by $M\,\mathrm{onehot}(h)$ for a fixed $4\times4$ matrix $M$, which keeps its
+dimension and its column sums (Table~\ref{tab:encodings}, Fig.~\ref{fig:setup}a). \textit{full} keeps
+all four headings (two bits) and \textit{const} discards them (zero bits). \textit{axis} and
+\textit{half} each reduce the heading to one bit, with the same entropy and the same activation
+statistics. \textit{axis} groups $\{E,W\}$ against $\{N,S\}$, so the half-turn leaves it unchanged.
+\textit{half} groups $\{E,S\}$ against $\{W,N\}$, so the half-turn reverses it. Nothing else
+distinguishes the two.
+
+\begin{table}[t]
+\centering
+\caption{The four head-direction signals. \textit{axis} and \textit{half} are matched at one bit and
+differ only in whether a half-turn leaves them unchanged.}
+\label{tab:encodings}
+\begin{tabular}{lccc}
+\toprule
+signal & bits & unchanged by the half-turn & unchanged by the quarter-turn \\
+\midrule
+\textit{full} (E,S,W,N)            & 2.0 & no  & no  \\
+\textit{half} (\{E,S\} vs \{W,N\}) & 1.0 & no  & no  \\
+\textit{axis} (\{E,W\} vs \{N,S\})   & 1.0 & \textbf{yes} & no \\
+\textit{const}                     & 0.0 & yes & \textbf{yes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_setup.pdf}
+\caption{\textbf{Design and rate maps.} (\textbf{a}) The four head-direction signals, as $4\times4$
+transforms of the one-hot heading $\{$E,S,W,N$\}$; grey level is the matrix weight. \textit{full} is
+the identity (two bits); \textit{half} and \textit{axis} reduce the heading to one bit with different
+groupings; \textit{const} discards it. \textit{axis} and \textit{const} are unchanged by the
+$180^\circ$ rotation; \textit{const} is the only signal unchanged by every rotation of $C_4$.
+(\textbf{b}) Mean firing-rate maps (smoothed, peak-normalised) of example units. Fields are single and
+sharp when the code separates corresponding positions, and repeat at the corresponding positions
+otherwise: twice under \textit{axis} in $C_2$ and four times under \textit{const} in $C_4$. The complete
+unselected set for each condition is in the Supplementary Information.}
+\label{fig:setup}
+\end{figure}
+
+Trained on prediction alone, the networks develop units with localised firing fields, as
+\citet{levenstein2024} reported for this objective (Fig.~\ref{fig:setup}b). In the $C_1$ arena under
+\textit{full}, $474$ to $485$ of the $500$ units of a network carry a place field, with $1.7$ to $1.8$
+fields per unit on average ($n = 10$ networks; criteria in Methods).
+

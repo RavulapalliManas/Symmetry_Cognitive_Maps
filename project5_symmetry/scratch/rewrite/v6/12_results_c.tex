@@ -1,0 +1,200 @@
+\subsection{A folded code is an accurate map of the folded arena}
+\label{sec:quotient}
+
+Chance-level decoding is a negative result, and a code that had simply broken down would produce it too.
+The theorem predicts something more specific: the code should remain an accurate map, of a smaller
+space. A half-turn divides the arena into two \emph{fundamental domains}, regions that the symmetry maps
+onto each other (Fig.~\ref{fig:overview}b). A folded code should say where the agent is within a domain
+and nothing about which domain it is in. The space it then maps is the folded arena $X/G$, the set of
+positions $X$ with each orbit merged into one point, which mathematicians call the quotient of $X$ by
+$G$.
+
+The folded networks do keep position within a domain. Two linear decoders measure this, one for position
+in the whole arena ($R^2_{\text{raw}}$) and one for position within a domain ($R^2_{\text{domain}}$). For
+$104$ of the $112$ networks of the main sweep, the better of the two is at least $0.81$
+(Fig.~\ref{fig:manifold}). The eight exceptions are \textit{const} in the $C_4$ arena, which fails both
+half-turn readouts ($R^2_{\text{raw}} = -0.069$, $R^2_{\text{domain}} = -0.589$) because it is folded
+by the whole $C_4$ group (Section~\ref{sec:ceiling}). Across networks and signals, position within a
+domain and disambiguation accuracy vary independently (Supplementary Information, Fig.~S11).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_manifold.pdf}
+\caption{\textbf{The fold in the geometry of the code.} (\textbf{a}) The distance between the
+population state at a cell and at its corresponding cell, in units of the distance to an adjacent cell.
+One dot per network, $n=10$ per condition; bar, mean; whiskers, $95\%$ bootstrap interval. Below one,
+corresponding positions sit closer together than spatial neighbours do. Only \textit{axis} in the $C_2$
+arena is below one (mean $0.457$, standard deviation $0.004$ across networks); the same signal in the arena with no
+symmetry is not (\textit{axis}/$C_1$, $1.872$), nor is \textit{half}/$C_2$ ($2.083$), nor
+\textit{full}/$C_2$ ($2.675$). The ratio is computed in the full hidden space, and the same ordering
+holds under Isomap, t-SNE and PCA. (\textbf{b}, \textbf{c}) Population states of the most and the least
+folded condition (one point per arena cell, PCA to three dimensions, coloured by fundamental domain),
+for illustration; panel (a) carries the claim. The two domains lie on top of each other under
+\textit{axis}/$C_2$ and apart under \textit{full}/$C_2$. PCA is used because it keeps distances,
+which is what the claim is about.}
+\label{fig:manifold}
+\end{figure}
+
+A direct test compares distances. For each network we averaged the population state at every arena cell
+and computed the distances between those states along the network's own state manifold (geodesic
+distances on a nearest-neighbour graph; Methods). We then asked which metric these distances reproduce
+better: the arena's own metric $d_X$, or the folded metric $d_{X/G}(x,y) = \min_{g \in G} \lVert x -
+g\!\cdot\!y \rVert$, in which a position and its corresponding position are at distance zero. Fit is
+Kruskal stress at the best scale, since the units of neural distance are arbitrary.
+
+In the $C_2$ arena, the \textit{axis} code fits the folded metric at stress $0.190$ and the arena metric
+at $0.468$. The \textit{full} code shows the reverse: $0.097$ for the arena and $0.485$ for the folded
+metric (Fig.~\ref{fig:isometry}a). One artefact had to be ruled out. The folded metric is never larger
+than the arena metric, so any group shortens long distances, and a code whose neural distances merely
+stop growing at long range would fit a folded metric better for a reason unrelated to symmetry. We
+therefore built a sham group of the same size, a translation by half the arena, which shortens distances
+as the half-turn does but is a symmetry of no arena here. The \textit{axis} code prefers the true
+symmetry over the sham by $0.343$ (Fig.~\ref{fig:isometry}b), and the codes that separate corresponding
+positions prefer neither (Fig.~\ref{fig:isometry}b). The same conclusion holds without any metric. The
+cosine between the population state at a position and at its corresponding position is $0.990$ under
+\textit{axis} and $0.741$ under \textit{half} in the $C_2$ arena (Mann--Whitney $U = 100$,
+$p = 1.1\times10^{-5}$; Fig.~\ref{fig:isometry}c).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_isometry.pdf}
+\caption{\textbf{The folded code is a map of the folded arena.} One dot per network ($n=10$ per
+condition, $8$ for $C_4$); stress is Kruskal stress-1 at the best scale, lower is a better fit.
+(\textbf{a}) Fit to the arena metric $d_X$ against fit to the folded metric $d_{X/C_2}$, with the line
+of equal fit. \textit{full} and \textit{half} lie above it, so they are better described as maps of
+$X$; \textit{axis} lies below it, so it is better described as a map of $X/C_2$. Dotted line, the stress
+of a code whose spatial content is destroyed by shuffling. (\textbf{b}) The control for compression: any
+group shortens long distances, so a sham group of the same size (translation by half the arena) is
+compared with the true $C_2$. The folded code prefers the true $C_2$ by $0.343$. (\textbf{c}) The same
+claim without any metric: the cosine between the population state at $x$ and at its corresponding
+position. Under \textit{axis} in the $C_2$ arena it is $0.990$, so the two positions are one point;
+under \textit{half}, which carries the same one bit, it is $0.741$.}
+\label{fig:isometry}
+\end{figure}
+
+Across all networks, the head-direction signal decides which space the code maps, with one exception.
+Taking for each network whichever of $d_X$, $d_{X/C_2}$ and $d_{X/C_4}$ fits its geometry best, $103$ of
+$112$ networks are assigned by their signal alone: \textit{full} and \textit{half} map $X$,
+\textit{axis} maps $X/C_2$, and \textit{const} maps $X/C_4$. Eight of the nine exceptions are one
+condition: every \textit{axis} network in the $C_4$ arena is fitted better by $X/C_4$ than by the
+$X/C_2$ that its signal predicts, although the decoder places these networks just under the half-turn
+ceiling ($0.472$, Table~\ref{tab:c4}). We trust the decoder here. Because a larger group always
+compresses a code more, the stress comparison is biased toward the larger group in exactly this nested
+case. No claim in this paper rests on the geometry where it and the decoder disagree.
+
+\subsection{What it takes to reach the limit: prediction and recurrence}
+\label{sec:reach}
+
+The theorem says which positions no network can separate. How close do trained networks come to
+separating the rest? An upper bound can be computed from the arenas alone. Call two states $(x,h)$ and
+$(x',h')$ \emph{input-equivalent} if they produce the same $7\times7$ view and the same head-direction
+signal. No decoder can separate input-equivalent states, so disambiguation accuracy is at most
+\begin{equation}
+\mathrm{acc}_{\max} \;=\; \tfrac12 + \tfrac12 \, \Pr_{(x,h)}\!\big[\,(x,h) \not\sim (\rho^2x,\, h+2)\,\big],
+\label{eq:bound}
+\end{equation}
+one half plus half the fraction of pairs of corresponding positions that the inputs distinguish. We
+computed the right-hand side by enumerating all $324\times4$ position-heading pairs of each arena and
+comparing their views, with no training. The trained networks come close to it: the mean absolute
+difference across the twelve combinations of arena and signal is $0.024$, and no combination falls more
+than $0.083$ below the bound (Table~\ref{tab:bound}). The bound also explains a value that might look
+like a shortfall. In the $C_1$ arena \textit{axis} reaches $0.964$ and not $1.000$, because $6.6\%$ of
+states there happen to produce the same inputs as the position a half-turn away, which puts the bound at
+$0.967$.
+
+\begin{table}[t]
+\centering
+\caption{The bound of Eq.~\ref{eq:bound}, computed from the arenas with no free parameters, against the
+trained networks (path-held-out decoder; values of Table~\ref{tab:phase}). The mean absolute difference
+across the twelve cells is $0.024$. The predicted values cluster at $1.0$ and at chance, so we report the
+bound as a bound and not as a correlation across cells.}
+\label{tab:bound}
+\begin{tabular}{llccc}
+\toprule
+arena & signal & fraction distinguished & bound & measured \\
+\midrule
+$C_1$ & \textit{full} / \textit{half} & 1.000 & 1.000 & 0.967 / 0.963 \\
+$C_1$ & \textit{axis} / \textit{const}  & 0.934 & 0.967 & 0.964 / 0.960 \\
+$C_2$ & \textit{full} / \textit{half} & 1.000 & 1.000 & 0.967 / 0.952 \\
+$C_2$ & \textit{axis} / \textit{const}  & 0.000 & 0.500 & 0.501 / 0.502 \\
+$C_4$ & \textit{full} / \textit{half} & 1.000 & 1.000 & 0.970 / 0.917 \\
+$C_4$ & \textit{axis} / \textit{const}  & 0.000 & 0.500 & 0.505 / 0.506 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reaching the bound is not automatic, because a network is free to ignore information that its loss does
+not reward. To test whether the objective decides this, we kept the network, the head-direction signal
+and the training data, and changed only the prediction horizon $k$, the number of future views the
+network predicts at each step. At $k=0$ the target is the current view, so the network is an autoencoder.
+At $k\ge1$ it must predict views it has not yet seen (Table~\ref{tab:horizon},
+Fig.~\ref{fig:function}a). At $k=0$ the inputs under \textit{full} still distinguish $1228$ of the $1296$
+position-heading pairs, yet the four signals give the same accuracy, about $0.54$ (spread $0.005$ across
+signals, against $0.427$ at $k=5$). That value is the floor of this decoder, which reads $0.550$ to
+$0.584$ on codes that cannot separate corresponding positions at all. With one step of prediction,
+\textit{full} and \textit{half} separate corresponding positions and \textit{axis} and \textit{const}
+do not, and longer horizons add little. \citet{levenstein2024} also varied the horizon, in networks that
+predict masked observations, and found an attractor map only when at least two steps were predicted with
+speed and head-direction inputs. Our readout is different: it asks whether the network uses the
+head-direction signal to separate corresponding positions, not whether a map forms.
+
+\begin{table}[t]
+\centering
+\caption{Disambiguation accuracy in the $C_2$ arena as a function of the prediction horizon $k$ (chance $=
+0.500$, $n = 6$ per cell), orbit-held-out decoder. On codes that cannot separate corresponding positions
+this decoder reads $0.550$ to $0.584$, so values near $0.54$ mean chance.}
+\label{tab:horizon}
+\begin{tabular}{lccccc}
+\toprule
+$k$ & \textit{full} & \textit{half} & \textit{axis} & \textit{const} & \textit{axis} vs \textit{half} \\
+\midrule
+0 (autoencoder) & 0.536 & 0.541 & 0.539 & 0.539 & $p = 0.59$ \\
+1 & 0.975 & 0.941 & 0.545 & 0.546 & $p = 0.00216$ \\
+3 & 0.968 & 0.947 & 0.548 & 0.545 & $p = 0.00216$ \\
+5 & 0.978 & 0.953 & 0.553 & 0.551 & $p = 0.00216$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_function.pdf}
+\caption{\textbf{Prediction horizon, offline replay and identical rooms.} (\textbf{a}) Disambiguation
+accuracy against prediction horizon $k$ in the $C_2$ arena (chance $0.5$; orbit-held-out decoder, as in
+Table~\ref{tab:horizon}); \textit{full} and \textit{half} separate corresponding positions at
+$k \geq 1$, \textit{axis} and \textit{const} stay near chance. (\textbf{b}) Coverage of a self-generated
+offline trajectory as a fraction of one reference waking path of equal length (dashed line). Coverage
+steps up at $k = 1$. Position is decoded in raw arena coordinates, which a folded code does not support,
+so this panel does not compare signals validly (Supplementary Information); points are mean $\pm$
+s.e.m., $n = 6$. (\textbf{c}) Place-field repetition across two identical rooms ($n = 8$ networks each):
+under translation the fields repeat and the room is undecodable on held-out paths ($0.497$; Results),
+under rotation the fields do not repeat and the room decodes perfectly; position within a room ($R^2$)
+stays high in both. Dots are individual networks.}
+\label{fig:function}
+\end{figure}
+
+This control has a limit. At $k=0$ the target is part of the input, so the task needs no memory, and
+the result shows only that an objective solvable without memory leaves the head-direction signal unused.
+It does not separate prediction from other objectives that need memory. We tried one, reconstructing the
+view seen $1$ or $3$ steps earlier. It formed no map (spatial representational similarity
+$0.164$--$0.180$ across signals, $n = 6$ each, below untrained networks in the same arena at $0.243$,
+$n = 5$), and all four signals read within $0.006$ of chance, so it cannot decide the question. Among the
+objectives tested, only prediction made the networks use the head-direction signal.
+
+Prediction makes the signal useful, but it does not force every learner to use it. We trained a GRU, an
+LSTM and a causal transformer that sees a fixed window of the last $64$ steps, all to predict the next
+view in the $C_2$ arena (Supplementary Information). All three fold corresponding positions together
+under \textit{axis} and \textit{const}, as the theorem requires. The two recurrent networks separate
+corresponding positions under \textit{full} ($0.957$ and $0.966$) and, less well than the main networks,
+under \textit{half} ($0.869$ and $0.905$, against $0.952$). The transformer separates nothing, even under
+\textit{full} ($0.492$), although its validation loss is lower than that of the GRU and the LSTM, which
+had not fully converged. Next-view prediction can thus be solved without knowing which of two
+corresponding positions the agent is at, and the transformer solves it that way. Training the GRU with
+the five-step rollout of the main networks raised its accuracy under \textit{half} to $0.908$, a gain of
+$0.038$ that is not reliable across the five seeds (paired Wilcoxon $p = 0.19$). How close a network
+comes to the bound therefore depends on the learner, and the recurrent networks studied here come close.
+
+One step of prediction also lets these networks generate trajectories offline, driven by their own
+predicted views \citep{levenstein2024}. Such replay covers much of the arena only under \textit{full},
+and the fold does not reduce it; the Supplementary Information gives the analysis and its limits.
+

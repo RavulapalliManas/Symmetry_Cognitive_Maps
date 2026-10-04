@@ -14,7 +14,7 @@ any place field, rising to $61.2\%$ in $C_4$). But a boundary-vector cell is tun
 networks show that dependence: removing the head-direction signal drops the boundary-cell fraction from
 $41.6\%$ to $14.0\%$ in $C_1$ and $61.2\%$ to $0.8\%$ in $C_4$ (\texttt{bvc\_tuning.csv}). The observation that matters is the matched contrast (Fig.~\ref{fig:bvc}): \textit{axis} and \textit{parity} support comparable boundary populations
 ($29.2\%$ and $22.1\%$ in $C_2$, \textit{parity} if anything the better fit, $r = 0.482$ against
-$0.449$), yet \textit{axis} folds partners together and \textit{parity} separates them. A boundary-vector model
+$0.449$), yet \textit{axis} folds corresponding positions together and \textit{parity} separates them. A boundary-vector model
 has no representation of \emph{which} bit the head-direction signal carries, so it cannot produce the
 same boundary code with opposite maps. A recent local-feature version of the objection
 \citep{lachance2024} holds that a square
@@ -37,7 +37,7 @@ two families have the same free parameters. One dot per network. The network gro
 and they require the head-direction signal: the fraction falls from $41.6\%$ to $14.0\%$ in the $C_1$
 arena and from $61.2\%$ to $0.8\%$ in the $C_4$ arena as the signal is removed. (\textbf{b}) The matched contrast. Boundary-cell fraction against disambiguation accuracy, with the chance floor and
 the ceiling of the non-invariant signals both drawn. \textit{axis} and \textit{parity} carry the same one bit and
-support comparable boundary populations, yet only \textit{axis} folds partners together. Same boundary code,
+support comparable boundary populations, yet only \textit{axis} folds corresponding positions together. Same boundary code,
 opposite maps: a boundary-vector model has no representation of \emph{which} bit the head-direction
 signal carries, and so cannot produce this dissociation.}
 \label{fig:bvc}
@@ -242,9 +242,9 @@ no non-negativity constraint \citep{sorscher2023unified}. The network has no mem
 theta, or excitatory--inhibitory separation, and is trained once on a fixed arena, so it speaks to the
 representation a predictive objective converges to, not to drift across sessions; the main results use one
 architecture (hidden size $500$, horizon $k=5$), and hidden and arena size are not swept. A GRU and an
-LSTM trained on the next view fold the same symmetries and separate partners under \textit{full},
+LSTM trained on the next view fold the same symmetries and separate corresponding positions under \textit{full},
 and more weakly than the main networks under \textit{parity}; a transformer that sees a fixed window of the
-last $64$ steps separates no partners even under \textit{full} (Supplementary Information). Reaching
+last $64$ steps separates no corresponding positions even under \textit{full} (Supplementary Information). Reaching
 the limit the inputs set therefore depends on the learner.
 
 A second group are departures from biology, most of them bounded by a control. The supplied
@@ -260,7 +260,7 @@ of a compartment for at least $5$\,s \citep{keinath2020}, whereas our networks k
 Making $20\%$ of units slow (time constant $50$ steps) made the room code persist in translated rooms
 (decoding from step $10$ on $0.567$ against $0.488$, higher in all $8$ paired networks) without removing
 the fold, at a cost in rotated rooms at entry. Disoriented mice in a symmetric chamber adopt one of the
-symmetry-related orientations of their map \citep{keinath2017}, whereas our networks fold the orientations together; in closed-loop navigation they choose the nearest image of a goal at each step and do not
+orientations related by the symmetry of their map \citep{keinath2017}, whereas our networks fold the orientations together; in closed-loop navigation they choose the nearest corresponding position of a goal at each step and do not
 keep one orientation through a trial (Supplementary Information). A
 head-direction ring reset by learned landmark associations did not commit to one orientation even
 without a network attached (at best $0.40$ of episodes against a declared bar of $0.80$), so we trained

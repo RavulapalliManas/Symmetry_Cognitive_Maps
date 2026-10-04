@@ -1,0 +1,176 @@
+\subsection{The same bit of heading gives opposite maps}
+\label{sec:matched}
+
+The answer is clear in the rate maps before any decoding. In the $C_2$ arena under \textit{axis}, a unit
+fires at a location and at the location a half-turn away, and in the $C_4$ arena under \textit{const}
+it fires at all four positions of an orbit (Fig.~\ref{fig:setup}b). The decoder makes this exact.
+Disambiguation accuracy follows what the symmetry does to each signal, and not how much the signal tells
+(Table~\ref{tab:phase}, Fig.~\ref{fig:dissoc}). Under \textit{full} and \textit{half} it is high in every
+arena. Under \textit{axis} and \textit{const} it falls to chance in the arenas whose symmetry leaves those
+signals unchanged.
+
+\begin{table}[t]
+\centering
+\caption{Disambiguation accuracy for the half-turn (chance $=0.500$), path-held-out decoder. $n=10$
+networks per cell for $C_1$ and $C_2$, $n=8$ for $C_4$.}
+\label{tab:phase}
+\begin{tabular}{lcccc}
+\toprule
+arena & \textit{full} & \textit{half} & \textit{axis} & \textit{const} \\
+\midrule
+$C_1$ (no symmetry) & 0.967 & 0.963 & 0.964 & 0.960 \\
+$C_2$              & 0.967 & 0.952 & \textbf{0.501} & \textbf{0.502} \\
+$C_4$              & 0.970 & 0.917 & \textbf{0.505} & \textbf{0.506} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_dissociation.pdf}
+\caption{\textbf{What the symmetry does to the signal, not how much the signal tells, decides whether
+corresponding positions are separated.} (\textbf{a}) Disambiguation accuracy for every trained network
+(one dot per network; horizontal bar, group mean), by head-direction signal and arena; chance $0.5$
+(dashed). \textit{full} and \textit{half} stay high in every arena, whereas \textit{axis} and
+\textit{const} fall to chance in the symmetric arenas. (\textbf{b}) The matched pair: \textit{axis} and
+\textit{half} carry one bit each and are indistinguishable in the $C_1$ arena (both $\approx0.96$) but
+separate completely in $C_2$ (\textit{half} $0.952$, \textit{axis} $0.501$; every \textit{half} network
+scores above every \textit{axis} network, Mann--Whitney $p = 1.1\times10^{-5}$). Path-held-out decoder;
+data of Table~\ref{tab:phase}.}
+\label{fig:dissoc}
+\end{figure}
+
+The matched pair carries the argument. In the $C_2$ arena, \textit{axis} and \textit{half} supply one bit
+each about the current heading, yet their accuracies differ by $0.451$ ($0.501$ against $0.952$). The
+\textit{half} bit differs between a position and its corresponding position, so it says which of the
+two the agent is at. The \textit{axis} bit is the same at both and says nothing about it. Every
+\textit{half} network scores above every \textit{axis} network (Mann--Whitney $U=0$, $p =
+1.1\times10^{-5}$, the smallest value possible with $10$ networks against $10$; $p = 3.2\times10^{-5}$
+after Bonferroni correction across the three arenas). In the $C_1$ arena, which has no symmetry, the two
+signals are indistinguishable ($\Delta = -0.001$, $p = 0.39$). So \textit{axis} does not impair spatial
+coding in general. It removes the distinction between corresponding positions in the arena whose
+symmetry leaves it unchanged, and only there.
+
+The result survives four checks. It is not a limitation of the linear decoder: a
+$k$-nearest-neighbour decoder and a multi-layer perceptron also sit at chance for \textit{axis} and
+\textit{const}, and separate corresponding positions for \textit{full} and \textit{half} (Supplementary
+Information). It does not depend on a square arena: in an annulus with a half-turn-symmetric landmark
+layout, accuracy is $0.935$ under \textit{half} and $0.492$ under \textit{axis}, with $0.983$ under
+\textit{full} and $0.494$ under \textit{const} ($n = 6$ networks each; \textit{half} against
+\textit{axis}, $p = 0.0022$; Methods). It survives a noisy signal: networks trained with the reported
+heading turned by a random $\pm 90^\circ$ on $30\%$ of steps still separate the pair ($0.922$ under
+\textit{half} against $0.556$ under \textit{axis}, complete separation, $p = 0.0022$, $n = 6$ each;
+orbit-held-out decoder, which gives $0.955$ and $0.552$ for the clean networks; Fig.~\ref{fig:generality}a).
+And it does not need a hand-built signal. We withheld the heading and gave the network only its
+\emph{angular velocity}, the turn made at each step, so that any heading it uses must be built from its
+own turns. Such a heading has no fixed reference, so no rotation of the whole arena changes it, and the
+theorem predicts a fold. In the $C_1$ arena, where distinct landmarks fix absolute position,
+corresponding positions are decoded at $0.971$ ($n=10$; orbit-held-out decoder). In the $C_2$ arena
+accuracy falls to chance ($0.504$, path-held-out decoder, $n=10$), position in the arena is not
+recoverable ($R^2 = -0.08$), and position \emph{within} a fundamental domain is ($R^2 = 0.89$). In the
+$C_4$ arena the result is the same ($0.523$, $n=8$; orbit-held-out decoder; Fig.~\ref{fig:generality}b). A head-direction
+system that has lost its landmark anchor would be in this situation, although we did not model one.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig5_generality.pdf}
+\caption{\textbf{The fold survives a corrupted and a learned head-direction signal.} (\textbf{a})
+Disambiguation accuracy in the $C_2$ arena for networks trained with a head-direction signal randomised
+on a given fraction of steps (chance $0.5$, dashed; orbit-held-out decoder). \textit{full} and
+\textit{half} degrade smoothly, while \textit{axis} and \textit{const} stay at chance. This corruption
+is applied throughout training. It is not the model of a lesion, which silences the signal of a trained
+network (Fig.~\ref{fig:lesion}): randomising the signal of a trained network contradicts its view
+instead of falling silent. (\textbf{b}) A head-direction signal that the network builds from its own
+angular velocity, by arena: corresponding positions are separated in $C_1$ ($0.97$) and folded in $C_2$
+and $C_4$.}
+\label{fig:generality}
+\end{figure}
+
+\subsection{Heading information shapes single units; only the transformation folds the map}
+\label{sec:information}
+
+The amount of heading information is not irrelevant. It shapes the code, but it does something else.
+For each unit we split the variance that position and heading explain into the part that an
+\emph{additive} model explains and the part that only their \emph{conjunction} explains. The second
+part is nonlinear mixed selectivity \citep{rigotti2013}. A network that receives less heading
+information mixes the two variables more. In the $C_2$ arena, mixed selectivity is $0.235$ under
+\textit{full}, $0.292$ under \textit{half}, $0.331$ under \textit{axis} and $0.333$ under
+\textit{const} ($n = 10$ networks each), and the fraction of units that carry it rises from $91\%$ to
+$97\%$. One plausible reason is that a network given less heading information can recover heading only
+from what it sees at each place, which binds the two together; we did not test this.
+
+Mixed selectivity also differs between the two one-bit signals: it is higher under \textit{axis} than
+under \textit{half} by $0.039$ in the $C_2$ arena (every \textit{axis} network above every \textit{half}
+network, $p = 1.1\times10^{-5}$). But most of that difference does not need a symmetry. In the $C_1$
+arena, where nothing can fold, the same pair differs by $0.026$ (again $p = 1.1\times10^{-5}$), so the
+part specific to the symmetric arena is $0.013$, about an eighth of the range of mixed selectivity across
+signals ($0.098$). Disambiguation accuracy behaves the opposite way. The two one-bit signals differ by
+$0.001$ in $C_1$ and by $0.451$ in $C_2$ (Table~\ref{tab:phase}), so nearly all of its contrast is
+specific to the symmetric arena. The two readouts therefore answer different questions. Mixed
+selectivity reports how much heading the network was given and which bit; disambiguation accuracy reports
+whether the map is folded. A folded code is more mixed than a code that separates corresponding
+positions, but in these networks that is because a signal that fails to separate them usually also
+carries less information, not because the fold mixes the code.
+
+\subsection{Each signal folds the map along exactly the symmetries that leave it unchanged}
+\label{sec:ceiling}
+
+The theorem predicts more than chance. If a code folds every orbit of a group $G$, a decoder that must
+choose among the $|G|$ positions of an orbit is right with probability at most $1/|G|$, a number with no
+free parameter. The $C_4$ arena tests this for two groups at once (Table~\ref{tab:c4},
+Fig.~\ref{fig:ceiling}). \textit{const} is unchanged by every rotation, and its four-way accuracy sits
+on $1/4$ ($0.248$ against $0.250$; one-sample $t(7) = -1.36$, $p = 0.22$, $n = 8$). \textit{axis} is
+unchanged by the half-turn but not by the quarter-turn. It can tell the two half-turn pairs within an
+orbit apart and no more, and its four-way accuracy lies just under $1/2$ ($0.472$). \textit{full} and
+\textit{half} stay high.
+
+\begin{table}[t]
+\centering
+\caption{Four-way disambiguation accuracy in the $C_4$ arena (chance $= 0.250$), path-held-out decoder;
+$n = 8$ networks per signal.}
+\label{tab:c4}
+\begin{tabular}{lccc}
+\toprule
+signal & unchanged by & measured & ceiling from the theorem \\
+\midrule
+\textit{full}   & no rotation        & 0.945 & --- \\
+\textit{half}   & no rotation        & 0.855 & --- \\
+\textit{axis}   & the half-turn      & \textbf{0.472} & 0.500 \\
+\textit{const}  & every rotation     & \textbf{0.248} & 0.250 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_ceiling.pdf}
+\caption{\textbf{The $C_4$ arena reproduces the ceilings set by each group.} Four-way disambiguation
+accuracy in the $C_4$ arena (one dot per network; bar, mean; chance $0.25$). A code that folds every
+orbit of $G$ can say which orbit the agent is in but not which position within the orbit, so a
+$|G|$-way decoder is bounded by $1/|G|$. \textit{const}, unchanged by every rotation, falls to the $1/4$
+ceiling (dotted); \textit{axis}, unchanged by the half-turn only, falls to $1/2$; \textit{full} and
+\textit{half} stay high. The ceilings are predictions, not fits. Path-held-out decoder; $n = 8$
+networks per signal.}
+\label{fig:ceiling}
+\end{figure}
+
+A code folded by a larger group than the readout assumes is easy to mistake for a code that has stopped
+representing space. Read with a half-turn decoder, the \textit{const} code in the $C_4$ arena seems to
+carry no spatial information. Yet position within a quarter of the arena is decodable from it
+($R^2 = +0.646$, minimum $+0.535$, $n = 4$ networks of a first $C_4$ sweep; \texttt{phase\_s4\_c4.csv}),
+and its four-way accuracy sits on the $C_4$ ceiling (Table~\ref{tab:c4}).
+
+Under \textit{axis} and \textit{const}, the fold of positions a half-turn apart is exact, not merely
+strong. A trajectory and the same trajectory turned by a half-turn present identical views and identical
+movement signals, so from the same initial state the network passes through identical states, whatever
+its weights. The trained networks confirm it: the largest difference between the states of the two
+trajectories is $0.000$ in every network ($n = 10$ per signal in the $C_2$ arena, $n = 8$ in the $C_4$
+arena; Methods). A measure that needs no decoder gives the same picture. Split the variance of the code
+across positions into a part that is the same at positions a half-turn apart and a part that differs. The
+part that differs is $0.0001$ of the total under \textit{axis} and $0.0002$ under \textit{const} in the
+$C_2$ arena, against $0.384$ under \textit{full} and $0.255$ under \textit{half} ($n = 10$ each;
+Fig.~\ref{fig:spectrum}a; Methods). The decoder agrees, within the scatter that a shared sample of
+trajectories gives it: it reads $0.501$ and $0.502$ in the $C_2$ arena and $0.505$ and $0.506$ in the
+$C_4$ arena (Table~\ref{tab:phase}). On codes whose corresponding states are identical by construction it
+reads between $0.477$ and $0.507$, depending on that sample (Methods).
+

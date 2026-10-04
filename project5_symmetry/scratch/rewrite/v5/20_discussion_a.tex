@@ -2,8 +2,7 @@
 
 A recurrent network trained only to predict its next view represents an arena up to the symmetries that
 its inputs cannot distinguish. Which symmetries those are is decided by how the head-direction signal
-transforms and not by how much it tells. A one-bit signal that a half-turn reverses separates half-turn
-partners nearly as well as the full heading, and a one-bit signal that a half-turn leaves unchanged does
+transforms and not by how much it tells. A one-bit signal that a half-turn reverses separates positions a half-turn apart nearly as well as the full heading, and a one-bit signal that a half-turn leaves unchanged does
 not separate them at all. The folded code is an accurate map of the quotient $X/G$, and it fixes what
 a downstream learner can and cannot learn. The argument is not specific to head direction. Any
 self-motion signal can separate only those symmetric positions at which it reads differently, and a
@@ -172,7 +171,7 @@ They are not the input whose reading folds the map. They are a directional code 
 taken on the symmetry that its inputs cannot distinguish. Our networks separate the two cases in both
 directions. A symmetric tuning curve is \emph{not sufficient} to infer a folded map: give a network
 the \textit{axis} signal in the
-$C_1$ arena, with no symmetry at all, and its units are already $93\%$ bidirectional while partners
+$C_1$ arena, with no symmetry at all, and its units are already $93\%$ bidirectional while corresponding positions
 remain separated (accuracy $0.971$, orbit-held-out decoder); put the same signal in the $C_2$ arena and the
 tuning barely moves ($0.997$) while the map folds ($0.552$). Nor is it \emph{necessary}: the
 most completely folded networks, \textit{const} in $C_4$, sit on the

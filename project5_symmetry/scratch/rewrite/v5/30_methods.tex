@@ -62,10 +62,10 @@ $C_4$). Each state is labelled by which position of its orbit the agent occupies
 fundamental domain, and the decoder must report that label. Labels are balanced. In the original scheme,
 \texttt{GroupKFold} groups every row from an orbit's positions together
 regardless of how many visits each contributed, and cross-validation folds hold out whole orbits, so the
-decoder must generalise the distinction between partners rather than memorise orbits or exploit a
+decoder must generalise the distinction between corresponding positions rather than memorise orbits or exploit a
 repeated visit to the same position appearing on both sides of a split. We report the accuracy of a
 logistic decoder, together with the $R^2$ of ridge decoders for the raw position and for the position
-within the fundamental domain. Codes that separate partners also carry the within-domain coordinate linearly ($R^2_{\text{domain}} = 0.916$ under \textit{full} in the $C_2$ arena), and folded codes carry only it, so the check that a code still represents space is $\max(R^2_{\text{raw}}, R^2_{\text{domain}})$.
+within the fundamental domain. Codes that separate corresponding positions also carry the within-domain coordinate linearly ($R^2_{\text{domain}} = 0.916$ under \textit{full} in the $C_2$ arena), and folded codes carry only it, so the check that a code still represents space is $\max(R^2_{\text{raw}}, R^2_{\text{domain}})$.
 
 Holding out orbits is not enough when the code carries the identity of a trajectory. A trajectory
 stays in one half of the arena for long stretches (the agent is in the same fundamental domain $25$ steps later
@@ -87,20 +87,19 @@ decoder on the original networks. On folded codes in the replicate sweep, that d
 $0.02$--$0.04$ above the leak-free value ($0.540$ against $0.501$ under \textit{axis} in $C_2$), so
 we compare values only within one decoder.
 
-The leak-free scheme has low power for weak signals. On $C_1$ networks, where partners are decodable, we
+The leak-free scheme has low power for weak signals. On $C_1$ networks, where corresponding positions are decodable, we
 flipped each label with probability $0.446$ in training and test alike, which leaves an
 expected accuracy near $0.55$; the scheme read $0.505$--$0.514$ ($n = 4$ networks). A reading near
 $0.5$ is therefore not, by itself, evidence that the fold is exact. Nor is a small departure from $0.5$
 evidence against it: on codes whose mirrored states are identical, the scheme reads between $0.477$ and
 $0.507$ across trajectory samples (untrained networks, and trained \textit{axis} and \textit{const}
 networks in both symmetric arenas; \texttt{e1\_mirror\_untrained.csv}, \texttt{e1\_mirror\_c4.csv}). The evidence is the input identity.
-Under \textit{axis} and \textit{const} in the $C_2$ arena, a trajectory replayed from the half-turn
-image of its start, with the same egocentric actions, produces identical views and identical encoded
+Under \textit{axis} and \textit{const} in the $C_2$ arena, a trajectory replayed from the position a half-turn from its start, with the same egocentric actions, produces identical views and identical encoded
 actions, and from the same initial state identical hidden states (largest difference $0.000$ in every
 trained network, $n = 10$ per signal; \texttt{analysis/e1\_mirror\_test.py}). The same holds for the
 half-turn in the $C_4$ arena ($n = 8$ per signal). The trajectory
 generator is itself symmetric under the half-turn (start cell and heading uniform, actions independent
-of position), so the states at a position and at its image follow the same distribution, and no
+of position), so the states at a position and at its corresponding position follow the same distribution, and no
 decoder can exceed chance in expectation. All networks are decoded on one sample of trajectories, so
 the one-sample tests against a floor take the network as the unit and do not include trajectory
 sampling.
@@ -129,7 +128,7 @@ $0.66$--$0.74$ near episode start toward the across-episode baseline ($0.52$--$0
 $100+$ steps. The effect at the longest bin is markedly weaker for \textit{learned}
 ($p=0.049$, at the edge of detection) than for \textit{axis}/\textit{const} ($p \le 0.0098$),
 though none actually falls to non-significance. The label $z$ is unchanged when a trajectory is
-replaced by its half-turn image, so decoding it does not conflict with an exact fold: it reads whether
+turned by a half-turn, so decoding it does not conflict with an exact fold: it reads whether
 the agent is still in the half of the arena where the episode began, a property of the path rather
 than of the absolute position. The network keeps this relative frame for a window after an episode
 starts, and the frame attenuates toward the steady-state floor rather than vanishing at the first step
@@ -165,10 +164,10 @@ $\gamma^{d}$, where $d$ is the distance to the goal after that action ($\gamma =
 the action with the largest prediction. The view is shown on every sixth step, on which the agent stops;
 on the five steps between, the view is replaced by zeros, the input the networks receive during their own
 five-step rollout, and the readout chooses the action. Readouts are fitted on $90$ random-walk
-trajectories and their three rotated images and tested on $30$ held-out ones. Each of $50$ starts is run
-together with its three rotated images, from one shared initial state ($200$ trials per network, $60$
-decisions each). A trial is scored by where it ends: at the goal, at one of the goal's rotated images, or
-at none of them. With these symmetric starts a folded agent reaches the goal and its images equally
+trajectories and the same trajectories turned by each rotation and tested on $30$ held-out ones. Each of $50$ starts is run
+together with its three corresponding starts, from one shared initial state ($200$ trials per network, $60$
+decisions each). A trial is scored by where it ends: at the goal, at one of the goal's corresponding positions, or
+at none of them. With these symmetric starts a folded agent reaches the goal and its corresponding positions equally
 often by construction. On ground-truth codes, a readout of the true state ends at the goal in $0.97$ of
 trials, a memoryless policy on the current view and the head-direction signal in $0.07$, and random actions in $0.025$ (\texttt{blind\_navigation\_groundtruth.csv}; network results in \texttt{blind\_navigation.csv}). A second test steers the agent to one goal and then, with a second readout, to another; its design, ground truth and declared predictions are in the Supplementary Information.
 
@@ -177,7 +176,7 @@ state at each cell visited at least $8$ times), $K(x,x') = h(x)\cdot h(x')/D$, w
 uniformly from cells whose orbit is complete. Eq.~4 of \citet{canatar2021} gives the generalisation error
 of kernel ridge regression from the kernel's eigenvalues and the target's power in each eigenmode. The
 ridge is set to $10^{-3}$ times the mean of $K(x,x)$ and the label noise to zero, so nothing is fitted.
-The share of variance that differs between partners is the part of the centred sum of squares of the
+The share of variance that differs between corresponding positions is the part of the centred sum of squares of the
 mean states that lies outside the $G$-invariant subspace (each state minus the mean over its orbit),
 divided by the total; both are computed as products between two independent halves of the trajectories,
 so that noise in the mean states does not inflate the share. The number of training positions needed,

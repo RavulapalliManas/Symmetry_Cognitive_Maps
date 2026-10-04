@@ -1,0 +1,74 @@
+\subsection{What a recording can and cannot show about a fold}
+\label{sec:fingerprints}
+
+The results so far rest on decoders run over whole populations. A recording laboratory usually has
+single cells. What would a fold look like there, and what would only look like one?
+
+Single-cell measures of symmetry can mislead. A head-direction signal that a rotation leaves unchanged
+makes the tuning of single units look symmetric whether or not the arena is. The correlation of a unit's
+rate map with its own half-turn rotation averages $0.61$ in the $C_1$ arena under \textit{axis}, where
+nothing can fold (Fig.~\ref{fig:fold}a), and two other measures (isotypic odd power and spatial
+representational similarity) also indicate a fold there (Supplementary Information). The population
+shows the same pull. Under \textit{axis} in the $C_1$ arena the states of corresponding positions are
+drawn toward each other (cosine $0.811$; the code prefers the folded metric over the sham by $0.145$),
+yet the corresponding positions remain decodable at $0.964$ (Table~\ref{tab:phase}). An unchanging signal
+pulls corresponding states together wherever it is used. Only when the views are symmetric as well do the
+states coincide. For this reason we report disambiguation accuracy, whose null holds in the $C_1$ arena,
+as the primary measure throughout.
+
+The fold does not belong to one class of cells. If repetition were carried by a subpopulation, the fold
+should be confined to it. Scored unit by unit as the correlation of a rate map with its own $180^\circ$
+rotation, across all $56{,}000$ units of the sweep, repetition is nearly universal in the $C_2$ arena under
+\textit{axis}: $93.1\%$ of units score above $0.8$ (median $0.94$, fifth percentile $0.77$). Under
+\textit{full}, $54.3\%$ of units score \emph{below} $0.2$ (median $0.09$), so the measure is free to
+return the negative answer. Repetition does not follow cell type either. The most boundary-tuned quartile
+of units scores $0.947$ and the least $0.923$, a difference of $0.024$ on an effect of size $0.9$, and the
+correlation between boundary tuning and repetition is $r = 0.16$, no larger than its correlations with
+spatial information ($0.25$) or mixed selectivity ($-0.15$). The fold is a property of what the whole code
+can distinguish.
+
+In the measures usually applied to hippocampal recordings, the same population looks like an ordinary
+map that fails to remap where the head-direction signal cannot distinguish positions. The
+population-vector correlation \citep{leutgeb2005} between a position and its corresponding position is
+$0.98$ under \textit{axis} and \textit{const} in the $C_2$ and $C_4$ arenas and about $0.28$ under
+\textit{full}, with \textit{half} intermediate ($0.58$ in $C_2$; Supplementary Information, Fig.~S13).
+Fields per unit rise from $1.78$ under \textit{full} in $C_1$ to $3.39$ under \textit{const} in $C_4$
+(Fig.~\ref{fig:fold}b), but they also rise in the $C_1$ arena, so field count alone does not show a fold.
+The repeating, multi-field units are the counterpart in the model of the repeated place fields recorded in
+symmetric and multicompartment environments \citep{grieves2016}. Further single-unit statistics (field
+dispersion, place-cell and border-cell fractions, agreement between independently trained networks) are
+descriptive and are given in Fig.~\ref{fig:fold} and the Supplementary Information.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_fold.pdf}
+\caption{\textbf{Single-unit measures across signals and arenas.} (\textbf{a}) Rate-map symmetry index
+(correlation of a unit's map with its own $180^\circ$ rotation). It reaches about $0.97$ when the signal is
+unchanged by the half-turn \emph{and} the arena is symmetric, but an unchanging signal alone drives it to
+$0.61$ in the $C_1$ arena, where nothing can fold, so it is a descriptive readout and not a test for a
+fold. (\textbf{b}) Mean place fields per unit. It rises with both arena symmetry and the invariance of the
+signal, and also in the $C_1$ arena, so field count alone is confounded. (\textbf{c}) Spatial
+representational similarity falls as heading information is removed and as arena symmetry increases;
+most of the fall is present in the $C_1$ arena, so it shows that the code stays spatial rather than that it
+is folded. (\textbf{d}) Correlation between independently trained networks stays above $0.96$ throughout
+($y$ axis from $0.9$ to $1.0$): the code is reproducible. No null is reported for this measure. Bars are
+mean $\pm$ s.e.m.\ over networks ($n = 6$ per signal for $C_1$ and $C_2$, $n = 4$ for $C_4$; $64$
+networks in all). The unit-level distributions in the text are computed over the full $112$-network
+sweep ($56{,}000$ units).}
+\label{fig:fold}
+\end{figure}
+
+The account makes one further prediction that a recording can test. In a city-block maze whose alleys run
+in two orthogonal orientations, alleys of the same orientation are related by a translation and alleys of
+different orientation by a $90^\circ$ rotation. The fields of a repeating cell should therefore share a
+directional preference across alleys of the same orientation and not across orthogonal ones. A network
+trained on this maze shows both halves of the prediction. The directional indices of a unit's fields in
+alleys of the same orientation are correlated (mean $r = 0.62$ over $8$ networks, $3{,}985$ units;
+Fig.~\ref{fig:brain}b), and those in orthogonal alleys are not (mean $r = 0.02$; higher for the same
+orientation in every network, Wilcoxon $p = 0.0078$). In the CA1 recordings of \citet{hockeimer2023} the
+same-orientation correlation is present at a smaller size ($r = 0.23$; $127$ pairs, $40$ cells,
+$5$ rats), but those data cannot separate it from a conjunctive code for place and direction, which would
+produce the same correlation without any fold; two controls make the ambiguity explicit (Supplementary
+Information, Fig.~S10). We therefore report the CA1 correlation as \emph{consistent with} the account
+but not diagnostic of it. The evidence for the prediction is the model; the reanalysis is exploratory.
+
