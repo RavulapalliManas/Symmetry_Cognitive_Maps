@@ -1,32 +1,29 @@
-\subsection{A better predictor need not make a better map}
+\subsection{Prediction, not reconstruction, makes the networks use the heading}
 \label{sec:reach}
 
 The theorem says which twins no network can separate; it does not say that a network will separate the
-rest. The clearest demonstration is a learner that predicts well and maps nothing. We
+rest. The clearest demonstration is a learner that predicts well and still separates no twins. We
 trained a causal transformer that sees the last $64$ steps, and for comparison a GRU and an LSTM, all to
 predict the next view in the half-turn arena (Supplementary Information). Given the full heading, the
-transformer predicted the next view with a lower error than both recurrent networks, yet it separated
-no twins ($0.492$, $n = 5$). Predicting the next view therefore does not require knowing which of two twins
+transformer predicted the next view with a lower error than both recurrent networks, yet a linear decoder could not read from its states which twin the agent occupied ($0.492$, $n = 5$). Predicting the next view therefore does not require knowing which of two twins
 the agent is at, and the transformer solves the task without it. The recurrent networks do learn it:
 the GRU and the LSTM separate twins under \textit{full} ($0.957$ and $0.966$) and under \textit{flip},
 and fold them under \textit{axis} and \textit{const}, as the theorem requires.
 
-Our recurrent networks separate about as much as their current input allows. For each arena and signal
+Our recurrent networks separate about as much as their current input allows, and no more. For each arena and signal
 we can count, with no training at all, the fraction of position--heading pairs whose current view and
 heading signal already differ from those of the twin. That count sets a limit for any decoder of the
 current input. The trained networks match it to within $0.024$ on average across all twelve
 combinations of arena and signal (Supplementary Information). The limit is even visible where nothing is
 folded. Under \textit{axis} in the asymmetric arena, $6.6\%$ of states happen to share their input with
-the state a half-turn away, so the networks reach $0.964$ rather than $1.000$. Memory could in principle
-carry a network beyond this limit in the asymmetric arena; we did not see it do so.
+the state a half-turn away, so the networks reach $0.964$ rather than $1.000$. Memory could in principle carry a network beyond this limit in the asymmetric arena; we did not see it do so, which suggests that the networks separate twins from what they currently see and the heading they currently receive.
 
-Prediction is what makes the networks use the heading at all. We kept the network, the signal and the
+If the objective never requires twin identity, why do the recurrent networks learn it? Our reading, which the next result supports but does not prove, is that prediction makes them use the heading signal, and a network that uses a signal that differs between twins separates them as a by-product. We kept the network, the signal and the
 data and changed only the prediction horizon $k$, the number of future views predicted at each step. At
 $k = 0$ the network only reconstructs its current view, and with every one of the four signals it
 separates twins no better than a code that cannot separate them at all (Supplementary Information).
 Its inputs are not the problem: under \textit{full} they distinguish $1{,}228$ of the $1{,}296$
-position--heading pairs. Reconstructing the present never requires knowing which twin you are at, so the
-autoencoder never learns it. With one step of prediction, \textit{full} and \textit{flip} separate twins
+position--heading pairs. Reconstructing the present needs neither the heading nor which twin you are at, and the autoencoder learns neither. With one step of prediction, \textit{full} and \textit{flip} separate twins
 and \textit{axis} and \textit{const} do not, and longer horizons add little. An objective that needs
 memory without prediction, reconstructing the view seen one or three steps earlier, formed no map at
 all (Methods).

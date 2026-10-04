@@ -147,3 +147,9 @@ fetch log in section 6). Local copies of the sources were in `/tmp/citecheck/` a
 
 ## 2026-10-04: hockeimer2023 author list corrected
 - Removed "Giocomo, Lisa M." from the author list. Crossref (https://api.crossref.org/works/10.7554/eLife.85599) lists five authors: William Hockeimer, Ruo-Yah Lai, Maanasa Natrajan, William Snider, James J Knierim. Flagged by an external reader.
+
+## 2026-10-04: lachance2024, grid cells in the two-cue experiment
+- Quote (https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11399390/fullTextXML): "In addition to HD cells, we
+  also recorded 61 MEC/PaS grid cells in the visual landmark experiment, which did not change their firing
+  patterns". Supports the Discussion sentence that entorhinal (MEC/PaS) grid cells did not change while
+  postrhinal cells became bidirectional. Flagged for checking by a cold reader.

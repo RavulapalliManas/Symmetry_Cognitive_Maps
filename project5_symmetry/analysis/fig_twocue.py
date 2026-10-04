@@ -40,7 +40,7 @@ def main():
     xs, ys = (30, 66), (42, 6)
     one, twin = [(0.30, 0.68)], [(0.30, 0.68), (0.70, 0.32)]
     cells = {(0, 0): (False, one, 'ordinary map'),
-             (0, 1): (True, one, 'anchored map, no repetition'),
+             (0, 1): (True, one, 'anchored map, no repetition\n(untested)'),
              (1, 0): (False, one, 'degraded map, no repetition\n(Calton et al. 2003)'),
              (1, 1): (True, twin, 'repeated fields\n(untested)')}
     for (r, c), (two, f, lab) in cells.items():

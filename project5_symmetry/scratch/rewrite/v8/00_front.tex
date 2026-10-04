@@ -20,24 +20,21 @@ rooms}
 
 \begin{abstract}
 \noindent
-Place cells fire at the same spot in each of several identical rooms when the rooms lie side by side,
-but much less so when the rooms are rotated relative to one another. Lesions of the head-direction
-system bring the repetition back. Why does head direction keep rotated rooms apart? There are two
-possible reasons, and a lesion removes both: the signal tells the animal which way it faces, and it
-reads differently at matching spots in two rotated rooms. We separated the two in recurrent networks
-trained only to predict their next view, which are known to develop place cells and replay. Each
-network received one of two heading signals that carry exactly one bit, with identical statistics. The
-only difference is that one reads the same after a half-turn and the other flips. In an arena with a
-half-turn symmetry, networks given the flipping signal told each position from the position a
-half-turn away almost perfectly (decoding accuracy $0.95$), and networks given the unchanged signal
-could not tell them apart at all ($0.50$, chance). What matters, then, is not how much the signal says
-about heading but whether the symmetry changes it. Where it does not, the network gives one state to
-all the positions the symmetry relates, as if the arena had been folded onto itself, and we prove that
-under the conditions met here no learner could do otherwise. The fold constrains anything that learns
-from the map: a goal learned at one position transfers in full to the positions folded onto it, and
-rooms that share a code cannot be given different values. Silencing the heading signal in trained
-networks reproduces the direction of the lesion effects in rats. Single-cell symmetry scores can be
-high without any fold, so a fold must be tested at the population level.
+Place cells fire at the same spot in identical rooms set side by side, but much less when the rooms are
+rotated relative to one another, and lesions of the head-direction system bring the repetition back. Why
+does head direction keep rotated rooms apart? It tells the animal which way it faces, and it reads
+differently at matching spots in rotated rooms; a lesion removes both. We separated the two in recurrent
+networks trained only to predict their next view, which develop place cells and replay. Each network
+received one of two heading signals that carry one bit each about the current heading: one reads the same after a half-turn, the other flips. In an arena with a half-turn symmetry, networks given the
+flipping signal told each position from the position a half-turn away almost perfectly (decoding
+accuracy $0.95$); networks given the unchanged signal could not ($0.50$, chance). What matters is not how
+much the signal says about heading but whether the symmetry changes it. Where it does not, the network
+gives one state to all the positions the symmetry relates, as if the arena had been folded onto itself,
+and we prove that, under the conditions met here, no learner could do otherwise. The fold constrains what
+can be learned from the map: a goal learned at one position transfers in full to the positions folded
+onto it, and rooms that share a code cannot be given different values. Silencing the heading signal in
+trained networks reproduces the direction of the lesion effects in rats. Single-cell symmetry scores can
+be high without any fold, so a fold must be tested in the population.
 \end{abstract}
 
 \section*{Author summary}
@@ -58,60 +55,50 @@ them into one, and anything learned at one place spreads to the other.
 
 Put a rat in a row of identical boxes and many of its place cells fire at the same spot in every box
 \citep{spiers2015}. The hippocampus, it seems, cannot tell the boxes apart. Now turn the boxes so that
-each faces a different way, and much of the repetition goes. When \citet{grieves2016} set four
-identical compartments at $60^\circ$ to one another instead of side by side, place cells repeated their
-fields much less, and rats learned to tell the compartments apart more readily. Something about
-direction keeps rotated rooms apart, and the head-direction system is the obvious candidate. Lesions
-bear this out. With the lateral mammillary nuclei destroyed, repetition across side-by-side compartments
-was unchanged, but across rotated compartments it came back \citep{harland2017}, and fewer lesioned rats
-learned to tell rotated compartments apart \citep{smith2019}.
+each faces a different way, and much of the repetition goes. When \citet{grieves2016} set four identical
+compartments at $60^\circ$ to one another instead of side by side, place cells repeated their fields
+much less, and rats learned to tell the compartments apart more readily. Lesions point to the
+head-direction system: with the lateral mammillary nuclei destroyed, repetition across side-by-side
+compartments was unchanged, but across rotated compartments it came back \citep{harland2017}, and fewer
+lesioned rats learned to tell rotated compartments apart \citep{smith2019}.
 
 But what is it about a head-direction signal that keeps rotated rooms apart? The signal has two
 properties, and either could do the job. It tells the animal which way it faces. And, because one room
 is turned relative to the other, it reads differently at matching spots in the two rooms. The usual
 account credits the first property, directional information \citep{grieves2016, harland2017,
-jeffery2023}. A lesion cannot decide between them, because it removes both at once, and so does any
-manipulation that degrades the signal as a whole. Yet the two accounts predict different things. If
-information is what counts, any impoverished heading signal should blur the rooms together. If the
-reading at matching spots is what counts, a single bit could still keep them apart.
+jeffery2023}. A lesion cannot decide, because it removes both properties at once. Yet the two predict
+different things: if information counts, any impoverished heading signal should blur the rooms
+together, and if the reading at matching spots counts, a single bit could still keep them apart.
 
 A thought experiment suggests which. Suppose you wake up in one of two identical rooms and must say
-which one. Looking around cannot help, because from any spot in one room the matching spot in the
-other offers exactly the same view. A compass can help, but only sometimes. If the second room is a
-shifted copy of the first, the compass reads the same at matching spots, and you are stuck. If the
-second room is turned around, the compass reads differently, and you can tell. Nothing here depends on
-how finely the compass is graduated; it depends only on whether the reading differs between the two
-spots. The same holds inside a single arena whose landmarks have a symmetry. Call two positions
-\emph{twins} if a half-turn of the arena about its centre carries one onto the other. In an arena with
-fourfold symmetry a position has three twins, and in two identical rooms the twin of a spot is the same
-spot in the other room. If twins give the same views
-and the same self-motion signals, an agent that learns from those signals cannot tell them apart,
-whatever it learns. This is perceptual aliasing \citep{whitehead1991} applied to every position the
-symmetry relates, and the result is a map that behaves as if the arena had been folded onto itself. We
-call this a \emph{fold}.
+which one. Looking around cannot help: every spot in one room looks exactly like the matching spot in
+the other. A compass can help, but only sometimes. If the second room is a shifted
+copy of the first, the compass reads the same at matching spots, and you are stuck. If the second room
+is turned around, the compass reads differently, and you can tell. What matters is not how finely the
+compass is graduated but whether its reading differs between the two spots. The same holds inside one
+arena whose landmarks have a symmetry. Call two positions \emph{twins} if a symmetry of the layout carries one onto the other: a half-turn gives each position one twin, the turns of a fourfold arena give it three, and in two identical rooms the twin of a spot is the same spot in the other room. In an arena with no symmetry we keep the name for positions a half-turn apart, as a control. If twins give the same
+views and the same self-motion signals, an agent that learns from those signals cannot tell them apart,
+whatever it learns. This is perceptual aliasing \citep{whitehead1991}, and its result is a map that
+behaves as if the arena had been folded onto itself. We call this a \emph{fold}.
 
 In a network, the two properties of the signal can be pulled apart. We build on sequential predictive
 learning \citep{levenstein2024}, in which recurrent networks trained only to predict their upcoming
 views develop place cells and replay, and form a map of space only when they also receive speed and
 head direction. We ask not whether the head-direction input is needed, but what it decides about the
-map. The agent walks on a grid, seeing a small patch in front of it, in an arena whose landmarks have
-no symmetry, a half-turn symmetry or a quarter-turn symmetry (the asymmetric, half-turn and
-quarter-turn arenas), and we also built mazes of identical rooms modelled on the rat experiments.
-Besides its view and speed, each network receives one of four head-direction signals. \textit{full}
-gives the heading and \textit{const} gives nothing. Between them are two signals of exactly one bit.
-\textit{axis} reports whether the agent faces along the east--west or the north--south axis, so a
-half-turn leaves it unchanged. \textit{flip} reports whether the agent faces east or south rather than
-west or north, so a half-turn flips it. The two carry the same information with the same statistics,
-and differ only in what a half-turn does to them. No animal can be given this pair of signals with
-everything else held fixed.
+map. Our agent walks a grid arena whose landmarks have no symmetry, a half-turn symmetry or a
+quarter-turn symmetry (the asymmetric, half-turn and quarter-turn arenas), or a maze of identical rooms
+modelled on the rat experiments. Besides its view and speed, each network receives one of four
+head-direction signals. \textit{full} gives the heading and \textit{const} gives nothing. \textit{axis}
+reports whether the agent faces along the east--west or the north--south axis, so a half-turn leaves it
+unchanged. \textit{flip} reports whether it faces east or south rather than west or north, so a
+half-turn flips it. These two carry exactly one bit each about the current heading, and differ in what a half-turn does to them. They also differ in how often a turn changes them, and the asymmetric arena controls for that. No animal can be given this pair of signals with everything else held
+fixed.
 
-The answer is unambiguous. In the half-turn arena, networks given \textit{flip} tell a position from
-its twin almost as well as networks given the full heading, and networks given \textit{axis} cannot
-tell them apart at all, although the two signals perform identically in the asymmetric arena. One bit
-does the work of two when the symmetry flips it, and nothing when it does not. The folded code is still
-an accurate map of the folded arena, and the fold decides what can be learned from it: a goal taught
-at one position spreads in full to the twins the signal cannot tell apart, and rooms that share a code cannot be given different
-values. Silencing the head-direction signal of trained networks folds the map only where the arena has
-a symmetry, in the direction of the rat lesion results. Finally, single cells can look symmetric where
-nothing is folded, so a fold has to be tested in the population.
+In the half-turn arena, networks given \textit{flip} tell a position from its
+twin almost as well as networks given the full heading, while networks given \textit{axis} cannot tell
+them apart at all, although the two signals perform identically in the asymmetric arena. One bit does
+the work of two when the symmetry flips it, and nothing when it does not. The folded code is still an
+accurate map of the folded arena, and it decides what can be learned from it: rooms that share a code
+cannot be given different values. Silencing the head-direction signal folds the map only where the arena has a symmetry,
+in the direction of the rat lesion results, and single cells can look symmetric where nothing is folded.
 

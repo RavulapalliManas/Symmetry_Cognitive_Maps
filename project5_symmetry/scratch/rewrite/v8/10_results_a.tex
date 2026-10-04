@@ -36,25 +36,21 @@ on each maze with the full head-direction signal, and nothing in their training 
 
 The two mazes produced opposite maps (Fig.~\ref{fig:rooms}a). In translated rooms, units fired at the
 same spot in both rooms: the repetition score, the median correlation of a unit's firing map between the
-rooms, was $0.997$. In rotated rooms the fields did not repeat (repetition $-0.080$), and a decoder tested
-at cells it had never seen read out the room at $0.987$. This is not because one maze lost its map. Position within a
+rooms, was $0.997$. In rotated rooms the fields did not repeat (repetition $-0.080$), and a decoder tested at positions it had not been trained on read out the room at $0.987$. This is not because one maze lost its map. Position within a
 room was decodable in both mazes, and every translation network differed from every rotation network
 on all of these measures (Methods). It is the contrast that \citet{grieves2016} recorded in CA1.
 
-The networks fold translated rooms more completely than rats do. Tested on paths it never saw in
-training, a decoder reads the room at $0.497$, which is chance. Only one trace survives: in the first
+The networks fold translated rooms more completely than rats do. In a replicate set of eight networks per maze, a decoder tested on paths it never saw in training reads the translated room at $0.497$, which is chance. Only one trace survives: in the first
 three steps after the agent enters a room, the room decodes at $0.645$, a short memory of the corridor
 it just crossed (Methods). Four identical rooms in a row, as in the experiment of \citet{spiers2015},
-give the same picture (Fig.~\ref{fig:rooms}b): fields repeat across all four (repetition $0.994$), and
-with whole paths held out the room decodes at $0.238$ against a chance of $0.25$.
+give the same picture: fields repeat across all four (repetition $0.994$; Fig.~\ref{fig:rooms}b), and with whole paths held out, in a replicate set, the room decodes at $0.238$ against a chance of $0.25$ (Methods).
 
 \begin{figure}[tp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_rooms.pdf}
 \caption{\textbf{Identical rooms share one map when translated and two when rotated.} (\textbf{a}) The
 two-room maze, $n = 8$ networks per arrangement, one dot per network. Repetition score (median
-correlation of a unit's firing map between the two rooms), room decoding at cells the decoder never saw
-(chance $0.5$), and decoding of position within a room ($R^2$), for translated and rotated rooms. Under
+correlation of a unit's firing map between the two rooms), room decoding at positions the decoder was not trained on (chance $0.5$), and decoding of position within a room ($R^2$), for translated and rotated rooms. Under
 translation fields repeat and the room is not decoded; under rotation fields do not repeat and the room
 is decoded; position within a room is kept in both. (\textbf{b}) The four-room maze of \citet{spiers2015}, $n = 8$
 networks: four identical rooms related by translation share one map (repetition $0.99$, position within
@@ -80,15 +76,10 @@ signal is unchanged by every rotation in $G$. Then the network's state cannot de
 agent occupies, and a decoder that must name the twin is right with probability at most $1/|G|$, that
 is, $1/2$ for a half-turn and $1/4$ for the quarter-turns.} The proof is in Methods; it specialises the
 belief invariance of group-invariant partially observable processes
-\citep[][Lemma~1]{nguyen2023equivariant} to a group under which every input is unchanged. Its
-conditions hold in every experiment here, because the agent follows a random walk with the same action
-probabilities at every position and heading. They would fail for an animal that explored one room more
+\citep[][Lemma~1]{nguyen2023equivariant} to a group under which every input is unchanged. Its conditions hold exactly in the open arenas, where the agent follows a random walk with the same action probabilities at every position and heading; the room mazes meet them only approximately, because the corridor between the rooms breaks the symmetry (Methods). They would fail for an animal that explored one room more
 than the other, because its own movements would then carry the room's identity.
 
-The theorem is only an upper bound. It tells us which positions no learner can separate, but not
-whether a given learner will separate the others, and there are two reasons it might not. Its
-objective might not require it: a network could predict its next view well without knowing which of two
-twins it is at. Or its head-direction signal might carry too little information, which is the account
+The theorem is only an upper bound: it says which positions no learner can separate, not whether a given network will separate the others. A network might fail to, for two reasons. Its training objective might not require it: a network could predict its next view well without knowing which of two twins it is at. Or its head-direction signal might carry too little information, which is the account
 that the matched pair below is built to test. Whether a network separates the twins its inputs do
 distinguish is therefore an empirical question, and most of what follows is about it.
 
@@ -109,12 +100,11 @@ among east, south, west and north. We replace the heading part by a fixed $4\tim
 itself, which keeps its size and its overall activation (Table~\ref{tab:encodings},
 Fig.~\ref{fig:matched}a; Methods). \textit{axis} groups east with west and north with south, so a
 half-turn leaves it unchanged. \textit{flip} groups east with south and west with north, so a half-turn
-reverses it. Nothing else distinguishes the two.
+reverses it. The two differ in one more respect: every quarter-turn of the agent changes \textit{axis}, but only half of them change \textit{flip}, so the two signals report turns differently. The asymmetric arena controls for this, because there the half-turn is no symmetry and any effect of how the signals report turns would still show.
 
 \begin{table}[t]
 \centering
-\caption{The four head-direction signals. \textit{axis} and \textit{flip} carry one bit each and differ
-only in whether a half-turn leaves them unchanged.}
+\caption{The four head-direction signals. \textit{axis} and \textit{flip} carry one bit each and differ in whether a half-turn leaves them unchanged.}
 \label{tab:encodings}
 \begin{tabular}{lccc}
 \toprule

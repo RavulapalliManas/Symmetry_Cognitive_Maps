@@ -1511,9 +1511,9 @@ def fig_lesion(data: Path, figs: Path):
     a.axhline(0.5, ls=':', lw=0.8, color='#B03A2E')
     a.text(0.99, 0.462, 'chance', fontsize=5.5, color='#B03A2E', ha='right')
     a.axhline(1.0, ls=':', lw=0.8, color='#7A7A7A')
-    a.text(0.99, 1.012, 'ceiling', fontsize=5.5, color='#7A7A7A', ha='right')
+    a.text(0.99, 1.012, 'perfect', fontsize=5.5, color='#7A7A7A', ha='right')
     a.set_ylim(0.44, 1.08); a.set_ylabel('disambiguation accuracy')
-    a.set_xlabel('lesion dose (fraction of steps)')
+    a.set_xlabel('fraction of steps silenced')
     a.text(0.5, 1.035, 'separation of corresponding positions', fontsize=6, color='#333333', ha='center',
            style='italic')
     a.legend(loc='lower left', fontsize=MATH_PT, handlelength=1.0, bbox_to_anchor=(0.0, 0.06))
@@ -1530,8 +1530,8 @@ def fig_lesion(data: Path, figs: Path):
               norm=True)
     b.axhline(0, lw=0.6, color='k')
     b.set_ylim(-46, 8)
-    b.set_ylabel('map of the folded arena,\nvariance explained (% vs sham)')
-    b.set_xlabel('lesion dose (fraction of steps)')
+    b.set_ylabel('map of the folded arena,\nvariance explained (% vs intact)')
+    b.set_xlabel('fraction of steps silenced')
     # Honest wording: the drops are NOT statistically identical (ANOVA F = 10.78, p = 0.002). What
     # they are is NOT ORDERED BY SYMMETRY -- C1 (-37.6%) and C4 (-38.1%), at opposite ends of the
     # symmetry range, are indistinguishable, and C2 (-30.9%) degrades least. That is what rules
@@ -1552,10 +1552,8 @@ def fig_lesion(data: Path, figs: Path):
         # the control: a folded code still knows where in the room it is
         xs, r2 = curve(c, comp, 'mode', 'rotation', 'within_r2', '#5B84B1', 'within-room R²')
         c.set_ylim(-0.38, 1.08); c.set_ylabel('field repetition, A vs B')
-        c.set_xlabel('lesion dose (fraction of steps)')
+        c.set_xlabel('fraction of steps silenced')
         c.legend(loc='center left', fontsize=6, handlelength=1.0)
-        c.text(0.3, -0.355, 'Harland: parallel 65%$\\to$63% n.s.; radial repeats, p = 0.021',
-               fontsize=6, color='#777777', ha='center')
     else:
         c.text(0.5, 0.5, 'lesion_compartments.csv\nnot yet generated', ha='center', va='center',
                fontsize=6, color='#999999'); c.set_axis_off()
@@ -1596,7 +1594,7 @@ def fig_lesion(data: Path, figs: Path):
     d.set_xticks([0, 1, 2])
     d.set_xticklabels(['C$_1$\nnone', 'C$_2$\n180$\\degree$', 'C$_4$\n90$\\degree$'], fontsize=MATH_PT)
     d.set_xlabel('symmetry of the arena')
-    d.set_ylabel('fields per cell after\nfull lesion (% vs sham)')
+    d.set_ylabel('fields per unit after\nfull silencing (% vs intact)')
     d.set_ylim(-22, 40)
     d.set_xlim(-0.55, 2.55)
     d.text(0.02, 0.94, 'as in Calton et al. 2003', fontsize=6, color='#8A8A8A', transform=d.transAxes)
@@ -1896,8 +1894,8 @@ def _v8_metric_dots(ax, groups, metrics, rng, w=0.36):
     ax.set_xlim(-0.6, len(metrics) - 0.4)
 
 
-ROOM_METRICS = [('repetition', 'field\nrepetition'), ('room_gen', 'room\ndecoded at\nunseen cells'),
-                ('room_seen', 'room\ndecoded at\nseen cells'), ('within_r2', 'position\nin room\n(R²)')]
+ROOM_METRICS = [('repetition', 'field\nrepetition'), ('room_gen', 'room\ndecoded at\nunseen\npositions'),
+                ('room_seen', 'room\ndecoded at\nseen\npositions'), ('within_r2', 'position\nin room\n(R²)')]
 
 
 def fig_rooms(data: Path, figs: Path):

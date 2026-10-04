@@ -30,7 +30,7 @@ Fig.~\ref{fig:matched}b & replicate sweep, one network per condition & none (rat
 Fig.~\ref{fig:foldmap}a & replicate sweep, quarter-turn arena ($8$ per signal) & path-held-out, four-way \\
 Fig.~\ref{fig:foldmap}b--e & original sweep & none (geometry of the code) \\
 Fig.~\ref{fig:lesion}a, b, d & original sweep, subsets ($6$, $6$, $4$) & orbit-held-out (a) \\
-Fig.~\ref{fig:lesion}c & a further set of two-room networks ($8$ per maze) & repetition; position within a room \\
+Fig.~\ref{fig:lesion}c & original two-room networks, fresh sample of trajectories ($8$ per maze) & repetition; position within a room \\
 Full silencing in two rooms (Results) & replicate cue-sweep networks trained without a cue ($6$ per maze) & path-held-out room decoder \\
 Fig.~\ref{fig:learning}a & replicate sweep and learned-signal networks & ridge readout \\
 Fig.~\ref{fig:learning}b, c & replicate sweep, half-turn arena ($10$ per signal) & ridge readout; kernel theory \\
@@ -209,7 +209,7 @@ on the geometry where it and the decoder disagree. In a nonlinear Isomap embeddi
 twin lie at $0.17$--$0.18$ of the distance between a random pair under \textit{axis}, against
 $0.85$--$0.89$ under \textit{full} (Supplementary Information).
 
-\paragraph{Single units.} A unit's rate map is its mean activation at each arena cell. A field is a contiguous region above $50\%$ of the unit's peak rate covering at least $3$ cells; a unit is a place cell if its Skaggs spatial information is at least $0.3$ bits per unit of activation and it has at least one field. Directional tuning is summarised by the strength of one-peaked ($m_1$) and two-peaked ($m_2$) modulation of the tuning curve over the four headings, the amplitudes of its first and second circular harmonics relative to its mean. The example rate maps of
+\paragraph{Single units.} A unit's rate map is its mean activation at each arena cell. A field is a contiguous region above $50\%$ of the unit's peak rate covering at least $3$ cells; a unit is a place cell if its Skaggs spatial information is at least $0.3$ bits per unit of activation and it has at least one field. Directional tuning is summarised by the strength of one-peaked ($m_1$) and two-peaked ($m_2$) modulation of the tuning curve over the four headings, the amplitudes of its first and second circular harmonics relative to its mean. The two-peaked share of a unit's tuning is $|F_2|^2/(|F_1|^2+|F_2|^2)$, averaged over units with $m_1 + m_2 > 0.10$ (about $409$ of $500$ per network under \textit{axis} in the asymmetric arena). The example rate maps of
 Fig.~\ref{fig:matched}b come from one network of the replicate sweep per condition (seed 20): we stored
 the $40$ units with the highest spatial information, computed for each the Pearson correlation $r$ between
 its unsmoothed rate map and the map turned by a half-turn (by a quarter-turn for the fourfold value), and
@@ -331,7 +331,7 @@ two rooms, translation & networks & paths held out, all room states & $0.497$ \\
  & memoryless code & paths held out, steps $0$--$2$ / $3$--$9$ / $10+$ & $0.473$ / $0.462$ / $0.461$ \\
  & networks & two decoders that share paths & $0.512$, $0.509$ \\
  & original networks & nearest neighbour at seen positions & $0.515$ \\
-two rooms, rotation & original networks & steps $0$--$2$ / $2$--$5$ / $5$--$10$ / $10+$ after entry & $0.71$ / $0.92$ / $0.98$ / $0.99$ \\
+two rooms, rotation & original networks & steps $0$--$1$ / $2$--$4$ / $5$--$9$ / $10+$ after entry & $0.71$ / $0.92$ / $0.98$ / $0.99$ \\
 four rooms, translation & networks & paths held out & $0.238$ \\
  & memoryless code & paths held out & $0.228$ \\
  & path-identity code & paths held out & $0.244$ \\
@@ -393,13 +393,11 @@ quarter-turn arena reads $0.248$ against the $1/4$ ceiling (one-sample $t(7) = -
 with a half-turn decoder, the \textit{const} code of that arena seems to carry no spatial information, yet
 position within one quarter of the arena is decodable from it ($R^2 = 0.646$, minimum $0.535$, $n = 4$ networks
 of a first quarter-turn sweep). \emph{Twins as one point:} the cosine between twin states is higher under
-\textit{axis} than under \textit{flip} in every network ($U = 100$, $p = 1.1\times10^{-5}$). \emph{Silencing:}
-the variance of the code between orbits falls by $37.6\%$, $30.9\%$ and $38.1\%$ in the asymmetric, half-turn
+\textit{axis} than under \textit{flip} in every network ($U = 100$, $p = 1.1\times10^{-5}$). \emph{Silencing:} silencing sets the heading block of the action input to zero, at test time, in networks trained with \textit{full}; the unsilenced network is labelled intact in Fig.~\ref{fig:lesion}. The map of the folded arena is measured as the variance of each unit explained by the orbit the agent is in, averaged over units, and reported as a change from the unsilenced network. It falls by $37.6\%$, $30.9\%$ and $38.1\%$ in the asymmetric, half-turn
 and quarter-turn arenas; the falls are not identical ($F = 10.78$, $p = 0.002$) but are not ordered by
 symmetry (asymmetric against quarter-turn, $U = 15$, $p = 0.61$; half-turn against quarter-turn, $U = 24$,
 $p = 0.010$). Disambiguation accuracy under full silencing is higher in every asymmetric-arena network than in
-every symmetric-arena network ($U = 60$, $p = 2.5\times10^{-4}$, $n = 6$ against $10$). With the signal silenced
-on every step in two rooms, a value readout still discriminates positions within a room (area under the ROC
+every symmetric-arena network ($U = 60$, $p = 2.5\times10^{-4}$, $n = 6$ against $10$). The partial-silencing panel (Fig.~\ref{fig:lesion}c) uses the original two-room networks on a fresh sample of trajectories, on which their intact rotated-room repetition is $-0.198$ (against $-0.080$ in Fig.~\ref{fig:rooms}a). With the signal silenced on every step in two rooms, a value readout still discriminates positions within a room (area under the ROC
 curve $0.943$). \emph{Learning:} under rotation the TD readout reaches criterion after $3.5$ episodes on
 average; under translation no network reaches it ($0/8$). Its within-room control reaches $0.976$ and $0.997$
 under translation and rotation. The projected TD fixed point predicts the value carried into room B ($0.999$
@@ -407,7 +405,7 @@ against a measured $1.001$ under translation; $-0.125$ against $-0.092$ under ro
 differs between arrangements (Mann--Whitney $p = 0.0047$, $n = 8$ each), and blocking room B reduces it in every
 translation network (Wilcoxon $p = 0.0078$). The effect of full silencing on room discrimination (rotation $0.521$, translation
 $0.499$) separates the two arrangements completely ($p = 1.6\times10^{-4}$, $n = 8$ each); silencing half of the steps has a
-smaller effect (rotation $0.938$, all $8$ networks reach criterion). \emph{Spectrum:} \textit{axis} needs fewer
+smaller effect (rotation $0.938$ on average: seven networks end above $0.99$, and one ends at $0.52$ after reaching criterion at episode $5$). \emph{Spectrum:} \textit{axis} needs fewer
 training positions than \textit{full} in every network ($p = 1.1\times10^{-5}$); \textit{flip} needs $35.8$
 (predicted $36.6$) and \textit{const} $29.6$ (predicted $29.9$). \emph{Navigation:} the \textit{full} agent
 beats untrained networks ($0.904$ against $0.50$, $n = 10$ against $4$, $p = 0.002$); under \textit{const} in the

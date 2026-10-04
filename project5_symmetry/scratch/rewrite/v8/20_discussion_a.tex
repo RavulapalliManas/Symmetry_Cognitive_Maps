@@ -1,7 +1,6 @@
 \section{Discussion}
 
-Why does a head-direction signal keep rotated rooms apart? Not because of how much it says about
-heading, but because a rotation changes what it reads at matching spots. In networks that learn only to
+Why does a head-direction signal keep rotated rooms apart? In our networks, not because of how much it says about heading, but because a rotation changes what it reads at matching spots. In networks that learn only to
 predict their next view, a one-bit signal that a half-turn flips separates twins nearly as well as the
 full heading, and a one-bit signal that a half-turn leaves unchanged does not separate them at all.
 Where the inputs cannot tell twins apart, the map folds. The fold is not a breakdown: the folded code is
@@ -22,15 +21,12 @@ completely \citep{fuhs2005}. Our networks fold translated rooms and separate rot
 value readout never learns to tell translated rooms apart, a more extreme form of the rats' slow
 learning.
 
-The lesion experiments supply the decisive test, because the account makes a signed prediction for them.
+The lesion experiments test a signed prediction of the account.
 Where the signal never distinguished the rooms, removing it should change nothing; where it was what
 distinguished them, removing it should fold them. \citet{harland2017} lesioned the lateral mammillary
-nuclei, which abolishes the head-direction signal \citep{blair1999, bassett2007}, and found exactly this
-pattern: repetition across parallel compartments was unchanged, and across radial compartments it came
-back, and it tended to come back more in animals with larger lesions. Their radial maps were rotated into alignment before being
+nuclei, which abolishes the head-direction signal in the anterior thalamus \citep{blair1999, bassett2007}, and found this pattern: repetition across parallel (translated) compartments was unchanged, and across radial (rotated) compartments it came back, and it tended to come back more in animals with larger lesions. Their radial maps were rotated into alignment before being
 compared, in an apparatus with no polarising cue, so their measure asks precisely whether the code is
-unchanged by the rotation that relates the compartments. Silencing the signal in our networks reproduces
-the direction of both results, with nothing fitted to these data, although we built the model after they
+unchanged by the rotation that relates the compartments. Acute silencing of the signal in our networks reproduces the direction of both results, with nothing fitted to these data, although we built the model after they
 were published. Behaviour follows the same direction: fewer lesioned rats learned to discriminate
 rotated compartments \citep{smith2019}, and our value readout fails in the same arrangement. The
 matching experiment on translated compartments, where the account predicts that a lesion leaves
@@ -42,8 +38,7 @@ and postsubiculum in a cylinder degraded place fields but did not significantly 
 cylinder held a cue card at a fixed bearing, which breaks its rotational symmetry. A lesion cannot create
 a symmetry: where another cue already tells positions apart, removing the head-direction signal degrades
 the map and folds nothing, and only where the signal was the sole distinction does the lesion fold the
-map. Our networks show both outcomes (Fig.~\ref{fig:lesion}d), although in the asymmetric arena our
-field count falls where Calton and colleagues saw no change.
+map. Our networks show the increase in the symmetric arenas ($16\%$ and $20\%$; Fig.~\ref{fig:lesion}d). In the asymmetric arena the field count falls by $11\%$, where Calton and colleagues saw no change.
 
 \subsection*{An experiment that can be run now}
 
@@ -60,12 +55,7 @@ mice do in a symmetric chamber \citep{keinath2017}, rather than fold it.
 
 Remove the classical signal, and the prediction changes. Crossing one cue card or two with a sham or a
 head-direction lesion gives four conditions, and the account predicts repeated fields in exactly one of
-them, two cues with a lesion, with nothing free to fit (Fig.~\ref{fig:twocue}). Two of the four have
-close precedents: the intact single-cue arena gives an ordinary place map, and the lesioned single-cue
-arena is the cylinder of \citet{calton2003}. The fourth is open, and a failure to find repetition there
-would count against the account. The test rests on two assumptions that must be checked: that the
-symmetric cortical cells survive the lesion, and that the entorhinal signal stays unidirectional after a
-single-cue baseline. The cortical effect also shows hysteresis \citep{lachance2024}, so the conditions
+them, two cues with a lesion, with nothing free to fit (Fig.~\ref{fig:twocue}). Two of the four have close precedents: the intact single-cue arena gives an ordinary place map, and the lesioned single-cue arena is the cylinder of \citet{calton2003}. Both two-cue conditions are open for place cells. Repetition with a lesion and none without would support the account; repetition in both, or in neither, would count against it. The prediction for the lesion does not depend on the symmetric cortical cells, because a signal that is symmetric and a signal that is absent both fold the map. The prediction for the intact rat does depend on one assumption, that the entorhinal signal stays unidirectional after a single-cue baseline. The cortical effect also shows hysteresis \citep{lachance2024}, so the conditions
 should be counterbalanced rather than run in sequence.
 
 \begin{figure}[t]
@@ -76,8 +66,8 @@ should be counterbalanced rather than run in sequence.
 head-direction-lesioned rats (rows). The account predicts repeated place fields across the two halves of
 the square (yellow fields and their twins) only with two cues and a lesion: one cue breaks the symmetry,
 and an intact classical head-direction signal tells the two halves apart. The intact single-cue arena
-and the lesioned single-cue arena \citep{calton2003} have close precedents; the lesioned two-cue arena
-has not been tested.}
+and the lesioned single-cue arena \citep{calton2003} have close precedents; neither two-cue condition has
+been tested for place cells.}
 \label{fig:twocue}
 \end{figure}
 
@@ -90,13 +80,9 @@ with experience \citep{zhang2022}, and duplicating a cue card produces the same 
 postrhinal and retrosplenial cortex \citep{lachance2024}. These cells coexist with classical
 head-direction cells that keep a single preferred direction, and, as \citet{zhang2022} point out, that
 surviving global signal allows the two halves to be told apart. The account therefore does not say that
-the head-direction system folds the map; it says that a predictive code folds along the symmetries that
-the signal \emph{it reads} cannot distinguish, and the lesion results suggest that the hippocampus reads
-the classical signal. Our networks add a caution for anyone reading tuning curves. Under \textit{axis} in
-the asymmetric arena, $93\%$ of units are bidirectional while twins stay separated, so a symmetric tuning
-curve says nothing on its own about the map. That removes the apparent paradox in
-\citet{lachance2024}, where postrhinal cells became bidirectional while entorhinal grid maps did not
-move.
+the head-direction system folds the map; it says that a predictive code folds along every symmetry that leaves the signal \emph{it reads} unchanged, and the lesion results suggest that the hippocampus reads
+the classical signal. Our networks add a caution for anyone reading tuning curves. Under \textit{axis} in the asymmetric arena, $93\%$ of the directional tuning of an average unit lies in its two-peaked component (Methods), yet twins stay separated, so a symmetric tuning curve says nothing on its own about the map. That suggests one resolution of the apparent paradox in
+\citet{lachance2024}, where postrhinal cells became bidirectional while the firing of entorhinal and parasubicular grid cells did not change.
 
 \subsection*{Relation to other models of the spatial code}
 
@@ -113,7 +99,7 @@ identical compartments are one state or two is an assumption of that model, and 
 the answer is one. In our networks, a smooth spatial kernel matched the learned codes better than either
 the full or the folded successor representation (Supplementary Information). The clone-structured
 cognitive graph gives rotated rooms unique fields when it receives an external head-direction input
-\citep{raju2024}, which is our claim reached independently, and the Tolman--Eichenbaum machine
+\citep{raju2024}, which agrees with our result, and the Tolman--Eichenbaum machine
 \citep{whittington2020tolman} would fold whenever its action code is unchanged by the symmetry. In the
 language of equivariant learning, the theorem is an instance of Curie's principle: an output can break a
 symmetry only if an input breaks it \citep{kaba2023symmetry}. \citet{jeffery2023} described repetition
@@ -148,8 +134,7 @@ Predictive recurrent network \citep{levenstein2024}, this work & yes & \textbf{y
 
 The model is deliberately simple, and its departures from the animal record are real. The arenas are
 grids with four headings, the network has no spikes, theta rhythm or separate excitatory and inhibitory
-cells, and the main results come from one architecture and size. Each network is trained once, in a fixed
-arena, so it describes the code a predictive objective converges to, not the course of learning in an
+cells, and the main results come from one architecture and size. Silencing is acute, at test time, and is not a model of a lesion with recovery. Each network is trained once, in a fixed arena, so it describes the code a predictive objective converges to, not the course of learning in an
 animal. The head-direction signal is supplied rather than learned, except in one control in which the
 network builds it from its own turns. The room mazes satisfy the theorem only approximately, because
 the corridor between rooms breaks the symmetry. The networks also fold translated rooms more completely
