@@ -36,7 +36,7 @@ preamble = r"""%% catoptions (2014) and xwatermark (2012), both pulled in by the
 \begin{document}
 
 \title{%s}
-\shorttitle{Predictive maps fold along symmetries}
+\shorttitle{Predictive learning folds maps along symmetries}
 
 \author[1,\Letter]{Manas Venkata Sai Ravulapalli}
 \affil[1]{Ashoka University, Sonipat, Haryana, India}
