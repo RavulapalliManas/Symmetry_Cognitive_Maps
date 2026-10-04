@@ -565,9 +565,9 @@ def fig1_overview(data: Path, figs: Path):
     The earlier panel drawers above (_ov_*) are kept for reference but no longer used."""
     import importlib.util
     saved = matplotlib.rcParams.copy()             # the module sets its own rcParams; restore them afterwards
-    spec = importlib.util.spec_from_file_location('fig1v2', Path(__file__).with_name('fig1_overview_v2.py'))
+    spec = importlib.util.spec_from_file_location('fig1v2', Path(__file__).with_name('fig1_overview_v3.py'))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    W, hA, hB, hC, gap = 180.0, 44.0, 60.0, 58.0, 1.5
+    W, hA, hB, hC, gap = 180.0, 44.0, 60.0, 50.0, 1.5
     H = hA + hB + hC + 2 * gap
     fig = plt.figure(figsize=(W * m.MM, H * m.MM))
     m.panel_a(m.band(fig, 0, hA, W, H), hA)
