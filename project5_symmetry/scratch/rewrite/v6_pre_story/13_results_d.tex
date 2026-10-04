@@ -1,0 +1,228 @@
+\subsection{Silencing the head-direction signal folds the map only where a symmetry exists}
+\label{sec:lesion}
+
+A lesion of the head-direction system removes two things at once: the information the signal carries,
+and its dependence on orientation. The theorem predicts different consequences for the two. Losing the
+information should degrade the map in every arena. Losing the dependence on orientation should fold the
+map only where the arena has a symmetry. In the model the two can be measured separately.
+
+We silenced the head-direction signal of networks trained with it intact, by setting it to zero on a
+fraction of steps. We silenced the signal and did not randomise it, because an ablated head-direction
+system carries no signal \citep{bassett2007}, and a randomised signal contradicts the view and drives the
+network away from the states it was trained on. The two consequences separate
+(Fig.~\ref{fig:lesion}; $n = 6$ networks each for $C_1$ and $C_2$, $n = 4$ for $C_4$). The variance of
+the code across orbits measures whether the map of the folded arena is still present. It falls by about
+a third in every arena: $-37.6\%$ in $C_1$, $-30.9\%$ in $C_2$, $-38.1\%$ in $C_4$. The falls are not
+identical ($F = 10.78$, $p = 0.002$), but they are not ordered by symmetry: the arenas at the two ends of
+the range lose indistinguishable amounts ($-37.6\%$ against $-38.1\%$, $U = 15$, $p = 0.61$), and the
+arena between them loses least ($C_2$ against $C_4$, $U = 24$, $p = 0.010$). Disambiguation accuracy
+behaves differently and is ordered by symmetry (orbit-held-out decoder). With the signal silenced on
+every step it falls from $0.986$ to $0.566$ in $C_2$ and from $0.985$ to $0.567$ in $C_4$, and holds at
+$0.862$ in $C_1$ (every $C_1$ network above every network of the symmetric arenas, Mann--Whitney
+$U = 60$, $p = 2.5\times10^{-4}$, $n = 6$ against $10$). This decoder can partly recognise paths, which
+silencing does not remove, so $0.862$ is an upper estimate for $C_1$; the contrast between arenas, made
+with the same decoder on the same paths, is what we use. The number of fields per unit splits the same
+way, falling by $11\%$ in $C_1$ and rising by $16\%$ and $20\%$ in $C_2$ and $C_4$. Silencing degrades the
+map about as much in an arena with no symmetry as in one with a fourfold symmetry, and it folds the map
+in only one of them.
+
+In the two-room maze the same manipulation reproduces the interaction between lesion and arrangement
+that rats show. With the signal silenced on every step (replicate networks, $n = 6$ per arrangement),
+fields repeat across the rotated rooms (repetition $0.958$ against $-0.137$ intact) and the room can no
+longer be decoded on held-out paths ($0.502$ against $0.996$), while a value readout still discriminates positions
+within a room (AUC $0.943$; Methods). Under translation the same silencing
+changes little (repetition $0.982$ against $0.997$). Partial silencing gives a weaker version of the same
+pattern: with the signal silenced on up to $0.6$ of steps, repetition under translation stays at
+$0.996$ and under rotation rises from $-0.198$ to $-0.025$ ($n = 8$ each; Fig.~\ref{fig:lesion}c). The
+Discussion compares this pattern with the lesion experiments in rats.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_lesion.pdf}
+\caption{\textbf{Silencing the head-direction signal separates the loss of heading information from the
+loss of its dependence on orientation.} Networks trained with an intact signal, which is then silenced
+at test time on a fraction of steps (set to zero, not randomised). $n = 6$ networks for $C_1$ and $C_2$,
+$n = 4$ for $C_4$; shading, $95\%$ bootstrap interval over networks. (\textbf{a}) Disambiguation
+accuracy (orbit-held-out decoder) falls to chance in $C_2$ and $C_4$ and holds at $0.862$ in $C_1$,
+which has no symmetry (Mann--Whitney $p = 2.5\times10^{-4}$). (\textbf{b}) Variance of the code across
+orbits (is the map of the folded arena still there?) falls by about a third in every arena, and the falls
+are not ordered by symmetry. Panels (a) and (b) together are the argument: silencing degrades the map
+without regard to symmetry and folds it only where a symmetry exists. (\textbf{c}) The two-room maze
+under partial silencing. In the parallel (translated) rooms the signal never distinguished the rooms, so
+repetition does not move ($0.996 \to 0.996$). In the radial (rotated) rooms it rises. Within-room $R^2$
+(blue) must stay positive, or the repetition score would be two destroyed maps correlating with each
+other; it does, up to $0.6$ of steps silenced. (\textbf{d}) Field count after full silencing, one dot per
+network: fields fall by $11\%$ in the arena with no symmetry and rise by $16\%$ and $20\%$ in the
+symmetric arenas.}
+\label{fig:lesion}
+\end{figure}
+
+\subsection{What a folded map lets a downstream learner learn}
+\label{sec:learnable}
+
+A map matters through what is learned on top of it. Think of a downstream area that learns where reward
+is from the map. If two positions share a state, any readout of that state gives them the same output.
+Whatever is learned at one position is then learned at the other, and no readout can treat the two
+differently. We tested both consequences with linear readouts trained on frozen networks, with whole
+trajectories held out of each readout's training (Methods; Fig.~\ref{fig:learnable}).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_learnable.pdf}
+\caption{\textbf{The fold decides what a readout of the map can learn.} (\textbf{a}) Goal value carried
+from one fundamental domain of the $C_4$ arena into each of the other three by a ridge readout (one
+marker per network, $n = 8$ per signal; bar, mean; $1$: carried in full, $0$: kept in its domain). The
+value reaches exactly the domains that the head-direction signal cannot tell apart: none under
+\textit{full}, the half-turn domain under \textit{axis}, all three under \textit{const}. (\textbf{b}) A
+temporal-difference value readout in the two-room maze: discrimination of the rewarded zone of room A from
+the matching zone of room B (AUC) against training episodes. Thin lines, single networks ($n = 8$ per
+arrangement); thick lines, median; dashed, chance; dotted, criterion ($0.8$). (\textbf{c}) Interference.
+Fall of the within-room AUC from its peak to its final value, when value is learned in both rooms and when
+the updates made in room B are blocked. Lines join the two conditions of one network; bar, mean.
+(\textbf{d}) Room discrimination by the value readout after the head-direction signal of the trained
+network is silenced on a fraction of steps (dots, single networks; lines, means).}
+\label{fig:learnable}
+\end{figure}
+
+A goal taught in one domain of an arena spreads to the domains that the head-direction signal cannot tell
+apart (Table~\ref{tab:leak}, Fig.~\ref{fig:learnable}a). We trained a ridge readout on a goal field
+placed in one domain, and measured the value it assigns to the goal's corresponding position in each
+other domain, relative to the goal itself: $1$ means the value is carried in full and $0$ that it stays in
+its domain. In the $C_4$ arena, the goal reaches all three other domains under \textit{const}
+($0.976$--$1.011$), only the half-turn domain under \textit{axis} ($1.007$, against $-0.000$ and
+$-0.004$ for the quarter-turn domains), and no other domain under \textit{full} ($0.018$ or less;
+$n = 8$ per signal). In the $C_2$ arena the half-turn domain receives the goal in full under
+\textit{axis}, \textit{const} and the learned head-direction signal ($1.015$--$1.018$, $n = 10$ each),
+and not under \textit{full} or \textit{half} ($0.001$ and $-0.002$). The places to which a value spreads
+are the orbit of the group that leaves the signal unchanged. The theorem requires the value to reach that orbit; that it goes no further is the measured part. One cell of the table has no such account: under \textit{half} in the $C_4$ arena, $0.209$ of
+the goal reaches one quarter-turn domain and $0.083$ the other.
+
+\begin{table}[t]
+\centering
+\caption{Goal value carried from one fundamental domain of the arena into each other domain by a ridge
+readout on frozen codes ($1$: carried in full; $0$: kept in its domain). Trajectories and orbits are held
+out of the readout's training (Methods). $n = 10$ networks per signal in $C_2$, $n = 8$ in $C_4$.}
+\label{tab:leak}
+\begin{tabular}{llcccc}
+\toprule
+arena & signal & unchanged by & quarter turn & half turn & three-quarter turn \\
+\midrule
+$C_2$ & \textit{full}    & ---          & ---    & 0.001  & ---    \\
+$C_2$ & \textit{half}    & ---          & ---    & $-0.002$ & ---  \\
+$C_2$ & \textit{axis}    & the half-turn & ---    & \textbf{1.015} & --- \\
+$C_2$ & \textit{const}   & every rotation & ---  & \textbf{1.018} & --- \\
+$C_2$ & learned          & every rotation & ---  & \textbf{1.015} & --- \\
+$C_4$ & \textit{full}    & ---          & $-0.006$ & 0.018 & $-0.002$ \\
+$C_4$ & \textit{half}    & ---          & 0.209  & $-0.049$ & 0.083 \\
+$C_4$ & \textit{axis}    & the half-turn & $-0.000$ & \textbf{1.007} & $-0.004$ \\
+$C_4$ & \textit{const}   & every rotation & \textbf{0.976} & \textbf{1.011} & \textbf{1.001} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The same rule decides what cannot be learned. In the two-room maze, a linear temporal-difference (TD)
+readout learned a value function on the frozen code, with reward in a goal zone of room A. We asked
+whether its value tells that zone from the matching zone of room B (Fig.~\ref{fig:learnable}b). Under
+rotation it does: the area under the ROC curve (AUC) reaches $1.000$, and every network passes a
+criterion of $0.8$ within $1$ to $8$ episodes (mean $3.5$, $n = 8$). Under translation it never does.
+The AUC is $0.499$ after $1{,}000$ episodes, no network reaches criterion ($0/8$), and the goal's value
+is carried into room B in full ($1.001$, against $-0.092$ under rotation), already by the second episode
+(median $0.991$). A control that needs only position within a room succeeds under both arrangements
+(AUC $0.976$ and $0.997$). The TD readout converges to a known fixed point \citep{bhandari2018}, and
+that fixed point predicts the value carried into room B: $0.999$ against a measured $1.001$ under
+translation, and $-0.125$ against $-0.092$ under rotation ($n = 8$ each).
+
+Sharing a state also has a cost. Under translation, value learned from experience in room B is assigned
+to the states that room A shares with it. The within-room AUC peaks and then falls by $0.023$ on average
+(range $0.002$--$0.078$), against $0.002$ under rotation (Mann--Whitney $p = 0.0047$, $n = 8$ each;
+Fig.~\ref{fig:learnable}c). If experience in room B is the cause, blocking the TD updates made in room B
+should reduce the fall. It does: the fall shrinks to $0.003$ and is smaller in every translation network
+(Wilcoxon $p = 0.0078$, $n = 8$). Under rotation, blocking room B does not reduce the fall ($0.004$
+against $0.002$). The fall is a transient of learning and not a property of the fixed point, where
+within-room discrimination is nearly intact (AUC $0.996$ against $0.997$ with room B blocked).
+
+Silencing the head-direction signal has the corresponding effect on learning
+(Fig.~\ref{fig:learnable}d). Under rotation, room discrimination falls from $1.000$ to $0.521$ when the
+signal is silenced on every step, no network reaches criterion ($0/8$), and the goal's value is carried
+into the rotated room ($0.964$). Under translation discrimination stays at $0.499$. The effect of
+silencing separates the two arrangements completely (Mann--Whitney $p = 1.6\times10^{-4}$, $n = 8$
+each). Silencing the signal on half of the steps has a smaller effect (rotation $0.938$; $8/8$ networks
+reach criterion). Silencing also lowers the within-room control ($0.997$ to $0.906$ under rotation,
+$0.976$ to $0.939$ under translation), so part of its effect is not specific to room identity.
+
+The fold shows in behaviour too. We let a readout of the frozen code steer the agent to a goal in closed
+loop, with the view blanked on five of every six steps so that each decision depends on the network's
+memory and not on the current view (Methods). Starting positions were drawn in symmetric sets, so a
+folded agent splits its arrivals equally between the goal and its corresponding positions by
+construction; the test measures how often it reaches one of them, and where it goes when it errs. In the
+$C_2$ arena, an agent steered by the \textit{full} code ended at the goal in $0.904$ of trials ($n = 10$
+networks), against $0.50$ for an untrained network ($n = 4$; Mann--Whitney $p = 0.002$). An agent
+steered by the \textit{axis} code ended at the goal or at the position a half-turn from it in $0.952$ of
+trials, and at a position a quarter-turn from it in $0.001$. In the $C_4$ arena the pattern follows the
+group: the \textit{const} agent ended at each of the four corresponding positions equally ($0.123$
+each). An agent that navigates by a folded map makes rotational errors, and only the rotations that
+leave its head-direction signal unchanged. A second test with two goals in sequence, in which a declared
+prediction for the \textit{full} code failed, is reported with the other declared predictions in the
+Supplementary Information.
+
+\subsection{How fast a readout learns follows from the spectrum of the code}
+\label{sec:spectrum}
+
+Why does a fold make some goals easy to learn and others impossible? A linear readout sees the code only
+through its kernel, the matrix of inner products between the states at different positions. Kernel
+regression theory predicts the learning curve of a ridge readout from two things: the eigenvalues of the
+kernel, and how the target is spread over its eigenvectors \citep{canatar2021}. The fold has a simple form
+in these terms. A folded code has no variance in the directions that differ between corresponding
+positions: that share of variance is $0.0001$ under \textit{axis} in the $C_2$ arena and $0.384$ under
+\textit{full} (Fig.~\ref{fig:spectrum}a). In the $C_1$ arena the same \textit{axis} signal leaves $0.203$
+of the variance in those directions, so the signal alone does not remove them; the symmetry of the views
+must be present too. A readout can learn a target only through the variance the code has.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_spectrum.pdf}
+\caption{\textbf{The spectrum of the code predicts learning.} (\textbf{a}) Share of the variance of the
+code across positions that differs between positions a half-turn apart, by head-direction signal and
+arena (one dot per network; bar, mean; estimated from two independent halves of the data, Methods).
+(\textbf{b}, \textbf{c}) Learning curves of a ridge readout in the $C_2$ arena, for a goal that is the
+same in both fundamental domains (b) and for a goal placed in one domain only (c): relative error against
+the number of training positions. Dots, measured (mean of $n = 10$ networks); lines, predicted from the
+eigenvalue spectrum of each code with nothing fitted; dotted line, relative error $0.1$. Folded codes
+(\textit{axis}, \textit{const}) cannot learn the goal in (c). (\textbf{d}) The two-room networks during
+training ($n = 8$ per arrangement): repetition score (solid) and the share of variance that differs
+between the rooms (dashed). In rotated rooms most of that variance first shrinks and then grows, while
+room decoding rises throughout (Supplementary Information); translated rooms share a code from the
+start.}
+\label{fig:spectrum}
+\end{figure}
+
+The theory predicts the measured learning curves with nothing fitted (Fig.~\ref{fig:spectrum}b, c). We
+made $592$ such predictions on trained networks, for a goal that is the same in every domain and a goal
+confined to one domain. In $591$ of them, the predicted curve is closer to the measured one than the
+curves predicted from all of $20$ shuffles of the eigenvalues. The mean absolute $\log_{10}$ error is
+$0.143$, against $1.597$ for the best shuffle, for the goal that is the same in every domain, and $0.059$
+against $0.427$ for the goal confined to one domain (Methods).
+
+Two results follow from the spectrum, and both were measured. First, a fold can speed learning. For a
+goal that is the same in both domains of the $C_2$ arena, a readout of the \textit{axis} code reaches a
+relative error of $0.1$ from $9.7$ training positions, against $19.9$ for the \textit{full} code
+(predicted: $9.8$ and $21.6$; $n = 10$ each; Mann--Whitney $p = 1.1\times10^{-5}$). Folding the
+\textit{full} code by hand, by averaging its states over each orbit, reduces the positions it needs by a
+factor of $1.70$ (range $1.62$--$1.77$); in the $C_4$ arena, averaging over the four positions of an orbit
+gives $2.18$. For kernels that are invariant under a group, theory gives a gain in sample complexity equal
+to the size of the group \citep{bietti2021}; the gains measured here lie below $2$ and $4$. A fold alone
+does not make a code learn fast, however. The \textit{const} code, also folded, needs $29.6$ positions and
+\textit{half} needs $35.8$ (predicted: $29.9$ and $36.6$). What decides the speed is how much of the
+target lies along the leading eigenvectors of the code, and the theory gets the order of all four signals
+right. Second, a fold rules some targets out. For a goal confined to one domain, the readouts of
+\textit{axis} and \textit{const} never reach a relative error of $0.1$, and their error at $16$ training
+positions exceeds $1$ ($1.89$ and $2.03$), whereas the \textit{full} code reaches $0.1$ from $20.7$
+positions and \textit{half} from $43.3$. The part of such a goal that differs between the domains has no
+counterpart in the folded code, and the parts of a target that fall on directions with zero eigenvalue
+act as noise on the rest \citep{canatar2021}.
+
+The networks do not reach their final code in one step. In the rotated rooms, the variance that differs
+between the rooms first shrinks and then grows during training, while room decoding rises at every
+checkpoint (Fig.~\ref{fig:spectrum}d; Supplementary Information). These are trajectories of network
+training, not of an animal's development.
+

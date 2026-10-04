@@ -34,7 +34,7 @@
 \fancyfoot[C]{\sffamily\footnotesize S\thepage}
 
 \title{\sffamily\bfseries\color{sec}Supplementary Information\\[2pt]
-\large\mdseries A learned spatial map separates symmetric places by how the head-direction signal transforms, not by how much it tells}
+\large\mdseries Learned spatial maps fold where the head-direction signal cannot tell symmetric places apart}
 \author{\sffamily Manas Venkata Sai Ravulapalli}
 \date{}
 
@@ -428,6 +428,36 @@ across signals. We make no claim about forward versus reverse replay. Reverse re
 triggered by reward \citep{fosterwilson2006, dibabuzsaki2007} and this network has no reward signal, so
 the account predicts that its sweeps should not show that reward-linked form; testing this needs a
 directional statistic that we have not built.
+
+\clearpage
+\section{The learned codes and the successor representation}
+\label{si:sr}
+
+Is a predictive network's code a successor representation (SR) \citep{stachenfeld2017}, and if so, of the full
+arena or of the folded one? We computed the SR of the training random walk exactly, on the $1{,}296$
+position-heading states of each arena, for discounts $\gamma = 0.5$, $0.8$, $0.9$ and $0.95$, and marginalised it
+to the $324$ positions. The folded SR is its average over each orbit; a sham-folded SR averages over a translation
+by half the arena instead. As a control for smoothness alone we used Gaussian kernels on the arena metric and on
+the folded metric (widths $1$ to $4$ cells). Each network's code was summarised by the linear kernel of its mean
+states at each position, and compared with each candidate by linear centred kernel alignment (CKA)
+(\texttt{analysis/sr\_alignment.py}; \texttt{sr\_alignment.csv}). On synthetic codes built from each candidate
+kernel, the method assigned every code to its own family. The predictions were written before any network was
+scored.
+
+Folded networks match the folded SR. Under \textit{axis} and \textit{const} in the $C_2$ arena, CKA with the
+folded SR exceeds CKA with the full SR at every discount in every network ($10/10$ each), and exceeds CKA with
+the sham-folded SR in every network ($10/10$ each); under \textit{const} in the $C_4$ arena the four-fold SR wins
+in $8/8$. Under \textit{full} the full SR wins in every network ($10/10$ in $C_2$, $8/8$ in $C_4$).
+
+Two declared predictions failed. Networks given \textit{half} were predicted to match the full SR; instead
+their similarity structure is as close to the folded SR as to the full one (mean CKA $0.477$ against $0.475$ in
+$C_2$; the folded SR wins at every discount in $7/10$, and the four-fold SR wins in $8/8$ in $C_4$), although these
+networks separate corresponding positions (disambiguation accuracy $0.952$). And the SR was predicted to match
+better than a plain smooth kernel; instead the best Gaussian kernel matches better than the best SR in every one
+of the $72$ networks. Two conclusions follow. In these networks the SR adds nothing beyond a smooth spatial
+kernel. And global similarity measures such as CKA cannot tell whether a map is folded: a code that separates
+corresponding positions can still have a similarity structure close to a folded one. The decoder can tell; the
+similarity structure cannot.
 
 \clearpage
 \section{Other architectures: the fold is general, separating corresponding positions is not}

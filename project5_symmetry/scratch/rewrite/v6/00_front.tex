@@ -8,8 +8,8 @@
 \usepackage{xurl}
 \setlength{\emergencystretch}{2em}
 
-\title{Whether a learned spatial map tells symmetric places apart depends on whether the head-direction
-signal differs between them, not on how much it carries}
+\title{Sequential predictive learning folds spatial maps where the head-direction signal cannot tell
+symmetric places apart}
 
 \author[1]{Manas Venkata Sai Ravulapalli}
 \affil[1]{Ashoka University, Sonipat, India}
@@ -24,8 +24,8 @@ Place cells fire at the same spot in each of several identical rooms when the ro
 and much less so when one room is rotated relative to the other. Lesions of the head-direction system
 bring the repetition back in rotated rooms. A head-direction signal could keep rotated rooms apart for
 two reasons: it tells the animal which way it faces, and it reads differently at the same spot in two
-rotated rooms. A lesion removes both. We separated them in recurrent networks trained only to predict
-their next view. We gave the networks one of two signals that each carry one bit about heading, with
+rotated rooms. A lesion removes both. We separated them in sequential predictive learning, a model in which recurrent
+networks trained only to predict their next views develop place cells and replay. We gave the networks one of two signals that each carry one bit about heading, with
 identical statistics. One reads the same after a half-turn; the other flips. Networks given the first
 could not tell a position from the position a half-turn away (decoding accuracy $0.501$; chance
 $0.5$). Networks given the second could ($0.952$). The networks gave one state to the positions whose
@@ -98,7 +98,12 @@ head-direction cells whose tuning follows the symmetry of a layout coexist in co
 tuning does not \citep{jacob2017, zhang2022, lachance2024}. In a network, each factor can be set on its
 own.
 
-We trained recurrent networks to predict their upcoming views and nothing else \citep{levenstein2024}.
+We build on the sequential predictive learning account of hippocampal representation and replay
+\citep{levenstein2024}. In that account, recurrent networks trained to predict their upcoming views develop
+place cells, and they form a map of space only when they receive speed and head direction: in the authors'
+words, ``only sequential networks trained with speed and head direction (HD) formed a cognitive map.'' In that
+model the head-direction input is needed for the map; we ask what it decides about the map. We
+trained such networks to predict their upcoming views and nothing else.
 The agent walks on a grid, faces one of four headings, and sees a small patch of the grid in front of it.
 The arenas carry landmark layouts with no symmetry ($C_1$), a half-turn symmetry ($C_2$) or a
 quarter-turn symmetry ($C_4$), and we also built mazes of identical rooms modelled on the rodent
@@ -115,15 +120,14 @@ compartments that a half-turn relates. No animal can be given this pair of signa
 held fixed. We also changed the training objective and the type of network, and we silenced the
 head-direction signal of trained networks to model a lesion.
 
-The answer is how the signal changes, not how much it tells. In the arena with a half-turn symmetry,
+What decides is whether the symmetry leaves the signal unchanged, not how many bits it carries. In the arena with a half-turn symmetry,
 networks given \textit{half} tell a position from its corresponding position almost as well as networks
 given \textit{full}, and networks given \textit{axis} cannot tell the two apart at all
 (Section~\ref{sec:matched}). In the arena with no symmetry the two one-bit signals perform alike. Each
 signal folds the map along exactly the symmetries that leave it unchanged (Section~\ref{sec:ceiling}),
-and the folded code is still an accurate map of the folded arena (Section~\ref{sec:quotient}). Recurrent
-networks trained to predict come close to separating everything their inputs allow. Other learners do
-not: a transformer that sees a fixed window of the past separates no corresponding positions, although
-it predicts the views better than the other recurrent networks we trained (Section~\ref{sec:reach}).
+and the folded code is still an accurate map of the folded arena (Section~\ref{sec:quotient}). Recurrent networks trained to predict separate about as much as their current input allows. Other
+learners need not: a transformer that sees a fixed window of the past separates no corresponding positions,
+although it predicts the views better than the GRU and LSTM we trained (Section~\ref{sec:reach}).
 
 The fold then decides what a downstream area can learn from the map (Section~\ref{sec:learnable}). A
 goal learned at one position is carried in full to the positions folded onto it. A value readout cannot

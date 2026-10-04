@@ -1,9 +1,9 @@
 \subsection{Silencing the head-direction signal folds the map only where a symmetry exists}
 \label{sec:lesion}
 
-A lesion of the head-direction system removes two things at once: the information the signal carries,
-and its dependence on orientation. The theorem predicts different consequences for the two. Losing the
-information should degrade the map in every arena. Losing the dependence on orientation should fold the
+A lesion of the head-direction system removes two things at once: the bits of heading the signal carries,
+and the difference it makes between corresponding positions. The theorem predicts different consequences
+for the two. Losing the bits should degrade the map in every arena. Losing the difference should fold the
 map only where the arena has a symmetry. In the model the two can be measured separately.
 
 We silenced the head-direction signal of networks trained with it intact, by setting it to zero on a
@@ -31,16 +31,17 @@ that rats show. With the signal silenced on every step (replicate networks, $n =
 fields repeat across the rotated rooms (repetition $0.958$ against $-0.137$ intact) and the room can no
 longer be decoded on held-out paths ($0.502$ against $0.996$), while a value readout still discriminates positions
 within a room (AUC $0.943$; Methods). Under translation the same silencing
-changes little (repetition $0.982$ against $0.997$). Partial silencing gives a weaker version of the same
+changes little (repetition $0.982$ against $0.997$). Partial silencing, in a third set of networks, gives a weaker version of the same
 pattern: with the signal silenced on up to $0.6$ of steps, repetition under translation stays at
-$0.996$ and under rotation rises from $-0.198$ to $-0.025$ ($n = 8$ each; Fig.~\ref{fig:lesion}c). The
-Discussion compares this pattern with the lesion experiments in rats.
+$0.996$ and under rotation rises from $-0.198$ to $-0.025$ ($n = 8$ each; Fig.~\ref{fig:lesion}c). The intact rotated-room repetition differs between the three network sets ($-0.080$, $-0.137$ and
+$-0.198$); every comparison above is made within one set. The Discussion compares this pattern with the
+lesion experiments in rats.
 
 \begin{figure}[tp]
 \centering
 \includegraphics[width=0.86\textwidth]{figures/fig_lesion.pdf}
 \caption{\textbf{Silencing the head-direction signal separates the loss of heading information from the
-loss of its dependence on orientation.} Networks trained with an intact signal, which is then silenced
+folding of corresponding positions.} Networks trained with an intact signal, which is then silenced
 at test time on a fraction of steps (set to zero, not randomised). $n = 6$ networks for $C_1$ and $C_2$,
 $n = 4$ for $C_4$; shading, $95\%$ bootstrap interval over networks. (\textbf{a}) Disambiguation
 accuracy (orbit-held-out decoder) falls to chance in $C_2$ and $C_4$ and holds at $0.862$ in $C_1$,

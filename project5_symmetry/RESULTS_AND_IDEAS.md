@@ -366,3 +366,11 @@ full prefers the full SR (10/10, 8/8). FAILED: half prefers the full SR (0/10 in
 similarity structure is as close to folded as to full, CKA 0.477 vs 0.475). FAILED: SR beats a smooth Gaussian
 kernel (0/76). Consequence: demote the SR remark; global similarity (CKA, RSA) is not a test for the fold.
 Design for view size x arena size: scratch/rewrite/DESIGN_view_arena_SR.md (awaiting user approval).
+
+### PARKED 2026-10-04 (user: "leave these ablations for now")
+- View size x arena size sweep: design and current-input limits ready (scratch/rewrite/DESIGN_view_arena_SR.md,
+  Report/data/view_arena_bounds.csv). Only F = 3 moves the limit (C1 axis 0.905 at N = 18, 0.875 at N = 24);
+  revised grid 60 networks, about 3-4 GPU-h. Not run.
+- Hidden-size ablation (100, 250, 1000; C2 axis and half): never run; listed as a limitation.
+- Training-length check (when disambiguation accuracy plateaus, from saved checkpoints, CPU only): not run;
+  could cut training 4x if accuracy settles by about 20k steps.

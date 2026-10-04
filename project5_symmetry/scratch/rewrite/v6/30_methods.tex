@@ -163,6 +163,24 @@ than of the absolute position. The network keeps this relative frame for a windo
 starts, and the frame attenuates toward the steady-state floor rather than vanishing at the first step
 or never appearing at all.
 
+\paragraph{Geometry of the code.} For each network we averaged the population state at every arena cell
+and computed geodesic distances between those states on a nearest-neighbour graph. We asked which metric
+these distances reproduce better: the arena's own metric $d_X$, or the folded metric
+$d_{X/G}(x,y) = \min_{g \in G} \lVert x - g\!\cdot\!y \rVert$. Fit is Kruskal stress-1 at the best scale. In
+the $C_2$ arena, the \textit{axis} code fits the folded metric at stress $0.190$ and the arena metric at
+$0.468$; the \textit{full} code fits the arena at $0.097$ and the folded metric at $0.485$. Because the folded
+metric is never larger than the arena metric, a code whose distances stop growing at long range would favour
+it for a reason unrelated to symmetry; a sham group of the same order, a translation by half the arena, which
+shortens distances as the half-turn does, controls for this. The \textit{axis} code prefers the true symmetry
+over the sham by $0.343$, and the codes that separate corresponding positions prefer neither. Assigning each
+network to whichever of $d_X$, $d_{X/C_2}$ and $d_{X/C_4}$ fits best, $103$ of $112$ networks are assigned by
+their signal alone; eight of the nine exceptions are the \textit{axis} networks in the $C_4$ arena, fitted
+better by $X/C_4$ although the decoder places them just under the half-turn ceiling ($0.472$). A larger group
+always compresses a code more, so the stress comparison is biased toward it in this nested case; no claim rests
+on the geometry where it and the decoder disagree. In a nonlinear Isomap embedding, a position and its
+corresponding position lie at $0.17$--$0.18$ of the distance between a random pair under \textit{axis}, against
+$0.85$--$0.89$ under \textit{full} (Supplementary Information).
+
 \paragraph{Single units.} A unit's rate map is its mean activation at each arena cell. A field is a contiguous region above $50\%$ of the unit's peak rate covering at least $3$ cells; a unit is a place cell if its Skaggs spatial information is at least $0.3$ bits per unit of activation and it has at least one field (\texttt{analysis/cell\_properties.py}). Directional tuning is summarised by the strength of one-peaked ($m_1$) and two-peaked ($m_2$) modulation of the tuning curve over the four headings, the amplitudes of its first and second circular harmonics relative to its mean (\texttt{analysis/compass\_symmetry.py}).
 
 \paragraph{Isotypic spectrum.} Each unit's rate map is decomposed into the four characters of
@@ -254,7 +272,7 @@ cutting through the rotated room's wall ring ($57$ cells; $58$ non-room cells in
 $28$ for translation). A longer, more distinctive corridor is a channel by which recurrent memory
 of the just-completed transit, not the head-direction signal, could carry room identity into the following
 room-interior states, which would confound the translation/rotation contrast with corridor length
-rather than isolating how the head-direction signal transforms. We tested this directly on the trained networks
+rather than isolating the effect of the head-direction signal. We tested this directly on the trained networks
 by conditioning room decoding on the number of steps since the animal last crossed into its current
 room. The two arrangements show opposite temporal signatures. Under translation, decoding is
 above chance immediately on entry ($0.56$ within the first two steps) and decays to the

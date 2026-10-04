@@ -729,3 +729,17 @@ Open after this entry: fold in the two cold reads and the number audit; bioRxiv 
   strings), all figures regenerated. Main 42 pp, SI 27 pp, bioRxiv 38 pp, 0 undefined. Placement and citation fixes
   unchanged (the user confirmed both). The three independent reviews of v5 (two cold reads, number audit) did not run:
   the agents stopped on the session limit and wrote no report. They remain open and need the user's go-ahead.
+- 2026-10-04 afternoon, v6 (commit 3bb6b98e, local). User rules: plain language, story plus intuition, fun to read,
+  avoid coined terms (define once and reuse), good practice. Cold read v6 (coldread_v6_story_terms.md) checked
+  against code and data before acting. Changes: Results reordered to follow the title; 'partner' + synonyms ->
+  'corresponding position' (defined once, two-room example); signal 'parity' -> 'half' (user choice; the old name
+  suggested even/odd heading, which is axis); half-turn symbol rho^2; two decoders named (path-held-out,
+  orbit-held-out) and labelled at every value; formal theorem and state abstraction moved to Methods.
+  Corrections found by recomputation: mixed selectivity DOES separate axis and half (C2 gap 0.039, p=1.1e-5) but
+  mostly without symmetry (C1 gap 0.026; symmetric part 0.013); t=70.2 was a Student t on pooled arenas -> exact
+  Mann-Whitney U=60, p=2.5e-4; 'four const networks of the original sweep' -> n=4 first C4 sweep
+  (phase_s4_c4.csv); '0.457 +- 0.004' is an s.d.; '480 units, median two fields' -> 474-485 units, 1.7-1.8
+  fields; model city-block orthogonal half now reported (r=0.02 vs 0.62, Wilcoxon p=0.0078, n=8); table rows 4
+  reproduced, 3 partly, 6 departures; two claims of prior declaration removed (no dated record predates the data).
+  fig1_setup cannot be regenerated (rate_maps.npz missing locally and on cpu-angad): label patched with
+  analysis/patch_fig1_setup_label.py. Second cold read (coldread_v6b.md) running.

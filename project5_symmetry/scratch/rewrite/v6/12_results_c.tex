@@ -2,20 +2,22 @@
 \label{sec:quotient}
 
 Chance-level decoding is a negative result, and a code that had simply broken down would produce it too.
-The theorem predicts something more specific: the code should remain an accurate map, of a smaller
-space. A half-turn divides the arena into two \emph{fundamental domains}, regions that the symmetry maps
-onto each other (Fig.~\ref{fig:overview}b). A folded code should say where the agent is within a domain
-and nothing about which domain it is in. The space it then maps is the folded arena $X/G$, the set of
-positions $X$ with each orbit merged into one point, which mathematicians call the quotient of $X$ by
-$G$.
+The theorem predicts something more specific. A half-turn divides the arena into two \emph{fundamental
+domains}, regions that the symmetry maps onto each other (Fig.~\ref{fig:overview}b). A folded code should
+say where the agent is within a domain and nothing about which domain it is in. It should be a map of the
+folded arena $X/G$: the arena with each orbit merged into one point, which mathematicians call the quotient
+of $X$ by $G$.
 
-The folded networks do keep position within a domain. Two linear decoders measure this, one for position
-in the whole arena ($R^2_{\text{raw}}$) and one for position within a domain ($R^2_{\text{domain}}$). For
-$104$ of the $112$ networks of the main sweep, the better of the two is at least $0.81$
-(Fig.~\ref{fig:manifold}). The eight exceptions are \textit{const} in the $C_4$ arena, which fails both
-half-turn readouts ($R^2_{\text{raw}} = -0.069$, $R^2_{\text{domain}} = -0.589$) because it is folded
-by the whole $C_4$ group (Section~\ref{sec:ceiling}). Across networks and signals, position within a
-domain and disambiguation accuracy vary independently (Supplementary Information, Fig.~S11).
+That is what the networks show. Position within a domain is decoded well from the folded codes: for $104$
+of the $112$ networks of the main sweep, a linear decoder of position in the arena or within a domain
+reaches $R^2 \ge 0.81$ (Fig.~\ref{fig:manifold}). The eight exceptions are \textit{const} in the $C_4$
+arena, folded by the whole $C_4$ group, which a half-turn decoder cannot read (Section~\ref{sec:ceiling}).
+And corresponding positions become one point. The cosine between the population state at a position and at
+its corresponding position is $0.990$ under \textit{axis} in the $C_2$ arena, against $0.741$ under
+\textit{half} (Mann--Whitney $U = 100$, $p = 1.1\times10^{-5}$; Fig.~\ref{fig:isometry}c). The geometry of
+the whole code says the same: its distances fit the folded metric better than the arena's own metric under
+\textit{axis}, and the reverse under \textit{full}. A sham group that shortens distances as the half-turn
+does, but is not a symmetry of the arena, does not fit (Fig.~\ref{fig:isometry}a, b; Methods).
 
 \begin{figure}[tp]
 \centering
@@ -35,26 +37,6 @@ which is what the claim is about.}
 \label{fig:manifold}
 \end{figure}
 
-A direct test compares distances. For each network we averaged the population state at every arena cell
-and computed the distances between those states along the network's own state manifold (geodesic
-distances on a nearest-neighbour graph; Methods). We then asked which metric these distances reproduce
-better: the arena's own metric $d_X$, or the folded metric $d_{X/G}(x,y) = \min_{g \in G} \lVert x -
-g\!\cdot\!y \rVert$, in which a position and its corresponding position are at distance zero. Fit is
-Kruskal stress at the best scale, since the units of neural distance are arbitrary.
-
-In the $C_2$ arena, the \textit{axis} code fits the folded metric at stress $0.190$ and the arena metric
-at $0.468$. The \textit{full} code shows the reverse: $0.097$ for the arena and $0.485$ for the folded
-metric (Fig.~\ref{fig:isometry}a). One artefact had to be ruled out. The folded metric is never larger
-than the arena metric, so any group shortens long distances, and a code whose neural distances merely
-stop growing at long range would fit a folded metric better for a reason unrelated to symmetry. We
-therefore built a sham group of the same size, a translation by half the arena, which shortens distances
-as the half-turn does but is a symmetry of no arena here. The \textit{axis} code prefers the true
-symmetry over the sham by $0.343$ (Fig.~\ref{fig:isometry}b), and the codes that separate corresponding
-positions prefer neither (Fig.~\ref{fig:isometry}b). The same conclusion holds without any metric. The
-cosine between the population state at a position and at its corresponding position is $0.990$ under
-\textit{axis} and $0.741$ under \textit{half} in the $C_2$ arena (Mann--Whitney $U = 100$,
-$p = 1.1\times10^{-5}$; Fig.~\ref{fig:isometry}c).
-
 \begin{figure}[tp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_isometry.pdf}
@@ -72,46 +54,50 @@ under \textit{half}, which carries the same one bit, it is $0.741$.}
 \label{fig:isometry}
 \end{figure}
 
-Across all networks, the head-direction signal decides which space the code maps, with one exception.
-Taking for each network whichever of $d_X$, $d_{X/C_2}$ and $d_{X/C_4}$ fits its geometry best, $103$ of
-$112$ networks are assigned by their signal alone: \textit{full} and \textit{half} map $X$,
-\textit{axis} maps $X/C_2$, and \textit{const} maps $X/C_4$. Eight of the nine exceptions are one
-condition: every \textit{axis} network in the $C_4$ arena is fitted better by $X/C_4$ than by the
-$X/C_2$ that its signal predicts, although the decoder places these networks just under the half-turn
-ceiling ($0.472$, Table~\ref{tab:c4}). We trust the decoder here. Because a larger group always
-compresses a code more, the stress comparison is biased toward the larger group in exactly this nested
-case. No claim in this paper rests on the geometry where it and the decoder disagree.
-
-\subsection{What it takes to reach the limit: prediction and recurrence}
+\subsection{What it takes to reach the limit: prediction, and a recurrent learner}
 \label{sec:reach}
 
-The theorem says which positions no network can separate. How close do trained networks come to
-separating the rest? An upper bound can be computed from the arenas alone. Call two states $(x,h)$ and
-$(x',h')$ \emph{input-equivalent} if they produce the same $7\times7$ view and the same head-direction
-signal. No decoder can separate input-equivalent states, so disambiguation accuracy is at most
+The theorem says which positions no network can separate. Does a network separate the rest? Not
+necessarily, and the clearest example is a learner that predicts better than ours. We trained a GRU, an
+LSTM and a causal transformer that sees a fixed window of the last $64$ steps, all to predict the next view
+in the $C_2$ arena (Supplementary Information). The transformer separates nothing, even under
+\textit{full} ($0.492$), although its validation loss is lower than that of the GRU and the LSTM, which had
+not fully converged. Predicting the next view therefore does not require knowing which of two corresponding
+positions the agent is at, and the transformer solves the task without it. The recurrent networks do
+separate them: the GRU and the LSTM reach $0.957$ and $0.966$ under \textit{full} and, less well than the
+main networks, $0.869$ and $0.905$ under \textit{half} (against $0.952$). All three learners fold
+corresponding positions together under \textit{axis} and \textit{const}, as the theorem requires. Training
+the GRU with the five-step rollout of the main networks raised its accuracy under \textit{half} to $0.908$, a
+gain of $0.038$ that is not reliable across the five seeds (paired Wilcoxon $p = 0.19$).
+
+How close do the main networks come? A limit can be computed from the arenas alone, for a decoder that sees
+only the current input. Call two states $(x,h)$ and $(x',h')$ \emph{input-equivalent} if they produce the same
+$7\times7$ view and the same head-direction signal. No decoder of the current input can separate
+input-equivalent states, so its accuracy is at most
 \begin{equation}
 \mathrm{acc}_{\max} \;=\; \tfrac12 + \tfrac12 \, \Pr_{(x,h)}\!\big[\,(x,h) \not\sim (\rho^2x,\, h+2)\,\big],
 \label{eq:bound}
 \end{equation}
-one half plus half the fraction of pairs of corresponding positions that the inputs distinguish. We
-computed the right-hand side by enumerating all $324\times4$ position-heading pairs of each arena and
-comparing their views, with no training. The trained networks come close to it: the mean absolute
-difference across the twelve combinations of arena and signal is $0.024$, and no combination falls more
-than $0.083$ below the bound (Table~\ref{tab:bound}). The bound also explains a value that might look
-like a shortfall. In the $C_1$ arena \textit{axis} reaches $0.964$ and not $1.000$, because $6.6\%$ of
-states there happen to produce the same inputs as the position a half-turn away, which puts the bound at
-$0.967$.
+one half plus half the fraction of pairs of corresponding positions that the current input distinguishes.
+We computed it by enumerating all $324\times4$ position-heading pairs of each arena, with no training. A
+recurrent network also has memory, so in an arena without symmetry it could in principle exceed this limit;
+in the symmetric arenas the theorem makes the limit exact for any network. The trained networks reach the
+current-input limit and do not exceed it beyond the decoder's scatter around chance: the mean absolute difference across the twelve combinations of
+arena and signal is $0.024$, and no combination falls more than $0.083$ below it (Table~\ref{tab:bound}).
+In the $C_1$ arena, for example, \textit{axis} reaches $0.964$ and not $1.000$, because $6.6\%$ of states
+there happen to produce the same inputs as the position a half-turn away, which puts the limit at $0.967$.
+Whether memory could carry a network beyond the current-input limit is not tested here.
 
 \begin{table}[t]
 \centering
-\caption{The bound of Eq.~\ref{eq:bound}, computed from the arenas with no free parameters, against the
+\caption{The current-input limit of Eq.~\ref{eq:bound}, computed from the arenas with no free parameters, against the
 trained networks (path-held-out decoder; values of Table~\ref{tab:phase}). The mean absolute difference
 across the twelve cells is $0.024$. The predicted values cluster at $1.0$ and at chance, so we report the
-bound as a bound and not as a correlation across cells.}
+limit as a limit and not as a correlation across cells.}
 \label{tab:bound}
 \begin{tabular}{llccc}
 \toprule
-arena & signal & fraction distinguished & bound & measured \\
+arena & signal & fraction distinguished & limit & measured \\
 \midrule
 $C_1$ & \textit{full} / \textit{half} & 1.000 & 1.000 & 0.967 / 0.963 \\
 $C_1$ & \textit{axis} / \textit{const}  & 0.934 & 0.967 & 0.964 / 0.960 \\
@@ -123,20 +109,21 @@ $C_4$ & \textit{axis} / \textit{const}  & 0.000 & 0.500 & 0.505 / 0.506 \\
 \end{tabular}
 \end{table}
 
-Reaching the bound is not automatic, because a network is free to ignore information that its loss does
-not reward. To test whether the objective decides this, we kept the network, the head-direction signal
-and the training data, and changed only the prediction horizon $k$, the number of future views the
-network predicts at each step. At $k=0$ the target is the current view, so the network is an autoencoder.
-At $k\ge1$ it must predict views it has not yet seen (Table~\ref{tab:horizon},
-Fig.~\ref{fig:function}a). At $k=0$ the inputs under \textit{full} still distinguish $1228$ of the $1296$
-position-heading pairs, yet the four signals give the same accuracy, about $0.54$ (spread $0.005$ across
-signals, against $0.427$ at $k=5$). That value is the floor of this decoder, which reads $0.550$ to
-$0.584$ on codes that cannot separate corresponding positions at all. With one step of prediction,
-\textit{full} and \textit{half} separate corresponding positions and \textit{axis} and \textit{const}
-do not, and longer horizons add little. \citet{levenstein2024} also varied the horizon, in networks that
-predict masked observations, and found an attractor map only when at least two steps were predicted with
-speed and head-direction inputs. Our readout is different: it asks whether the network uses the
-head-direction signal to separate corresponding positions, not whether a map forms.
+Prediction is what makes the recurrent networks use the head-direction signal. We kept the network, the
+signal and the training data, and changed only the prediction horizon $k$, the number of future views the
+network predicts at each step. At $k=0$ the target is the current view, so the network is an autoencoder
+(Table~\ref{tab:horizon}, Fig.~\ref{fig:function}a). Its four signals give the same accuracy, about $0.54$,
+which is the floor of this decoder: it reads $0.550$ to $0.584$ on codes that cannot separate corresponding
+positions at all. With one step of prediction, \textit{full} and \textit{half} separate corresponding
+positions and \textit{axis} and \textit{const} do not, and longer horizons add little. The autoencoder is
+not limited by its inputs: under \textit{full} they distinguish $1228$ of its $1296$ position-heading
+pairs. It simply has no use for the heading, because reconstructing the current view never requires knowing
+which of two corresponding positions the agent is at. This control needs no memory, so it does not separate
+prediction from other objectives that do. One such objective, reconstructing the view seen $1$ or $3$ steps
+earlier, formed no map at all (Methods), so it cannot decide that question. \citet{levenstein2024} also
+varied the horizon and found an attractor map only when at least two steps were predicted with speed and
+head-direction inputs; our readout asks something different, whether the network uses the head-direction
+signal to separate corresponding positions.
 
 \begin{table}[t]
 \centering
@@ -173,28 +160,7 @@ stays high in both. Dots are individual networks.}
 \label{fig:function}
 \end{figure}
 
-This control has a limit. At $k=0$ the target is part of the input, so the task needs no memory, and
-the result shows only that an objective solvable without memory leaves the head-direction signal unused.
-It does not separate prediction from other objectives that need memory. We tried one, reconstructing the
-view seen $1$ or $3$ steps earlier. It formed no map (spatial representational similarity
-$0.164$--$0.180$ across signals, $n = 6$ each, below untrained networks in the same arena at $0.243$,
-$n = 5$), and all four signals read within $0.006$ of chance, so it cannot decide the question. Among the
-objectives tested, only prediction made the networks use the head-direction signal.
-
-Prediction makes the signal useful, but it does not force every learner to use it. We trained a GRU, an
-LSTM and a causal transformer that sees a fixed window of the last $64$ steps, all to predict the next
-view in the $C_2$ arena (Supplementary Information). All three fold corresponding positions together
-under \textit{axis} and \textit{const}, as the theorem requires. The two recurrent networks separate
-corresponding positions under \textit{full} ($0.957$ and $0.966$) and, less well than the main networks,
-under \textit{half} ($0.869$ and $0.905$, against $0.952$). The transformer separates nothing, even under
-\textit{full} ($0.492$), although its validation loss is lower than that of the GRU and the LSTM, which
-had not fully converged. Next-view prediction can thus be solved without knowing which of two
-corresponding positions the agent is at, and the transformer solves it that way. Training the GRU with
-the five-step rollout of the main networks raised its accuracy under \textit{half} to $0.908$, a gain of
-$0.038$ that is not reliable across the five seeds (paired Wilcoxon $p = 0.19$). How close a network
-comes to the bound therefore depends on the learner, and the recurrent networks studied here come close.
-
 One step of prediction also lets these networks generate trajectories offline, driven by their own
-predicted views \citep{levenstein2024}. Such replay covers much of the arena only under \textit{full},
-and the fold does not reduce it; the Supplementary Information gives the analysis and its limits.
+predicted views \citep{levenstein2024}. Such replay covers much of the arena only under \textit{full}, and
+the fold does not reduce it (Supplementary Information).
 

@@ -4,7 +4,7 @@
 The answer is clear in the rate maps before any decoding. In the $C_2$ arena under \textit{axis}, a unit
 fires at a location and at the location a half-turn away, and in the $C_4$ arena under \textit{const}
 it fires at all four positions of an orbit (Fig.~\ref{fig:setup}b). The decoder makes this exact.
-Disambiguation accuracy follows what the symmetry does to each signal, and not how much the signal tells
+Disambiguation accuracy follows whether the symmetry leaves each signal unchanged, and not how many bits the signal carries
 (Table~\ref{tab:phase}, Fig.~\ref{fig:dissoc}). Under \textit{full} and \textit{half} it is high in every
 arena. Under \textit{axis} and \textit{const} it falls to chance in the arenas whose symmetry leaves those
 signals unchanged.
@@ -28,7 +28,7 @@ $C_4$              & 0.970 & 0.917 & \textbf{0.505} & \textbf{0.506} \\
 \begin{figure}[tp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_dissociation.pdf}
-\caption{\textbf{What the symmetry does to the signal, not how much the signal tells, decides whether
+\caption{\textbf{Whether the symmetry leaves the signal unchanged, not how many bits it carries, decides whether
 corresponding positions are separated.} (\textbf{a}) Disambiguation accuracy for every trained network
 (one dot per network; horizontal bar, group mean), by head-direction signal and arena; chance $0.5$
 (dashed). \textit{full} and \textit{half} stay high in every arena, whereas \textit{axis} and
@@ -86,31 +86,24 @@ and $C_4$.}
 \label{fig:generality}
 \end{figure}
 
-\subsection{Heading information shapes single units; only the transformation folds the map}
+\subsection{How much the signal carries shapes single units, not the fold}
 \label{sec:information}
 
-The amount of heading information is not irrelevant. It shapes the code, but it does something else.
-For each unit we split the variance that position and heading explain into the part that an
-\emph{additive} model explains and the part that only their \emph{conjunction} explains. The second
-part is nonlinear mixed selectivity \citep{rigotti2013}. A network that receives less heading
-information mixes the two variables more. In the $C_2$ arena, mixed selectivity is $0.235$ under
-\textit{full}, $0.292$ under \textit{half}, $0.331$ under \textit{axis} and $0.333$ under
-\textit{const} ($n = 10$ networks each), and the fraction of units that carry it rises from $91\%$ to
-$97\%$. One plausible reason is that a network given less heading information can recover heading only
-from what it sees at each place, which binds the two together; we did not test this.
+If the number of bits does not decide the fold, does it do anything? It does, but in single units. For each
+unit we split the variance that position and heading explain into the part that an \emph{additive} model
+explains and the part that only their \emph{conjunction} explains; the second part is nonlinear mixed
+selectivity \citep{rigotti2013}. The fewer bits a network receives, the more its units mix position with
+heading. In the $C_2$ arena, mixed selectivity is $0.235$ under \textit{full}, $0.292$ under \textit{half},
+$0.331$ under \textit{axis} and $0.333$ under \textit{const} ($n = 10$ networks each), and the fraction of
+units that carry it rises from $91\%$ to $97\%$.
 
-Mixed selectivity also differs between the two one-bit signals: it is higher under \textit{axis} than
-under \textit{half} by $0.039$ in the $C_2$ arena (every \textit{axis} network above every \textit{half}
-network, $p = 1.1\times10^{-5}$). But most of that difference does not need a symmetry. In the $C_1$
-arena, where nothing can fold, the same pair differs by $0.026$ (again $p = 1.1\times10^{-5}$), so the
-part specific to the symmetric arena is $0.013$, about an eighth of the range of mixed selectivity across
-signals ($0.098$). Disambiguation accuracy behaves the opposite way. The two one-bit signals differ by
-$0.001$ in $C_1$ and by $0.451$ in $C_2$ (Table~\ref{tab:phase}), so nearly all of its contrast is
-specific to the symmetric arena. The two readouts therefore answer different questions. Mixed
-selectivity reports how much heading the network was given and which bit; disambiguation accuracy reports
-whether the map is folded. A folded code is more mixed than a code that separates corresponding
-positions, but in these networks that is because a signal that fails to separate them usually also
-carries less information, not because the fold mixes the code.
+The two one-bit signals differ here too: \textit{axis} units are more mixed than \textit{half} units, by
+$0.039$ in the $C_2$ arena (every \textit{axis} network above every \textit{half} network,
+$p = 1.1\times10^{-5}$). But the same pair differs by $0.026$ in the $C_1$ arena, where nothing can fold
+($p = 1.1\times10^{-5}$), so most of the difference comes with the signal and not with the fold.
+Disambiguation accuracy behaves the opposite way: the two signals differ by $0.001$ in $C_1$ and by $0.451$
+in $C_2$ (Table~\ref{tab:phase}). Mixing follows the signal; the decoder follows the fold. For a recording,
+this means that a more mixed code is not by itself evidence that a map is folded.
 
 \subsection{Each signal folds the map along exactly the symmetries that leave it unchanged}
 \label{sec:ceiling}
