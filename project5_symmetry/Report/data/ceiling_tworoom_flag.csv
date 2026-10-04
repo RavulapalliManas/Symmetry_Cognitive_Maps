@@ -1,0 +1,21 @@
+world,signal,category,n_steps,B_mean,frac_ge_099,B_p5,B_p95
+translation,full,no corridor cell seen yet,13464,0.498749752426223,0.0,0.5,0.5
+translation,full,"corridor seen, junction not seen",225850,0.5,0.0,0.5,0.5
+translation,full,"junction seen, no full traversal",61382,1.0,1.0,1.0,1.0
+translation,full,after first full traversal (both doors visited),661,1.0,1.0,1.0,1.0
+translation,full,junction not seen (any),239314,0.4999296600561049,0.0,0.5,0.5
+translation,const,no corridor cell seen yet,13464,0.49783372945137655,0.0,0.5,0.5
+translation,const,"corridor seen, junction not seen",225850,0.5,0.0,0.5,0.5
+translation,const,"junction seen, no full traversal",61382,0.9933042259945912,0.9866084519891825,1.0,1.0
+translation,const,after first full traversal (both doors visited),661,1.0,1.0,1.0,1.0
+translation,const,junction not seen (any),239314,0.4998781238595876,0.0,0.5,0.5
+rotation,full,no corridor cell seen yet,10784,0.9869714391691394,0.9755192878338279,1.0,1.0
+rotation,full,"corridor seen, junction not seen",176705,1.0,1.0,1.0,1.0
+rotation,full,"junction seen, no full traversal",43533,1.0,1.0,1.0,1.0
+rotation,full,after first full traversal (both doors visited),0,nan,nan,nan,nan
+rotation,full,junction not seen (any),187489,0.9992506227031985,0.998591917392487,1.0,1.0
+rotation,const,no corridor cell seen yet,10784,0.5020246043521266,0.0,0.5,0.5
+rotation,const,"corridor seen, junction not seen",176705,0.5,0.0,0.5,0.5
+rotation,const,"junction seen, no full traversal",43533,0.9945788252589989,0.9891576505179979,1.0,1.0
+rotation,const,after first full traversal (both doors visited),0,nan,nan,nan,nan
+rotation,const,junction not seen (any),187489,0.5001164512762526,0.0,0.5,0.5

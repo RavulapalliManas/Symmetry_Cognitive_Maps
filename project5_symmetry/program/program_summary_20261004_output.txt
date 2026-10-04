@@ -1,0 +1,156 @@
+=== 1. Exact ceiling B, open arenas (half-turn label) ===
+              B_mean  CIL_stationary  B_all_t  t_first_B>=0.999
+world signal                                                   
+s1    axis       1.0          0.8807   0.9993              13.0
+      const      1.0          0.8786   0.9993              13.0
+      flip       1.0          0.9427   0.9997               8.0
+      full       1.0          0.9685   0.9999               6.0
+s2    axis       0.5          0.5000   0.5000               NaN
+      const      0.5          0.5000   0.5000               NaN
+      flip       1.0          0.9329   0.9995              10.0
+      full       1.0          0.9680   0.9998               6.0
+s4    axis       0.5          0.5000   0.5000               NaN
+      const      0.5          0.5000   0.5000               NaN
+      flip       1.0          0.7500   0.9959              15.0
+      full       1.0          0.9659   0.9998               7.0
+n_traj per curve: [2000]
+validation, last-t B: {('toy_c2', 'const'): 0.5, ('toy_unique', 'const'): 1.0}
+
+=== 2. Ceiling, two-room maze ===
+      world signal  room_steps  frac_room_steps_ge_099  B_room_mean  frac_traj_ever_traversed  n_room_entries  frac_entries_ge099_by_k5
+translation   full      301357                  0.2059       0.6029                     0.008             879                    0.8354
+translation  const      301357                  0.2032       0.6015                     0.008             879                    0.8281
+   rotation   full      231022                  0.9989       0.9994                     0.000             683                    1.0000
+   rotation  const      231022                  0.1864       0.5933                     0.000             683                    0.7984
+      world                                        category  n_steps  B_mean  frac_ge_099
+translation                       no corridor cell seen yet    13464  0.4987       0.0000
+translation                corridor seen, junction not seen   225850  0.5000       0.0000
+translation                junction seen, no full traversal    61382  1.0000       1.0000
+translation after first full traversal (both doors visited)      661  1.0000       1.0000
+translation                         junction not seen (any)   239314  0.4999       0.0000
+   rotation                       no corridor cell seen yet    10784  0.9870       0.9755
+   rotation                corridor seen, junction not seen   176705  1.0000       1.0000
+   rotation                junction seen, no full traversal    43533  1.0000       1.0000
+   rotation after first full traversal (both doors visited)        0     NaN          NaN
+   rotation                         junction not seen (any)   187489  0.9993       0.9986
+
+=== 3. Predictive worth V (k-step, squared error) ===
+L_ref mean 3.601e-04, n=8, range 3.426e-04-3.794e-04
+conditioning                          policy  rollout
+arrangement subset                k                  
+rotation    post_junction_B>=0.99 1   0.0000   0.0000
+                                  5   0.0000   0.0000
+                                  20  0.0000   0.0000
+                                  50  0.0000   0.0000
+            room_all              1   0.0000   0.0000
+                                  5   0.0000   0.0000
+                                  20  0.0000   0.0000
+                                  50  0.0000   0.0000
+translation post_junction_B>=0.99 1   0.0000   0.0000
+                                  5   0.0128   0.0606
+                                  20  0.0051   0.3245
+                                  50  0.0025   0.9968
+            room_all              1   0.0000   0.0000
+                                  5   0.0025   0.0117
+                                  20  0.0010   0.0624
+                                  50  0.0005   0.1918
+arrangement conditioning                subset  n_steps  frac_steps_nonzero  gap_median  gap_mean
+translation       policy              room_all   300229              0.0151         1.0    7.7865
+translation       policy post_junction_B>=0.99    57774              0.0787         1.0    7.7865
+translation      rollout              room_all   300229              0.0015         1.0    2.3481
+translation      rollout post_junction_B>=0.99    57774              0.0079         1.0    2.3481
+   rotation       policy              room_all   234949              0.0000         NaN       NaN
+   rotation       policy post_junction_B>=0.99   234699              0.0000         NaN       NaN
+   rotation      rollout              room_all   234949              0.0000         NaN       NaN
+   rotation      rollout post_junction_B>=0.99   234699              0.0000         NaN       NaN
+
+=== 4. Gap to the ceiling: linear vs nonlinear decoders (j1_main) ===
+s1 flip: n=10 linear 0.9623 mlp 0.9640 knn 0.9416 B 1.0000 | mlp-lin +0.0018 [-0.0022,+0.0052] (n>0.01: 0) | B-lin 0.0377; reproduce max|lin-ref| 0.0016
+s1 full: n=10 linear 0.9673 mlp 0.9671 knn 0.9577 B 1.0000 | mlp-lin -0.0002 [-0.0024,+0.0016] (n>0.01: 0) | B-lin 0.0327; reproduce max|lin-ref| 0.0012
+s2 flip: n=10 linear 0.9519 mlp 0.9598 knn 0.9209 B 0.9998 | mlp-lin +0.0079 [+0.0032,+0.0120] (n>0.01: 3) | B-lin 0.0479; reproduce max|lin-ref| 0.0012
+s2 full: n=10 linear 0.9662 mlp 0.9667 knn 0.9563 B 1.0000 | mlp-lin +0.0004 [-0.0027,+0.0033] (n>0.01: 0) | B-lin 0.0337; reproduce max|lin-ref| 0.0018
+                                      n_steps  B_mean  acc_linear  err_share_linear
+condition signal tag                                                               
+s1        flip   B<0.99                   4.0  0.8125      0.7750            0.0014
+                 B>=0.99              18062.0  1.0000      0.9635            0.9986
+                 all                  18066.0  1.0000      0.9635            1.0000
+                 ambiguous                0.0     NaN         NaN            0.0000
+                 ambiguous&B<0.99         0.0     NaN         NaN            0.0000
+                 ambiguous&B>=0.99        0.0     NaN         NaN            0.0000
+                 cil_amb               3260.0  0.9998      0.9603            0.1957
+                 cil_amb&B<0.99           4.0  0.8125      0.7750            0.0014
+                 cil_amb&B>=0.99       3256.0  1.0000      0.9605            0.1943
+                 cil_unamb            14806.0  1.0000      0.9642            0.8043
+                 cil_unamb&B<0.99         0.0     NaN         NaN            0.0000
+                 cil_unamb&B>=0.99    14806.0  1.0000      0.9642            0.8043
+                 unambiguous          18066.0  1.0000      0.9635            1.0000
+                 unambiguous&B<0.99       4.0  0.8125      0.7750            0.0014
+                 unambiguous&B>=0.99  18062.0  1.0000      0.9635            0.9986
+          full   B<0.99                   3.0  0.7381      0.5667            0.0024
+                 B>=0.99              18063.0  1.0000      0.9687            0.9976
+                 all                  18066.0  1.0000      0.9687            1.0000
+                 ambiguous                0.0     NaN         NaN            0.0000
+                 ambiguous&B<0.99         0.0     NaN         NaN            0.0000
+                 ambiguous&B>=0.99        0.0     NaN         NaN            0.0000
+                 cil_amb               1123.0  0.9993      0.9037            0.1900
+                 cil_amb&B<0.99           3.0  0.7381      0.5667            0.0024
+                 cil_amb&B>=0.99       1120.0  1.0000      0.9046            0.1877
+                 cil_unamb            16943.0  1.0000      0.9730            0.8100
+                 cil_unamb&B<0.99         0.0     NaN         NaN            0.0000
+                 cil_unamb&B>=0.99    16943.0  1.0000      0.9730            0.8100
+                 unambiguous          18066.0  1.0000      0.9687            1.0000
+                 unambiguous&B<0.99       3.0  0.7381      0.5667            0.0024
+                 unambiguous&B>=0.99  18063.0  1.0000      0.9687            0.9976
+s2        flip   B<0.99                  10.0  0.6318      0.5800            0.0050
+                 B>=0.99              18056.0  1.0000      0.9533            0.9950
+                 all                  18066.0  0.9998      0.9531            1.0000
+                 ambiguous                0.0     NaN         NaN            0.0000
+                 ambiguous&B<0.99         0.0     NaN         NaN            0.0000
+                 ambiguous&B>=0.99        0.0     NaN         NaN            0.0000
+                 cil_amb               3769.0  0.9990      0.9606            0.1756
+                 cil_amb&B<0.99          10.0  0.6318      0.5800            0.0050
+                 cil_amb&B>=0.99       3759.0  1.0000      0.9616            0.1706
+                 cil_unamb            14297.0  1.0000      0.9511            0.8244
+                 cil_unamb&B<0.99         0.0     NaN         NaN            0.0000
+                 cil_unamb&B>=0.99    14297.0  1.0000      0.9511            0.8244
+                 unambiguous          18066.0  0.9998      0.9531            1.0000
+                 unambiguous&B<0.99      10.0  0.6318      0.5800            0.0050
+                 unambiguous&B>=0.99  18056.0  1.0000      0.9533            0.9950
+          full   B<0.99                   3.0  0.7381      0.4667            0.0027
+                 B>=0.99              18063.0  1.0000      0.9674            0.9973
+                 all                  18066.0  1.0000      0.9673            1.0000
+                 ambiguous                0.0     NaN         NaN            0.0000
+                 ambiguous&B<0.99         0.0     NaN         NaN            0.0000
+                 ambiguous&B>=0.99        0.0     NaN         NaN            0.0000
+                 cil_amb               1190.0  0.9993      0.9066            0.1883
+                 cil_amb&B<0.99           3.0  0.7381      0.4667            0.0027
+                 cil_amb&B>=0.99       1187.0  1.0000      0.9077            0.1855
+                 cil_unamb            16876.0  1.0000      0.9716            0.8117
+                 cil_unamb&B<0.99         0.0     NaN         NaN            0.0000
+                 cil_unamb&B>=0.99    16876.0  1.0000      0.9716            0.8117
+                 unambiguous          18066.0  1.0000      0.9673            1.0000
+                 unambiguous&B<0.99       3.0  0.7381      0.4667            0.0027
+                 unambiguous&B>=0.99  18063.0  1.0000      0.9674            0.9973
+
+=== 5. Unfolding subspace, rotation (cell definition) ===
+n = 8
+     dimU_95  pr_code    pr_U  var_share_U  half_split_cos2  cos2_U_map  intact_room_acc  ablate_room_acc  intact_within_r2  ablate_within_r2
+50%      9.0  21.7091  3.9228       0.2702           0.9738      0.0125              1.0           0.5228            0.9949            0.8110
+min      9.0  21.0477  3.8246       0.2498           0.9514      0.0115              1.0           0.4910            0.9946            0.5331
+max      9.0  22.4550  3.9750       0.2786           0.9852      0.0155              1.0           0.5826            0.9956            0.8468
+  intact_room_acc_retrained: median 1.0000 min 1.0000 max 1.0000
+  ablate_room_acc_retrained: median 0.9483 min 0.9246 max 0.9650
+  block_room_acc: median 0.9868 min 0.9763 max 0.9989
+  block_within_r2: median 0.9459 min 0.9040 max 0.9609
+  block_room_acc_retrained: median 0.9986 min 0.9951 max 0.9999
+  swap_flip: median 0.9991 min 0.9557 max 0.9998
+  swap_flip_control: median 0.0051 min 0.0000 max 0.0495
+  swap_flip_random_mean: median 0.0027 min 0.0004 max 0.0071
+  swap_flip_random_max: median 0.0178 min 0.0020 max 0.0340
+  pred_mse_swap: median 0.1116 min 0.1100 max 0.1150
+random subspace, per-network mean over draws: room_acc median 0.9131, within_r2 median 0.2174, swap_flip median 0.0027
+
+=== 6. Translation, evoked U and decay ===
+n = 8 | dimU_evoked_95 median 7.0 | norm at informative 9.18 -> at entry 1.20 (median h 12.49)
+  tau_u1_median median 1.251 vs tau_randU_median median 0.629; tau_u1_median > tau_randU_median in 8/8; Wilcoxon exact p = 0.0078
+  tau_u1_median median 1.251 vs tau_randFull_median median 1.510; tau_u1_median > tau_randFull_median in 1/8; Wilcoxon exact p = 0.0156
