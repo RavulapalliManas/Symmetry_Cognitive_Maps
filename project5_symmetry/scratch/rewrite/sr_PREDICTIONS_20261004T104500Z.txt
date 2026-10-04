@@ -1,0 +1,10 @@
+SR alignment, declared before any network was scored.
+P1  C2 arena, axis and const: CKA(net, SR_G) > CKA(net, SR_X) in every network at every gamma.
+    C2 arena, full and half: CKA(net, SR_X) > CKA(net, SR_G) in every network at every gamma.
+    C4 arena: const prefers SR_C4 over SR_X; full and half prefer SR_X (every network, every gamma).
+P2  Fold specificity: axis and const in C2 prefer SR_G over SR_sham in every network at every gamma.
+P3  SR beyond smoothness (the claim T6Hv asked about): for axis and const in C2, max over gamma of
+    CKA(net, SR_G) exceeds max over sigma of CKA(net, GAUSS_G) in at least 8 of 10 networks; for full and
+    half, max CKA(net, SR_X) exceeds max CKA(net, GAUSS_X) in at least 8 of 10.
+    Prior: P1 and P2 likely (they restate the fold); P3 uncertain, about 0.4. If P3 fails, the SR adds
+    nothing beyond a smooth spatial kernel here, and the paper demotes the SR remark to a closing note.

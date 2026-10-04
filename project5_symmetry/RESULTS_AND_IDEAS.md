@@ -358,3 +358,11 @@ C4R. Four-room maze replicate with held-out-path room decoding (replication).
 6. Diagnostics: room_decoding_block / room_dwell_control extended to four rooms; ground truth: the memoryless
    code must read 0.25 +- 0.02.
 7. Interpretation: replaces the four-room hedge sentence in Results; this paper.
+
+### 2026-10-04 SR alignment (reviewer T6Hv W4), analysis/sr_alignment.py, Report/data/sr_alignment.csv
+Declared before scoring (PREDICTIONS_20261004T104500Z). Self-test PASS. Held: folded networks (axis, const)
+prefer the folded SR over the full SR (C2 10/10 each; C4 const 8/8) and over the sham-folded SR (10/10);
+full prefers the full SR (10/10, 8/8). FAILED: half prefers the full SR (0/10 in C2, 0/8 in C4; its
+similarity structure is as close to folded as to full, CKA 0.477 vs 0.475). FAILED: SR beats a smooth Gaussian
+kernel (0/76). Consequence: demote the SR remark; global similarity (CKA, RSA) is not a test for the fold.
+Design for view size x arena size: scratch/rewrite/DESIGN_view_arena_SR.md (awaiting user approval).
