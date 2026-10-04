@@ -169,8 +169,8 @@ the three arenas, the animal result, and the folded arena that the argument pred
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
 \caption{\textbf{Overview.} (\textbf{a}) The model. An agent at position $x_t$ in an arena (here the $C_2$
-arena) sees a $7\times7$ egocentric view $o_t$ (orange square on the floor of the arena, drawn in perspective; the rat marks the agent, its orange
-tip the heading, and the triangle in each view marks the agent's own cell). A recurrent network receives the view and a five-dimensional movement input $a_t$, its speed and
+arena) sees a $7\times7$ egocentric view $o_t$ (shaded square in the arena; the rat marks the agent, its orange tip the heading,
+and the triangle in each view marks the agent's own cell). A recurrent network receives the view and a five-dimensional movement input $a_t$, its speed and
 heading (Methods), and is trained only to predict the next $k$ views. (\textbf{b}) The principle. When the
 arena has a symmetry $G$ that leaves the views and the movement input unchanged, corresponding positions give
 identical inputs, so the network gives them one state and its map is a map of $X/G$. Left: the three arenas,
