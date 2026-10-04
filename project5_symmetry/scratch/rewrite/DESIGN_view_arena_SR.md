@@ -109,3 +109,22 @@ and its rotated copy) for axis and const in C2.
 1. Layout code and the three checks (CPU, hours).
 2. Eq. 1 limits for the whole grid (CPU, minutes). Report to the user.
 3. Write the predictions file. User approval. GPU runs.
+
+## 3. Cheap check, run 2026-10-04 (analysis/view_arena_bounds.py; Report/data/view_arena_bounds.csv)
+
+Layout checks pass for N = 12, 18, 24: the scaled C2 layouts give zero view mismatch between half-turn partners
+at every view size; the scaled C1 layouts have no rotational symmetry; landmark fraction 0.26-0.29 at every size.
+The code reproduces the paper's value at N = 18, F = 7 (C1 axis limit 0.967).
+
+Current-input limit for axis and const in C1 (full and half are always 1; C2 axis and const are always 0.5):
+
+| N \ F | 3 | 5 | 7 | 9 |
+|---|---|---|---|---|
+| 12 | 0.941 | 0.958 | 0.958 | 0.958 |
+| 18 | 0.905 | 0.962 | 0.967 | 0.968 |
+| 24 | 0.875 | 0.949 | 0.969 | 0.971 |
+
+Consequence: the limit moves only at F = 3 (and most at N = 24). Views 5, 7 and 9 give nearly the same limit,
+so they cannot test whether memory beats it. The informative cells are F = 3 against F = 7, at N = 18 and 24.
+Revised grid: {C1, C2} x {axis, half} x F {3, 7} x N {18, 24} x n = 5, minus the existing F = 7, N = 18 cells:
+60 new networks, two ensemble jobs (one per view size), about 3 to 4 GPU-hours.
