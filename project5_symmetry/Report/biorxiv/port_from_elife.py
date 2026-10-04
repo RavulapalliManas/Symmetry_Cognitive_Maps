@@ -35,12 +35,19 @@ preamble = r"""%% catoptions (2014) and xwatermark (2012), both pulled in by the
 \begin{document}
 
 \title{%s}
-\shorttitle{Cognitive maps are symmetry quotients}
+\shorttitle{Predictive maps fold along symmetries}
 
 \author[1,\Letter]{Manas Venkata Sai Ravulapalli}
 \affil[1]{Ashoka University, Sonipat, Haryana, India}
 
 \maketitle
+\makeatletter
+%% The 2020 kernel rollback this class needs breaks hyperref's \ref (it printed the caption text and the
+%% anchor name). Print the number from the label record {number}{page}{title}{anchor}{}, linked to its anchor.
+\def\bx@reffive#1#2#3#4#5{\hyperlink{#4}{#1}}
+\DeclareRobustCommand{\ref}[1]{\@ifundefined{r@#1}{\textbf{??}}%%
+  {\expandafter\expandafter\expandafter\bx@reffive\csname r@#1\endcsname}}
+\makeatother
 
 \begin{abstract}
 %s

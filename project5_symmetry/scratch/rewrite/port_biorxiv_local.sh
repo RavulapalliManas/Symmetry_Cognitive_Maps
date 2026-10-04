@@ -20,4 +20,5 @@ open(p, "w").write(s)
 PY
 # copy every figure the ported main text includes (v5: all figures were regenerated with the new labels)
 for f in $(grep -o "figures/[A-Za-z0-9_]*\.pdf" Report/biorxiv/main.tex | sort -u); do cp "Report/elife/$f" "Report/biorxiv/$f"; done
+cp Report/elife/supplementary.pdf Report/biorxiv/supplementary.pdf   # same supplement for both versions
 echo "ported; now: cd Report/biorxiv && latexmk -pdf main.tex (check the committed build engine first)"

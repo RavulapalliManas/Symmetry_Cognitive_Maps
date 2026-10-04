@@ -21,7 +21,7 @@ was apparent.'' The contrast survived removal of the orientation landmark, and t
 environment.'' In a separate cohort, learning to tell the compartments apart ``was significantly impaired''
 in the parallel arrangement, and the authors conclude that ``place field repetition constrains spatial
 learning.'' Our networks show both halves: they fold translated rooms and separate rotated ones, and a value
-readout never learns to tell translated rooms apart (Section~\ref{sec:learnable}), a more extreme form of
+readout never learns to tell translated rooms apart (Fig.~\ref{fig:learnable}), a more extreme form of
 the rats' slow learning. \citet{fuhs2005} ran rats between two identical boxes within animals: side by side,
 the maps did not separate (between-box correlation $0.71$, the same as within a box); rotated by
 $180^\circ$, they separated completely ($0.06$). In their words, ``linear path integration appears easily
@@ -335,8 +335,8 @@ nothing here speaks to the toroidal manifolds of entorhinal cortex \citep{gardne
 has no spikes, theta or excitatory--inhibitory separation. It is trained once in a fixed arena, so it describes
 the code a predictive objective converges to, not drift across sessions or development. The main results use
 one architecture (hidden size $500$, $k = 5$); other learners reach the limit to different degrees
-(Section~\ref{sec:reach}), and hidden size, view size and arena size are not varied. The head-direction signal
-is supplied; a corrupted and a learned signal bound this (Section~\ref{sec:matched}), but a signal that drifts
+(Results; Supplementary Information), and hidden size, view size and arena size are not varied. The head-direction signal
+is supplied; a corrupted and a learned signal bound this (Fig.~\ref{fig:dissoc}), but a signal that drifts
 and is re-anchored is not modelled. The model's units are only partly omnidirectional (opposite-heading
 rate-map correlation $0.59$ under \textit{full} in $C_1$), unlike open-field place cells
 \citep{mcnaughton1983, markus1995}. The room mazes approximate the theorem: the corridor breaks the symmetry,

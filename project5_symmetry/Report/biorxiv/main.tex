@@ -12,12 +12,19 @@
 \begin{document}
 
 \title{Sequential predictive learning folds spatial maps where the head-direction signal cannot tell symmetric places apart}
-\shorttitle{Cognitive maps are symmetry quotients}
+\shorttitle{Predictive maps fold along symmetries}
 
 \author[1,\Letter]{Manas Venkata Sai Ravulapalli}
 \affil[1]{Ashoka University, Sonipat, Haryana, India}
 
 \maketitle
+\makeatletter
+% The 2020 kernel rollback this class needs breaks hyperref's \ref (it printed the caption text and the
+% anchor name). Print the number from the label record {number}{page}{title}{anchor}{}, linked to its anchor.
+\def\bx@reffive#1#2#3#4#5{\hyperlink{#4}{#1}}
+\DeclareRobustCommand{\ref}[1]{\@ifundefined{r@#1}{\textbf{??}}%
+  {\expandafter\expandafter\expandafter\bx@reffive\csname r@#1\endcsname}}
+\makeatother
 
 \begin{abstract}
 \noindent
@@ -132,24 +139,25 @@ head-direction signal of trained networks to model a lesion.
 What decides is whether the symmetry leaves the signal unchanged, not how many bits it carries. In the arena with a half-turn symmetry,
 networks given \textit{half} tell a position from its corresponding position almost as well as networks
 given \textit{full}, and networks given \textit{axis} cannot tell the two apart at all
-(Section~\ref{sec:matched}). In the arena with no symmetry the two one-bit signals perform alike. Each
-signal folds the map along exactly the symmetries that leave it unchanged (Section~\ref{sec:ceiling}),
-and the folded code is still an accurate map of the folded arena (Section~\ref{sec:quotient}). Recurrent networks trained to predict separate about as much as their current input allows. Other
+(Fig.~\ref{fig:dissoc}). In the arena with no symmetry the two one-bit signals perform alike. Each
+signal folds the map along exactly the symmetries that leave it unchanged (Fig.~\ref{fig:ceiling}),
+and the folded code is still an accurate map of the folded arena (Fig.~\ref{fig:isometry}). Recurrent networks trained to predict separate about as much as their current input allows. Other
 learners need not: a transformer that sees a fixed window of the past separates no corresponding positions,
-although it predicts the views better than the GRU and LSTM we trained (Section~\ref{sec:reach}).
+although it predicts the views better than the GRU and LSTM we trained (Results; Supplementary
+Information).
 
-The fold then decides what a downstream area can learn from the map (Section~\ref{sec:learnable}). A
+The fold then decides what a downstream area can learn from the map (Fig.~\ref{fig:learnable}). A
 goal learned at one position is carried in full to the positions folded onto it. A value readout cannot
 be taught to tell translated rooms apart, and what it learns in one room slightly lowers its
 discrimination within the other. How fast a readout learns a goal follows from the spectrum of the code
-alone, with nothing fitted (Section~\ref{sec:spectrum}). Silencing the head-direction signal of a trained
+alone, with nothing fitted (Fig.~\ref{fig:spectrum}). Silencing the head-direction signal of a trained
 network folds the map only where the arena has a symmetry, and it reproduces, in direction, the effects
-of head-direction lesions on repetition and on learning (Section~\ref{sec:lesion}).
+of head-direction lesions on repetition and on learning (Fig.~\ref{fig:lesion}).
 
 One consequence concerns how recordings are read. Under a head-direction signal that a rotation leaves
 unchanged, single-cell scores of field symmetry are high even in an arena with no symmetry. Such scores
 therefore cannot by themselves show that a map gives two places one code
-(Section~\ref{sec:fingerprints}).
+(Fig.~\ref{fig:fold}).
 
 Three limits apply throughout. The networks fold translated rooms more completely than rats do: apart
 from a brief memory of the last room entered, they hold no trace of which room they are in. A weak cue
@@ -237,7 +245,7 @@ intact ($R^2=0.96$). (\textbf{b}) A prediction for the directional tuning of rep
 network trained on a city-block maze: the directional index of a field ($i$) against that of another
 field of the same unit in an alley of the same orientation ($j$) is positively correlated ($r = 0.62$;
 $8$ networks, $3{,}985$ units; scatter subsampled for display). Line, least-squares fit. Fields in
-alleys of orthogonal orientation are uncorrelated (Section~\ref{sec:fingerprints}). An exploratory,
+alleys of orthogonal orientation are uncorrelated (Fig.~\ref{fig:fold}). An exploratory,
 non-diagnostic reanalysis of CA1 data is in the Supplementary Information (Fig.~S10).}
 \label{fig:brain}
 \end{figure*}
@@ -526,7 +534,7 @@ of $X$ by $G$.
 That is what the networks show. Position within a domain is decoded well from the folded codes: for $104$
 of the $112$ networks of the main sweep, a linear decoder of position in the arena or within a domain
 reaches $R^2 \ge 0.81$ (Fig.~\ref{fig:manifold}). The eight exceptions are \textit{const} in the $C_4$
-arena, folded by the whole $C_4$ group, which a half-turn decoder cannot read (Section~\ref{sec:ceiling}).
+arena, folded by the whole $C_4$ group, which a half-turn decoder cannot read (Fig.~\ref{fig:ceiling}).
 And corresponding positions become one point. The cosine between the population state at a position and at
 its corresponding position is $0.990$ under \textit{axis} in the $C_2$ arena, against $0.741$ under
 \textit{half} (Mann--Whitney $U = 100$, $p = 1.1\times10^{-5}$; Fig.~\ref{fig:isometry}c). The geometry of
@@ -1004,7 +1012,7 @@ was apparent.'' The contrast survived removal of the orientation landmark, and t
 environment.'' In a separate cohort, learning to tell the compartments apart ``was significantly impaired''
 in the parallel arrangement, and the authors conclude that ``place field repetition constrains spatial
 learning.'' Our networks show both halves: they fold translated rooms and separate rotated ones, and a value
-readout never learns to tell translated rooms apart (Section~\ref{sec:learnable}), a more extreme form of
+readout never learns to tell translated rooms apart (Fig.~\ref{fig:learnable}), a more extreme form of
 the rats' slow learning. \citet{fuhs2005} ran rats between two identical boxes within animals: side by side,
 the maps did not separate (between-box correlation $0.71$, the same as within a box); rotated by
 $180^\circ$, they separated completely ($0.06$). In their words, ``linear path integration appears easily
@@ -1318,8 +1326,8 @@ nothing here speaks to the toroidal manifolds of entorhinal cortex \citep{gardne
 has no spikes, theta or excitatory--inhibitory separation. It is trained once in a fixed arena, so it describes
 the code a predictive objective converges to, not drift across sessions or development. The main results use
 one architecture (hidden size $500$, $k = 5$); other learners reach the limit to different degrees
-(Section~\ref{sec:reach}), and hidden size, view size and arena size are not varied. The head-direction signal
-is supplied; a corrupted and a learned signal bound this (Section~\ref{sec:matched}), but a signal that drifts
+(Results; Supplementary Information), and hidden size, view size and arena size are not varied. The head-direction signal
+is supplied; a corrupted and a learned signal bound this (Fig.~\ref{fig:dissoc}), but a signal that drifts
 and is re-anchored is not modelled. The model's units are only partly omnidirectional (opposite-heading
 rate-map correlation $0.59$ under \textit{full} in $C_1$), unlike open-field place cells
 \citep{mcnaughton1983, markus1995}. The room mazes approximate the theorem: the corridor breaks the symmetry,
