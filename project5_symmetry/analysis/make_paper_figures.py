@@ -967,9 +967,9 @@ def _phase(data, name):
 
 def fig2_dissociation(data: Path, figs: Path):
     """Headline: orbit-phase decoding per network -- invariance, not information, folds the code."""
-    base = _phase(data, 'phase_full_n10')
+    base = _phase(data, 'phase_block_fresh')  # fresh seeds, paths and orbits held out
     if not base:
-        print('  skip fig2_dissociation: missing phase_full_n10'); return
+        print('  skip fig2_dissociation: missing phase_block_fresh'); return
     rng = np.random.default_rng(0)
     fig, ax = plt.subplots(1, 2, figsize=(5.35, 2.6), gridspec_kw={'width_ratios': [1.7, 1]})
     conds = ['s1', 's2', 's4']; x = np.arange(len(HD_ORDER)); w = 0.26
@@ -1135,9 +1135,9 @@ def figS_prospective(data: Path, figs: Path):
 
 def fig_ceiling(data: Path, figs: Path):
     """The C4 four-way ceiling: invariant encodings fall to the group-theoretic 1/|G|."""
-    r4 = _phase(data, 'phase_s4_c4')
+    r4 = _phase(data, 'phase_s4_c4_block')  # fresh seeds, paths and orbits held out
     if not r4:
-        print('  skip fig_ceiling: missing phase_s4_c4'); return
+        print('  skip fig_ceiling: missing phase_s4_c4_block'); return
     rng = np.random.default_rng(0)
     fig, ax = plt.subplots(figsize=(3.5, 2.6))
     x = np.arange(len(HD_ORDER))

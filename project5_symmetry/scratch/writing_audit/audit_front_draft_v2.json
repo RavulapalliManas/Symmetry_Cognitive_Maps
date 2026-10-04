@@ -1,0 +1,261 @@
+{
+ "label": "front_draft_v2",
+ "file": "../rewrite/draft_v2_front.tex",
+ "source_lines": 119,
+ "whole_body": {
+  "block": "WHOLE_BODY",
+  "words": 1335,
+  "sentences": 60,
+  "paragraphs": 9,
+  "sent_mean": 22.2,
+  "sent_median": 22.5,
+  "sent_p90": 37.0,
+  "sent_max": 57,
+  "pct_sent_gt30": 21.7,
+  "pct_sent_gt40": 3.3,
+  "para_mean_words": 148.3,
+  "para_max_words": 209,
+  "pct_para_gt200w": 22.2,
+  "flesch_reading_ease": 45.8,
+  "fk_grade": 12.4,
+  "stat_tokens_per_100w": 0.82,
+  "symbol_tokens_per_100w": 0.9,
+  "cites_per_100w": 1.27,
+  "refs_per_100w": 0.45,
+  "items_per_sent_mean": 23.0,
+  "nominalizations_per_100w": 5.77,
+  "passive_per_100sent": 13.3,
+  "paren_word_share_pct": 2.5,
+  "semicolons_per_sent": 0.12,
+  "colons_per_sent": 0.08,
+  "we_per_100w": 0.67,
+  "fwd_pointers_per_1000w": 3.0,
+  "ai_vocab_hits": 0,
+  "vague_hedge_hits": 2,
+  "connective_starts": {
+   "yet": 1,
+   "but": 1,
+   "and": 1
+  }
+ },
+ "blocks": [
+  {
+   "block": "Abstract",
+   "words": 200,
+   "sentences": 9,
+   "paragraphs": 1,
+   "sent_mean": 22.2,
+   "sent_median": 21,
+   "sent_p90": 30.2,
+   "sent_max": 35,
+   "pct_sent_gt30": 11.1,
+   "pct_sent_gt40": 0.0,
+   "para_mean_words": 200,
+   "para_max_words": 200,
+   "pct_para_gt200w": 0.0,
+   "flesch_reading_ease": 39.2,
+   "fk_grade": 13.3,
+   "stat_tokens_per_100w": 0.0,
+   "symbol_tokens_per_100w": 0.0,
+   "cites_per_100w": 0.0,
+   "refs_per_100w": 0.0,
+   "items_per_sent_mean": 22.2,
+   "nominalizations_per_100w": 6.5,
+   "passive_per_100sent": 0.0,
+   "paren_word_share_pct": 0.5,
+   "semicolons_per_sent": 0.11,
+   "colons_per_sent": 0.0,
+   "we_per_100w": 0.5,
+   "fwd_pointers_per_1000w": 0.0,
+   "ai_vocab_hits": 0,
+   "vague_hedge_hits": 0,
+   "connective_starts": {}
+  },
+  {
+   "block": "Introduction",
+   "words": 1135,
+   "sentences": 51,
+   "paragraphs": 8,
+   "sent_mean": 22.3,
+   "sent_median": 24,
+   "sent_p90": 37.0,
+   "sent_max": 57,
+   "pct_sent_gt30": 23.5,
+   "pct_sent_gt40": 3.9,
+   "para_mean_words": 141.9,
+   "para_max_words": 209,
+   "pct_para_gt200w": 25.0,
+   "flesch_reading_ease": 46.9,
+   "fk_grade": 12.2,
+   "stat_tokens_per_100w": 0.97,
+   "symbol_tokens_per_100w": 1.06,
+   "cites_per_100w": 1.5,
+   "refs_per_100w": 0.53,
+   "items_per_sent_mean": 23.2,
+   "nominalizations_per_100w": 5.64,
+   "passive_per_100sent": 15.7,
+   "paren_word_share_pct": 2.8,
+   "semicolons_per_sent": 0.12,
+   "colons_per_sent": 0.1,
+   "we_per_100w": 0.7,
+   "fwd_pointers_per_1000w": 3.5,
+   "ai_vocab_hits": 0,
+   "vague_hedge_hits": 2,
+   "connective_starts": {
+    "yet": 1,
+    "but": 1,
+    "and": 1
+   }
+  }
+ ],
+ "captions": {
+  "n_captions": 0,
+  "caption_words_mean": null,
+  "caption_words_max": null,
+  "caption_words_total": 0,
+  "caption_sent_mean": null,
+  "caption_sent_p90": null
+ },
+ "formal_blocks": 0,
+ "top_sentences": [
+  {
+   "words": 57,
+   "line": 80,
+   "block": "Introduction",
+   "text": "We say that a map folds when positions related by a symmetry land on the same population state, so that the population traces out a copy of the quotient space (the arena with each set of symmetry-related positions, an orbit, collapsed to a point) rather than o"
+  },
+  {
+   "words": 45,
+   "line": 95,
+   "block": "Introduction",
+   "text": "Second, each map falls close to the chance level of the symmetries its signal leaves unchanged: in the arena, a signal carrying no heading, and so unchanged by every quarter-turn, gives four-way accuracy against , and the signal unchanged only by the half-turn"
+  },
+  {
+   "words": 40,
+   "line": 43,
+   "block": "Introduction",
+   "text": "Distance walked through a connecting corridor could also carry room identity, but in rats linear path integration \"appears easily overridden by visual landmarks\" , and in our networks the corridor's trace fades within about ten steps of entering a room (Method"
+  },
+  {
+   "words": 38,
+   "line": 62,
+   "block": "Introduction",
+   "text": "An ideal predictor needs to distinguish two histories only when they predict different futures; the coarsest such partition of histories defines the causal states of a process , and recurrent networks trained to predict their next observation approximate them "
+  },
+  {
+   "words": 37,
+   "line": 95,
+   "block": "Introduction",
+   "text": "First, the two one-bit signals produce opposite maps in the arena, with orbit-phase accuracy of under the signal the half-turn leaves unchanged and under the other ( networks each; chance ), and indistinguishable maps in the arena ( and ; Table )."
+  },
+  {
+   "words": 37,
+   "line": 80,
+   "block": "Introduction",
+   "text": "Recurrent networks were trained only to predict their upcoming egocentric views , in arenas whose landmark layouts have no symmetry ( ), a half-turn symmetry ( ) or a quarter-turn symmetry ( ), and in mazes of identical compartments modelled on the rodent expe"
+  },
+  {
+   "words": 37,
+   "line": 53,
+   "block": "Introduction",
+   "text": "If what a learned map can tell apart is set by the symmetries of the experience it learns from, the enclosure is not a neutral container but one of the variables that shape the map being measured."
+  },
+  {
+   "words": 35,
+   "line": 13,
+   "block": "Abstract",
+   "text": "Accounts of these results credit directional information without saying which property of it decides which places a map merges, and animal experiments cannot settle this, because a lesion removes everything a signal carries at once."
+  },
+  {
+   "words": 34,
+   "line": 112,
+   "block": "Introduction",
+   "text": "Within these limits, the study isolates one source of symmetry in controlled arenas, as a first step toward asking how the symmetry and geometry of an animal's experience shape the maps it develops (Outlook)."
+  },
+  {
+   "words": 34,
+   "line": 80,
+   "block": "Introduction",
+   "text": "We also changed the objective while holding the network and its inputs fixed, from predicting upcoming views to reconstructing the current one, and silenced the head-direction signal in trained networks to model a lesion."
+  },
+  {
+   "words": 33,
+   "line": 80,
+   "block": "Introduction",
+   "text": "We measure it by orbit-phase decoding: a linear decoder, tested on positions it has never seen, must tell a position from its symmetry image, and a fully folded map leaves it at chance."
+  },
+  {
+   "words": 32,
+   "line": 95,
+   "block": "Introduction",
+   "text": "Single-cell measures of symmetry, such as how well a rate map matches its own rotation, report folding even in the arena, where none is possible, so we read folding from the population."
+  }
+ ],
+ "top_paragraphs": [
+  {
+   "words": 209,
+   "sentences": 8,
+   "line": 80,
+   "block": "Introduction",
+   "head": "We built that separation into a learned map. Recurrent networks were trained only to predi"
+  },
+  {
+   "words": 206,
+   "sentences": 8,
+   "line": 95,
+   "block": "Introduction",
+   "head": "Four results follow. First, the two one-bit signals produce opposite maps in the arena, wi"
+  },
+  {
+   "words": 200,
+   "sentences": 9,
+   "line": 13,
+   "block": "Abstract",
+   "head": "Place cells repeat their fields across identical rooms related by a translation, and far l"
+  },
+  {
+   "words": 157,
+   "sentences": 9,
+   "line": 30,
+   "block": "Introduction",
+   "head": "Place cells repeat. In a maze of four visually identical compartments set side by side, CA"
+  },
+  {
+   "words": 136,
+   "sentences": 8,
+   "line": 43,
+   "block": "Introduction",
+   "head": "The difference has a simple source. Imagine being placed in one of two identical rooms and"
+  },
+  {
+   "words": 119,
+   "sentences": 5,
+   "line": 71,
+   "block": "Introduction",
+   "head": "Theory does not settle what a network that has to learn its map will merge in practice, or"
+  },
+  {
+   "words": 119,
+   "sentences": 5,
+   "line": 53,
+   "block": "Introduction",
+   "head": "This matters beyond compartment mazes, because a map is learned from experience , and the "
+  },
+  {
+   "words": 97,
+   "sentences": 4,
+   "line": 62,
+   "block": "Introduction",
+   "head": "Theory states part of this precisely. An ideal predictor needs to distinguish two historie"
+  },
+  {
+   "words": 92,
+   "sentences": 4,
+   "line": 112,
+   "block": "Introduction",
+   "head": "Two limits frame what follows. The model merges translated rooms more completely than rats"
+  }
+ ],
+ "acronyms": [],
+ "emdash_in_source": 0
+}

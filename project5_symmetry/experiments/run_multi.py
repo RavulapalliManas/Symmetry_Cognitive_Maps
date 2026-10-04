@@ -104,6 +104,10 @@ def build_spec(n_seeds: int, groups: tuple[str, ...], seed0: int = 0) -> list[di
         spec += [{'group': 'weakbreak', 'store': f'weakbreak/{_tname(d)}', 'name': _tname(d),
                   'init': None, 'seed': s, 'tint': t, 'd_prime': d}
                  for d, t in zip(WEAKBREAK_D_PRIME_TARGETS, WEAKBREAK_TINTS) for s in seeds]
+    if 'weakbreak_rot' in groups:   # 2026-10-03: the same SNR sweep in ROTATION (radial) compartments
+        spec += [{'group': 'weakbreak_rot', 'store': f'weakbreak_rot/{_tname(d)}', 'name': _tname(d),
+                  'init': None, 'seed': s, 'tint': t, 'd_prime': d}
+                 for d, t in zip(WEAKBREAK_D_PRIME_TARGETS, WEAKBREAK_TINTS) for s in seeds]
     return spec
 
 
@@ -150,6 +154,12 @@ def ensure_store(store: str, data_root: str, n_traj: int, workers: int) -> Path:
                          n_traj=n_traj, T=T, out_dir=str(d), n_workers=workers, desc=name,
                          env_factory=make_compartment_env,
                          factory_kwargs={'mode': 'translation', 'F': F, 'seed': 0, 'tint': tint})
+    elif kind == 'weakbreak_rot':
+        tint = WEAKBREAK_TINT_BY_NAME[name]
+        generate_dataset(make_compartment_env('rotation', F=F, seed=0, tint=tint),
+                         n_traj=n_traj, T=T, out_dir=str(d), n_workers=workers, desc=name,
+                         env_factory=make_compartment_env,
+                         factory_kwargs={'mode': 'rotation', 'F': F, 'seed': 0, 'tint': tint})
     else:
         generate_dataset(make_compartment_env(name, F=F, seed=0), n_traj=n_traj, T=T,
                          out_dir=str(d), n_workers=workers, desc=name,
@@ -173,7 +183,7 @@ def sample_batches(stores, spec, B):
     # realisation per (trajectory, step), which is not the iid-noise model the Bayes bound
     # (acc_max = Phi(0.5 * d' * sqrt(T))) assumes and risks the network memorising noise
     # patterns rather than the tint. tint itself is baked in (deterministic, not noise).
-    rows = [i for i, e in enumerate(spec) if e['group'] == 'weakbreak']
+    rows = [i for i, e in enumerate(spec) if e['group'] in ('weakbreak', 'weakbreak_rot')]
     if rows:
         idx = torch.tensor(rows, device=obs.device)
         obs[idx] = obs[idx] + WEAKBREAK_SIGMA * torch.randn_like(obs[idx])
@@ -192,9 +202,9 @@ def save_checkpoints(params, spec, out_root, step, meta):
             tau, gain, struct = VARIANTS[e['name']]
             extra |= {'variant': e['name'], 'layout': 'annulus', 'b1': EXPECTED_B1['annulus'],
                       'tau': tau, 'gain': gain, 'struct': struct}
-        elif e['group'] == 'weakbreak':
-            extra |= {'mode': 'translation', 'tint': e.get('tint', 0.0),
-                      'd_prime': e.get('d_prime', 0.0), 'sigma': WEAKBREAK_SIGMA}
+        elif e['group'] in ('weakbreak', 'weakbreak_rot'):
+            extra |= {'mode': 'translation' if e['group'] == 'weakbreak' else 'rotation',
+                      'tint': e.get('tint', 0.0), 'd_prime': e.get('d_prime', 0.0), 'sigma': WEAKBREAK_SIGMA}
         else:
             extra |= {'mode': e['name']}
         torch.save({'step': step, 'model': ens.unstack_state_dict(params, i),

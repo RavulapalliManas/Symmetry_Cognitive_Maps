@@ -1,0 +1,126 @@
+% DRAFT v1 (2026-10-02): title options, abstract, Introduction. Replaces main_best.tex lines 11-137.
+% Not yet merged. Contract: CONTRACT.md. Numbers: front_numbers.csv (recomputed from Report/data).
+% New keys: new_refs.bib. TODO-dev / TODO-lab citations wait for LIT_CHECK_development_stake.md.
+
+% Title options (choose one):
+%   (a) Symmetry of experience decides which places a learned spatial map merges
+%   (b) What a predictive map cannot tell apart: the symmetries of experience decide which places merge
+%   (c) Place-field repetition follows the symmetries a head-direction signal cannot detect
+\title{Symmetry of experience decides which places a learned spatial map merges}
+
+\begin{abstract}
+\noindent
+Place cells repeat their firing fields across identical rooms related by a translation, but far less
+across rooms related by a rotation, and abolishing the head-direction signal increases repetition
+across the rotated rooms. Accounts of these results credit directional information. They leave open
+which property of a signal decides which places a learned map merges, and animal experiments cannot
+settle it, because a lesion removes everything a signal carries at once. We trained recurrent
+networks to predict their upcoming views and gave them two head-direction signals that carry the same
+single bit but differ in how they change under the arena's half-turn symmetry. In a symmetric arena
+the two signals produced opposite maps (accuracy at telling a position from its symmetric image, 0.55
+and 0.96; chance 0.50), and in an asymmetric arena indistinguishable ones. Each map merged the
+positions related by symmetries its signal left unchanged, with decoding close to the chance level
+those symmetries set. Trained to reconstruct its current view instead, the same network merged
+positions under every signal. The model reproduces repetition across translated rooms and the
+direction of the lesion effect, although it merges rooms more completely than rats do. In this
+model, what a learned map can tell apart is set by the symmetries of the experience it learns from.
+\end{abstract}
+
+\section{Introduction}
+
+Place cells repeat. In a maze of four visually identical compartments set side by side, CA1 place
+cells fire at the same relative location in each compartment \citep{spiers2015}. \citet{grieves2016}
+then rearranged the same compartments. Kept parallel, so that a translation relates them, place
+cells often repeated their fields; set at $60^\circ$ to one another on a radial arm, so that a
+rotation relates them, ``significantly less place field repetition was apparent.''
+\citet{fuhs2005} found the same contrast within animals that walked between two identical boxes:
+boxes side by side shared one map, and boxes whose orientations differed by $180^\circ$ remapped
+completely. The head-direction system appears to be what tells the rotated rooms apart. Lesions that
+abolish it left repetition across parallel compartments unchanged and increased it across radial
+ones \citep{harland2017}. Yet lesions of the same system leave place-field number, size, firing rate
+and sparsity unchanged in a cylinder polarised by a single cue card, and produce no repetition
+there \citep{calton2003}. The same loss matters in one environment and not in another.
+
+The difference has a simple source. Imagine being placed in one of two identical rooms and asked
+which one you are in. What you see cannot help, because the rooms look the same from every
+corresponding spot. Your sense of which way you face could help, but only in some arrangements.
+Slide one room beside the other, and your heading inside it is unchanged, so heading reads the same
+in both. Turn one room relative to the other, and heading reads differently between them. A learner
+that receives only views, speed and heading therefore cannot separate translated rooms, and can
+separate rotated ones. An animal that walks from room to room could also carry room identity through
+the corridor by tracking distance travelled, but rats appear to rely on this weakly:
+\citet{fuhs2005} concluded that ``linear path integration appears easily overridden by visual
+landmarks, whereas angular path integration is more sensitive to cue discordance.'' In our
+compartment networks, the trace of the corridor transit fades within about ten steps of entering a
+room (Methods).
+
+This matters beyond compartment mazes, because a map is learned from experience
+\citep{TODO-dev}, and the experience a laboratory provides is unusually regular. Most of what is
+known about hippocampal maps comes from enclosures with simple, often symmetric geometry, which
+experimenters polarise with a cue \citep{TODO-lab}. If what a learned map can tell apart is set by the
+symmetries of the experience it is learned from, then the enclosure is not a neutral container: it
+is one of the variables that shape the map being measured. Symmetry here is a property of the
+agent's whole experience, namely what it sees, how it moves, where it starts, and what its movement
+signals report. The geometry of the arena is one source of it, not the only one.
+
+Theory states part of this precisely. An ideal predictor needs to distinguish two histories only when
+they predict different futures; the coarsest such partition of histories defines the causal states of
+a process \citep{shalizi2001computational}, and recurrent networks trained to predict their next
+observation approximate them \citep{zhang2019causal}. When an environment's dynamics, observations
+and starting distribution are invariant under a group of transformations, an agent's belief about its
+state is invariant as well \citep[][Lemma~1]{nguyen2023equivariant}. For a map, it follows that
+positions related by a symmetry cannot be told apart unless some signal in the agent's experience
+changes under that symmetry (Results, Theorem).
+
+What theory does not settle is what a network that has to learn its map will merge in practice, and
+which property of a signal does the separating. In the predictive network we build on, whether a
+spatial map forms at all depends on the training objective and on the movement signals the network
+receives \citep{levenstein2024}. Accounts of the compartment results credit directional information
+derived from self-motion \citep{grieves2016, harland2017}, and \citet{jeffery2023} relates the
+repetition to the translational symmetry of the layout and the rotational asymmetry of the
+head-direction signal. But a signal can differ in how much it tells about heading and in how it
+changes under a symmetry, and a lesion removes both at once. We found no study, in animals or in
+models, that separates the two.
+
+We built that separation into a learned map. Recurrent networks were trained only to predict their
+upcoming egocentric views \citep{levenstein2024}, in arenas whose landmark layouts have no symmetry
+($C_1$), a half-turn symmetry ($C_2$), or a quarter-turn symmetry ($C_4$), and in mazes of identical
+compartments modelled on the rodent experiments. We control the head-direction signal the network
+receives. Two versions of it carry the same single bit about heading, with identical statistics;
+one is unchanged by the half-turn and the other is not, and no animal can be given this pair. We
+also changed the training objective while holding the network and its inputs fixed, from predicting
+upcoming views to reconstructing the current one, and silenced the head-direction signal in trained
+networks to model a lesion. We say that a map \emph{folds} when positions related by a symmetry land
+on the same population state, so that the population traces out a copy of the quotient space $X/G$,
+the arena $X$ with each set of symmetry-related positions (an orbit) collapsed to a single point,
+rather than a copy of $X$. This is the sense in which deep networks are said to fold their input
+space \citep{montufar2014number}; it is a many-to-one identification, not a fold singularity. We
+measure folding by orbit-phase decoding: a linear decoder, tested on positions it has never seen,
+must tell a position from its symmetry image, and a fully folded map leaves it at chance.
+
+Four results follow. First, the two one-bit signals produce opposite maps in the $C_2$ arena, with
+orbit-phase accuracy of $0.552$ under the signal the half-turn leaves unchanged and $0.955$ under the
+other ($n = 10$ networks each; chance $0.5$), and indistinguishable maps in the $C_1$ arena ($0.971$
+and $0.972$; Table~\ref{tab:phase}). How much the signal says about heading does not decide the
+fold. Whether it changes under the symmetry does, which is the same as whether it carries any
+information about which symmetric copy the agent occupies. Second, each map falls close to the chance
+level of the symmetries its signal leaves unchanged. In the $C_4$ arena, a signal carrying no heading,
+and so unchanged by every quarter-turn, gives four-way accuracy $0.275$ against $0.25$; the signal
+unchanged only by the half-turn gives $0.482$ against $0.5$ (Table~\ref{tab:c4}). Third, the
+objective decides whether the network uses what its signals offer: trained to reconstruct its
+current view, the same network folds under every head-direction signal alike, with accuracies within
+$0.005$ of one another (Table~\ref{tab:horizon}). Fourth, the account matches the animal data. The
+compartment networks repeat their fields across translated rooms and not across rotated ones
+(Fig.~\ref{fig:function}c), and silencing the head-direction signal reproduces the direction of
+Harland's result: no change across translated rooms, more repetition across rotated ones
+(Fig.~\ref{fig:lesion}c). A measurement lesson comes with these results. Single-cell measures of
+symmetry, such as how well a rate map matches its own rotation, report folding even in the $C_1$
+arena, where none is possible, so we read folding from the population instead.
+
+Two limits frame what follows. The model merges translated rooms more completely than rats do: it
+shows none of the rate differences between repeated fields that \citet{spiers2015} report
+(Discussion). And head direction is supplied as an input rather than learned, except in one control
+in which the network integrates angular velocity and folds the same symmetries
+(Fig.~\ref{fig:generality}b). Within these limits, the study isolates one source of symmetry in
+controlled arenas, as a first step toward asking how the symmetry and geometry of an animal's
+experience shape the maps it develops (Outlook).

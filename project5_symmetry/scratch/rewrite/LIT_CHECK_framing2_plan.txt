@@ -1,0 +1,12 @@
+PLAN (verified-research, in-session fallback; /deep-research cannot be started by a subagent)
+Question: does prior work already establish C1-C6 (see task)?
+Sub-questions:
+ Q1 RL theory: predictive / self-predictive objectives -> bisimulation / homomorphism / model-irrelevance / information state, incl. POMDP aliasing.
+    Sources: Gelada19 DeepMDP; Zhang21 DBC; Subramanian22 AIS (JMLR); Tang23 self-predictive; Ni24 bridging; vdPol20 MDP homomorphic nets;
+    Li-Walsh-Littman06; Givan-Dean-Greig03; Ravindran-Barto (2002 tech report / 2003 / thesis 2004). Plus search: symmetric POMDP, group-invariant belief.
+    Check per source: (a) joint group on obs+actions; (b) information vs transformation; (c) reconstruction vs prediction.
+ Q2 learned hippocampal maps: George21, Raju24 CSCG; Whittington20 TEM; Stachenfeld17 SR; Levenstein24 pRNN; Recanatesi21; Uria20; 2023-2026 search.
+ Q3 Jeffery23, Grieves16, Grieves18 BVC: ledger does not cover these quotes -> fetch.
+ Q4 information fixed, equivariance varied: Kaba & Ravanbakhsh 2023; Smidt 2021 (Finding symmetry breaking order parameters); search.
+Sufficient answer: per source, fetched primary page + verbatim quote + overlap rating. Claims tagged VERIFIED / NOT VERIFIED.
+Evidence: kept in LIT_CHECK_framing2.md section 2 (quotes + links).

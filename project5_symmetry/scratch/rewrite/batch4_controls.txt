@@ -1,0 +1,20 @@
+## E1 mirror identity, C4 arena (half-turn image), replicate sweep
+  axis: n=8 max view diff 0.0 max action diff 0.0 max hidden diff 0.000 | acc_block 0.494 acc_mirror 0.500
+  const: n=8 max view diff 0.0 max action diff 0.0 max hidden diff 0.000 | acc_block 0.481 acc_mirror 0.500
+
+## Entry-bin control, translation rooms, paths held out (Wilcoxon against 0.5, exact)
+  memoryless: n=8; entry-bin stratified states 382-622
+    path_logit: 0.490 [0.479, 0.521] p=0.109
+    dwell_0_2_raw: 0.499 [0.474, 0.524] p=0.945
+    dwell_0_2_strat: 0.473 [0.444, 0.498] p=0.00781
+    dwell_3_9_strat: 0.462 [0.445, 0.498] p=0.00781
+    dwell_10_99_strat: 0.461 [0.449, 0.478] p=0.00781
+    cellmix_0_2 (mean |P(room A | cell) - 0.5|): 0.156
+  network: n=8; entry-bin stratified states 382-622
+    path_logit: 0.497 [0.488, 0.513] p=0.547
+    dwell_0_2_raw: 0.632 [0.590, 0.688] p=0.00781
+    dwell_0_2_strat: 0.645 [0.601, 0.720] p=0.00781
+    dwell_3_9_strat: 0.506 [0.475, 0.542] p=0.742
+    dwell_10_99_strat: 0.477 [0.465, 0.487] p=0.00781
+    cellmix_0_2 (mean |P(room A | cell) - 0.5|): 0.156
+  network minus memoryless, entry bin, stratified: 0.172 (8/8 positive, p=0.00781)

@@ -1,0 +1,120 @@
+\title{Place-field repetition is what a predictive map must do when self-motion cannot resolve it:
+a cognitive map represents space only up to the symmetries self-motion cannot break}
+
+\begin{abstract}
+\noindent
+Place cells fire at the same relative location in every identical compartment of a maze. This
+repetition is usually read as the hippocampus failing to tell the rooms apart. We show it is instead
+what a predictive code must do when its own sense of self-motion cannot resolve the symmetry, and that
+the same mechanism sets both the map and the network's capacity to replay.
+
+A recurrent network trained only to predict its next observation \citep{levenstein2024} does not
+represent physical space $X$. It represents the quotient $X/G$: it writes every set of positions its
+self-motion signal cannot tell apart as a single place. The group $G$ is not the environment's
+symmetry group. It is the subgroup \emph{of} it that self-motion fails to break, fixed by equivariance
+and not by information, and both conditions are needed. Two head-direction encodings of one bit each,
+one invariant under a $180^\circ$ rotation and one not, carry the same entropy yet separate completely
+in a symmetric arena ($p=1.1\times10^{-5}$) and are identical where there is no symmetry ($p=0.97$).
+Read through the $C_4$ quotient, the code falls to the group-theoretic $1/|G|$ ceiling.
+
+What breaks the account is reconstruction, not prediction. A matched autoencoder discards the compass,
+folds every encoding alike ($p=0.59$), and never generates more than $0.37\times$ waking coverage
+offline. One step of prediction recruits the compass, restores the fold, and lets the network replay.
+Weakening the compass then degrades the map and the replay together, in the same order. The two are
+therefore one variable, self-motion integration forced by prediction, read out in two ways, and this
+is what makes the account unifying rather than a fact about one measurement. A learned, unanchored
+compass builds the fold on its own.
+
+The pure predictive code folds almost completely. A graded symmetry-breaking cue sweep, powered to
+resolve a genuine information ramp, found no rate-based signature of the partial repetition reported
+in rodents \citep{spiers2015}, only a small chance-exceeding residual already present with no added
+cue. A cognitive map represents space only up to the symmetries its own motion cannot break.
+\end{abstract}
+
+\section{Introduction}
+
+In a maze of visually identical compartments, a place cell fires at the same location in each room:
+one cell reports several rooms as a single place. \citet{spiers2015} recorded CA1 place cells in
+four identical compartments arranged in a row off a connecting corridor, and found a high degree of
+spatial repetition. \citet{grieves2016} then ran the same four compartments in two arrangements.
+Kept in parallel, place cells often repeated their fields across compartments. Set $60^\circ$ apart
+on a radial arm, so that a rotation rather than a translation relates them, the repetition largely
+disappeared. A separate cohort of rats also took significantly longer to learn to tell the
+compartments apart in the parallel arrangement than in the radial one, a behavioural cost that tracked
+the neural one (full description in Results). This repetition is usually read as a limit of the
+hippocampal map, an inability to tell identical rooms apart. We show the opposite. It is a necessary
+consequence of learning to predict, and it reveals what a learned spatial code represents when the
+world is symmetric.
+
+Start with the simplest version of the problem. You are dropped into one of two identical rooms and
+asked which one you are in. Vision cannot help: the rooms look the same from every corresponding spot.
+Your only other source of information is your own movement, a sense of which way you face and how far
+you have walked. But sliding one room over to sit beside the other does not change which way you face
+inside it, and a compass reads the same in both. So no amount of tracking your own motion separates
+two rooms related by a translation: whatever you predict about what you will see next is identical in
+the two. Turn one room relative to the other, and your compass now \emph{does} read differently
+between them, so your own motion can tell them apart.
+
+That is the whole idea in miniature. What a self-motion signal can resolve is exactly the set of
+symmetries under which it is not itself invariant. A code learning only to predict its future
+observations must therefore collapse together every pair of positions its self-motion signal leaves
+looking identical, and keep apart only those it can distinguish. It represents space not as it is, but
+modulo the symmetries its own motion cannot feel.
+
+\citet{levenstein2024} showed that a recurrent network trained to predict its own future observations
+develops spatially tuned units with no spatial supervision, and validated this in an L-shaped arena
+chosen so that every position has a unique visual fingerprint. Most rodent electrophysiology, however,
+uses square arenas, which are rotationally symmetric, and symmetric landmarks make distinct positions
+look identical. This is the classical perceptual-aliasing problem \citep{whitehead1991}, and it raises
+a question the field has not asked of any learned spatial code: when distinct places look and feel the
+same, what does the map represent? The question is not peculiar to one model. The successor
+representation \citep{stachenfeld2017}, the standard theory linking prediction to spatial coding,
+inherits it exactly, because positions related by a symmetry of the transition structure have
+identical expected future occupancy. Existing accounts largely assume the answer rather than derive
+it: the successor representation is defined over a state space that is supplied, continuous-attractor
+models \citep{burak2009} build the metric in by construction, and boundary-vector models
+\citep{hartley2000} read firing from local geometry. None asks what a code \emph{learned} from aliased
+observations must represent.
+
+We show that the learned map represents not physical space $X$ but its \emph{quotient} $X/G$. It
+writes each orbit of symmetry-related positions as a single place, discarding which copy of the
+fundamental domain the agent occupies while keeping where it is inside that copy. In the language of
+Markov decision process theory this quotient is a \emph{bisimulation}, the coarsest state abstraction
+that preserves a process's entire future \citep{givan2003, li2006}. Here it arises with no explicit
+abstraction step and no reward, both absent, simply as the state a network converges to when the only
+thing it is asked to do is predict. Two things fix the group $G$, and both are needed. First, $G$ is a
+symmetry of the environment: with none, there is nothing to fold. Second, $G$ is a symmetry the
+self-motion signal fails to break: a compass not invariant under a rotation resolves it, and the fold
+lifts. $G$ is the intersection of the two, the symmetries the world has and the compass cannot feel,
+and every experiment here varies one factor at a time across it. Formally, if the head-direction
+encoding $\phi$ is invariant under a symmetry $g$ of the arena, $\phi(h+g)=\phi(h)$, then the whole
+(observation, action) input stream is $G$-equivariant, the posterior over position is $G$-invariant,
+and no downstream reading of that stream can lift the ambiguity. What matters is therefore not the
+\emph{amount} of information the compass carries but its \emph{equivariance}, how it transforms under
+the group: an encoding carrying exactly the same number of bits, but not invariant under $g$, lifts
+the fold completely. Head direction is here an \emph{instrument}, not the subject of the paper; it is
+the self-motion signal we can manipulate cleanly. The statement is general. Any self-motion signal
+resolves exactly the symmetries under which it is not invariant, and a pure speed cue, invariant under
+all of them, resolves none. Both halves are load-bearing. An invariant compass in an arena with no
+symmetry folds nothing: a network given no compass at all still separates $x$ from its $180^\circ$
+image in the $C_1$ arena, at $0.966$. And a symmetric arena read by a compass that breaks the symmetry
+folds nothing either.
+
+The rest of the paper establishes this quotient law and its consequences. The fold shows first in
+single-cell tuning: fields grown with no spatial supervision repeat at symmetry-related locations
+when the compass is invariant, once under $C_2$ and four times under $C_4$. But it cannot be
+\emph{read} from tuning alone, and much of what follows is why. An invariant compass makes the code
+look symmetric whether or not the arena is, so every single-cell measure of symmetry we tried reports
+a fold even in the $C_1$ arena, where none is possible; we therefore measure the fold throughout by
+orbit-phase decoding, the one readout whose null survives that arena. A controlled experiment that
+holds information fixed and varies only equivariance separates the two completely. Read through the
+$C_4$ quotient, the fold hits a parameter-free $1/|G|$ ceiling. It is built only under a
+\emph{predictive} objective, since a matched reconstruction objective folds every encoding alike, and
+it arises unaided from a learned, unanchored compass, surviving one corrupted on a third of its
+steps. The law then earns its name against data: it explains why place fields in identical
+compartments repeat when the compartments are translationally related and separate when they are
+rotationally related \citep{grieves2016, spiers2015}, and why abolishing the head-direction signal
+makes rotation-related rooms fold too \citep{harland2017}. Throughout, we keep a folded code distinct
+from a broken one: the folded networks build a reproducible map of the fundamental domain and merely
+forget which copy of it they are in.
+

@@ -1,0 +1,270 @@
+{
+ "label": "front_current",
+ "file": "../rewrite/coldread_baseline_input.tex",
+ "source_lines": 121,
+ "whole_body": {
+  "block": "WHOLE_BODY",
+  "words": 1476,
+  "sentences": 69,
+  "paragraphs": 10,
+  "sent_mean": 21.4,
+  "sent_median": 19,
+  "sent_p90": 37.2,
+  "sent_max": 51,
+  "pct_sent_gt30": 24.6,
+  "pct_sent_gt40": 4.3,
+  "para_mean_words": 147.6,
+  "para_max_words": 344,
+  "pct_para_gt200w": 20.0,
+  "flesch_reading_ease": 45.8,
+  "fk_grade": 12.2,
+  "stat_tokens_per_100w": 0.41,
+  "symbol_tokens_per_100w": 1.76,
+  "cites_per_100w": 0.81,
+  "refs_per_100w": 0.0,
+  "items_per_sent_mean": 22.0,
+  "nominalizations_per_100w": 5.69,
+  "passive_per_100sent": 13.0,
+  "paren_word_share_pct": 0.4,
+  "semicolons_per_sent": 0.03,
+  "colons_per_sent": 0.19,
+  "we_per_100w": 0.47,
+  "fwd_pointers_per_1000w": 0.7,
+  "ai_vocab_hits": 0,
+  "vague_hedge_hits": 5,
+  "connective_starts": {
+   "but": 2,
+   "so": 1,
+   "here": 1,
+   "and": 1
+  }
+ },
+ "blocks": [
+  {
+   "block": "Abstract",
+   "words": 329,
+   "sentences": 18,
+   "paragraphs": 4,
+   "sent_mean": 18.3,
+   "sent_median": 15.0,
+   "sent_p90": 34.0,
+   "sent_max": 36,
+   "pct_sent_gt30": 22.2,
+   "pct_sent_gt40": 0.0,
+   "para_mean_words": 82.2,
+   "para_max_words": 111,
+   "pct_para_gt200w": 0.0,
+   "flesch_reading_ease": 48.7,
+   "fk_grade": 11.0,
+   "stat_tokens_per_100w": 1.22,
+   "symbol_tokens_per_100w": 1.82,
+   "cites_per_100w": 0.61,
+   "refs_per_100w": 0.0,
+   "items_per_sent_mean": 18.9,
+   "nominalizations_per_100w": 6.08,
+   "passive_per_100sent": 5.6,
+   "paren_word_share_pct": 0.0,
+   "semicolons_per_sent": 0.0,
+   "colons_per_sent": 0.06,
+   "we_per_100w": 0.3,
+   "fwd_pointers_per_1000w": 0.0,
+   "ai_vocab_hits": 0,
+   "vague_hedge_hits": 1,
+   "connective_starts": {}
+  },
+  {
+   "block": "Introduction",
+   "words": 1147,
+   "sentences": 51,
+   "paragraphs": 6,
+   "sent_mean": 22.5,
+   "sent_median": 23,
+   "sent_p90": 38.0,
+   "sent_max": 51,
+   "pct_sent_gt30": 25.5,
+   "pct_sent_gt40": 5.9,
+   "para_mean_words": 191.2,
+   "para_max_words": 344,
+   "pct_para_gt200w": 33.3,
+   "flesch_reading_ease": 44.8,
+   "fk_grade": 12.6,
+   "stat_tokens_per_100w": 0.17,
+   "symbol_tokens_per_100w": 1.74,
+   "cites_per_100w": 0.87,
+   "refs_per_100w": 0.0,
+   "items_per_sent_mean": 23.1,
+   "nominalizations_per_100w": 5.58,
+   "passive_per_100sent": 15.7,
+   "paren_word_share_pct": 0.5,
+   "semicolons_per_sent": 0.04,
+   "colons_per_sent": 0.24,
+   "we_per_100w": 0.52,
+   "fwd_pointers_per_1000w": 0.9,
+   "ai_vocab_hits": 0,
+   "vague_hedge_hits": 4,
+   "connective_starts": {
+    "but": 2,
+    "so": 1,
+    "here": 1,
+    "and": 1
+   }
+  }
+ ],
+ "captions": {
+  "n_captions": 0,
+  "caption_words_mean": null,
+  "caption_words_max": null,
+  "caption_words_total": 0,
+  "caption_sent_mean": null,
+  "caption_sent_p90": null
+ },
+ "formal_blocks": 0,
+ "top_sentences": [
+  {
+   "words": 51,
+   "line": 79,
+   "block": "Introduction",
+   "text": "Second, is a symmetry the self-motion signal fails to break: a compass not invariant under a rotation resolves it, and the fold lifts. is the intersection of the two, the symmetries the world has and the compass cannot feel, and every experiment here varies on"
+  },
+  {
+   "words": 50,
+   "line": 103,
+   "block": "Introduction",
+   "text": "An invariant compass makes the code look symmetric whether or not the arena is, so every single-cell measure of symmetry we tried reports a fold even in the arena, where none is possible; we therefore measure the fold throughout by orbit-phase decoding, the on"
+  },
+  {
+   "words": 41,
+   "line": 103,
+   "block": "Introduction",
+   "text": "The law then earns its name against data: it explains why place fields in identical compartments repeat when the compartments are translationally related and separate when they are rotationally related , and why abolishing the head-direction signal makes rotat"
+  },
+  {
+   "words": 39,
+   "line": 79,
+   "block": "Introduction",
+   "text": "Formally, if the head-direction encoding is invariant under a symmetry of the arena, , then the whole (observation, action) input stream is -equivariant, the posterior over position is -invariant, and no downstream reading of that stream can lift the ambiguity"
+  },
+  {
+   "words": 38,
+   "line": 79,
+   "block": "Introduction",
+   "text": "What matters is therefore not the amount of information the compass carries but its equivariance, how it transforms under the group: an encoding carrying exactly the same number of bits, but not invariant under , lifts the fold completely."
+  },
+  {
+   "words": 38,
+   "line": 64,
+   "block": "Introduction",
+   "text": "Existing accounts largely assume the answer rather than derive it: the successor representation is defined over a state space that is supplied, continuous-attractor models build the metric in by construction, and boundary-vector models read firing from local g"
+  },
+  {
+   "words": 38,
+   "line": 64,
+   "block": "Introduction",
+   "text": "Author showed that a recurrent network trained to predict its own future observations develops spatially tuned units with no spatial supervision, and validated this in an L-shaped arena chosen so that every position has a unique visual fingerprint."
+  },
+  {
+   "words": 37,
+   "line": 36,
+   "block": "Introduction",
+   "text": "A separate cohort of rats also took significantly longer to learn to tell the compartments apart in the parallel arrangement than in the radial one, a behavioural cost that tracked the neural one (full description in Results)."
+  },
+  {
+   "words": 36,
+   "line": 5,
+   "block": "Abstract",
+   "text": "We show it is instead what a predictive code must do when its own sense of self-motion cannot resolve the symmetry, and that the same mechanism sets both the map and the network's capacity to replay."
+  },
+  {
+   "words": 35,
+   "line": 103,
+   "block": "Introduction",
+   "text": "It is built only under a predictive objective, since a matched reconstruction objective folds every encoding alike, and it arises unaided from a learned, unanchored compass, surviving one corrupted on a third of its steps."
+  },
+  {
+   "words": 34,
+   "line": 64,
+   "block": "Introduction",
+   "text": "This is the classical perceptual-aliasing problem , and it raises a question the field has not asked of any learned spatial code: when distinct places look and feel the same, what does the map represent?"
+  },
+  {
+   "words": 34,
+   "line": 28,
+   "block": "Abstract",
+   "text": "A graded symmetry-breaking cue sweep, powered to resolve a genuine information ramp, found no rate-based signature of the partial repetition reported in rodents , only a small chance-exceeding residual already present with no added cue."
+  }
+ ],
+ "top_paragraphs": [
+  {
+   "words": 344,
+   "sentences": 15,
+   "line": 79,
+   "block": "Introduction",
+   "head": "We show that the learned map represents not physical space but its quotient . It writes ea"
+  },
+  {
+   "words": 238,
+   "sentences": 9,
+   "line": 103,
+   "block": "Introduction",
+   "head": "The rest of the paper establishes this quotient law and its consequences. The fold shows f"
+  },
+  {
+   "words": 177,
+   "sentences": 7,
+   "line": 64,
+   "block": "Introduction",
+   "head": "Author showed that a recurrent network trained to predict its own future observations deve"
+  },
+  {
+   "words": 176,
+   "sentences": 9,
+   "line": 36,
+   "block": "Introduction",
+   "head": "In a maze of visually identical compartments, a place cell fires at the same location in e"
+  },
+  {
+   "words": 139,
+   "sentences": 7,
+   "line": 49,
+   "block": "Introduction",
+   "head": "Start with the simplest version of the problem. You are dropped into one of two identical "
+  },
+  {
+   "words": 111,
+   "sentences": 6,
+   "line": 11,
+   "block": "Abstract",
+   "head": "A recurrent network trained only to predict its next observation does not represent physic"
+  },
+  {
+   "words": 97,
+   "sentences": 6,
+   "line": 20,
+   "block": "Abstract",
+   "head": "What breaks the account is reconstruction, not prediction. A matched autoencoder discards "
+  },
+  {
+   "words": 73,
+   "sentences": 4,
+   "line": 58,
+   "block": "Introduction",
+   "head": "That is the whole idea in miniature. What a self-motion signal can resolve is exactly the "
+  },
+  {
+   "words": 65,
+   "sentences": 3,
+   "line": 5,
+   "block": "Abstract",
+   "head": "Place cells fire at the same relative location in every identical compartment of a maze. T"
+  },
+  {
+   "words": 56,
+   "sentences": 3,
+   "line": 28,
+   "block": "Abstract",
+   "head": "The pure predictive code folds almost completely. A graded symmetry-breaking cue sweep, po"
+  }
+ ],
+ "acronyms": [],
+ "emdash_in_source": 0
+}

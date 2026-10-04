@@ -1,0 +1,219 @@
+
+## Phase decoding, fresh seeds (j1_main): paper's orbit scheme vs path+orbit block scheme
+  ('s1', 'axis'): phase_orbit 0.972 [0.962, 0.977] n=10 | phase_block 0.964 [0.957, 0.968] n=10 | c4_orbit - | c4_block -
+  ('s1', 'const'): phase_orbit 0.971 [0.969, 0.975] n=10 | phase_block 0.960 [0.949, 0.968] n=10 | c4_orbit - | c4_block -
+  ('s1', 'full'): phase_orbit 0.974 [0.968, 0.980] n=10 | phase_block 0.967 [0.963, 0.972] n=10 | c4_orbit - | c4_block -
+  ('s1', 'parity'): phase_orbit 0.969 [0.967, 0.971] n=10 | phase_block 0.963 [0.959, 0.966] n=10 | c4_orbit - | c4_block -
+  ('s2', 'axis'): phase_orbit 0.540 [0.531, 0.545] n=10 | phase_block 0.501 [0.496, 0.510] n=10 | c4_orbit - | c4_block -
+  ('s2', 'const'): phase_orbit 0.528 [0.515, 0.540] n=10 | phase_block 0.502 [0.488, 0.509] n=10 | c4_orbit - | c4_block -
+  ('s2', 'full'): phase_orbit 0.974 [0.968, 0.979] n=10 | phase_block 0.967 [0.961, 0.969] n=10 | c4_orbit - | c4_block -
+  ('s2', 'parity'): phase_orbit 0.951 [0.936, 0.962] n=10 | phase_block 0.952 [0.947, 0.958] n=10 | c4_orbit - | c4_block -
+  ('s4', 'axis'): phase_orbit 0.540 [0.532, 0.545] n=8 | phase_block 0.505 [0.498, 0.518] n=8 | c4_orbit 0.488 [0.470, 0.496] n=8 | c4_block 0.472 [0.462, 0.483] n=8
+  ('s4', 'const'): phase_orbit 0.526 [0.521, 0.530] n=8 | phase_block 0.506 [0.499, 0.519] n=8 | c4_orbit 0.278 [0.271, 0.285] n=8 | c4_block 0.248 [0.243, 0.257] n=8
+  ('s4', 'full'): phase_orbit 0.983 [0.981, 0.984] n=8 | phase_block 0.970 [0.966, 0.974] n=8 | c4_orbit 0.905 [0.891, 0.916] n=8 | c4_block 0.945 [0.940, 0.951] n=8
+  ('s4', 'parity'): phase_orbit 0.932 [0.925, 0.940] n=8 | phase_block 0.917 [0.911, 0.924] n=8 | c4_orbit 0.851 [0.831, 0.868] n=8 | c4_block 0.855 [0.847, 0.863] n=8
+
+## Map quality (j1_main)
+  ('s1', 'axis'): srsa_e 0.336 [0.312, 0.349] n=10 | srsa_c 0.378 [0.350, 0.391] n=10 | spatial_info 1.140 [1.084, 1.170] n=10 | n_place_units 469.600 [467.000, 477.000] n=10 | cross_seed_rho 0.979 [0.979, 0.979] n=10
+  ('s1', 'const'): srsa_e 0.289 [0.283, 0.300] n=10 | srsa_c 0.307 [0.300, 0.318] n=10 | spatial_info 0.912 [0.865, 0.955] n=10 | n_place_units 448.700 [439.000, 459.000] n=10 | cross_seed_rho 0.990 [0.990, 0.990] n=10
+  ('s1', 'full'): srsa_e 0.681 [0.663, 0.705] n=10 | srsa_c 0.714 [0.694, 0.737] n=10 | spatial_info 1.648 [1.592, 1.711] n=10 | n_place_units 490.000 [486.000, 494.000] n=10 | cross_seed_rho 0.969 [0.969, 0.969] n=10
+  ('s1', 'parity'): srsa_e 0.509 [0.485, 0.522] n=10 | srsa_c 0.503 [0.483, 0.520] n=10 | spatial_info 1.137 [1.088, 1.176] n=10 | n_place_units 473.100 [466.000, 481.000] n=10 | cross_seed_rho 0.986 [0.986, 0.986] n=10
+  ('s2', 'axis'): srsa_e 0.186 [0.157, 0.204] n=10 | srsa_c 0.214 [0.190, 0.234] n=10 | spatial_info 1.123 [1.000, 1.174] n=10 | n_place_units 439.000 [427.000, 455.000] n=10 | cross_seed_rho 0.983 [0.983, 0.983] n=10
+  ('s2', 'const'): srsa_e 0.176 [0.165, 0.185] n=10 | srsa_c 0.191 [0.178, 0.199] n=10 | spatial_info 0.861 [0.849, 0.884] n=10 | n_place_units 408.100 [400.000, 418.000] n=10 | cross_seed_rho 0.992 [0.992, 0.992] n=10
+  ('s2', 'full'): srsa_e 0.561 [0.541, 0.573] n=10 | srsa_c 0.578 [0.559, 0.595] n=10 | spatial_info 1.629 [1.546, 1.754] n=10 | n_place_units 479.800 [475.000, 485.000] n=10 | cross_seed_rho 0.975 [0.975, 0.975] n=10
+  ('s2', 'parity'): srsa_e 0.386 [0.361, 0.404] n=10 | srsa_c 0.378 [0.361, 0.393] n=10 | spatial_info 1.077 [0.985, 1.135] n=10 | n_place_units 464.000 [456.000, 470.000] n=10 | cross_seed_rho 0.987 [0.987, 0.987] n=10
+  ('s4', 'axis'): srsa_e 0.135 [0.110, 0.158] n=8 | srsa_c 0.190 [0.169, 0.209] n=8 | spatial_info 1.076 [0.971, 1.159] n=8 | n_place_units 348.125 [342.000, 354.000] n=8 | cross_seed_rho 0.988 [0.988, 0.988] n=8
+  ('s4', 'const'): srsa_e 0.128 [0.114, 0.142] n=8 | srsa_c 0.159 [0.146, 0.171] n=8 | spatial_info 0.868 [0.797, 0.944] n=8 | n_place_units 305.250 [292.000, 321.000] n=8 | cross_seed_rho 0.994 [0.994, 0.994] n=8
+  ('s4', 'full'): srsa_e 0.526 [0.497, 0.545] n=8 | srsa_c 0.605 [0.571, 0.631] n=8 | spatial_info 1.540 [1.428, 1.601] n=8 | n_place_units 430.250 [423.000, 441.000] n=8 | cross_seed_rho 0.982 [0.982, 0.982] n=8
+  ('s4', 'parity'): srsa_e 0.351 [0.330, 0.373] n=8 | srsa_c 0.379 [0.361, 0.398] n=8 | spatial_info 0.984 [0.951, 1.014] n=8 | n_place_units 420.500 [412.000, 428.000] n=8 | cross_seed_rho 0.988 [0.988, 0.988] n=8
+
+## A2: units beating a 1,000-shift shuffle (j1_main)
+  ('s1', 'axis'): frac_pass 0.997 [0.994, 0.998] n=10 | median_si_all 0.842 [0.813, 0.879] n=10
+  ('s1', 'const'): frac_pass 0.996 [0.992, 0.998] n=10 | median_si_all 0.675 [0.664, 0.688] n=10
+  ('s1', 'full'): frac_pass 0.997 [0.994, 0.998] n=10 | median_si_all 1.158 [1.129, 1.191] n=10
+  ('s1', 'parity'): frac_pass 0.997 [0.994, 0.998] n=10 | median_si_all 0.843 [0.788, 0.871] n=10
+  ('s2', 'axis'): frac_pass 0.997 [0.994, 0.998] n=10 | median_si_all 0.829 [0.809, 0.856] n=10
+  ('s2', 'const'): frac_pass 0.995 [0.992, 0.998] n=10 | median_si_all 0.655 [0.626, 0.677] n=10
+  ('s2', 'full'): frac_pass 0.997 [0.996, 0.998] n=10 | median_si_all 1.119 [1.082, 1.153] n=10
+  ('s2', 'parity'): frac_pass 0.997 [0.996, 0.998] n=10 | median_si_all 0.782 [0.744, 0.820] n=10
+  ('s4', 'axis'): frac_pass 0.997 [0.994, 0.998] n=8 | median_si_all 0.762 [0.733, 0.780] n=8
+  ('s4', 'const'): frac_pass 0.996 [0.994, 0.998] n=8 | median_si_all 0.631 [0.593, 0.653] n=8
+  ('s4', 'full'): frac_pass 0.998 [0.996, 0.998] n=8 | median_si_all 1.065 [1.041, 1.092] n=8
+  ('s4', 'parity'): frac_pass 0.996 [0.994, 0.998] n=8 | median_si_all 0.723 [0.705, 0.755] n=8
+
+## E1: mirrored paths in trained C2 nets (j1_main)
+  ('axis',): max_hidden_diff 0.000 [0.000, 0.000] n=10 | acc_orbit 0.537 [0.520, 0.553] n=10 | acc_block 0.496 [0.486, 0.502] n=10 | acc_mirror 0.500 [0.500, 0.500] n=10
+  ('const',): max_hidden_diff 0.000 [0.000, 0.000] n=10 | acc_orbit 0.532 [0.520, 0.546] n=10 | acc_block 0.496 [0.487, 0.507] n=10 | acc_mirror 0.500 [0.500, 0.500] n=10
+  ('full',): max_hidden_diff 3.974 [3.639, 4.312] n=10 | acc_orbit 0.981 [0.976, 0.991] n=10 | acc_block 0.972 [0.965, 0.984] n=10 | acc_mirror 0.985 [0.978, 0.992] n=10
+  ('parity',): max_hidden_diff 3.737 [3.278, 4.304] n=10 | acc_orbit 0.961 [0.949, 0.973] n=10 | acc_block 0.951 [0.930, 0.963] n=10 | acc_mirror 0.966 [0.959, 0.975] n=10
+
+## C1: readouts at 100% training (R^2)
+  ('ideal', 'ridge'): T1_transfer_pos -19279.386 [-24609.765, -12427.691] n=3 | T2_transfer_goal -102.098 [-265.450, -4.022] n=3 | T3_discriminate 0.993 [0.989, 0.995] n=3
+  ('ideal', 'knn'): T1_transfer_pos -2.526 [-2.741, -2.305] n=3 | T2_transfer_goal -1.016 [-1.163, -0.918] n=3 | T3_discriminate 0.932 [0.918, 0.949] n=3
+  ('ideal', 'mlp'): T1_transfer_pos -6915.826 [-16157.544, -2286.536] n=3 | T2_transfer_goal -1668970.024 [-2894874.428, -154599.062] n=3 | T3_discriminate 0.752 [0.667, 0.834] n=3
+  ('ideal_folded', 'ridge'): T1_transfer_pos 0.937 [0.922, 0.948] n=3 | T2_transfer_goal 0.996 [0.994, 0.997] n=3 | T3_discriminate 0.327 [0.291, 0.375] n=3
+  ('ideal_folded', 'knn'): T1_transfer_pos 0.817 [0.790, 0.855] n=3 | T2_transfer_goal 0.895 [0.874, 0.926] n=3 | T3_discriminate -0.088 [-0.265, 0.053] n=3
+  ('ideal_folded', 'mlp'): T1_transfer_pos 0.963 [0.961, 0.965] n=3 | T2_transfer_goal 0.743 [0.592, 0.833] n=3 | T3_discriminate -0.142 [-0.241, 0.056] n=3
+  ('net_axis', 'ridge'): T1_transfer_pos 0.879 [0.866, 0.902] n=10 | T2_transfer_goal 0.952 [0.942, 0.958] n=10 | T3_discriminate 0.268 [0.253, 0.285] n=10
+  ('net_axis', 'knn'): T1_transfer_pos 0.705 [0.679, 0.734] n=10 | T2_transfer_goal 0.889 [0.883, 0.893] n=10 | T3_discriminate 0.262 [0.253, 0.268] n=10
+  ('net_axis', 'mlp'): T1_transfer_pos 0.864 [0.835, 0.894] n=10 | T2_transfer_goal -0.433 [-0.879, 0.003] n=10 | T3_discriminate -0.263 [-0.744, -0.070] n=10
+  ('net_const', 'ridge'): T1_transfer_pos 0.817 [0.788, 0.846] n=10 | T2_transfer_goal 0.928 [0.918, 0.933] n=10 | T3_discriminate 0.280 [0.265, 0.296] n=10
+  ('net_const', 'knn'): T1_transfer_pos 0.147 [0.115, 0.190] n=10 | T2_transfer_goal 0.822 [0.809, 0.834] n=10 | T3_discriminate 0.239 [0.223, 0.248] n=10
+  ('net_const', 'mlp'): T1_transfer_pos 0.753 [0.685, 0.813] n=10 | T2_transfer_goal -0.601 [-2.367, -0.023] n=10 | T3_discriminate -0.271 [-0.472, -0.086] n=10
+  ('net_full', 'ridge'): T1_transfer_pos -4.405 [-9.408, -1.903] n=10 | T2_transfer_goal -3.769 [-17.222, 0.161] n=10 | T3_discriminate 0.936 [0.923, 0.947] n=10
+  ('net_full', 'knn'): T1_transfer_pos -0.999 [-1.144, -0.849] n=10 | T2_transfer_goal -0.305 [-0.460, -0.133] n=10 | T3_discriminate 0.930 [0.922, 0.938] n=10
+  ('net_full', 'mlp'): T1_transfer_pos -10.054 [-24.074, -2.070] n=10 | T2_transfer_goal -205.785 [-513.886, -48.289] n=10 | T3_discriminate 0.434 [-0.160, 0.692] n=10
+  ('net_parity', 'ridge'): T1_transfer_pos -0.510 [-0.817, -0.291] n=10 | T2_transfer_goal 0.170 [-0.261, 0.394] n=10 | T3_discriminate 0.897 [0.868, 0.911] n=10
+  ('net_parity', 'knn'): T1_transfer_pos -1.100 [-1.520, -0.748] n=10 | T2_transfer_goal -0.147 [-0.256, 0.008] n=10 | T3_discriminate 0.909 [0.903, 0.913] n=10
+  ('net_parity', 'mlp'): T1_transfer_pos -0.600 [-0.826, -0.475] n=10 | T2_transfer_goal -6.242 [-14.480, -3.974] n=10 | T3_discriminate 0.468 [0.315, 0.626] n=10
+  ('untrained_axis', 'ridge'): T1_transfer_pos 0.037 [0.007, 0.076] n=3 | T2_transfer_goal 0.133 [-0.464, 0.538] n=3 | T3_discriminate 0.172 [0.035, 0.259] n=3
+  ('untrained_axis', 'knn'): T1_transfer_pos 0.017 [-0.013, 0.074] n=3 | T2_transfer_goal 0.324 [0.276, 0.380] n=3 | T3_discriminate 0.347 [0.308, 0.374] n=3
+  ('untrained_axis', 'mlp'): T1_transfer_pos -0.044 [-0.189, 0.125] n=3 | T2_transfer_goal -2.658 [-5.115, -1.167] n=3 | T3_discriminate -1.047 [-1.737, 0.077] n=3
+  ('untrained_const', 'ridge'): T1_transfer_pos -0.080 [-0.401, 0.134] n=3 | T2_transfer_goal 0.473 [0.359, 0.545] n=3 | T3_discriminate 0.185 [0.102, 0.232] n=3
+  ('untrained_const', 'knn'): T1_transfer_pos -0.013 [-0.089, 0.031] n=3 | T2_transfer_goal 0.312 [0.238, 0.393] n=3 | T3_discriminate 0.334 [0.298, 0.356] n=3
+  ('untrained_const', 'mlp'): T1_transfer_pos 0.001 [-0.283, 0.229] n=3 | T2_transfer_goal -1.865 [-3.675, -0.714] n=3 | T3_discriminate -0.315 [-0.749, 0.007] n=3
+  ('untrained_full', 'ridge'): T1_transfer_pos -3.517 [-9.365, -0.583] n=3 | T2_transfer_goal 0.201 [-0.291, 0.527] n=3 | T3_discriminate 0.211 [0.022, 0.314] n=3
+  ('untrained_full', 'knn'): T1_transfer_pos -0.305 [-0.355, -0.237] n=3 | T2_transfer_goal 0.190 [0.141, 0.227] n=3 | T3_discriminate 0.457 [0.427, 0.483] n=3
+  ('untrained_full', 'mlp'): T1_transfer_pos -0.727 [-0.952, -0.397] n=3 | T2_transfer_goal -12.559 [-32.764, -1.429] n=3 | T3_discriminate -1.409 [-3.131, 0.163] n=3
+  ('untrained_parity', 'ridge'): T1_transfer_pos -0.214 [-0.342, 0.001] n=3 | T2_transfer_goal 0.340 [0.068, 0.537] n=3 | T3_discriminate 0.259 [0.209, 0.288] n=3
+  ('untrained_parity', 'knn'): T1_transfer_pos -0.185 [-0.244, -0.124] n=3 | T2_transfer_goal 0.214 [0.175, 0.262] n=3 | T3_discriminate 0.438 [0.414, 0.474] n=3
+  ('untrained_parity', 'mlp'): T1_transfer_pos -0.274 [-0.629, -0.016] n=3 | T2_transfer_goal -2.411 [-4.005, -1.247] n=3 | T3_discriminate -2.107 [-5.371, 0.008] n=3
+  ('views_axis', 'ridge'): T1_transfer_pos -0.577 [-0.980, -0.361] n=3 | T2_transfer_goal -0.027 [-0.781, 0.378] n=3 | T3_discriminate -0.288 [-0.803, 0.029] n=3
+  ('views_axis', 'knn'): T1_transfer_pos 0.092 [-0.170, 0.290] n=3 | T2_transfer_goal 0.699 [0.650, 0.796] n=3 | T3_discriminate 0.166 [0.154, 0.174] n=3
+  ('views_axis', 'mlp'): T1_transfer_pos 0.304 [0.266, 0.375] n=3 | T2_transfer_goal 0.104 [-0.049, 0.319] n=3 | T3_discriminate -0.652 [-0.766, -0.482] n=3
+  ('views_const', 'ridge'): T1_transfer_pos -0.567 [-0.934, -0.378] n=3 | T2_transfer_goal 0.048 [-0.623, 0.390] n=3 | T3_discriminate -0.257 [-0.767, 0.030] n=3
+  ('views_const', 'knn'): T1_transfer_pos -0.058 [-0.165, 0.005] n=3 | T2_transfer_goal 0.675 [0.607, 0.771] n=3 | T3_discriminate 0.161 [0.122, 0.199] n=3
+  ('views_const', 'mlp'): T1_transfer_pos 0.082 [0.032, 0.153] n=3 | T2_transfer_goal 0.151 [0.040, 0.216] n=3 | T3_discriminate -0.591 [-0.751, -0.509] n=3
+  ('views_full', 'ridge'): T1_transfer_pos -1.017 [-1.810, -0.489] n=3 | T2_transfer_goal -0.116 [-0.905, 0.335] n=3 | T3_discriminate -0.268 [-0.769, 0.033] n=3
+  ('views_full', 'knn'): T1_transfer_pos -0.613 [-0.824, -0.469] n=3 | T2_transfer_goal 0.547 [0.438, 0.716] n=3 | T3_discriminate 0.622 [0.514, 0.681] n=3
+  ('views_full', 'mlp'): T1_transfer_pos -0.747 [-0.856, -0.659] n=3 | T2_transfer_goal -0.494 [-0.656, -0.341] n=3 | T3_discriminate -0.480 [-0.840, -0.264] n=3
+  ('views_parity', 'ridge'): T1_transfer_pos -0.804 [-1.433, -0.409] n=3 | T2_transfer_goal -0.044 [-0.745, 0.340] n=3 | T3_discriminate -0.246 [-0.745, 0.039] n=3
+  ('views_parity', 'knn'): T1_transfer_pos -1.000 [-1.082, -0.906] n=3 | T2_transfer_goal 0.304 [0.236, 0.428] n=3 | T3_discriminate 0.584 [0.513, 0.624] n=3
+  ('views_parity', 'mlp'): T1_transfer_pos -0.617 [-0.717, -0.544] n=3 | T2_transfer_goal -0.187 [-0.428, 0.100] n=3 | T3_discriminate -0.354 [-0.509, -0.092] n=3
+
+## C1: kNN readout at 5% training (learning speed)
+  ('ideal',): T2_transfer_goal -0.734 [-0.803, -0.681] n=3 | T3_discriminate 0.313 [0.050, 0.464] n=3
+  ('ideal_folded',): T2_transfer_goal -0.027 [-0.514, 0.246] n=3 | T3_discriminate -0.676 [-1.526, -0.182] n=3
+  ('net_axis',): T2_transfer_goal -0.744 [-1.068, -0.312] n=10 | T3_discriminate -0.737 [-1.141, -0.467] n=10
+  ('net_const',): T2_transfer_goal -1.029 [-1.299, -0.885] n=10 | T3_discriminate -1.003 [-1.390, -0.755] n=10
+  ('net_full',): T2_transfer_goal -0.754 [-1.192, -0.373] n=10 | T3_discriminate -0.560 [-0.923, -0.308] n=10
+  ('net_parity',): T2_transfer_goal -0.595 [-0.788, -0.413] n=10 | T3_discriminate -0.339 [-0.536, -0.144] n=10
+  ('untrained_axis',): T2_transfer_goal -0.508 [-1.182, -0.143] n=3 | T3_discriminate -0.342 [-0.603, -0.138] n=3
+  ('untrained_const',): T2_transfer_goal -0.508 [-1.169, -0.105] n=3 | T3_discriminate -0.274 [-0.522, -0.123] n=3
+  ('untrained_full',): T2_transfer_goal -0.584 [-1.408, -0.128] n=3 | T3_discriminate -0.260 [-0.482, -0.102] n=3
+  ('untrained_parity',): T2_transfer_goal -0.534 [-1.254, -0.143] n=3 | T3_discriminate -0.222 [-0.354, -0.152] n=3
+  ('views_axis',): T2_transfer_goal -0.707 [-1.726, -0.165] n=3 | T3_discriminate -0.467 [-1.052, -0.146] n=3
+  ('views_const',): T2_transfer_goal -0.671 [-1.639, -0.174] n=3 | T3_discriminate -0.457 [-1.016, -0.150] n=3
+  ('views_full',): T2_transfer_goal -0.720 [-1.655, -0.127] n=3 | T3_discriminate -0.624 [-1.311, -0.086] n=3
+  ('views_parity',): T2_transfer_goal -0.778 [-1.708, -0.066] n=3 | T3_discriminate -0.745 [-1.295, -0.199] n=3
+
+## C1: kNN readout at 10% training (learning speed)
+  ('ideal',): T2_transfer_goal -1.193 [-1.398, -0.999] n=3 | T3_discriminate 0.339 [0.051, 0.496] n=3
+  ('ideal_folded',): T2_transfer_goal -0.056 [-0.670, 0.418] n=3 | T3_discriminate -0.569 [-0.716, -0.337] n=3
+  ('net_axis',): T2_transfer_goal 0.271 [0.197, 0.333] n=10 | T3_discriminate 0.060 [0.038, 0.077] n=10
+  ('net_const',): T2_transfer_goal 0.155 [0.120, 0.179] n=10 | T3_discriminate 0.012 [-0.012, 0.030] n=10
+  ('net_full',): T2_transfer_goal -0.036 [-0.257, 0.212] n=10 | T3_discriminate 0.539 [0.514, 0.558] n=10
+  ('net_parity',): T2_transfer_goal -0.134 [-0.263, 0.043] n=10 | T3_discriminate 0.494 [0.453, 0.531] n=10
+  ('untrained_axis',): T2_transfer_goal 0.153 [0.083, 0.216] n=3 | T3_discriminate 0.006 [-0.059, 0.042] n=3
+  ('untrained_const',): T2_transfer_goal 0.139 [0.059, 0.255] n=3 | T3_discriminate -0.018 [-0.073, 0.011] n=3
+  ('untrained_full',): T2_transfer_goal 0.111 [0.029, 0.152] n=3 | T3_discriminate 0.048 [-0.024, 0.109] n=3
+  ('untrained_parity',): T2_transfer_goal 0.127 [0.018, 0.203] n=3 | T3_discriminate 0.038 [-0.028, 0.096] n=3
+  ('views_axis',): T2_transfer_goal 0.029 [-0.129, 0.165] n=3 | T3_discriminate -0.069 [-0.174, 0.033] n=3
+  ('views_const',): T2_transfer_goal 0.021 [-0.064, 0.110] n=3 | T3_discriminate -0.082 [-0.183, -0.014] n=3
+  ('views_full',): T2_transfer_goal -0.038 [-0.207, 0.091] n=3 | T3_discriminate -0.082 [-0.183, 0.030] n=3
+  ('views_parity',): T2_transfer_goal -0.099 [-0.195, 0.041] n=3 | T3_discriminate -0.128 [-0.222, -0.073] n=3
+
+## C1: kNN readout at 25% training (learning speed)
+  ('ideal',): T2_transfer_goal -1.690 [-2.674, -1.042] n=3 | T3_discriminate 0.767 [0.674, 0.818] n=3
+  ('ideal_folded',): T2_transfer_goal 0.678 [0.551, 0.770] n=3 | T3_discriminate -0.300 [-0.732, -0.038] n=3
+  ('net_axis',): T2_transfer_goal 0.107 [-0.151, 0.445] n=10 | T3_discriminate -0.013 [-0.087, 0.142] n=10
+  ('net_const',): T2_transfer_goal 0.485 [0.395, 0.547] n=10 | T3_discriminate 0.078 [-0.061, 0.125] n=10
+  ('net_full',): T2_transfer_goal -0.320 [-0.626, -0.006] n=10 | T3_discriminate 0.586 [0.305, 0.704] n=10
+  ('net_parity',): T2_transfer_goal 0.023 [-0.149, 0.108] n=10 | T3_discriminate 0.713 [0.514, 0.766] n=10
+  ('untrained_axis',): T2_transfer_goal 0.061 [-0.154, 0.201] n=3 | T3_discriminate 0.013 [-0.086, 0.088] n=3
+  ('untrained_const',): T2_transfer_goal 0.074 [-0.132, 0.232] n=3 | T3_discriminate 0.005 [-0.110, 0.085] n=3
+  ('untrained_full',): T2_transfer_goal -0.007 [-0.161, 0.135] n=3 | T3_discriminate 0.064 [-0.058, 0.197] n=3
+  ('untrained_parity',): T2_transfer_goal 0.025 [-0.233, 0.154] n=3 | T3_discriminate 0.076 [-0.106, 0.198] n=3
+  ('views_axis',): T2_transfer_goal 0.406 [0.260, 0.556] n=3 | T3_discriminate 0.042 [0.005, 0.097] n=3
+  ('views_const',): T2_transfer_goal 0.431 [0.308, 0.534] n=3 | T3_discriminate 0.067 [0.027, 0.131] n=3
+  ('views_full',): T2_transfer_goal 0.306 [0.158, 0.421] n=3 | T3_discriminate 0.195 [0.145, 0.282] n=3
+  ('views_parity',): T2_transfer_goal 0.210 [0.089, 0.314] n=3 | T3_discriminate 0.240 [0.147, 0.350] n=3
+
+## E4: anchoring vs folding (C2 arena; j1_main references + j2_learned)
+  ('axis',): med_abs_D 0.097 [0.085, 0.108] n=10 | frac_neg 0.501 [0.496, 0.504] n=10 | consistency 0.531 [0.528, 0.534] n=10 | early_consistency 0.582 [0.579, 0.585] n=10 | late_consistency 0.571 [0.567, 0.573] n=10
+  ('const',): med_abs_D 0.111 [0.107, 0.117] n=10 | frac_neg 0.495 [0.491, 0.497] n=10 | consistency 0.528 [0.525, 0.530] n=10 | early_consistency 0.575 [0.571, 0.578] n=10 | late_consistency 0.569 [0.565, 0.573] n=10
+  ('full',): med_abs_D 0.468 [0.442, 0.505] n=10 | frac_neg 0.008 [0.006, 0.009] n=10 | consistency 0.978 [0.974, 0.983] n=10 | early_consistency 0.916 [0.905, 0.932] n=10 | late_consistency 0.957 [0.954, 0.959] n=10
+  ('parity',): med_abs_D 0.234 [0.211, 0.248] n=10 | frac_neg 0.081 [0.073, 0.093] n=10 | consistency 0.810 [0.785, 0.826] n=10 | early_consistency 0.701 [0.680, 0.717] n=10 | late_consistency 0.704 [0.684, 0.723] n=10
+  ('learned',): med_abs_D 0.115 [0.111, 0.121] n=10 | frac_neg 0.497 [0.495, 0.501] n=10 | consistency 0.533 [0.531, 0.535] n=10 | early_consistency 0.581 [0.575, 0.584] n=10 | late_consistency 0.567 [0.563, 0.572] n=10
+
+## Learned compass phase (j2_learned)
+  ('learned',): phase_orbit 0.539 [0.530, 0.543] n=10 | phase_block 0.504 [0.496, 0.512] n=10
+
+## Learned compass map quality
+  ('learned',): srsa_e 0.183 [0.159, 0.213] n=10 | spatial_info 0.901 [0.848, 0.923] n=10
+
+## E3 j5_d1: map quality (gate: untrained sRSA 0.24-0.26)
+  ('axis',): srsa_e 0.172 [0.160, 0.178] n=6 | spatial_info 0.888 [0.855, 0.923] n=6 | n_place_units 461.000 [457.000, 464.000] n=6
+  ('const',): srsa_e 0.177 [0.173, 0.185] n=6 | spatial_info 0.874 [0.763, 0.923] n=6 | n_place_units 455.333 [451.000, 464.000] n=6
+  ('full',): srsa_e 0.169 [0.163, 0.175] n=6 | spatial_info 0.870 [0.817, 0.951] n=6 | n_place_units 463.333 [453.000, 472.000] n=6
+  ('parity',): srsa_e 0.180 [0.177, 0.185] n=6 | spatial_info 0.858 [0.806, 0.897] n=6 | n_place_units 455.833 [452.000, 461.000] n=6
+
+## E3 j5_d1: phase
+  ('axis',): phase_orbit 0.539 [0.532, 0.545] n=6 | phase_block 0.500 [0.496, 0.506] n=6
+  ('const',): phase_orbit 0.534 [0.522, 0.541] n=6 | phase_block 0.504 [0.500, 0.508] n=6
+  ('full',): phase_orbit 0.545 [0.542, 0.551] n=6 | phase_block 0.505 [0.504, 0.507] n=6
+  ('parity',): phase_orbit 0.537 [0.533, 0.542] n=6 | phase_block 0.505 [0.499, 0.508] n=6
+
+## E3 j5_d3: map quality (gate: untrained sRSA 0.24-0.26)
+  ('axis',): srsa_e 0.165 [0.160, 0.171] n=6 | spatial_info 0.703 [0.642, 0.762] n=6 | n_place_units 464.167 [455.000, 469.000] n=6
+  ('const',): srsa_e 0.171 [0.168, 0.176] n=6 | spatial_info 0.660 [0.606, 0.713] n=6 | n_place_units 449.333 [441.000, 456.000] n=6
+  ('full',): srsa_e 0.164 [0.157, 0.166] n=6 | spatial_info 0.710 [0.657, 0.752] n=6 | n_place_units 464.000 [457.000, 469.000] n=6
+  ('parity',): srsa_e 0.170 [0.156, 0.178] n=6 | spatial_info 0.689 [0.636, 0.752] n=6 | n_place_units 456.500 [451.000, 461.000] n=6
+
+## E3 j5_d3: phase
+  ('axis',): phase_orbit 0.539 [0.534, 0.543] n=6 | phase_block 0.502 [0.497, 0.511] n=6
+  ('const',): phase_orbit 0.533 [0.527, 0.539] n=6 | phase_block 0.503 [0.499, 0.507] n=6
+  ('full',): phase_orbit 0.544 [0.535, 0.551] n=6 | phase_block 0.506 [0.497, 0.515] n=6
+  ('parity',): phase_orbit 0.536 [0.532, 0.540] n=6 | phase_block 0.506 [0.502, 0.512] n=6
+
+## Two rooms, paper's readouts (j3_comp)
+  ('rotation',): room_gen 0.988 [0.976, 0.995] n=8 | room_seen 0.998 [0.997, 0.998] n=8 | repetition -0.092 [-0.193, 0.050] n=8 | within_r2 0.838 [0.793, 0.890] n=8
+  ('translation',): room_gen 0.511 [0.506, 0.519] n=8 | room_seen 0.509 [0.499, 0.520] n=8 | repetition 0.997 [0.997, 0.998] n=8 | within_r2 0.964 [0.942, 0.973] n=8
+
+## C2: TD value readout (cross = room A goal vs room B partner; within = positive control)
+  ('network', 'rotation'): auc_cross_final 1.000 [1.000, 1.000] n=8 | auc_within_final 0.997 [0.994, 0.999] n=8 | eps_to_crit_cross 3.500 [1.000, 8.000] n=8 | eps_to_crit_within 3.125 [1.000, 5.000] n=8
+  ('network', 'translation'): auc_cross_final 0.499 [0.474, 0.514] n=8 | auc_within_final 0.976 [0.922, 0.997] n=8 | eps_to_crit_cross - | eps_to_crit_within 2.250 [1.000, 5.000] n=8
+  ('untrained', 'rotation'): auc_cross_final 0.535 [0.437, 0.662] n=3 | auc_within_final 0.545 [0.390, 0.801] n=3 | eps_to_crit_cross - | eps_to_crit_within 47.667 [18.000, 75.000] n=3
+  ('untrained', 'translation'): auc_cross_final 0.499 [0.477, 0.524] n=3 | auc_within_final 0.641 [0.457, 0.894] n=3 | eps_to_crit_cross - | eps_to_crit_within 18.333 [12.000, 25.000] n=3
+  eps_to_crit_cross reached: ('network', 'rotation'): 8/8, ('network', 'translation'): 0/8, ('untrained', 'rotation'): 0/3, ('untrained', 'translation'): 0/3
+
+## Room decoding with whole paths held out
+  ('rotation',): gen 0.987 [0.974, 0.996] n=8 | seen 0.998 [0.997, 0.999] n=8 | path_logit 0.996 [0.994, 0.997] n=8 | path_knn 0.997 [0.996, 0.998] n=8 | block_logit 0.942 [0.889, 0.981] n=8 | path_logit_dwell_0_2 0.858 [0.832, 0.890] n=8 | path_logit_dwell_3_9 0.987 [0.979, 0.995] n=8 | path_logit_dwell_10_99 1.000 [0.999, 1.000] n=8
+  ('translation',): gen 0.512 [0.507, 0.522] n=8 | seen 0.509 [0.498, 0.521] n=8 | path_logit 0.497 [0.488, 0.512] n=8 | path_knn 0.499 [0.489, 0.513] n=8 | block_logit 0.496 [0.470, 0.510] n=8 | path_logit_dwell_0_2 0.634 [0.595, 0.665] n=8 | path_logit_dwell_3_9 0.518 [0.484, 0.552] n=8 | path_logit_dwell_10_99 0.493 [0.484, 0.507] n=8
+
+## Group-graded generalization (c1_group_transfer.py; paths and orbits held out)
+  ('a2', 'axis'): transfer_0 0.945 [0.939, 0.949] n=6 | transfer_1 0.946 [0.942, 0.950] n=6 | transfer_2 - | transfer_3 - | leak_1 0.991 [0.985, 1.003] n=6 | leak_2 - | leak_3 -
+  ('a2', 'const'): transfer_0 0.483 [0.409, 0.562] n=6 | transfer_1 0.462 [0.364, 0.547] n=6 | transfer_2 - | transfer_3 - | leak_1 0.989 [0.972, 1.015] n=6 | leak_2 - | leak_3 -
+  ('a2', 'full'): transfer_0 0.957 [0.955, 0.961] n=6 | transfer_1 -0.823 [-3.580, 0.417] n=6 | transfer_2 - | transfer_3 - | leak_1 0.015 [0.013, 0.018] n=6 | leak_2 - | leak_3 -
+  ('a2', 'parity'): transfer_0 0.876 [0.865, 0.890] n=6 | transfer_1 -0.091 [-0.305, 0.131] n=6 | transfer_2 - | transfer_3 - | leak_1 0.042 [0.025, 0.062] n=6 | leak_2 - | leak_3 -
+  ('s2', 'axis'): transfer_0 0.945 [0.942, 0.947] n=10 | transfer_1 0.942 [0.939, 0.946] n=10 | transfer_2 - | transfer_3 - | leak_1 1.015 [1.001, 1.027] n=10 | leak_2 - | leak_3 -
+  ('s2', 'const'): transfer_0 0.726 [0.631, 0.767] n=10 | transfer_1 0.721 [0.589, 0.771] n=10 | transfer_2 - | transfer_3 - | leak_1 1.018 [1.005, 1.031] n=10 | leak_2 - | leak_3 -
+  ('s2', 'full'): transfer_0 0.959 [0.955, 0.965] n=10 | transfer_1 -7.468 [-16.288, -1.812] n=10 | transfer_2 - | transfer_3 - | leak_1 0.001 [-0.002, 0.004] n=10 | leak_2 - | leak_3 -
+  ('s2', 'learned'): transfer_0 0.783 [0.742, 0.811] n=10 | transfer_1 0.780 [0.731, 0.801] n=10 | transfer_2 - | transfer_3 - | leak_1 1.015 [1.003, 1.027] n=10 | leak_2 - | leak_3 -
+  ('s2', 'parity'): transfer_0 0.863 [0.842, 0.882] n=10 | transfer_1 -1.390 [-2.584, -0.759] n=10 | transfer_2 - | transfer_3 - | leak_1 -0.002 [-0.010, 0.005] n=10 | leak_2 - | leak_3 -
+  ('s4', 'axis'): transfer_0 -11.309 [-32.767, 0.709] n=8 | transfer_1 -112.721 [-460.726, -2.289] n=8 | transfer_2 -17.105 [-38.444, 0.673] n=8 | transfer_3 -124.385 [-517.473, -2.307] n=8 | leak_1 -0.000 [-0.019, 0.015] n=8 | leak_2 1.007 [0.998, 1.023] n=8 | leak_3 -0.004 [-0.014, 0.010] n=8
+  ('s4', 'const'): transfer_0 0.840 [0.736, 0.878] n=8 | transfer_1 0.828 [0.753, 0.863] n=8 | transfer_2 0.846 [0.762, 0.882] n=8 | transfer_3 0.860 [0.802, 0.880] n=8 | leak_1 0.976 [0.944, 1.007] n=8 | leak_2 1.011 [0.965, 1.038] n=8 | leak_3 1.001 [0.982, 1.019] n=8
+  ('s4', 'full'): transfer_0 -83.829 [-423.273, -3.638] n=8 | transfer_1 -864.059 [-3914.361, -34.826] n=8 | transfer_2 -2119.343 [-9448.179, -56.979] n=8 | transfer_3 -766.816 [-4567.945, -73.151] n=8 | leak_1 -0.006 [-0.010, 0.001] n=8 | leak_2 0.018 [0.014, 0.023] n=8 | leak_3 -0.002 [-0.006, 0.002] n=8
+  ('s4', 'parity'): transfer_0 -14.785 [-34.949, 0.791] n=8 | transfer_1 -179.238 [-531.549, 0.248] n=8 | transfer_2 -340.583 [-1581.022, -1.240] n=8 | transfer_3 -35.552 [-121.108, 0.054] n=8 | leak_1 0.209 [0.173, 0.249] n=8 | leak_2 -0.049 [-0.076, -0.034] n=8 | leak_3 0.083 [0.066, 0.107] n=8
+
+## C2 v2: value leakage into room B; cross AUC by steps since entry (cell-stratified)
+  ('network', 'rotation'): auc_cross_final 1.000 [0.999, 1.000] n=8 | auc_within_final 0.997 [0.995, 0.999] n=8 | leak_final -0.092 [-0.148, -0.009] n=8 | leak_max 0.316 [0.167, 0.658] n=8 | auc_cross_dwell_0_2 0.984 [0.962, 0.995] n=8 | auc_cross_dwell_3_9 1.000 [1.000, 1.000] n=8 | auc_cross_dwell_10_99 1.000 [1.000, 1.000] n=8
+  ('network', 'translation'): auc_cross_final 0.499 [0.474, 0.514] n=8 | auc_within_final 0.976 [0.922, 0.997] n=8 | leak_final 1.001 [0.981, 1.032] n=8 | leak_max 1.023 [0.993, 1.039] n=8 | auc_cross_dwell_0_2 0.569 [0.498, 0.600] n=8 | auc_cross_dwell_3_9 0.502 [0.455, 0.534] n=8 | auc_cross_dwell_10_99 0.497 [0.487, 0.519] n=8
+  ('untrained', 'rotation'): auc_cross_final 0.535 [0.437, 0.662] n=3 | auc_within_final 0.545 [0.390, 0.801] n=3 | leak_final -0.277 [-1.203, 0.453] n=3 | leak_max 3.576 [1.038, 6.945] n=3 | auc_cross_dwell_0_2 0.481 [0.402, 0.611] n=3 | auc_cross_dwell_3_9 0.489 [0.454, 0.528] n=3 | auc_cross_dwell_10_99 0.550 [0.433, 0.707] n=3
+  ('untrained', 'translation'): auc_cross_final 0.499 [0.477, 0.524] n=3 | auc_within_final 0.641 [0.457, 0.894] n=3 | leak_final 1.174 [0.940, 1.322] n=3 | leak_max 2.480 [1.074, 4.756] n=3 | auc_cross_dwell_0_2 0.543 [0.479, 0.600] n=3 | auc_cross_dwell_3_9 0.525 [0.498, 0.567] n=3 | auc_cross_dwell_10_99 0.495 [0.475, 0.523] n=3
+
+## Annulus (j4_a2): phase
+  ('axis',): phase_orbit 0.526 [0.520, 0.535] n=6 | phase_block 0.492 [0.488, 0.498] n=6
+  ('const',): phase_orbit 0.521 [0.514, 0.531] n=6 | phase_block 0.494 [0.488, 0.498] n=6
+  ('full',): phase_orbit 0.979 [0.975, 0.981] n=6 | phase_block 0.983 [0.979, 0.986] n=6
+  ('parity',): phase_orbit 0.948 [0.941, 0.958] n=6 | phase_block 0.935 [0.923, 0.953] n=6

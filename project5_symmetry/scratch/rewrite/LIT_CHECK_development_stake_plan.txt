@@ -1,0 +1,19 @@
+PLAN (verified-research, in-session fallback; /deep-research cannot be started by a subagent)
+Question: which motivation-paragraph claims S1-S7 (development / natural-environment stake) have primary-source support?
+Not redone: BIOLOGY_LEDGER.md (Zhang 2022, LaChance 2024, anatomy), LIT_CHECK_framing2.md (Jeffery 2023, Grieves 2016/2018,
+Harland 2017, Spiers 2015, Gornet 2024, Yu 2025 abstract/Fig1, Abrate 2026 abstract).
+Sub-questions and source strategy:
+ S1 standard enclosures + polarising cue card: Muller & Kubie 1987 (JNeurosci, open full text), Muller, Kubie & Ranck 1987 (cylinder+card),
+    Taube, Muller & Ranck 1990b (cue card rotation, HD), Hafting 2005 (box), any review describing standard enclosures.
+ S2 geometry shapes fields: O'Keefe & Burgess 1996 Nature; Barry et al. 2007 Nat Neurosci; Krupic et al. 2015 Nature; Stensola 2015; Krupic 2018 Science.
+ S3 development: Langston 2010 Science; Wills 2010 Science; Bjerknes 2014/2018; Tan 2017 / Tan 2015 (Wills lab); Muessig 2019/2015; Wills 2012 review.
+ S4 rearing environment: search spherical rearing (Ulanovsky? "rats raised in a sphere" Jeffery?), dark rearing HD/grid (Bjerknes 2015? Chen 2016?),
+    "raised in an environment without straight walls", Tan? "visual experience development grid cells".
+ S5 large/natural: Eliav 2021 Science; Rich 2014 Science; Harland 2021 Curr Biol large mazes; wild-caught / free-living recordings (Ulanovsky natural
+    navigation; wild rodents? "wild-caught" place cells?).
+ S6 models: Abrate 2026 body (environment variable?), Yu 2025 body (environment symmetry?), Gornet & Thomson 2024 (environment), plus search.
+ S7 ecological validity argument: Ulanovsky & Moss? "Neuroscience: natural behavior" reviews (Krakauer 2017? Miller 2022 natural neuroscience;
+    Yartsev 2017 "The emperor's new wardrobe"; Ulanovsky 2018 bats natural; Dennis 2021 "naturalistic", Shamash?). Quote only if it mentions lab enclosure simplicity.
+Fetch routes: Europe PMC REST fullTextXML for PMC papers; jneurosci.org; bioRxiv full text; arXiv html.
+Sufficient answer: per S, at least one fetched primary page + verbatim quote, or explicit NOT FOUND. Every source tagged VERIFIED / NOT VERIFIED.
+Evidence: LIT_CHECK_development_stake.md section 2. Verification: fresh-context subagent re-reads load-bearing quotes.

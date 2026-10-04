@@ -1,0 +1,44 @@
+## Table cells: mean phase_block (and c4_block in s4), n counted from rows
+  s1 axis: phase_block 0.964 n=10
+  s1 const: phase_block 0.960 n=10
+  s1 full: phase_block 0.967 n=10
+  s1 parity: phase_block 0.963 n=10
+  s2 axis: phase_block 0.501 n=10
+  s2 const: phase_block 0.502 n=10
+  s2 full: phase_block 0.967 n=10
+  s2 parity: phase_block 0.952 n=10
+  s4 axis: phase_block 0.505 n=8 | c4_block 0.472 n=8
+  s4 const: phase_block 0.506 n=8 | c4_block 0.248 n=8
+  s4 full: phase_block 0.970 n=8 | c4_block 0.945 n=8
+  s4 parity: phase_block 0.917 n=8 | c4_block 0.855 n=8
+
+## Matched pair: parity vs axis, phase_block, two-sided exact Mann-Whitney (as in Methods); Bonferroni x3
+  s1: parity 0.963 (n=10) axis 0.964 (n=10) diff -0.001 U=38 p=0.39 bonf=1
+  s2: parity 0.952 (n=10) axis 0.501 (n=10) diff 0.451 U=100 p=1.1e-05 bonf=3.2e-05
+  s4: parity 0.917 (n=8) axis 0.505 (n=8) diff 0.412 U=64 p=0.00016 bonf=0.00047
+
+## One-sample t-tests against the group floor
+  s2 axis phase_block vs 0.5: mean 0.501 t(9)=0.39 p=0.703
+  s2 const phase_block vs 0.5: mean 0.502 t(9)=1.26 p=0.238
+  s4 axis phase_block vs 0.5: mean 0.505 t(7)=2.41 p=0.0468
+  s4 const phase_block vs 0.5: mean 0.506 t(7)=2.62 p=0.0345
+  s4 const c4_block vs 0.25: mean 0.248 t(7)=-1.36 p=0.217
+  s4 axis c4_block vs 0.5: mean 0.472 t(7)=-14.10 p=2.14e-06
+
+## Orbit-held-out decoder (paper's original scheme) on the same fresh seeds
+  s1 axis: phase_orbit 0.972 n=10
+  s1 const: phase_orbit 0.971 n=10
+  s2 axis: phase_orbit 0.540 n=10
+  s2 const: phase_orbit 0.528 n=10
+  s4 axis: phase_orbit 0.540 n=8
+  s4 const: phase_orbit 0.526 n=8
+
+## Bound table: mean |measured - predicted| over 12 cells = 0.024
+
+## Learned compass (j2_learned) s2 learned: phase_orbit 0.539 phase_block 0.504 n=10
+
+## Mirror identity, trained C2 networks (max |h - h_mirror|)
+  axis: max_hidden_diff max 0.000 n=10
+  const: max_hidden_diff max 0.000 n=10
+  full: max_hidden_diff max 4.312 n=10
+  parity: max_hidden_diff max 4.304 n=10

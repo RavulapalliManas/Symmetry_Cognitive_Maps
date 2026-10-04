@@ -98,10 +98,10 @@ makeup. Bars are mean $\pm$ s.e.m.\ over networks.}
 dimensions (one point per passable cell, coloured by angle around the arena centre). Position is
 mapped smoothly in every arena, but the manifolds are high-dimensional: three principal
 components capture only $34$--$41\%$ of the variance, and no low-dimensional loop is visible even
-for the annulus ($b_1 = 1$) or the theta and figure-8 arenas ($b_1 = 2$). This is consistent
-with the persistent-homology analysis, which does not recover the arenas' loop topology (main
-text, Limitations): the code is metrically organised well before, and without ever cleanly
-acquiring, the arena's topology.}
+for the annulus ($b_1 = 1$) or the theta and figure-8 arenas ($b_1 = 2$). We do not read topology
+from these networks: a persistent-homology readout on six principal components recovers the correct
+first Betti number in only $15$ of $45$ ideal place codes of known topology
+(\texttt{b1\_readout\_groundtruth.csv}).}
 \end{figure}
 
 \clearpage
@@ -118,8 +118,7 @@ readout.
 \caption{Diffusion-map embeddings. \textbf{Top:} topology arenas, coloured by arena angle. The
 open arena shows no angular loop in the leading diffusion coordinates (loop score $0.09$), whereas
 the annulus, theta and figure-8 arenas do ($0.61$--$0.83$); the manifolds nonetheless remain
-moderately high-dimensional (intrinsic dimension $5$--$7$), consistent with the persistent-homology
-result that a single loop is recoverable but higher-genus topology is not. \textbf{Bottom:} the
+moderately high-dimensional (intrinsic dimension $5$--$7$). \textbf{Bottom:} the
 $C_2$ fold, coloured by orbit tag. The diffusion distance between a position and its $180^\circ$
 image, in units of the distance to a spatial neighbour, is $3.79$ under \textit{full} and $2.72$
 under \textit{parity} but collapses to $0.22$ under \textit{axis}: the fold is a property of the
@@ -127,7 +126,7 @@ diffusion geometry, not of any linear projection.}
 \end{figure}
 
 \clearpage
-\section{The wake manifold has the topology of $X/G$, not $X$}
+\section{The wake manifold has the geometry of $X/G$, not $X$}
 
 The previous section's diffusion-distance collapse (position vs.\ $180^\circ$ image, $0.22$ under
 \textit{axis} against $2.72$--$3.79$ for the non-invariant encodings) says the fold shows up in a
@@ -160,7 +159,7 @@ Table~\ref{tabS:funddomain} gives the ratio for each of the five seeds per encod
 $180^\circ$ image; under \textit{full} the same ratio is $0.85$--$0.89$, statistically
 indistinguishable from a pair with no relationship at all. The separation is complete across all
 five seeds of each encoding (Mann--Whitney $U=0$, $p=0.004$, the exact floor at $n=5$ vs.\ $5$).
-This is the topological reading of the quotient law: the network does not merely fail to
+This is the geometric reading of the quotient law: the network does not merely fail to
 discriminate $180^\circ$-related positions, as the orbit-phase decoding in the main text already
 shows; it collapses them onto (approximately) the same point of a folded manifold, so that the
 wake code under a fully $G$-invariant compass is a map of the fundamental domain, glued, not a map
@@ -362,7 +361,9 @@ the drop the fold itself contributes (the $0.14$ between the $C_1$ and $C_2$ are
 The rate-map $C_2$ symmetry index likewise already reads $0.61$ in the $C_1$ arena under \textit{axis}
 (against the $0.97$ it reaches when the map genuinely folds), and the directional tuning curve is
 already $93\%$ bidirectional there. All three are facts about the compass, not the map; only orbit-phase
-decoding keeps a null that stays where it should ($0.971$ in $C_1$, $0.552$ in $C_2$ under \textit{axis}).
+decoding keeps a null that stays where it should ($0.971$ in $C_1$, $0.552$ in $C_2$ under \textit{axis},
+with the orbit-held-out decoder; $0.964$ and $0.501$ with trajectories also held out, main text
+Table~1).
 
 \clearpage
 \section{The quotient in the population code}
@@ -388,5 +389,226 @@ and falling into the symmetric arenas, the descriptive correlate of the fold. Ar
 $C_1$/$C_2$/$C_4$.}
 \label{figS:population}
 \end{figure}
+
+\clearpage
+\section{Other architectures: the fold is general, separating partners is not}
+\label{si:arch}
+
+The fold under the axis bit or with no heading follows from the inputs: a trajectory and its half-turn
+image present identical inputs, so any deterministic network driven from the same starting state passes
+through identical states. Whether a network separates partners when its inputs allow it is a different
+question. We trained three other predictors in the $C_2$ arena with the four head-direction signals of
+the main text: a GRU and an LSTM with $500$ units, and a causal transformer ($4$ layers, $4$ heads,
+width $256$) that sees a strict window of the last $64$ steps. All three predict the next view from the
+current view, the current movement signals and the next heading and speed, which is next-step prediction rather than the five-step rollout
+of the main networks, and start from a zero state. Five networks were trained per architecture and
+signal for $30{,}000$ steps, keeping the weights of lowest validation loss; two untrained networks per
+cell give the starting point. The predictions were written before training: under the axis bit and
+with no heading every network folds; under the full heading and the flipped bit every network separates
+partners (phase accuracy above $0.9$ and goal value carried into the half-turn copy below $0.1$). Phase
+accuracy uses the decoder of the main text, with trajectories and orbits held out
+(Table~\ref{tabS:arch}; \texttt{checks/L1/l1\_networks.csv}).
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Orbit-phase accuracy and goal value carried into the half-turn copy for three other predictors
+in the $C_2$ arena (chance $0.5$; carried value $1$ in full, $0$ kept). Trained: mean [min, max], $n = 5$
+networks; untrained: mean, $n = 2$. Main networks (pRNN, $n = 10$) for comparison.}
+\label{tabS:arch}
+\begin{tabular}{llccc}
+\toprule
+predictor & signal & phase, trained & carried, trained & phase, untrained \\
+\midrule
+GRU         & full   & 0.957 [0.952, 0.964] & 0.030 & 0.672 \\
+GRU         & flipped bit & 0.869 [0.847, 0.925] & 0.115 & 0.630 \\
+GRU         & axis bit    & 0.503 [0.496, 0.519] & 1.034 & 0.495 \\
+GRU         & none   & 0.498 [0.481, 0.508] & 1.034 & 0.494 \\
+LSTM        & full   & 0.966 [0.960, 0.972] & 0.013 & 0.698 \\
+LSTM        & flipped bit & 0.905 [0.871, 0.945] & 0.084 & 0.646 \\
+LSTM        & axis bit    & 0.499 [0.495, 0.504] & 1.006 & 0.498 \\
+LSTM        & none   & 0.500 [0.499, 0.501] & 1.030 & 0.495 \\
+transformer & full   & 0.492 [0.490, 0.493] & 1.004 & 0.774 \\
+transformer & flipped bit & 0.514 [0.507, 0.522] & 0.954 & 0.679 \\
+transformer & axis bit    & 0.489 [0.484, 0.492] & 1.013 & 0.484 \\
+transformer & none   & 0.487 [0.477, 0.496] & 1.020 & 0.490 \\
+pRNN        & full / flipped / axis / none & 0.967 / 0.952 / 0.501 / 0.502 & 0.001 / $-0.002$ / 1.015 / 1.018 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fold held everywhere. Mirrored trajectories gave identical states in all $42$ networks under the
+axis bit and with no heading, trained and untrained, and every trained network sat at chance. Separating
+partners did not hold everywhere: the prediction failed in $17$ of $30$ networks. The GRU and the LSTM
+separate partners under the full heading ($0.957$ and $0.966$) and, less strongly than the main networks
+($0.952$), under the flipped bit ($0.869$ and $0.905$); $4$ of $5$ GRU and $3$ of $5$ LSTM networks fell
+below the declared bar under the flipped bit. The matched pair still separates completely in both
+(every flipped-bit network above every axis-bit network; Mann--Whitney $p = 0.0079$, $n = 5$ each). The
+transformer separates nothing, even under the full heading ($0.492$), and carries a goal into the
+half-turn copy under every signal ($0.954$--$1.020$). Untrained, it reads $0.774$ under the full
+heading, so training removes the partner information. It predicts the held-out views better than the
+recurrent networks do (validation loss $2\times10^{-6}$ under the full heading, against $3.2\times10^{-4}$
+for the GRU and $2.1\times10^{-4}$ for the LSTM), so the objective can be met without separating partners. Next-step prediction can be solved from features
+the half-turn leaves unchanged, such as the turn the agent makes, together with views retrieved from the
+context window; we infer that the transformer takes this route, but we did not test it. In an
+exploratory analysis made after the data, its residual stream read $0.492$--$0.516$ after every block
+under the full heading ($n = 5$).
+
+Two limits apply. The objective differs from that of the main networks, so these runs do not show
+whether the five-step rollout explains the main networks' stronger result under the flipped bit; a GRU
+trained with that rollout tests this. And the GRU and LSTM under the full heading had not converged:
+their mean validation loss still fell by $17\%$ and $16\%$ between steps $23{,}000$ and $30{,}000$. The
+transformer's lower loss is compared with these unconverged networks.
+
+\clearpage
+\section{Training: rotated rooms are pulled together before they separate}
+\label{si:dynamics}
+
+We followed the two-room networks through training, at ten checkpoints from step $0$ to step $80{,}000$
+($n = 8$ networks per arrangement; \texttt{analysis/training\_dynamics.py},
+\texttt{checks/dynamics/all\_checkpoints.csv}). Three readouts were taken at each checkpoint: the
+fraction of population variance that differs between a cell in one room and its partner in the other,
+estimated from two independent halves of the paths so that noise does not inflate it; the repetition
+score of the main text; and room decoding with whole paths held out. These are trajectories of model
+training, not of an animal's development (Table~\ref{tabS:dyn}).
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Two-room networks during training (mean of $n = 8$). Variance differing between rooms: fraction
+of population variance that differs between partner cells. Room decoding: whole paths held out, chance
+$0.5$. Seven of the ten checkpoints are shown (all are in \texttt{training\_dynamics\_rooms.csv}). These are
+the replicate two-room networks of the value readouts, not the networks of the main-text two-room
+figure.}
+\label{tabS:dyn}
+\begin{tabular}{rcccccc}
+\toprule
+ & \multicolumn{3}{c}{rotation} & \multicolumn{3}{c}{translation} \\
+step & variance differing & repetition & room decoding & variance differing & repetition & room decoding \\
+\midrule
+0      & 0.106 & 0.746 & 0.643 & 0.003 & 0.929 & 0.498 \\
+250    & 0.011 & 0.975 & 0.717 & 0.001 & 0.991 & 0.497 \\
+1000   & 0.015 & 0.971 & 0.779 & 0.000 & 0.994 & 0.499 \\
+2000   & 0.141 & 0.810 & 0.903 & 0.000 & 0.996 & 0.496 \\
+4000   & 0.336 & 0.414 & 0.977 & 0.000 & 0.997 & 0.498 \\
+8000   & 0.398 & 0.139 & 0.993 & 0.000 & 0.997 & 0.495 \\
+80000  & 0.435 & $-0.102$ & 0.996 & 0.000 & 0.998 & 0.500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Translated rooms share one code throughout. The variance that differs between them is at most $0.003$ at
+every checkpoint and $0.000$ from step $500$ on, repetition rises from $0.929$ to $0.998$, and room
+decoding stays at chance ($0.495$--$0.500$). Rotated rooms take two stages. In the first $250$ steps the
+variance that differs between them falls from $0.106$ to $0.011$ and repetition rises from $0.746$ to
+$0.975$, while the training loss falls from $0.149$ to $0.060$: the code first moves toward the fold.
+From step $1{,}000$ on the rooms separate, and by step $8{,}000$ the differing variance is $0.398$ and
+repetition $0.139$. Room decoding rises at every checkpoint ($0.643$, $0.717$, $0.779$ and $0.993$ at
+steps $0$, $250$, $1{,}000$ and $8{,}000$), so the early pull toward a shared code moves most of the
+variance, not the information that separates the rooms. We read the first stage as the network learning
+what the two rooms share, the views and their layout, before it learns how they differ; this reading is
+not tested here.
+
+\clearpage
+\section{A slow context state and rate remapping}
+\label{si:context}
+
+Spiers et al. (2015) found place fields that repeat across identical compartments together with a slight
+rate-based discrimination between them. We asked whether a minimal addition, a slow context state, makes
+the network show that combination when a weak cue (a tint of the views) distinguishes the rooms. Eight
+context units integrate their drive with a time constant of $20$ steps. The drive comes either from the
+hidden state or from a fixed random projection of the view, a pathway like the input from lateral
+entorhinal cortex, and the context enters the hidden state either as a multiplicative gain or additively.
+Every variant trains the same $8{,}008$ context parameters and is identical to the standard network at
+initialisation. Four variants $\times$ three cue levels (tint $0$, $1/255$ and $2/255$; single-view
+$d' = 0$, $0.95$ and $1.90$) $\times$ $6$ seeds were trained on views that keep the tint in floating point;
+the control is the replicate sweep of networks without a context state, trained on identical inputs
+(\texttt{training/context\_arms.py}; \texttt{context\_arms.csv}). The declared criterion, written before
+training, was repetition of at least $0.80$, room decoding of at least $0.55$ with paths and local cells
+held out, and a rate asymmetry above the variant's own no-cue maximum (Table~\ref{tabS:context}).
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Room decoding with paths and local cells held out (chance $0.5$), by cue level, for the four
+context variants and the control without a context state ($n = 6$ networks each). Context: room decoded
+from the context units themselves at the strongest cue.}
+\label{tabS:context}
+\begin{tabular}{lcccc}
+\toprule
+variant & no cue & $d' = 0.95$ & $d' = 1.90$ & context, $d' = 1.90$ \\
+\midrule
+hidden-state drive, gain      & 0.510 & 0.522 & 0.548 & 0.653 \\
+hidden-state drive, additive  & 0.517 & 0.528 & \textbf{0.573} & 0.689 \\
+view drive, gain              & 0.503 & 0.516 & 0.541 & 0.742 \\
+view drive, additive          & 0.501 & 0.516 & 0.541 & 0.574 \\
+no context state (control)    & 0.504 & 0.519 & 0.538 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No variant met the declared criterion: the rate asymmetry stayed between $0.022$ and $0.029$ in every
+cell. That readout, however, cannot see a weak rate code. On synthetic codes, a rate remap with a gain
+standard deviation of $0.4$ reads $0.186$ against $0.039$ for a pure fold, but a weak one (standard
+deviation $0.1$) reads $0.043$, with repetition unchanged ($0.9996$), while room decoding with paths and
+local cells held out reads $0.749$ ($n = 3$ codes each; \texttt{synthetic\_room\_readouts.csv}). A pure
+global remap also reads $0.696$ on that decoder, so room decoding needs repetition beside it to tell a
+rate code from a global remap. By room decoding, one variant, hidden-state drive with additive entry,
+exceeds the control at the strongest cue ($0.573$ against $0.538$; Mann--Whitney $p = 0.0022$, $n = 6$
+each); the others do not ($p \ge 0.48$). The context units carry room information, most with the view
+drive ($0.742$), but little of it reaches the hidden state ($0.541$), and repetition stays at $0.996$ to
+$0.997$ in every cell. A context state of this kind adds little to the weak, cue-driven room signal that
+the network without it already shows (main text, Discussion). A first version (hidden-state drive, gain,
+cue rounded to $1/255$ steps) gave the same result.
+
+\clearpage
+\section{Slow units and the persistence of the room code}
+\label{si:slow}
+
+In the translation two-room maze the trained networks keep a memory of the last room entry,
+strongest in the first three steps, and otherwise the two rooms share one map (main text). Mice keep a code for the most recent
+entryway of a compartment for longer: in CA1 and CA3, ``reliable remapping was observed when including
+only data recorded at least 5\,s since entering the compartment'' (Keinath et al., 2020). We asked
+whether a minimal change, a fraction of units with a long time constant, lets a predictive network keep
+an entry code without escaping the fold. In $20\%$ of units the state is a leaky average,
+$h_t = (1-\alpha)h_{t-1} + \alpha f_t$ with $\alpha = 1/50$, where $f_t$ is the standard update; all other
+units keep $\alpha = 1$, which reproduces the standard cell exactly. Slow and control networks were
+paired (identical initial weights, $8$ seeds per maze) and trained for $80{,}000$ steps
+(\texttt{experiments/run\_l5\_slow\_context.py}). The predictions were written before training. The
+time constant is an operating point, not a fit: steps are not calibrated to seconds in this model. Room
+decoding holds out whole paths, by steps since entry (\texttt{checks/L5/L5\_room\_networks.csv};
+Table~\ref{tabS:slow}).
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Room decoding with whole paths held out, by steps since entering the room (chance $0.5$), for
+paired control and slow-unit networks ($n = 8$ each). Difference: slow minus control, with the number of
+seeds in which it is positive and an exact Wilcoxon test.}
+\label{tabS:slow}
+\begin{tabular}{llccc}
+\toprule
+maze & readout & control & slow units & difference \\
+\midrule
+translation & steps $0$--$2$  & 0.643 & 0.638 & $-0.004$ ($5/8$, $p = 1$) \\
+translation & steps $3$--$9$  & 0.526 & 0.636 & $+0.110$ ($8/8$, $p = 0.0078$) \\
+translation & step $10$ on    & 0.488 & 0.567 & $+0.078$ ($8/8$, $p = 0.0078$) \\
+translation & paths and cells held out & 0.501 & 0.560 & $+0.059$ ($8/8$, $p = 0.0078$) \\
+rotation    & steps $0$--$2$  & 0.849 & 0.785 & $-0.065$ ($0/8$, $p = 0.0078$) \\
+rotation    & step $10$ on    & 1.000 & 1.000 & $+0.000$ ($3/8$, $p = 0.84$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Slow units make the room code persist. In the translation maze, room decoding from step $10$ on rises
+from $0.488$ to $0.567$, higher in every seed, and the gain is learned: untrained networks show none
+($0.497$ and $0.506$). The fold does not break. The declared bar for escaping it, decoding of at least
+$0.60$ from step $10$ on, is missed, and field repetition is unchanged ($0.998$ and $0.997$). The added
+memory has a cost. In the rotation maze, the room decodes less well in the first three steps after
+entry ($0.785$ against $0.849$, lower in every seed); we infer that the slow units carry the previous
+room into the next one, but we did not test it. Two declared predictions failed: that the cost at entry
+would stay within $0.02$, and that untrained slow networks would already hold the room. The time-in-room
+bins are not balanced by local cell; in the standard networks, balancing them changes the entry bin
+from $0.632$ to $0.645$.
 
 \end{document}

@@ -1,0 +1,259 @@
+{
+ "label": "front_draft_v3",
+ "file": "../rewrite/draft_v3_front.tex",
+ "source_lines": 128,
+ "whole_body": {
+  "block": "WHOLE_BODY",
+  "words": 1539,
+  "sentences": 73,
+  "paragraphs": 9,
+  "sent_mean": 21.1,
+  "sent_median": 21,
+  "sent_p90": 37.0,
+  "sent_max": 61,
+  "pct_sent_gt30": 21.9,
+  "pct_sent_gt40": 4.1,
+  "para_mean_words": 171,
+  "para_max_words": 234,
+  "pct_para_gt200w": 22.2,
+  "flesch_reading_ease": 50.7,
+  "fk_grade": 11.4,
+  "stat_tokens_per_100w": 0.84,
+  "symbol_tokens_per_100w": 0.71,
+  "cites_per_100w": 1.3,
+  "refs_per_100w": 0.45,
+  "items_per_sent_mean": 21.8,
+  "nominalizations_per_100w": 4.61,
+  "passive_per_100sent": 16.4,
+  "paren_word_share_pct": 1.5,
+  "semicolons_per_sent": 0.15,
+  "colons_per_sent": 0.14,
+  "we_per_100w": 0.45,
+  "fwd_pointers_per_1000w": 2.6,
+  "ai_vocab_hits": 0,
+  "vague_hedge_hits": 2,
+  "connective_starts": {
+   "and": 2,
+   "here": 1
+  }
+ },
+ "blocks": [
+  {
+   "block": "Abstract",
+   "words": 198,
+   "sentences": 10,
+   "paragraphs": 1,
+   "sent_mean": 19.8,
+   "sent_median": 21.5,
+   "sent_p90": 26.5,
+   "sent_max": 31,
+   "pct_sent_gt30": 10.0,
+   "pct_sent_gt40": 0.0,
+   "para_mean_words": 198,
+   "para_max_words": 198,
+   "pct_para_gt200w": 0.0,
+   "flesch_reading_ease": 50.0,
+   "fk_grade": 11.2,
+   "stat_tokens_per_100w": 0.0,
+   "symbol_tokens_per_100w": 0.0,
+   "cites_per_100w": 0.0,
+   "refs_per_100w": 0.0,
+   "items_per_sent_mean": 19.8,
+   "nominalizations_per_100w": 5.05,
+   "passive_per_100sent": 10.0,
+   "paren_word_share_pct": 1.5,
+   "semicolons_per_sent": 0.3,
+   "colons_per_sent": 0.1,
+   "we_per_100w": 0.51,
+   "fwd_pointers_per_1000w": 0.0,
+   "ai_vocab_hits": 0,
+   "vague_hedge_hits": 0,
+   "connective_starts": {}
+  },
+  {
+   "block": "Introduction",
+   "words": 1341,
+   "sentences": 63,
+   "paragraphs": 8,
+   "sent_mean": 21.3,
+   "sent_median": 20,
+   "sent_p90": 37.0,
+   "sent_max": 61,
+   "pct_sent_gt30": 23.8,
+   "pct_sent_gt40": 4.8,
+   "para_mean_words": 167.6,
+   "para_max_words": 234,
+   "pct_para_gt200w": 25.0,
+   "flesch_reading_ease": 50.8,
+   "fk_grade": 11.5,
+   "stat_tokens_per_100w": 0.97,
+   "symbol_tokens_per_100w": 0.82,
+   "cites_per_100w": 1.49,
+   "refs_per_100w": 0.52,
+   "items_per_sent_mean": 22.1,
+   "nominalizations_per_100w": 4.55,
+   "passive_per_100sent": 17.5,
+   "paren_word_share_pct": 1.5,
+   "semicolons_per_sent": 0.13,
+   "colons_per_sent": 0.14,
+   "we_per_100w": 0.45,
+   "fwd_pointers_per_1000w": 3.0,
+   "ai_vocab_hits": 0,
+   "vague_hedge_hits": 2,
+   "connective_starts": {
+    "and": 2,
+    "here": 1
+   }
+  }
+ ],
+ "captions": {
+  "n_captions": 0,
+  "caption_words_mean": null,
+  "caption_words_max": null,
+  "caption_words_total": 0,
+  "caption_sent_mean": null,
+  "caption_sent_p90": null
+ },
+ "formal_blocks": 0,
+ "top_sentences": [
+  {
+   "words": 61,
+   "line": 69,
+   "block": "Introduction",
+   "text": "Head-direction cells are adult-like when rat pups first explore outside the nest, while place and grid cells mature more gradually , and the geometry an animal grows up in changes its place code: rats raised in spheres map the two ends of a linear track more a"
+  },
+  {
+   "words": 44,
+   "line": 95,
+   "block": "Introduction",
+   "text": "A map folds when symmetry partners land on the same population state, so that the population traces out a copy of the quotient space : the arena with each orbit collapsed to a point, where is the group of symmetries that the inputs leave unchanged."
+  },
+  {
+   "words": 44,
+   "line": 69,
+   "block": "Introduction",
+   "text": "In our networks, the single-cell score that correlates a cell's firing map with its own rotation reports symmetry even in an arena that has none, so a score of this kind cannot by itself show that a map gives two places one code (Results)."
+  },
+  {
+   "words": 40,
+   "line": 83,
+   "block": "Introduction",
+   "text": "We also changed the objective while holding the network and its inputs fixed, from predicting upcoming views to reconstructing the current one, which no animal experiment can do, and silenced the head-direction signal in trained networks to model a lesion."
+  },
+  {
+   "words": 38,
+   "line": 104,
+   "block": "Introduction",
+   "text": "Fourth, the compartment networks repeat their fields across translated rooms and fold them, with room identity barely decodable, while rotated rooms are separated (Fig c); silencing the head-direction signal reproduces the direction of Harland's lesion result "
+  },
+  {
+   "words": 38,
+   "line": 43,
+   "block": "Introduction",
+   "text": "An ideal predictor needs to distinguish two histories only when they predict different futures, and the coarsest such partition of histories defines the causal states of a process , which recurrent networks trained to predict their next observation approximate"
+  },
+  {
+   "words": 37,
+   "line": 83,
+   "block": "Introduction",
+   "text": "Recurrent networks were trained only to predict their upcoming egocentric views , in arenas whose landmark layouts have no symmetry ( ), a half-turn symmetry ( ) or a quarter-turn symmetry ( ), and in mazes of identical compartments modelled on the rodent expe"
+  },
+  {
+   "words": 37,
+   "line": 69,
+   "block": "Introduction",
+   "text": "In a classic recording arena, a cylinder with one cue card, removing the card leaves place fields intact but free to rotate to unpredictable angles , and a cue card turns a box's twofold rotational symmetry into onefold ."
+  },
+  {
+   "words": 37,
+   "line": 30,
+   "block": "Introduction",
+   "text": "Author set the same four compartments side by side, so that a translation relates them, or at to one another, so that a rotation relates them; in the second arrangement \"significantly less place field repetition was apparent."
+  },
+  {
+   "words": 35,
+   "line": 104,
+   "block": "Introduction",
+   "text": "Second, networks separate what their inputs allow and fold the rest: across twelve combinations of arena and heading signal, accuracy matches the limit set by what the inputs can distinguish to within on average (Table )."
+  },
+  {
+   "words": 35,
+   "line": 104,
+   "block": "Introduction",
+   "text": "In the arena, the bit that a half-turn flips lets networks tell partners apart almost as well as full heading ( against ; networks each; chance ), whereas the axis bit leaves them at , as theory requires (Table )."
+  },
+  {
+   "words": 35,
+   "line": 43,
+   "block": "Introduction",
+   "text": "Your heading can help, but only in some arrangements: slide one room beside the other and heading reads the same in both; turn one room relative to the other and heading reads differently between them."
+  }
+ ],
+ "top_paragraphs": [
+  {
+   "words": 234,
+   "sentences": 10,
+   "line": 104,
+   "block": "Introduction",
+   "head": "Four results follow, and each could have come out otherwise. First, one bit of the right k"
+  },
+  {
+   "words": 202,
+   "sentences": 8,
+   "line": 69,
+   "block": "Introduction",
+   "head": "The answer matters for how maps are measured and for how they develop. In the rodent studi"
+  },
+  {
+   "words": 198,
+   "sentences": 10,
+   "line": 15,
+   "block": "Abstract",
+   "head": "Place cells repeat their fields across identical rooms related by a translation, and signi"
+  },
+  {
+   "words": 181,
+   "sentences": 10,
+   "line": 56,
+   "block": "Introduction",
+   "head": "It does not say what a learner will separate when it could. Three things could stop a lear"
+  },
+  {
+   "words": 172,
+   "sentences": 8,
+   "line": 30,
+   "block": "Introduction",
+   "head": "Place cells repeat. In a row of four visually identical compartments, CA1 place cells fire"
+  },
+  {
+   "words": 170,
+   "sentences": 9,
+   "line": 43,
+   "block": "Introduction",
+   "head": "Part of the answer is forced. Imagine being placed in one of two identical rooms and asked"
+  },
+  {
+   "words": 157,
+   "sentences": 7,
+   "line": 83,
+   "block": "Introduction",
+   "head": "We built the separation into a learned map. Recurrent networks were trained only to predic"
+  },
+  {
+   "words": 129,
+   "sentences": 6,
+   "line": 95,
+   "block": "Introduction",
+   "head": "Three terms carry the rest of the paper. A position's symmetry partner is its image under "
+  },
+  {
+   "words": 96,
+   "sentences": 5,
+   "line": 121,
+   "block": "Introduction",
+   "head": "Two limits frame what follows. The networks fold translated rooms more completely than rat"
+  }
+ ],
+ "acronyms": [],
+ "emdash_in_source": 0
+}

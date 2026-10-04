@@ -258,3 +258,89 @@ figure-derived (manifold fold ratios, gridness); all are reproducible from the a
   collapse, not the absolute numbers. Their strongest control is the bin-SWAP: scrambling compartment
   identity cost their decoder nothing (19.84 vs 20.18), i.e. there was no compartment information
   there to begin with. Our 46%-wrong-room (chance = 50%) is the same statement.
+
+- `srsa_reference.csv` -- A1, the sRSA reference scale (2026-10-02; `analysis/srsa_reference.py`,
+  self-test 6/6; run on cpu-angad). 135 rows: arenas s1/s2/s4 x codes x 5 seeds, fresh trajectories
+  from the project's generator and policy, srsa() on 5,000 subsampled timepoints as in
+  `run_map_quality.py`. Ideal place code (500 Gaussian fields, sigma 2.4 cells) 0.998; shuffled
+  positions 0.000; raw views 0.239-0.252; untrained pRNN_th 0.242-0.258; ideal code folded onto
+  X/C2 0.327, onto X/C4 0.095. With full heading, training closes 59% (C1), 44% (C2), 40% (C4) of
+  the gap between the untrained network and the ideal code (trained values: map_quality_groupB.csv).
+
+- `e1_mirror_untrained.csv` -- E1 on UNTRAINED pRNN_th (2026-10-02; `analysis/e1_mirror_test.py`;
+  cpu-angad). s2 arena, 100 trajectories plus their re-rendered half-turn mirrors, 3 seeds x
+  {axis, const, full}. axis/const: mirrored inputs identical and hidden states identical (max
+  difference 0), yet the paper's orbit-held-out phase decoder reads 0.571 / 0.566 (range
+  0.550-0.584); holding out trajectories AND orbits (block scheme) gives 0.494 / 0.495; mirror-
+  augmented data gives 0.500. full: 0.709 / 0.623 / 0.697. The orbit-held-out decoder leaks phase
+  through trajectory identity.
+
+- `b1_readout_groundtruth.csv` -- which Betti-1 readout is right on codes of known topology
+  (2026-10-02; `analysis/b1_readout_groundtruth.py`; cpu-angad). 180 rows: ideal place codes (500
+  Gaussian fields) on 5 arenas (open 0, annulus 1, annulus folded onto X/C2 1, theta 2, figure-8 2)
+  x sigma {1.5, 2.4, 3.5} x 3 centre seeds x 4 embeddings, tda.betti1 with a 16-shuffle null.
+  Correct out of 45: PCA-6 (the run_tda.py setting) 15; PCA-20 40; Isomap-6 39; Spectral-6 44.
+  PCA-6 reads b1 >= 1 on the open square in 9/9 codes. B1 (analysis/b1_winding.py) uses Spectral-6.
+
+- `phase_block_fresh.csv` -- orbit-phase decoding on the REPLICATE sweep (j1_main: the 112 networks of the
+  main sweep retrained from seeds 20-29, 20-27 in C4), leak-free scheme (`analysis/phase_decoding_block.py`
+  block_decode: trajectories AND orbits split in halves, train on one half of each, test on the other
+  halves, mean of four assignments). 112 rows: condition, hd_mode, seed, phase_acc (= phase_block). Source
+  for Tables tab:phase and tab:bound and Fig. fig2_dissociation (2026-10-04). Built on cpu-angad from
+  ~/symm/results/j1_main/phase_block_{s1,s2,s4}.csv; statistics in `analysis/batch3_phase_stats.py`.
+
+- `phase_s4_c4_block.csv` -- the C4 four-way phase accuracy of the same networks (c4_block), s4 only.
+  32 rows: hd_mode, seed, phase_acc. Source for Table tab:c4 and Fig. fig_ceiling (2026-10-04).
+
+- NOTE on `weakbreak_snr.csv` (2026-10-04): training read views from a uint8 store (round(255 * obs)), so
+  the room-B tint the networks TRAINED on was rounded: nominal d' 0, 0.43, 0.86, 1.29, 1.71, 2.14, 2.57,
+  3.00 trained at 0, 0, 0.95, 0.95, 1.90, 1.90, 2.85, 2.85. Evaluation used the unrounded tint. Restated
+  by effective d' in `analysis/cue_sweep_effective.py` (room_gen rho 0.91, room_seen 0.97, repetition
+  rho 0.16 p=0.19, rate asymmetry rho 0.00 p=0.98, n=64). The paper's "p = 0.88" for repetition is the exact
+  Mann-Whitney test of nominal d' 0 vs 3 (p=0.878), printed next to the Spearman rho (nominal rho 0.17,
+  p=0.18); the 2026-10-04 text reports rho with its own p.
+
+## Added 2026-10-04 (overnight): sources for the new Results section, Methods and SI sections
+All built on cpu-angad from ~/symm/results/checks/ (checkpoint path columns dropped). Statistics quoted in the text
+come from the analysis scripts named; the scripts read these same rows.
+- `goal_transfer.csv` -- Table tab:leak. analysis/c1_group_transfer.py: goal value carried from copy 0 into copy k
+  (leak_k; 1 = in full, 0 = kept), trajectories and orbits held out. 106 rows: s2 (full, parity, axis, const, learned;
+  n=10), s4 (n=8), a2 annulus (n=6). Numbers in the text: analysis/learnability_stats.py section A.
+- `td_value_readout.csv` -- two-room TD(0) value readout (analysis/c2_td_discrimination.py). 70 rows: unmasked
+  (network n=8 per arrangement, untrained n=3), room_B_masked (n=8), lesion (lesion_p 0.5 and 1.0, n=8). Columns
+  auc_cross_final, auc_within_final, eps_to_crit_cross, leak_final. learnability_stats.py sections B-D.
+- `kernel_theory_fits.csv` -- analysis/spectral_learning.py fits (kind ideal/trained; lam_rel 1e-3 main, 1e-5
+  near-ridgeless; target inv/spec; passed = theory beats every one of 20 eigenvalue shuffles). 1,640 rows; trained
+  lam_rel 1e-3: 591/592 passed. `td_fixed_point.csv` -- LSTD fixed point vs measured value leak (24 rows).
+- `room_decoding_heldout_paths.csv` -- two-room replicate networks (j3_comp), analysis/room_decoding_block.py:
+  gen/seen (the paper's decoders), path_logit (paths held out), block_logit, dwell bins. 16 rows.
+- `room_entry_control.csv` -- analysis/room_dwell_control.py: network vs memoryless code, entry bins raw and
+  balanced by local cell, translation, n=8 each.
+- `e1_mirror_c4.csv` -- analysis/e1_mirror_test.py --cond s4 on the replicate C4 networks (axis, const; n=8 each):
+  max_hidden_diff 0.000 in all 16.
+- `other_architectures.csv` -- SI "Other architectures" (L1): GRU, LSTM, transformer; trained n=5, untrained n=2
+  per signal; phase_block, leak_1, e1 columns, validation losses. 84 rows.
+- `slow_units_room.csv` -- SI "Slow units" (L5): control vs slow arms, paired seeds 0-7 (8 pairs), trained (step final)
+  and untrained (step 0), plus j3_comp reference rows (seeds 20-27); dwell-binned room decoding. 64 rows.
+- `training_dynamics_rooms.csv` -- SI "Training": two-room checkpoints (steps 0-80,000), true checkpoints and proxies
+  (is_proxy); room_xhalf (variance differing between rooms, cross-half), repetition, room_path_logit, loss_win. 176 rows.
+- `context_arms.csv` -- SI "A slow context state" (L6b): 4 context variants (IM, IA, EM, EA = hidden-state or view
+  drive x gain or additive) x levels t0/t1/t2 (tint 0, 1/255, 2/255) x seeds 20-25 (72 rows), plus the no-context
+  control (j6 networks at d0p00/d0p86/d1p71 = the same effective inputs; 18 rows, arm_cell "j6_control").
+  block_logit, rate_asymmetry, ctx_block_logit, repetition, ccgp. Built from ~/symm/results/checks/L6/l6b/.
+- `cue_sweep_replicate.csv` -- the replicate graded-cue sweep (j6; analysis/score_j6.py): translation and rotation
+  arms, intact and test-time lesion, 8 nominal levels (4 effective) x 6 seeds. 192 rows. Discussion: block_logit
+  (paths and local cells held out) rises with d_eff 0.507 -> 0.573 (translation, intact, rho 0.89, n=48).
+- `synthetic_room_readouts.csv` -- readout ground truth on synthetic codes (analysis/l6_synth_summary.py): fold,
+  rate (gain sd 0.4), rate_weak (gain sd 0.1), global remap; n=3 each. rate_weak: block_logit 0.749, rate_asymmetry
+  0.043 vs fold 0.039, repetition 0.9996 -> the paper's rate-asymmetry readout cannot see a weak rate code.
+- `four_room_replicate.csv`, `four_room_vs_null.csv`, `four_room_null_calibration.csv` -- four-room replicate (C4R,
+  2026-10-04; analysis/room_decoding_block4.py, room_dwell_control4.py, c4r_summarize.py): 8 networks (seeds 20-27,
+  new trajectory draw), the paper's decoders (gen 0.260, seen 0.264), path-held-out decoding (0.238), dwell bins;
+  matched no-room codes on the same states (memoryless, path identity); null calibration over 32 path samples
+  (memoryless path_logit 0.235 +- 0.015). Declared test inconclusive; comparison with the null codes is post hoc.
+- `cue_passthrough.csv` -- pass-through test (2026-10-04): j6 networks trained with zero room-B tint (d0p00 and d0p43,
+  seeds 20-25, n=12) evaluated at test tint 2/255 on the untinted base store (l6_diagnostics.py --eval-base
+  weakbreak/d0p00 --eval-tint 2/255). block_logit 0.537, path_logit 0.720; compare the networks trained at 2/255 and
+  tested at 2/255 (context_arms.csv, j6_control t2: 0.538, 0.732; MW p=0.44, 0.067). The cue-graded signal is
+  input-driven.

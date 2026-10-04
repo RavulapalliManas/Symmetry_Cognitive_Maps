@@ -1,0 +1,34 @@
+name,value,n,source
+s1 axis phase mean,0.971,10,phase_full_n10.csv
+s1 parity phase mean,0.972,10,phase_full_n10.csv
+s1 parity vs axis MWU U,49.0,10v10,phase_full_n10.csv
+s1 parity vs axis MWU exact p,0.971,10v10,phase_full_n10.csv
+s2 axis phase mean,0.552,10,phase_full_n10.csv
+s2 parity phase mean,0.955,10,phase_full_n10.csv
+s2 parity vs axis MWU U,100.0,10v10,phase_full_n10.csv
+s2 parity vs axis MWU exact p,1.08e-05,10v10,phase_full_n10.csv
+s4 C4 four-way phase const,0.275,4,phase_s4_c4.csv
+s4 C4 four-way phase axis,0.482,4,phase_s4_c4.csv
+s4 C4 four-way phase full,0.918,4,phase_s4_c4.csv
+s4 C4 four-way phase parity,0.86,4,phase_s4_c4.csv
+k0 spread across encodings (max-min of means),0.0052,24,phase_horizon_k0.csv
+k0 axis vs parity MWU exact p,0.589,6v6,phase_horizon_k0.csv
+compartments translation repetition,0.997,8,compartments.csv
+compartments translation room_seen,0.515,8,compartments.csv
+compartments translation room_gen,0.508,8,compartments.csv
+compartments translation within_r2,0.951,8,compartments.csv
+compartments rotation repetition,-0.08,8,compartments.csv
+compartments rotation room_seen,0.998,8,compartments.csv
+compartments rotation room_gen,0.987,8,compartments.csv
+compartments rotation within_r2,0.793,8,compartments.csv
+orphan s1/full fano_fields mean,0.649,10,orphan_metrics.csv
+orphan s1/full gridness_max (max over nets),0.083,10,orphan_metrics.csv
+orphan s1/full omni_mean mean,0.586,10,orphan_metrics.csv
+orphan s1/full omni_median mean,0.632,10,orphan_metrics.csv
+orphan s1/full omni frac pairs>0.8 mean,0.363,10,orphan_metrics.csv
+orphan ALL nets fano_fields mean,1.157,112,orphan_metrics.csv
+orphan ALL nets omni_median mean,0.345,112,orphan_metrics.csv
+orphan ALL nets gridness_max (max),0.503,112,orphan_metrics.csv
+orphan full-compass nets gridness_max (max),0.083,28,orphan_metrics.csv
+s2 full phase mean,0.978,10,phase_full_n10.csv
+bound MAE over 12 cells (measured mean vs Table-4 prediction),0.031,12,phase_full_n10.csv + Table 4

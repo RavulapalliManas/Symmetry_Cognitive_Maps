@@ -1,0 +1,10 @@
+n 8
+gen: mean 0.512 [0.507, 0.522] Wilcoxon vs 0.5 p=0.00781  n_above=8
+seen: mean 0.509 [0.498, 0.521] Wilcoxon vs 0.5 p=0.0391  n_above=6
+path_logit: mean 0.497 [0.488, 0.512] Wilcoxon vs 0.5 p=0.461  n_above=3
+path_knn: mean 0.499 [0.489, 0.513] Wilcoxon vs 0.5 p=0.742  n_above=3
+block_logit: mean 0.496 [0.470, 0.510] Wilcoxon vs 0.5 p=0.742  n_above=5
+path_logit_dwell_0_2: mean 0.634 [0.595, 0.665] Wilcoxon vs 0.5 p=0.00781  n_above=8
+path_logit_dwell_3_9: mean 0.518 [0.484, 0.552] Wilcoxon vs 0.5 p=0.0781  n_above=6
+path_logit_dwell_10_99: mean 0.493 [0.484, 0.507] Wilcoxon vs 0.5 p=0.0547  n_above=2
+dwell n states 0-2: 523 741

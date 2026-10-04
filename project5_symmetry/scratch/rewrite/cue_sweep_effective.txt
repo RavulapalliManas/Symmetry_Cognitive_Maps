@@ -1,0 +1,36 @@
+rows 64; nominal -> effective:
+  d' 0.000 (255*tint = 0.00) -> 0.000  n=8
+  d' 0.429 (255*tint = 0.45) -> 0.000  n=8
+  d' 0.857 (255*tint = 0.90) -> 0.951  n=8
+  d' 1.286 (255*tint = 1.35) -> 0.951  n=8
+  d' 1.714 (255*tint = 1.80) -> 1.902  n=8
+  d' 2.143 (255*tint = 2.25) -> 1.902  n=8
+  d' 2.571 (255*tint = 2.70) -> 2.853  n=8
+  d' 3.000 (255*tint = 3.15) -> 2.853  n=8
+
+## Means by effective level
+  d'_eff 0.000 n=16: room_gen 0.513 | room_seen 0.535 | repetition 0.997 | rate_asymmetry 0.025
+  d'_eff 0.951 n=16: room_gen 0.531 | room_seen 0.620 | repetition 0.997 | rate_asymmetry 0.025
+  d'_eff 1.902 n=16: room_gen 0.549 | room_seen 0.684 | repetition 0.997 | rate_asymmetry 0.025
+  d'_eff 2.853 n=16: room_gen 0.593 | room_seen 0.750 | repetition 0.997 | rate_asymmetry 0.026
+
+## Spearman rho against effective and nominal d' (n = 64)
+  room_gen: effective rho 0.91 p=5.9e-26 | nominal rho 0.92 p=1.4e-27
+  room_seen: effective rho 0.97 p=4.4e-39 | nominal rho 0.99 p=2.9e-49
+  repetition: effective rho 0.16 p=0.19 | nominal rho 0.17 p=0.18
+  rate_asymmetry: effective rho 0.00 p=0.98 | nominal rho 0.02 p=0.88
+
+## Rounding pairs: higher minus lower nominal level, paired by seed (exact Wilcoxon)
+  d'_eff 0.000 (0.00 vs 0.43) room_gen: mean diff +0.0057 (8/8 positive) p=0.00781
+  d'_eff 0.000 (0.00 vs 0.43) room_seen: mean diff +0.0391 (8/8 positive) p=0.00781
+  d'_eff 0.951 (0.86 vs 1.29) room_gen: mean diff +0.0092 (6/8 positive) p=0.0547
+  d'_eff 0.951 (0.86 vs 1.29) room_seen: mean diff +0.0354 (8/8 positive) p=0.00781
+  d'_eff 1.902 (1.71 vs 2.14) room_gen: mean diff +0.0130 (7/8 positive) p=0.0234
+  d'_eff 1.902 (1.71 vs 2.14) room_seen: mean diff +0.0221 (8/8 positive) p=0.00781
+  d'_eff 2.853 (2.57 vs 3.00) room_gen: mean diff +0.0006 (4/8 positive) p=1
+  d'_eff 2.853 (2.57 vs 3.00) room_seen: mean diff +0.0178 (8/8 positive) p=0.00781
+
+## Endpoints: room_gen at nominal d' 0 vs 3 (exact Mann-Whitney, as in the paper)
+  0.510 (n=8) vs 0.593 (n=8): p=0.000155
+  d'=0 room_gen 0.510 vs 0.5: exact Wilcoxon p=0.0234 n=8
+  d'=0 room_seen 0.516 vs 0.5: exact Wilcoxon p=0.00781 n=8
