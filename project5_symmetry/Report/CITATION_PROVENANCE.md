@@ -144,3 +144,6 @@ fetch log in section 6). Local copies of the sources were in `/tmp/citecheck/` a
 - Claim used: for kernels invariant under a group, theory gives a gain in sample complexity equal to the size of the
   group. Basis (abstract): "improvements in sample complexity by a factor equal to the size of the group when using an
   invariant kernel over the group".
+
+## 2026-10-04: hockeimer2023 author list corrected
+- Removed "Giocomo, Lisa M." from the author list. Crossref (https://api.crossref.org/works/10.7554/eLife.85599) lists five authors: William Hockeimer, Ruo-Yah Lai, Maanasa Natrajan, William Snider, James J Knierim. Flagged by an external reader.

@@ -1,0 +1,106 @@
+\subsection{One bit of heading separates twins or folds them, depending on what a half-turn does to it}
+\label{sec:matched}
+
+Single units show the two signals apart before any decoding, and they also show why a decoder is
+needed (Fig.~\ref{fig:matched}b). We measured how much a unit's rate map changes when it is turned by a
+half-turn, as the correlation between the map and its rotated copy, over the $40$ most spatially
+informative units of one network per condition. In the half-turn arena, maps under \textit{flip} change
+completely (median correlation $-0.015$). Maps under \textit{axis} hardly change ($0.98$): a unit that
+fires at a place fires again at its twin. Under \textit{const} in the quarter-turn arena, maps repeat at
+all four twins (quarter-turn correlation $0.98$). The surprise is the asymmetric arena. There the
+landmarks tell twins apart, yet maps under \textit{axis} are almost as symmetric ($0.90$). A symmetric
+rate map follows the signal, not the fold, so whether a map is folded has to be read from the
+population.
+
+The decoder reads it, and the comparison between the two one-bit signals is the central result
+(Table~\ref{tab:phase}, Fig.~\ref{fig:matched}c, d). Both give the network one bit about its
+heading. Yet in the half-turn arena, networks trained with \textit{flip} separate twins at $0.952$,
+while networks trained with \textit{axis} sit at chance ($0.501$); the two groups of ten networks do not
+overlap (Methods). The reason is that the \textit{flip} bit takes different values at a position and at
+its twin, so it tells the network which of the two it is at, whereas the \textit{axis} bit takes the
+same value at both. This is not a general weakness of \textit{axis}. In the asymmetric arena, where the
+landmarks tell twins apart, the two signals perform identically ($0.964$ against $0.963$). And one bit
+can do the work of two: \textit{flip} comes within $0.015$ of the full heading in the half-turn arena.
+
+\begin{table}[t]
+\centering
+\caption{Disambiguation accuracy: how well a decoder names which of two twins (positions a half-turn
+apart) the agent occupies. Chance is $0.500$. $n = 10$ networks per cell for the asymmetric and
+half-turn arenas, $n = 8$ for the quarter-turn arena. Path-held-out decoder.}
+\label{tab:phase}
+\begin{tabular}{lcccc}
+\toprule
+arena & \textit{full} & \textit{flip} & \textit{axis} & \textit{const} \\
+\midrule
+asymmetric ($C_1$)    & 0.967 & 0.963 & 0.964 & 0.960 \\
+half-turn ($C_2$)     & 0.967 & 0.952 & \textbf{0.501} & \textbf{0.502} \\
+quarter-turn ($C_4$)  & 0.970 & 0.917 & \textbf{0.505} & \textbf{0.506} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The result holds for nonlinear decoders, in a ring-shaped arena, with a heading signal corrupted on
+$30\%$ of steps, and with a heading that the network must build from its own turns (Supplementary
+Information).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_matched.pdf}
+\caption{\textbf{One bit of heading separates twins or folds them.} (\textbf{a}) The four
+head-direction signals, as $4\times4$ transforms of the heading (east, south, west, north); grey level
+is the weight. \textit{flip} and \textit{axis} reduce the heading to one bit with different groupings.
+(\textbf{b}) Rate maps of example units from one network per condition (peak-normalised). The units are
+the three place cells (Methods) whose half-turn correlation $r$, printed under each map, lies closest to
+the median of the $40$ most informative units of that network. Under \textit{axis} maps are nearly
+unchanged by a half-turn in the half-turn arena ($C_2$) and also in the asymmetric arena ($C_1$), where
+nothing is folded; under \textit{flip} they are not; under \textit{const} in the quarter-turn arena
+($C_4$) they repeat at all four twins. (\textbf{c}) The matched pair: \textit{axis} and \textit{flip}
+are indistinguishable in the asymmetric arena and separate completely in the half-turn arena.
+(\textbf{d}) Disambiguation accuracy of every trained network (one dot per network; bar, group mean;
+chance $0.5$, dashed), by signal and arena. Path-held-out decoder; $n = 10$ networks per signal in $C_1$ and $C_2$, $n = 8$ in
+$C_4$; data of Table~\ref{tab:phase}.}
+\label{fig:matched}
+\end{figure}
+
+\subsection{A folded map is still a map, of the folded arena}
+\label{sec:quotient}
+
+A decoder at chance is a negative result, and a code that had simply broken down would give one too.
+The theorem predicts something sharper, which a broken code would not produce: a code folded by a set
+of $|G|$ rotations should name the twin at $1/|G|$, no lower and no higher. The quarter-turn arena
+tests two such ceilings at once (Fig.~\ref{fig:foldmap}a). Here a decoder must name which of four twins
+the agent occupies, so chance is $0.25$. \textit{const} is unchanged by every quarter-turn, and its
+accuracy sits on $1/4$ ($0.248$). \textit{axis} is unchanged by the half-turn but not by the
+quarter-turn, so it can tell the two half-turn pairs apart and no more, and its accuracy lies just under
+$1/2$ ($0.472$). Neither ceiling was fitted. \textit{full} and \textit{flip} stay high. Each signal
+folds the map along exactly the symmetries that leave it unchanged.
+
+What survives the fold is a map of the folded arena. A linear readout recovers the agent's position
+within one half of the arena: for $104$ of the $112$ networks it reaches $R^2 \ge 0.81$, and the eight exceptions, \textit{const} in the quarter-turn arena,
+keep position within one quarter instead (Methods). Twins become one point. The cosine between the
+population states at a position and at its twin is $0.990$ under \textit{axis} in the half-turn arena,
+against $0.741$ under \textit{flip} (Fig.~\ref{fig:foldmap}b). Of the four conditions measured, only \textit{axis}
+in the half-turn arena puts twins closer together than neighbouring positions
+(Fig.~\ref{fig:foldmap}c--e). Under \textit{axis} and \textit{const} the fold is exact: a trajectory and
+the same trajectory turned by a half-turn drive identical states in every network (Methods).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_foldmap.pdf}
+\caption{\textbf{A folded map is a map of the folded arena.} (\textbf{a}) Four-way disambiguation
+accuracy in the quarter-turn arena (one dot per network; bar, mean; chance $0.25$, dashed). A code that
+cannot tell $|G|$ twins apart is bounded by $1/|G|$: \textit{const}, unchanged by every quarter-turn,
+falls to the $1/4$ ceiling, and \textit{axis}, unchanged by the half-turn only, falls to $1/2$ (dotted
+lines). The ceilings are predictions, not fits. Path-held-out decoder; $n = 8$ networks per signal.
+(\textbf{b}) Cosine between the population states at a position $x$ and at its twin $\rho^2x$, one dot
+per network. Under \textit{axis} in the half-turn arena the two positions are one point; under
+\textit{flip}, which carries the same one bit, they are not. (\textbf{c}) Distance between the states
+at a cell and at its twin, in units of the distance to an adjacent cell. Below one, twins are closer
+than spatial neighbours; only \textit{axis} in the half-turn arena is below one. One dot per network,
+$n = 10$ per condition. (\textbf{d}, \textbf{e}) Population states of the most and the least folded
+condition, one point per arena cell, projected on three principal components and coloured by half of
+the arena: the two halves lie on top of each other under \textit{axis} and apart under \textit{full}.
+Panels (b)--(e) use the original sweep (Methods, Table~\ref{tab:provenance}).}
+\label{fig:foldmap}
+\end{figure}
+

@@ -11,7 +11,7 @@
 
 \begin{document}
 
-\title{Sequential predictive learning folds spatial maps where the head-direction signal cannot tell symmetric places apart}
+\title{Predictive learning folds spatial maps along symmetries: why place fields repeat in identical rooms}
 \shorttitle{Predictive maps fold along symmetries}
 
 \author[1,\Letter]{Manas Venkata Sai Ravulapalli}
@@ -25,25 +25,29 @@
 \DeclareRobustCommand{\ref}[1]{\@ifundefined{r@#1}{\textbf{??}}%
   {\expandafter\expandafter\expandafter\bx@reffive\csname r@#1\endcsname}}
 \makeatother
+\setlength{\floatsep}{16pt plus 4pt minus 2pt}
+\setlength{\dblfloatsep}{16pt plus 4pt minus 2pt}
 
 \begin{abstract}
 \noindent
 Place cells fire at the same spot in each of several identical rooms when the rooms lie side by side,
-and much less so when one room is rotated relative to the other. Lesions of the head-direction system
-bring the repetition back in rotated rooms. A head-direction signal could keep rotated rooms apart for
-two reasons: it tells the animal which way it faces, and it reads differently at the same spot in two
-rotated rooms. A lesion removes both. We separated them in sequential predictive learning, a model in which recurrent
-networks trained only to predict their next views develop place cells and replay. We gave the networks one of two signals that each carry one bit about heading, with
-identical statistics. One reads the same after a half-turn; the other flips. Networks given the first
-could not tell a position from the position a half-turn away (decoding accuracy $0.501$; chance
-$0.5$). Networks given the second could ($0.952$). The networks gave one state to the positions whose
-inputs coincide, as if the arena were folded along its symmetry. This fold decides what can be learned
-from the map: a goal learned at one position spreads to the positions folded onto it, and rooms that
-share a code cannot be given different values. The eigenvalue spectrum of the code predicts how fast a
-linear readout learns each goal, with nothing fitted. Silencing the head-direction signal made fields
-repeat across rotated rooms, in the direction of the lesion effects in rats. Single-cell symmetry scores
-are high under an unchanging signal even where no symmetry exists, so they cannot by themselves show a
-fold.
+but much less so when the rooms are rotated relative to one another. Lesions of the head-direction
+system bring the repetition back. Why does head direction keep rotated rooms apart? There are two
+possible reasons, and a lesion removes both: the signal tells the animal which way it faces, and it
+reads differently at matching spots in two rotated rooms. We separated the two in recurrent networks
+trained only to predict their next view, which are known to develop place cells and replay. Each
+network received one of two heading signals that carry exactly one bit, with identical statistics. The
+only difference is that one reads the same after a half-turn and the other flips. In an arena with a
+half-turn symmetry, networks given the flipping signal told each position from the position a
+half-turn away almost perfectly (decoding accuracy $0.95$), and networks given the unchanged signal
+could not tell them apart at all ($0.50$, chance). What matters, then, is not how much the signal says
+about heading but whether the symmetry changes it. Where it does not, the network gives one state to
+all the positions the symmetry relates, as if the arena had been folded onto itself, and we prove that
+under the conditions met here no learner could do otherwise. The fold constrains anything that learns
+from the map: a goal learned at one position transfers in full to the positions folded onto it, and
+rooms that share a code cannot be given different values. Silencing the heading signal in trained
+networks reproduces the direction of the lesion effects in rats. Single-cell symmetry scores can be
+high without any fold, so a fold must be tested at the population level.
 \end{abstract}
 
 \begin{keywords}
@@ -54,1303 +58,743 @@ predictive learning | cognitive map | hippocampus | symmetry | place cells | hea
 manasvenkatasai.ravulapalli\_ug2023\at ashoka.edu.in
 \end{corrauthor}
 
+\section*{Author summary}
+
+Imagine waking up in one of two identical rooms. Looking around will not tell you which room you are
+in. A compass might, but only if the rooms face different ways: if one room is a shifted copy of the
+other, the compass reads the same at the matching spot in each. Rats seem to face this problem. Their
+place cells, which signal where the animal is, often fire at the same spot in identical rooms set side
+by side, much less when the rooms are turned relative to each other, and damage to the brain's compass
+brings the repetition back. Is it how much the compass says about direction that keeps turned rooms
+apart, or whether it reads differently in the two rooms? We trained artificial networks that develop
+place cells when they learn to predict what they will see next, and gave them two compass signals that
+carry the same amount of information but behave differently when the room is turned. Only the
+behaviour under turning mattered. Where a signal cannot tell two places apart, the network's map folds
+them into one, and anything learned at one place spreads to the other.
+
 \section*{Introduction}
 
-Place cells repeat. In a row of four visually identical compartments, a CA1 place cell that fires in one
-compartment tends to fire at the same relative spot in the others \citep{spiers2015}. Whether it does so
-depends on how the compartments are arranged. \citet{grieves2016} placed four such compartments either
-side by side, so that a translation relates them, or at $60^\circ$ to one another, so that a rotation
-relates them. In the rotated arrangement ``significantly less place field repetition was apparent,''
-and a separate group of rats learned to tell the compartments apart more readily there than in the
-parallel arrangement. The head-direction system seems to be what keeps rotated rooms apart. Lesions of
-the lateral mammillary nuclei, which remove the head-direction signal of the anterior thalamus, left
-repetition across parallel compartments unchanged and increased it across rotated ones
-\citep{harland2017}. Fewer lesioned than sham-operated rats learned to discriminate compartments set at
-$60^\circ$ \citep{smith2019}.
+Put a rat in a row of identical boxes and many of its place cells fire at the same spot in every box
+\citep{spiers2015}. The hippocampus, it seems, cannot tell the boxes apart. Now turn the boxes so that
+each faces a different way, and much of the repetition goes. When \citet{grieves2016} set four
+identical compartments at $60^\circ$ to one another instead of side by side, place cells repeated their
+fields much less, and rats learned to tell the compartments apart more readily. Something about
+direction keeps rotated rooms apart, and the head-direction system is the obvious candidate. Lesions
+bear this out. With the lateral mammillary nuclei destroyed, repetition across side-by-side compartments
+was unchanged, but across rotated compartments it came back \citep{harland2017}, and fewer lesioned rats
+learned to tell rotated compartments apart \citep{smith2019}.
 
-These results leave two questions open. The first is what it is about a head-direction signal that
-keeps rotated rooms apart. The signal has two properties that could do it. It carries information about
-which way the animal faces. And it reads differently at the same spot in two rooms when one room is
-rotated relative to the other. Existing accounts credit directional information
-\citep{grieves2016, harland2017}, and \citet{jeffery2023} names directional information as the prime
-cue that breaks the symmetry of identical compartments for place cells. A lesion, however, removes both
-properties at once, and so does any manipulation that degrades the signal as a whole. The second
-question is what a code that merges two rooms costs the animal that uses it. Whatever is learned at one
-place carries over to the other. That helps when the two places should be treated alike and hurts when
-they should not. The slow learning in parallel compartments \citep{grieves2016} is the kind of cost one
-would expect.
+But what is it about a head-direction signal that keeps rotated rooms apart? The signal has two
+properties, and either could do the job. It tells the animal which way it faces. And, because one room
+is turned relative to the other, it reads differently at matching spots in the two rooms. The usual
+account credits the first property, directional information \citep{grieves2016, harland2017,
+jeffery2023}. A lesion cannot decide between them, because it removes both at once, and so does any
+manipulation that degrades the signal as a whole. Yet the two accounts predict different things. If
+information is what counts, any impoverished heading signal should blur the rooms together. If the
+reading at matching spots is what counts, a single bit could still keep them apart.
 
-Part of the answer needs no experiment. Suppose you wake up in one of two identical rooms and are asked
-which one you are in. What you see cannot help, because the rooms look the same from every matching
-spot. Your sense of direction can help, but only in some arrangements. If one room is a shifted copy of
-the other, your sense of direction reads the same at matching spots in both, and you are stuck. If one room is
-rotated, it reads differently, and you can tell. Rooms joined by a corridor only approximate this case,
-because an animal that walks between them can count its steps. So we state the argument for a single
-arena whose whole layout has a symmetry (Fig.~\ref{fig:overview}b). Call two positions
-\emph{corresponding positions} if one is where the other lands when the arena is turned by one of its
-symmetries; in two identical rooms side by side, the corresponding position of a spot in one room is
-the same spot in the other. Now take a network that predicts its next view from its current view and
-its own movement, and three conditions:
-(i) the symmetry leaves the views and the movement signals unchanged;
-(ii) the agent is as likely to start at a position as at its corresponding position;
-(iii) it moves in the same way from both.
-Then a trajectory and the same trajectory turned by the symmetry feed the network identical inputs at
-every step. A network driven by identical inputs from the same initial state passes through identical
-states, whatever it has learned, and nothing that reads those states can tell corresponding positions
-apart. This is perceptual aliasing \citep{whitehead1991}, applied to every position that a symmetry
-relates. The map behaves as if the arena had been folded onto itself along the symmetry
-(Fig.~\ref{fig:overview}b). We call this a \emph{fold}, and say that the map is \emph{folded}.
+A thought experiment suggests which. Suppose you wake up in one of two identical rooms and must say
+which one. Looking around cannot help, because from any spot in one room the matching spot in the
+other offers exactly the same view. A compass can help, but only sometimes. If the second room is a
+shifted copy of the first, the compass reads the same at matching spots, and you are stuck. If the
+second room is turned around, the compass reads differently, and you can tell. Nothing here depends on
+how finely the compass is graduated; it depends only on whether the reading differs between the two
+spots. The same holds inside a single arena whose landmarks have a symmetry. Call two positions
+\emph{twins} if a half-turn of the arena about its centre carries one onto the other. In an arena with
+fourfold symmetry a position has three twins, and in two identical rooms the twin of a spot is the same
+spot in the other room. If twins give the same views
+and the same self-motion signals, an agent that learns from those signals cannot tell them apart,
+whatever it learns. This is perceptual aliasing \citep{whitehead1991} applied to every position the
+symmetry relates, and the result is a map that behaves as if the arena had been folded onto itself. We
+call this a \emph{fold}.
 
-The argument sets a limit and says nothing more. It names the positions that no learner can separate. It
-does not say that a learner will separate the rest. A learner might fail for two reasons. Its
-objective might not need it: the next view can often be predicted from the agent's turns and its recent
-views without knowing which of two corresponding positions it is at, and whether these predictive
-networks form a spatial map at all depends on the training objective and on the movement signals they
-receive \citep{levenstein2024}. Or the signal might be too poor. This is the alternative to the account
-above: perhaps what matters is how much the head-direction signal tells, so that a single bit separates
-corresponding positions weakly where the full heading separates them well. Animal experiments cannot
-easily decide. A lesion removes the whole signal, changing the cues changes what the animal sees, and
-head-direction cells whose tuning follows the symmetry of a layout coexist in cortex with cells whose
-tuning does not \citep{jacob2017, zhang2022, lachance2024}. In a network, each factor can be set on its
-own.
+In a network, the two properties of the signal can be pulled apart. We build on sequential predictive
+learning \citep{levenstein2024}, in which recurrent networks trained only to predict their upcoming
+views develop place cells and replay, and form a map of space only when they also receive speed and
+head direction. We ask not whether the head-direction input is needed, but what it decides about the
+map. The agent walks on a grid, seeing a small patch in front of it, in an arena whose landmarks have
+no symmetry, a half-turn symmetry or a quarter-turn symmetry (the asymmetric, half-turn and
+quarter-turn arenas), and we also built mazes of identical rooms modelled on the rat experiments.
+Besides its view and speed, each network receives one of four head-direction signals. \textit{full}
+gives the heading and \textit{const} gives nothing. Between them are two signals of exactly one bit.
+\textit{axis} reports whether the agent faces along the east--west or the north--south axis, so a
+half-turn leaves it unchanged. \textit{flip} reports whether the agent faces east or south rather than
+west or north, so a half-turn flips it. The two carry the same information with the same statistics,
+and differ only in what a half-turn does to them. No animal can be given this pair of signals with
+everything else held fixed.
 
-We build on the sequential predictive learning account of hippocampal representation and replay
-\citep{levenstein2024}. In that account, recurrent networks trained to predict their upcoming views develop
-place cells, and they form a map of space only when they receive speed and head direction: in the authors'
-words, ``only sequential networks trained with speed and head direction (HD) formed a cognitive map.'' In that
-model the head-direction input is needed for the map; we ask what it decides about the map. We
-trained such networks to predict their upcoming views and nothing else.
-The agent walks on a grid, faces one of four headings, and sees a small patch of the grid in front of it.
-The arenas carry landmark layouts with no symmetry ($C_1$), a half-turn symmetry ($C_2$) or a
-quarter-turn symmetry ($C_4$), and we also built mazes of identical rooms modelled on the rodent
-experiments. Besides the view, each network receives its speed and one of four head-direction signals.
-\textit{full} reports the heading and \textit{const} reports nothing. Between them are two signals of
-one bit each, and they are the heart of the design. \textit{axis} reports whether the agent faces along
-the east--west or the north--south axis. An agent facing east gets the same reading as after a
-half-turn, when it faces west. \textit{half} reports which half of the circle of headings the agent faces, east and
-south against west and north. An agent facing east gets the opposite reading after a half-turn. The two
-bits carry the same information about heading, with identical statistics, and differ only in what a
-half-turn does to them. \textit{axis} resembles the bidirectional cells that \citet{jacob2017} recorded
-in dysgranular retrosplenial cortex, which fire in two opposite directions within each of two
-compartments that a half-turn relates. No animal can be given this pair of signals with everything else
-held fixed. We also changed the training objective and the type of network, and we silenced the
-head-direction signal of trained networks to model a lesion.
-
-What decides is whether the symmetry leaves the signal unchanged, not how many bits it carries. In the arena with a half-turn symmetry,
-networks given \textit{half} tell a position from its corresponding position almost as well as networks
-given \textit{full}, and networks given \textit{axis} cannot tell the two apart at all
-(Fig.~\ref{fig:dissoc}). In the arena with no symmetry the two one-bit signals perform alike. Each
-signal folds the map along exactly the symmetries that leave it unchanged (Fig.~\ref{fig:ceiling}),
-and the folded code is still an accurate map of the folded arena (Fig.~\ref{fig:isometry}). Recurrent networks trained to predict separate about as much as their current input allows. Other
-learners need not: a transformer that sees a fixed window of the past separates no corresponding positions,
-although it predicts the views better than the GRU and LSTM we trained (Results; Supplementary
-Information).
-
-The fold then decides what a downstream area can learn from the map (Fig.~\ref{fig:learnable}). A
-goal learned at one position is carried in full to the positions folded onto it. A value readout cannot
-be taught to tell translated rooms apart, and what it learns in one room slightly lowers its
-discrimination within the other. How fast a readout learns a goal follows from the spectrum of the code
-alone, with nothing fitted (Fig.~\ref{fig:spectrum}). Silencing the head-direction signal of a trained
-network folds the map only where the arena has a symmetry, and it reproduces, in direction, the effects
-of head-direction lesions on repetition and on learning (Fig.~\ref{fig:lesion}).
-
-One consequence concerns how recordings are read. Under a head-direction signal that a rotation leaves
-unchanged, single-cell scores of field symmetry are high even in an arena with no symmetry. Such scores
-therefore cannot by themselves show that a map gives two places one code
-(Fig.~\ref{fig:fold}).
-
-Three limits apply throughout. The networks fold translated rooms more completely than rats do: apart
-from a brief memory of the last room entered, they hold no trace of which room they are in. A weak cue
-that distinguishes the rooms changes their code only while the cue is present, so they do not show the
-rate differences between repeated fields that \citet{spiers2015} reported. The head-direction signal is
-supplied as an input and not learned, except in one control in which the network integrates its own
-turns. And the networks are trained once in a fixed arena, so the results describe what experience of a
-symmetric world builds into a predictive map; they do not describe how a developing animal builds one.
+The answer is unambiguous. In the half-turn arena, networks given \textit{flip} tell a position from
+its twin almost as well as networks given the full heading, and networks given \textit{axis} cannot
+tell them apart at all, although the two signals perform identically in the asymmetric arena. One bit
+does the work of two when the symmetry flips it, and nothing when it does not. The folded code is still
+an accurate map of the folded arena, and the fold decides what can be learned from it: a goal taught
+at one position spreads in full to the twins the signal cannot tell apart, and rooms that share a code cannot be given different
+values. Silencing the head-direction signal of trained networks folds the map only where the arena has
+a symmetry, in the direction of the rat lesion results. Finally, single cells can look symmetric where
+nothing is folded, so a fold has to be tested in the population.
 
 \section*{Results}
-
-We first reproduce the animal result in identical rooms, then explain it, then take it apart with a pair
-of matched signals. Figure~\ref{fig:overview} shows the pieces used throughout: the predictive network,
-the three arenas, the animal result, and the folded arena that the argument predicts.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
-\caption{\textbf{Overview.} (\textbf{a}) The model. An agent at position $x_t$ in an arena (here the $C_2$
-arena) sees a $7\times7$ egocentric view $o_t$ (shaded square in the arena; the rat marks the agent, its orange tip the heading,
-and the triangle in each view marks the agent's own cell). A recurrent network receives the view and a five-dimensional movement input $a_t$, its speed and
-heading (Methods), and is trained only to predict the next $k$ views. (\textbf{b}) The principle. When the
-arena has a symmetry $G$ that leaves the views and the movement input unchanged, corresponding positions give
-identical inputs, so the network gives them one state and its map is a map of $X/G$. Left: the three arenas,
-named by the symmetry of their landmark layout; shades of blue mark distinct landmark identities, and the dashed
-outline marks a fundamental domain. Right: under $C_4$, the four positions of an orbit are physically distinct
-but are sent by the quotient map $\pi$ to one identifiable state. A head-direction signal that differs between
-corresponding positions breaks the chain (orange). (\textbf{c}) The consequence for identical rooms (the two-room
-maze used in Results). At corresponding spots (yellow place field, rat) the head-direction signal reads the same
-when the rooms are translated and the opposite when they are rotated, so the account predicts repeated fields in
-translated rooms and allows remapping in rotated ones; green, the animal studies that report each result.
-Colours: blue, spatial layout; orange, heading; navy, symmetry and quotient; green, animal data.}
+\caption{\textbf{Overview.} (\textbf{a}) The model. An agent at position $x_t$ in an arena (here the
+half-turn arena) sees a $7\times7$ egocentric view $o_t$ (shaded square; the rat marks the agent, its
+orange tip the heading, and the triangle in each view marks the agent's own cell). A recurrent network
+receives the view and a five-dimensional movement input $a_t$, its speed and heading (Methods), and is
+trained only to predict the next $k$ views. (\textbf{b}) The fold. Left: the three arenas, named in
+the figures by the rotations that map their landmark layout onto itself ($C_1$, none: the asymmetric
+arena; $C_2$, the half-turn; $C_4$, the quarter-turns); shades of blue mark distinct landmarks, and the
+dashed outline marks one region from which the rest of the arena is generated by those rotations.
+Right: when the rotations leave the views and the movement input unchanged, twins give identical
+inputs, so the network gives them one state. Formally, its map is a map of the quotient $X/G$ of the
+arena $X$ by the group $G$ of those rotations, and the quotient map $\pi$ sends each set of twins (an
+orbit of $G$) to one state. A head-direction signal that differs between twins breaks the chain
+(orange). (\textbf{c}) The consequence for identical rooms. At matching spots (yellow place field, rat)
+the head-direction signal reads the same when the rooms are translated and differently when they are
+rotated, so the account predicts repeated fields in translated rooms and allows separate fields in
+rotated ones; green, the animal studies that report each result. Colours: blue, spatial layout;
+orange, heading; navy, symmetry and fold; green, animal data.}
 \label{fig:overview}
 \end{figure*}
 
-\subsection*{Identical rooms share one map when they are translated, and separate when they are rotated}
+\subsection*{A network that only predicts its views keeps translated rooms together and rotated rooms apart}
 \label{sec:rooms}
 
-Does a network that only predicts its views reproduce what rats do in identical rooms? We built two
-closed $6\times6$ rooms joined by a corridor, with identical landmarks inside, so that the two rooms
-offer the same set of views: across all $144$ combinations of location and heading, the views coincide
-exactly. In one arrangement the second room is a translated copy of the first, and the head-direction
-signal reads the same at matching spots in both. In the other the second room is turned by a half-turn,
-and the signal reads differently. We trained eight networks with the full head-direction signal on each
-arrangement, decoded which room the agent occupied, and measured whether single units repeated their
-firing fields across the rooms (Fig.~\ref{fig:function}c).
+Before explaining anything, we asked whether the model shows the animal result at all. We built two
+closed $6\times6$ rooms joined by a corridor, with identical landmarks inside, so that every view in one
+room also occurs, at the matching spot and heading, in the other (Methods). In one maze the second room
+is a translated copy of the first; in the other it is turned by a half-turn. Eight networks were trained
+on each maze with the full head-direction signal, and nothing in their training mentioned rooms.
 
-The two arrangements gave opposite maps. Under translation, fields repeated almost exactly (repetition
-score $0.997$, the median correlation of a unit's firing map between the two rooms over the $100$ most
-variable units; Methods). Under rotation they did not (repetition $-0.080$), and the room decoded
-perfectly ($0.998$). Position within a room decoded well in both arrangements ($R^2 = 0.95$ and
-$0.79$), so both sets of networks represented space. Every translation network differed from every
-rotation network on all four measures (Mann--Whitney $p = 1.6\times10^{-4}$, the smallest value possible
-with $8$ networks against $8$). This is the contrast that \citet{grieves2016} report in CA1. It is also
-visible without a decoder: in an Isomap embedding of the population state, room B lies almost on top of
-room A under translation and an order of magnitude farther away under rotation (Supplementary
-Information, Fig.~S12).
+The two mazes produced opposite maps (Fig.~\ref{fig:rooms}a). In translated rooms, units fired at the
+same spot in both rooms: the repetition score, the median correlation of a unit's firing map between the
+rooms, was $0.997$. In rotated rooms the fields did not repeat (repetition $-0.080$), and a decoder tested
+at cells it had never seen read out the room at $0.987$. This is not because one maze lost its map. Position within a
+room was decodable in both mazes, and every translation network differed from every rotation network
+on all of these measures (Methods). It is the contrast that \citet{grieves2016} recorded in CA1.
 
-Under translation the room is undecodable away from the entrance. A decoder tested only on paths it
-never saw reads $0.497$ against a chance of $0.5$ ($n = 8$; Methods). One trace of the room survives: in
-the first three steps after the agent enters a room, the room decodes at $0.645$ on held-out paths, with
-local position balanced between the rooms. A slightly higher value for a decoder that is trained and
-tested on the same paths ($0.515$) reflects the path and not the room (Methods).
-
-The same holds with four rooms, as in the experiment of \citet{spiers2015}. Four identical rooms in a
-row, each a translation of the last, open onto a shared corridor, with every view identical across rooms
-at matched position and heading (Methods). Networks trained on this maze ($n = 8$) repeat their fields
-across the four rooms (repetition $0.994$) and keep position within a room ($R^2 = 0.96$;
-Fig.~\ref{fig:brain}a), in line with the ``high degree of spatial repetition'' that \citet{spiers2015}
-observed. With whole paths held out, the room decodes at $0.238$ against a chance of $0.25$; reference
-codes with no room information read between $0.228$ and $0.244$ in the same analysis (Methods). As with
-two rooms, the exception is the first steps after entry, where the room decodes above a code with no
-memory in every network ($0.273$ against $0.236$). Room identity is decoded only from states inside the
-rooms; Methods gives the reason for excluding the corridor.
+The networks fold translated rooms more completely than rats do. Tested on paths it never saw in
+training, a decoder reads the room at $0.497$, which is chance. Only one trace survives: in the first
+three steps after the agent enters a room, the room decodes at $0.645$, a short memory of the corridor
+it just crossed (Methods). Four identical rooms in a row, as in the experiment of \citet{spiers2015},
+give the same picture (Fig.~\ref{fig:rooms}b): fields repeat across all four (repetition $0.994$), and
+with whole paths held out the room decodes at $0.238$ against a chance of $0.25$.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig6_brain.pdf}
-\caption{\textbf{The predictive network reproduces place-field repetition.} (\textbf{a}) The four-room
-maze of \citet{spiers2015}, model ($n=8$ networks): four identical rooms related by translation share one
-map. The room decodes at $0.262$ by a generalising decoder and $0.268$ by a nearest-neighbour classifier
-at cells it has already seen, against a chance of $0.25$ (dashed); with whole paths held out it decodes
-at $0.238$ (Results). Fields repeat across the rooms (repetition $0.99$) and position within a room stays
-intact ($R^2=0.96$). (\textbf{b}) A prediction for the directional tuning of repeated fields, in a
-network trained on a city-block maze: the directional index of a field ($i$) against that of another
-field of the same unit in an alley of the same orientation ($j$) is positively correlated ($r = 0.62$;
-$8$ networks, $3{,}985$ units; scatter subsampled for display). Line, least-squares fit. Fields in
-alleys of orthogonal orientation are uncorrelated (Fig.~\ref{fig:fold}). An exploratory,
-non-diagnostic reanalysis of CA1 data is in the Supplementary Information (Fig.~S10).}
-\label{fig:brain}
+\includegraphics[width=\textwidth]{figures/fig_rooms.pdf}
+\caption{\textbf{Identical rooms share one map when translated and two when rotated.} (\textbf{a}) The
+two-room maze, $n = 8$ networks per arrangement, one dot per network. Repetition score (median
+correlation of a unit's firing map between the two rooms), room decoding at cells the decoder never saw
+(chance $0.5$), and decoding of position within a room ($R^2$), for translated and rotated rooms. Under
+translation fields repeat and the room is not decoded; under rotation fields do not repeat and the room
+is decoded; position within a room is kept in both. (\textbf{b}) The four-room maze of \citet{spiers2015}, $n = 8$
+networks: four identical rooms related by translation share one map (repetition $0.99$, position within
+a room $R^2 = 0.96$), and the room decodes near chance ($0.25$, dashed). Which networks and decoder
+stand behind each value is listed in Methods (Table~\ref{tab:provenance}).}
+\label{fig:rooms}
 \end{figure*}
 
-\subsection*{Why corresponding positions must share a state}
+\subsection*{Why twins must share a state}
 \label{sec:theory}
 
-The result under translation needs no trained network to explain it. A path through one room and the
-matching path through the other produce, step for step, the same views and the same movement signals.
-A network is a fixed function of its inputs. Fed identical inputs from the same initial state, it reaches
-identical states, and no reading of those states can recover which room the agent was in. For an arena
-whose whole layout is symmetric, the argument of the Introduction becomes exact. Call the set of
-positions that a group $G$ of rotations maps onto one another an \emph{orbit}; corresponding positions
-are members of one orbit. We write $\rho$ for the quarter-turn, so that $\rho^2$ is the half-turn and
-$\rho^2x$ is the position corresponding to $x$ under it.
+The translated rooms need no trained network to explain them, which is the point of the thought
+experiment in the Introduction. A path through one room and the matching path through the other produce,
+step for step, the same views and the same movement signals. A network is a fixed function of its
+inputs, so from the same initial state it passes through the same states on both paths, and nothing
+that reads those states can say which room the agent is in. The argument is exact for an arena whose
+whole layout is symmetric, where it becomes a theorem.
 
-\noindent\textbf{Theorem.} \emph{Suppose a finite group $G$ of rotations maps the arena onto itself
-and fixes no position. Suppose that the agent is equally likely to start at every member of an orbit,
-that the views at corresponding positions are identical, that the agent's policy is the same at every
-position, and that the head-direction signal is unchanged by every rotation in $G$. Then the network's
-state cannot depend on which member of an orbit the agent occupies, and a decoder that must name that
-member is right with probability at most $1/|G|$.} The formal statement and its proof are in Methods; the
-argument is the belief invariance of group-invariant partially observable processes
-\citep[][Lemma~1]{nguyen2023equivariant}, specialised to a group under which every input is unchanged.
+\noindent\textbf{Theorem.} \emph{Suppose the arena's landmarks are mapped onto themselves by a set of
+rotations $G$ (the half-turn, or all four quarter-turns), that the agent is as likely to start at a
+position as at any of its twins, that it moves in the same way everywhere, and that the head-direction
+signal is unchanged by every rotation in $G$. Then the network's state cannot depend on which twin the
+agent occupies, and a decoder that must name the twin is right with probability at most $1/|G|$, that
+is, $1/2$ for a half-turn and $1/4$ for the quarter-turns.} The proof is in Methods; it specialises the
+belief invariance of group-invariant partially observable processes
+\citep[][Lemma~1]{nguyen2023equivariant} to a group under which every input is unchanged. Its
+conditions hold in every experiment here, because the agent follows a random walk with the same action
+probabilities at every position and heading. They would fail for an animal that explored one room more
+than the other, because its own movements would then carry the room's identity.
 
-Three remarks fix what the theorem does and does not say. First, its conditions hold in every
-experiment here. Trajectories come from a random walk with fixed action probabilities, the same at every
-position and heading (Methods). The condition on the policy would fail for an agent that behaved
-differently in the two rooms, for example one that explored one room more thoroughly than the other,
-which would write room identity into its own movements. Second, the theorem does not depend on the
-format of the views, on the size of the network, or on noise that leaves the symmetry of the inputs
-intact. A higher-resolution view of a symmetric arena is still symmetric, and a larger network computes
-a function of the same inputs. Third, the theorem is an upper bound and not a prediction. It forbids a
-decoder from exceeding $1/|G|$ on folded positions, and it leaves open whether a network separates the
-positions that its inputs do distinguish. That question is empirical, and most of what follows
-addresses it.
+The theorem is only an upper bound. It tells us which positions no learner can separate, but not
+whether a given learner will separate the others, and there are two reasons it might not. Its
+objective might not require it: a network could predict its next view well without knowing which of two
+twins it is at. Or its head-direction signal might carry too little information, which is the account
+that the matched pair below is built to test. Whether a network separates the twins its inputs do
+distinguish is therefore an empirical question, and most of what follows is about it.
 
-The theorem also says how to measure the fold. If $x$ and $\rho^2x$ share a state, no decoder can tell
-which of the two the agent occupies. We therefore train a linear decoder to make exactly this choice, and
-we call its accuracy the \emph{disambiguation accuracy}; we know of no standard name for this readout.
-Chance is $0.5$ for the half-turn and $0.25$ for the four positions of a quarter-turn orbit. The decoder
-must not be able to win by recognising a path it has seen. We therefore use two versions and name the one
-behind every number. The \emph{path-held-out decoder} holds whole trajectories and whole orbits out of
-its training, and it is the one we report unless stated otherwise. The \emph{orbit-held-out decoder}
-holds out orbits only. It was used for some of the earlier analyses, and it can partly recognise paths:
-on codes that carry the identity of a trajectory and nothing about position it reads $0.771$ to
-$0.871$, and on codes whose corresponding states are identical it reads $0.550$ to $0.584$ (Methods).
-Its values near $0.55$ therefore mean chance, and its high values may include path identity.
+The theorem also says how to measure a fold. We train a linear decoder to name which of two twins the
+agent occupies, and call its accuracy the \emph{disambiguation accuracy}: $0.5$ is chance, and a fold
+pins it there. The decoder must not win by recognising a path it has already seen, so every number in
+the main text holds whole trajectories and whole sets of twins out of the decoder's training (the
+path-held-out decoder; Methods), except where a section says otherwise.
 
 \subsection*{Two one-bit signals that differ only in what a half-turn does to them}
 \label{sec:design}
 
-The two accounts of the Introduction now make different predictions. If what separates corresponding
-positions is the amount of heading information, any reduced head-direction signal should weaken the
-separation. If it is what the symmetry does to the signal, a signal that reads the same at a position
-and at its corresponding position should fold them together, and a signal with the same information
-that reads differently should not. A pair of signals matched in everything except this property tells
-the two accounts apart.
-
-Each network receives a $7\times7\times3$ egocentric view and a five-dimensional movement vector,
-$[\,\text{speed},\ \mathrm{onehot}(h)\,]$ with $h \in \{\text{E},\text{S},\text{W},\text{N}\}$. We
-replace the heading part by $M\,\mathrm{onehot}(h)$ for a fixed $4\times4$ matrix $M$, which keeps its
-dimension and its column sums (Table~\ref{tab:encodings}, Fig.~\ref{fig:setup}a). \textit{full} keeps
-all four headings (two bits) and \textit{const} discards them (zero bits). \textit{axis} and
-\textit{half} each reduce the heading to one bit, with the same entropy and the same activation
-statistics. \textit{axis} groups $\{E,W\}$ against $\{N,S\}$, so the half-turn leaves it unchanged.
-\textit{half} groups $\{E,S\}$ against $\{W,N\}$, so the half-turn reverses it. Nothing else
-distinguishes the two.
+If the amount of heading information decides whether twins are separated, any one-bit signal should do
+worse than the full heading, and two one-bit signals should do equally well. If what matters is whether
+the symmetry changes the signal, two one-bit signals can give opposite maps. We built such a pair. Each
+network receives a $7\times7$ view and a five-dimensional movement vector, its speed and its heading
+among east, south, west and north. We replace the heading part by a fixed $4\times4$ transform of
+itself, which keeps its size and its overall activation (Table~\ref{tab:encodings},
+Fig.~\ref{fig:matched}a; Methods). \textit{axis} groups east with west and north with south, so a
+half-turn leaves it unchanged. \textit{flip} groups east with south and west with north, so a half-turn
+reverses it. Nothing else distinguishes the two.
 
 \begin{table*}[t]
 \centering
-\caption{The four head-direction signals. \textit{axis} and \textit{half} are matched at one bit and
-differ only in whether a half-turn leaves them unchanged.}
+\caption{The four head-direction signals. \textit{axis} and \textit{flip} carry one bit each and differ
+only in whether a half-turn leaves them unchanged.}
 \label{tab:encodings}
 \begin{tabular}{lccc}
 \toprule
-signal & bits & unchanged by the half-turn & unchanged by the quarter-turn \\
+signal & bits & unchanged by a half-turn & unchanged by a quarter-turn \\
 \midrule
-\textit{full} (E,S,W,N)            & 2.0 & no  & no  \\
-\textit{half} (\{E,S\} vs \{W,N\}) & 1.0 & no  & no  \\
-\textit{axis} (\{E,W\} vs \{N,S\})   & 1.0 & \textbf{yes} & no \\
-\textit{const}                     & 0.0 & yes & \textbf{yes} \\
+\textit{full} (E, S, W, N)            & 2 & no  & no  \\
+\textit{flip} (\{E,S\} vs \{W,N\}) & 1 & no  & no  \\
+\textit{axis} (\{E,W\} vs \{N,S\})   & 1 & \textbf{yes} & no \\
+\textit{const}                     & 0 & yes & \textbf{yes} \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig1_setup.pdf}
-\caption{\textbf{Design and rate maps.} (\textbf{a}) The four head-direction signals, as $4\times4$
-transforms of the one-hot heading $\{$E,S,W,N$\}$; grey level is the matrix weight. \textit{full} is
-the identity (two bits); \textit{half} and \textit{axis} reduce the heading to one bit with different
-groupings; \textit{const} discards it. \textit{axis} and \textit{const} are unchanged by the
-$180^\circ$ rotation; \textit{const} is the only signal unchanged by every rotation of $C_4$.
-(\textbf{b}) Mean firing-rate maps (smoothed, peak-normalised) of example units. Fields are single and
-sharp when the code separates corresponding positions, and repeat at the corresponding positions
-otherwise: twice under \textit{axis} in $C_2$ and four times under \textit{const} in $C_4$. The complete
-unselected set for each condition is in the Supplementary Information.}
-\label{fig:setup}
-\end{figure*}
-
 Trained on prediction alone, the networks develop units with localised firing fields, as
-\citet{levenstein2024} reported for this objective (Fig.~\ref{fig:setup}b). In the $C_1$ arena under
-\textit{full}, $474$ to $485$ of the $500$ units of a network carry a place field, with $1.7$ to $1.8$
-fields per unit on average ($n = 10$ networks; criteria in Methods).
+\citet{levenstein2024} reported for this objective. In the asymmetric arena under \textit{full}, $474$
+to $485$ of the $500$ units of a network have a place field ($n = 10$ networks; criteria in Methods).
 
-\subsection*{The same bit of heading gives opposite maps}
+\subsection*{One bit of heading separates twins or folds them, depending on what a half-turn does to it}
 \label{sec:matched}
 
-The answer is clear in the rate maps before any decoding. In the $C_2$ arena under \textit{axis}, a unit
-fires at a location and at the location a half-turn away, and in the $C_4$ arena under \textit{const}
-it fires at all four positions of an orbit (Fig.~\ref{fig:setup}b). The decoder makes this exact.
-Disambiguation accuracy follows whether the symmetry leaves each signal unchanged, and not how many bits the signal carries
-(Table~\ref{tab:phase}, Fig.~\ref{fig:dissoc}). Under \textit{full} and \textit{half} it is high in every
-arena. Under \textit{axis} and \textit{const} it falls to chance in the arenas whose symmetry leaves those
-signals unchanged.
+Single units show the two signals apart before any decoding, and they also show why a decoder is
+needed (Fig.~\ref{fig:matched}b). We measured how much a unit's rate map changes when it is turned by a
+half-turn, as the correlation between the map and its rotated copy, over the $40$ most spatially
+informative units of one network per condition. In the half-turn arena, maps under \textit{flip} change
+completely (median correlation $-0.015$). Maps under \textit{axis} hardly change ($0.98$): a unit that
+fires at a place fires again at its twin. Under \textit{const} in the quarter-turn arena, maps repeat at
+all four twins (quarter-turn correlation $0.98$). The surprise is the asymmetric arena. There the
+landmarks tell twins apart, yet maps under \textit{axis} are almost as symmetric ($0.90$). A symmetric
+rate map follows the signal, not the fold, so whether a map is folded has to be read from the
+population.
+
+The decoder reads it, and the comparison between the two one-bit signals is the central result
+(Table~\ref{tab:phase}, Fig.~\ref{fig:matched}c, d). Both give the network one bit about its
+heading. Yet in the half-turn arena, networks trained with \textit{flip} separate twins at $0.952$,
+while networks trained with \textit{axis} sit at chance ($0.501$); the two groups of ten networks do not
+overlap (Methods). The reason is that the \textit{flip} bit takes different values at a position and at
+its twin, so it tells the network which of the two it is at, whereas the \textit{axis} bit takes the
+same value at both. This is not a general weakness of \textit{axis}. In the asymmetric arena, where the
+landmarks tell twins apart, the two signals perform identically ($0.964$ against $0.963$). And one bit
+can do the work of two: \textit{flip} comes within $0.015$ of the full heading in the half-turn arena.
 
 \begin{table*}[t]
 \centering
-\caption{Disambiguation accuracy for the half-turn (chance $=0.500$), path-held-out decoder. $n=10$
-networks per cell for $C_1$ and $C_2$, $n=8$ for $C_4$.}
+\caption{Disambiguation accuracy: how well a decoder names which of two twins (positions a half-turn
+apart) the agent occupies. Chance is $0.500$. $n = 10$ networks per cell for the asymmetric and
+half-turn arenas, $n = 8$ for the quarter-turn arena. Path-held-out decoder.}
 \label{tab:phase}
 \begin{tabular}{lcccc}
 \toprule
-arena & \textit{full} & \textit{half} & \textit{axis} & \textit{const} \\
+arena & \textit{full} & \textit{flip} & \textit{axis} & \textit{const} \\
 \midrule
-$C_1$ (no symmetry) & 0.967 & 0.963 & 0.964 & 0.960 \\
-$C_2$              & 0.967 & 0.952 & \textbf{0.501} & \textbf{0.502} \\
-$C_4$              & 0.970 & 0.917 & \textbf{0.505} & \textbf{0.506} \\
+asymmetric ($C_1$)    & 0.967 & 0.963 & 0.964 & 0.960 \\
+half-turn ($C_2$)     & 0.967 & 0.952 & \textbf{0.501} & \textbf{0.502} \\
+quarter-turn ($C_4$)  & 0.970 & 0.917 & \textbf{0.505} & \textbf{0.506} \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig2_dissociation.pdf}
-\caption{\textbf{Whether the symmetry leaves the signal unchanged, not how many bits it carries, decides whether
-corresponding positions are separated.} (\textbf{a}) Disambiguation accuracy for every trained network
-(one dot per network; horizontal bar, group mean), by head-direction signal and arena; chance $0.5$
-(dashed). \textit{full} and \textit{half} stay high in every arena, whereas \textit{axis} and
-\textit{const} fall to chance in the symmetric arenas. (\textbf{b}) The matched pair: \textit{axis} and
-\textit{half} carry one bit each and are indistinguishable in the $C_1$ arena (both $\approx0.96$) but
-separate completely in $C_2$ (\textit{half} $0.952$, \textit{axis} $0.501$; every \textit{half} network
-scores above every \textit{axis} network, Mann--Whitney $p = 1.1\times10^{-5}$). Path-held-out decoder;
-data of Table~\ref{tab:phase}.}
-\label{fig:dissoc}
-\end{figure*}
-
-The matched pair carries the argument. In the $C_2$ arena, \textit{axis} and \textit{half} supply one bit
-each about the current heading, yet their accuracies differ by $0.451$ ($0.501$ against $0.952$). The
-\textit{half} bit differs between a position and its corresponding position, so it says which of the
-two the agent is at. The \textit{axis} bit is the same at both and says nothing about it. Every
-\textit{half} network scores above every \textit{axis} network (Mann--Whitney $U=0$, $p =
-1.1\times10^{-5}$, the smallest value possible with $10$ networks against $10$; $p = 3.2\times10^{-5}$
-after Bonferroni correction across the three arenas). In the $C_1$ arena, which has no symmetry, the two
-signals are indistinguishable ($\Delta = -0.001$, $p = 0.39$). So \textit{axis} does not impair spatial
-coding in general. It removes the distinction between corresponding positions in the arena whose
-symmetry leaves it unchanged, and only there.
-
-The result survives four checks. It is not a limitation of the linear decoder: a
-$k$-nearest-neighbour decoder and a multi-layer perceptron also sit at chance for \textit{axis} and
-\textit{const}, and separate corresponding positions for \textit{full} and \textit{half} (Supplementary
-Information). It does not depend on a square arena: in an annulus with a half-turn-symmetric landmark
-layout, accuracy is $0.935$ under \textit{half} and $0.492$ under \textit{axis}, with $0.983$ under
-\textit{full} and $0.494$ under \textit{const} ($n = 6$ networks each; \textit{half} against
-\textit{axis}, $p = 0.0022$; Methods). It survives a noisy signal: networks trained with the reported
-heading turned by a random $\pm 90^\circ$ on $30\%$ of steps still separate the pair ($0.922$ under
-\textit{half} against $0.556$ under \textit{axis}, complete separation, $p = 0.0022$, $n = 6$ each;
-orbit-held-out decoder, which gives $0.955$ and $0.552$ for the clean networks; Fig.~\ref{fig:generality}a).
-And it does not need a hand-built signal. We withheld the heading and gave the network only its
-\emph{angular velocity}, the turn made at each step, so that any heading it uses must be built from its
-own turns. Such a heading has no fixed reference, so no rotation of the whole arena changes it, and the
-theorem predicts a fold. In the $C_1$ arena, where distinct landmarks fix absolute position,
-corresponding positions are decoded at $0.971$ ($n=10$; orbit-held-out decoder). In the $C_2$ arena
-accuracy falls to chance ($0.504$, path-held-out decoder, $n=10$), position in the arena is not
-recoverable ($R^2 = -0.08$), and position \emph{within} a fundamental domain is ($R^2 = 0.89$). In the
-$C_4$ arena the result is the same ($0.523$, $n=8$; orbit-held-out decoder; Fig.~\ref{fig:generality}b). A head-direction
-system that has lost its landmark anchor would be in this situation, although we did not model one.
+The result holds for nonlinear decoders, in a ring-shaped arena, with a heading signal corrupted on
+$30\%$ of steps, and with a heading that the network must build from its own turns (Supplementary
+Information).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{figures/fig5_generality.pdf}
-\caption{\textbf{The fold survives a corrupted and a learned head-direction signal.} (\textbf{a})
-Disambiguation accuracy in the $C_2$ arena for networks trained with a head-direction signal randomised
-on a given fraction of steps (chance $0.5$, dashed; orbit-held-out decoder). \textit{full} and
-\textit{half} degrade smoothly, while \textit{axis} and \textit{const} stay at chance. This corruption
-is applied throughout training. It is not the model of a lesion, which silences the signal of a trained
-network (Fig.~\ref{fig:lesion}): randomising the signal of a trained network contradicts its view
-instead of falling silent. (\textbf{b}) A head-direction signal that the network builds from its own
-angular velocity, by arena: corresponding positions are separated in $C_1$ ($0.97$) and folded in $C_2$
-and $C_4$.}
-\label{fig:generality}
+\includegraphics[width=\textwidth]{figures/fig_matched.pdf}
+\caption{\textbf{One bit of heading separates twins or folds them.} (\textbf{a}) The four
+head-direction signals, as $4\times4$ transforms of the heading (east, south, west, north); grey level
+is the weight. \textit{flip} and \textit{axis} reduce the heading to one bit with different groupings.
+(\textbf{b}) Rate maps of example units from one network per condition (peak-normalised). The units are
+the three place cells (Methods) whose half-turn correlation $r$, printed under each map, lies closest to
+the median of the $40$ most informative units of that network. Under \textit{axis} maps are nearly
+unchanged by a half-turn in the half-turn arena ($C_2$) and also in the asymmetric arena ($C_1$), where
+nothing is folded; under \textit{flip} they are not; under \textit{const} in the quarter-turn arena
+($C_4$) they repeat at all four twins. (\textbf{c}) The matched pair: \textit{axis} and \textit{flip}
+are indistinguishable in the asymmetric arena and separate completely in the half-turn arena.
+(\textbf{d}) Disambiguation accuracy of every trained network (one dot per network; bar, group mean;
+chance $0.5$, dashed), by signal and arena. Path-held-out decoder; $n = 10$ networks per signal in $C_1$ and $C_2$, $n = 8$ in
+$C_4$; data of Table~\ref{tab:phase}.}
+\label{fig:matched}
 \end{figure*}
 
-\subsection*{How much the signal carries shapes single units, not the fold}
-\label{sec:information}
-
-If the number of bits does not decide the fold, does it do anything? It does, but in single units. For each
-unit we split the variance that position and heading explain into the part that an \emph{additive} model
-explains and the part that only their \emph{conjunction} explains; the second part is nonlinear mixed
-selectivity \citep{rigotti2013}. The fewer bits a network receives, the more its units mix position with
-heading. In the $C_2$ arena, mixed selectivity is $0.235$ under \textit{full}, $0.292$ under \textit{half},
-$0.331$ under \textit{axis} and $0.333$ under \textit{const} ($n = 10$ networks each), and the fraction of
-units that carry it rises from $91\%$ to $97\%$.
-
-The two one-bit signals differ here too: \textit{axis} units are more mixed than \textit{half} units, by
-$0.039$ in the $C_2$ arena (every \textit{axis} network above every \textit{half} network,
-$p = 1.1\times10^{-5}$). But the same pair differs by $0.026$ in the $C_1$ arena, where nothing can fold
-($p = 1.1\times10^{-5}$), so most of the difference comes with the signal and not with the fold.
-Disambiguation accuracy behaves the opposite way: the two signals differ by $0.001$ in $C_1$ and by $0.451$
-in $C_2$ (Table~\ref{tab:phase}). Mixing follows the signal; the decoder follows the fold. For a recording,
-this means that a more mixed code is not by itself evidence that a map is folded.
-
-\subsection*{Each signal folds the map along exactly the symmetries that leave it unchanged}
-\label{sec:ceiling}
-
-The theorem predicts more than chance. If a code folds every orbit of a group $G$, a decoder that must
-choose among the $|G|$ positions of an orbit is right with probability at most $1/|G|$, a number with no
-free parameter. The $C_4$ arena tests this for two groups at once (Table~\ref{tab:c4},
-Fig.~\ref{fig:ceiling}). \textit{const} is unchanged by every rotation, and its four-way accuracy sits
-on $1/4$ ($0.248$ against $0.250$; one-sample $t(7) = -1.36$, $p = 0.22$, $n = 8$). \textit{axis} is
-unchanged by the half-turn but not by the quarter-turn. It can tell the two half-turn pairs within an
-orbit apart and no more, and its four-way accuracy lies just under $1/2$ ($0.472$). \textit{full} and
-\textit{half} stay high.
-
-\begin{table*}[t]
-\centering
-\caption{Four-way disambiguation accuracy in the $C_4$ arena (chance $= 0.250$), path-held-out decoder;
-$n = 8$ networks per signal.}
-\label{tab:c4}
-\begin{tabular}{lccc}
-\toprule
-signal & unchanged by & measured & ceiling from the theorem \\
-\midrule
-\textit{full}   & no rotation        & 0.945 & --- \\
-\textit{half}   & no rotation        & 0.855 & --- \\
-\textit{axis}   & the half-turn      & \textbf{0.472} & 0.500 \\
-\textit{const}  & every rotation     & \textbf{0.248} & 0.250 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.62\textwidth]{figures/fig_ceiling.pdf}
-\caption{\textbf{The $C_4$ arena reproduces the ceilings set by each group.} Four-way disambiguation
-accuracy in the $C_4$ arena (one dot per network; bar, mean; chance $0.25$). A code that folds every
-orbit of $G$ can say which orbit the agent is in but not which position within the orbit, so a
-$|G|$-way decoder is bounded by $1/|G|$. \textit{const}, unchanged by every rotation, falls to the $1/4$
-ceiling (dotted); \textit{axis}, unchanged by the half-turn only, falls to $1/2$; \textit{full} and
-\textit{half} stay high. The ceilings are predictions, not fits. Path-held-out decoder; $n = 8$
-networks per signal.}
-\label{fig:ceiling}
-\end{figure*}
-
-A code folded by a larger group than the readout assumes is easy to mistake for a code that has stopped
-representing space. Read with a half-turn decoder, the \textit{const} code in the $C_4$ arena seems to
-carry no spatial information. Yet position within a quarter of the arena is decodable from it
-($R^2 = +0.646$, minimum $+0.535$, $n = 4$ networks of a first $C_4$ sweep),
-and its four-way accuracy sits on the $C_4$ ceiling (Table~\ref{tab:c4}).
-
-Under \textit{axis} and \textit{const}, the fold of positions a half-turn apart is exact, not merely
-strong. A trajectory and the same trajectory turned by a half-turn present identical views and identical
-movement signals, so from the same initial state the network passes through identical states, whatever
-its weights. The trained networks confirm it: the largest difference between the states of the two
-trajectories is $0.000$ in every network ($n = 10$ per signal in the $C_2$ arena, $n = 8$ in the $C_4$
-arena; Methods). A measure that needs no decoder gives the same picture. Split the variance of the code
-across positions into a part that is the same at positions a half-turn apart and a part that differs. The
-part that differs is $0.0001$ of the total under \textit{axis} and $0.0002$ under \textit{const} in the
-$C_2$ arena, against $0.384$ under \textit{full} and $0.255$ under \textit{half} ($n = 10$ each;
-Fig.~\ref{fig:spectrum}a; Methods). The decoder agrees, within the scatter that a shared sample of
-trajectories gives it: it reads $0.501$ and $0.502$ in the $C_2$ arena and $0.505$ and $0.506$ in the
-$C_4$ arena (Table~\ref{tab:phase}). On codes whose corresponding states are identical by construction it
-reads between $0.477$ and $0.507$, depending on that sample (Methods).
-
-\subsection*{A folded code is an accurate map of the folded arena}
+\subsection*{A folded map is still a map, of the folded arena}
 \label{sec:quotient}
 
-Chance-level decoding is a negative result, and a code that had simply broken down would produce it too.
-The theorem predicts something more specific. A half-turn divides the arena into two \emph{fundamental
-domains}, regions that the symmetry maps onto each other (Fig.~\ref{fig:overview}b). A folded code should
-say where the agent is within a domain and nothing about which domain it is in. It should be a map of the
-folded arena $X/G$: the arena with each orbit merged into one point, which mathematicians call the quotient
-of $X$ by $G$.
+A decoder at chance is a negative result, and a code that had simply broken down would give one too.
+The theorem predicts something sharper, which a broken code would not produce: a code folded by a set
+of $|G|$ rotations should name the twin at $1/|G|$, no lower and no higher. The quarter-turn arena
+tests two such ceilings at once (Fig.~\ref{fig:foldmap}a). Here a decoder must name which of four twins
+the agent occupies, so chance is $0.25$. \textit{const} is unchanged by every quarter-turn, and its
+accuracy sits on $1/4$ ($0.248$). \textit{axis} is unchanged by the half-turn but not by the
+quarter-turn, so it can tell the two half-turn pairs apart and no more, and its accuracy lies just under
+$1/2$ ($0.472$). Neither ceiling was fitted. \textit{full} and \textit{flip} stay high. Each signal
+folds the map along exactly the symmetries that leave it unchanged.
 
-That is what the networks show. Position within a domain is decoded well from the folded codes: for $104$
-of the $112$ networks of the main sweep, a linear decoder of position in the arena or within a domain
-reaches $R^2 \ge 0.81$ (Fig.~\ref{fig:manifold}). The eight exceptions are \textit{const} in the $C_4$
-arena, folded by the whole $C_4$ group, which a half-turn decoder cannot read (Fig.~\ref{fig:ceiling}).
-And corresponding positions become one point. The cosine between the population state at a position and at
-its corresponding position is $0.990$ under \textit{axis} in the $C_2$ arena, against $0.741$ under
-\textit{half} (Mann--Whitney $U = 100$, $p = 1.1\times10^{-5}$; Fig.~\ref{fig:isometry}c). The geometry of
-the whole code says the same: its distances fit the folded metric better than the arena's own metric under
-\textit{axis}, and the reverse under \textit{full}. A sham group that shortens distances as the half-turn
-does, but is not a symmetry of the arena, does not fit (Fig.~\ref{fig:isometry}a, b; Methods).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_manifold.pdf}
-\caption{\textbf{The fold in the geometry of the code.} (\textbf{a}) The distance between the
-population state at a cell and at its corresponding cell, in units of the distance to an adjacent cell.
-One dot per network, $n=10$ per condition; bar, mean; whiskers, $95\%$ bootstrap interval. Below one,
-corresponding positions sit closer together than spatial neighbours do. Only \textit{axis} in the $C_2$
-arena is below one (mean $0.457$, standard deviation $0.004$ across networks); the same signal in the arena with no
-symmetry is not (\textit{axis}/$C_1$, $1.872$), nor is \textit{half}/$C_2$ ($2.083$), nor
-\textit{full}/$C_2$ ($2.675$). The ratio is computed in the full hidden space, and the same ordering
-holds under Isomap, t-SNE and PCA. (\textbf{b}, \textbf{c}) Population states of the most and the least
-folded condition (one point per arena cell, PCA to three dimensions, coloured by fundamental domain),
-for illustration; panel (a) carries the claim. The two domains lie on top of each other under
-\textit{axis}/$C_2$ and apart under \textit{full}/$C_2$. PCA is used because it keeps distances,
-which is what the claim is about.}
-\label{fig:manifold}
-\end{figure*}
+What survives the fold is a map of the folded arena. A linear readout recovers the agent's position
+within one half of the arena: for $104$ of the $112$ networks it reaches $R^2 \ge 0.81$, and the eight exceptions, \textit{const} in the quarter-turn arena,
+keep position within one quarter instead (Methods). Twins become one point. The cosine between the
+population states at a position and at its twin is $0.990$ under \textit{axis} in the half-turn arena,
+against $0.741$ under \textit{flip} (Fig.~\ref{fig:foldmap}b). Of the four conditions measured, only \textit{axis}
+in the half-turn arena puts twins closer together than neighbouring positions
+(Fig.~\ref{fig:foldmap}c--e). Under \textit{axis} and \textit{const} the fold is exact: a trajectory and
+the same trajectory turned by a half-turn drive identical states in every network (Methods).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_isometry.pdf}
-\caption{\textbf{The folded code is a map of the folded arena.} One dot per network ($n=10$ per
-condition, $8$ for $C_4$); stress is Kruskal stress-1 at the best scale, lower is a better fit.
-(\textbf{a}) Fit to the arena metric $d_X$ against fit to the folded metric $d_{X/C_2}$, with the line
-of equal fit. \textit{full} and \textit{half} lie above it, so they are better described as maps of
-$X$; \textit{axis} lies below it, so it is better described as a map of $X/C_2$. Dotted line, the stress
-of a code whose spatial content is destroyed by shuffling. (\textbf{b}) The control for compression: any
-group shortens long distances, so a sham group of the same size (translation by half the arena) is
-compared with the true $C_2$. The folded code prefers the true $C_2$ by $0.343$. (\textbf{c}) The same
-claim without any metric: the cosine between the population state at $x$ and at its corresponding
-position. Under \textit{axis} in the $C_2$ arena it is $0.990$, so the two positions are one point;
-under \textit{half}, which carries the same one bit, it is $0.741$.}
-\label{fig:isometry}
+\includegraphics[width=\textwidth]{figures/fig_foldmap.pdf}
+\caption{\textbf{A folded map is a map of the folded arena.} (\textbf{a}) Four-way disambiguation
+accuracy in the quarter-turn arena (one dot per network; bar, mean; chance $0.25$, dashed). A code that
+cannot tell $|G|$ twins apart is bounded by $1/|G|$: \textit{const}, unchanged by every quarter-turn,
+falls to the $1/4$ ceiling, and \textit{axis}, unchanged by the half-turn only, falls to $1/2$ (dotted
+lines). The ceilings are predictions, not fits. Path-held-out decoder; $n = 8$ networks per signal.
+(\textbf{b}) Cosine between the population states at a position $x$ and at its twin $\rho^2x$, one dot
+per network. Under \textit{axis} in the half-turn arena the two positions are one point; under
+\textit{flip}, which carries the same one bit, they are not. (\textbf{c}) Distance between the states
+at a cell and at its twin, in units of the distance to an adjacent cell. Below one, twins are closer
+than spatial neighbours; only \textit{axis} in the half-turn arena is below one. One dot per network,
+$n = 10$ per condition. (\textbf{d}, \textbf{e}) Population states of the most and the least folded
+condition, one point per arena cell, projected on three principal components and coloured by half of
+the arena: the two halves lie on top of each other under \textit{axis} and apart under \textit{full}.
+Panels (b)--(e) use the original sweep (Methods, Table~\ref{tab:provenance}).}
+\label{fig:foldmap}
 \end{figure*}
 
-\subsection*{What it takes to reach the limit: prediction, and a recurrent learner}
+\subsection*{A better predictor need not make a better map}
 \label{sec:reach}
 
-The theorem says which positions no network can separate. Does a network separate the rest? Not
-necessarily, and the clearest example is a learner that predicts better than ours. We trained a GRU, an
-LSTM and a causal transformer that sees a fixed window of the last $64$ steps, all to predict the next view
-in the $C_2$ arena (Supplementary Information). The transformer separates nothing, even under
-\textit{full} ($0.492$), although its validation loss is lower than that of the GRU and the LSTM, which had
-not fully converged. Predicting the next view therefore does not require knowing which of two corresponding
-positions the agent is at, and the transformer solves the task without it. The recurrent networks do
-separate them: the GRU and the LSTM reach $0.957$ and $0.966$ under \textit{full} and, less well than the
-main networks, $0.869$ and $0.905$ under \textit{half} (against $0.952$). All three learners fold
-corresponding positions together under \textit{axis} and \textit{const}, as the theorem requires. Training
-the GRU with the five-step rollout of the main networks raised its accuracy under \textit{half} to $0.908$, a
-gain of $0.038$ that is not reliable across the five seeds (paired Wilcoxon $p = 0.19$).
+The theorem says which twins no network can separate; it does not say that a network will separate the
+rest. The clearest demonstration is a learner that predicts well and maps nothing. We
+trained a causal transformer that sees the last $64$ steps, and for comparison a GRU and an LSTM, all to
+predict the next view in the half-turn arena (Supplementary Information). Given the full heading, the
+transformer predicted the next view with a lower error than both recurrent networks, yet it separated
+no twins ($0.492$, $n = 5$). Predicting the next view therefore does not require knowing which of two twins
+the agent is at, and the transformer solves the task without it. The recurrent networks do learn it:
+the GRU and the LSTM separate twins under \textit{full} ($0.957$ and $0.966$) and under \textit{flip},
+and fold them under \textit{axis} and \textit{const}, as the theorem requires.
 
-How close do the main networks come? A limit can be computed from the arenas alone, for a decoder that sees
-only the current input. Call two states $(x,h)$ and $(x',h')$ \emph{input-equivalent} if they produce the same
-$7\times7$ view and the same head-direction signal. No decoder of the current input can separate
-input-equivalent states, so its accuracy is at most
-\begin{equation}
-\mathrm{acc}_{\max} \;=\; \tfrac12 + \tfrac12 \, \Pr_{(x,h)}\!\big[\,(x,h) \not\sim (\rho^2x,\, h+2)\,\big],
-\label{eq:bound}
-\end{equation}
-one half plus half the fraction of pairs of corresponding positions that the current input distinguishes.
-We computed it by enumerating all $324\times4$ position-heading pairs of each arena, with no training. A
-recurrent network also has memory, so in an arena without symmetry it could in principle exceed this limit;
-in the symmetric arenas the theorem makes the limit exact for any network. The trained networks reach the
-current-input limit and do not exceed it beyond the decoder's scatter around chance: the mean absolute difference across the twelve combinations of
-arena and signal is $0.024$, and no combination falls more than $0.083$ below it (Table~\ref{tab:bound}).
-In the $C_1$ arena, for example, \textit{axis} reaches $0.964$ and not $1.000$, because $6.6\%$ of states
-there happen to produce the same inputs as the position a half-turn away, which puts the limit at $0.967$.
-Whether memory could carry a network beyond the current-input limit is not tested here.
+Our recurrent networks separate about as much as their current input allows. For each arena and signal
+we can count, with no training at all, the fraction of position--heading pairs whose current view and
+heading signal already differ from those of the twin. That count sets a limit for any decoder of the
+current input. The trained networks match it to within $0.024$ on average across all twelve
+combinations of arena and signal (Supplementary Information). The limit is even visible where nothing is
+folded. Under \textit{axis} in the asymmetric arena, $6.6\%$ of states happen to share their input with
+the state a half-turn away, so the networks reach $0.964$ rather than $1.000$. Memory could in principle
+carry a network beyond this limit in the asymmetric arena; we did not see it do so.
 
-\begin{table*}[t]
-\centering
-\caption{The current-input limit of Eq.~\ref{eq:bound}, computed from the arenas with no free parameters, against the
-trained networks (path-held-out decoder; values of Table~\ref{tab:phase}). The mean absolute difference
-across the twelve cells is $0.024$. The predicted values cluster at $1.0$ and at chance, so we report the
-limit as a limit and not as a correlation across cells.}
-\label{tab:bound}
-\begin{tabular}{llccc}
-\toprule
-arena & signal & fraction distinguished & limit & measured \\
-\midrule
-$C_1$ & \textit{full} / \textit{half} & 1.000 & 1.000 & 0.967 / 0.963 \\
-$C_1$ & \textit{axis} / \textit{const}  & 0.934 & 0.967 & 0.964 / 0.960 \\
-$C_2$ & \textit{full} / \textit{half} & 1.000 & 1.000 & 0.967 / 0.952 \\
-$C_2$ & \textit{axis} / \textit{const}  & 0.000 & 0.500 & 0.501 / 0.502 \\
-$C_4$ & \textit{full} / \textit{half} & 1.000 & 1.000 & 0.970 / 0.917 \\
-$C_4$ & \textit{axis} / \textit{const}  & 0.000 & 0.500 & 0.505 / 0.506 \\
-\bottomrule
-\end{tabular}
-\end{table*}
+Prediction is what makes the networks use the heading at all. We kept the network, the signal and the
+data and changed only the prediction horizon $k$, the number of future views predicted at each step. At
+$k = 0$ the network only reconstructs its current view, and with every one of the four signals it
+separates twins no better than a code that cannot separate them at all (Supplementary Information).
+Its inputs are not the problem: under \textit{full} they distinguish $1{,}228$ of the $1{,}296$
+position--heading pairs. Reconstructing the present never requires knowing which twin you are at, so the
+autoencoder never learns it. With one step of prediction, \textit{full} and \textit{flip} separate twins
+and \textit{axis} and \textit{const} do not, and longer horizons add little. An objective that needs
+memory without prediction, reconstructing the view seen one or three steps earlier, formed no map at
+all (Methods).
 
-Prediction is what makes the recurrent networks use the head-direction signal. We kept the network, the
-signal and the training data, and changed only the prediction horizon $k$, the number of future views the
-network predicts at each step. At $k=0$ the target is the current view, so the network is an autoencoder
-(Table~\ref{tab:horizon}, Fig.~\ref{fig:function}a). Its four signals give the same accuracy, about $0.54$,
-which is the floor of this decoder: it reads $0.550$ to $0.584$ on codes that cannot separate corresponding
-positions at all. With one step of prediction, \textit{full} and \textit{half} separate corresponding
-positions and \textit{axis} and \textit{const} do not, and longer horizons add little. The autoencoder is
-not limited by its inputs: under \textit{full} they distinguish $1228$ of its $1296$ position-heading
-pairs. It simply has no use for the heading, because reconstructing the current view never requires knowing
-which of two corresponding positions the agent is at. This control needs no memory, so it does not separate
-prediction from other objectives that do. One such objective, reconstructing the view seen $1$ or $3$ steps
-earlier, formed no map at all (Methods), so it cannot decide that question. \citet{levenstein2024} also
-varied the horizon and found an attractor map only when at least two steps were predicted with speed and
-head-direction inputs; our readout asks something different, whether the network uses the head-direction
-signal to separate corresponding positions.
-
-\begin{table*}[t]
-\centering
-\caption{Disambiguation accuracy in the $C_2$ arena as a function of the prediction horizon $k$ (chance $=
-0.500$, $n = 6$ per cell), orbit-held-out decoder. On codes that cannot separate corresponding positions
-this decoder reads $0.550$ to $0.584$, so values near $0.54$ mean chance.}
-\label{tab:horizon}
-\begin{tabular}{lccccc}
-\toprule
-$k$ & \textit{full} & \textit{half} & \textit{axis} & \textit{const} & \textit{axis} vs \textit{half} \\
-\midrule
-0 (autoencoder) & 0.536 & 0.541 & 0.539 & 0.539 & $p = 0.59$ \\
-1 & 0.975 & 0.941 & 0.545 & 0.546 & $p = 0.00216$ \\
-3 & 0.968 & 0.947 & 0.548 & 0.545 & $p = 0.00216$ \\
-5 & 0.978 & 0.953 & 0.553 & 0.551 & $p = 0.00216$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig3_function.pdf}
-\caption{\textbf{Prediction horizon, offline replay and identical rooms.} (\textbf{a}) Disambiguation
-accuracy against prediction horizon $k$ in the $C_2$ arena (chance $0.5$; orbit-held-out decoder, as in
-Table~\ref{tab:horizon}); \textit{full} and \textit{half} separate corresponding positions at
-$k \geq 1$, \textit{axis} and \textit{const} stay near chance. (\textbf{b}) Coverage of a self-generated
-offline trajectory as a fraction of one reference waking path of equal length (dashed line). Coverage
-steps up at $k = 1$. Position is decoded in raw arena coordinates, which a folded code does not support,
-so this panel does not compare signals validly (Supplementary Information); points are mean $\pm$
-s.e.m., $n = 6$. (\textbf{c}) Place-field repetition across two identical rooms ($n = 8$ networks each):
-under translation the fields repeat and the room is undecodable on held-out paths ($0.497$; Results),
-under rotation the fields do not repeat and the room decodes perfectly; position within a room ($R^2$)
-stays high in both. Dots are individual networks.}
-\label{fig:function}
-\end{figure*}
-
-One step of prediction also lets these networks generate trajectories offline, driven by their own
-predicted views \citep{levenstein2024}. Such replay covers much of the arena only under \textit{full}, and
-the fold does not reduce it (Supplementary Information).
-
-\subsection*{Silencing the head-direction signal folds the map only where a symmetry exists}
+\subsection*{Silencing the heading folds the map only where a symmetry exists}
 \label{sec:lesion}
 
-A lesion of the head-direction system removes two things at once: the bits of heading the signal carries,
-and the difference it makes between corresponding positions. The theorem predicts different consequences
-for the two. Losing the bits should degrade the map in every arena. Losing the difference should fold the
-map only where the arena has a symmetry. In the model the two can be measured separately.
+Go back to waking up in two identical rooms, and now take the compass away. If the rooms are shifted
+copies, you lose nothing you needed, because the compass never told them apart. If one room is turned,
+you lose the one thing that did. And in a room with distinct landmarks you lose some sense of direction
+but never doubt where you are. A head-direction lesion likewise removes two things at once, the
+information about heading and the difference the signal makes between twins, and the theorem predicts
+different consequences for each. Losing the information should degrade the map in every arena. Losing
+the difference should fold the map, but only where the arena has a symmetry.
 
 We silenced the head-direction signal of networks trained with it intact, by setting it to zero on a
-fraction of steps. We silenced the signal and did not randomise it, because an ablated head-direction
-system carries no signal \citep{bassett2007}, and a randomised signal contradicts the view and drives the
-network away from the states it was trained on. The two consequences separate
-(Fig.~\ref{fig:lesion}; $n = 6$ networks each for $C_1$ and $C_2$, $n = 4$ for $C_4$). The variance of
-the code across orbits measures whether the map of the folded arena is still present. It falls by about
-a third in every arena: $-37.6\%$ in $C_1$, $-30.9\%$ in $C_2$, $-38.1\%$ in $C_4$. The falls are not
-identical ($F = 10.78$, $p = 0.002$), but they are not ordered by symmetry: the arenas at the two ends of
-the range lose indistinguishable amounts ($-37.6\%$ against $-38.1\%$, $U = 15$, $p = 0.61$), and the
-arena between them loses least ($C_2$ against $C_4$, $U = 24$, $p = 0.010$). Disambiguation accuracy
-behaves differently and is ordered by symmetry (orbit-held-out decoder). With the signal silenced on
-every step it falls from $0.986$ to $0.566$ in $C_2$ and from $0.985$ to $0.567$ in $C_4$, and holds at
-$0.862$ in $C_1$ (every $C_1$ network above every network of the symmetric arenas, Mann--Whitney
-$U = 60$, $p = 2.5\times10^{-4}$, $n = 6$ against $10$). This decoder can partly recognise paths, which
-silencing does not remove, so $0.862$ is an upper estimate for $C_1$; the contrast between arenas, made
-with the same decoder on the same paths, is what we use. The number of fields per unit splits the same
-way, falling by $11\%$ in $C_1$ and rising by $16\%$ and $20\%$ in $C_2$ and $C_4$. Silencing degrades the
-map about as much in an arena with no symmetry as in one with a fourfold symmetry, and it folds the map
-in only one of them.
+fraction of steps at test time. We silenced it rather than randomising it because an ablated
+head-direction system carries no signal \citep{bassett2007}. The two consequences separate
+(Fig.~\ref{fig:lesion}). The part of the code that varies from one set of twins to the next, which is
+the map of the folded arena, shrinks by about a third in every arena, between $31\%$ and $38\%$, and the
+loss is not ordered by symmetry (Methods). Disambiguation accuracy behaves differently. With the signal
+silenced on every step, it falls to near chance in the half-turn and quarter-turn arenas ($0.566$ and
+$0.567$) and holds at $0.862$ in the asymmetric arena, where every network stays above every network of
+the symmetric arenas. These accuracies come from an earlier decoder whose reading on a fully folded code
+is near $0.55$ rather than $0.5$, and which can partly recognise paths, so $0.862$ is an upper estimate;
+we compare arenas within that one decoder (Methods). The number of fields per unit splits the same way:
+it falls by $11\%$ in the asymmetric arena and rises by $16\%$ and $20\%$ in the symmetric ones. So
+silencing degrades the map about as much in an arena with no symmetry as in one with a fourfold
+symmetry, and it folds the map in only one of them.
 
-In the two-room maze the same manipulation reproduces the interaction between lesion and arrangement
-that rats show. With the signal silenced on every step (replicate networks, $n = 6$ per arrangement),
-fields repeat across the rotated rooms (repetition $0.958$ against $-0.137$ intact) and the room can no
-longer be decoded on held-out paths ($0.502$ against $0.996$), while a value readout still discriminates positions
-within a room (AUC $0.943$; Methods). Under translation the same silencing
-changes little (repetition $0.982$ against $0.997$). Partial silencing, in a third set of networks, gives a weaker version of the same
-pattern: with the signal silenced on up to $0.6$ of steps, repetition under translation stays at
-$0.996$ and under rotation rises from $-0.198$ to $-0.025$ ($n = 8$ each; Fig.~\ref{fig:lesion}c). The intact rotated-room repetition differs between the three network sets ($-0.080$, $-0.137$ and
-$-0.198$); every comparison above is made within one set. The Discussion compares this pattern with the
-lesion experiments in rats.
+The two-room maze shows the same interaction between lesion and arrangement that rats show. With the
+signal silenced on every step, fields repeat across rotated rooms (repetition $0.958$, against $-0.137$
+intact), and the room can no longer be decoded on held-out paths ($0.502$, against $0.996$), although
+position within a room is still read out (Methods). In translated rooms the same silencing changes
+little (repetition $0.982$, against $0.997$), because there the signal never separated the rooms.
+Silencing on a fraction of steps gives a graded version of the same pattern (Fig.~\ref{fig:lesion}c).
+The Discussion compares this with the lesion experiments.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.86\textwidth]{figures/fig_lesion.pdf}
-\caption{\textbf{Silencing the head-direction signal separates the loss of heading information from the
-folding of corresponding positions.} Networks trained with an intact signal, which is then silenced
-at test time on a fraction of steps (set to zero, not randomised). $n = 6$ networks for $C_1$ and $C_2$,
-$n = 4$ for $C_4$; shading, $95\%$ bootstrap interval over networks. (\textbf{a}) Disambiguation
-accuracy (orbit-held-out decoder) falls to chance in $C_2$ and $C_4$ and holds at $0.862$ in $C_1$,
-which has no symmetry (Mann--Whitney $p = 2.5\times10^{-4}$). (\textbf{b}) Variance of the code across
-orbits (is the map of the folded arena still there?) falls by about a third in every arena, and the falls
-are not ordered by symmetry. Panels (a) and (b) together are the argument: silencing degrades the map
-without regard to symmetry and folds it only where a symmetry exists. (\textbf{c}) The two-room maze
-under partial silencing. In the parallel (translated) rooms the signal never distinguished the rooms, so
-repetition does not move ($0.996 \to 0.996$). In the radial (rotated) rooms it rises. Within-room $R^2$
-(blue) must stay positive, or the repetition score would be two destroyed maps correlating with each
-other; it does, up to $0.6$ of steps silenced. (\textbf{d}) Field count after full silencing, one dot per
-network: fields fall by $11\%$ in the arena with no symmetry and rise by $16\%$ and $20\%$ in the
+\caption{\textbf{Silencing the head-direction signal degrades the map everywhere and folds it only where
+a symmetry exists.} Networks trained with an intact signal, which is then set to zero at test time on a
+fraction of steps. $n = 6$ networks for the asymmetric ($C_1$) and half-turn ($C_2$) arenas, $n = 4$ for
+the quarter-turn arena ($C_4$); shading, $95\%$ bootstrap interval over networks. (\textbf{a})
+Disambiguation accuracy falls to chance in the symmetric arenas and holds at $0.862$ in the asymmetric
+arena. This panel uses the orbit-held-out decoder (Methods), whose reading on a fully folded code is
+near $0.55$. (\textbf{b}) The variance of the code between sets of twins, that is, the map of the folded
+arena, falls by about a third in every arena, and the falls are not ordered by symmetry. Panels (a) and
+(b) together are the argument. (\textbf{c}) The two-room maze under partial silencing. In translated
+rooms the signal never distinguished the rooms, so repetition does not move ($0.996 \to 0.996$); in
+rotated rooms it rises. Position within a room ($R^2$, blue) stays positive, so the rising repetition is
+not two destroyed maps correlating with each other. (\textbf{d}) Fields per unit after full silencing,
+one dot per network: they fall by $11\%$ in the asymmetric arena and rise by $16\%$ and $20\%$ in the
 symmetric arenas.}
 \label{fig:lesion}
 \end{figure*}
 
-\subsection*{What a folded map lets a downstream learner learn}
+\subsection*{A fold decides what can be learned from the map}
 \label{sec:learnable}
 
-A map matters through what is learned on top of it. Think of a downstream area that learns where reward
-is from the map. If two positions share a state, any readout of that state gives them the same output.
-Whatever is learned at one position is then learned at the other, and no readout can treat the two
-differently. We tested both consequences with linear readouts trained on frozen networks, with whole
-trajectories held out of each readout's training (Methods; Fig.~\ref{fig:learnable}).
+If you cannot tell two rooms apart, you also cannot learn that the food is in only one of them:
+whatever you learn in one room, you learn in both. A downstream area that learns from a folded map is
+in the same position, because two positions that share a state get the same output from any readout of
+that state. We tested this with linear readouts trained on frozen networks, holding whole trajectories
+out of each readout's training (Methods).
+
+A goal taught at one place spreads to exactly the twins the head-direction signal cannot tell apart
+(Fig.~\ref{fig:learning}a). We trained a readout on a goal placed in one quarter of the quarter-turn
+arena and measured the value it gives each of the goal's three twins, relative to the goal itself ($1$:
+carried in full; $0$: kept in place). Under \textit{const} the goal reaches all three twins ($0.976$ to
+$1.011$). Under \textit{axis} it reaches the twin a half-turn away ($1.007$) and neither twin a
+quarter-turn away ($-0.000$ and $-0.004$). Under \textit{full} it stays where it was taught ($0.018$ or
+less). The theorem requires the goal to reach the twins the signal cannot tell apart; that it goes no
+further is the measured part. One condition has no such account: under \textit{flip}, $0.209$ of the
+goal reaches one of the twins a quarter-turn away (Supplementary Information).
+
+The same rule decides what cannot be learned. In the two-room maze, a temporal-difference (TD) readout
+learned a value function on the frozen code, with reward in a goal zone of room A, and we asked whether
+its value tells that zone from the matching zone of room B (Fig.~\ref{fig:learning}d). Under rotation it
+does, and every network reaches criterion within $1$ to $8$ episodes. Under translation it never does:
+after $1{,}000$ episodes the area under the ROC curve is $0.499$, and the goal's value is carried into
+room B in full ($1.001$). The readout is not at fault, because it learns position within a room under
+both arrangements (Methods), and the value it carries into room B is what the fixed point of TD learning
+on these codes predicts ($0.999$).
+
+Sharing a state also has a cost. Under translation, value learned in room B lands on the states that
+room A shares with it, so the readout's discrimination within room A first peaks and then falls, by
+$0.023$ on average against $0.002$ under rotation (Fig.~\ref{fig:learning}e). Blocking the TD updates
+made in room B shrinks the fall to $0.003$, and the fall is smaller in every translation network, so
+experience in the twin room is the cause (Methods). Silencing the head-direction signal has the matching
+effect on learning (Fig.~\ref{fig:learning}f). Under rotation, room discrimination falls from $1.000$ to
+$0.521$ when the signal is silenced on every step. Silencing also lowers discrimination within a room,
+from $0.997$ to $0.906$, so part of its effect is not specific to the room.
+
+A fold can also speed learning. Kernel regression theory predicts the learning curve of a linear readout
+from two properties of the code: the eigenvalues of its kernel, and how the target is spread over the
+kernel's eigenvectors \citep{canatar2021}. Here it predicts the measured curves with nothing fitted: in
+$591$ of $592$ cases the predicted curve is closer to the measured one than the curves from all of $20$
+shuffles of the eigenvalues (Fig.~\ref{fig:learning}b, c; Methods). For a goal that is the same in both
+halves of the half-turn arena, a readout of the folded \textit{axis} code reaches a relative error of
+$0.1$ from $9.7$ training positions, against $19.9$ for the \textit{full} code (predicted: $9.8$ and
+$21.6$). A fold alone does not guarantee this: \textit{const}, also folded, needs $29.6$ positions, and
+the theory places all four signals in the measured order by how much of the goal lies along the leading
+eigenvectors of each code (Supplementary Information). For a goal placed in one half only, the folded
+readouts never reach a relative error of $0.1$ (Fig.~\ref{fig:learning}c), because the part of such a
+goal that differs between twins has no counterpart in a folded code.
+
+The fold shows in behaviour too. Steered toward a goal by a readout of its own frozen code, with the
+view blanked on five of every six steps, an agent with the \textit{full} code ended at the goal in
+$0.904$ of trials, against $0.50$ for an untrained network. An agent with the \textit{axis} code ended at
+the goal or at its half-turn twin in $0.952$ of trials and at a quarter-turn twin in $0.001$, so it makes
+exactly the errors its signal cannot rule out (Methods).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_learnable.pdf}
-\caption{\textbf{The fold decides what a readout of the map can learn.} (\textbf{a}) Goal value carried
-from one fundamental domain of the $C_4$ arena into each of the other three by a ridge readout (one
-marker per network, $n = 8$ per signal; bar, mean; $1$: carried in full, $0$: kept in its domain). The
-value reaches exactly the domains that the head-direction signal cannot tell apart: none under
-\textit{full}, the half-turn domain under \textit{axis}, all three under \textit{const}. (\textbf{b}) A
-temporal-difference value readout in the two-room maze: discrimination of the rewarded zone of room A from
-the matching zone of room B (AUC) against training episodes. Thin lines, single networks ($n = 8$ per
-arrangement); thick lines, median; dashed, chance; dotted, criterion ($0.8$). (\textbf{c}) Interference.
-Fall of the within-room AUC from its peak to its final value, when value is learned in both rooms and when
-the updates made in room B are blocked. Lines join the two conditions of one network; bar, mean.
-(\textbf{d}) Room discrimination by the value readout after the head-direction signal of the trained
-network is silenced on a fraction of steps (dots, single networks; lines, means).}
-\label{fig:learnable}
+\includegraphics[width=\textwidth]{figures/fig_learning.pdf}
+\caption{\textbf{A fold decides what a readout of the map can learn.} (\textbf{a}) Goal value carried
+from one quarter of the quarter-turn arena to each of the goal's three twins by a ridge readout ($1$:
+carried in full; $0$: kept in place; one marker per network, $n = 8$ per signal; bar, mean). The value
+reaches exactly the twins that the head-direction signal cannot tell apart: none under \textit{full},
+the half-turn twin under \textit{axis}, all three under \textit{const}. (\textbf{b}, \textbf{c})
+Learning curves of a ridge readout in the half-turn arena, for a goal that is the same in both halves
+(b) and for a goal placed in one half only (c): relative error against the number of training
+positions. Dots, measured (mean of $n = 10$ networks); lines, predicted from the eigenvalues of each code
+with nothing fitted; dotted line, relative error $0.1$. (\textbf{d}) A TD value readout in the two-room
+maze: discrimination of the rewarded zone of room A from the matching zone of room B (area under the ROC
+curve) against training episodes. Thin lines, single networks ($n = 8$ per arrangement); thick lines,
+median; dashed, chance; dotted, criterion ($0.8$). (\textbf{e}) Interference: fall of the within-room
+discrimination from its peak to its final value, when value is learned in both rooms and when the
+updates made in room B are blocked. Lines join the two conditions of one network. (\textbf{f}) Room
+discrimination by the value readout after the head-direction signal of the trained network is silenced
+on a fraction of steps (dots, single networks; lines, means).}
+\label{fig:learning}
 \end{figure*}
 
-A goal taught in one domain of an arena spreads to the domains that the head-direction signal cannot tell
-apart (Table~\ref{tab:leak}, Fig.~\ref{fig:learnable}a). We trained a ridge readout on a goal field
-placed in one domain, and measured the value it assigns to the goal's corresponding position in each
-other domain, relative to the goal itself: $1$ means the value is carried in full and $0$ that it stays in
-its domain. In the $C_4$ arena, the goal reaches all three other domains under \textit{const}
-($0.976$--$1.011$), only the half-turn domain under \textit{axis} ($1.007$, against $-0.000$ and
-$-0.004$ for the quarter-turn domains), and no other domain under \textit{full} ($0.018$ or less;
-$n = 8$ per signal). In the $C_2$ arena the half-turn domain receives the goal in full under
-\textit{axis}, \textit{const} and the learned head-direction signal ($1.015$--$1.018$, $n = 10$ each),
-and not under \textit{full} or \textit{half} ($0.001$ and $-0.002$). The places to which a value spreads
-are the orbit of the group that leaves the signal unchanged. The theorem requires the value to reach that orbit; that it goes no further is the measured part. One cell of the table has no such account: under \textit{half} in the $C_4$ arena, $0.209$ of
-the goal reaches one quarter-turn domain and $0.083$ the other.
-
-\begin{table*}[t]
-\centering
-\caption{Goal value carried from one fundamental domain of the arena into each other domain by a ridge
-readout on frozen codes ($1$: carried in full; $0$: kept in its domain). Trajectories and orbits are held
-out of the readout's training (Methods). $n = 10$ networks per signal in $C_2$, $n = 8$ in $C_4$.}
-\label{tab:leak}
-\begin{tabular}{llcccc}
-\toprule
-arena & signal & unchanged by & quarter turn & half turn & three-quarter turn \\
-\midrule
-$C_2$ & \textit{full}    & ---          & ---    & 0.001  & ---    \\
-$C_2$ & \textit{half}    & ---          & ---    & $-0.002$ & ---  \\
-$C_2$ & \textit{axis}    & the half-turn & ---    & \textbf{1.015} & --- \\
-$C_2$ & \textit{const}   & every rotation & ---  & \textbf{1.018} & --- \\
-$C_2$ & learned          & every rotation & ---  & \textbf{1.015} & --- \\
-$C_4$ & \textit{full}    & ---          & $-0.006$ & 0.018 & $-0.002$ \\
-$C_4$ & \textit{half}    & ---          & 0.209  & $-0.049$ & 0.083 \\
-$C_4$ & \textit{axis}    & the half-turn & $-0.000$ & \textbf{1.007} & $-0.004$ \\
-$C_4$ & \textit{const}   & every rotation & \textbf{0.976} & \textbf{1.011} & \textbf{1.001} \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The same rule decides what cannot be learned. In the two-room maze, a linear temporal-difference (TD)
-readout learned a value function on the frozen code, with reward in a goal zone of room A. We asked
-whether its value tells that zone from the matching zone of room B (Fig.~\ref{fig:learnable}b). Under
-rotation it does: the area under the ROC curve (AUC) reaches $1.000$, and every network passes a
-criterion of $0.8$ within $1$ to $8$ episodes (mean $3.5$, $n = 8$). Under translation it never does.
-The AUC is $0.499$ after $1{,}000$ episodes, no network reaches criterion ($0/8$), and the goal's value
-is carried into room B in full ($1.001$, against $-0.092$ under rotation), already by the second episode
-(median $0.991$). A control that needs only position within a room succeeds under both arrangements
-(AUC $0.976$ and $0.997$). The TD readout converges to a known fixed point \citep{bhandari2018}, and
-that fixed point predicts the value carried into room B: $0.999$ against a measured $1.001$ under
-translation, and $-0.125$ against $-0.092$ under rotation ($n = 8$ each).
-
-Sharing a state also has a cost. Under translation, value learned from experience in room B is assigned
-to the states that room A shares with it. The within-room AUC peaks and then falls by $0.023$ on average
-(range $0.002$--$0.078$), against $0.002$ under rotation (Mann--Whitney $p = 0.0047$, $n = 8$ each;
-Fig.~\ref{fig:learnable}c). If experience in room B is the cause, blocking the TD updates made in room B
-should reduce the fall. It does: the fall shrinks to $0.003$ and is smaller in every translation network
-(Wilcoxon $p = 0.0078$, $n = 8$). Under rotation, blocking room B does not reduce the fall ($0.004$
-against $0.002$). The fall is a transient of learning and not a property of the fixed point, where
-within-room discrimination is nearly intact (AUC $0.996$ against $0.997$ with room B blocked).
-
-Silencing the head-direction signal has the corresponding effect on learning
-(Fig.~\ref{fig:learnable}d). Under rotation, room discrimination falls from $1.000$ to $0.521$ when the
-signal is silenced on every step, no network reaches criterion ($0/8$), and the goal's value is carried
-into the rotated room ($0.964$). Under translation discrimination stays at $0.499$. The effect of
-silencing separates the two arrangements completely (Mann--Whitney $p = 1.6\times10^{-4}$, $n = 8$
-each). Silencing the signal on half of the steps has a smaller effect (rotation $0.938$; $8/8$ networks
-reach criterion). Silencing also lowers the within-room control ($0.997$ to $0.906$ under rotation,
-$0.976$ to $0.939$ under translation), so part of its effect is not specific to room identity.
-
-The fold shows in behaviour too. We let a readout of the frozen code steer the agent to a goal in closed
-loop, with the view blanked on five of every six steps so that each decision depends on the network's
-memory and not on the current view (Methods). Starting positions were drawn in symmetric sets, so a
-folded agent splits its arrivals equally between the goal and its corresponding positions by
-construction; the test measures how often it reaches one of them, and where it goes when it errs. In the
-$C_2$ arena, an agent steered by the \textit{full} code ended at the goal in $0.904$ of trials ($n = 10$
-networks), against $0.50$ for an untrained network ($n = 4$; Mann--Whitney $p = 0.002$). An agent
-steered by the \textit{axis} code ended at the goal or at the position a half-turn from it in $0.952$ of
-trials, and at a position a quarter-turn from it in $0.001$. In the $C_4$ arena the pattern follows the
-group: the \textit{const} agent ended at each of the four corresponding positions equally ($0.123$
-each). An agent that navigates by a folded map makes rotational errors, and only the rotations that
-leave its head-direction signal unchanged. A second test with two goals in sequence, in which a declared
-prediction for the \textit{full} code failed, is reported with the other declared predictions in the
-Supplementary Information.
-
-\subsection*{How fast a readout learns follows from the spectrum of the code}
-\label{sec:spectrum}
-
-Why does a fold make some goals easy to learn and others impossible? A linear readout sees the code only
-through its kernel, the matrix of inner products between the states at different positions. Kernel
-regression theory predicts the learning curve of a ridge readout from two things: the eigenvalues of the
-kernel, and how the target is spread over its eigenvectors \citep{canatar2021}. The fold has a simple form
-in these terms. A folded code has no variance in the directions that differ between corresponding
-positions: that share of variance is $0.0001$ under \textit{axis} in the $C_2$ arena and $0.384$ under
-\textit{full} (Fig.~\ref{fig:spectrum}a). In the $C_1$ arena the same \textit{axis} signal leaves $0.203$
-of the variance in those directions, so the signal alone does not remove them; the symmetry of the views
-must be present too. A readout can learn a target only through the variance the code has.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_spectrum.pdf}
-\caption{\textbf{The spectrum of the code predicts learning.} (\textbf{a}) Share of the variance of the
-code across positions that differs between positions a half-turn apart, by head-direction signal and
-arena (one dot per network; bar, mean; estimated from two independent halves of the data, Methods).
-(\textbf{b}, \textbf{c}) Learning curves of a ridge readout in the $C_2$ arena, for a goal that is the
-same in both fundamental domains (b) and for a goal placed in one domain only (c): relative error against
-the number of training positions. Dots, measured (mean of $n = 10$ networks); lines, predicted from the
-eigenvalue spectrum of each code with nothing fitted; dotted line, relative error $0.1$. Folded codes
-(\textit{axis}, \textit{const}) cannot learn the goal in (c). (\textbf{d}) The two-room networks during
-training ($n = 8$ per arrangement): repetition score (solid) and the share of variance that differs
-between the rooms (dashed). In rotated rooms most of that variance first shrinks and then grows, while
-room decoding rises throughout (Supplementary Information); translated rooms share a code from the
-start.}
-\label{fig:spectrum}
-\end{figure*}
-
-The theory predicts the measured learning curves with nothing fitted (Fig.~\ref{fig:spectrum}b, c). We
-made $592$ such predictions on trained networks, for a goal that is the same in every domain and a goal
-confined to one domain. In $591$ of them, the predicted curve is closer to the measured one than the
-curves predicted from all of $20$ shuffles of the eigenvalues. The mean absolute $\log_{10}$ error is
-$0.143$, against $1.597$ for the best shuffle, for the goal that is the same in every domain, and $0.059$
-against $0.427$ for the goal confined to one domain (Methods).
-
-Two results follow from the spectrum, and both were measured. First, a fold can speed learning. For a
-goal that is the same in both domains of the $C_2$ arena, a readout of the \textit{axis} code reaches a
-relative error of $0.1$ from $9.7$ training positions, against $19.9$ for the \textit{full} code
-(predicted: $9.8$ and $21.6$; $n = 10$ each; Mann--Whitney $p = 1.1\times10^{-5}$). Folding the
-\textit{full} code by hand, by averaging its states over each orbit, reduces the positions it needs by a
-factor of $1.70$ (range $1.62$--$1.77$); in the $C_4$ arena, averaging over the four positions of an orbit
-gives $2.18$. For kernels that are invariant under a group, theory gives a gain in sample complexity equal
-to the size of the group \citep{bietti2021}; the gains measured here lie below $2$ and $4$. A fold alone
-does not make a code learn fast, however. The \textit{const} code, also folded, needs $29.6$ positions and
-\textit{half} needs $35.8$ (predicted: $29.9$ and $36.6$). What decides the speed is how much of the
-target lies along the leading eigenvectors of the code, and the theory gets the order of all four signals
-right. Second, a fold rules some targets out. For a goal confined to one domain, the readouts of
-\textit{axis} and \textit{const} never reach a relative error of $0.1$, and their error at $16$ training
-positions exceeds $1$ ($1.89$ and $2.03$), whereas the \textit{full} code reaches $0.1$ from $20.7$
-positions and \textit{half} from $43.3$. The part of such a goal that differs between the domains has no
-counterpart in the folded code, and the parts of a target that fall on directions with zero eigenvalue
-act as noise on the rest \citep{canatar2021}.
-
-The networks do not reach their final code in one step. In the rotated rooms, the variance that differs
-between the rooms first shrinks and then grows during training, while room decoding rises at every
-checkpoint (Fig.~\ref{fig:spectrum}d; Supplementary Information). These are trajectories of network
-training, not of an animal's development.
-
-\subsection*{What a recording can and cannot show about a fold}
+\subsection*{Single cells can look symmetric where nothing is folded}
 \label{sec:fingerprints}
 
-The results so far rest on decoders run over whole populations. A recording laboratory usually has
-single cells. What would a fold look like there, and what would only look like one?
+Everything so far rests on decoders run over whole populations, while a recording laboratory often has
+single cells. The example maps of Fig.~\ref{fig:matched}b already warned that a symmetric map need not
+mean a fold, and the population of units says the same. The symmetry index of a unit is the correlation
+of its rate map with the same map turned by a half-turn. Under \textit{axis} in the asymmetric arena,
+where nothing can fold, it averages $0.61$ over all units of six networks (Fig.~\ref{fig:recordings}a),
+yet twins there are decoded at $0.964$. A high symmetry index therefore reports a heading signal that
+the rotation leaves unchanged, not a fold, and a fold has to be tested in the population. Where a fold
+does occur, it is not the property of a class of cells: under \textit{axis} in the half-turn arena,
+$93.1\%$ of all units score above $0.8$ (Methods).
 
-Single-cell measures of symmetry can mislead. A head-direction signal that a rotation leaves unchanged
-makes the tuning of single units look symmetric whether or not the arena is. The symmetry index of a unit, the correlation of its
-rate map with its own half-turn rotation, averages $0.61$ in the $C_1$ arena under \textit{axis}, where
-nothing can fold (Fig.~\ref{fig:fold}a), and two other measures (isotypic odd power and spatial
-representational similarity) also indicate a fold there (Supplementary Information). The population
-shows the same pull. Under \textit{axis} in the $C_1$ arena the states of corresponding positions are
-drawn toward each other (cosine $0.811$; the code prefers the folded metric over the sham by $0.145$),
-yet the corresponding positions remain decodable at $0.964$ (Table~\ref{tab:phase}). An unchanging signal
-pulls corresponding states together wherever it is used. Only when the views are symmetric as well do the
-states coincide. For this reason we report disambiguation accuracy, whose null holds in the $C_1$ arena,
-as the primary measure throughout.
+The account also makes a prediction that a recording can test. In a city-block maze whose alleys run in
+two orthogonal orientations, alleys of the same orientation are related by a translation, and alleys of
+different orientations by a quarter-turn. A heading signal reads the same in two alleys of the same
+orientation and differently in alleys at right angles, so the fields of a repeating cell should share a
+preferred running direction across alleys of the same orientation but not across orthogonal ones.
+Networks trained on this maze show both halves of the prediction. The directional preferences of a
+unit's fields in alleys of the same orientation are correlated ($r = 0.62$ on average over $8$ networks;
+Fig.~\ref{fig:recordings}b), and those in orthogonal alleys are not ($r = 0.02$), with the same-orientation
+correlation the higher of the two in every network (Methods).
 
-The fold does not belong to one class of cells. If the fold were carried by a subpopulation, it should be confined to it. Scored unit by unit with the
-symmetry index, the correlation of a rate map with its own $180^\circ$ rotation, across all $56{,}000$ units of
-the sweep, the fold is nearly universal in the $C_2$ arena under \textit{axis}: $93.1\%$ of units score above $0.8$ (median $0.94$, fifth percentile $0.77$). Under
-\textit{full}, $54.3\%$ of units score \emph{below} $0.2$ (median $0.09$), so the measure is free to
-return the negative answer. The fold does not follow cell type either. The most boundary-tuned quartile
-of units scores $0.947$ and the least $0.923$, a difference of $0.024$ on an effect of size $0.9$, and the
-correlation between boundary tuning and the symmetry index is $r = 0.16$, no larger than its correlations with
-spatial information ($0.25$) or mixed selectivity ($-0.15$). The fold is a property of what the whole code
-can distinguish.
-
-In the measures usually applied to hippocampal recordings, the same population looks like an ordinary
-map that fails to remap where the head-direction signal cannot distinguish positions. The
-population-vector correlation \citep{leutgeb2005} between a position and its corresponding position is
-$0.98$ under \textit{axis} and \textit{const} in the $C_2$ and $C_4$ arenas and about $0.28$ under
-\textit{full}, with \textit{half} intermediate ($0.58$ in $C_2$; Supplementary Information, Fig.~S13).
-Fields per unit rise from $1.78$ under \textit{full} in $C_1$ to $3.39$ under \textit{const} in $C_4$
-(Fig.~\ref{fig:fold}b), but they also rise in the $C_1$ arena, so field count alone does not show a fold.
-The repeating, multi-field units are the counterpart in the model of the repeated place fields recorded in
-symmetric and multicompartment environments \citep{grieves2016}. Further single-unit statistics (field
-dispersion, place-cell and border-cell fractions, agreement between independently trained networks) are
-descriptive and are given in Fig.~\ref{fig:fold} and the Supplementary Information.
+In the CA1 recordings of \citet{hockeimer2023} from such a maze, the same-orientation correlation is
+present but smaller ($r = 0.23$; $127$ pairs of fields from $40$ cells in $5$ rats). A code that
+combines place and running direction would produce the same correlation with no fold at all, and those
+data cannot tell the two apart, so this reanalysis is exploratory (Supplementary Information).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig2_fold.pdf}
-\caption{\textbf{Single-unit measures across signals and arenas.} (\textbf{a}) Symmetry index
-(correlation of a unit's map with its own $180^\circ$ rotation). It reaches about $0.97$ when the signal is
-unchanged by the half-turn \emph{and} the arena is symmetric, but an unchanging signal alone drives it to
-$0.61$ in the $C_1$ arena, where nothing can fold, so it is a descriptive readout and not a test for a
-fold. (\textbf{b}) Mean place fields per unit. It rises with both arena symmetry and the invariance of the
-signal, and also in the $C_1$ arena, so field count alone is confounded. (\textbf{c}) Spatial
-representational similarity falls as heading information is removed and as arena symmetry increases;
-most of the fall is present in the $C_1$ arena, so it shows that the code stays spatial rather than that it
-is folded. (\textbf{d}) Correlation between independently trained networks stays above $0.96$ throughout
-($y$ axis from $0.9$ to $1.0$): the code is reproducible. No null is reported for this measure. Bars are
-mean $\pm$ s.e.m.\ over networks ($n = 6$ per signal for $C_1$ and $C_2$, $n = 4$ for $C_4$; $64$
-networks in all). The unit-level distributions in the text are computed over the full $112$-network
-sweep ($56{,}000$ units).}
-\label{fig:fold}
+\includegraphics[width=\textwidth]{figures/fig_recordings.pdf}
+\caption{\textbf{What a recording can and cannot show about a fold.} (\textbf{a}) Symmetry index of
+single units (correlation of a unit's rate map with its own half-turn rotation), by signal and arena;
+bars, mean $\pm$ s.e.m.\ over networks ($n = 6$ per signal for the asymmetric ($C_1$) and half-turn
+($C_2$) arenas, $n = 4$ for the quarter-turn arena ($C_4$)). An unchanging signal alone drives the index
+to $0.61$ in the asymmetric arena, where nothing can fold, so the index describes cells but does not
+test for a fold. (\textbf{b}) A prediction for the directional tuning of repeated fields, in networks
+trained on a city-block maze: the directional index of one field of a unit against that of another of
+its fields in an alley of the same orientation ($r = 0.62$; $8$ networks, $3{,}985$ units; scatter
+subsampled for display; line, least-squares fit). (\textbf{c}) Per network, the correlation for fields
+in alleys of the same orientation against that for fields in orthogonal alleys; lines join one network.}
+\label{fig:recordings}
 \end{figure*}
-
-The account makes one further prediction that a recording can test. In a city-block maze whose alleys run
-in two orthogonal orientations, alleys of the same orientation are related by a translation and alleys of
-different orientation by a $90^\circ$ rotation. The fields of a repeating cell should therefore share a
-directional preference across alleys of the same orientation and not across orthogonal ones. A network
-trained on this maze shows both halves of the prediction. The directional indices of a unit's fields in
-alleys of the same orientation are correlated (mean $r = 0.62$ over $8$ networks, $3{,}985$ units;
-Fig.~\ref{fig:brain}b), and those in orthogonal alleys are not (mean $r = 0.02$; higher for the same
-orientation in every network, Wilcoxon $p = 0.0078$). In the CA1 recordings of \citet{hockeimer2023} the
-same-orientation correlation is present at a smaller size ($r = 0.23$; $127$ pairs, $40$ cells,
-$5$ rats), but those data cannot separate it from a conjunctive code for place and direction, which would
-produce the same correlation without any fold; two controls make the ambiguity explicit (Supplementary
-Information, Fig.~S10). We therefore report the CA1 correlation as \emph{consistent with} the account
-but not diagnostic of it. The evidence for the prediction is the model; the reanalysis is exploratory.
 
 \section*{Discussion}
 
-A recurrent network trained only to predict its next view folds an arena along the symmetries that its
-inputs cannot distinguish. Which symmetries those are depends on whether the symmetry leaves the
-head-direction signal unchanged, not on how many bits the signal carries: a one-bit signal that a half-turn
-reverses separates positions a half-turn apart nearly as well as the full heading, and a one-bit signal that
-a half-turn leaves unchanged does not separate them at all. The folded code is still an accurate map of the
-folded arena, and it fixes what a downstream learner can and cannot learn. Nothing here is specific to head
-direction. Any self-motion signal can separate only those corresponding positions at which it reads
-differently, and a speed signal, which no rotation or translation changes, separates none of them (the
-\textit{const} networks receive speed alone). Head direction is simply the signal we could vary cleanly.
+Why does a head-direction signal keep rotated rooms apart? Not because of how much it says about
+heading, but because a rotation changes what it reads at matching spots. In networks that learn only to
+predict their next view, a one-bit signal that a half-turn flips separates twins nearly as well as the
+full heading, and a one-bit signal that a half-turn leaves unchanged does not separate them at all.
+Where the inputs cannot tell twins apart, the map folds. The fold is not a breakdown: the folded code is
+an accurate map of the folded arena, it decides which goals a readout can learn, and for some goals it
+makes learning faster. Nothing in the argument is specific to head direction. Any self-motion signal
+separates only the twins at which it reads differently, and speed, which no rotation or translation
+changes, separates none of them. Head direction is simply the signal we could vary cleanly.
 
-\subsection*{The animal record: identical rooms and head-direction lesions}
+\subsection*{The animal record, read as a story about symmetry}
 
-The contrast between translated and rotated rooms is in the animal record. \citet{spiers2015} found ``a high
-degree of spatial repetition'' across four identical compartments in a row, related by translations.
-\citet{grieves2016} compared two arrangements of four identical compartments: in parallel, ``place cells
-often exhibited repeated fields''; at $60^\circ$ to one another, ``significantly less place field repetition
-was apparent.'' The contrast survived removal of the orientation landmark, and the authors attribute it to
-``directional information derived from the animal's self-motion, and from the overall shape of the
-environment.'' In a separate cohort, learning to tell the compartments apart ``was significantly impaired''
-in the parallel arrangement, and the authors conclude that ``place field repetition constrains spatial
-learning.'' Our networks show both halves: they fold translated rooms and separate rotated ones, and a value
-readout never learns to tell translated rooms apart (Fig.~\ref{fig:learnable}), a more extreme form of
-the rats' slow learning. \citet{fuhs2005} ran rats between two identical boxes within animals: side by side,
-the maps did not separate (between-box correlation $0.71$, the same as within a box); rotated by
-$180^\circ$, they separated completely ($0.06$). In their words, ``linear path integration appears easily
-overridden by visual landmarks, whereas angular path integration is more sensitive to cue discordance.''
-Their rotated condition remapped only after a delay in two of three rats, a transition our networks, which
-model the state reached after training, do not address.
+Read with this account in mind, the animal experiments tell a consistent story. Rats in a row of
+identical compartments, each a shifted copy of the next, repeat their place fields from one compartment
+to the next \citep{spiers2015}. Turn the compartments to face different ways and the repetition largely
+disappears, even after the orienting landmark is removed, and rats learn to tell the compartments apart
+more readily than when they lie side by side \citep{grieves2016}. The same contrast appears with just
+two identical boxes: side by side, their maps do not separate, and rotated by a half-turn, they separate
+completely \citep{fuhs2005}. Our networks fold translated rooms and separate rotated ones, and their
+value readout never learns to tell translated rooms apart, a more extreme form of the rats' slow
+learning.
 
-The account makes a signed prediction for a head-direction lesion. Where the signal never distinguished the
-rooms, removing it should change nothing; where it was what distinguished them, removing it should fold
-them. \citet{harland2017} ran this experiment with lesions of the lateral mammillary nuclei, which, when
-complete, abolish the head-direction signal \citep{blair1999, bassett2007}. In parallel compartments the
-lesion changed nothing detectable: mean correlations between compartments did not differ from shams
-($t(10) = 1.06$, $p = 0.31$). In radial compartments it restored repetition: mean correlations were higher in
-lesioned animals ($t(5.2) = 3.30$, $p = 0.021$), and the maze-by-group interaction was large
-($F(1,10) = 13.60$, $p < 0.005$). The radial rate maps were rotated into alignment before being correlated,
-and the apparatus had no polarising cue, so the measure asks exactly whether the code is unchanged by the
-rotation that relates the compartments. The lesions destroyed $62.7$--$100\%$ of the nuclei, and ``animals
-with larger lesions tended to show more place field repetition in the radial compartments.'' Silencing the
-signal in our networks reproduces the direction of both halves (Table~\ref{tab:bio}), with no parameter fitted
-to these data, although the model was built after they were published. On behaviour, fewer rats with the
-same lesion learned to discriminate compartments set at $60^\circ$ ($7$ of $12$ with three compartments,
-against $9$ of $9$ shams; \citealp{smith2019}), and the model's value readout shows the same direction of
-effect, completely where the rats' effect is partial. The parallel arm, lesioned animals in translated
-compartments, where the model predicts no change in learning, has not been tested.
+The lesion experiments supply the decisive test, because the account makes a signed prediction for them.
+Where the signal never distinguished the rooms, removing it should change nothing; where it was what
+distinguished them, removing it should fold them. \citet{harland2017} lesioned the lateral mammillary
+nuclei, which abolishes the head-direction signal \citep{blair1999, bassett2007}, and found exactly this
+pattern: repetition across parallel compartments was unchanged, and across radial compartments it came
+back, and it tended to come back more in animals with larger lesions. Their radial maps were rotated into alignment before being
+compared, in an apparatus with no polarising cue, so their measure asks precisely whether the code is
+unchanged by the rotation that relates the compartments. Silencing the signal in our networks reproduces
+the direction of both results, with nothing fitted to these data, although we built the model after they
+were published. Behaviour follows the same direction: fewer lesioned rats learned to discriminate
+rotated compartments \citep{smith2019}, and our value readout fails in the same arrangement. The
+matching experiment on translated compartments, where the account predicts that a lesion leaves
+learning unchanged, has not been done.
 
-The same logic reconciles two lesion studies that seem to disagree. Harland's lesioned place cells repeated
-their fields. Anterodorsal and postsubicular lesions in a cylinder lowered spatial coherence and information,
-but did not significantly increase the number of fields per cell ($1.53$ against $1.29$ in controls;
-\citealp{calton2003}). That cylinder held a white cue card at a fixed bearing, which breaks the rotational
-symmetry; Harland's compartments had no polarising cue. A lesion cannot create a symmetry. Where another cue
-already distinguishes positions, the lesion degrades the map and folds nothing; where the head-direction
-signal was the only thing distinguishing them, the lesion folds them. Our networks show both outcomes
-(Fig.~\ref{fig:lesion}d), although in the arena with no symmetry our field count falls where Calton et al.\
-found no significant change. \citet{carpenter2015} found that the grid code across two connected
-compartments starts repeated and becomes global with experience; that would need a network that learns to
-use a cue distinguishing the compartments, which ours do not (below).
+The same logic reconciles two lesion studies that seem to disagree. Lesions of the anterodorsal thalamus
+and postsubiculum in a cylinder degraded place fields but did not significantly increase the number of fields per cell
+\citep{calton2003}. That
+cylinder held a cue card at a fixed bearing, which breaks its rotational symmetry. A lesion cannot create
+a symmetry: where another cue already tells positions apart, removing the head-direction signal degrades
+the map and folds nothing, and only where the signal was the sole distinction does the lesion fold the
+map. Our networks show both outcomes (Fig.~\ref{fig:lesion}d), although in the asymmetric arena our
+field count falls where Calton and colleagues saw no change.
 
-\subsection*{An experiment the field can run now}
+\subsection*{An experiment that can be run now}
 
-The account makes two different predictions in one apparatus. \citet{lachance2024} showed that two identical
-cue cards on opposite walls of a square make postrhinal and retrosplenial head-direction cells fire in two
-opposite directions, a cortical signal that a half-turn leaves unchanged. It is tempting to predict that
-place fields repeat in that apparatus. For intact animals the account predicts otherwise. In the same
-animals, head-direction cells in medial entorhinal cortex and parasubiculum did not detectably become
-bidirectional ($W = 207$, $p = 0.62$), so the classical signal, which distinguishes the two halves, is still
-available, and the lesion evidence above indicates that it is the signal the map reads. An intact rat in the
-two-cue square should therefore show no repetition. It should show anchoring instead: after disorientation,
-the map should take one of the two orientations the scene allows, at chance, which is what
-\citet{keinath2017} report in a symmetric chamber.
+The account predicts different outcomes in one apparatus, and the apparatus already exists.
+\citet{lachance2024} placed two identical cue cards on opposite walls of a square, and head-direction
+cells in postrhinal and retrosplenial cortex began to fire in two opposite directions, a cortical signal
+that a half-turn leaves unchanged, much like \textit{axis}. It is tempting to predict that place fields
+then repeat across the two halves of the square. For an intact rat, the account predicts that they do
+not. In the same animals, head-direction cells in medial entorhinal cortex and parasubiculum did not
+detectably become bidirectional, so the classical signal, which tells the two halves apart, is still there, and
+the lesion evidence above suggests that it is the signal the map reads. An intact rat in the two-cue
+square should therefore anchor its map to one of the two orientations the room allows, as disoriented
+mice do in a symmetric chamber \citep{keinath2017}, rather than fold it.
 
-The experiment crosses two apparatuses that already exist: one cue card or two, and a sham or a
-head-direction lesion. The account predicts repetition in exactly one of the four cells, two cues with a
-lesion, with nothing free to fit. Two cells have close precedents: the intact single-cue arena gives an
-ordinary place map, and the lesioned single-cue arena is the cylinder of \citet{calton2003}. The fourth cell
-is open, and a null there would count against the account. Two assumptions do work and must be checked: that
-the hippocampus reads the classical signal and not the bidirectional postrhinal one, and that the
-entorhinal null holds after a single-cue baseline. The cortical effect also shows hysteresis
-\citep{lachance2024}, so the conditions should be counterbalanced, not run in sequence.
-
-A second experiment is for the model. In \citet{zhang2022} the local shape of each compartment is confounded
-with the global symmetry of the layout: the fourfold environment is built of square compartments and the
-twofold one of rectangles. A fourfold layout built of compartments with no fourfold symmetry of their own would
-separate the two, and the model can build it. We have not run it.
-
-\subsection*{Cortex has a head-direction signal that rotation leaves unchanged. Does the map read it?}
-
-One could object that nothing in the brain resembles \textit{axis}. Something does. \citet{zhang2022} recorded
-retrosplenial cells whose tuning follows the symmetry of the layout: bidirectional in a twofold two-box
-($48/575$ cells) and fourfold in a four-box ($67/743$). The pattern is learned, absent in naive animals, and
-largely survives darkness. Within cells, though, the comparison with a onefold arena shows that few cells
-keep it ($1/8$ bidirectional and $3/65$ fourfold above shuffle), so the signal is approximately, not exactly,
-symmetric. \citet{lachance2024} produce the same signal by duplicating a cue card, in postrhinal
-($n = 34$, $p = 2\times10^{-10}$) and retrosplenial cortex ($n = 37$, $p = 1\times10^{-4}$), with the second
-peak reliably weaker than the first.
-
-These cells coexist with classical head-direction cells that do not take on the symmetry, as
-\citet{zhang2022} point out: ``the preservation of a global HD signal also allows for the possibility of
-disambiguation.'' If a signal that distinguishes rotated positions survives, the map could read it, and the
-fold need never happen. The account does not say that the head-direction system folds the map. It says that
-a predictive code folds along the symmetries that the signal \emph{it reads} cannot distinguish. Which signal
-the hippocampal map reads is an empirical question, and the lesion answers it: destroying the head-direction
-system removes the population that distinguishes rotated positions, and fields repeat
-\citep{harland2017}. That answer rests on an assumption no one has tested, that the symmetric cortical cells
-survive the lesion. The anatomy is consistent but must be stated narrowly: the symmetric cells are mostly a
-dysgranular retrosplenial population \citep{zhang2022}, whose traced outputs end in the retrohippocampal
-region rather than the subiculum \citep{shibata1994, vangroen1992}, and its one known projection to CA1 is
-inhibitory \citep{li2025}; postrhinal cortex, however, does reach the subiculum directly \citep{naber2001}.
-
-Our networks also show that a symmetric tuning curve says nothing on its own about the map. With \textit{axis}
-in the arena with no symmetry, units are already $93\%$ bidirectional while corresponding positions remain
-separated ($0.964$); in the $C_2$ arena the tuning barely changes ($0.997$) while the map folds ($0.501$).
-Conversely, the most completely folded networks, \textit{const} in $C_4$, have flat tuning (one-peaked
-modulation $m_1 = 0.011$, two-peaked $m_2 = 0.009$; Methods). This removes the apparent paradox in
-\citet{lachance2024}, where postrhinal head-direction cells become bidirectional while grid maps in medial
-entorhinal cortex do not move. \citet{alexander2020} propose that an egocentric boundary cell sampled by a
-wall-hugging animal looks fourfold tuned in a square; our agent samples headings nearly uniformly, so that
-account is untested here, and it says nothing about Harland's lesion result, which concerns the map.
-
-\subsection*{Relation to other models of the spatial code}
-
-The parallel and radial arrangements are built from the same compartments and are locally identical, so the
-contrast between them discriminates among models (Table~\ref{tab:models}). The closest alternative is the
-boundary-vector-cell account of repetition \citep{grieves2018bvc}. Predictive networks do develop
-boundary-vector cells \citep{uria2020}, and ours are abundant ($41.6\%$ of units in $C_1$ under
-\textit{full}). But a boundary-vector cell is tuned to a wall at an allocentric bearing, and an allocentric
-bearing needs a head-direction signal; such models ``assume the existence of a reliable head-direction
-signal'' \citep{julian2018}. Our networks show the dependence: removing the signal drops the boundary-cell
-fraction from $41.6\%$ to $14.0\%$ in $C_1$ and from $61.2\%$ to $0.8\%$ in $C_4$. A boundary-vector account can
-therefore separate rotated rooms only through the head-direction signal, and then it inherits the question
-this paper answers. The matched pair shows it: \textit{axis} and \textit{half} support comparable boundary
-populations ($29.2\%$ and $22.1\%$ in $C_2$) and opposite maps (Fig.~\ref{fig:bvc}).
+Remove the classical signal, and the prediction changes. Crossing one cue card or two with a sham or a
+head-direction lesion gives four conditions, and the account predicts repeated fields in exactly one of
+them, two cues with a lesion, with nothing free to fit (Fig.~\ref{fig:twocue}). Two of the four have
+close precedents: the intact single-cue arena gives an ordinary place map, and the lesioned single-cue
+arena is the cylinder of \citet{calton2003}. The fourth is open, and a failure to find repetition there
+would count against the account. The test rests on two assumptions that must be checked: that the
+symmetric cortical cells survive the lesion, and that the entorhinal signal stays unidirectional after a
+single-cue baseline. The cortical effect also shows hysteresis \citep{lachance2024}, so the conditions
+should be counterbalanced rather than run in sequence.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{figures/fig_bvc.pdf}
-\caption{\textbf{Boundary-vector cells depend on the head-direction signal.} (\textbf{a}) Fraction of
-units better fitted by a single idealised boundary-vector tuning curve (a Gaussian over the
-distance to the wall at a given allocentric bearing) than by any single Gaussian place field; the
-two families have the same free parameters. One dot per network. The network grows boundary cells,
-and they require the head-direction signal: the fraction falls from $41.6\%$ to $14.0\%$ in the $C_1$
-arena and from $61.2\%$ to $0.8\%$ in the $C_4$ arena as the signal is removed. (\textbf{b}) The matched contrast. Boundary-cell fraction against disambiguation accuracy, with the chance floor and
-the ceiling of the non-invariant signals both drawn. \textit{axis} and \textit{half} carry the same one bit and
-support comparable boundary populations, yet only \textit{axis} folds corresponding positions together. Same boundary code,
-opposite maps: a boundary-vector model has no representation of \emph{which} bit the head-direction
-signal carries, and so cannot produce this dissociation.}
-\label{fig:bvc}
+\includegraphics[width=0.62\textwidth]{figures/fig_twocue.pdf}
+\caption{\textbf{A two-by-two experiment that the account predicts.} A square arena with one cue card
+(left column) or two identical cue cards on opposite walls (right column), in sham-operated or
+head-direction-lesioned rats (rows). The account predicts repeated place fields across the two halves of
+the square (yellow fields and their twins) only with two cues and a lesion: one cue breaks the symmetry,
+and an intact classical head-direction signal tells the two halves apart. The intact single-cue arena
+and the lesioned single-cue arena \citep{calton2003} have close precedents; the lesioned two-cue arena
+has not been tested.}
+\label{fig:twocue}
 \end{figure*}
 
-The successor representation \citep{stachenfeld2017} is predictive, but its states are given, not inferred,
-so whether two symmetric compartments are one state or two is an assumption of that model. Our result supplies
-the answer: under the conditions of the theorem, corresponding positions are indistinguishable to the agent,
-so its belief evolves on the folded arena \citep[][Lemma~1]{nguyen2023equivariant}, and the observation
-model, not the symmetry of the arena alone, decides the fold (Methods). We also tested whether the learned
-codes match the successor representation itself. Folded networks match the folded successor representation
-better than the full one, and better than a sham fold. But a plain smooth spatial kernel matches every network
-better than either successor representation, so here the successor representation adds nothing beyond
-smoothness (Supplementary Information). Two learned-map models make the same point by other routes. The
-clone-structured cognitive graph \citep{george2021, raju2024} reproduces repetition, separates rotated rooms
-when retrained with an asymmetric connection, and, its authors note, gives rotated rooms unique fields when it
-receives ``an external head direction input'' \citep{raju2024}, which is our claim reached independently. The
-Tolman--Eichenbaum machine \citep{whittington2020tolman} builds its structural code from the action sequence,
-so an action code that the arena's symmetry leaves unchanged would fold it as ours is folded. In the language of equivariant learning, the theorem is an instance of Curie's principle: an output can
-break a symmetry only if an input breaks it \citep{kaba2023symmetry}. We found no earlier test that holds the
-entropy of the symmetry-breaking input fixed and varies only what the symmetry does to it. Finally,
-\citet{jeffery2023} observes that repetition between aligned compartments ``is a translational symmetry,
-which echoes the translational symmetry of the environment,'' and that ``directional information is the
-prime symmetry-breaking cue for place cells.'' This paper makes that intuition precise and tests it, and
-the matched pair adds what the intuition leaves open: what matters is whether the symmetry leaves the
-directional signal unchanged, not how much direction it carries.
+\subsection*{Cortex has a head-direction signal that rotation leaves unchanged}
+
+The symmetric cortical signal deserves its own word, because it answers an obvious objection: nothing
+in the brain looks like \textit{axis}. Something does. Retrosplenial cells whose tuning follows the
+symmetry of the layout, bidirectional in a twofold environment and fourfold in a fourfold one, appear
+with experience \citep{zhang2022}, and duplicating a cue card produces the same bidirectional tuning in
+postrhinal and retrosplenial cortex \citep{lachance2024}. These cells coexist with classical
+head-direction cells that keep a single preferred direction, and, as \citet{zhang2022} point out, that
+surviving global signal allows the two halves to be told apart. The account therefore does not say that
+the head-direction system folds the map; it says that a predictive code folds along the symmetries that
+the signal \emph{it reads} cannot distinguish, and the lesion results suggest that the hippocampus reads
+the classical signal. Our networks add a caution for anyone reading tuning curves. Under \textit{axis} in
+the asymmetric arena, $93\%$ of units are bidirectional while twins stay separated, so a symmetric tuning
+curve says nothing on its own about the map. That removes the apparent paradox in
+\citet{lachance2024}, where postrhinal cells became bidirectional while entorhinal grid maps did not
+move.
+
+\subsection*{Relation to other models of the spatial code}
+
+Parallel and radial compartments are built from the same parts and are locally identical, so the
+contrast between them discriminates among models (Table~\ref{tab:models}). The closest alternative is
+the boundary-vector account of repetition \citep{grieves2018bvc}. Our networks do grow boundary-vector
+cells, as predictive networks do \citep{uria2020}, but a boundary-vector cell is tuned to a wall at an
+allocentric bearing, and an allocentric bearing needs a head-direction signal \citep{julian2018}.
+Removing the signal from our networks removes most of their boundary cells, and \textit{axis} and
+\textit{flip} support comparable boundary populations with opposite maps (Supplementary Information), so
+a boundary-vector account inherits the question this paper answers. The successor representation
+\citep{stachenfeld2017} is predictive too, but its states are given rather than inferred, so whether two
+identical compartments are one state or two is an assumption of that model, and our result says when
+the answer is one. In our networks, a smooth spatial kernel matched the learned codes better than either
+the full or the folded successor representation (Supplementary Information). The clone-structured
+cognitive graph gives rotated rooms unique fields when it receives an external head-direction input
+\citep{raju2024}, which is our claim reached independently, and the Tolman--Eichenbaum machine
+\citep{whittington2020tolman} would fold whenever its action code is unchanged by the symmetry. In the
+language of equivariant learning, the theorem is an instance of Curie's principle: an output can break a
+symmetry only if an input breaks it \citep{kaba2023symmetry}. \citet{jeffery2023} described repetition
+between aligned compartments as a translational symmetry that echoes the symmetry of the environment, and
+named directional information as the prime cue that breaks it. The matched pair sharpens that intuition:
+what matters is whether the symmetry changes the directional signal, not how much direction it carries.
 
 \begin{table*}[t]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\caption{Where models of the spatial code stand on the dissociation between parallel and radial
-compartments. The last column carries the comparison: the two arrangements are locally identical, so any model that reads
-firing from local geometry or the current observation predicts the same repetition in both, and
-cannot produce the dissociation that \citet{grieves2016} observed.}
+\caption{Models of the spatial code and the contrast between parallel and radial compartments. The two
+arrangements are locally identical, so a model that reads firing from local geometry or the current
+view predicts the same repetition in both.}
 \label{tab:models}
-\begin{tabular}{p{0.30\textwidth}p{0.15\textwidth}p{0.18\textwidth}p{0.25\textwidth}}
+\begin{tabular}{p{0.36\textwidth}p{0.22\textwidth}p{0.32\textwidth}}
 \toprule
-model class & fields learned from experience & repetition in identical rooms &
-parallel-vs-radial dissociation \\
+model & repetition in identical rooms & parallel-versus-radial contrast \\
 \midrule
-Continuous attractor / path integration \citep{burak2009, sorscher2023unified}
-& metric built in & not addressed & no \\[3pt]
-Boundary-vector / geometry \citep{hartley2000} & partly & yes & only through a head-direction signal that anchors the boundary bearings, which is the account tested here \\[3pt]
-Successor representation \citep{stachenfeld2017}
-& yes (predictive) & depends on the given state space & not addressed \\[3pt]
-Clone-structured graph \citep{george2021,raju2024}
-& yes (transition clones) & yes (aliased views share clones) & not tested with a symmetric connection; repeats when transferred to the rotated layout, separates when retrained with an asymmetric one \citep{raju2024} \\[3pt]
-Tolman--Eichenbaum machine \citep{whittington2020tolman}
-& yes (structural) & yes, if the action code is symmetry-invariant & consistent \\[3pt]
-Reconstruction / autoencoder (this work, control)
-& yes & yes & no: every signal gives the same accuracy in the $C_2$ arena ($p=0.59$), and translated and
-rotated rooms are indistinguishable in the two-room maze at $k = 0$ (Supplementary Information) \\[3pt]
-Predictive RNN \citep{levenstein2024}, this work
-& yes (emergent) & yes & \textbf{yes}, set by the invariance of the head-direction signal \\
+Continuous attractor / path integration \citep{burak2009, sorscher2023unified} & not addressed & no \\[2pt]
+Boundary-vector cells \citep{hartley2000, grieves2018bvc} & yes & only through a head-direction signal \\[2pt]
+Successor representation \citep{stachenfeld2017} & set by the given states & not addressed \\[2pt]
+Clone-structured graph \citep{george2021, raju2024} & yes & with an external head-direction input \\[2pt]
+Tolman--Eichenbaum machine \citep{whittington2020tolman} & yes, if the action code is symmetric & consistent \\[2pt]
+Autoencoder (this work, control) & yes & no \\[2pt]
+Predictive recurrent network \citep{levenstein2024}, this work & yes & \textbf{yes}, set by what the symmetry does to the heading signal \\
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\subsection*{What the model reproduces, and what it does not}
-
-Tables~\ref{tab:bio} and~\ref{tab:bio2} score the model against the animal literature. Of the $15$ rows, $5$
-are reproduced (two of them only in direction), $3$ are consistent with the model or partly reproduced, and
-$7$ are departures. Two departures are architectural: head direction is supplied, not learned, and no
-non-negativity constraint is imposed, which is the condition under which hexagonal grids emerge in trained
-path integrators \citep{sorscher2023unified}.
-
-\begin{table*}[t]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\caption{The model against the animal literature. ``Reproduced'' means the model shows the
-phenomenon without being fitted to it; ``absent'' means the phenomenon cannot exist in this
-architecture and we do not claim it; ``tested, not found'' means the architecture could in
-principle show the phenomenon but a direct test did not find it.}
-\label{tab:bio}
-\begin{tabular}{p{0.29\textwidth}p{0.22\textwidth}p{0.28\textwidth}p{0.11\textwidth}}
-\toprule
-observation in animals & source & in this model & verdict \\
-\midrule
-Fields repeat across translationally related identical compartments; path integration does not
-separate them
-& \citet{spiers2015} & translation leaves the head-direction signal unchanged, so the rooms are folded
-& reproduced \\[4pt]
-Repetition in parallel compartments, markedly less in radial ones; survives removal of the
-orientation landmark; attributed to self-motion and the shape of the environment & \citet{grieves2016} & rotation changes the head-direction signal, so the rooms are separated
-& reproduced \\[4pt]
-Lesions of the head-direction system leave repetition unchanged across parallel compartments and
-restore it across radial ones
-& \citet{harland2017} & silencing the signal leaves translated rooms repeated ($0.982$ against $0.997$
-intact) and makes rotated rooms repeat ($0.958$ against $-0.137$; Results)
-& reproduced in direction \\[4pt]
-Place fields repeat across the arms of a hairpin maze, and the repetition is
-running-direction dependent
-& \citet{derdikman2009} & the fold makes one unit fire at all $|G|$ positions of an orbit, and
-the direction dependence would enter through the head-direction signal, but we have not built and run a
-hairpin-maze arena to test this directly
-& consistent \\[4pt]
-Anterodorsal and postsubicular lesions in a cylinder polarised by a cue card leave place-field size and in-field rate unchanged, lower coherence and information content, and leave postsubicular-lesioned fields unstable across sessions
-& \citet{calton2003} & their cue card breaks the rotational symmetry, so their arena corresponds to our $C_1$
-arena and the lesion has no symmetry to act on: silencing the signal there leaves the mean rate
-unchanged, lowers coherence, and does \emph{not} multiply fields, unlike the symmetric arenas. But it does not leave field count untouched either: ours \emph{falls} by
-$11.3\%$ ($p = 0.031$, $n = 6$), where theirs is unchanged with a point estimate that rises
-($1.29 \to 1.53$, n.s.)
-& partly; the sign of the change in field count differs \\[4pt]
-The same lesion \emph{raises} in-field directional information ($0.25 \to 0.48$ bits per spike)
-& \citet{calton2003} & \textbf{not reproduced.} Ours falls to near zero. In our network the
-head-direction signal is an additive input coordinate, so a unit's directional tuning is inherited from
-it and must vanish
-with it. Calton et al.\ propose the opposite role, that head direction \emph{cancels} the
-directionality of egocentric views and binds them into an allocentric code, so that removing it
-causes ``directional fragmentation''. Ours is a model of what the signal makes representable, not
-of how it binds views, and this readout is outside what it can speak to
-& mismatch \\[4pt]
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\caption{The model against the animal literature, continued from Table~\ref{tab:bio}.}
-\label{tab:bio2}
-\begin{tabular}{p{0.29\textwidth}p{0.22\textwidth}p{0.28\textwidth}p{0.11\textwidth}}
-\toprule
-observation in animals & source & in this model & verdict \\
-\midrule
-Two visually identical boxes, walked between, are not distinguished when related by a translation
-and remap completely when related by a $180^\circ$ rotation
-& \citet{fuhs2005} & the head-direction signal is unchanged by the translation and changed by the
-rotation; the two-room networks repeat under translation and separate under rotation
-& reproduced \\[4pt]
-Head direction plus recurrence plus prediction are needed for offline replay
-& \citet{levenstein2024} & offline coverage steps up with one step of prediction; within a
-domain an offline trajectory covers $0.84$ of a waking path under \textit{full} and $0.19$--$0.30$ under
-the weaker signals ($n = 10$ each), and under the autoencoder no signal exceeds $0.38\times$ the
-reference path; the role of the head-direction signal is not resolved (Supplementary Information) & partly \\[4pt]
-A predictive objective is sometimes read as implying prospective (anticipatory) place coding
-& --- & rebuilding each rate map on the position up to five steps ahead does not sharpen it at
-any prediction horizon; the network's predictive character shows up in offline replay, not in a
-spatial lead of its fields
-& tested, not found \\[4pt]
-Rate remapping: a slight rate-based discrimination between otherwise repeated fields
-& \citet{spiers2015} & translated rooms are folded away from the room entrance
-(repetition $+0.997$; room decoded on held-out paths at $0.497$ against a chance of $0.5$, and at $0.645$
-in the first three steps after entry); a weak cue adds a room signal only while the cue is
-present, and no rate code that our readouts detect (Discussion)
-& not reproduced \\[4pt]
-Head-direction lesions impair learning across radial compartments
-& \citet{smith2019} & silencing the signal leaves translated rooms as they were and drops rotated
-rooms to chance (AUC $1.000 \to 0.521$)
-& reproduced in direction \\[4pt]
-Place cells code the last entryway for at least $5$\,s
-& \citet{keinath2020} & the room is decoded mainly in the first three steps after entry ($0.645$); slow units extend
-it (Supplementary Information)
-& mismatch \\[4pt]
-Disoriented mice in a symmetric chamber adopt one of the orientations of their map that the symmetry
-relates
-& \citet{keinath2017} & the networks fold the orientations together; in closed-loop navigation they go to the
-nearest corresponding position at each choice, and a head-direction ring reset by learned landmark
-associations did not commit to one orientation (Supplementary Information)
-& mismatch \\[4pt]
-Grid cells on a toroidal population manifold, invariant across environments and sleep
-& \citet{gardner2022toroidal} & no grid cells (full head-direction signal, maximum gridness $0.08$); the torus cannot exist here
-& absent \\[4pt]
-Head-direction cells lie on a ring manifold that matures before place and grid coding
-& \citet{taube1990, langston2010} & head direction is supplied as a four-point input, not learned
-& absent \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The rate-remapping row is where the model and the animals part on the fold itself. \citet{spiers2015}
-reported repetition together with a slight rate-based discrimination between identical compartments: $13$ of
-$68$ cells kept the same rank order of firing across the four compartments in two baseline sessions, against
-$3$ expected by chance, effects the authors call ``mild in degree compared with previous studies.'' Our
-networks keep no trace of the room away from the entrance ($0.497$ on held-out paths). A weak cue that
-distinguishes the rooms does not change this: networks trained with no cue and tested with it decode the room
-as well as networks trained on it ($0.537$ against $0.538$), networks trained on it and tested without it are at
-chance ($0.504$), and field repetition stays at $0.997$. The networks show the cue, not a learned rate code
-(Supplementary Information).
 
 \subsection*{Limitations}
 
-The arenas are discrete $18\times18$ grids with four headings, so the head-direction ``ring'' has four points;
-nothing here speaks to the toroidal manifolds of entorhinal cortex \citep{gardner2022toroidal}. The network
-has no spikes, theta or excitatory--inhibitory separation. It is trained once in a fixed arena, so it describes
-the code a predictive objective converges to, not drift across sessions or development. The main results use
-one architecture (hidden size $500$, $k = 5$); other learners reach the limit to different degrees
-(Results; Supplementary Information), and hidden size, view size and arena size are not varied. The head-direction signal
-is supplied; a corrupted and a learned signal bound this (Fig.~\ref{fig:dissoc}), but a signal that drifts
-and is re-anchored is not modelled. The model's units are only partly omnidirectional (opposite-heading
-rate-map correlation $0.59$ under \textit{full} in $C_1$), unlike open-field place cells
-\citep{mcnaughton1983, markus1995}. The room mazes approximate the theorem: the corridor breaks the symmetry,
-and an analysis by time since entering a room argues against corridor memory as the explanation (Methods).
-Three departures from the animal record are listed in Table~\ref{tab:bio2} and tested in the Supplementary
-Information: the short memory of the last room entered, the absence of anchoring, and the absence of rate
-remapping. Finally, the one real-neuron test, the CA1 city-block reanalysis, is exploratory: a conjunctive
-place-by-direction code predicts the same correlation.
+The model is deliberately simple, and its departures from the animal record are real. The arenas are
+grids with four headings, the network has no spikes, theta rhythm or separate excitatory and inhibitory
+cells, and the main results come from one architecture and size. Each network is trained once, in a fixed
+arena, so it describes the code a predictive objective converges to, not the course of learning in an
+animal. The head-direction signal is supplied rather than learned, except in one control in which the
+network builds it from its own turns. The room mazes satisfy the theorem only approximately, because
+the corridor between rooms breaks the symmetry. The networks also fold translated rooms more completely
+than rats do: they keep only a brief memory of the last room entered, they show none of the small rate
+differences between repeated fields that \citet{spiers2015} reported, and they do not anchor to one
+orientation as disoriented mice do \citep{keinath2017}. A comparison with fifteen observations from the
+animal literature finds five reproduced (two only in direction), three partly reproduced or consistent,
+and seven departures (Supplementary Information). The one test on real neurons, the CA1 reanalysis, is
+exploratory.
 
 \subsection*{Outlook}
 
-Sequential predictive learning grows place cells, maps and replay from a single objective with no spatial
-prior \citep{levenstein2024}, and the hippocampal code has itself been described as a predictive map
-\citep{stachenfeld2017}. \citet{levenstein2024} found that the head-direction input is needed for the map to
-form; what this study adds is what that input decides about the map. Its content is bounded by how the environment's symmetries act on the agent's
-self-motion signal: no learner separates places that this action leaves identical, and recurrent predictors
-separate about as much of the rest as their current input allows. Because the map is learned, each factor that
-shapes it in an animal, and is confounded there, becomes a variable that can be set on its own: the layout,
-the information and the invariance of the self-motion signal, the policy, the objective. That makes the
-approach a controlled counterpart of rearing experiments, with the caveat that these networks were trained in
-one fixed arena and do not model development.
+Because the map is learned, every factor that shapes it in an animal, and is confounded there, becomes a
+variable that can be set on its own: the layout, what the self-motion signal carries and what a symmetry
+does to it, the way the agent moves, and what it is trained to do. The networks here were trained once,
+in one arena, and training is not development. The natural next step is to raise them as rearing
+experiments raise animals, in worlds whose symmetries change as they grow, and to ask when a fold forms,
+and whether experience can undo it.
 
 \section*{Methods}
+
+Two sweeps of networks stand behind most results: an original sweep and a replicate of it trained from new
+seeds with the same design ($n = 10$ networks per signal in the asymmetric and half-turn arenas, $n = 8$ in
+the quarter-turn arena; $112$ networks each). Table~\ref{tab:provenance} lists, for every figure and table,
+which networks and which decoder or readout produced it. In these Methods we use the standard terms for the
+objects the main text describes in words: the set of rotations that maps the arena onto itself is the group
+$G$ ($C_1$, $C_2$, $C_4$ for the asymmetric, half-turn and quarter-turn arenas), a set of twins is an orbit
+of $G$, a region containing exactly one member of each orbit is a fundamental domain, and the folded arena
+is the quotient $X/G$. We write $\rho$ for the quarter-turn, so that $\rho^2 x$ is the half-turn twin of $x$.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Networks and decoders behind each figure and table. Original and replicate sweeps: same design,
+different seeds. Path-held-out decoder: whole trajectories and whole orbits held out of training.
+Orbit-held-out decoder: whole orbits held out; it can partly recognise paths and reads $0.55$--$0.58$ on a
+fully folded code (Disambiguation accuracy, below).}
+\label{tab:provenance}
+\begin{tabular}{p{0.24\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+\toprule
+figure or table & networks ($n$) & decoder or readout \\
+\midrule
+Fig.~\ref{fig:rooms}a & original two-room networks ($8$ per maze) & room at unseen cells; position within a room (ridge) \\
+Fig.~\ref{fig:rooms}b & original four-room networks ($8$) & as in (a) \\
+Room decoding on held-out paths (Results) & replicate two- and four-room networks ($8$ per maze) & path-held-out (Table~\ref{tab:rooms}) \\
+Table~\ref{tab:phase}, Fig.~\ref{fig:matched}c, d & replicate sweep & path-held-out \\
+Fig.~\ref{fig:matched}b & replicate sweep, one network per condition & none (rate maps) \\
+Fig.~\ref{fig:foldmap}a & replicate sweep, quarter-turn arena ($8$ per signal) & path-held-out, four-way \\
+Fig.~\ref{fig:foldmap}b--e & original sweep & none (geometry of the code) \\
+Fig.~\ref{fig:lesion}a, b, d & original sweep, subsets ($6$, $6$, $4$) & orbit-held-out (a) \\
+Fig.~\ref{fig:lesion}c & a further set of two-room networks ($8$ per maze) & repetition; position within a room \\
+Full silencing in two rooms (Results) & replicate cue-sweep networks trained without a cue ($6$ per maze) & path-held-out room decoder \\
+Fig.~\ref{fig:learning}a & replicate sweep and learned-signal networks & ridge readout \\
+Fig.~\ref{fig:learning}b, c & replicate sweep, half-turn arena ($10$ per signal) & ridge readout; kernel theory \\
+Fig.~\ref{fig:learning}d--f & replicate two-room networks ($8$ per maze) & TD(0) value readout \\
+Navigation (Results) & replicate sweep; $4$ untrained networks & ridge steering readout \\
+Other learners (Results) & GRU, LSTM, transformer ($5$ per signal) & path-held-out \\
+Fig.~\ref{fig:recordings}a & original sweep, subsets ($6$, $6$, $4$) & none (single units) \\
+Fig.~\ref{fig:recordings}b, c & city-block networks ($8$) & none (single fields) \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \paragraph{Architecture and training.} We use the pRNN$_{\mathrm{th}}$ network \citep{levenstein2024} unchanged:
 a layer-normalised recurrent cell, hidden size 500, truncation $T = 200$, rollout horizon $k=5$
@@ -1384,15 +828,15 @@ the condition on the policy.
 observation model, the head-direction signal included, and not by the symmetry of the underlying decision
 process alone. The half-turn is a symmetry of that process under every signal, so a state abstraction
 taken from it, such as a symmetry-induced homomorphism \citep{ravindran2004, vanderpol2020}, would predict
-a fold under \textit{full} and \textit{half} as well, which the data reject. The relevant objects are the
+a fold under \textit{full} and \textit{flip} as well, which the data reject. The relevant objects are the
 causal states of the observation process, the coarsest partition of histories that preserves their
 predicted futures \citep{shalizi2001computational}. Recurrent networks trained to predict their next
 observation approximate them \citep{zhang2019causal}, and histories in one causal state are bisimilar
 \citep{ferns2004, zhang2019causal}. The folded code is then the coarsest partition of histories that
 preserves the agent's future observations; for fully observed decision processes the corresponding object
 is the model-irrelevance abstraction \citep{li2006}. For \textit{axis} and \textit{const} in the $C_2$
-arena the observations are exactly bisimilar (the fraction distinguished in Table~\ref{tab:bound} is
-$0.000$), which is why the fold there is exact.
+arena the observations are exactly bisimilar (no position--heading pair has a current input that
+distinguishes it from its twin; Supplementary Information), which is why the fold there is exact.
 
 \paragraph{Arenas.} $18\times18$ MiniGrid arenas (324 positions) with landmark layouts of $C_1$,
 $C_2$ and $C_4$ rotational symmetry. The observational discriminability index (ODI; the Spearman
@@ -1404,7 +848,7 @@ $0.262$ ($C_4$). A fourth arena tests the result outside the square: an annulus 
 grid with a central hole) carrying the half-turn-symmetric landmark layout of the $C_2$ arena, with six
 networks per head-direction signal.
 
-This does not confound the results, for two reasons. The central contrast, \textit{axis} vs.\ \textit{half}, is made \emph{within} one arena, on the same trajectories, so the observation
+This does not confound the results, for two reasons. The central contrast, \textit{axis} vs.\ \textit{flip}, is made \emph{within} one arena, on the same trajectories, so the observation
 stream and its ODI are identical between the two arms; the only difference is a $4\times4$ matrix
 on the heading block. And across arenas, ODI does not predict the readout: under \textit{full},
 disambiguation accuracy (orbit-held-out decoder, original networks) is $0.981$, $0.978$ and $0.984$ for $C_1$, $C_2$, $C_4$, with the least discriminable arena scoring highest; three arenas are too few for a correlation, so we report the values only. Trajectories:
@@ -1416,7 +860,7 @@ agent occupies, which is what makes it measurable with respect to the agent's be
 \paragraph{Head-direction signals.} The heading block of the action vector is left-multiplied
 by a fixed $4\times4$ matrix: identity (\textit{full}); $\tfrac12(I + P^2)$ where $P$ is the
 cyclic shift (\textit{axis}); the block-averaging matrix pairing $\{E,S\}$ and $\{W,N\}$
-(\textit{half}); and $\tfrac14\mathbf{1}\mathbf{1}^\top$ (\textit{const}). Column sums are
+(\textit{flip}); and $\tfrac14\mathbf{1}\mathbf{1}^\top$ (\textit{const}). Column sums are
 preserved, so activation magnitude is unchanged. Entropies under a uniform heading prior are
 $2, 1, 1, 0$ bits.
 
@@ -1427,12 +871,7 @@ on (reordering of floating-point sums in batched multiplies). Per-model gradient
 sum-of-per-model-means loss are all preserved; each is checked against the reference
 implementation by test.
 
-Ensemble sizes differ across analyses, and each figure and table states its own $n$: the
-quotient-geometry results use the full sweep ($n=10$ per signal in $C_1$ and $C_2$, $n=8$ in $C_4$;
-$112$ networks in all); Tables~\ref{tab:phase}, \ref{tab:c4} and~\ref{tab:bound} and
-Figs.~\ref{fig:dissoc} and~\ref{fig:ceiling} use a replicate of that sweep trained from new seeds (same
-sizes; see Disambiguation accuracy); and the single-unit and lesion analyses (Fig.~\ref{fig:fold}, Fig.~\ref{fig:lesion}; $n=6$ in $C_1$ and
-$C_2$, $n=4$ in $C_4$) use smaller matched subsets.
+Ensemble sizes differ across analyses, and Table~\ref{tab:provenance} gives each.
 
 \paragraph{Disambiguation accuracy.} Hidden states are collected over 20{,}000 raw timesteps (no
 per-position averaging); repeated visits to one position therefore contribute multiple, slightly
@@ -1441,10 +880,10 @@ rotation (or the four-element $C_4$ orbits where stated); the arena side is even
 has an integer fixed point and every orbit has exactly $|G|$ cells (162 orbits at $C_2$, 81 at
 $C_4$). Each state is labelled by which position of its orbit the agent occupies, that is, by its
 fundamental domain, and the decoder must report that label. Labels are balanced. In the \emph{orbit-held-out decoder}, every row from an orbit's positions is assigned to the same split, regardless of how many visits each contributed, and cross-validation splits hold out whole orbits, so the
-decoder must generalise the distinction between corresponding positions rather than memorise orbits or exploit a
+decoder must generalise the distinction between twins rather than memorise orbits or exploit a
 repeated visit to the same position appearing on both sides of a split. We report the accuracy of a
 logistic decoder, together with the $R^2$ of ridge decoders for the raw position and for the position
-within the fundamental domain. Codes that separate corresponding positions also carry the within-domain coordinate linearly ($R^2_{\text{domain}} = 0.916$ under \textit{full} in the $C_2$ arena), and folded codes carry only it, so the check that a code still represents space is $\max(R^2_{\text{raw}}, R^2_{\text{domain}})$.
+within the fundamental domain. Codes that separate twins also carry the within-domain coordinate linearly ($R^2_{\text{domain}} = 0.916$ under \textit{full} in the $C_2$ arena), and folded codes carry only it, so the check that a code still represents space is $\max(R^2_{\text{raw}}, R^2_{\text{domain}})$.
 
 Holding out orbits is not enough when the code carries the identity of a trajectory. A trajectory
 stays in one half of the arena for long stretches (the agent is in the same fundamental domain $25$ steps later
@@ -1456,14 +895,12 @@ slowly drifting random vector per trajectory, read $0.771$ and $0.871$ under the
 decoder. Untrained networks whose rotated hidden states are identical read $0.550$--$0.584$. The \emph{path-held-out decoder} therefore also holds out trajectories. Trajectories and orbits are each split into two halves; the decoder is trained on one trajectory half restricted to one orbit
 half and tested on the other trajectory half restricted to the other orbit half, and accuracy is
 averaged over the four assignments. Under the path-held-out decoder the two position-free codes read $0.500$ and
-$0.483$, and the untrained networks $0.488$--$0.500$. Tables~\ref{tab:phase}, \ref{tab:c4}
-and~\ref{tab:bound} and Figs.~\ref{fig:dissoc} and~\ref{fig:ceiling} use the path-held-out decoder on a replicate sweep: the $112$ networks of the main sweep retrained from new seeds ($n=10$ per signal in $C_1$
-and $C_2$, $n=8$ in $C_4$). The other disambiguation accuracies in the paper come from the orbit-held-out
+$0.483$, and the untrained networks $0.488$--$0.500$. Table~\ref{tab:phase} and Figs.~\ref{fig:matched} and~\ref{fig:foldmap}a use the path-held-out decoder on the replicate sweep. The other disambiguation accuracies in the paper come from the orbit-held-out
 decoder on the original networks. On folded codes in the replicate sweep, that decoder reads
 $0.02$--$0.04$ above the leak-free value ($0.540$ against $0.501$ under \textit{axis} in $C_2$), so
 we compare values only within one decoder, and the Results name the decoder behind every value.
 
-The path-held-out decoder has low power for weak signals. On $C_1$ networks, where corresponding positions are decodable, we
+The path-held-out decoder has low power for weak signals. On $C_1$ networks, where twins are decodable, we
 flipped each label with probability $0.446$ in training and test alike, which leaves an
 expected accuracy near $0.55$; it read $0.505$--$0.514$ ($n = 4$ networks). A reading near
 $0.5$ is therefore not, by itself, evidence that the fold is exact. Nor is a small departure from $0.5$
@@ -1473,7 +910,7 @@ Under \textit{axis} and \textit{const} in the $C_2$ arena, a trajectory replayed
 actions, and from the same initial state identical hidden states (largest difference $0.000$ in every trained network, $n = 10$ per signal). The same holds for the
 half-turn in the $C_4$ arena ($n = 8$ per signal). The trajectory
 generator is itself symmetric under the half-turn (start cell and heading uniform, actions independent
-of position), so the states at a position and at its corresponding position follow the same distribution, and no
+of position), so the states at a position and at its twin follow the same distribution, and no
 decoder can exceed chance in expectation. All networks are decoded on one sample of trajectories, so
 the one-sample tests against a floor take the network as the unit and do not include trajectory
 sampling.
@@ -1516,16 +953,22 @@ $0.468$; the \textit{full} code fits the arena at $0.097$ and the folded metric 
 metric is never larger than the arena metric, a code whose distances stop growing at long range would favour
 it for a reason unrelated to symmetry; a sham group of the same order, a translation by half the arena, which
 shortens distances as the half-turn does, controls for this. The \textit{axis} code prefers the true symmetry
-over the sham by $0.343$, and the codes that separate corresponding positions prefer neither. Assigning each
+over the sham by $0.343$, and the codes that separate twins prefer neither. Assigning each
 network to whichever of $d_X$, $d_{X/C_2}$ and $d_{X/C_4}$ fits best, $103$ of $112$ networks are assigned by
 their signal alone; eight of the nine exceptions are the \textit{axis} networks in the $C_4$ arena, fitted
 better by $X/C_4$ although the decoder places them just under the half-turn ceiling ($0.472$). A larger group
 always compresses a code more, so the stress comparison is biased toward it in this nested case; no claim rests
 on the geometry where it and the decoder disagree. In a nonlinear Isomap embedding, a position and its
-corresponding position lie at $0.17$--$0.18$ of the distance between a random pair under \textit{axis}, against
+twin lie at $0.17$--$0.18$ of the distance between a random pair under \textit{axis}, against
 $0.85$--$0.89$ under \textit{full} (Supplementary Information).
 
-\paragraph{Single units.} A unit's rate map is its mean activation at each arena cell. A field is a contiguous region above $50\%$ of the unit's peak rate covering at least $3$ cells; a unit is a place cell if its Skaggs spatial information is at least $0.3$ bits per unit of activation and it has at least one field. Directional tuning is summarised by the strength of one-peaked ($m_1$) and two-peaked ($m_2$) modulation of the tuning curve over the four headings, the amplitudes of its first and second circular harmonics relative to its mean.
+\paragraph{Single units.} A unit's rate map is its mean activation at each arena cell. A field is a contiguous region above $50\%$ of the unit's peak rate covering at least $3$ cells; a unit is a place cell if its Skaggs spatial information is at least $0.3$ bits per unit of activation and it has at least one field. Directional tuning is summarised by the strength of one-peaked ($m_1$) and two-peaked ($m_2$) modulation of the tuning curve over the four headings, the amplitudes of its first and second circular harmonics relative to its mean. The example rate maps of
+Fig.~\ref{fig:matched}b come from one network of the replicate sweep per condition (seed 20): we stored
+the $40$ units with the highest spatial information, computed for each the Pearson correlation $r$ between
+its unsmoothed rate map and the map turned by a half-turn (by a quarter-turn for the fourfold value), and
+show the three place cells whose $r$ lies closest to the median of the $40$ ($36$ to $40$ of the $40$ are
+place cells in every condition). The symmetry index of Fig.~\ref{fig:recordings}a is the same correlation
+computed on smoothed maps of all units, so the two are not directly comparable.
 
 \paragraph{Isotypic spectrum.} Each unit's rate map is decomposed into the four characters of
 $C_4$; $P_k$ is the normalised power in character $k$, $\sum_k P_k = 1$, and $P_1 = P_3$ for real
@@ -1555,9 +998,9 @@ the action with the largest prediction. The view is shown on every sixth step, o
 on the five steps between, the view is replaced by zeros, the input the networks receive during their own
 five-step rollout, and the readout chooses the action. Readouts are fitted on $90$ random-walk
 trajectories and the same trajectories turned by each rotation and tested on $30$ held-out ones. Each of $50$ starts is run
-together with its three corresponding starts, from one shared initial state ($200$ trials per network, $60$
-decisions each). A trial is scored by where it ends: at the goal, at one of the goal's corresponding positions, or
-at none of them. With these symmetric starts a folded agent reaches the goal and its corresponding positions equally
+together with its three twin starts, from one shared initial state ($200$ trials per network, $60$
+decisions each). A trial is scored by where it ends: at the goal, at one of the goal's twins, or
+at none of them. With these symmetric starts a folded agent reaches the goal and its twins equally
 often by construction. On ground-truth codes, a readout of the true state ends at the goal in $0.97$ of
 trials, a memoryless policy on the current view and the head-direction signal in $0.07$, and random actions in $0.025$. A second test steers the agent to one goal and then, with a second readout, to another; its design, ground truth and declared predictions are in the Supplementary Information.
 
@@ -1566,7 +1009,7 @@ state at each cell visited at least $8$ times), $K(x,x') = h(x)\cdot h(x')/D$, w
 uniformly from cells whose orbit is complete. Eq.~4 of \citet{canatar2021} gives the generalisation error
 of kernel ridge regression from the kernel's eigenvalues and the target's power in each eigenmode. The
 ridge is set to $10^{-3}$ times the mean of $K(x,x)$ and the label noise to zero, so nothing is fitted.
-The share of variance that differs between corresponding positions is the part of the centred sum of squares of the
+The share of variance that differs between twins is the part of the centred sum of squares of the
 mean states that lies outside the $G$-invariant subspace (each state minus the mean over its orbit),
 divided by the total; both are computed as products between two independent halves of the trajectories,
 so that noise in the mean states does not inflate the share. The number of training positions needed,
@@ -1591,55 +1034,66 @@ that of held-out waking paths; domain confidence is the mean $|p - 0.5|$ of the 
 the heading as a one-hot code instead changes the mean within-domain coverage of a signal by at most
 $0.010$ and its mean domain confidence by at most $0.007$ (single networks: $0.023$ and $0.015$). Before any network was scored, a rollout whose within-domain coverage is below $0.25$ of the waking coverage was declared a rollout that does not move. The ridge readouts were also run on the replicate networks and scored against decoded held-out waking paths. The reference waking path of the first replay analysis is a single path, the same for every network.
 
-\paragraph{Compartment mazes.} Room-interior observational identity (two and four rooms) is verified
-by direct enumeration: rendering every room-interior cell and heading and comparing pixel images
-across rooms gives zero mismatch (0/144 pairs, two rooms; 0/432, four rooms). The connecting corridor
-is not: because every room's corridor opens onto one shared junction, a room at either end of the
-junction's span sees it truncated on one side while an interior room does not, and once the agent's
-forward view (F cells) reaches far enough into the corridor to include the junction, this asymmetry
-becomes visible (maximum single-channel pixel mismatch of 5/255, first appearing exactly where the
-view depth reaches the junction column). Room-interior views therefore satisfy the aliasing
-this maze is built to test; the maze as a whole, corridor included, does not instantiate a finite
-group acting freely on the full state space the way the rotationally symmetric $C_2$/$C_4$ arenas
-do, so the two- and four-room results are an empirical demonstration of the same principle rather
-than a direct instance of the Theorem. Room decoding is restricted to room-interior timesteps for exactly this reason. A network's repetition score is the median, over its 100 most variable units, of the Pearson correlation between a unit's mean activity map in one room and in the other, computed over the matched room-interior cells visited at least five times in both rooms.
+\paragraph{Room mazes: construction.} Two (or four) closed $6\times6$ rooms with identical landmarks
+open onto one corridor. Rendering every room-interior cell and heading and comparing the images across rooms
+gives zero mismatch ($0$ of $144$ pairs with two rooms, $0$ of $432$ with four), so inside the rooms every view
+occurs at the matching spot of every room. A network's repetition score is the median, over its $100$ most
+variable units, of the Pearson correlation between a unit's mean activity map in one room and in the other,
+over matched room-interior cells visited at least five times in both rooms. Room identity is decoded from
+room-interior states only. Every translation network differs from every rotation network in repetition,
+room decoding and within-room $R^2$ ($0.95$ and $0.79$; Mann--Whitney $p = 1.6\times10^{-4}$, the floor for
+$8$ against $8$).
 
-The two-room arrangements compound this: the corridor connecting the compartments is not the same
-length in both. The translation arrangement's doors are joined by a direct link ($27$ cells,
-door to door); the rotation arrangement's link runs around three edges of the arena to avoid
-cutting through the rotated room's wall ring ($57$ cells; $58$ non-room cells in total against
-$28$ for translation). A longer, more distinctive corridor is a channel by which recurrent memory
-of the just-completed transit, not the head-direction signal, could carry room identity into the following
-room-interior states, which would confound the translation/rotation contrast with corridor length
-rather than isolating the effect of the head-direction signal. We tested this directly on the trained networks
-by conditioning room decoding on the number of steps since the animal last crossed into its current
-room. The two arrangements show opposite temporal signatures. Under translation, decoding is
-above chance immediately on entry ($0.56$ within the first two steps) and decays to the
-near-chance floor within about ten steps ($0.51$, matching the main-text value for this decoder); a
-corridor-memory trace is real but small and transient. A replicate set of translation networks
-($n = 8$), decoded with whole paths held out of training and with local position balanced between the
-rooms inside each bin, gives $0.645$ in the first three steps after entry (every network above $0.5$,
-Wilcoxon $p = 0.0078$), $0.506$ in steps $3$--$9$ and $0.477$ from step $10$ on. A memoryless code
-(local position only) run through the same pipeline gives $0.473$, $0.462$ and $0.461$. The pipeline therefore reads below $0.5$ on a code without
-room information, and the network exceeds the memoryless code in every network after the entry bin too
-($+0.044$ in steps $3$--$9$ and $+0.016$ from step $10$; Wilcoxon $p = 0.0078$ each): a small trace of the
-last entry persists, measured against a floor that is itself biased. Over all room-interior states, the replicate networks decode the room at $0.497$ with whole paths held out, against $0.512$ and $0.509$ for two decoders that let one path supply training and test states. In the original two-room networks, a nearest-neighbour classifier tested on positions it had already seen reads $0.515$ (above $0.5$ by Wilcoxon $p = 0.008$, $n = 8$); because it is trained and tested on states from the same paths, and a path stays in one room for long stretches, this excess reflects the path and not the room. In the original four-room networks, a generalising decoder reads $0.262$ and a nearest-neighbour classifier $0.268$ (chance $0.25$; Wilcoxon $p = 0.008$ for both, $n = 8$); the replicate networks give $0.260$ and $0.264$, and a code with no memory and no room information, analysed on the same states, reads $0.247$ and $0.261$. With whole paths held out, the replicate networks read $0.238$, between the memoryless code ($0.228$) and a code that carries only the identity of each path ($0.244$). A replicate of the
-four-room maze ($8$ networks trained as in the main text on a new draw of trajectories) was decoded the same way.
-The declared test, held-out-path decoding within $0.25 \pm 0.01$, was inconclusive ($0.238$, every network
-below $0.25$): over $32$ samples of paths, a code with no room information reads $0.235 \pm 0.015$ under
-this analysis. We therefore compare the networks, post hoc,
-with codes that carry no room information, analysed on the same states and folds. Under rotation, decoding is
-\emph{below} its ceiling immediately on entry ($0.71$) and \emph{rises} to it over the following
-several steps ($0.92$, $0.98$, $0.99$ at $2$--$5$, $5$--$10$ and $10+$ steps).
-A corridor-memory account predicts the opposite ordering, highest immediately after the longer
-transit and decaying, so it does not explain the rotation result; the rise instead matches a
-network that needs a few steps of position-and-heading integration after entry to resolve which
-room it is in, consistent with the account this maze is built to test. The corridor-length
-asymmetry is therefore a real, small, and transient confound specific to the translation
-arrangement, not an alternative explanation for the dissociation itself: it makes the reported
-translation number (averaged over all room-interior timesteps, including the contaminated first
-few) a slightly conservative estimate of the steady-state fold, and it does not touch the rotation
-result at all.
+\paragraph{Room mazes: the corridor.} The corridor breaks the symmetry in two ways, so the room mazes test the
+principle empirically rather than instantiating the theorem. First, every door opens onto one shared junction,
+and a room at either end of the junction's span sees it truncated on one side; once the forward view reaches
+the junction, the difference is visible (largest single-channel pixel difference $5/255$). Second, the two-room
+corridors differ in length: the translated rooms are joined by a direct link of $27$ cells, and the rotated
+rooms by a link of $57$ cells that runs around three edges of the arena. A longer corridor could let memory of
+the transit, rather than the head-direction signal, carry the room's identity into the room. Decoding by time
+since entry argues against this (Table~\ref{tab:rooms}). Under translation, decoding is highest just after
+entry and decays to chance within about ten steps. Under rotation it is lowest just after entry and rises to
+its ceiling, the opposite of what a corridor memory predicts and what a network that needs a few steps of
+movement to resolve the room would show. The corridor trace makes the translation value a slightly
+conservative estimate of the fold and does not touch the rotation result.
+
+\paragraph{Room mazes: decoding the room.} A decoder trained and tested on states from the same paths can win
+by recognising the path, because a path stays in one room for long stretches. The main text therefore uses
+replicate networks ($n = 8$ per maze) decoded with whole paths held out and local position balanced between
+rooms, and compares them with reference codes that carry no room information, analysed on the same states
+(Table~\ref{tab:rooms}). After the entry bin, the two-room translation networks still exceed a memoryless code
+($+0.044$ in steps $3$--$9$ and $+0.016$ from step $10$; Wilcoxon $p = 0.0078$ each), so a small trace of the
+last entry persists. In the four-room maze, a declared test, held-out-path decoding within $0.25 \pm 0.01$, was
+inconclusive ($0.238$, every network below $0.25$), because a code with no room information reads
+$0.235 \pm 0.015$ over $32$ samples of paths; we therefore compared the networks, post hoc, with reference
+codes. In the first steps after entry the four-room networks decode the room above a memoryless code in every
+network ($0.273$ against $0.236$).
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Room decoding in the room mazes, by code and decoder (two rooms: chance $0.5$; four rooms: chance
+$0.25$). Replicate networks, $n = 8$ per maze, unless marked as original.}
+\label{tab:rooms}
+\begin{tabular}{llll}
+\toprule
+maze & code & decoder & room decoded \\
+\midrule
+two rooms, translation & networks & paths held out, all room states & $0.497$ \\
+ & networks & paths held out, steps $0$--$2$ / $3$--$9$ / $10+$ after entry & $0.645$ / $0.506$ / $0.477$ \\
+ & memoryless code & paths held out, steps $0$--$2$ / $3$--$9$ / $10+$ & $0.473$ / $0.462$ / $0.461$ \\
+ & networks & two decoders that share paths & $0.512$, $0.509$ \\
+ & original networks & nearest neighbour at seen positions & $0.515$ \\
+two rooms, rotation & original networks & steps $0$--$2$ / $2$--$5$ / $5$--$10$ / $10+$ after entry & $0.71$ / $0.92$ / $0.98$ / $0.99$ \\
+four rooms, translation & networks & paths held out & $0.238$ \\
+ & memoryless code & paths held out & $0.228$ \\
+ & path-identity code & paths held out & $0.244$ \\
+ & networks / original & generalising decoder & $0.260$ / $0.262$ \\
+ & networks / original & nearest neighbour & $0.264$ / $0.268$ \\
+ & memoryless code & generalising / nearest neighbour & $0.247$ / $0.261$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \paragraph{Graded-cue sweep.} Room B's views carry a tint $\epsilon$ against fixed per-pixel Gaussian
 noise ($\sigma = 0.05$), so a single view separates the rooms with $d' = \epsilon\sqrt{N}/\sigma$ for
@@ -1673,7 +1127,7 @@ observed correlation. The observed correlation is
 therefore consistent with the account but not separable from a conjunctive place-by-direction code
 in these data.
 
-\paragraph{Statistics.} Contrasts between groups of networks are two-sided exact Mann--Whitney $U$ tests on per-network values, and paired contrasts within networks are exact Wilcoxon signed-rank tests, unless stated otherwise. Other tests are named where they are used: one-sample $t$-tests against a chance floor, an $F$-test across three arenas for the orbit variance under silencing, and Spearman or Pearson correlations. The planned contrasts are \textit{axis} vs.\ \textit{half} within each arena, at
+\paragraph{Statistics.} Contrasts between groups of networks are two-sided exact Mann--Whitney $U$ tests on per-network values, and paired contrasts within networks are exact Wilcoxon signed-rank tests, unless stated otherwise. Other tests are named where they are used: one-sample $t$-tests against a chance floor, an $F$-test across three arenas for the orbit variance under silencing, and Spearman or Pearson correlations. The planned contrasts are \textit{axis} vs.\ \textit{flip} within each arena, at
 $n = 10$ per cell for $C_1$ and $C_2$ and $n = 8$ for $C_4$; at $n = 10$ vs.\ $10$ the exact two-sided
 floor is $2/\binom{20}{10} = 1.1\times10^{-5}$, and a $p$-value at that floor indicates complete
 separation (every network in one group above every network in the other). Bonferroni correction
@@ -1682,6 +1136,38 @@ their own $n$: the prediction-horizon and noisy-signal sweeps use $n = 6$ per ce
 $0.00216$), the isotypic re-run $n = 5$ (floor $0.0079$). Accuracies of folded codes are compared
 to their $1/|G|$ floor by a one-sample $t$-test. No results were
 excluded; models failing a criterion are reported as such rather than dropped.
+
+\paragraph{Tests behind the Results.} The main text gives one number per claim; the tests are collected
+here, in the order of the Results. \emph{Matched pair:} in the half-turn arena every \textit{flip} network
+scores above every \textit{axis} network (Mann--Whitney $U = 0$, $p = 1.1\times10^{-5}$, the floor for $10$
+against $10$; $p = 3.2\times10^{-5}$ after Bonferroni correction across the three arenas); in the asymmetric
+arena the two do not differ ($\Delta = -0.001$, $p = 0.39$). \emph{Ceilings:} \textit{const} in the
+quarter-turn arena reads $0.248$ against the $1/4$ ceiling (one-sample $t(7) = -1.36$, $p = 0.22$, $n = 8$). Read
+with a half-turn decoder, the \textit{const} code of that arena seems to carry no spatial information, yet
+position within one quarter of the arena is decodable from it ($R^2 = 0.646$, minimum $0.535$, $n = 4$ networks
+of a first quarter-turn sweep). \emph{Twins as one point:} the cosine between twin states is higher under
+\textit{axis} than under \textit{flip} in every network ($U = 100$, $p = 1.1\times10^{-5}$). \emph{Silencing:}
+the variance of the code between orbits falls by $37.6\%$, $30.9\%$ and $38.1\%$ in the asymmetric, half-turn
+and quarter-turn arenas; the falls are not identical ($F = 10.78$, $p = 0.002$) but are not ordered by
+symmetry (asymmetric against quarter-turn, $U = 15$, $p = 0.61$; half-turn against quarter-turn, $U = 24$,
+$p = 0.010$). Disambiguation accuracy under full silencing is higher in every asymmetric-arena network than in
+every symmetric-arena network ($U = 60$, $p = 2.5\times10^{-4}$, $n = 6$ against $10$). With the signal silenced
+on every step in two rooms, a value readout still discriminates positions within a room (area under the ROC
+curve $0.943$). \emph{Learning:} under rotation the TD readout reaches criterion after $3.5$ episodes on
+average; under translation no network reaches it ($0/8$). Its within-room control reaches $0.976$ and $0.997$
+under translation and rotation. The projected TD fixed point predicts the value carried into room B ($0.999$
+against a measured $1.001$ under translation; $-0.125$ against $-0.092$ under rotation). The interference fall
+differs between arrangements (Mann--Whitney $p = 0.0047$, $n = 8$ each), and blocking room B reduces it in every
+translation network (Wilcoxon $p = 0.0078$). The effect of full silencing on room discrimination (rotation $0.521$, translation
+$0.499$) separates the two arrangements completely ($p = 1.6\times10^{-4}$, $n = 8$ each); silencing half of the steps has a
+smaller effect (rotation $0.938$, all $8$ networks reach criterion). \emph{Spectrum:} \textit{axis} needs fewer
+training positions than \textit{full} in every network ($p = 1.1\times10^{-5}$); \textit{flip} needs $35.8$
+(predicted $36.6$) and \textit{const} $29.6$ (predicted $29.9$). \emph{Navigation:} the \textit{full} agent
+beats untrained networks ($0.904$ against $0.50$, $n = 10$ against $4$, $p = 0.002$); under \textit{const} in the
+quarter-turn arena the agent ends at each of the four twins equally often ($0.123$ each). \emph{Single units:}
+under \textit{axis} in the half-turn arena $93.1\%$ of units have a symmetry index above $0.8$ (median $0.94$);
+under \textit{full}, $54.3\%$ score below $0.2$, so the index can return the negative answer. \emph{City-block
+maze:} the same-orientation correlation exceeds the orthogonal one in all $8$ networks (Wilcoxon $p = 0.0078$).
 
 \section*{Data and code availability}
 

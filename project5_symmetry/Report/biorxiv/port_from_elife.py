@@ -9,8 +9,9 @@ title = re.sub(r'\s+', ' ', title)
 ab,  = re.findall(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', src, re.S)
 ab = ab.replace(r'\noindent', '').strip()
 
-# --- extract body: from \section{Introduction} up to \bibliography ---
-body = src[src.index(r'\section{Introduction}'):src.index(r'\bibliography')].rstrip()
+# --- extract body: from the Author summary (or \section{Introduction}) up to \bibliography ---
+_start = r'\section*{Author summary}' if r'\section*{Author summary}' in src else r'\section{Introduction}'
+body = src[src.index(_start):src.index(r'\bibliography')].rstrip()
 
 # --- transforms for two-column HenriquesLab class ---
 body = body.replace(r'\section{',   r'\section*{')
@@ -48,6 +49,8 @@ preamble = r"""%% catoptions (2014) and xwatermark (2012), both pulled in by the
 \DeclareRobustCommand{\ref}[1]{\@ifundefined{r@#1}{\textbf{??}}%%
   {\expandafter\expandafter\expandafter\bx@reffive\csname r@#1\endcsname}}
 \makeatother
+\setlength{\floatsep}{16pt plus 4pt minus 2pt}
+\setlength{\dblfloatsep}{16pt plus 4pt minus 2pt}
 
 \begin{abstract}
 %s

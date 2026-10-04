@@ -17,11 +17,16 @@
 
 % Numbers of main-text floats cited here. scratch/rewrite/check_si_main_refs.py checks them
 % against main_best.aux.
-\newcommand{\mainFigBrain}{2}
+\newcommand{\mainFigOverview}{1}
+\newcommand{\mainFigRooms}{2}
+\newcommand{\mainFigMatched}{3}
 \newcommand{\mainTabPhase}{2}
-\newcommand{\mainFigFunction}{9}
-\newcommand{\mainTabHorizon}{5}
-\newcommand{\mainFigFold}{13}
+\newcommand{\mainFigFoldmap}{4}
+\newcommand{\mainFigLesion}{5}
+\newcommand{\mainFigLearning}{6}
+\newcommand{\mainFigRecordings}{7}
+\newcommand{\mainTabModels}{3}
+\newcommand{\mainTabSignals}{1}
 
 \definecolor{sec}{RGB}{22,45,74}
 \titleformat{\section}{\sffamily\large\bfseries\color{sec}}{\thesection}{0.6em}{}
@@ -34,7 +39,7 @@
 \fancyfoot[C]{\sffamily\footnotesize S\thepage}
 
 \title{\sffamily\bfseries\color{sec}Supplementary Information\\[2pt]
-\large\mdseries Learned spatial maps fold where the head-direction signal cannot tell symmetric places apart}
+\large\mdseries Predictive learning folds spatial maps along symmetries: why place fields repeat in identical rooms}
 \author{\sffamily Manas Venkata Sai Ravulapalli}
 \date{}
 
@@ -42,6 +47,446 @@
 \maketitle
 
 \noindent This document collects supporting figures, tables and analyses for the main text. All panels are generated directly from the released result files; no values are entered by hand.
+
+% ---- v8: material moved from the main text (scratch/rewrite/apply_si_v8.py) ----
+\section{The matched pair survives other decoders, a ring-shaped arena, a corrupted and a learned signal}
+
+The result survives four checks. It is not a limitation of the linear decoder: a
+$k$-nearest-neighbour decoder and a multi-layer perceptron also sit at chance for \textit{axis} and
+\textit{const}, and separate twins for \textit{full} and \textit{flip}. It does not depend on a square arena: in an annulus with a half-turn-symmetric landmark
+layout, accuracy is $0.935$ under \textit{flip} and $0.492$ under \textit{axis}, with $0.983$ under
+\textit{full} and $0.494$ under \textit{const} ($n = 6$ networks each; \textit{flip} against
+\textit{axis}, $p = 0.0022$; Methods). It survives a noisy signal: networks trained with the reported
+heading turned by a random $\pm 90^\circ$ on $30\%$ of steps still separate the pair ($0.922$ under
+\textit{flip} against $0.556$ under \textit{axis}, complete separation, $p = 0.0022$, $n = 6$ each;
+orbit-held-out decoder, which gives $0.955$ and $0.552$ for the clean networks; Fig.~\ref{si:fig:generality}a).
+And it does not need a hand-built signal. We withheld the heading and gave the network only its
+\emph{angular velocity}, the turn made at each step, so that any heading it uses must be built from its
+own turns. Such a heading has no fixed reference, so no rotation of the whole arena changes it, and the
+theorem predicts a fold. In the $C_1$ arena, where distinct landmarks fix absolute position,
+twins are decoded at $0.971$ ($n=10$; orbit-held-out decoder). In the $C_2$ arena
+accuracy falls to chance ($0.504$, path-held-out decoder, $n=10$), position in the arena is not
+recoverable ($R^2 = -0.08$), and position \emph{within} a fundamental domain is ($R^2 = 0.89$). In the
+$C_4$ arena the result is the same ($0.523$, $n=8$; orbit-held-out decoder; Fig.~\ref{si:fig:generality}b). A head-direction
+system that has lost its landmark anchor would be in this situation, although we did not model one.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig5_generality.pdf}
+\caption{\textbf{The fold survives a corrupted and a learned head-direction signal.} (\textbf{a})
+Disambiguation accuracy in the $C_2$ arena for networks trained with a head-direction signal randomised
+on a given fraction of steps (chance $0.5$, dashed; orbit-held-out decoder). \textit{full} and
+\textit{flip} degrade smoothly, while \textit{axis} and \textit{const} stay at chance. This corruption
+is applied throughout training. It is not the model of a lesion, which silences the signal of a trained
+network (Fig.~main text \mainFigLesion): randomising the signal of a trained network contradicts its view
+instead of falling silent. (\textbf{b}) A head-direction signal that the network builds from its own
+angular velocity, by arena: twins are separated in $C_1$ ($0.97$) and folded in $C_2$
+and $C_4$.}
+\label{si:fig:generality}
+\end{figure}
+
+\section{How much the signal carries shapes single units, not the fold}
+
+If the number of bits does not decide the fold, does it do anything? It does, but in single units. For each
+unit we split the variance that position and heading explain into the part that an \emph{additive} model
+explains and the part that only their \emph{conjunction} explains; the second part is nonlinear mixed
+selectivity \citep{rigotti2013}. The fewer bits a network receives, the more its units mix position with
+heading. In the $C_2$ arena, mixed selectivity is $0.235$ under \textit{full}, $0.292$ under \textit{flip},
+$0.331$ under \textit{axis} and $0.333$ under \textit{const} ($n = 10$ networks each), and the fraction of
+units that carry it rises from $91\%$ to $97\%$.
+
+The two one-bit signals differ here too: \textit{axis} units are more mixed than \textit{flip} units, by
+$0.039$ in the $C_2$ arena (every \textit{axis} network above every \textit{flip} network,
+$p = 1.1\times10^{-5}$). But the same pair differs by $0.026$ in the $C_1$ arena, where nothing can fold
+($p = 1.1\times10^{-5}$), so most of the difference comes with the signal and not with the fold.
+Disambiguation accuracy behaves the opposite way: the two signals differ by $0.001$ in $C_1$ and by $0.451$
+in $C_2$ (Table~main text \mainTabPhase). Mixing follows the signal; the decoder follows the fold. For a recording,
+this means that a more mixed code is not by itself evidence that a map is folded.
+
+\section{Four-way accuracy in the $C_4$ arena and the current-input limit}
+
+\begin{table}[!htbp]
+\centering
+\caption{Four-way disambiguation accuracy in the $C_4$ arena (chance $= 0.250$), path-held-out decoder;
+$n = 8$ networks per signal.}
+\label{si:tab:c4}
+\begin{tabular}{lccc}
+\toprule
+signal & unchanged by & measured & ceiling from the theorem \\
+\midrule
+\textit{full}   & no rotation        & 0.945 & --- \\
+\textit{flip}   & no rotation        & 0.855 & --- \\
+\textit{axis}   & the half-turn      & \textbf{0.472} & 0.500 \\
+\textit{const}  & every rotation     & \textbf{0.248} & 0.250 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+How close do the main networks come? A limit can be computed from the arenas alone, for a decoder that sees
+only the current input. Call two states $(x,h)$ and $(x',h')$ \emph{input-equivalent} if they produce the same
+$7\times7$ view and the same head-direction signal. No decoder of the current input can separate
+input-equivalent states, so its accuracy is at most
+\begin{equation}
+\mathrm{acc}_{\max} \;=\; \tfrac12 + \tfrac12 \, \Pr_{(x,h)}\!\big[\,(x,h) \not\sim (\rho^2x,\, h+2)\,\big],
+\label{si:eq:bound}
+\end{equation}
+one half plus half the fraction of pairs of twins that the current input distinguishes.
+We computed it by enumerating all $324\times4$ position-heading pairs of each arena, with no training. A
+recurrent network also has memory, so in an arena without symmetry it could in principle exceed this limit;
+in the symmetric arenas the theorem makes the limit exact for any network. The trained networks reach the
+current-input limit and do not exceed it beyond the decoder's scatter around chance: the mean absolute difference across the twelve combinations of
+arena and signal is $0.024$, and no combination falls more than $0.083$ below it (Table~\ref{si:tab:bound}).
+In the $C_1$ arena, for example, \textit{axis} reaches $0.964$ and not $1.000$, because $6.6\%$ of states
+there happen to produce the same inputs as the position a half-turn away, which puts the limit at $0.967$.
+Whether memory could carry a network beyond the current-input limit is not tested here.
+
+\begin{table}[!htbp]
+\centering
+\caption{The current-input limit of Eq.~\ref{si:eq:bound}, computed from the arenas with no free parameters, against the
+trained networks (path-held-out decoder; values of Table~main text \mainTabPhase). The mean absolute difference
+across the twelve cells is $0.024$. The predicted values cluster at $1.0$ and at chance, so we report the
+limit as a limit and not as a correlation across cells.}
+\label{si:tab:bound}
+\begin{tabular}{llccc}
+\toprule
+arena & signal & fraction distinguished & limit & measured \\
+\midrule
+$C_1$ & \textit{full} / \textit{flip} & 1.000 & 1.000 & 0.967 / 0.963 \\
+$C_1$ & \textit{axis} / \textit{const}  & 0.934 & 0.967 & 0.964 / 0.960 \\
+$C_2$ & \textit{full} / \textit{flip} & 1.000 & 1.000 & 0.967 / 0.952 \\
+$C_2$ & \textit{axis} / \textit{const}  & 0.000 & 0.500 & 0.501 / 0.502 \\
+$C_4$ & \textit{full} / \textit{flip} & 1.000 & 1.000 & 0.970 / 0.917 \\
+$C_4$ & \textit{axis} / \textit{const}  & 0.000 & 0.500 & 0.505 / 0.506 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prediction horizon and offline replay}
+
+Prediction is what makes the recurrent networks use the head-direction signal. We kept the network, the
+signal and the training data, and changed only the prediction horizon $k$, the number of future views the
+network predicts at each step. At $k=0$ the target is the current view, so the network is an autoencoder
+(Table~\ref{si:tab:horizon}, Fig.~\ref{si:fig:function}a). Its four signals give the same accuracy, about $0.54$,
+which is the floor of this decoder: it reads $0.550$ to $0.584$ on codes that cannot separate twins at all. With one step of prediction, \textit{full} and \textit{flip} separate twins and \textit{axis} and \textit{const} do not, and longer horizons add little. The autoencoder is
+not limited by its inputs: under \textit{full} they distinguish $1228$ of its $1296$ position-heading
+pairs. It simply has no use for the heading, because reconstructing the current view never requires knowing
+which of two twins the agent is at. This control needs no memory, so it does not separate
+prediction from other objectives that do. One such objective, reconstructing the view seen $1$ or $3$ steps
+earlier, formed no map at all (Methods), so it cannot decide that question. \citet{levenstein2024} also
+varied the horizon and found an attractor map only when at least two steps were predicted with speed and
+head-direction inputs; our readout asks something different, whether the network uses the head-direction
+signal to separate twins.
+
+\begin{table}[!htbp]
+\centering
+\caption{Disambiguation accuracy in the $C_2$ arena as a function of the prediction horizon $k$ (chance $=
+0.500$, $n = 6$ per cell), orbit-held-out decoder. On codes that cannot separate twins
+this decoder reads $0.550$ to $0.584$, so values near $0.54$ mean chance.}
+\label{si:tab:horizon}
+\begin{tabular}{lccccc}
+\toprule
+$k$ & \textit{full} & \textit{flip} & \textit{axis} & \textit{const} & \textit{axis} vs \textit{flip} \\
+\midrule
+0 (autoencoder) & 0.536 & 0.541 & 0.539 & 0.539 & $p = 0.59$ \\
+1 & 0.975 & 0.941 & 0.545 & 0.546 & $p = 0.00216$ \\
+3 & 0.968 & 0.947 & 0.548 & 0.545 & $p = 0.00216$ \\
+5 & 0.978 & 0.953 & 0.553 & 0.551 & $p = 0.00216$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_function.pdf}
+\caption{\textbf{Prediction horizon, offline replay and identical rooms.} (\textbf{a}) Disambiguation
+accuracy against prediction horizon $k$ in the $C_2$ arena (chance $0.5$; orbit-held-out decoder, as in
+Table~\ref{si:tab:horizon}); \textit{full} and \textit{flip} separate twins at
+$k \geq 1$, \textit{axis} and \textit{const} stay near chance. (\textbf{b}) Coverage of a self-generated
+offline trajectory as a fraction of one reference waking path of equal length (dashed line). Coverage
+steps up at $k = 1$. Position is decoded in raw arena coordinates, which a folded code does not support,
+so this panel does not compare signals validly ; points are mean $\pm$
+s.e.m., $n = 6$. (\textbf{c}) Place-field repetition across two identical rooms ($n = 8$ networks each):
+under translation the fields repeat and the room is undecodable on held-out paths ($0.497$; Results),
+under rotation the fields do not repeat and the room decodes perfectly; position within a room ($R^2$)
+stays high in both. Dots are individual networks.}
+\label{si:fig:function}
+\end{figure}
+
+One step of prediction also lets these networks generate trajectories offline, driven by their own
+predicted views \citep{levenstein2024}. Such replay covers much of the arena only under \textit{full}, and
+the fold does not reduce it .
+
+\section{Goal transfer: the full table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Goal value carried from one fundamental domain of the arena into each other domain by a ridge
+readout on frozen codes ($1$: carried in full; $0$: kept in its domain). Trajectories and orbits are held
+out of the readout's training (Methods). $n = 10$ networks per signal in $C_2$, $n = 8$ in $C_4$.}
+\label{si:tab:leak}
+\begin{tabular}{llcccc}
+\toprule
+arena & signal & unchanged by & quarter turn & half turn & three-quarter turn \\
+\midrule
+$C_2$ & \textit{full}    & ---          & ---    & 0.001  & ---    \\
+$C_2$ & \textit{flip}    & ---          & ---    & $-0.002$ & ---  \\
+$C_2$ & \textit{axis}    & the half-turn & ---    & \textbf{1.015} & --- \\
+$C_2$ & \textit{const}   & every rotation & ---  & \textbf{1.018} & --- \\
+$C_2$ & learned          & every rotation & ---  & \textbf{1.015} & --- \\
+$C_4$ & \textit{full}    & ---          & $-0.006$ & 0.018 & $-0.002$ \\
+$C_4$ & \textit{flip}    & ---          & 0.209  & $-0.049$ & 0.083 \\
+$C_4$ & \textit{axis}    & the half-turn & $-0.000$ & \textbf{1.007} & $-0.004$ \\
+$C_4$ & \textit{const}   & every rotation & \textbf{0.976} & \textbf{1.011} & \textbf{1.001} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Learning curves: details, and the code during training}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_spectrum.pdf}
+\caption{\textbf{The spectrum of the code predicts learning.} (\textbf{a}) Share of the variance of the
+code across positions that differs between positions a half-turn apart, by head-direction signal and
+arena (one dot per network; bar, mean; estimated from two independent halves of the data, Methods).
+(\textbf{b}, \textbf{c}) Learning curves of a ridge readout in the $C_2$ arena, for a goal that is the
+same in both fundamental domains (b) and for a goal placed in one domain only (c): relative error against
+the number of training positions. Dots, measured (mean of $n = 10$ networks); lines, predicted from the
+eigenvalue spectrum of each code with nothing fitted; dotted line, relative error $0.1$. Folded codes
+(\textit{axis}, \textit{const}) cannot learn the goal in (c). (\textbf{d}) The two-room networks during
+training ($n = 8$ per arrangement): repetition score (solid) and the share of variance that differs
+between the rooms (dashed). In rotated rooms most of that variance first shrinks and then grows, while
+room decoding rises throughout ; translated rooms share a code from the
+start.}
+\label{si:fig:spectrum}
+\end{figure}
+
+Folding the
+\textit{full} code by hand, by averaging its states over each orbit, reduces the positions it needs by a
+factor of $1.70$ (range $1.62$--$1.77$); in the $C_4$ arena, averaging over the four positions of an orbit
+gives $2.18$. For kernels that are invariant under a group, theory gives a gain in sample complexity equal
+to the size of the group \citep{bietti2021}; the gains measured here lie below $2$ and $4$.
+
+The networks do not reach their final code in one step. In the rotated rooms, the variance that differs
+between the rooms first shrinks and then grows during training, while room decoding rises at every
+checkpoint (Fig.~\ref{si:fig:spectrum}d). These are trajectories of network
+training, not of an animal's development.
+
+\section{Single-unit measures across signals and arenas}
+
+The fold does not belong to one class of cells. If the fold were carried by a subpopulation, it should be confined to it. Scored unit by unit with the
+symmetry index, the correlation of a rate map with its own $180^\circ$ rotation, across all $56{,}000$ units of
+the sweep, the fold is nearly universal in the $C_2$ arena under \textit{axis}: $93.1\%$ of units score above $0.8$ (median $0.94$, fifth percentile $0.77$). Under
+\textit{full}, $54.3\%$ of units score \emph{below} $0.2$ (median $0.09$), so the measure is free to
+return the negative answer. The fold does not follow cell type either. The most boundary-tuned quartile
+of units scores $0.947$ and the least $0.923$, a difference of $0.024$ on an effect of size $0.9$, and the
+correlation between boundary tuning and the symmetry index is $r = 0.16$, no larger than its correlations with
+spatial information ($0.25$) or mixed selectivity ($-0.15$). The fold is a property of what the whole code
+can distinguish.
+
+In the measures usually applied to hippocampal recordings, the same population looks like an ordinary
+map that fails to remap where the head-direction signal cannot distinguish positions. The
+population-vector correlation \citep{leutgeb2005} between a position and its twin is
+$0.98$ under \textit{axis} and \textit{const} in the $C_2$ and $C_4$ arenas and about $0.28$ under
+\textit{full}, with \textit{flip} intermediate ($0.58$ in $C_2$, Fig.~S13).
+Fields per unit rise from $1.78$ under \textit{full} in $C_1$ to $3.39$ under \textit{const} in $C_4$
+(Fig.~\ref{si:fig:fold}b), but they also rise in the $C_1$ arena, so field count alone does not show a fold.
+The repeating, multi-field units are the counterpart in the model of the repeated place fields recorded in
+symmetric and multicompartment environments \citep{grieves2016}. Further single-unit statistics (field
+dispersion, place-cell and border-cell fractions, agreement between independently trained networks) are
+descriptive and are given in Fig.~\ref{si:fig:fold} and elsewhere in this Supplement.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_fold.pdf}
+\caption{\textbf{Single-unit measures across signals and arenas.} (\textbf{a}) Symmetry index
+(correlation of a unit's map with its own $180^\circ$ rotation). It reaches about $0.97$ when the signal is
+unchanged by the half-turn \emph{and} the arena is symmetric, but an unchanging signal alone drives it to
+$0.61$ in the $C_1$ arena, where nothing can fold, so it is a descriptive readout and not a test for a
+fold. (\textbf{b}) Mean place fields per unit. It rises with both arena symmetry and the invariance of the
+signal, and also in the $C_1$ arena, so field count alone is confounded. (\textbf{c}) Spatial
+representational similarity falls as heading information is removed and as arena symmetry increases;
+most of the fall is present in the $C_1$ arena, so it shows that the code stays spatial rather than that it
+is folded. (\textbf{d}) Correlation between independently trained networks stays above $0.96$ throughout
+($y$ axis from $0.9$ to $1.0$): the code is reproducible. No null is reported for this measure. Bars are
+mean $\pm$ s.e.m.\ over networks ($n = 6$ per signal for $C_1$ and $C_2$, $n = 4$ for $C_4$; $64$
+networks in all). The unit-level distributions in the text are computed over the full $112$-network
+sweep ($56{,}000$ units).}
+\label{si:fig:fold}
+\end{figure}
+
+\section{The metric of the folded code}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_isometry.pdf}
+\caption{\textbf{The folded code is a map of the folded arena.} One dot per network ($n=10$ per
+condition, $8$ for $C_4$); stress is Kruskal stress-1 at the best scale, lower is a better fit.
+(\textbf{a}) Fit to the arena metric $d_X$ against fit to the folded metric $d_{X/C_2}$, with the line
+of equal fit. \textit{full} and \textit{flip} lie above it, so they are better described as maps of
+$X$; \textit{axis} lies below it, so it is better described as a map of $X/C_2$. Dotted line, the stress
+of a code whose spatial content is destroyed by shuffling. (\textbf{b}) The control for compression: any
+group shortens long distances, so a sham group of the same size (translation by half the arena) is
+compared with the true $C_2$. The folded code prefers the true $C_2$ by $0.343$. (\textbf{c}) The same
+claim without any metric: the cosine between the population state at $x$ and at its twin. Under \textit{axis} in the $C_2$ arena it is $0.990$, so the two positions are one point;
+under \textit{flip}, which carries the same one bit, it is $0.741$.}
+\label{si:fig:isometry}
+\end{figure}
+
+\section{Boundary-vector cells depend on the head-direction signal}
+
+The parallel and radial arrangements are built from the same compartments and are locally identical, so the
+contrast between them discriminates among models (Table~main text \mainTabModels). The closest alternative is the
+boundary-vector-cell account of repetition \citep{grieves2018bvc}. Predictive networks do develop
+boundary-vector cells \citep{uria2020}, and ours are abundant ($41.6\%$ of units in $C_1$ under
+\textit{full}). But a boundary-vector cell is tuned to a wall at an allocentric bearing, and an allocentric
+bearing needs a head-direction signal; such models ``assume the existence of a reliable head-direction
+signal'' \citep{julian2018}. Our networks show the dependence: removing the signal drops the boundary-cell
+fraction from $41.6\%$ to $14.0\%$ in $C_1$ and from $61.2\%$ to $0.8\%$ in $C_4$. A boundary-vector account can
+therefore separate rotated rooms only through the head-direction signal, and then it inherits the question
+this paper answers. The matched pair shows it: \textit{axis} and \textit{flip} support comparable boundary
+populations ($29.2\%$ and $22.1\%$ in $C_2$) and opposite maps (Fig.~\ref{si:fig:bvc}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_bvc.pdf}
+\caption{\textbf{Boundary-vector cells depend on the head-direction signal.} (\textbf{a}) Fraction of
+units better fitted by a single idealised boundary-vector tuning curve (a Gaussian over the
+distance to the wall at a given allocentric bearing) than by any single Gaussian place field; the
+two families have the same free parameters. One dot per network. The network grows boundary cells,
+and they require the head-direction signal: the fraction falls from $41.6\%$ to $14.0\%$ in the $C_1$
+arena and from $61.2\%$ to $0.8\%$ in the $C_4$ arena as the signal is removed. (\textbf{b}) The matched contrast. Boundary-cell fraction against disambiguation accuracy, with the chance floor and
+the ceiling of the non-invariant signals both drawn. \textit{axis} and \textit{flip} carry the same one bit and
+support comparable boundary populations, yet only \textit{axis} folds twins together. Same boundary code,
+opposite maps: a boundary-vector model has no representation of \emph{which} bit the head-direction
+signal carries, and so cannot produce this dissociation.}
+\label{si:fig:bvc}
+\end{figure}
+
+\section{The model against the animal literature}
+
+Tables~\ref{si:tab:bio} and~\ref{si:tab:bio2} score the model against the animal literature. Of the $15$ rows, $5$
+are reproduced (two of them only in direction), $3$ are consistent with the model or partly reproduced, and
+$7$ are departures. Two departures are architectural: head direction is supplied, not learned, and no
+non-negativity constraint is imposed, which is the condition under which hexagonal grids emerge in trained
+path integrators \citep{sorscher2023unified}.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The model against the animal literature. ``Reproduced'' means the model shows the
+phenomenon without being fitted to it; ``absent'' means the phenomenon cannot exist in this
+architecture and we do not claim it; ``tested, not found'' means the architecture could in
+principle show the phenomenon but a direct test did not find it.}
+\label{si:tab:bio}
+\begin{tabular}{p{0.29\textwidth}p{0.22\textwidth}p{0.28\textwidth}p{0.11\textwidth}}
+\toprule
+observation in animals & source & in this model & verdict \\
+\midrule
+Fields repeat across translationally related identical compartments; path integration does not
+separate them
+& \citet{spiers2015} & translation leaves the head-direction signal unchanged, so the rooms are folded
+& reproduced \\[4pt]
+Repetition in parallel compartments, markedly less in radial ones; survives removal of the
+orientation landmark; attributed to self-motion and the shape of the environment & \citet{grieves2016} & rotation changes the head-direction signal, so the rooms are separated
+& reproduced \\[4pt]
+Lesions of the head-direction system leave repetition unchanged across parallel compartments and
+restore it across radial ones
+& \citet{harland2017} & silencing the signal leaves translated rooms repeated ($0.982$ against $0.997$
+intact) and makes rotated rooms repeat ($0.958$ against $-0.137$; Results)
+& reproduced in direction \\[4pt]
+Place fields repeat across the arms of a hairpin maze, and the repetition is
+running-direction dependent
+& \citet{derdikman2009} & the fold makes one unit fire at all $|G|$ positions of an orbit, and
+the direction dependence would enter through the head-direction signal, but we have not built and run a
+hairpin-maze arena to test this directly
+& consistent \\[4pt]
+Anterodorsal and postsubicular lesions in a cylinder polarised by a cue card leave place-field size and in-field rate unchanged, lower coherence and information content, and leave postsubicular-lesioned fields unstable across sessions
+& \citet{calton2003} & their cue card breaks the rotational symmetry, so their arena corresponds to our $C_1$
+arena and the lesion has no symmetry to act on: silencing the signal there leaves the mean rate
+unchanged, lowers coherence, and does \emph{not} multiply fields, unlike the symmetric arenas. But it does not leave field count untouched either: ours \emph{falls} by
+$11.3\%$ ($p = 0.031$, $n = 6$), where theirs is unchanged with a point estimate that rises
+($1.29 \to 1.53$, n.s.)
+& partly; the sign of the change in field count differs \\[4pt]
+The same lesion \emph{raises} in-field directional information ($0.25 \to 0.48$ bits per spike)
+& \citet{calton2003} & \textbf{not reproduced.} Ours falls to near zero. In our network the
+head-direction signal is an additive input coordinate, so a unit's directional tuning is inherited from
+it and must vanish
+with it. Calton et al.\ propose the opposite role, that head direction \emph{cancels} the
+directionality of egocentric views and binds them into an allocentric code, so that removing it
+causes ``directional fragmentation''. Ours is a model of what the signal makes representable, not
+of how it binds views, and this readout is outside what it can speak to
+& mismatch \\[4pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The model against the animal literature, continued from Table~\ref{si:tab:bio}.}
+\label{si:tab:bio2}
+\begin{tabular}{p{0.29\textwidth}p{0.22\textwidth}p{0.28\textwidth}p{0.11\textwidth}}
+\toprule
+observation in animals & source & in this model & verdict \\
+\midrule
+Two visually identical boxes, walked between, are not distinguished when related by a translation
+and remap completely when related by a $180^\circ$ rotation
+& \citet{fuhs2005} & the head-direction signal is unchanged by the translation and changed by the
+rotation; the two-room networks repeat under translation and separate under rotation
+& reproduced \\[4pt]
+Head direction plus recurrence plus prediction are needed for offline replay
+& \citet{levenstein2024} & offline coverage steps up with one step of prediction; within a
+domain an offline trajectory covers $0.84$ of a waking path under \textit{full} and $0.19$--$0.30$ under
+the weaker signals ($n = 10$ each), and under the autoencoder no signal exceeds $0.38\times$ the
+reference path; the role of the head-direction signal is not resolved  & partly \\[4pt]
+A predictive objective is sometimes read as implying prospective (anticipatory) place coding
+& --- & rebuilding each rate map on the position up to five steps ahead does not sharpen it at
+any prediction horizon; the network's predictive character shows up in offline replay, not in a
+spatial lead of its fields
+& tested, not found \\[4pt]
+Rate remapping: a slight rate-based discrimination between otherwise repeated fields
+& \citet{spiers2015} & translated rooms are folded away from the room entrance
+(repetition $+0.997$; room decoded on held-out paths at $0.497$ against a chance of $0.5$, and at $0.645$
+in the first three steps after entry); a weak cue adds a room signal only while the cue is
+present, and no rate code that our readouts detect (Discussion)
+& not reproduced \\[4pt]
+Head-direction lesions impair learning across radial compartments
+& \citet{smith2019} & silencing the signal leaves translated rooms as they were and drops rotated
+rooms to chance (AUC $1.000 \to 0.521$)
+& reproduced in direction \\[4pt]
+Place cells code the last entryway for at least $5$\,s
+& \citet{keinath2020} & the room is decoded mainly in the first three steps after entry ($0.645$); slow units extend
+it 
+& mismatch \\[4pt]
+Disoriented mice in a symmetric chamber adopt one of the orientations of their map that the symmetry
+relates
+& \citet{keinath2017} & the networks fold the orientations together; in closed-loop navigation they go to the
+nearest twin at each choice, and a head-direction ring reset by learned landmark
+associations did not commit to one orientation 
+& mismatch \\[4pt]
+Grid cells on a toroidal population manifold, invariant across environments and sleep
+& \citet{gardner2022toroidal} & no grid cells (full head-direction signal, maximum gridness $0.08$); the torus cannot exist here
+& absent \\[4pt]
+Head-direction cells lie on a ring manifold that matures before place and grid coding
+& \citet{taube1990, langston2010} & head direction is supplied as a four-point input, not learned
+& absent \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rate-remapping row is where the model and the animals part on the fold itself. \citet{spiers2015}
+reported repetition together with a slight rate-based discrimination between identical compartments: $13$ of
+$68$ cells kept the same rank order of firing across the four compartments in two baseline sessions, against
+$3$ expected by chance, effects the authors call ``mild in degree compared with previous studies.'' Our
+networks keep no trace of the room away from the entrance ($0.497$ on held-out paths). A weak cue that
+distinguishes the rooms does not change this: networks trained with no cue and tested with it decode the room
+as well as networks trained on it ($0.537$ against $0.538$), networks trained on it and tested without it are at
+chance ($0.504$), and field repetition stays at $0.997$. The networks show the cue, not a learned rate code
+.
+% ---- end of moved material ----
 
 \section{Place-field rate maps, all extracted units}
 
@@ -97,7 +542,7 @@ signals and arenas. The number of fields per unit departs from a Poisson distrib
 under-dispersed (Fano factor $0.65$, $n = 10$), unlike the closer-to-Poisson statistics reported for large
 environments \citep{rich2014}, and its dispersion rises with the fold, to $2.07$ under \textit{const} in
 the $C_4$ arena ($n = 8$). Independently trained networks agree above $0.96$ in every condition (main text,
-Fig.~\mainFigFold d). These statistics are descriptive; no null is claimed for them.
+Fig.~\ref{si:fig:fold} d). These statistics are descriptive; no null is claimed for them.
 
 \clearpage
 \section{Population manifolds of the topology arenas}
@@ -127,39 +572,39 @@ readout.
 \caption{Diffusion-map embeddings. \textbf{Top:} topology arenas, coloured by arena angle. The
 open arena shows no angular loop in the leading diffusion coordinates (loop score $0.09$), whereas
 the annulus, theta and figure-8 arenas do ($0.61$--$0.83$); the manifolds nonetheless remain
-moderately high-dimensional (intrinsic dimension $5$--$7$). \textbf{Bottom:} the $C_2$ arena, coloured by which of the two corresponding positions the agent occupies. The diffusion distance between a position and its corresponding position, in units of the distance to a spatial neighbour, is $3.79$ under \textit{full} and $2.72$
-under \textit{half} but collapses to $0.22$ under \textit{axis}: the fold is a property of the diffusion geometry, not of any linear projection.}
+moderately high-dimensional (intrinsic dimension $5$--$7$). \textbf{Bottom:} the $C_2$ arena, coloured by which of the two twins the agent occupies. The diffusion distance between a position and its twin, in units of the distance to a spatial neighbour, is $3.79$ under \textit{full} and $2.72$
+under \textit{flip} but collapses to $0.22$ under \textit{axis}: the fold is a property of the diffusion geometry, not of any linear projection.}
 \end{figure}
 
 \clearpage
 \section{The wake manifold has the geometry of $X/G$, not $X$}
 
-The previous section's diffusion-distance collapse (position vs.\ corresponding position, $0.22$ under
+The previous section's diffusion-distance collapse (position vs.\ twin, $0.22$ under
 \textit{axis} against $2.72$--$3.79$ for the signals that are not invariant) shows that the fold appears in a nonlinear, density-robust metric and is not an artefact of a linear projection. It does not by
 itself say what shape the manifold has taken. We ask that question directly: is the population code, once folded, a map of the physical arena $X$, or of the quotient $X/G$?
 
-If it is $X/G$, a position and its corresponding position under \textit{axis} should not merely be
+If it is $X/G$, a position and its twin under \textit{axis} should not merely be
 \emph{closer} than average in neural space, they should be nearly the same point, to within the
-noise the network's own stochasticity sets, while \textit{full} networks, whose inputs distinguish the two, keep them as far apart as any unrelated pair. We tested this on the $C_2$ arena, across five independently trained networks per signal: the ratio of neural distance between a position and its corresponding position to the neural distance between a random pair of positions.
+noise the network's own stochasticity sets, while \textit{full} networks, whose inputs distinguish the two, keep them as far apart as any unrelated pair. We tested this on the $C_2$ arena, across five independently trained networks per signal: the ratio of neural distance between a position and its twin to the neural distance between a random pair of positions.
 
 \begin{figure}[h!]
 \centering
 \includegraphics[width=0.9\textwidth]{figures/figS_fundamental_domain.pdf}
 \caption{Isomap embedding (geodesic, 2 nearest-neighbour graph, 2 components) of the
-position-conditioned population code in the $C_2$ arena, coloured by original row. Lines connect a sample of cells to their corresponding cells. Under \textit{full} (left) the embedding recovers the
-arena's own layout and lines joining corresponding positions span the full manifold. Under \textit{axis} (right) lines joining corresponding positions collapse to near zero length: the two halves of the arena have been written
-onto (approximately) the same manifold, the fundamental domain with corresponding positions identified, as the Theorem predicts, and not the full square.}
+position-conditioned population code in the $C_2$ arena, coloured by original row. Lines connect a sample of cells to their twins. Under \textit{full} (left) the embedding recovers the
+arena's own layout and lines joining twins span the full manifold. Under \textit{axis} (right) lines joining twins collapse to near zero length: the two halves of the arena have been written
+onto (approximately) the same manifold, the fundamental domain with twins identified, as the Theorem predicts, and not the full square.}
 \label{figS:funddomain}
 \end{figure}
 
 Table~\ref{tabS:funddomain} gives the ratio for each of the five seeds per signal. Under
-\textit{axis} a position sits, on average, $0.17$--$0.18$ of a random pair's distance from its own corresponding position; under \textit{full} the same ratio is $0.85$--$0.89$, statistically
+\textit{axis} a position sits, on average, $0.17$--$0.18$ of a random pair's distance from its own twin; under \textit{full} the same ratio is $0.85$--$0.89$, statistically
 indistinguishable from a pair with no relationship at all. The separation is complete across all
 five seeds of each signal (one-sided Mann--Whitney $U=0$, $p=0.004$, the exact floor at $n=5$ vs.\ $5$). This is the geometric reading of the Theorem: the network does not merely fail to discriminate $180^\circ$-related positions, as the disambiguation accuracy of the main text already shows; it places them at (approximately) the same point, so that the wake code under a fully $G$-invariant head-direction signal is a map of the quotient $X/G$, not a map of the arena with two indistinguishable regions on it.
 
 \begin{table}[h!]
 \centering
-\caption{Ratio of neural distance between a position and its corresponding position to the neural
+\caption{Ratio of neural distance between a position and its twin to the neural
 distance between a random pair of positions, $C_2$ arena, five independently trained networks per signal.}
 \label{tabS:funddomain}
 \begin{tabular}{lccccc}
@@ -173,7 +618,7 @@ signal & seed 0 & seed 1 & seed 2 & seed 3 & seed 4 \\
 \end{table}
 
 \paragraph{Methods.} For each of five seeds per signal, hidden states were collected from the network's own trajectories (20{,}000 states, as for the disambiguation decoder) and averaged per arena cell to give a
-position-conditioned population code (324 cells). The corresponding cell of each cell under the half-turn is
+position-conditioned population code (324 cells). The twin of each cell under the half-turn is
 $(19-\text{col}, 19-\text{row})$; the random-pair baseline pairs each cell with an independently
 shuffled cell, seeded per network. The Isomap embedding (Fig.~\ref{figS:funddomain}) uses one representative network per signal, 8 nearest neighbours, 2 components; the ratio statistics
 (Table~\ref{tabS:funddomain}) use the raw 500-dimensional hidden state, not the 2-D embedding, so
@@ -208,7 +653,7 @@ converges without instability. Dots are individual networks.}
 \clearpage
 \section{CA1 reanalysis: exploratory and non-diagnostic}
 
-The main text (Fig.~\mainFigBrain b) reports a predictive network's own prediction for a city-block maze: same-orientation alleys are translation-related (the head-direction signal reads the same) and orthogonal
+The main text (main text Fig.~\mainFigRecordings b) reports a predictive network's own prediction for a city-block maze: same-orientation alleys are translation-related (the head-direction signal reads the same) and orthogonal
 alleys are rotation-related, so a repeating cell's fields should share a directional preference
 across same-orientation alleys and not across orthogonal ones. Here we ask whether that signature,
 confirmed in the model, is visible in real neurons.
@@ -248,7 +693,7 @@ disambiguation accuracy for every network and signal in the main sweep. The two 
 \begin{figure}[h!]
 \centering
 \includegraphics[width=0.72\textwidth]{figures/figS_coset_phase.pdf}
-\caption{Within-domain position ($R^2_{\text{domain}}$) versus disambiguation accuracy, every network and signal, arenas $C_1$/$C_2$/$C_4$. High domain $R^2$ co-occurs with high accuracy for the signals that are not invariant (\textit{full}, \textit{half}) and with chance-level accuracy for the invariant ones (\textit{axis}, \textit{const}) in a symmetric arena: position within a domain is kept while the domain is lost. The point near $R^2_{\text{domain}} = -0.6$ is \textit{const} in the $C_4$ arena, folded by the full $C_4$ group in a way a $C_2$-based readout cannot see (main text).}
+\caption{Within-domain position ($R^2_{\text{domain}}$) versus disambiguation accuracy, every network and signal, arenas $C_1$/$C_2$/$C_4$. High domain $R^2$ co-occurs with high accuracy for the signals that are not invariant (\textit{full}, \textit{flip}) and with chance-level accuracy for the invariant ones (\textit{axis}, \textit{const}) in a symmetric arena: position within a domain is kept while the domain is lost. The point near $R^2_{\text{domain}} = -0.6$ is \textit{const} in the $C_4$ arena, folded by the full $C_4$ group in a way a $C_2$-based readout cannot see (main text).}
 \label{figS:cosetphase}
 \end{figure}
 
@@ -259,7 +704,7 @@ asks the same question with no decoder at all: does the shape of the population 
 look like one room or two? We took the horizon-sweep networks (main text) at $k=3$ and built an
 Isomap embedding of the wake population state (cosine metric, 150 nearest neighbours, following \citet{levenstein2024}), coloured by which physical room produced each state, a label the embedding never sees. For each of the 36 matched positions in the two rooms we measured the
 distance, in the embedding, between room A's and room B's centroid for that position, normalised
-by the embedding's overall spread. Under translation, where the Theorem predicts a fold, this matched-cell distance is $0.13 \pm 0.01$ (mean $\pm$ s.d., $n=8$ seeds): a position in room B embeds almost exactly where its corresponding position in room A does. Under rotation, where the head-direction signal reads differently at corresponding places and the Theorem does not predict a fold, the same distance is $1.31 \pm 0.16$, an order
+by the embedding's overall spread. Under translation, where the Theorem predicts a fold, this matched-cell distance is $0.13 \pm 0.01$ (mean $\pm$ s.d., $n=8$ seeds): a position in room B embeds almost exactly where its twin in room A does. Under rotation, where the head-direction signal reads differently at twins and the Theorem does not predict a fold, the same distance is $1.31 \pm 0.16$, an order
 of magnitude larger (exact two-sided Mann--Whitney $U$, $n=8$ vs.\ $8$, $p=1.55\times10^{-4}$,
 the floor for this $n$). The result is unchanged embedding into three dimensions instead of two
 ($0.17 \pm 0.02$ vs.\ $1.72 \pm 0.22$, same $p$), so the two-dimensional panel below is not
@@ -285,9 +730,9 @@ visibly more separated regions of the embedding.}
 \clearpage
 \section{Nonlinear decoders also read chance under the invariant signals}
 
-The main text reports disambiguation accuracy from a linear (logistic) decoder, so a natural worry is that the folded codes carry information about the corresponding position that a linear readout cannot reach. They do not. On the same
+The main text reports disambiguation accuracy from a linear (logistic) decoder, so a natural worry is that the folded codes carry information about the twin that a linear readout cannot reach. They do not. On the same
 $C_2$ population states, a $k$-nearest-neighbour decoder and a multi-layer perceptron also sit at chance
-for the invariant signals (\textit{axis}: $0.537$ and $0.535$; \textit{const}: $0.531$ and $0.531$; $n=6$), and both separate corresponding positions under \textit{full} and \textit{half} (every network $\ge 0.90$). The information is absent from the folded code, not merely hidden from a linear readout.
+for the invariant signals (\textit{axis}: $0.537$ and $0.535$; \textit{const}: $0.531$ and $0.531$; $n=6$), and both separate twins under \textit{full} and \textit{flip} (every network $\ge 0.90$). The information is absent from the folded code, not merely hidden from a linear readout.
 
 \section{Three single-cell readouts fail in the same way}
 
@@ -300,7 +745,7 @@ $\mathrm{RA}$ cannot separate the $C_2$ arena from the $C_1$ one ($p=0.056$), wh
 $P_1 + P_3$ separates them completely ($p=0.0079$, the exact floor at $n=5$ vs.\ $5$).
 
 \emph{Odd power} is itself confounded. Under \textit{axis} it falls in the $C_1$ arena too, where there
-is no symmetry: the drop $\mathrm{odd}(\textit{half}) - \mathrm{odd}(\textit{axis})$ is $0.095$ in
+is no symmetry: the drop $\mathrm{odd}(\textit{flip}) - \mathrm{odd}(\textit{axis})$ is $0.095$ in
 $C_1$, $0.111$ in $C_2$ and $0.112$ in $C_4$, so $85\%$ of the $C_4$-sized effect is present where nothing can fold, and it separates completely in $C_1$ ($U=0$, $p=1.1\times10^{-5}$), a confident report of a fold that does not exist. It conflates collapse onto the quotient with the signal merely reshaping the rate-map spectrum.
 
 \emph{Spatial representational similarity} (the correlation between neural and Euclidean distance) falls
@@ -312,14 +757,14 @@ already $93\%$ bidirectional there. All three are facts about the head-direction
 \clearpage
 \section{The quotient in the population code}
 
-Cast in the metrics used to score remapping and directional structure in the hippocampus, the fold appears as a failure to remap between corresponding locations where the head-direction signal is invariant, and as a suppression of the odd characters that the invariance forbids
+Cast in the metrics used to score remapping and directional structure in the hippocampus, the fold appears as a failure to remap between twins where the head-direction signal is invariant, and as a suppression of the odd characters that the invariance forbids
 (Fig.~\ref{figS:population}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_population.pdf}
 \caption{\textbf{The quotient in the population code.} (\textbf{a}) Remapping, read as the
-population-vector correlation between a position and its corresponding position \citep{leutgeb2005} (one dot per network; bar, mean). Under the invariant signals (\textit{axis}, \textit{const}) the correlation reaches $\approx0.98$ in the $C_2$ and $C_4$ arenas, so corresponding positions are written as one place, while \textit{full} separates them ($\approx0.28$) and the matched \textit{half} is
+population-vector correlation between a position and its twin \citep{leutgeb2005} (one dot per network; bar, mean). Under the invariant signals (\textit{axis}, \textit{const}) the correlation reaches $\approx0.98$ in the $C_2$ and $C_4$ arenas, so twins are written as one place, while \textit{full} separates them ($\approx0.28$) and the matched \textit{flip} is
 intermediate ($0.58$ in $C_2$). (\textbf{b}) Isotypic power spectrum ($C_2$ arena): the invariant signals concentrate power in the even characters ($P_0$, $P_2$) and suppress the odd ones ($P_1$, $P_3$), as the invariance of the signal dictates.
 (\textbf{c}) $C_2$-odd power $P_1{+}P_3$ by signal and arena: lower for the invariant signals and falling into the symmetric arenas, a descriptive correlate of the fold. Arenas
 $C_1$/$C_2$/$C_4$.}
@@ -331,7 +776,7 @@ $C_1$/$C_2$/$C_4$.}
 \section{Place-field size and the prediction horizon}
 \label{si:fieldsize}
 
-The step between $k=0$ and $k\ge1$ in disambiguation accuracy (main text, Table~\mainTabHorizon) also
+The step between $k=0$ and $k\ge1$ in disambiguation accuracy (Table~\ref{si:tab:horizon}) also
 appears in place-field size, and it bears on a common reading of the predictive horizon. If $k$ behaved
 like a successor-representation discount, place fields should widen smoothly with it, giving the kind of
 gradient in the scale of representation reported along the hippocampal dorsoventral axis
@@ -349,7 +794,7 @@ trajectories without moving through the arena \citep{levenstein2024}. In the mai
 sequenceness of the rollout (the rank correlation between principal-axis position and time, against
 time-shift and cell-shuffle nulls) reaches $0.53$ under \textit{full} (waking $0.56$; its own
 cell-shuffle floor $0.25$). The second readout is coverage: the number of distinct cells that an offline
-trajectory visits, relative to a waking path of equal length (main text, Fig.~\mainFigFunction b).
+trajectory visits, relative to a waking path of equal length (Fig.~\ref{si:fig:function} b).
 
 Coverage measures extent and not structure. A shuffled rollout covers $1.57\times$ the reference waking
 path, more than any of our networks (the highest mean over networks is $1.30\times$), because a
@@ -363,15 +808,15 @@ with a ridge readout of the raw arena coordinate. When $x$ and $\rho^2x$ share a
 estimate of position is their midpoint, the arena centre. On held-out waking paths the raw-coordinate
 readout has $R^2 = -0.12$ under \textit{axis} and \textit{const}, against $0.99$ under \textit{full}
 ($n = 10$ per signal), so raw coverage of a folded code is not
-a measure of where the network goes. Raw coordinates also count a cell and its corresponding position separately. In
+a measure of where the network goes. Raw coordinates also count a cell and its twin separately. In
 raw coordinates, coverage at $k=1$ runs $1.30$, $0.80$, $0.45$ and $0.31$ times the reference under
-\textit{full}, \textit{half}, \textit{axis} and \textit{const}. Decoded in the fundamental domain,
+\textit{full}, \textit{flip}, \textit{axis} and \textit{const}. Decoded in the fundamental domain,
 which a folded code supports, it runs $0.69$, $0.45$, $0.49$ and $0.37$. The change of coordinates
-lowers \textit{full} and \textit{half}, whose rollouts visit cells in both domains, and changes
+lowers \textit{full} and \textit{flip}, whose rollouts visit cells in both domains, and changes
 \textit{axis} and \textit{const} little.
 
 \paragraph{Replay needs prediction.} Coverage steps up between $k=0$ and $k=1$ under \textit{full} and
-\textit{half} (Mann--Whitney $p = 0.0022$ in both coordinates, $n = 6$ per cell) and under
+\textit{flip} (Mann--Whitney $p = 0.0022$ in both coordinates, $n = 6$ per cell) and under
 \textit{axis} ($p = 0.0087$ in domain coordinates). Under \textit{const} the step is absent in raw
 coordinates ($0.30$ to $0.31$, $p = 0.82$) and small in domain coordinates ($0.32$ to $0.37$,
 $p = 0.026$). Under the autoencoder no signal exceeds $0.38\times$. Coverage is not flat beyond $k=1$:
@@ -379,28 +824,28 @@ under \textit{full} it rises from $0.69$ to $0.92$ between $k=1$ and $k=3$ in do
 ($p = 0.0022$) and falls in raw coordinates ($1.30$, $1.11$, $1.04$ at $k = 1$, $3$, $5$).
 
 \paragraph{The fold does not reduce the extent of replay.} The matched pair differs only in the fold. In
-the domain-coordinate ridge readout the pair does not separate consistently: \textit{half} against
-\textit{axis} gives $p = 0.31$ at $k=1$ and $p = 0.59$ at $k=3$, and at $k=5$ \textit{half} is higher
+the domain-coordinate ridge readout the pair does not separate consistently: \textit{flip} against
+\textit{axis} gives $p = 0.31$ at $k=1$ and $p = 0.59$ at $k=3$, and at $k=5$ \textit{flip} is higher
 ($0.47$ against $0.42$, $p = 0.041$, not corrected for the three horizons; $n = 6$ per cell). On the
 replicate networks ($k = 5$, $n = 10$ per signal) the same readout, scored against decoded held-out
 waking paths, gives $1.07$, $0.52$, $0.54$ and $0.32$ for the four signals and no difference within the
 pair ($p = 0.58$), so the difference at $k=5$ does not
 replicate. A second decoder, a classifier over the cells of one domain that was checked on synthetic
 codes and is scored on held-out paths (Methods), gives $0.836$ under \textit{full}, $0.248$ under
-\textit{half}, $0.300$ under \textit{axis} and $0.189$ under \textit{const} ($n = 10$ each). Here the folded \textit{axis} code covers more than the
-\textit{half} code ($p = 7.6\times10^{-5}$). The two decoders disagree on the size of the ratios by a
+\textit{flip}, $0.300$ under \textit{axis} and $0.189$ under \textit{const} ($n = 10$ each). Here the folded \textit{axis} code covers more than the
+\textit{flip} code ($p = 7.6\times10^{-5}$). The two decoders disagree on the size of the ratios by a
 factor of $1.3$ to $2.1$. They agree on two points: \textit{full} covers far more than every weaker
-signal ($p = 1.1\times10^{-5}$ against \textit{half} in both), and the folded code covers no less
-than the code that separates corresponding positions.
+signal ($p = 1.1\times10^{-5}$ against \textit{flip} in both), and the folded code covers no less
+than the code that separates twins.
 
 \paragraph{What these data do not show.} They do not establish that the extent of replay follows the
 amount of heading information. Four signals at three levels of information cannot carry a graded
 relation, and under the classifier the two one-bit signals differ. Before scoring any network we
 declared that a rollout covering less than $0.25$ of the waking coverage would count as a rollout that
-does not move. All $10$ \textit{const} networks and $6$ of $10$ \textit{half} networks fall below that
+does not move. All $10$ \textit{const} networks and $6$ of $10$ \textit{flip} networks fall below that
 level, and no \textit{axis} or \textit{full} network does. The data are therefore better described as
 extensive replay under \textit{full}, limited movement under \textit{axis}, and little or none under
-\textit{half} and \textit{const}.
+\textit{flip} and \textit{const}.
 
 \paragraph{Domain confidence.} A binary classifier reads which domain a replayed state belongs to, and
 domain confidence is its mean $|p - 0.5|$ (maximum $0.5$). For a folded code this measure cannot
@@ -409,10 +854,10 @@ under \textit{axis} and $0.095$ under \textit{const}; on held-out waking paths, 
 one domain by definition, it reads $0.106$ and $0.103$. The declared prediction that folded networks
 would read at most $0.10$ offline failed in $10$ of $10$ \textit{axis} networks and $5$ of $10$
 \textit{const} networks, and under \textit{axis} the offline value exceeds the waking one in every
-network ($+0.025$, Wilcoxon $p = 0.002$). For networks that separate corresponding positions the measure can fail, and
+network ($+0.025$, Wilcoxon $p = 0.002$). For networks that separate twins the measure can fail, and
 it does not: rollouts keep the domain ($0.491$ offline against $0.495$ awake under \textit{full};
-$0.472$ against $0.487$ under \textit{half}). A second declared prediction failed for
-\textit{half}. Its rollouts change domain on $0.066$ of steps against $0.028$ for its decoded waking
+$0.472$ against $0.487$ under \textit{flip}). A second declared prediction failed for
+\textit{flip}. Its rollouts change domain on $0.066$ of steps against $0.028$ for its decoded waking
 paths, and $9$ of $10$ networks exceed the declared limit of $0.05$; \textit{full} rollouts change
 domain on $0.025$ of steps against $0.019$ awake.
 
@@ -443,29 +888,29 @@ folded SR exceeds CKA with the full SR at every discount in every network ($10/1
 the sham-folded SR in every network ($10/10$ each); under \textit{const} in the $C_4$ arena the four-fold SR wins
 in $8/8$. Under \textit{full} the full SR wins in every network ($10/10$ in $C_2$, $8/8$ in $C_4$).
 
-Two declared predictions failed. Networks given \textit{half} were predicted to match the full SR; instead
+Two declared predictions failed. Networks given \textit{flip} were predicted to match the full SR; instead
 their similarity structure is as close to the folded SR as to the full one (mean CKA $0.477$ against $0.475$ in
 $C_2$; the folded SR wins at every discount in $7/10$, and the four-fold SR wins in $8/8$ in $C_4$), although these
-networks separate corresponding positions (disambiguation accuracy $0.952$). And the SR was predicted to match
+networks separate twins (disambiguation accuracy $0.952$). And the SR was predicted to match
 better than a plain smooth kernel; instead the best Gaussian kernel matches better than the best SR in every one
 of the $72$ networks. Two conclusions follow. In these networks the SR adds nothing beyond a smooth spatial
 kernel. And global similarity measures such as CKA cannot tell whether a map is folded: a code that separates
-corresponding positions can still have a similarity structure close to a folded one. The decoder can tell; the
+twins can still have a similarity structure close to a folded one. The decoder can tell; the
 similarity structure cannot.
 
 \clearpage
-\section{Other architectures: the fold is general, separating corresponding positions is not}
+\section{Other architectures: the fold is general, separating twins is not}
 \label{si:arch}
 
 The fold under \textit{axis} or \textit{const} follows from the inputs: a trajectory and the same trajectory turned by a half-turn present identical inputs, so any deterministic network driven from the same starting state passes
-through identical states. Whether a network separates corresponding positions when its inputs allow it is a different
+through identical states. Whether a network separates twins when its inputs allow it is a different
 question. We trained three other predictors in the $C_2$ arena with the four head-direction signals of
 the main text: a GRU and an LSTM with $500$ units, and a causal transformer ($4$ layers, $4$ heads,
 width $256$) that sees a strict window of the last $64$ steps. All three predict the next view from the
 current view, the current movement signals and the next heading and speed, which is next-step prediction rather than the five-step rollout
 of the main networks, and start from a zero state. Five networks were trained per architecture and
 signal for $30{,}000$ steps, keeping the weights of lowest validation loss; two untrained networks per
-cell give the starting point. The predictions were written before training: under \textit{axis} and \textit{const} every network folds corresponding positions together; under \textit{full} and \textit{half} every network separates them (disambiguation accuracy above $0.9$ and goal value carried to the position a half-turn away below $0.1$). Disambiguation accuracy uses the decoder of the main text, with trajectories and orbits held out
+cell give the starting point. The predictions were written before training: under \textit{axis} and \textit{const} every network folds twins together; under \textit{full} and \textit{flip} every network separates them (disambiguation accuracy above $0.9$ and goal value carried to the position a half-turn away below $0.1$). Disambiguation accuracy uses the decoder of the main text, with trajectories and orbits held out
 (Table~\ref{tabS:arch}).
 
 \begin{table}[h!]
@@ -478,36 +923,36 @@ cell give the starting point. The predictions were written before training: unde
 predictor & signal & accuracy, trained & carried, trained & accuracy, untrained \\
 \midrule
 GRU         & \textit{full}   & 0.957 [0.952, 0.964] & 0.030 & 0.672 \\
-GRU         & \textit{half} & 0.869 [0.847, 0.925] & 0.115 & 0.630 \\
+GRU         & \textit{flip} & 0.869 [0.847, 0.925] & 0.115 & 0.630 \\
 GRU         & \textit{axis}   & 0.503 [0.496, 0.519] & 1.034 & 0.495 \\
 GRU         & \textit{const}  & 0.498 [0.481, 0.508] & 1.034 & 0.494 \\
 GRU, five-step & \textit{full}   & 0.973 [0.969, 0.977] & 0.008 & --- \\
-GRU, five-step & \textit{half} & 0.908 [0.883, 0.928] & 0.081 & --- \\
+GRU, five-step & \textit{flip} & 0.908 [0.883, 0.928] & 0.081 & --- \\
 GRU, five-step & \textit{axis}   & 0.496 [0.480, 0.513] & 1.016 & --- \\
 GRU, five-step & \textit{const}  & 0.500 [0.483, 0.511] & 1.024 & --- \\
 LSTM        & \textit{full}   & 0.966 [0.960, 0.972] & 0.013 & 0.698 \\
-LSTM        & \textit{half} & 0.905 [0.871, 0.945] & 0.084 & 0.646 \\
+LSTM        & \textit{flip} & 0.905 [0.871, 0.945] & 0.084 & 0.646 \\
 LSTM        & \textit{axis}   & 0.499 [0.495, 0.504] & 1.006 & 0.498 \\
 LSTM        & \textit{const}  & 0.500 [0.499, 0.501] & 1.030 & 0.495 \\
 transformer & \textit{full}   & 0.492 [0.490, 0.493] & 1.004 & 0.774 \\
-transformer & \textit{half} & 0.514 [0.507, 0.522] & 0.954 & 0.679 \\
+transformer & \textit{flip} & 0.514 [0.507, 0.522] & 0.954 & 0.679 \\
 transformer & \textit{axis}   & 0.489 [0.484, 0.492] & 1.013 & 0.484 \\
 transformer & \textit{const}  & 0.487 [0.477, 0.496] & 1.020 & 0.490 \\
-pRNN        & \textit{full} / \textit{half} / \textit{axis} / \textit{const} & 0.967 / 0.952 / 0.501 / 0.502 & 0.001 / $-0.002$ / 1.015 / 1.018 & --- \\
+pRNN        & \textit{full} / \textit{flip} / \textit{axis} / \textit{const} & 0.967 / 0.952 / 0.501 / 0.502 & 0.001 / $-0.002$ / 1.015 / 1.018 & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The fold held everywhere. Among the next-step predictors, rotated trajectories gave identical states in all $42$ networks under \textit{axis} and \textit{const}, trained and untrained, and every trained network sat at chance. Separating
-corresponding positions did not hold everywhere: the prediction failed in $17$ of $30$ networks. The GRU and the LSTM
-separate corresponding positions under \textit{full} ($0.957$ and $0.966$) and, less strongly than the main networks ($0.952$), under \textit{half} ($0.869$ and $0.905$); $4$ of $5$ GRU and $3$ of $5$ LSTM networks fell below the declared bar under \textit{half}. The matched pair still separates completely in both (every \textit{half} network above every \textit{axis} network; Mann--Whitney $p = 0.0079$, $n = 5$ each). The transformer separates nothing, even under \textit{full} ($0.492$), and carries the value of a goal to the position a half-turn away under every signal ($0.954$--$1.020$). Untrained, it reads $0.774$ under \textit{full}, so training removes the information that separates corresponding positions. It predicts the held-out views better than the
+twins did not hold everywhere: the prediction failed in $17$ of $30$ networks. The GRU and the LSTM
+separate twins under \textit{full} ($0.957$ and $0.966$) and, less strongly than the main networks ($0.952$), under \textit{flip} ($0.869$ and $0.905$); $4$ of $5$ GRU and $3$ of $5$ LSTM networks fell below the declared bar under \textit{flip}. The matched pair still separates completely in both (every \textit{flip} network above every \textit{axis} network; Mann--Whitney $p = 0.0079$, $n = 5$ each). The transformer separates nothing, even under \textit{full} ($0.492$), and carries the value of a goal to the position a half-turn away under every signal ($0.954$--$1.020$). Untrained, it reads $0.774$ under \textit{full}, so training removes the information that separates twins. It predicts the held-out views better than the
 recurrent networks do (validation loss $2\times10^{-6}$ under \textit{full}, against $3.2\times10^{-4}$
-for the GRU and $2.1\times10^{-4}$ for the LSTM), so the objective can be met without separating corresponding positions. Next-step prediction can be solved from features
+for the GRU and $2.1\times10^{-4}$ for the LSTM), so the objective can be met without separating twins. Next-step prediction can be solved from features
 the half-turn leaves unchanged, such as the turn the agent makes, together with views retrieved from the
 context window; we infer that the transformer takes this route, but we did not test it. In an
 exploratory analysis made after the data, its residual stream read $0.492$--$0.516$ after every block under \textit{full} ($n = 5$).
 
-The objective of these three predictors differs from that of the main networks, so we also trained the GRU with the five-step rollout of the main networks ($5$ networks per signal, from the initial weights of the next-step GRU networks; Table~\ref{tabS:arch}). The prediction, written before training, was that if the rollout explains the main networks' stronger result under \textit{half}, accuracy would reach $0.93$ in at least $4$ of $5$ networks, and that a mean of $0.905$ or less would count against it. The result lies between the two. Accuracy under \textit{half} is $0.908$, no network reaches $0.93$ (maximum $0.928$), and the paired gain over the next-step GRU is $0.038$, positive in $4$ of $5$ seeds (exact Wilcoxon $p = 0.19$). The rollout therefore does not close the gap to the main networks ($0.952$), and these five networks do not show that it narrows it. Under \textit{axis} and \textit{const} the rotated states are again identical in all $10$ networks.
+The objective of these three predictors differs from that of the main networks, so we also trained the GRU with the five-step rollout of the main networks ($5$ networks per signal, from the initial weights of the next-step GRU networks; Table~\ref{tabS:arch}). The prediction, written before training, was that if the rollout explains the main networks' stronger result under \textit{flip}, accuracy would reach $0.93$ in at least $4$ of $5$ networks, and that a mean of $0.905$ or less would count against it. The result lies between the two. Accuracy under \textit{flip} is $0.908$, no network reaches $0.93$ (maximum $0.928$), and the paired gain over the next-step GRU is $0.038$, positive in $4$ of $5$ seeds (exact Wilcoxon $p = 0.19$). The rollout therefore does not close the gap to the main networks ($0.952$), and these five networks do not show that it narrows it. Under \textit{axis} and \textit{const} the rotated states are again identical in all $10$ networks.
 
 One limit applies to the next-step predictors. The GRU and LSTM under \textit{full} had not converged:
 their mean validation loss still fell by $17\%$ and $16\%$ between steps $23{,}000$ and $30{,}000$. The
@@ -519,7 +964,7 @@ transformer's lower loss is compared with these unconverged networks.
 
 We followed the two-room networks through training, at ten checkpoints from step $0$ to step $80{,}000$
 ($n = 8$ networks per arrangement). Three readouts were taken at each checkpoint: the
-fraction of population variance that differs between a cell in one room and its corresponding cell in the other,
+fraction of population variance that differs between a cell in one room and its twin in the other,
 estimated from two independent halves of the paths so that noise does not inflate it; the repetition
 score of the main text; and room decoding with whole paths held out. These are trajectories of model
 training, not of an animal's development (Table~\ref{tabS:dyn}).
@@ -528,7 +973,7 @@ training, not of an animal's development (Table~\ref{tabS:dyn}).
 \centering
 \small
 \caption{Two-room networks during training (mean of $n = 8$). Variance differing between rooms: fraction
-of population variance that differs between corresponding cells. Room decoding: whole paths held out, chance
+of population variance that differs between twins. Room decoding: whole paths held out, chance
 $0.5$. Seven of the ten checkpoints are shown (all ten are in the released data). These are
 the replicate two-room networks of the value readouts, not the networks of the main-text two-room
 figure.}
@@ -573,7 +1018,7 @@ sequence.
 \paragraph{Ground truth.} We first ran the test on codes built by hand ($200$ trials each). A readout
 of the true state ends at the goal in $0.97$ of trials. A code that gives positions a half-turn apart one state
 ends at the goal and at the position a half-turn from it in $0.49$ of trials each, and a code that gives all four
-rotated positions one state ends at each corresponding position in $0.23$. A memoryless policy on the current view and
+rotated positions one state ends at each twin in $0.23$. A memoryless policy on the current view and
 the head-direction signal ends at the goal in $0.07$ of trials, and random actions in $0.025$.
 
 \begin{table}[h!]
@@ -581,20 +1026,20 @@ the head-direction signal ends at the goal in $0.07$ of trials, and random actio
 \small
 \caption{Where single-goal trials end, as a share of trials (mean over networks; $200$ trials per
 network). Quarter-turn: the two positions a quarter-turn from the goal, given separately. None: the trial ended
-at neither the goal nor any of its corresponding positions.}
+at neither the goal nor any of its twins.}
 \label{tabS:nav}
 \begin{tabular}{llccccc}
 \toprule
 arena & signal & $n$ & goal & half-turn & quarter-turns & none \\
 \midrule
 $C_2$ & \textit{full} & 10 & 0.904 & 0.003 & 0.003, 0.004 & 0.087 \\
-$C_2$ & \textit{half} & 10 & 0.604 & 0.001 & 0.021, 0.024 & 0.351 \\
+$C_2$ & \textit{flip} & 10 & 0.604 & 0.001 & 0.021, 0.024 & 0.351 \\
 $C_2$ & \textit{axis} & 10 & 0.476 & 0.476 & 0.001, 0.001 & 0.047 \\
 $C_2$ & \textit{const} & 10 & 0.185 & 0.185 & 0.060, 0.060 & 0.511 \\
 $C_2$ & \textit{full}, untrained & 4 & 0.498 & 0.000 & 0.015, 0.019 & 0.469 \\
 \addlinespace
 $C_4$ & \textit{full} & 8 & 0.874 & 0.000 & 0.003, 0.011 & 0.111 \\
-$C_4$ & \textit{half} & 8 & 0.628 & 0.000 & 0.024, 0.027 & 0.321 \\
+$C_4$ & \textit{flip} & 8 & 0.628 & 0.000 & 0.024, 0.027 & 0.321 \\
 $C_4$ & \textit{axis} & 8 & 0.479 & 0.479 & 0.001, 0.001 & 0.039 \\
 $C_4$ & \textit{const} & 8 & 0.123 & 0.123 & 0.123, 0.123 & 0.508 \\
 $C_4$ & \textit{full}, untrained & 4 & 0.488 & 0.000 & 0.025, 0.024 & 0.464 \\
@@ -609,7 +1054,7 @@ trained network $0.855$, highest untrained $0.545$) and $0.874$ against $0.488$ 
 and $0.580$). The second was that folded agents would divide their endpoints by the group that leaves
 their signal unchanged. It held for \textit{axis} in both arenas and for \textit{const} in $C_4$. It
 failed for \textit{const} in $C_2$: the positions a quarter-turn from the goal received $0.060$ of trials each, which is
-$0.245$ of the trials that ended at the goal or a corresponding position, against a declared limit of $0.10$. The third was that
+$0.245$ of the trials that ended at the goal or a twin, against a declared limit of $0.10$. The third was that
 untrained networks would fall to the memoryless level, at most $0.17$. It failed: untrained networks
 ended at the goal in $0.498$ and $0.488$ of trials. An untrained recurrent network is therefore not a
 memoryless baseline in this test, and the comparison in the main text measures what training adds to it
@@ -617,9 +1062,9 @@ memoryless baseline in this test, and the comparison in the main text measures w
 
 \paragraph{Two goals in sequence.} Disoriented mice in a symmetric chamber adopt one of the
 orientations related by the symmetry of their map and keep it \citep{keinath2017}. To ask whether a folded
-network does the same, the agent was steered first to the nearest corresponding position of one goal and then, with a second
-readout, to the nearest corresponding position of a second goal. In the \emph{far} design the second goal is placed so that, of its corresponding positions, the one a half-turn away is nearest to the first goal. An agent that keeps one orientation through the
-trial then ends both legs at positions related by the same rotation (matched). An agent that goes to the nearest corresponding position at each choice ends the second leg a half-turn away from the first (offset). In the
+network does the same, the agent was steered first to the nearest twin of one goal and then, with a second
+readout, to the nearest twin of a second goal. In the \emph{far} design the second goal is placed so that, of its twins, the one a half-turn away is nearest to the first goal. An agent that keeps one orientation through the
+trial then ends both legs at positions related by the same rotation (matched). An agent that goes to the nearest twin at each choice ends the second leg a half-turn away from the first (offset). In the
 \emph{near} design the second goal is that position itself, both accounts predict matched
 rotations, and the design is a control. On hand-built codes, a folded code gives the offset in $1.00$
 of the trials that reach both goals in the far design and matched rotations in $1.00$ in the near
@@ -630,7 +1075,7 @@ $0.965$ in both designs.
 \centering
 \small
 \caption{Two goals in sequence (mean over networks; $200$ trials per network). Both: share of trials
-that reach a corresponding position of each goal. Goal, goal: share of trials that end both legs at the true goals.
+that reach a twin of each goal. Goal, goal: share of trials that end both legs at the true goals.
 Goal, half-turn: share of trials that end the first leg at the true goal and the second a half-turn from the second goal. Matched and offset: shares of the trials that reach both.}
 \label{tabS:navpair}
 \begin{tabular}{lllcccccc}
@@ -639,8 +1084,8 @@ arena & signal & design & $n$ & both & goal, goal & goal, half-turn & matched & 
 \midrule
 $C_2$ & \textit{full} & far & 10 & 0.798 & 0.319 & 0.414 & 0.398 & 0.527 \\
 $C_2$ & \textit{full} & near & 10 & 0.704 & 0.700 & 0.000 & 0.996 & 0.001 \\
-$C_2$ & \textit{half} & far & 10 & 0.500 & 0.215 & 0.095 & 0.433 & 0.197 \\
-$C_2$ & \textit{half} & near & 10 & 0.182 & 0.160 & 0.000 & 0.923 & 0.000 \\
+$C_2$ & \textit{flip} & far & 10 & 0.500 & 0.215 & 0.095 & 0.433 & 0.197 \\
+$C_2$ & \textit{flip} & near & 10 & 0.182 & 0.160 & 0.000 & 0.923 & 0.000 \\
 $C_2$ & \textit{axis} & far & 10 & 0.789 & 0.000 & 0.394 & 0.000 & 0.998 \\
 $C_2$ & \textit{axis} & near & 10 & 0.789 & 0.394 & 0.000 & 0.998 & 0.000 \\
 $C_2$ & \textit{const} & far & 10 & 0.369 & 0.000 & 0.137 & 0.000 & 0.972 \\
@@ -648,8 +1093,8 @@ $C_2$ & \textit{const} & near & 10 & 0.370 & 0.137 & 0.000 & 0.972 & 0.000 \\
 \addlinespace
 $C_4$ & \textit{full} & far & 8 & 0.840 & 0.457 & 0.271 & 0.542 & 0.325 \\
 $C_4$ & \textit{full} & near & 8 & 0.597 & 0.588 & 0.000 & 0.983 & 0.000 \\
-$C_4$ & \textit{half} & far & 8 & 0.484 & 0.244 & 0.077 & 0.511 & 0.159 \\
-$C_4$ & \textit{half} & near & 8 & 0.242 & 0.217 & 0.000 & 0.922 & 0.000 \\
+$C_4$ & \textit{flip} & far & 8 & 0.484 & 0.244 & 0.077 & 0.511 & 0.159 \\
+$C_4$ & \textit{flip} & near & 8 & 0.242 & 0.217 & 0.000 & 0.922 & 0.000 \\
 $C_4$ & \textit{axis} & far & 8 & 0.854 & 0.000 & 0.424 & 0.000 & 0.996 \\
 $C_4$ & \textit{axis} & near & 8 & 0.855 & 0.425 & 0.000 & 0.996 & 0.000 \\
 $C_4$ & \textit{const} & far & 8 & 0.363 & 0.000 & 0.090 & 0.000 & 0.995 \\
@@ -658,7 +1103,7 @@ $C_4$ & \textit{const} & near & 8 & 0.363 & 0.090 & 0.000 & 0.995 & 0.000 \\
 \end{tabular}
 \end{table}
 
-The folded networks go to the nearest corresponding position at each choice (Table~\ref{tabS:navpair}). In the far
+The folded networks go to the nearest twin at each choice (Table~\ref{tabS:navpair}). In the far
 design the offset appears in $0.998$ (\textit{axis}, $C_2$), $0.972$ (\textit{const}, $C_2$), $0.996$
 (\textit{axis}, $C_4$) and $0.995$ (\textit{const}, $C_4$) of the trials that reach both goals, against
 a declared bar of $0.80$, and matched rotations in $0.000$. These networks do not keep one orientation
@@ -673,9 +1118,9 @@ a readout of the true state does so in $0.97$. When the position a half-turn fro
 goal, the readout of the \textit{full} code is therefore often drawn to that position, although the same
 readout ended single-goal trials a half-turn from the goal in only $0.003$ of trials. We did not test the cause. One
 candidate is that the value of a distant goal is small, so that the part of the \textit{full} code that
-positions a half-turn apart share gives that position enough value to compete. Under \textit{half} the same error
-occurs in $0.095$ ($C_2$) and $0.077$ ($C_4$) of trials. The separation of corresponding positions that the decoder
-reports under \textit{full} and \textit{half} is thus not complete for this readout in this geometry.
+positions a half-turn apart share gives that position enough value to compete. Under \textit{flip} the same error
+occurs in $0.095$ ($C_2$) and $0.077$ ($C_4$) of trials. The separation of twins that the decoder
+reports under \textit{full} and \textit{flip} is thus not complete for this readout in this geometry.
 
 \clearpage
 \section{A slow context state and rate remapping}

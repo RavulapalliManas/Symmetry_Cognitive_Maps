@@ -1,0 +1,44 @@
+\subsection{Single cells can look symmetric where nothing is folded}
+\label{sec:fingerprints}
+
+Everything so far rests on decoders run over whole populations, while a recording laboratory often has
+single cells. The example maps of Fig.~\ref{fig:matched}b already warned that a symmetric map need not
+mean a fold, and the population of units says the same. The symmetry index of a unit is the correlation
+of its rate map with the same map turned by a half-turn. Under \textit{axis} in the asymmetric arena,
+where nothing can fold, it averages $0.61$ over all units of six networks (Fig.~\ref{fig:recordings}a),
+yet twins there are decoded at $0.964$. A high symmetry index therefore reports a heading signal that
+the rotation leaves unchanged, not a fold, and a fold has to be tested in the population. Where a fold
+does occur, it is not the property of a class of cells: under \textit{axis} in the half-turn arena,
+$93.1\%$ of all units score above $0.8$ (Methods).
+
+The account also makes a prediction that a recording can test. In a city-block maze whose alleys run in
+two orthogonal orientations, alleys of the same orientation are related by a translation, and alleys of
+different orientations by a quarter-turn. A heading signal reads the same in two alleys of the same
+orientation and differently in alleys at right angles, so the fields of a repeating cell should share a
+preferred running direction across alleys of the same orientation but not across orthogonal ones.
+Networks trained on this maze show both halves of the prediction. The directional preferences of a
+unit's fields in alleys of the same orientation are correlated ($r = 0.62$ on average over $8$ networks;
+Fig.~\ref{fig:recordings}b), and those in orthogonal alleys are not ($r = 0.02$), with the same-orientation
+correlation the higher of the two in every network (Methods).
+
+In the CA1 recordings of \citet{hockeimer2023} from such a maze, the same-orientation correlation is
+present but smaller ($r = 0.23$; $127$ pairs of fields from $40$ cells in $5$ rats). A code that
+combines place and running direction would produce the same correlation with no fold at all, and those
+data cannot tell the two apart, so this reanalysis is exploratory (Supplementary Information).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_recordings.pdf}
+\caption{\textbf{What a recording can and cannot show about a fold.} (\textbf{a}) Symmetry index of
+single units (correlation of a unit's rate map with its own half-turn rotation), by signal and arena;
+bars, mean $\pm$ s.e.m.\ over networks ($n = 6$ per signal for the asymmetric ($C_1$) and half-turn
+($C_2$) arenas, $n = 4$ for the quarter-turn arena ($C_4$)). An unchanging signal alone drives the index
+to $0.61$ in the asymmetric arena, where nothing can fold, so the index describes cells but does not
+test for a fold. (\textbf{b}) A prediction for the directional tuning of repeated fields, in networks
+trained on a city-block maze: the directional index of one field of a unit against that of another of
+its fields in an alley of the same orientation ($r = 0.62$; $8$ networks, $3{,}985$ units; scatter
+subsampled for display; line, least-squares fit). (\textbf{c}) Per network, the correlation for fields
+in alleys of the same orientation against that for fields in orthogonal alleys; lines join one network.}
+\label{fig:recordings}
+\end{figure}
+

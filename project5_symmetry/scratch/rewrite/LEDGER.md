@@ -749,3 +749,21 @@ Open after this entry: fold in the two cold reads and the number audit; bioRxiv 
   script table at the end of Report/data/README.md; three files that the text had cited but the repository does not
   hold (checks/L1/l1_networks.csv, checks/L5/L5_room_networks.csv, checks/dynamics/all_checkpoints.csv) are mapped there
   to their in-repository equivalents. eLife and bioRxiv bodies identical; both PDFs contain no file names.
+
+## 2026-10-04 evening: v8 restructure (user plan: voice, vocabulary, one spine, ~7 figures)
+Last:
+- Renames (apply_renames_v8.py): corresponding position -> twin; half -> flip; plain arena names in prose.
+- New section files in v8/ (v6 kept). Main text 27 pp (was 38); 8 main figures (overview, rooms, matched,
+  foldmap, lesion, learning, recordings, twocue). 10 sections moved to the SI (apply_si_v8.py).
+- Methods: provenance table (tab:provenance), tests-behind-the-Results paragraph, room mazes split in three
+  with tab:rooms.
+- Found and fixed: city-block per-network numbers had no script (now cityblock_pernetwork.py, reproduces
+  0.622/0.015/p=0.0078); hockeimer2023 had a wrong author (Giocomo); transformer loss claim restricted to full;
+  rooms text quoted the seen-cell decoder (0.998) under a panel showing unseen cells (now 0.987).
+- Rate maps regenerated (seed 20, j1_main, top 40). Example units chosen by top spatial information were not
+  representative; selection being moved to Methods place-cell criterion + nearest-to-median.
+Blockers:
+- Original-sweep checkpoints (hd_invariance, seeds 0-9) are not on cpu-angad; silencing cannot be re-decoded
+  with the path-held-out decoder until they are found (stopped GPU instance?). Data-availability statement
+  promises checkpoints on request.
+Next: R3 opening rewritten to match rate maps; read-aloud pass; commit; then user's 'later' list.

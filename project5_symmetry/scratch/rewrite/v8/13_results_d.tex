@@ -1,0 +1,132 @@
+\subsection{Silencing the heading folds the map only where a symmetry exists}
+\label{sec:lesion}
+
+Go back to waking up in two identical rooms, and now take the compass away. If the rooms are shifted
+copies, you lose nothing you needed, because the compass never told them apart. If one room is turned,
+you lose the one thing that did. And in a room with distinct landmarks you lose some sense of direction
+but never doubt where you are. A head-direction lesion likewise removes two things at once, the
+information about heading and the difference the signal makes between twins, and the theorem predicts
+different consequences for each. Losing the information should degrade the map in every arena. Losing
+the difference should fold the map, but only where the arena has a symmetry.
+
+We silenced the head-direction signal of networks trained with it intact, by setting it to zero on a
+fraction of steps at test time. We silenced it rather than randomising it because an ablated
+head-direction system carries no signal \citep{bassett2007}. The two consequences separate
+(Fig.~\ref{fig:lesion}). The part of the code that varies from one set of twins to the next, which is
+the map of the folded arena, shrinks by about a third in every arena, between $31\%$ and $38\%$, and the
+loss is not ordered by symmetry (Methods). Disambiguation accuracy behaves differently. With the signal
+silenced on every step, it falls to near chance in the half-turn and quarter-turn arenas ($0.566$ and
+$0.567$) and holds at $0.862$ in the asymmetric arena, where every network stays above every network of
+the symmetric arenas. These accuracies come from an earlier decoder whose reading on a fully folded code
+is near $0.55$ rather than $0.5$, and which can partly recognise paths, so $0.862$ is an upper estimate;
+we compare arenas within that one decoder (Methods). The number of fields per unit splits the same way:
+it falls by $11\%$ in the asymmetric arena and rises by $16\%$ and $20\%$ in the symmetric ones. So
+silencing degrades the map about as much in an arena with no symmetry as in one with a fourfold
+symmetry, and it folds the map in only one of them.
+
+The two-room maze shows the same interaction between lesion and arrangement that rats show. With the
+signal silenced on every step, fields repeat across rotated rooms (repetition $0.958$, against $-0.137$
+intact), and the room can no longer be decoded on held-out paths ($0.502$, against $0.996$), although
+position within a room is still read out (Methods). In translated rooms the same silencing changes
+little (repetition $0.982$, against $0.997$), because there the signal never separated the rooms.
+Silencing on a fraction of steps gives a graded version of the same pattern (Fig.~\ref{fig:lesion}c).
+The Discussion compares this with the lesion experiments.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_lesion.pdf}
+\caption{\textbf{Silencing the head-direction signal degrades the map everywhere and folds it only where
+a symmetry exists.} Networks trained with an intact signal, which is then set to zero at test time on a
+fraction of steps. $n = 6$ networks for the asymmetric ($C_1$) and half-turn ($C_2$) arenas, $n = 4$ for
+the quarter-turn arena ($C_4$); shading, $95\%$ bootstrap interval over networks. (\textbf{a})
+Disambiguation accuracy falls to chance in the symmetric arenas and holds at $0.862$ in the asymmetric
+arena. This panel uses the orbit-held-out decoder (Methods), whose reading on a fully folded code is
+near $0.55$. (\textbf{b}) The variance of the code between sets of twins, that is, the map of the folded
+arena, falls by about a third in every arena, and the falls are not ordered by symmetry. Panels (a) and
+(b) together are the argument. (\textbf{c}) The two-room maze under partial silencing. In translated
+rooms the signal never distinguished the rooms, so repetition does not move ($0.996 \to 0.996$); in
+rotated rooms it rises. Position within a room ($R^2$, blue) stays positive, so the rising repetition is
+not two destroyed maps correlating with each other. (\textbf{d}) Fields per unit after full silencing,
+one dot per network: they fall by $11\%$ in the asymmetric arena and rise by $16\%$ and $20\%$ in the
+symmetric arenas.}
+\label{fig:lesion}
+\end{figure}
+
+\subsection{A fold decides what can be learned from the map}
+\label{sec:learnable}
+
+If you cannot tell two rooms apart, you also cannot learn that the food is in only one of them:
+whatever you learn in one room, you learn in both. A downstream area that learns from a folded map is
+in the same position, because two positions that share a state get the same output from any readout of
+that state. We tested this with linear readouts trained on frozen networks, holding whole trajectories
+out of each readout's training (Methods).
+
+A goal taught at one place spreads to exactly the twins the head-direction signal cannot tell apart
+(Fig.~\ref{fig:learning}a). We trained a readout on a goal placed in one quarter of the quarter-turn
+arena and measured the value it gives each of the goal's three twins, relative to the goal itself ($1$:
+carried in full; $0$: kept in place). Under \textit{const} the goal reaches all three twins ($0.976$ to
+$1.011$). Under \textit{axis} it reaches the twin a half-turn away ($1.007$) and neither twin a
+quarter-turn away ($-0.000$ and $-0.004$). Under \textit{full} it stays where it was taught ($0.018$ or
+less). The theorem requires the goal to reach the twins the signal cannot tell apart; that it goes no
+further is the measured part. One condition has no such account: under \textit{flip}, $0.209$ of the
+goal reaches one of the twins a quarter-turn away (Supplementary Information).
+
+The same rule decides what cannot be learned. In the two-room maze, a temporal-difference (TD) readout
+learned a value function on the frozen code, with reward in a goal zone of room A, and we asked whether
+its value tells that zone from the matching zone of room B (Fig.~\ref{fig:learning}d). Under rotation it
+does, and every network reaches criterion within $1$ to $8$ episodes. Under translation it never does:
+after $1{,}000$ episodes the area under the ROC curve is $0.499$, and the goal's value is carried into
+room B in full ($1.001$). The readout is not at fault, because it learns position within a room under
+both arrangements (Methods), and the value it carries into room B is what the fixed point of TD learning
+on these codes predicts ($0.999$).
+
+Sharing a state also has a cost. Under translation, value learned in room B lands on the states that
+room A shares with it, so the readout's discrimination within room A first peaks and then falls, by
+$0.023$ on average against $0.002$ under rotation (Fig.~\ref{fig:learning}e). Blocking the TD updates
+made in room B shrinks the fall to $0.003$, and the fall is smaller in every translation network, so
+experience in the twin room is the cause (Methods). Silencing the head-direction signal has the matching
+effect on learning (Fig.~\ref{fig:learning}f). Under rotation, room discrimination falls from $1.000$ to
+$0.521$ when the signal is silenced on every step. Silencing also lowers discrimination within a room,
+from $0.997$ to $0.906$, so part of its effect is not specific to the room.
+
+A fold can also speed learning. Kernel regression theory predicts the learning curve of a linear readout
+from two properties of the code: the eigenvalues of its kernel, and how the target is spread over the
+kernel's eigenvectors \citep{canatar2021}. Here it predicts the measured curves with nothing fitted: in
+$591$ of $592$ cases the predicted curve is closer to the measured one than the curves from all of $20$
+shuffles of the eigenvalues (Fig.~\ref{fig:learning}b, c; Methods). For a goal that is the same in both
+halves of the half-turn arena, a readout of the folded \textit{axis} code reaches a relative error of
+$0.1$ from $9.7$ training positions, against $19.9$ for the \textit{full} code (predicted: $9.8$ and
+$21.6$). A fold alone does not guarantee this: \textit{const}, also folded, needs $29.6$ positions, and
+the theory places all four signals in the measured order by how much of the goal lies along the leading
+eigenvectors of each code (Supplementary Information). For a goal placed in one half only, the folded
+readouts never reach a relative error of $0.1$ (Fig.~\ref{fig:learning}c), because the part of such a
+goal that differs between twins has no counterpart in a folded code.
+
+The fold shows in behaviour too. Steered toward a goal by a readout of its own frozen code, with the
+view blanked on five of every six steps, an agent with the \textit{full} code ended at the goal in
+$0.904$ of trials, against $0.50$ for an untrained network. An agent with the \textit{axis} code ended at
+the goal or at its half-turn twin in $0.952$ of trials and at a quarter-turn twin in $0.001$, so it makes
+exactly the errors its signal cannot rule out (Methods).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_learning.pdf}
+\caption{\textbf{A fold decides what a readout of the map can learn.} (\textbf{a}) Goal value carried
+from one quarter of the quarter-turn arena to each of the goal's three twins by a ridge readout ($1$:
+carried in full; $0$: kept in place; one marker per network, $n = 8$ per signal; bar, mean). The value
+reaches exactly the twins that the head-direction signal cannot tell apart: none under \textit{full},
+the half-turn twin under \textit{axis}, all three under \textit{const}. (\textbf{b}, \textbf{c})
+Learning curves of a ridge readout in the half-turn arena, for a goal that is the same in both halves
+(b) and for a goal placed in one half only (c): relative error against the number of training
+positions. Dots, measured (mean of $n = 10$ networks); lines, predicted from the eigenvalues of each code
+with nothing fitted; dotted line, relative error $0.1$. (\textbf{d}) A TD value readout in the two-room
+maze: discrimination of the rewarded zone of room A from the matching zone of room B (area under the ROC
+curve) against training episodes. Thin lines, single networks ($n = 8$ per arrangement); thick lines,
+median; dashed, chance; dotted, criterion ($0.8$). (\textbf{e}) Interference: fall of the within-room
+discrimination from its peak to its final value, when value is learned in both rooms and when the
+updates made in room B are blocked. Lines join the two conditions of one network. (\textbf{f}) Room
+discrimination by the value readout after the head-direction signal of the trained network is silenced
+on a fraction of steps (dots, single networks; lines, means).}
+\label{fig:learning}
+\end{figure}
+

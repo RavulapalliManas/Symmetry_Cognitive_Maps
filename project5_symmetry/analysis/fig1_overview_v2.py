@@ -268,7 +268,7 @@ def panel_b(ax, h):
                 bbox=dict(boxstyle='round,pad=0.45,rounding_size=1.0', fc=SOFT, ec=NAVY, lw=0.6))
         if i < 3:
             arrow(ax, (x + {0: 13.5, 1: 12.5, 2: 13.5}[i], yc), (xs[i + 1] - {0: 12, 1: 13.5, 2: 10}[i], yc), color=NAVY)
-    ax.text(150, yc, 'unless the head-direction\nsignal differs between\ncorresponding positions', fontsize=FS_CITE,
+    ax.text(150, yc, 'unless the head-direction\nsignal differs\nbetween twins', fontsize=FS_CITE,
             color=ORANGE, ha='left', va='center', linespacing=1.15)
     # three arenas
     S, y0 = 24, 9
@@ -367,7 +367,7 @@ def two_rooms(ax, x0, y0, cell, kind):
 
 def panel_c(ax, h):
     header(ax, h, 'c', 'Predicted and observed remapping in identical rooms')
-    ax.text(7.5, h - 7.2, 'Prediction: at corresponding spots, the head-direction signal reads the same in translated rooms '
+    ax.text(7.5, h - 7.2, 'Prediction: at twin spots, the head-direction signal reads the same in translated rooms '
             'and differently in rotated rooms.', fontsize=FS_SUB, color=INK, ha='left', va='top')
     cols = [('translation', 'rooms side by side (translation)', 'same reading', 'shared directional frame',
              'fields repeat', 'Spiers et al. 2015;\nGrieves et al. 2016'),

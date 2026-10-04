@@ -25,6 +25,9 @@ survive loss of the compute pod.
 - `sequenceness.csv` -- replay sequenceness with time-shift and cell-shuffle nulls.
 - `tda_topology.csv` -- topology-before-geometry (null result; see Limitations).
 - `speed_*.csv`, `spectral_*.csv` -- initialization study.
+- `rate_maps.npz` -- top-40 units by spatial information, 8 conditions. Source sweep j1_main, seed 20; date 2026-10-04.
+  Command: `analysis/rate_maps.py --runs ~/symm/runs_l40s/j1_main --data-root ~/symm/data/symmetry --conds s1/full s1/axis
+  s2/full s2/parity s2/axis s2/const s4/full s4/const --seed 20 --top 40 --out ~/symm/results/rate_maps_v8_top40.npz` (server copy).
 
 - `phase_s4_c4.csv` -- C4 four-way phase decoding in the s4 arena (Table 3; n=4, 16 networks).
 - `phase_nonlinear.csv` -- nonlinear phase-decoding control (linear/kNN/MLP, C2 arena).
@@ -422,3 +425,13 @@ Two new entries for files that had no description:
 - `sr_alignment.csv` (72 rows): per-network linear CKA between the learned code and the successor
   representation of the full arena, the folded arena, a sham-folded arena and smooth Gaussian kernels;
   predictions declared before scoring in `../../scratch/rewrite/sr_PREDICTIONS_20261004T104500Z.txt`.
+
+Entries added 2026-10-04 (v8 restructure):
+- `cityblock_pernetwork.csv` (8 rows): per network, Pearson r of directional indices between fields of one
+  unit in alleys of the same orientation (`r_same`) and of orthogonal orientation (`r_orth`), all field pairs
+  in both orders. Script `analysis/cityblock_pernetwork.py` (reads `cityblock.csv`). Mean r_same 0.622,
+  mean r_orth 0.015, same > orth in 8/8 networks, exact Wilcoxon p = 0.0078.
+- `rate_maps_symmetry.csv` (8 rows): per condition of `rate_maps.npz`, the half-turn (and quarter-turn)
+  correlation of unit rate maps, median and quartiles over all stored units and over place cells, and the
+  units shown in the matched-pair figure. Script `analysis/rate_maps_symmetry.py`.
+- Two-cue schematic `figures/fig_twocue.pdf`: no data; `analysis/fig_twocue.py`.
