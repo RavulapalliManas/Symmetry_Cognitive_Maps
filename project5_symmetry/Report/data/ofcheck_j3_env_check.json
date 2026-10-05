@@ -1,0 +1,66 @@
+{
+ "translation": {
+  "config": {
+   "name": "compartment/translation",
+   "mode": "translation",
+   "dial": "baseline",
+   "hd_mode": "full",
+   "epsilon": 0.0,
+   "q": 0.0,
+   "sigma": 0.0
+  },
+  "n_traj": 500,
+  "traj_len": 200,
+  "n_obs": 100500,
+  "max_abs_pixel_diff": 2.80492445936531e-08,
+  "act_enc_mismatch_traj": 0,
+  "inconsistent_transitions": 0,
+  "unknown_state_traj": 0,
+  "speed_frac_data": 0.6018999814987183,
+  "speed_frac_maze": 0.6000000000000001,
+  "maze_probs": [
+   0.15000000000000002,
+   0.15000000000000002,
+   0.6000000000000001,
+   0.10000000000000002
+  ],
+  "n_states": 400,
+  "n_room_states": 288,
+  "n_pairs": 144,
+  "silent_frac_room": 1.0,
+  "pixel_sigma": 0.0,
+  "fresh_render_max_diff": 0.0
+ },
+ "rotation": {
+  "config": {
+   "name": "compartment/rotation",
+   "mode": "rotation",
+   "dial": "baseline",
+   "hd_mode": "full",
+   "epsilon": 0.0,
+   "q": 0.0,
+   "sigma": 0.0
+  },
+  "n_traj": 500,
+  "traj_len": 200,
+  "n_obs": 100500,
+  "max_abs_pixel_diff": 2.80492445936531e-08,
+  "act_enc_mismatch_traj": 0,
+  "inconsistent_transitions": 0,
+  "unknown_state_traj": 0,
+  "speed_frac_data": 0.6018999814987183,
+  "speed_frac_maze": 0.6000000000000001,
+  "maze_probs": [
+   0.15000000000000002,
+   0.15000000000000002,
+   0.6000000000000001,
+   0.10000000000000002
+  ],
+  "n_states": 520,
+  "n_room_states": 288,
+  "n_pairs": 144,
+  "silent_frac_room": 0.0,
+  "pixel_sigma": 0.0,
+  "fresh_render_max_diff": 0.0
+ }
+}

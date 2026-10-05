@@ -1,0 +1,179 @@
+=== A. Retention, Definition 5 lag (program pipeline), translation finals ===
+Empty DataFrame
+Columns: [R, F, B, n_networks, n_scored]
+Index: []
+        arm           quantity    mean   ci_lo   ci_hi  n_networks
+translation          Omega_fit   1.146   1.114   1.177           8
+translation         Omega_tail   0.990   0.971   1.009           8
+translation    Omega_tail_memF   0.988   0.979   0.997           8
+translation     Omega_tail_knn   0.982   0.954   1.010           8
+translation    rho_0_net_logit   1.000   1.000   1.000           8
+translation    tau_m_net_logit  31.914  30.047  33.781           8
+translation fit_rmse_net_logit   0.209   0.205   0.213           8
+translation half_lag_net_logit  14.618  14.031  15.206           8
+translation   half_lag_net_knn  14.398  14.033  14.763           8
+translation     tail_net_logit   0.507   0.502   0.512           8
+translation tail_own_net_logit   0.506   0.499   0.513           8
+translation             F_tail   0.502   0.493   0.511           8
+translation     tail_mem_logit   0.501   0.496   0.506           8
+translation    tail_path_logit   0.503   0.485   0.520           8
+translation        A_net_logit   0.500   0.496   0.504           8
+translation          A_net_knn   0.502   0.497   0.507           8
+translation      Bhi_net_logit   0.521   0.510   0.531           8
+translation      Blo_net_logit   0.495   0.490   0.501           8
+translation      pre_net_logit   0.496   0.490   0.501           8
+translation  frac_room_B_ge099   0.180   0.160   0.200           8
+translation        silent_frac   1.000   1.000   1.000           8
+translation                  Q   0.962   0.877   1.048           8
+translation                phi  -0.000  -0.001   0.000           8
+translation        peak_rss_mb 846.945 826.241 867.649           8
+
+=== B. Reconciliation: which factor moves the half-lag ===
+                     config                                        factor  n_networks  half_lag_own_rho_mean
+                 O0_replica                               none (O as run)           8                   5.10
+               O1_noise_off                        hidden noise 0.03 -> 0           8                   5.10
+                    O2_lagP                                lag O -> lag P           8                  17.27
+                  O3_pooled                     per-bin -> pooled decoder           8                   4.85
+                   O4_ceilP               Maze.filter B -> exact filter B           8                   5.10
+               O5_morepaths                         67 -> all fresh paths           8                   5.99
+                 O6_t_lt200                     fresh, steps t < 200 only           8                   5.47
+                 O7_t_ge200                    fresh, steps t >= 200 only           8                   5.47
+                  O8_stored                   fresh600 -> stored200 paths           8                   5.20
+                 P0_replica                               none (P as run)           8                  14.61
+          P0c_replica_Obins                                  none, O bins           8                  14.80
+                P1_noise_on                        hidden noise 0 -> 0.03           8                  14.50
+                    P2_lagO lag P -> lag O (same steps, same predictions)           8                   6.43
+                  P3_perbin                     pooled -> per-bin decoder           8                  15.50
+                   P4_fresh                   stored200 -> fresh600 paths           8                  14.27
+               P5_storedall                 quota set -> all stored steps           8                  13.66
+              C1_lagO_noise                                 lag O + noise           8                   6.23
+             C2_lagO_perbin                               lag O + per-bin           8                   6.74
+       C3_lagO_noise_perbin                       lag O + noise + per-bin           8                   6.34
+         C4_O_lagP_noiseoff                      O with lag P + noise off           8                  17.71
+  C5_O_lagP_pooled_noiseoff             O with lag P + pooled + noise off           8                  14.80
+C6_fresh_all_lagP_pooled_H0           all fresh, lag P, pooled, noise off           8                  14.18
+C7_fresh_all_lagO_pooled_H1            all fresh, lag O, pooled, noise on           8                   5.61
+
+=== C. Development (program pipeline) ===
+rotation n=8  | A90 step median 3000.0 | Q90 step median 4000.0 | A90<=Q90 in 8/8 | phi shrink-then-grow 8/8
+translation n=8 max rho_tail median 0.022 | A90 step median 0.0 | Q90 step median 500.0 | A90<=Q90 in 8/8 | phi shrink-then-grow 2/8
+weak cue:  d_prime  n  A_net  A_mem
+   0.000  6  0.503  0.497
+   0.429  6  0.516  0.509
+   0.857  6  0.553  0.536
+   1.286  6  0.594  0.564
+   1.714  6  0.645  0.590
+   2.143  6  0.680  0.615
+   2.571  6  0.751  0.640
+   3.000  6  0.773  0.665
+
+=== D. k-step bisimulation vs network (translation finals) ===
+                                   net_logit  mem_logit  n_scored
+group                      bin                                   
+d5                         0           0.528      0.498   55672.0
+                           1           0.615      0.520     458.0
+d5=0 & since_junction_last 0-5         1.000      0.352      54.0
+                           11-20       0.699      0.503    4934.0
+                           21-50       0.509      0.496   15824.0
+                           51-999      0.494      0.498   32472.0
+                           6-10        0.981      0.492    1268.0
+                           >20         0.499      0.497   48970.0
+                           >5          0.529      0.499   55600.0
+d5=1 & since_junction_last 0-5           NaN        NaN       0.0
+                           11-20       0.807      0.458      48.0
+                           21-50       0.543      0.439     132.0
+                           51-999      0.549      0.581     186.0
+                           6-10        0.995      0.417      24.0
+                           >20         0.538      0.534     354.0
+door_distance              1-1         0.773      0.513    2144.0
+                           2-2         0.616      0.510    4664.0
+                           3-3         0.534      0.498    8726.0
+                           4-4         0.517      0.495    8884.0
+                           5-5         0.517      0.500    6164.0
+                           6-6         0.497      0.501    6998.0
+                           7-7         0.492      0.489    6952.0
+                           8-99        0.503      0.499   11624.0
+silent                     0             NaN        NaN       0.0
+
+=== E. Dynamics ===
+       table        group  n_networks  abs_lmax_median  tau_lmax_median  ovU_top5_mean  ovU_null  ovU_n_networks_above_null  ovpos_top5_mean  ovpos_null
+    jacobian  translation           8            0.726            3.117          0.026     0.014                        8.0            0.152       0.027
+    jacobian     rotation           8            0.788            4.204          0.094     0.019                        8.0            0.126       0.026
+    jacobian open_s2_axis          10            0.877            7.644            NaN       NaN                        NaN            0.293       0.044
+    jacobian open_s2_full          10            0.877            7.614            NaN       NaN                        NaN            0.349       0.054
+fixed_points  translation           8              NaN              NaN            NaN       NaN                        NaN              NaN         NaN
+fixed_points  translation           8              NaN              NaN            NaN       NaN                        NaN              NaN         NaN
+fixed_points  translation           8              NaN              NaN            NaN       NaN                        NaN              NaN         NaN
+fixed_points     rotation           8              NaN              NaN            NaN       NaN                        NaN              NaN         NaN
+fixed_points     rotation           8              NaN              NaN            NaN       NaN                        NaN              NaN         NaN
+fixed_points     rotation           8              NaN              NaN            NaN       NaN                        NaN              NaN         NaN
+fixed_points     rotation           8              NaN              NaN            NaN       NaN                        NaN              NaN         NaN
+fixed_points     rotation           8              NaN              NaN            NaN       NaN                        NaN              NaN         NaN
+fixed_points     rotation           8              NaN              NaN            NaN       NaN                        NaN              NaN         NaN
+rotation fixed points, actual: positions=160, networks=8, 2+ points at tol 0.01: 159, shared by rooms: 0
+rotation fixed points, identical: positions=160, networks=8, 2+ points at tol 0.01: 44, shared by rooms: 128
+translation fixed points: positions=160, exactly 1 point at tol 0.01: 160
+
+=== F. Teleportation (rotation) ===
+k                 0      1      2      4      6      8      10     12
+p_mean         0.001  0.010  0.036  0.261  0.531  0.715  0.817  0.881
+frac_switched  0.000  0.006  0.025  0.253  0.530  0.720  0.820  0.883
+frac_mixed     0.000  0.009  0.043  0.162  0.131  0.097  0.054  0.045
+ideal_p_mean   0.903  0.923  0.942  0.964  0.979  0.986  0.990  0.994
+             dec_acc_resolved  frac_switch_within1  mixed_frac_k0_4
+mode                                                               
+rotation                1.000                0.003            0.065
+translation             0.539                0.650            0.936
+
+=== G. Group representation ===
+arena     hd   group  n  ev_med  ev_null_med  inv_err_med  comm_rec_med  comm_rec_scaled_med  comm_rec_rand_med_med  comm_rec_rand_min_med
+   s2   full    half 10   0.977        0.114        0.329         0.577                0.583                  1.177                  1.166
+   s2 parity    half 10   0.976        0.097        0.327         0.570                0.585                  1.091                  1.080
+   s2   axis    half 10   0.985        0.082        0.114         0.092                0.094                  0.000                  0.000
+   s2  const    half 10   0.984        0.070        0.180         0.169                0.174                  0.000                  0.000
+   s1   full    half 10   0.970        0.112        0.420         0.702                0.682                  1.192                  1.181
+   s1   axis    half 10   0.963        0.098        0.482         0.696                0.678                  1.020                  1.002
+   s4   full quarter  8   0.974        0.114        0.501         0.621                0.626                  1.184                  1.177
+   s4   full    half  8   0.975        0.116        0.354         0.582                0.591                  1.180                  1.168
+   s4  const quarter  8   0.983        0.060        0.220         0.190                0.195                  0.000                  0.000
+   s4  const    half  8   0.983        0.059        0.176         0.171                0.175                  0.000                  0.000
+
+=== H. Remapping and cross-half CKA ===
+       mode  n_networks  median_pv_room_raw  median_pv_room_centred  median_pv_arena_raw  median_pv_arena_centred
+   rotation           8               0.332                   0.208                0.625                    0.606
+translation           8               0.997                   0.995                0.997                    0.995
+CKA full: n pairs=45, sym xhalf median 0.991, antisym xhalf median 0.991, sym>antisym in 24/45
+CKA parity: n pairs=45, sym xhalf median 0.993, antisym xhalf median 0.991, sym>antisym in 34/45
+CKA axis: n pairs=45, sym xhalf median 0.988, antisym xhalf median 0.105, sym>antisym in 45/45
+
+=== I. Causal-state machine ===
+      world signal          kind  n_codes  ari_kmeans_all_mean  nc_acc_test_mean  trans_consistency_mean
+translation   full       trained        8                0.544             0.903                   0.850
+translation   full     untrained        1                0.029             0.123                   0.084
+translation   full oracle_belief        1                0.900             0.993                   0.990
+translation   full oracle_sig_k5        1                1.000             0.996                   0.993
+   rotation   full       trained        8                0.535             0.844                   0.790
+   rotation   full     untrained        1                0.030             0.089                   0.070
+   rotation   full oracle_belief        1                0.999             0.987                   0.989
+   rotation   full oracle_sig_k5        1                1.000             0.990                   0.991
+         s2   full       trained       10                0.466             0.688                   0.542
+         s2   full     untrained        1                0.036             0.083                   0.061
+         s2   full oracle_belief        1                1.000             0.980                   0.977
+         s2   full oracle_sig_k5        1                1.000             0.980                   0.977
+         s2   axis       trained       10                0.420             0.690                   0.531
+         s2   axis     untrained        1                0.029             0.107                   0.064
+         s2   axis oracle_belief        1                1.000             0.999                   0.999
+         s2   axis oracle_sig_k5        1                1.000             0.999                   0.999
+      world signal steps  n_paths  n_steps  N_world_states  n_keys                                                     dims_Vk  k_inf  filter_check_maxerr  M_k1  M_k3  M_k5  M_kinf  M_belief
+translation   full all_t     2000   400000             400     212 212;248;256;260;266;278;297;320;343;364;382;394;399;400;400     15                  0.0   473   577   625    1101      1101
+translation   full t>=50     2000   300000             400     212 212;248;256;260;266;278;297;320;343;364;382;394;399;400;400     15                  0.0   431   500   547    1023      1023
+   rotation   full all_t     2000   400000             520     398                                 398;468;492;508;516;520;520      7                  0.0   914  1292  1414    1422      1422
+   rotation   full t>=50     2000   300000             520     398                                 398;468;492;508;516;520;520      7                  0.0   820  1054  1169    1177      1177
+         s2   full all_t     2000   400000            1296    1228                                              1228;1296;1296      3                  0.0  2473  2557  2557    2557      2557
+         s2   full t>=50     2000   300000            
+
+=== J. Spectral theory of the pipeline ===
+width           0.5    1.0    1.5    2.0    3.0    5.0
+acc_logistic  0.984  0.989  0.982  0.977  0.986  0.999
+acc_krr       0.984  0.992  0.984  0.975  0.969  0.977
+networks n=40: logistic 0.962, krr 0.929, MAE 0.033, Spearman(acc, kta) 0.82
