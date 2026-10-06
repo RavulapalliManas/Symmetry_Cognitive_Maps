@@ -23,3 +23,8 @@ Declared predictions (before training; failures will be reported):
 - H8b (attractors need only an identifiable room): arms A and B differ by less than 10/120 positions.
 Exactly one of H8a/H8b is expected to hold; if neither, the result is reported as intermediate.
 Budget: user cap $30 total for rounds 3-4; round 3 used about $7.5. Instance-local shutdown timer 3 h.
+
+Amendment before launch (2026-10-06): d' = 6 at the nominal per-pixel tint (0.0247) rounds to 6/255 in 8-bit paths
+(effective d' 5.71 < 6). The cue is therefore set to 7/255, effective d' = 6.66, single-view room identification
+0.99960 by enumeration (576,000 draws; closed form 0.99956). Predictions unchanged. Evaluation must add the same cue
+(7/255, sigma 0.05) to both rooms' views.
