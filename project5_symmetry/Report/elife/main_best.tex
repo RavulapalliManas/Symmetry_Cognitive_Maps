@@ -386,17 +386,29 @@ every step, it keeps the room indefinitely: beyond thirty steps it keeps a fract
 ($95\%$ interval $0.979$ to $1.000$), against $0.021$ for the same seeds trained unchanged, higher in all six
 pairs, and its map is intact ($R^2 = 0.995$). A network of this size can hold the memory. With training paths and backpropagation three times as long, the memory is no longer: its half-life is $15.0$ steps
 (interval $14.4$ to $15.6$) against $14.8$ (interval $14.1$ to $15.7$) for the same seeds (paired Wilcoxon
-$p = 0.69$). The training window does not cut it short. Our
-reading, which these controls support but do not prove, is that the prediction objective rewards the
-memory too rarely and too weakly: the room changes the next five views on only $0.8\%$ of the steps
-where it is known.
+$p = 0.69$). The training window does not cut it short. Rarity alone does not explain
+it. The room changes the next five views on only $0.8\%$ of the steps where it is known, so we retrained
+the networks with the room report kept on a random $0.8\%$ of room steps ($6$ seeds, same initial weights).
+These networks keep a median $0.668$ of what the ceiling allows at lags of twenty steps or more, against
+$0.009$ for prediction alone in the same run, and more in all six pairs; reports on $4\%$ of steps keep
+$0.970$. Over-folding is therefore not explained by the general difficulty of learning long-term
+dependencies by gradient descent \citep{bengio1994}: with the same architecture, lags and training, a
+report at the predictive rate sustains the memory. What differs is the size of the reward. Per knowable
+step, remembering the room can lower the report loss at this rate by $338$ times as much as it can lower
+the prediction loss (both upper bounds; Methods). Our reading, which these results support but do not
+prove, is that the prediction objective pays too little for the memory to outlast its decay.
 
-Which steps the networks keep the room on supports this reading. If the networks kept what prediction
-needs, they would keep the room where it changes the upcoming views and drop it elsewhere. They do not.
-Six to ten steps after the junction they keep the room where it changes nothing in the next five views
-($0.981$), and more than twenty steps after it they lose the room where it does matter ($0.538$, against a
-floor of $0.534$). Retention follows the time since the informative input, not its usefulness for
-prediction (Supplementary Information).
+Where the networks keep the room shows both limits at work. A state can hold the room only where the
+room is expected to matter, because it has not yet seen the movements that will reveal it; in this maze,
+that is near a door. At lags of eleven to twenty-five steps, matched for the number of moves since the
+informative input, room decoding above a memoryless code is $0.210$ higher within two cells of a door than
+five or more cells away ($8$ of $8$ networks; $0.198$ in $8$ networks with independent initial weights),
+against $0.045$ in the same networks before training. We found this in an analysis we had not planned,
+then confirmed it with a test declared in advance on $12$ networks from two separate training runs
+($0.213$, higher in $12$ of $12$; Methods). Beyond the window the room is lost almost everywhere, near the
+doors included: at lags above twenty, decoding near a door exceeds the memoryless code by $0.016$.
+Prediction thus shapes where the memory is kept, but not for how long. Door proximity also changes the
+views, so this test does not separate the predictive value of the room from door-specific dynamics.
 
 \begin{figure}[tp]
 \centering
@@ -1130,6 +1142,10 @@ first falls below one half. The predictive worth of remembering the room is the 
 squared error of the next $k = 5$ views when the Bayes-optimal predictor knows the room, against one that
 holds the room at its prior on silent steps, conditioned on the actual future movement inputs as in the
 network's own rollout; it is reported relative to the networks' converged loss and is an upper bound.
+The payoff comparison sets this against the room report. Per knowable step, a report kept at rate $p$ can
+lower its loss by at most $p \ln 2 / r$, where $r = 0.753$ is the fraction of training steps inside a room,
+against $V = 2.18\times10^{-5}$ for prediction ($0.061$ of the converged loss); at $p = 0.008$ the ratio is
+$338$. Both are bounds on loss reduction, not measured gradients.
 
 \paragraph{The room-memory subspace.} For each network, paths that passed the junction were paired with the
 same action sequence entering the other room; the room-difference subspace is spanned by the principal
@@ -1142,8 +1158,22 @@ variance, orthogonal to it. The room decoder is trained on intact states and app
 the original networks (seeds $20$ to $25$), each arm differing from a same-seed baseline in one change, as
 verified by unit tests: (i) an added loss, weight $1$, on a linear readout of the room from the hidden
 state at every room-interior step; (ii) training paths and truncated backpropagation of $600$ steps instead
-of $200$, with $96$ loss positions per path instead of $32$, so that loss positions per step are unchanged.
+of $200$, with $96$ loss positions per path instead of $32$, so that loss positions per step are unchanged;
+(iii) the loss of (i) kept on a random fraction $p$ of room-interior steps ($p = 0.008$, $0.04$, $0.2$) and
+divided by the count of all room steps, so that the expected report gradient scales with $p$. Arm (iii)
+was trained in one ensemble with reruns of the baseline and of (i).
 Training ran on one L40S GPU; all arms were evaluated on the same $200$-step data.
+
+\paragraph{Door analysis.} The states were $120{,}000$ room states after the junction with a ceiling of at
+least $0.99$, read from the stored paths in a fixed order. Each state was scored $1$ if the path-held-out
+decoder named its room and $0$ otherwise, minus the same score for the memoryless code on the same state
+and folds. Near states lie within two cells of a door, far states five or more. The near-minus-far
+difference was computed within strata of exact lag and number of moves since the informative input, weighted
+by the smaller count of each stratum, for each network, and tested across networks with the Wilcoxon
+signed-rank test. Validation codes recovered a planted door effect ($0.491$) and a planted effect of the
+realized future ($0.511$). The confirmation used the retrained baseline networks of two runs (seeds $20$ to
+$25$ each; Wilcoxon $p = 4.9\times10^{-4}$), which share initial weights with the original networks; its
+predictions were fixed before the analysis.
 
 \paragraph{Tests behind the Results.} The main text gives one number per claim; the tests are collected
 here, in the order of the Results. \emph{Matched pair:} in the half-turn arena every \textit{flip} network
