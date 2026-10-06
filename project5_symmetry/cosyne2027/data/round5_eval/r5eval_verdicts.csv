@@ -1,0 +1,6 @@
+prediction,statement,value,holds
+P0,base_tr median R20 <= 0.10 and roomaux median R20 >= 0.90,0.009 / 0.954,True
+P1,"Spearman(p rank, R20) > 0 one-sided p < 0.05 AND medians ordered by p","rho=0.687 p_one=1.40e-05 medians=[np.float64(0.009), np.float64(0.668), np.float64(0.97), np.float64(1.0), np.float64(0.954)]",False
+P2,room_p008 median R20 < 0.5,0.668,False
+P3,"room_p040 or room_p200 median R20 strictly in (0.10, 0.90)",0.970 / 1.000,False
+P4,median Q >= 0.95 in every arm,"{'base_tr': np.float64(0.998), 'room_p008': np.float64(0.998), 'room_p040': np.float64(0.998), 'room_p200': np.float64(0.997), 'roomaux': np.float64(0.995)}",True
