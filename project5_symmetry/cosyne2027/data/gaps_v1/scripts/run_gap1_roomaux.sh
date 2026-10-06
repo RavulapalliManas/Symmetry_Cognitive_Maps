@@ -1,0 +1,1 @@
+source ~/symm/round3_train/env.sh; cd ~/symm/repo; for s in 20 21 22 23 24 25; do nice -n 19 /usr/bin/time -v ~/symm/venv/bin/python ~/symm/results/cosyne_gaps_v1/scripts/gap1_td_knowable.py --tag roomaux_s$s --checkpoint ~/symm/runs_round3/gpu/runs/roomaux/seed_$s/ckpt_final.pt > ~/symm/results/cosyne_gaps_v1/logs/gap1_roomaux_s$s.log 2>&1; done
