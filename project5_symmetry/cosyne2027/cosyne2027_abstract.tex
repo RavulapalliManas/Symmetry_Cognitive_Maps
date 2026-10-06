@@ -1,0 +1,100 @@
+% COSYNE 2027 abstract. A4, margins >= 0.5 in, body 12 pt, captions and references 10 pt.
+% Double-blind: no names, affiliations, acknowledgments, links or PDF metadata.
+% Every number: see NUMBER_SOURCES.md in this directory.
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=0.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage[font=footnotesize,labelfont=bf,skip=3pt]{caption}
+\usepackage[hidelinks,pdfauthor={},pdfcreator={},pdfproducer={},pdfsubject={},pdfkeywords={},
+  pdftitle={Why identical rooms share a map: predictive learning forgets what it could know}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\pagestyle{empty}
+
+\begin{document}
+
+{\large\bfseries Why identical rooms share a map: predictive learning forgets what it could know\par}
+\vspace{3pt}
+
+\textbf{Summary.}
+\input{summary_body.tex}
+
+\textbf{The question.} Place fields repeat across identical compartments set side by side
+\cite{spiers2015,grieves2016}. Spiers et al.\ concluded that ``path integration is not used, or at
+least not spontaneously'' to tell such compartments apart \cite{spiers2015}. Yet the rat walked in
+through its own doorway, so the information existed. We ask why a learner would not keep it.
+
+\textbf{The model.} Recurrent networks (500 units) trained only to predict their next five views on
+random walks develop place cells \cite{levenstein2024}. Two closed rooms with identical landmarks are
+joined by a corridor, so every view in one room also occurs at the matching spot in the other; the
+inputs differ only at the corridor junction (Fig.~1a). An exact Bayesian filter over the maze gives,
+at every step, the best room accuracy that any learner could reach from the full history (the
+ceiling). A linear decoder reads the room from the network on held-out paths; the same decoder on a
+code of the current input alone gives the memoryless floor.
+
+\textbf{Two kinds of shared map.} Where the inputs cannot tell two places apart, no learner can.
+In an arena with a half-turn symmetry, a one-bit heading signal that a half-turn reverses lets
+networks tell a place from its twin (accuracy 0.952, 10 networks). A one-bit signal that a half-turn
+leaves unchanged does not (0.501, 10 networks). In the two rooms, the ideal observer cannot know the
+room on 79\% of room steps, so there the shared map is forced. On the other 21\% it is not.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig_cosyne.pdf}
+\caption{(a) The two rooms are translated copies; the junction is the only place where their inputs
+differ. (b) Room decoding on held-out paths against steps since the rooms last differed in the input
+(mean $\pm$ s.d., 8 networks); dotted, the ideal observer; dashed, a memoryless code. (c) Room
+knowledge kept at 20 steps or more (fraction of the ideal observer above the floor), one dot per
+network, against the largest loss reduction that remembering the room can give per knowable step;
+navy, prediction only; orange, an added room report on a random 0.8\%, 4\%, 20\% or 100\% of room
+steps; bars, medians. (d) Left: a value readout trained with reward in room A, scored on knowable
+steps; area under the curve for the rewarded zone against its twin in room B (dashed, chance). Right:
+the model's prediction for two identical cue cards crossed with a head-direction lesion.}
+\end{figure}
+
+\textbf{The network forgets a knowable room} (Fig.~1b). Room decoding stays at 0.96 or above up to
+ten steps after the rooms last differed. It falls halfway to the floor after 14.6 steps (range 13.9 to
+15.7 over 8 networks) and reaches the floor by about 30 steps.
+
+\textbf{Capacity, training window and rarity are not the cause} (Fig.~1c). With an added loss that
+asks the network to report the room on every room step, it keeps a median 0.95 of the ceiling
+beyond 20 steps (6 networks), against 0.009 for the same seeds trained on prediction alone. Paths and
+backpropagation three times as long leave the half-life at 15.0 steps, against 14.8 (6 seeds, paired
+Wilcoxon $p = 0.69$). The room changes the next five views on 0.8\% of knowable steps. A room report
+on a random 0.8\% of room steps keeps a median 0.67 (range 0.27 to 0.99, 6 networks). Reports on 4\%
+or more keep at least 0.95, so retention saturates; it is not a graded law.
+
+\textbf{What differs is the size of the payoff.} Per knowable step, remembering the room can lower
+the prediction loss by at most $2.2\times10^{-5}$, which is 6.1\% of the converged loss. A report on
+0.8\% of steps can pay up to $7.4\times10^{-3}$, 338 times more. Both are upper bounds on loss
+payoffs, not measured gradients.
+
+\textbf{Forgetting has a cost} (Fig.~1d). A temporal-difference value readout trained with reward in
+one room cannot tell it from the other on knowable steps (area under the curve 0.51, 6 networks).
+On networks trained with the room report it reaches 0.97. Under prediction alone, value learned in
+room A transfers in full to room B (ratio 1.03).
+
+\textbf{Predictions for animals.} First, rewarding room identity should make fields less alike.
+In the model, room-report networks repeat less (0.893 against 0.997, lower in 6 of 6 pairs), but they
+still repeat; Grieves et al.\ proposed learning-dependent separation \cite{grieves2017}. Second,
+with two identical cue cards on opposite walls \cite{lachance2024}, fields should repeat in only one
+of four conditions: two cards with a head-direction lesion (Fig.~1d). Both are model predictions,
+not findings.
+
+\textbf{What this means.} A map trained to predict keeps a distinction only when prediction pays
+enough for it. An animal's map may then keep only the distinctions its environment makes worth
+keeping.
+
+\vspace{-2pt}
+{\footnotesize\renewcommand{\section}[2]{\textbf{References}\par}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{spiers2015} Spiers HJ, Hayman RMA, Jovalekic A, Marozzi E, Jeffery KJ (2015) \emph{Cereb Cortex} 25:10--25.
+\bibitem{grieves2016} Grieves RM, Jenkins BW, Harland BC, Wood ER, Dudchenko PA (2016) \emph{Hippocampus} 26:118--134.
+\bibitem{levenstein2024} Levenstein D, Efremov A, Eyono RH, Peyrache A, Richards BA (2024) \emph{bioRxiv} 2024.04.28.591528.
+\bibitem{grieves2017} Grieves RM, Duvelle \'E, Wood ER, Dudchenko PA (2017) \emph{J Neurophysiol} 118:2378--2388.
+\bibitem{lachance2024} LaChance PA, Hasselmo ME (2024) \emph{Nat Commun} 15:8025.
+\end{thebibliography}}
+
+\end{document}

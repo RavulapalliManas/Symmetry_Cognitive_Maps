@@ -1,0 +1,17 @@
+A rat that walks into one of two identical rooms could know which room it is in, because it saw the
+way in. Yet its place fields often repeat across the rooms. Why would a learner discard what it
+could know? We trained recurrent networks only to predict their next view as they walked between two
+identical rooms joined by a corridor. The networks developed place fields that repeated across the
+rooms. An ideal observer given the same inputs knows the room on 21\% of room steps and never
+forgets it. The networks knew the room after passing the corridor junction, then lost it. Their room
+decoding fell halfway to chance 14.6 steps after the rooms last differed in the input. The cause is
+not capacity. A loss that asks the network to report the room kept a median 0.95 of the ideal
+observer's knowledge beyond 20 steps. The cause is not the training window. Training on paths three
+times longer left this half-life unchanged. The cause is not rarity. A room report on 0.8\% of
+steps, the same rate at which the room helps prediction, kept a median 0.67. What differs is size.
+At that rate, the report's largest possible payoff for remembering the room is 338 times
+prediction's. Forgetting has a cost. A value readout could not learn that reward was in one room: on
+steps where the room was knowable, it scored at chance (0.51). Networks that kept the room scored
+0.97. The model makes two predictions for animals. Rewarding room identity should make fields less
+alike across rooms. With two identical cue cards, fields should repeat only after a head-direction
+lesion. An animal's map may keep only the distinctions that its experience makes worth keeping.
