@@ -408,7 +408,7 @@ def part_decode(out_dir, runs, data, max_elig, threads, ckpts=None):
         ckp = Path(ckp)
         ck = torch.load(ckp, map_location='cpu', weights_only=False)
         sd = int(ck['meta']['seed'])
-        assert ck['meta']['mode'] == 'translation' and ck['meta']['k'] == 5
+        assert ck['meta']['mode'] == 'translation' and ck['meta']['k'] in (1, 5)   # k = 1: round 6 door test; states t <= 194 either way
         model = l5_load(ck).eval()   # handles the L5 LeakyLayerNorm cell; else model_from_checkpoint
         torch.manual_seed(sd)
         H = np.empty((len(room), model.rnn.cell.hidden_size), np.float32)
