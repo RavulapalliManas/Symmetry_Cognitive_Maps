@@ -10,7 +10,7 @@ aux = Path('Report/elife/main_best.aux').read_text(errors='replace')
 want = {'mainFigOverview': 'fig:overview', 'mainFigRooms': 'fig:rooms', 'mainFigMatched': 'fig:matched',
         'mainTabPhase': 'tab:phase', 'mainFigFoldmap': 'fig:foldmap', 'mainFigLesion': 'fig:lesion',
         'mainFigLearning': 'fig:learning', 'mainFigRecordings': 'fig:recordings', 'mainTabModels': 'tab:models',
-        'mainTabSignals': 'tab:encodings'}
+        'mainTabSignals': 'tab:encodings', 'mainFigOverfold': 'fig:overfold'}
 num = {}
 for macro, label in want.items():
     m = re.search(r'\\newlabel\{' + re.escape(label) + r'\}\{\{([^}]*)\}', aux)

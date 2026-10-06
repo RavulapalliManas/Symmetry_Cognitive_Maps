@@ -1,5 +1,18 @@
 # Citation provenance (borrowed numbers, quotes and paraphrases)
 
+## Normative extension, checked 2026-10-06
+
+- `still2010causal`: https://arxiv.org/abs/0708.1580, abstract, version revised
+  19 August 2010. Source: "causal filtering finds a graded model-complexity
+  hierarchy of approximations to the causal architecture." Supports the link
+  between predictive modeling and complexity constraints, not an optimality claim
+  about the pilot. The finite enumeration in the supplement is derived explicitly.
+- `still2009interactive`: https://arxiv.org/abs/0709.1948, abstract and journal
+  reference EPL 85 (2009) 28005. Source: "the observer's world model and action
+  policy should result in maximal predictive power at minimal complexity."
+  Supports the discussion of jointly specified policy and predictive model.
+  No empirical number is borrowed from either source.
+
 One entry per borrowed number, quote or close paraphrase in `elife/main_best.tex`. Each entry gives the
 source, the exact location, a link, and the date it was checked against the primary text. Earlier
 verified quotes (Grieves 2016, Harland 2017, Raju 2024, and others) are recorded in
@@ -153,3 +166,20 @@ fetch log in section 6). Local copies of the sources were in `/tmp/citecheck/` a
   also recorded 61 MEC/PaS grid cells in the visual landmark experiment, which did not change their firing
   patterns". Supports the Discussion sentence that entorhinal (MEC/PaS) grid cells did not change while
   postrhinal cells became bidirectional. Flagged for checking by a cold reader.
+
+## Standalone study report, checked 2026-10-06
+
+- Reopened https://arxiv.org/abs/0708.1580 and https://arxiv.org/abs/0709.1948.
+  Their abstracts support the bounded prior-work connections in `overfolding_study_report.tex`.
+  No borrowed numerical result is used.
+- https://arxiv.org/abs/2002.10689, title and abstract: establishes the prior
+  concept of usable information under computational constraints. The report does not identify
+  its fitted cross-entropy scores with that optimized theoretical quantity.
+- The Grieves connection is identified as background documented in the existing ledger.
+  No new animal number or literature-absence claim is introduced.
+
+## 2026-10-06: four method references added for the SI program sections
+- jezek2011: Crossref 10.1038/nature10439 (title, authors, Nature 478:246-249, 2011).
+- facco2017: Crossref 10.1038/s41598-017-11873-y (Sci Rep 7:12140, 2017).
+- cristianini2002: Crossref 10.7551/mitpress/1120.003.0052 (NIPS 14, pp. 367-374, 2002).
+- kornblith2019: arXiv API id 1905.00414 (title and four authors, 2019); cited as the arXiv version.

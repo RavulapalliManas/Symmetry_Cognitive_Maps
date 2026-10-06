@@ -22,11 +22,12 @@
 \newcommand{\mainFigMatched}{3}
 \newcommand{\mainTabPhase}{2}
 \newcommand{\mainFigFoldmap}{4}
-\newcommand{\mainFigLesion}{5}
-\newcommand{\mainFigLearning}{6}
-\newcommand{\mainFigRecordings}{7}
+\newcommand{\mainFigLesion}{6}
+\newcommand{\mainFigLearning}{7}
+\newcommand{\mainFigRecordings}{8}
 \newcommand{\mainTabModels}{3}
 \newcommand{\mainTabSignals}{1}
+\newcommand{\mainFigOverfold}{5}
 
 \definecolor{sec}{RGB}{22,45,74}
 \titleformat{\section}{\sffamily\large\bfseries\color{sec}}{\thesection}{0.6em}{}
@@ -487,6 +488,592 @@ as well as networks trained on it ($0.537$ against $0.538$), networks trained on
 chance ($0.504$), and field repetition stays at $0.997$. The networks show the cue, not a learned rate code
 .
 % ---- end of moved material ----
+
+% ---- program sections (rounds 1-3): every number printed by analysis/si_round3_numbers.py
+% ---- (output: program/si_round3_numbers_output.txt); declared predictions in program/PREDICTIONS_*.md and
+% ---- program/DESIGN_round3_20261005.md
+\section{The exact ceiling in the open arenas and the two-room maze}
+\label{si:ceiling}
+
+How well could any learner do? For a label $Y$ (the twin member in the open arenas, the room in the two-room
+maze) we computed, at every step $t$, the ceiling
+\begin{equation}
+B(t) \;=\; \mathbb{E}\Big[\max_y \Pr\big(Y_t = y \mid x_1,\dots,x_t\big)\Big],
+\label{si:eq:ceiling}
+\end{equation}
+the accuracy of the best possible readout of the whole input history. The posterior is exact. We enumerated
+every state (cell and heading) of each arena, rendered its view with the renderer used in training, took the
+transitions from the environment itself, and ran the forward filter of the training random walk on the inputs
+the network receives: the view, the speed bit and the head-direction signal. We averaged over $2{,}000$
+trajectories of $200$ steps per arena and signal. Training added input dropout and hidden-state noise; the
+filter does not model them, so $B$ is the noise-free ceiling and an upper bound for the trained networks.
+
+\paragraph{Validation.} In a small arena with a half-turn symmetry and no signal, $B = 0.500$ at every step. In a
+small arena with one unique landmark, $B$ rises to $1.000$. In the $C_4$ arena with the four-way label, $B$ at
+late steps is $0.25$ under \textit{const} and $0.5$ under \textit{axis}, the values the theorem gives.
+
+\paragraph{Open arenas.} Where the theorem forces a fold ($C_2$ and $C_4$ under \textit{axis} and
+\textit{const}), $B = 0.500$ at every step, and the networks read $0.501$ to $0.506$ (means over networks;
+Table~\ref{si:tab:ceiling}). Everywhere else the history resolves the twins: $B$ first reaches $0.999$ between
+step $6$ and step $15$. Memory matters most in the $C_1$ arena and under \textit{flip}: there the current
+input alone allows $0.750$ to $0.968$, and the history allows $1.0$. Outside the folded conditions the networks
+sit below $B$; Section~\ref{si:pipeline} asks why.
+
+\begin{table}[!htbp]
+\centering
+\caption{The exact ceiling $B$ against network accuracy, open arenas, half-turn twin label. CIL, the
+current-input limit (input-only posterior under the stationary state distribution, steps $t > 100$). $B$, mean
+over steps $1$--$200$ of $2{,}000$ trajectories. First step, the first step at which $B \geq 0.999$ (---: never).
+Networks, path-held-out decoder, mean [min, max] over $n$ networks.}
+\label{si:tab:ceiling}
+\small
+\begin{tabular}{llcccc}
+\toprule
+arena & signal & CIL & $B$ & first step & networks ($n$) \\
+\midrule
+$C_1$ & \textit{full}  & 0.968 & 1.000 & 6  & 0.967 [0.963, 0.972] (10) \\
+$C_1$ & \textit{flip}  & 0.943 & 1.000 & 8  & 0.963 [0.959, 0.966] (10) \\
+$C_1$ & \textit{axis}  & 0.881 & 0.999 & 13 & 0.964 [0.957, 0.968] (10) \\
+$C_1$ & \textit{const} & 0.879 & 0.999 & 13 & 0.960 [0.949, 0.968] (10) \\
+$C_2$ & \textit{full}  & 0.968 & 1.000 & 6  & 0.967 [0.961, 0.969] (10) \\
+$C_2$ & \textit{flip}  & 0.933 & 1.000 & 10 & 0.952 [0.947, 0.958] (10) \\
+$C_2$ & \textit{axis}  & 0.500 & 0.500 & --- & 0.501 [0.496, 0.510] (10) \\
+$C_2$ & \textit{const} & 0.500 & 0.500 & --- & 0.502 [0.488, 0.509] (10) \\
+$C_4$ & \textit{full}  & 0.966 & 1.000 & 7  & 0.970 [0.966, 0.974] (8) \\
+$C_4$ & \textit{flip}  & 0.750 & 0.996 & 15 & 0.917 [0.911, 0.924] (8) \\
+$C_4$ & \textit{axis}  & 0.500 & 0.500 & --- & 0.505 [0.498, 0.518] (8) \\
+$C_4$ & \textit{const} & 0.500 & 0.500 & --- & 0.506 [0.499, 0.519] (8) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Two-room maze.} The rooms differ only at the junction of the corridor. In translated rooms, therefore,
+the room is unknowable until the agent has seen the junction, whatever the network does
+(Table~\ref{si:tab:tworoom}). Of $301{,}357$ room steps, $239{,}314$ ($0.794$) come before the junction has been
+seen and have $B = 0.500$: the fold there is forced. The other $62{,}043$ ($0.206$) have $B = 1.000$. The
+junction view, not a full traversal of the corridor, resolves the room: a door-to-door traversal occurs in
+$0.008$ of the $2{,}000$ trajectories. Without any head-direction signal (\textit{const}) the junction still
+resolves the room, on $0.203$ of room steps in translated rooms and $0.186$ in rotated rooms. In rotated rooms
+under \textit{full}, the heading tells the rooms apart, and $0.999$ of $231{,}022$ room steps have
+$B \geq 0.99$.
+
+\begin{table}[!htbp]
+\centering
+\caption{The ceiling in translated rooms, signal \textit{full}, by what the agent has seen ($2{,}000$
+trajectories).}
+\label{si:tab:tworoom}
+\small
+\begin{tabular}{lrcc}
+\toprule
+room steps & steps & mean $B$ & share with $B \geq 0.99$ \\
+\midrule
+no corridor cell seen yet & 13{,}464 & 0.499 & 0.000 \\
+corridor seen, junction not seen & 225{,}850 & 0.500 & 0.000 \\
+junction seen, no full traversal & 61{,}382 & 1.000 & 1.000 \\
+after a full door-to-door traversal & 661 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Declared predictions.} The implementation checks held, and so did the predictions for the open arenas
+($B \geq 0.99$ after $20$ steps under \textit{full} and \textit{flip}) and for rotated rooms ($B \geq 0.99$ within
+$5$ steps of every one of $683$ room entries). The prediction for translated rooms held on the steps it named
+(after a full traversal, all $661$ steps have $B = 1.000$), but those steps are rare. Its premise, that the
+room is known after entry, failed for most room steps: the fold is forced on $0.794$ of them. Over-folding can
+be tested only on the junction-seen steps.
+
+\section{The decoder pipeline and its own ceiling}
+\label{si:pipeline}
+
+The networks read $0.952$ to $0.967$ in the open arenas where $B = 1.000$ (Table~\ref{si:tab:ceiling}). Is the
+gap of $0.033$ to $0.048$ in the code, or in the decoder? The decoder is held out on both paths and twin
+orbits: a logistic readout is trained on half of the trajectories and half of the orbits and tested on the
+other halves (four folds, $18{,}066$ test steps per arena and signal). We sent ideal codes through exactly
+this pipeline: the same trajectories, steps, labels, balancing and folds.
+
+\paragraph{A code that knows everything can read near chance.} A one-hot code of the true state reads $0.516$,
+and the exact posterior over states reads $0.518$ to $0.531$ ($C_1$ and $C_2$, \textit{full} and
+\textit{flip}). Both codes carry the label perfectly, but the test states are never seen in training, and a
+one-hot code gives a linear readout nothing to generalise from. The same one-hot code with the label appended
+reads $1.000$. The pipeline therefore measures \emph{linearly generalisable} twin information, not twin
+information.
+
+\paragraph{A smooth code reads near the ceiling.} A place code (Gaussian bumps over cells in the block of the
+current heading, plus the current input) reads $0.984$, $0.989$, $0.982$, $0.977$, $0.986$ and $0.999$ at
+widths of $0.5$, $1$, $1.5$, $2$, $3$ and $5$ cells (means over the four arena and signal cells). The networks'
+shortfall below $B$ is therefore not a limit of the decoder: a code exists that this pipeline reads at
+$0.999$.
+
+\paragraph{The shortfall is not in the readout either.} A multi-layer perceptron gains at most $0.008$ over the
+linear decoder on average ($n = 10$ networks per cell); it gains more than $0.01$ in $3$ networks, all under
+\textit{flip} in $C_2$. Between $0.80$ and $0.82$ of the linear decoder's errors fall on steps where the
+current input alone fixes the label. The networks lose twin information that their input carried.
+
+\paragraph{Kernel-target alignment predicts the reading.} Across the $40$ networks ($10$ per cell), pipeline
+accuracy follows the kernel-target alignment \citep{cristianini2002} of the code, that is, how much of the label lies along the
+leading eigenvectors of the code's kernel (Spearman $0.82$). Kernel-regression theory on the state-mean
+features \citep{canatar2021} predicts the accuracy of the $24$ place codes with a mean absolute error of
+$0.011$, against $0.45$ when the kernel eigenvalues are shuffled. It under-predicts the networks by $0.033$
+on average.
+
+\paragraph{Declared predictions.} The pipeline prediction (ideal codes read $0.95$ to $0.98$, so the gap is the
+pipeline's) failed: one-hot and posterior codes read near chance, and the best place code reads $0.999$. The
+nonlinear-decoder prediction held. The prediction that errors concentrate on input-ambiguous steps failed.
+Of the spectral predictions, the rise from chance at the narrowest width failed ($0.984$ at $0.5$ cells), the
+theory's accuracy held for place codes ($0.011$) and failed for networks ($0.033$, above the declared
+$0.02$), and the networks do not sit on the place codes' theory curve.
+
+\section{Predictive worth of remembering the room}
+\label{si:worth}
+
+What would remembering the room buy a predictor in translated rooms? We define the \emph{predictive worth}
+$V_k$ as the increase in the expected squared error of the best prediction of the next $k$ views when the room
+is forgotten on silent steps (steps whose input is the same in both rooms; the belief mass of each twin pair
+is split by its prior), computed exactly from the filter of Section~\ref{si:ceiling}. We report
+$v_k = V_k / L_{\mathrm{ref}}$, with $L_{\mathrm{ref}} = 3.60\times10^{-4}$ the mean converged held-out loss of
+$8$ translation networks (range $3.43\times10^{-4}$ to $3.79\times10^{-4}$). The predictor uses the forgetful
+belief's predictive mean, so $V_k$ is an upper bound.
+
+The future actions can be read in two ways. Under the \emph{policy} reading they are averaged over the random
+walk. Under the \emph{rollout} reading the prediction is conditioned on the actual future movement inputs,
+which the networks receive during their $k$-step rollout in training. The two readings diverge
+(Table~\ref{si:tab:worth}). Under rollout, worth grows with the horizon; under the policy reading it
+shrinks, because averaging over unknown turns washes out the room difference. At the networks' horizon,
+$k = 5$, worth under rollout is $0.061$ of the converged loss on junction-seen steps. Worth is sparse: it is
+non-zero on $0.0079$ of these steps. In rotated rooms worth is $0$ at every $k$ and under both readings,
+because the heading supplies the room again on every step.
+
+\begin{table}[!htbp]
+\centering
+\caption{Predictive worth $v_k$ of remembering the room, translated rooms, signal \textit{full}.}
+\label{si:tab:worth}
+\small
+\begin{tabular}{llcccc}
+\toprule
+steps & reading & $k = 1$ & $k = 5$ & $k = 20$ & $k = 50$ \\
+\midrule
+junction seen, $B \geq 0.99$ ($n = 57{,}774$) & policy  & 0.000 & 0.013 & 0.005 & 0.003 \\
+                                             & rollout & 0.000 & 0.061 & 0.325 & 0.997 \\
+all room steps ($n = 300{,}229$)             & policy  & 0.000 & 0.002 & 0.001 & 0.000 \\
+                                             & rollout & 0.000 & 0.012 & 0.062 & 0.192 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Declared predictions.} The prediction that worth at $k = 5$ is below $0.01$ of the loss failed under
+both readings ($0.013$ and $0.061$). The prediction that worth is near $0$ in rotated rooms held. The
+prediction that worth grows with $k$ held under rollout and failed under the policy reading.
+
+\section{Retention of the room after the last informative input}
+\label{si:retention}
+
+\paragraph{Definitions.} A room step is \emph{informative} when its view or heading signal differs from that
+of its twin in the other room (or the twin cell does not exist), and \emph{silent} otherwise. The lag $\tau$
+counts the steps since the last informative input. A state is eligible when it lies in a room, is silent, has
+$\tau \geq 0$ and has $B \geq 0.99$ from the exact filter run on the same path. Room decoding $R(\tau)$ uses a
+path-held-out logistic decoder (five folds grouped by path, training balanced between rooms per cell, scoring
+balanced per cell). The floor $F(\tau)$ is the same pipeline applied to a memoryless code (the current input
+plus noise) and to a code that adds a random vector per path; we average the two. The retained fraction is
+$\rho(\tau) = (R - F)/(B - F)$, and the half-lag is the first lag at which $\rho$ falls below $0.5$.
+
+\paragraph{The curve.} In the $8$ translation networks, room decoding is $0.986$ or above up to lag $9$, falls to
+$0.962$ at lag $10$, $0.814$ at lags $11$--$15$ and $0.618$ at lags $16$--$20$, and reaches the floor beyond
+lag $30$ (Table~\ref{si:tab:retention}). The half-lag is $14.6$ steps ($95\%$ $t$-interval over networks
+$14.0$ to $15.2$) with the logistic decoder and $14.4$ ($14.0$ to $14.8$) with a nearest-neighbour decoder. On
+lags of $20$ or more the networks keep a fraction $0.010$ of what the ceiling allows ($-0.009$ to $0.029$). An
+exponential decay does not describe the curve (root-mean-square error of the fit $0.209$): retention is flat
+near $1$ and then drops.
+
+\begin{table}[!htbp]
+\centering
+\caption{Retention of the room against the lag since the last informative input, translated rooms, $8$
+networks. $R$, room decoding (mean over networks; minimum in brackets); $F$, floor; $B = 1.0$ in every bin;
+$n$, scored states summed over networks.}
+\label{si:tab:retention}
+\small
+\begin{tabular}{lccccccccc}
+\toprule
+lag & 4 & 6 & 8 & 9 & 10 & 11--15 & 16--20 & 21--30 & 31--50 \\
+\midrule
+$R$ & 1.000 & 0.999 & 0.995 & 0.986 & 0.962 & 0.814 & 0.618 & 0.521 & 0.510 \\
+    & [1.000] & [0.996] & [0.992] & [0.973] & [0.936] & [0.777] & [0.590] & [0.492] & [0.490] \\
+$F$ & 0.483 & 0.505 & 0.497 & 0.501 & 0.496 & 0.498 & 0.499 & 0.500 & 0.507 \\
+$\rho$ & 1.000 & 0.997 & 0.991 & 0.971 & 0.925 & 0.630 & 0.236 & 0.042 & 0.005 \\
+$n$ & 346 & 2{,}108 & 5{,}104 & 6{,}262 & 7{,}132 & 21{,}394 & 20{,}740 & 19{,}728 & 19{,}652 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Two lag clocks.} An earlier analysis of the same networks reported a half-lag of about $5$ steps.
+That analysis started its clock at room entry. Ours starts at the last informative input, which comes earlier,
+because the corridor arms look the same as their twins and so count as silent: our lag exceeds the entry lag
+by at least $3$ steps and by a median of $8$ to $9$. We re-ran both pipelines on identical networks and
+inputs and changed one factor at a time (Table~\ref{si:tab:reconcile}). Changing only the clock moves the
+other pipeline from $5.10$ to $17.27$ steps and ours from $14.61$ to $6.43$. No other single factor (hidden
+noise, ceiling filter, per-bin or pooled decoder, path set, path length) moves either by more than $0.95$
+steps. The half-lag of $14.6$ is the one measured from the last informative input.
+
+\begin{table}[!htbp]
+\centering
+\caption{Half-lag of retention under one-factor changes, $8$ translation networks.}
+\label{si:tab:reconcile}
+\small
+\begin{tabular}{lc}
+\toprule
+configuration & half-lag (steps) \\
+\midrule
+entry clock, as run & 5.10 \\
+entry clock, clock changed to the last informative input & 17.27 \\
+last-informative clock (ours), as run & 14.61 \\
+last-informative clock, clock changed to room entry & 6.43 \\
+largest change from any other single factor & 0.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Declared predictions.} The prediction that the room is lost within $3$ steps held in its tail clause
+(retention reaches the floor) and failed in its timing. The prediction of a time constant of $1$ to $5$ steps
+failed (half-lag $14.6$). The prediction that rotated rooms have no silent steps held (silent fraction $0$).
+
+\section{What is kept: $k$-step predictive equivalence}
+\label{si:bisim}
+
+A next-$k$ predictor has to keep two histories apart only if they predict different next $k$ views; histories
+that predict the same are $k$-step bisimilar \citep{givan2003, ferns2004}. For every junction-seen room step
+we computed exactly whether the room changes the distribution of any of the next $k$ views, given the actual
+future movement inputs ($d_k = 1$) or not ($d_k = 0$). On $57{,}774$ steps, $d_5 = 1$ on $0.0079$ of them,
+the same steps on which predictive worth is non-zero (per-step agreement $1.000$). With $k = 1$, no step has
+$d_1 = 1$.
+
+If the networks kept what prediction needs, they would keep the room where $d_5 = 1$ and drop it where
+$d_5 = 0$. They do not (Table~\ref{si:tab:bisim}). Six to ten steps after the junction they keep the room
+where it changes nothing ($0.981$); more than twenty steps after it they lose the room where it matters
+($0.538$, against a floor of $0.534$). Across distance-to-door bins, room decoding tracks the share of steps
+with $d_5 = 1$ (median Spearman $0.91$ over $8$ networks). Restricted to steps more than $20$ steps after the junction,
+the gain above the floor does not track it (median Spearman $-0.17$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Room decoding against the time since the junction was seen and against whether the room changes the
+next five views, translated rooms, $8$ networks. $n$, scored states per network.}
+\label{si:tab:bisim}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{$d_5 = 0$} & \multicolumn{3}{c}{$d_5 = 1$} \\
+steps since junction & network & floor & $n$ & network & floor & $n$ \\
+\midrule
+6--10       & 0.981 & 0.492 & 1{,}268  & 0.995 & 0.417 & 24 \\
+11--20      & 0.699 & 0.503 & 4{,}934  & 0.807 & 0.458 & 48 \\
+more than 20 & 0.499 & 0.497 & 48{,}970 & 0.538 & 0.534 & 354 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Declared predictions.} The equality of the $d_5 = 1$ share and the non-zero-worth share held exactly.
+The prediction that decoding is high where $d_5 = 1$ and near the floor where $d_5 = 0$ failed. The prediction
+that $k = 1$ explains decoding worse than $k = 5$ could not be tested: $d_1 = 0$ on every step, so the $k = 1$
+correlation is undefined.
+
+\section{The memory subspace}
+\label{si:memory}
+
+\paragraph{Definition.} For each informative step followed by silent room steps, we ran a paired path: the same
+inputs from the next step on, started from the network's state at the twin in the other room. The paired path
+differs only in its history. The memory subspace $W$ holds $95\%$ of the variance of the state differences
+between the two paths over lags $0$ to $30$, from $63$ to $106$ such episodes per network on paths not used for
+testing. $W$ has $20$ to $24$ dimensions of $500$ ($4$ to $5$ at $80\%$, $10$ to $12$ at $90\%$, $76$ to $81$ at
+$99\%$; $8$ networks).
+
+\paragraph{Ablation.} We projected $W$ out of the state at every step from the last informative input on,
+before the state is read out and fed back, and retrained the room decoder on the ablated states. On the lags
+where intact decoding is $0.9$ or above (lags $7$ to $10$; $8$ to $10$ in $2$ networks; $578$ to $824$ states
+per network), room decoding falls from $0.968$--$0.996$ to $0.458$--$0.520$, against a floor of $0.473$--$0.525$.
+Position within a room is still decoded at $R^2 = 0.997$ to $0.998$ (intact $0.9996$). Removing a random
+subspace of equal dimension, nearly equal variance (ratio $0.97$ to $1.02$) and orthogonal to $W$ changes room
+decoding by $-0.006$ to $0.014$ and leaves $R^2$ at $0.994$ to $0.996$. The random subspace costs the map more
+than $W$ does. Table~\ref{si:tab:ablation} gives the full curve.
+
+\begin{table}[!htbp]
+\centering
+\caption{Room decoding with the memory subspace $W$ or a random subspace removed at every step, $8$
+translation networks (means; $n$, scored states summed over networks).}
+\label{si:tab:ablation}
+\small
+\begin{tabular}{lccccccccc}
+\toprule
+lag & 5 & 6 & 7 & 8 & 9 & 10 & 11--15 & 16--20 & 21--30 \\
+\midrule
+intact            & 1.000 & 1.000 & 0.996 & 0.994 & 0.983 & 0.965 & 0.813 & 0.612 & 0.533 \\
+$W$ removed       & 0.469 & 0.500 & 0.481 & 0.485 & 0.508 & 0.487 & 0.495 & 0.504 & 0.507 \\
+random removed    & 0.998 & 0.998 & 0.997 & 0.994 & 0.984 & 0.965 & 0.838 & 0.637 & 0.539 \\
+floor             & 0.498 & 0.483 & 0.499 & 0.511 & 0.490 & 0.501 & 0.493 & 0.506 & 0.500 \\
+$n$               & 182 & 592 & 862 & 1{,}420 & 1{,}764 & 1{,}964 & 12{,}342 & 13{,}022 & 12{,}580 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Swap.} At a single lag $L$, we replaced the $W$ component of the state with that of the paired path
+and read the room with a fixed decoder (Table~\ref{si:tab:swap}). The swap flips the readout to the other room
+on $0.932$ of episodes at $L = 8$ ($0.8$ or more in $7$ of $8$ networks) and on $0.804$ at $L = 10$ ($5$ of $8$
+networks), and on $0.009$ or fewer at $L \geq 30$, where the memory is gone. Three steps after the swap the flip
+survives on $0.487$ of episodes ($L = 8$) and $0.323$ ($L = 10$). At $L = 0$ the swap flips only $0.369$, but
+there the fixed decoder, fitted on lags $\geq 1$, reads the intact state correctly on only $0.629$. The control
+swap, the $W$ component of another episode in the same room, flips $0.141$ to $0.450$; the larger values occur
+at long lags, where the intact readout is near chance.
+
+\begin{table}[!htbp]
+\centering
+\caption{Swapping the $W$ component with that of the paired path at lag $L$, $8$ translation networks (means;
+$n$, episodes summed over networks).}
+\label{si:tab:swap}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+$L$ & 0 & 8 & 10 & 15 & 20 & 30 & 40 \\
+\midrule
+intact readout correct & 0.629 & 0.973 & 0.923 & 0.631 & 0.599 & 0.542 & 0.489 \\
+swap flips the readout & 0.369 & 0.932 & 0.804 & 0.285 & 0.108 & 0.009 & 0.000 \\
+control swap flips     & 0.169 & 0.141 & 0.258 & 0.414 & 0.450 & 0.402 & 0.445 \\
+$n$                    & 627 & 235 & 372 & 496 & 532 & 551 & 536 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Validation.} In a synthetic network with a planted memory direction, $W$ contains the planted direction
+(squared projection $0.9997$), and all three predictions held. In a synthetic network without memory, no lag
+reaches intact decoding of $0.9$, so the tests do not apply.
+
+\paragraph{Declared predictions.} The ablation prediction (room at the floor within $0.03$, map kept) held in
+$7$ of $8$ networks; in the eighth, one lag bin sits $0.067$ above the floor. The random-control prediction held
+in $8$ of $8$. The swap prediction (flip on $0.8$ or more of paths for all $L \leq 10$, and on $0.2$ or less for
+$L \geq 30$) held in $1$ of $8$ networks. It failed at $L = 0$ (per-network flips $0.000$ to $0.803$) and, in
+some networks, at $L = 8$ or $10$; the long-lag clause held in all $8$.
+
+\section{Dynamics: timescales, fixed points, the slow manifold of the map and the room manifolds}
+\label{si:dyn}
+
+\paragraph{Jacobian timescales.} We linearised the recurrent update at silent room steps, with the input held at
+its actual next value. The slowest mode has $|\lambda| = 0.726$ (timescale $3.1$ steps; median over $8$
+translation networks) and $0.788$ ($4.2$ steps) in rotation networks. In the $C_2$ arena it has
+$|\lambda| = 0.877$ ($7.6$ steps; $10$ networks each under \textit{full} and \textit{axis}). The slow modes
+overlap the position subspace ($0.152$ against a null of $0.027$, translation) more than the room-difference
+subspace of the first five steps after entry ($0.026$ against $0.014$). On a synthetic network with a planted
+mode of $|\lambda| = 0.950$, the method returns a timescale of $19.5$ steps, the planted value.
+
+The half-lag of retention ($14.6$ steps) is longer than the slowest linear timescale ($3.1$ steps). One
+slow linear mode therefore does not hold the memory.
+
+\paragraph{Fixed points.} We iterated the update with the input held at a room-interior view, from network states
+recorded in both rooms, at $160$ matched positions ($8$ networks). In translated rooms the network converges to
+a single stable point at $160$ of $160$ positions: no second state exists that could hold the room. In rotated
+rooms with the actual (rotated) held inputs, $159$ of $160$ positions have two or more stable points, none shared
+between the rooms. With an \emph{identical} held input in both rooms, $44$ of $160$ positions still have two or
+more stable points ($3$ to $8$ per network), and at $31$ of these $44$ the states from room A and the states from
+room B converge to different points. Rotated-room networks thus hold room-specific states that the current
+input does not supply, although remembering the room is worth $0$ there (Section~\ref{si:worth}).
+
+\paragraph{The map as a slow manifold.} In the open arenas ($C_1$ and $C_2$, \textit{full} and \textit{axis}, $10$
+networks each), we estimated the tangent space of the map at each state by local principal components of
+nearby position-mean states ($4$ to $5$ dimensions). The five slowest Jacobian modes overlap the tangent space
+$7.5$ to $8.5$ times more than a random subspace of equal dimension. Tangent directions are slower than normal
+directions ($|\lambda|$ $0.89$ to $0.94$ against $0.32$ to $0.34$). Finite-time Lyapunov exponents (FTLE) over
+$10$ steps of the actual input stream are smaller in magnitude along the tangent ($0.331$ to $0.369$) than
+along the normal directions ($0.451$ to $0.497$). The map is a slowly contracting manifold, an approximate
+continuous attractor; a synthetic ring attractor passes the same tests.
+
+\paragraph{The memory is not a slow direction.} Along $W$, the leading 10-step FTLE is $-0.419$, a time constant
+of $2.38$ steps ($2.32$ to $2.46$ across networks), close to that of a random direction ($2.47$ steps). The
+declared target was the half-lag divided by $\ln 2$, $21.06$ steps. The memory decays at the same local rate as
+any other direction, and still lasts about $15$ steps.
+
+\paragraph{Room manifolds.} For each pair of twin states we compared the distance between the two rooms' mean
+states with the spread of states within a room (bias-corrected ratio, median over $8$ networks). In translated
+rooms the ratio falls from $0.978$ at lags $3$--$5$ to $0.512$ at $6$--$10$, $0.151$ at $21$--$30$ and $0.100$ at
+$31$--$50$, the level of a null computed between two random halves of one room ($0.098$ to $0.214$). In rotated
+rooms (lag counted from room entry) the ratio stays between $3.26$ and $4.77$ at every lag. The two-nearest-
+neighbour estimate \citep{facco2017} of the intrinsic dimension of the room states, per heading, is $1.55$ to $1.83$ (medians;
+range $1.40$ to $1.98$). Pooling the two rooms adds $-0.125$ dimensions in rotation and $0.002$ in translation
+beyond lag $30$.
+
+\paragraph{Connectivity.} A rank-$20$ approximation of the recurrent weights captures $0.476$ of the coupling from
+$W$ to $W$ (null $0.051$) and $0.886$ of the coupling from the input to $W$ (null $0.008$). $W$ is not aligned
+with a few singular directions: its participation ratio on the singular basis is $124.6$ (random subspace
+$307.9$).
+
+\paragraph{Declared predictions.} No slow mode for the room: failed in both parts in translation (slowest
+$|\lambda|$ $0.726$, declared bound $0.7$; overlap with the room subspace above the null in $8$ of $8$ networks)
+and in rotation ($0.094$ against $0.019$). One fixed point per held input: held in translation; failed in
+rotation under identical input ($44$ of $160$). Slow manifold of the map: held in $10$ of $10$ networks in every
+arena and signal, for both the overlap and the FTLE test. Memory along $W$ at the behavioural timescale: failed
+($2.38$ against $21.06$ steps, $0$ of $8$ networks). Room manifolds merge in translation and stay apart in
+rotation: held. Intrinsic dimension $2$ to $4$: failed ($1.55$ to $1.83$); the pooling clause held. Low-rank
+connectivity with $W$ on fewer than $10$ singular directions: failed ($0.476$ of the coupling, participation
+ratio $124.6$).
+
+\section{Teleportation}
+\label{si:teleport}
+
+\paragraph{Protocol.} The design follows the teleportation experiment of \citet{jezek2011}. An agent walks in one room until the exact filter identifies the room ($B \geq 0.99$). Its
+state is then replaced by the twin state in the other room: the same position within the room and the same
+heading in the room's own frame. The hidden state is continuous across the switch, and the walk continues
+inside the destination room. In a sham condition the same path continues without the switch. A logistic room
+decoder, fitted on intact paths, reads the room (held-out accuracy $0.998$ to $1.000$ in rotation networks).
+The ideal observer is the exact filter with a small teleport hazard. The lag is the first step after the
+teleport at which the readout favours the destination room.
+
+\paragraph{Rotated rooms.} The ideal observer switches at once (median lag $0$), because the heading signal
+changes at the teleport. The networks do not. Over $3{,}200$ teleports ($8$ networks, $400$ each), the decoder's
+median lag is $6$ steps (network medians $5$ to $6$), and the readout switches within one step on $0.016$ of
+teleports. A readout that needs no decoder, namely which room's upcoming views the network's own five-step
+prediction matches better, gives a median lag of $3$ steps (ties on $0.017$ of steps; the true future views
+pick the true room on $0.982$ and tie on $0.018$). The sham never switches. The lag does not depend on one subset
+of teleports: across the time since room entry ($1$--$5$, $6$--$15$, $16$--$50$, $51$ or more steps), position
+class (centre, wall, corner), heading and origin room, the median decoder lag lies between $4$ and $6$ steps and
+the prediction-based lag between $2$ and $4$. In an earlier run with $300$ teleports per network, a mixed
+readout (posterior between $0.2$ and $0.8$) occurred on $0.065$ of teleports averaged over the first five steps,
+with a peak of $0.172$ at step $5$.
+
+\paragraph{Translated rooms.} Nothing in the input marks a teleport between translated rooms, so the readout
+cannot switch. Teleport and sham give identical readouts (largest difference $0.0$ in every network), and the
+ideal observer never switches. Teleports at lags $3$ to $8$ show only the fading memory: the share of
+teleports read as the other room is $0.149$ three steps after, $0.473$ six steps after and $0.500$ nine steps
+after, matching the decoder's held-out accuracy at those lags ($1.0$ at lag $8$, $0.95$ at lag $10$, $0.652$ at
+lag $15$).
+
+\paragraph{Does the room attractor cause the lag?} We ran three tests on $300$ teleports per rotation network.
+\begin{enumerate}
+\item Kick to the new room. Placing the pre-teleport state on the nearest recorded state of the destination
+room (same position, heading and input) removes the lag: the readout switches within one step on $1.000$ of
+teleports in every network, against $0.003$ to $0.017$ intact.
+\item Random kick. A kick of the same size in a random direction does not: the readout switches within one step
+on $0.039$ to $0.081$ of teleports (median lags $4.8$ to $6.0$).
+\item Depth. Across teleports, the lag correlates with the depth of the pre-teleport state in the old room's
+basin under the held post-teleport input (Spearman $0.298$ pooled, $2{,}297$ teleports; positive in $8$ of $8$
+networks, $0.182$ to $0.396$). A secondary depth, measured with the actual post-teleport inputs, gives
+$0.421$.
+\end{enumerate}
+These tests do not show that the attractor causes the lag. Under the held post-teleport input, the
+pre-teleport state lies outside the destination basin on only $0.253$ of teleports ($0.180$ to $0.317$ per
+network). The median lag is $8$ steps on those teleports ($n = 607$) and still $6$ steps on the others
+($n = 1{,}793$), where no old basin exists. The kick test cannot tell an attractor from its absence: a synthetic
+leaky network with no second stable state also switches within one step after the kick on $0.997$ of
+teleports. The contraction rate of the linearised flow over the first five steps toward the destination states does not predict
+the lag either (Spearman $-0.096$, $3{,}200$ teleports; $-0.242$ to $0.008$ per network). The contraction
+measured on the nonlinear trajectory does ($-0.629$), but it uses the state four steps after the teleport,
+inside the switching window, so it partly measures the switch itself.
+
+\paragraph{Declared predictions.} Switch within one step on $0.9$ or more of teleports: failed ($0.016$). Mixed
+readout on fewer than $0.1$ of steps: held on the declared average ($0.065$). Lag of $4$ to $10$ steps in every
+stratum: held. Decoder-free lag within $2$ steps of the decoder's: failed ($3$ against $6$). Translated rooms keep
+the old room and the ideal observer does too: held for the ideal observer and for the identity of teleport and
+sham; the declared median lag of $8$ or more steps failed ($5$ steps to the first crossing, which marks the
+fading of the memory, not a switch). Kick removes the lag: held. Random kick does not: held. Depth correlation
+of $0.3$ or more: failed ($0.298$). Linearised contraction predicts the lag better than depth: failed.
+
+\section{Group representation, remapping, universality and the causal-state machine}
+\label{si:structure}
+
+\paragraph{Group representation.} We fitted a linear map $R$ from the mean state at a position to the mean state
+at its half-turn twin ($C_2$ arena, $10$ networks per signal). $R$ predicts held-out data well (explained
+variance $0.977$ under \textit{full}, null $0.114$), but it predicts equally well in the $C_1$ arena, which
+has no symmetry ($0.970$). The fit reflects the smoothness of a spatial code, not a learned symmetry. $R$ is
+not close to an involution (relative error of $R^2 - I$ $0.329$). The share of the code in the antisymmetric
+part is $0.378$ under \textit{full}, $0.255$ under \textit{flip} and $0.000$ under \textit{axis} and
+\textit{const}. The recurrent weights do not commute with $R$ (relative commutator $0.577$, against $1.177$ for
+random maps; $1.252$ against $1.317$ on reliably estimated directions). The input weights do ($0.294$ against
+$1.467$). The fold is carried by the input, not by a symmetry of the recurrence. Declared predictions: the
+explained-variance clause held and the involution clause failed; the antisymmetric share held; the arena
+contrast failed ($0.963$ in $C_1$ under \textit{axis} against $0.977$, declared difference $0.1$); the
+commutation of the recurrent weights failed.
+
+\paragraph{Remapping class.} Rotated rooms are neither global nor rate remapping in the sense of
+\citet{leutgeb2005} (see also \citealt{fuhs2005}). The population-vector correlation between the rooms at
+twin positions is $0.332$ ($0.208$ with each unit's mean removed; $8$ networks), above the level between
+different positions ($0.188$) and below the split-half level within a room ($0.995$). In the arena frame, with
+the rotation undone, it is $0.625$ ($0.606$). Of the units that are place cells in a room, $0.272$ keep their
+field within one cell in the other room, $0.638$ move it and $0.090$ have a field in one room only. The map of a
+rotated room follows the global heading frame more than the room's own landmarks. In translated rooms the
+correlation is $0.997$. The declared prediction (global remapping, correlation $0.2$ or less, and fewer than
+$20\%$ of units with a field kept) failed: the raw correlation is $0.332$, and a fraction $0.249$ of units keep a
+field.
+
+\paragraph{Universality across seeds.} We compared the symmetric (folded) and antisymmetric (twin-separating)
+parts of the position-mean code across $45$ pairs of networks with linear centred kernel alignment (CKA; \citealp{kornblith2019}). One
+network of a pair is measured on even paths and the other on odd paths. This cross-half CKA removes the
+sampling noise that two networks share when both are read on the same paths. Under \textit{full}, both parts
+are shared ($0.991$ and $0.991$; symmetric above antisymmetric in $24$ of $45$ pairs); under \textit{flip},
+$0.993$ and $0.991$. Under \textit{axis} the antisymmetric part is noise: cross-half CKA $0.105$, equal to its
+split-half reliability within one network ($0.105$), although same-path CKA gives $0.983$. Declared
+prediction: the symmetric part is shared (held); it is shared more than the antisymmetric part under
+\textit{full} (failed).
+
+\paragraph{The causal-state machine.} Two histories are in the same causal state when they predict the same
+distribution of the next $k$ views for every sequence of future movement inputs \citep{shalizi2001computational}.
+We built the exact machine for $k = 5$ (brute-force checks agree on $1.000$ of $12$ tests). In the $C_2$ arena it
+has $2{,}557$ states under \textit{full} and $1{,}279$ under \textit{axis}, half as many: the folded machine. In
+translated rooms the machine has $625$ states at $k = 5$ and $1{,}101$ in the limit of long horizons; in rotated
+rooms, $1{,}414$ and $1{,}422$. Networks recover the machine only in part. Clustering their states into as many
+clusters as the machine has states gives an adjusted Rand index of $0.42$ to $0.54$ (means per condition;
+untrained networks $0.029$ to $0.036$; the exact belief $0.900$ to $1.000$). The cluster of the next state matches
+the machine's transition on $0.531$ to $0.850$ of steps, against $0.977$ to $0.999$ for the exact belief.
+Declared predictions: the folded machine has half the states (held); the networks match the machine (adjusted
+Rand index $0.8$ or more; failed) and its transitions ($0.9$ or more; failed).
+
+\section{Retrained controls: training window, a room-report loss and a decorrelated heading}
+\label{si:retrained}
+
+Each control changes one thing in training and is compared with networks trained unchanged from the same seeds
+($6$ seeds per arm unless stated). Retention is measured as in Section~\ref{si:retention}; intervals are
+bootstrap $95\%$ intervals over networks; paired tests are exact Wilcoxon signed-rank tests.
+
+\paragraph{Training window.} Training paths and truncated backpropagation of $600$ steps instead of $200$ leave the
+half-lag unchanged: $14.99$ steps ($14.41$ to $15.57$) against $14.84$ ($14.06$ to $15.68$) for the same seeds
+trained unchanged. The ratio is $1.010$ ($0.956$ to $1.060$; longer in $4$ of $6$ pairs, $p = 0.6875$). The tail
+stays at the floor ($0.017$ against $0.021$). The window of credit assignment does not cut the memory short.
+Declared predictions: growth below $50\%$ held; growth above $100\%$ failed.
+
+\paragraph{Room-report loss.} An added loss that asks the network to report the room on every room step makes the
+network keep the room. On lags of $20$ or more, retention is $0.990$ ($0.979$ to $1.000$) against $0.021$ for the
+same seeds trained unchanged (higher in $6$ of $6$ pairs, $p = 0.0312$), and it never falls to half in any of the
+$6$ networks. Map quality is $0.997$ of the baseline. A network of this size can therefore hold the room
+indefinitely. Room decoding over all room steps rises only to $0.580$, because most room steps come before the
+junction (Section~\ref{si:ceiling}). Declared prediction: tail retention $0.8$ or more with the map kept: held.
+
+\paragraph{Heading decorrelated from the room in training.} During training only, the heading input of rotation
+networks came from an independent random walk; evaluation used the true heading. With identical held inputs, no
+position has two stable points in the retrained networks ($0$ of $40$), against $31$ of $120$ in the same-seed
+networks trained unchanged. The evidence is weak. The decorrelated arm was evaluated on $2$ networks and $40$
+positions, not $6$ networks and $120$, and the paired test on $2$ networks cannot fall below $p = 0.5$. The
+declared prediction ($2$ of $40$ or fewer) held, on this weak evidence.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figS_program_overview.pdf}
+\caption{\textbf{What the networks keep beyond the forced fold.} (\textbf{a}) Translated rooms: share of
+$301{,}357$ room steps on which the exact ceiling is $0.5$ because the junction has not been seen ($0.79$) and on
+which it is $1.0$ ($0.21$); $2{,}000$ trajectories (Section~\ref{si:ceiling}). (\textbf{b}) Room decoding against
+the steps since the last informative input (log axis), $n = 8$ translation networks, mean $\pm$ s.d.; dashed, the
+memoryless floor; dotted, the ceiling (Section~\ref{si:retention}). (\textbf{c}) Room decoding against the steps
+since the junction was seen, split by whether the room changes the next five views (red) or not (grey); mean
+$\pm$ s.d.\ over $n = 8$ networks; dashed, floor (Section~\ref{si:bisim}). (\textbf{d}) Room decoding with the
+memory subspace $W$ removed at every step (red), with a random subspace of equal dimension and variance removed
+(green), intact (blue), and the floor (dashed); lag bins with at least $100$ scored states in a network,
+$n = 8$ networks; the title gives the lowest within-room position $R^2$ after removing $W$
+(Section~\ref{si:memory}). (\textbf{e}) Rotated rooms: share of teleports read as the new room against the steps
+after the teleport, by the decoder (squares), by the network's own five-step predictions (circles), and the
+ideal observer's mean posterior (line); $n = 8$ networks $\times$ $400$ teleports (Section~\ref{si:teleport}).
+(\textbf{f}) Distance between the two rooms' state manifolds divided by the spread within a room, log--log, median
+over $n = 8$ networks per arrangement; for rotation the lag counts steps since room entry, because no rotated-room
+step is silent; dotted, ratio $1$ (Section~\ref{si:dyn}).}
+\label{si:fig:program}
+\end{figure}
+
+The main-text section on over-folding (main text Fig.~\mainFigOverfold) rests on Sections~\ref{si:ceiling} to
+\ref{si:memory} and \ref{si:retrained}; Fig.~\ref{si:fig:program} summarises them.
+
+% ---- end of program sections ----
+
 
 \section{Place-field rate maps, all extracted units}
 
@@ -1255,6 +1842,167 @@ room into the next one, but we did not test it. Two declared predictions failed:
 would stay within $0.02$, and that untrained slow networks would already hold the room. The time-in-room
 bins are not balanced by local cell; in the standard networks, balancing them changes the entry bin
 from $0.632$ to $0.645$.
+
+\section{Prediction under a representation constraint}
+\label{secS:normative}
+
+\paragraph{The experienced process.}
+Let $S_t$ be the physical state, including position and heading, $O_t$ the observation,
+$A_t$ the action, and $H_t=(O_0,A_0,\ldots,A_{t-1},O_t)$ the available history.
+With initial distribution $p_0$, transition kernel $T$, observation kernel $G$, and fixed
+policy $\pi$, the probability of an experienced trajectory is
+\[
+ p_0(s_0)G(o_0\mid s_0)
+ \prod_{t=0}^{n-1}\pi(a_t\mid h_t)T(s_{t+1}\mid s_t,a_t)G(o_{t+1}\mid s_{t+1}).
+\]
+Geometry and movement determine $T$; landmark arrangement, visual access, and sensory noise
+determine $G$. The policy changes the distribution of histories, not the physical placement
+of landmarks. Two histories can be predictively equivalent under one policy and separable
+under another. Here the policy is externally specified, not learned.
+
+\paragraph{The normative question.}
+For a specified future target $Y_t$, a deterministic finite encoder $Z_t=e(H_t)$ and a
+prediction rule $g$ have risk $\mathbb{E}[\ell(Y_t,g(Z_t))]$. Fix a finite set of possible
+histories and use the entropy $\mathcal H(Z_t)$, in bits, as representation cost. The
+restricted benchmark is
+\[
+ D_{\mathrm{det}}(C)=\min_{e:\,\mathcal H(e(H_t))\leq C}\;
+                       \min_g\mathbb{E}[\ell(Y_t,g(e(H_t)))].
+\]
+The expectation uses the stated experienced process. This is a deterministic finite-encoder
+benchmark, not the unrestricted stochastic rate--distortion function. Entropy is an explicit
+coding cost, not a measured metabolic cost or a count of neurons. In a recurrent implementation,
+the additional requirement that the code be recursively updatable can further restrict the
+admissible encoders. We do not impose or infer that requirement from this one-episode example.
+The connection to predictive complexity follows \citet{still2010causal}; policy-dependent
+predictive modeling is developed by \citet{still2009interactive}.
+
+\paragraph{A tractable observation process.}
+Each episode has balanced binary identity $X\in\{0,1\}$. An informative location is visited
+with probability $q$, independently of identity. This parameter summarizes a fixed policy's
+encounter probability. If visited, the observation reports identity with error probability
+$\eta\in[0,1/2]$; otherwise the observation is a distinct no-cue symbol. The observation
+$U$ therefore has probabilities $(q/2,1-q,q/2)$ and identity posteriors
+$(\eta,1/2,1-\eta)$. Afterward there is no further identifying observation before the target
+$Y=\Delta X+\xi$, where $\xi$ is independent, zero-mean noise with variance $\sigma^2$.
+Thus $q$ changes encounter frequency, $\eta$ changes evidence reliability, and $\Delta$
+changes predictive benefit. This reduced process does not model the distribution of silent
+gap lengths or gradual recurrent memory loss.
+
+For any partition of the nonzero-probability observations, let $w_z=P(Z=z)$ and
+$b_z=P(X=1\mid Z=z)$. Squared error is minimized by $g(z)=\Delta b_z$, giving
+\[
+ \mathcal H(Z)=-\sum_z w_z\log_2 w_z,\qquad
+ D(e)=\sigma^2+\Delta^2\sum_z w_zb_z(1-b_z).
+\]
+The risk follows by conditioning on $Z$ and using the conditional variance of a Bernoulli
+variable. Exhaustively enumerating the partitions gives the global optimum within this
+encoder family. The constant encoder has risk $\sigma^2+\Delta^2/4$; retaining the whole
+observation gives $\sigma^2+\Delta^2[(1-q)/4+q\eta(1-\eta)]$.
+At $q=0$ or $\eta=1/2$, the observation provides no identity evidence and the curve is flat.
+At $\Delta=0$, identity has no predictive benefit even when it is observable. These limits
+separate missing evidence from an irrelevant target distinction.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact deterministic cost--error frontier for the illustrative process with
+$q=0.5$, $\eta=0.1$, $\Delta=1$, and $\sigma=0$. Each row becomes feasible at its listed
+cost. Between successive listed costs the optimum remains at the preceding row: the frontier
+is a staircase, without interpolation or stochastic time-sharing.}
+\label{tabS:normative}
+\begin{tabular}{lrr}
+\toprule
+Encoder & Cost (bits) & Minimum squared error \\
+\midrule
+One code for all observations & 0 & 0.250000 \\
+One cue separated; other observations merged & 0.811278 & 0.196667 \\
+Each observation has a distinct code & 1.500000 & 0.170000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Comparison with the landmark pilot.}
+The exploratory pilot contains four trained seeds in each of three translated-room landmark
+conditions. All twelve networks were evaluated at the final checkpoint. The information analysis
+also evaluates the same networks at training steps 0, 20{,}000, 40{,}000, 60{,}000 and 80{,}000.
+These repeated checkpoints are not independent networks. Linear logistic and nonlinear
+gradient-boosted decoders hold out whole paths and balance local cell between rooms within
+each fold and lag bin. Scores use silent room-interior steps with observer ceiling at least
+0.99. The clock counts steps since the last distinguishing input. Comparing the original and
+corrected clocks on identical pilot paths changed no room-interior lags.
+
+Table~\ref{tabS:pilotinformation} reports actual prediction loss alongside accessible identity
+information. Binary cross entropy uses base-two logarithms; a balanced uninformed prediction
+costs one bit. The reported score $1-\mathrm{CE}$ is decoder-dependent and can be negative.
+It is not an exact mutual-information estimate. Likewise, the difference between current-input
+and hidden-state cross entropies is not conditional mutual information. Calibration and
+decoder expressiveness affect both comparisons.
+
+\begin{table}[htbp]
+\centering
+\caption{Final pilot means across four networks per condition. View loss is the original
+prediction MSE; identity CE is nonlinear decoder cross entropy on the first lag bin, steps
+0--2 under the existing convention. The two losses concern different targets and units.
+No optimality gap to Table~\ref{tabS:normative} is implied.}
+\label{tabS:pilotinformation}
+\begin{tabular}{lrrrr}
+\toprule
+Landmark & View MSE & Position $R^2$ & Identity CE & Current-input CE \\
+\midrule
+Wall, contrast 0.1 & 0.000373 & 0.998581 & 1.019941 & 1.009715 \\
+Centre, contrast 0.25 & 0.000371 & 0.998584 & 1.010346 & 1.002008 \\
+Corner, contrast 1 & 0.000445 & 0.998621 & 1.010566 & 1.013053 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The corner condition's short-delay advantage over the current-input decoder does not beat the
+uninformed log-loss baseline. Beyond forty steps, its hidden-state CE is 1.054654 bits, against
+1.029374 for current input. The centre condition has no scored observations in that bin;
+the wall condition has sparse coverage. Failed decoding does not establish absence of information.
+The probability analysis uses one evaluation bank; the separate accuracy and intervention
+analysis repeats the final networks across three banks. Those banks are repeated measurements,
+not additional trained seeds.
+
+\paragraph{Predictive value and interventions.}
+The paired-action calculator gives a nonzero nominal baseline because some future targets leave
+the room interiors. Its interior contribution is zero. This decomposition identifies the source
+of the value but does not prove that the calculator measures a general Bayes-risk gap.
+Subtracting the baseline would not fix this issue because conditions select different silent states.
+Candidate room subspaces are fitted on training paths from between-room mean differences at
+matched local states. Single-anchor removal increases held-out prediction loss, but orthogonal
+random controls matched to training removed energy cause greater mean damage within every
+condition and evaluation bank. They also damage position readouts more. These interventions do
+not isolate a causal room-memory channel. Held-out energy never selects a control; failed
+training matches are retained and flagged.
+
+\paragraph{Development and stability.}
+The full checkpoint analysis covers all twelve pilot networks at every saved training checkpoint,
+from initialization to the final step. Position coding and prediction improve without an
+established transition to persistent room identity. Candidate sigmoid parameters are not
+developmental transition times when retention plateaus are unidentified or the fitted change
+is negligible. Training trajectories are not measurements of animal development. Stability
+during silent movement, stability under continued training, and stability after a policy or
+observation change are distinct questions. The latter interventions, capacity and unlearning
+controls, and the tint sweep remain unrun in this pilot.
+
+The finite normative example explains what an optimum means under explicit assumptions. The
+pilot asks what an actual predictive learner retains. Their processes and representation costs
+are not matched, so we cannot infer the pilot's distance from an optimum, an information
+bottleneck, a predictive-value threshold, or a universal collapse. A matched comparison requires
+the same target distribution, side information, and measured representation constraint.
+The computational-neuroscience implication is therefore a testable distinction between unavailable
+evidence, dispensable information, and failure to learn useful memory, not an established neural
+optimization principle.
+
+\paragraph{Reproduction.}
+The exact enumeration is implemented in \texttt{analysis/predictive\_benchmark.py}; analytic
+endpoint and absent-information checks are in \texttt{test\_predictive\_benchmark.py}.
+Pilot sources are the fleet artifacts \texttt{overfolding\_review40k/per\_network.csv},
+\texttt{overfolding\_information\_v1/report.json}, and
+\texttt{overfolding\_remaining\_v2/bank\_reports.json}. The implementation and evidence paths
+are recorded in the project handoff. These additions are exploratory; the original
+exact-symmetry theorem is unchanged.
 
 \bibliographystyle{plainnat}
 \bibliography{../references}

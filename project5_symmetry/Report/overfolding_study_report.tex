@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{enumitem}
+\setlist{nosep}
+\setlength{\emergencystretch}{2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\source}[1]{\par\smallskip{\footnotesize Source: \path{#1}.}\par}
+\title{Symmetry, available information, and predictive representations\\\large Experiment record, developmental results, and normative theory}
+\author{Research record for Manas Ravulapalli}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report consolidates the approximate-symmetry study developed in the conversation, including its implementation, pilot training, saved-checkpoint analyses, corrections, and theoretical extension. The pilot develops accurate local-position representations and improves prediction while retaining highly similar maps across rooms. The analyses do not establish persistent room identity, a predictive-value threshold, a cross-condition collapse, or a developmental transition. A separate finite model provides an exact prediction--representation-cost frontier within a declared encoder family. That benchmark is not the optimum of the trained maze networks. The unresolved scientific question is how the symmetry of experienced inputs, the distribution of distinguishing evidence, and its predictive relevance jointly determine representation learning.
+\end{abstract}
+
+\tableofcontents
+\newpage
+\section{Scope and evidence boundaries}
+The report covers the work requested in this conversation. It records completed analyses, the original experimental programme, and subsequent theory proposals. It does not treat unrelated experiments elsewhere in the repository as work completed here. Historical operational events come from the project handoff. Numerical tables were regenerated from the saved fleet artifacts for this report. They are descriptive summaries, not newly conducted confirmatory tests.
+
+The intended readers are collaborators assessing the study's evidence and deciding what belongs in the paper. The central distinction is between information available to an observer and information accessible in a trained representation. The contribution at this stage is a controlled measurement framework and a bounded pilot result. The unresolved inference is whether predictive benefit, rather than evidence or learning constraints, determines retention.
+
+The starting claim was that predictive networks retain distinctions only when those distinctions reduce prediction loss. This claim requires qualification. Prediction loss alone does not force a network to discard irrelevant information: multiple representations can attain the same loss. A normative preference for discarding information requires an explicit representation cost or another declared constraint. Noise and optimization may also influence the learned representation, but the pilot does not identify their causal roles.
+
+\section{The question: which symmetry does the learner experience?}
+Two rooms can have matching local geometry while remaining distinguishable from the history of observations and movement signals. A corridor transit, an asymmetric landmark, or a directional signal can supply identity evidence. Conversely, a physical difference supplies no evidence on trajectories that never expose it.
+
+Exact indistinguishability concerns the distribution of complete available input histories, not visual resemblance alone. If the conditional history distributions for two labels are identical under balanced priors, no decoder of those histories can identify the label above chance. A deterministic recurrent system with the same initial hidden state also produces identical states on identical input sequences. This does not imply that every network must map every geometrically corresponding location to an identical hidden vector regardless of history.
+
+Under approximate symmetry, histories can differ occasionally or weakly. An ideal observer may accumulate enough evidence to identify the room. A trained network may nevertheless fail to retain that distinction during subsequent silent observations. The empirical question is then whether breaking the symmetry of experience breaks the symmetry of the learned representation.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{p{.23\linewidth}p{.69\linewidth}}
+\toprule
+Variable & Role in the experienced process \\
+\midrule
+Geometry and movement & Determine possible states and transitions. \\
+Observation model & Specifies visible landmarks, field of view, movement signals, and noise. \\
+Policy & Determines which evidence is encountered and the distribution of gaps between encounters. \\
+Target and horizon & Determine which distinctions change the prediction task. \\
+Representation constraint & Defines which encodings the normative comparison permits. \\
+Learning procedure & Determines which admissible representation the network actually reaches. \\
+\bottomrule
+\end{tabular}
+\caption{Distinct roles discussed in the conversation. The pilot does not independently intervene on every row.}
+\end{table}
+
+\section{Original experimental programme}
+\subsection{Motivating observations from the earlier manuscript}
+The initial specification cited two earlier observations. After a corridor transit, room decoding declined toward the memoryless pipeline floor. In a weak-tint comparison, training with the cue did not produce a demonstrated accumulation advantage beyond current-view cue reading. Those observations motivated separating evidence from predictive benefit. They were not an independent manipulation of predictive benefit.
+
+The historical accuracy values supplied in the opening prompt are not reproduced as newly verified measurements. Their original raw outputs were not regenerated for this export. The pilot and saved-checkpoint results below are the numerical evidence verified for this report. The earlier manuscript's symmetry and heading-signal results remain background rather than additional pilot replicates.
+
+\subsection{Evidence, retention, and predictive value}
+Let $S_t$ denote physical state, including room, local position, heading, and corridor state. Let $O_t$ denote observations and let $a_t$ denote the movement input used by the observer. With the appropriate transition model, the Bayesian filter is
+\begin{equation}
+ b_t(s)\propto p(O_t\mid s)\sum_{s'}P(s\mid s',a_t)b_{t-1}(s').
+\end{equation}
+A compressed movement input need not identify the primitive action. The implemented observer must marginalize actions consistent with that input; deterministic physical transitions do not make such an observer update deterministic.
+
+On room-interior evaluations, let $p_t$ be the posterior probability of room B, normalized over the room labels when required. The ideal-observer accuracy is
+\begin{equation}
+ B=\E[\max(p_t,1-p_t)].
+\end{equation}
+This is an evidence ceiling under the specified model, prior, and inputs. It is not the network's decoding accuracy.
+
+A silent step has the same rendered observation and movement input at its paired state in the other room. Let $\tau$ count steps since the last distinguishing input. Let $R(\tau)$ be held-out room-decoding accuracy and $F(\tau)$ the accuracy of the same pipeline on a memoryless input code. The proposed normalized score is
+\begin{equation}
+ \rho(\tau)=\frac{R(\tau)-F(\tau)}{B(\tau)-F(\tau)}.
+\end{equation}
+This score is a normalized decoding excess. It is not a literal fraction of all information stored in the network. Estimates remain unclipped. The denominator must be positive and sufficiently separated from zero.
+
+The proposed decay model is
+\begin{equation}
+ \rho(\tau)=\rho_\infty+(\rho_0-\rho_\infty)e^{-\tau/\tau_m}.
+\end{equation}
+The asymptote $\rho_\infty$ and decay time $\tau_m$ are interpretable only when observations identify the fit. An insufficient tail is not a zero-memory result.
+
+Predictive value was initially defined as the excess Bayes risk when room identity is unavailable. For balanced deterministic twin targets under squared error, averaging their means incurs one quarter of their squared difference. This identity requires matched conditioning and prediction side information. The implemented paired-action calculator instead averages image differences along matched primitive actions from selected silent states. It is a useful, explicit estimand, but it is not proved to equal the general Bayes-risk gap for the network's inputs.
+
+The original proposal used future lags $1,\ldots,k$. The existing trainer includes lags $0,\ldots,k$, and the implemented value follows that convention. A separate future-only value is available. Pixel-mean MSE also differs from an unnormalized squared Euclidean norm by the number of pixels. These conventions must remain fixed when comparing values.
+
+The proposed dimensionless quantity $v=V/L_{\mathrm{floor}}$ requires a matched measured reference loss. The pilot lacks that reference. No normalized $v$, threshold $v^*$, or numerical estimate of the threshold is reported here.
+
+\subsection{Landmarks and tint}
+The landmark programme varies placement across corner, wall centre, and room centre, together with contrast. Placement changes visibility and encounter timing. Contrast changes both sensory distinguishability and prediction targets. Thus placement and contrast do not automatically isolate evidence from predictive benefit.
+
+The tint programme was designed as a second route to distinguishing evidence. Room B receives an intermittent uniform tint against fresh pixel noise. The original expression
+\begin{equation}
+ v_{\mathrm{known\ gate}}=\frac{q\varepsilon^2}{4\sigma^2}
+\end{equation}
+assumes the future cue gate is known to the predictor, or evaluates the corresponding gate-conditioned risk. Here $q$ is cue probability, $\varepsilon$ the per-pixel shift, and $\sigma$ the per-pixel noise standard deviation. If the future gate is independently sampled and unobserved, it must be marginalized. The difference between room-conditioned predictive means is then $q\varepsilon$, giving
+\begin{equation}
+ v_{\mathrm{unknown\ gate}}=\frac{q^2\varepsilon^2}{4\sigma^2}.
+\end{equation}
+These expressions use the pixel-noise variance as the denominator, not an empirically measured total loss floor. Gate randomness adds its own irreducible variation. The implementation and synthetic test preserve the distinction. The original tint table is therefore not copied as a validated result.
+
+The proposed cue-on-then-off probe creates long silent intervals, but changes the training distribution. Natural gaps remain necessary as a comparison. No tint training sweep or probe result is claimed for this pilot.
+
+\subsection{The planned grid and staged programme}
+The original landmark grid crossed the three placements with contrasts 0.1, 0.25, 0.5, and 1. The tint grid crossed per-view nominal discriminabilities 1, 3, 10, and 30 with cue probabilities 0.25 and 0.5, using pixel noise standard deviation 0.05. These are design settings supplied in the protocol, not measured outcomes. The proposed full sweep used eight seeds per condition; the completed pilot used four. Pilot placement of the grid was intended to locate a transition, not to alter the registered qualitative outcomes.
+
+The proposed stages were calculator construction, reanalysis of existing networks, pilot selection, full dial sweeps, capacity and unlearning controls, and remaining architectural controls. The capacity proposal used room-readout loss weights 0.1 and 1 relative to prediction. The horizon proposal compared $k=1,5,20$; truncation compared 50, 200, and 800; hidden size compared 100, 500, and 2,000. These comparisons were not completed in this conversation. A distinct baseline retraining programme and matched tint conditions must not be inferred from the completed landmark pilot.
+
+\subsection{Predictions and controls proposed before the pilot}
+The central proposed test fits retention against predictive value on landmark conditions and predicts tint retention without refitting. A collapse would support a common relation within the tested setting. A tint advantage at matched value would motivate evidence accumulation as an explanation. Differences associated with cue gaps would motivate temporal or credit-assignment terms. No retention even at higher values would leave capacity and optimization explanations open.
+
+The planned controls included supervised room readouts with recurrent gradients, removal of that supervision during continued predictive training, prediction-horizon changes, truncation changes, hidden-size changes, hidden-noise removal, and heading-signal controls. Matching conditions by value was intended to separate predictive benefit from encounter timing. Agreement requires an equivalence criterion or an informative interval; a nonsignificant difference alone cannot establish agreement.
+
+The proposed statistical analysis used networks as replicates, whole-path holdout, a landmark-trained logistic curve in log predictive value, a held-out tint error, and condition-level permutation controls. Bootstrap intervals were proposed for thresholds and matched-condition differences. Those confirmatory analyses cannot establish their intended claims from the completed pilot.
+
+The proposed development analysis asks whether a shared map appears before identity separation, whether any separation is gradual, and whether its timing depends on predictive value. The suggested inverse-value timing law is a hypothesis. It is not an established prediction of the implemented benchmark.
+
+\section{Implementation and execution completed in this chat}
+\subsection{Implemented components}
+The work reused the existing compartment renderer and predictive recurrent network. Float observations avoided rounding away faint contrast levels. The added modules implement finite-state filtering, value enumeration, condition manifests, ensemble training, retention analysis, developmental fits, decoder comparisons, information scores, and controlled hidden-state interventions.
+
+\begin{longtable}{p{.48\linewidth}p{.44\linewidth}}
+\toprule Source relative to \path{project5_symmetry/} & Responsibility \\
+\midrule\endhead
+\path{environments/overfolding.py} & Maze, observation generation, observer, value calculator. \\
+\path{experiments/run_overfolding.py} & Experiment schedule and training entrypoint. \\
+\path{analysis/overfolding.py} & Retention, controls, fits, and analysis support. \\
+\path{analysis/overfolding_audit.py} & Predictive-value and silence-definition audit. \\
+\path{analysis/overfolding_interpret.py} & Corrected clock, decoders, and interventions. \\
+\path{analysis/overfolding_interpret_report.py} & Per-network and condition summaries. \\
+\path{analysis/overfolding_information.py} & Held-out probability scores. \\
+\path{analysis/predictive_benchmark.py} & Exact finite deterministic benchmark. \\
+\bottomrule
+\end{longtable}
+
+Implementation is not evidence that every scheduled experiment ran. In particular, capacity and unlearning code received execution checks, but their scientific training controls were not completed as part of the pilot.
+
+\subsection{Pilot and compute history}
+The completed pilot contains three landmark conditions: wall contrast 0.1, centre contrast 0.25, and corner contrast 1. Each contains four trained seeds. Training used hidden size 500, lookahead parameter $k=5$, truncation 200, trajectory length 600, and batch size 8. The final saved checkpoint is step 80,000. The proposed 40,000-step review did not become a final stopping point: prediction loss was still improving.
+
+AWS acquisition attempts in eastern and western US regions encountered capacity and quota failures. A setup attempt failed before training because its interpreter could not import the installed Torch package. A later managed worker trained the pilot. The user authorized instance-specific Systems Manager access and raised the total pilot cap to USD 50. The record includes shutdown timers, an independent termination guard, checkpoint synchronization, and monitoring. This report does not certify the final cloud invoice or current cloud state.
+
+Throughput work compared the existing eager ensemble with compilation. The eager execution path trained all pilot models together. Compilation reached its time limit and was not selected. The earlier partial checkpoints were preserved separately. No speedup number is repeated here because the benchmark artifact was not recomputed for this report.
+
+Analyses subsequently ran on the CPU fleet with bounded memory, one checkpoint at a time, and separate output ownership. No new training or cloud instance was launched to produce this report.
+\source{project5_symmetry/HANDOFF.md}
+
+\section{Completed results}
+\subsection{Coverage and unit of analysis}
+The saved developmental table contains 492 checkpoint evaluations of 12 networks, corresponding to 41 saved checkpoints per network. The information analysis contains 60 evaluations of the same networks across five checkpoints. The final-checkpoint interpretation analysis repeats the same networks across three path banks, for 36 evaluations. Neither additional checkpoints nor additional banks increase the number of independent trained networks.
+
+All reported condition means weight networks equally. The tables do not imply statistical equivalence or significance. Whole paths are held out for decoding. Local cells are balanced between rooms within the analysis folds and lag bins. Retention scores use silent room-interior observations with observer ceiling at least 0.99.
+
+\subsection{Development of position, repetition, and prediction}
+Table~\ref{tab:development} shows selected checkpoints from the completed development analysis. Position $R^2$ measures the accessibility of local coordinates. The repetition score measures similarity of activity maps at corresponding locations in the two rooms. A high repetition score is compatible with a shared local map; it does not imply that every hidden-state dimension lacks identity information.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Condition & Step & $n$ & Position $R^2$ & Repetition & View MSE \\
+\midrule
+Centre, 0.25 & 0 & 4 & 0.681586 & 0.897153 & 0.143682 \\
+Centre, 0.25 & 2000 & 4 & 0.986234 & 0.996061 & 0.018544 \\
+Centre, 0.25 & 20000 & 4 & 0.997942 & 0.997438 & 0.001594 \\
+Centre, 0.25 & 40000 & 4 & 0.998417 & 0.997543 & 0.000751 \\
+Centre, 0.25 & 80000 & 4 & 0.998584 & 0.997739 & 0.000371 \\
+Corner, 1 & 0 & 4 & 0.679313 & 0.892708 & 0.143702 \\
+Corner, 1 & 2000 & 4 & 0.984892 & 0.995273 & 0.018705 \\
+Corner, 1 & 20000 & 4 & 0.997866 & 0.997504 & 0.001686 \\
+Corner, 1 & 40000 & 4 & 0.998408 & 0.997697 & 0.000829 \\
+Corner, 1 & 80000 & 4 & 0.998621 & 0.997861 & 0.000445 \\
+Wall, 0.1 & 0 & 4 & 0.680383 & 0.892835 & 0.143695 \\
+Wall, 0.1 & 2000 & 4 & 0.985553 & 0.995720 & 0.018739 \\
+Wall, 0.1 & 20000 & 4 & 0.997968 & 0.997718 & 0.001586 \\
+Wall, 0.1 & 40000 & 4 & 0.998403 & 0.997841 & 0.000759 \\
+Wall, 0.1 & 80000 & 4 & 0.998581 & 0.998038 & 0.000373 \\
+\bottomrule
+\end{tabular}
+
+\caption{Developmental means. Each row contains four networks. Step zero is the untrained baseline. These checkpoints are repeated measurements.}\label{tab:development}
+\end{table}
+\source{~/symm/results/overfolding_review40k/per_network.csv}
+
+Local-position decoding rises early. Repetition also rises and remains high at the reported checkpoints. Prediction error continues to fall after the local map becomes readily decodable. The nonzero untrained position score matters: the observation already contains spatial structure, and the comparison is with that baseline rather than with an assumed zero score.
+
+These observations support development of a readable shared local map. They do not establish a later transition to persistent room identity. Crucially, the pilot does not isolate how geometry, cue frequency, cue reliability, and predictive benefit separately change developmental trajectories.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & $n$ & Cue-target MSE & Other MSE & Identified tails \\
+\midrule
+Centre, 0.25 & 4 & 0.000546 & 0.000343 & 1 \\
+Corner, 1 & 4 & 0.000895 & 0.000396 & 4 \\
+Wall, 0.1 & 4 & 0.000422 & 0.000364 & 0 \\
+\bottomrule
+\end{tabular}
+
+\caption{Final prediction loss split by whether targets contain the differing cue, and the number of final retention fits labelled identified. Each condition has four networks. Identified fit status does not establish a nonzero asymptote or a transition.}\label{tab:targets}
+\end{table}
+
+The cue-target loss split records a task-specific difficulty, not evidence that a room-memory variable causes prediction. Extrapolated plateaus from unidentified tails are excluded from substantive interpretation. The between-room variance statistic was also recorded, but signed estimates are not interpreted here as literal negative variance or as proof of identity erasure.
+
+Sigmoid midpoint and width fits were attempted as descriptive summaries. Fits with negligible amplitude, unstable widths, or too few identified retention estimates cannot identify unfolding times. Consequently, the proposed relationship between unfolding time and inverse predictive value remains untested. Training trajectories are not measurements of animal development.
+
+\subsection{Predictive-value audit}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Condition & Raw $V$ & Interior term & Outside term \\
+\midrule
+Baseline & 2.3334858e-05 & 0 & 2.3334858e-05 \\
+Wall, 0.1 & 3.3834473e-05 & 2.6191714e-07 & 3.3572555e-05 \\
+Centre, 0.25 & 4.3470892e-05 & 2.8875772e-06 & 4.0583315e-05 \\
+Corner, 1 & 9.3849765e-05 & 5.7860659e-05 & 3.5989106e-05 \\
+\bottomrule
+\end{tabular}
+\caption{Implemented paired-action value and its additive target-location components. These values use the trainer horizon and uniform silent starts.}\label{tab:value}
+\end{table}
+
+The nominal baseline is nonzero because some paired future targets leave the room interiors. Its interior contribution is zero. The wall and centre conditions have substantial outside-target contributions as well. This resolves the source of the baseline value; it does not prove that the calculator equals the Bayes-risk difference for the network.
+
+Subtracting the nominal baseline is not a valid general correction. Conditions select different silent starting states, so subtraction can change the comparison rather than remove a common nuisance term. A matched reference process and matched conditioning are required before interpreting normalized predictive value.
+\source{~/symm/results/overfolding_review40k/measurement_audit.json}
+
+\subsection{Lag clock and linear versus nonlinear decoding}
+The original pipelines disagreed about whether some corridor inputs count as silent. The corrected clock uses the last distinguishing rendered input. On identical pilot evaluation paths, this correction changed no scored room-interior lags across the completed path banks. Thus this discrepancy does not explain the pilot's retention pattern. It does not automatically reconcile a separate analysis of legacy networks.
+
+Table~\ref{tab:decoding} compares a linear logistic decoder with a nonlinear gradient-boosted decoder. Input controls pass current observations through the same decoding pipeline. Path codes test sensitivity to trajectory structure. All scores are accuracies, and a balanced uninformed classifier has expected accuracy one half.
+
+\begin{table}[htbp]\centering\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Bank & Condition & Lag & $n$ & Lin. & Input & Nonlin. & Input & Path \\
+\midrule
+100000 & Centre, 0.25 & 0--2 & 4 & 0.5068 & 0.4835 & 0.5131 & 0.5024 & 0.5615 \\
+100000 & Centre, 0.25 & $>40$ & 0 & -- & -- & -- & -- & -- \\
+100000 & Corner, 1 & 0--2 & 4 & 0.5369 & 0.4703 & 0.5170 & 0.5047 & 0.5504 \\
+100000 & Corner, 1 & $>40$ & 4 & 0.4886 & 0.4914 & 0.5009 & 0.4940 & 0.6495 \\
+100000 & Wall, 0.1 & 0--2 & 4 & 0.5019 & 0.4885 & 0.4892 & 0.4852 & 0.5213 \\
+100000 & Wall, 0.1 & $>40$ & 4 & 0.3851 & 0.5135 & 0.4020 & 0.5135 & 0.7297 \\
+200000 & Centre, 0.25 & 0--2 & 4 & 0.4978 & 0.4941 & 0.4963 & 0.4907 & 0.4563 \\
+200000 & Centre, 0.25 & $>40$ & 0 & -- & -- & -- & -- & -- \\
+200000 & Corner, 1 & 0--2 & 4 & 0.5327 & 0.4995 & 0.5209 & 0.5115 & 0.5055 \\
+200000 & Corner, 1 & $>40$ & 4 & 0.5352 & 0.5233 & 0.5256 & 0.5291 & 0.4919 \\
+200000 & Wall, 0.1 & 0--2 & 4 & 0.5032 & 0.4805 & 0.4956 & 0.4924 & 0.4820 \\
+200000 & Wall, 0.1 & $>40$ & 4 & 0.5575 & 0.5800 & 0.5525 & 0.5700 & 0.6500 \\
+300000 & Centre, 0.25 & 0--2 & 4 & 0.5094 & 0.4967 & 0.5056 & 0.5030 & 0.4578 \\
+300000 & Centre, 0.25 & $>40$ & 0 & -- & -- & -- & -- & -- \\
+300000 & Corner, 1 & 0--2 & 4 & 0.5474 & 0.4995 & 0.5319 & 0.5110 & 0.5097 \\
+300000 & Corner, 1 & $>40$ & 4 & 0.5294 & 0.4822 & 0.5099 & 0.5000 & 0.4686 \\
+300000 & Wall, 0.1 & 0--2 & 4 & 0.5055 & 0.4970 & 0.4936 & 0.4874 & 0.4162 \\
+300000 & Wall, 0.1 & $>40$ & 4 & 0.4511 & 0.3696 & 0.3478 & 0.3478 & 0.5652 \\
+\bottomrule
+\end{tabular}
+
+\caption{Final decoding across independent path banks. Lin. and Nonlin. read hidden states; each Input column uses the corresponding decoder on the memoryless code. Path uses the nonlinear decoder. A dash denotes no valid scored bin. Each available row averages four networks.}\label{tab:decoding}
+\end{table}
+\source{~/symm/results/overfolding_remaining_v2/bank_reports.json}
+
+Short-delay decoding in the corner condition is the most suggestive identity signal in the initial pilot analysis. Long-delay effects must be read against path controls, current-input controls, and variation across banks. The completed comparisons do not establish stable, persistent room memory. Decoder failure is not proof that no information exists in the hidden state.
+
+The initial bank has no scored centre observations beyond forty steps and sparse wall observations there. This limits tail inference. Whole-path holdout does not make every null score exactly chance: finite paths and trajectory structure remain visible in the control results.
+
+\subsection{Information accessible to fitted decoders}
+For room label $X$ and a fitted decoder $d$ reading code $Z$, the reported held-out cross entropy is
+\begin{equation}
+ \mathrm{CE}(d,Z)=-\E_{\mathrm{test}}\log_2 d(X\mid Z).
+\end{equation}
+The descriptive score is $1-\mathrm{CE}$ relative to the balanced one-bit prior. It can be negative when the fitted probabilities perform worse than the uninformed predictor. Negative scores do not mean negative Shannon information. The difference between input and hidden-state cross entropies is likewise not an estimate of conditional mutual information. Decoder capacity, fitting, calibration, and finite evaluation samples all affect these quantities.
+
+The conceptual distinction between information and information usable by a restricted predictor is established in the literature~\cite{xu}. Our finite fitted scores do not compute the optimized population quantity from that theory.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Lag & $n$ & Hidden CE (bits) & Input CE (bits) \\
+\midrule
+Centre, 0.25 & 0--2 & 4 & 1.010346 & 1.002008 \\
+Centre, 0.25 & $>40$ & 0 & -- & -- \\
+Corner, 1 & 0--2 & 4 & 1.010566 & 1.013053 \\
+Corner, 1 & $>40$ & 4 & 1.054654 & 1.029374 \\
+Wall, 0.1 & 0--2 & 4 & 1.019941 & 1.009715 \\
+Wall, 0.1 & $>40$ & 4 & 1.619081 & 1.105910 \\
+\bottomrule
+\end{tabular}
+
+\caption{Final nonlinear identity cross entropy on the original information-evaluation bank. Lower is better. The balanced uninformed baseline is one bit. Each available row averages four networks.}\label{tab:information}
+\end{table}
+\source{~/symm/results/overfolding_information_v1/report.json}
+
+The corner short-delay score can outperform the fitted input control while remaining worse than the uninformed baseline. That combination does not establish useful probability prediction. The completed information analysis provides no demonstrated persistent identity advantage under its chosen decoders. It does not establish an information bottleneck or the absence of another readable representation.
+
+\subsection{Candidate room-subspace interventions}
+The candidate subspace was fitted on training paths from between-room mean differences at matching local states. A single-anchor projection removed that component of the hidden state. Prediction then continued under matched future actions and noise. Whole held-out paths supplied the evaluation. Local-position decoding measured nonspecific damage to the spatial representation.
+
+Initial equal-rank random removals were not matched for removed hidden-state energy. Candidate removal could therefore produce greater prediction damage merely because it removed more activity. The follow-up used orthogonal random controls matched to training removed energy. Held-out energy never selected a control. Failed matches were retained and flagged rather than silently dropped; a network entered matched summaries only when all required matches were valid.
+
+\begin{table}[htbp]\centering\scriptsize
+\begin{tabular}{lrrrrrrr}
+\toprule
+Bank & Condition & $n$ & Room $\Delta L$ & Random & Matched & Room $\Delta R^2$ & Matched \\
+\midrule
+100000 & Centre, 0.25 & 4 & 0.002693 & 0.000618 & 0.005026 & -0.0019 & -0.1113 \\
+100000 & Corner, 1 & 4 & 0.003697 & 0.001167 & 0.007963 & -0.0027 & -0.1360 \\
+100000 & Wall, 0.1 & 4 & 0.003248 & 0.000973 & 0.007222 & -0.0023 & -0.1302 \\
+200000 & Centre, 0.25 & 4 & 0.002383 & 0.000524 & 0.004237 & -0.0010 & -0.0820 \\
+200000 & Corner, 1 & 4 & 0.003436 & 0.001094 & 0.006747 & -0.0016 & -0.1217 \\
+200000 & Wall, 0.1 & 4 & 0.003016 & 0.000822 & 0.005907 & -0.0014 & -0.1081 \\
+300000 & Centre, 0.25 & 4 & 0.002668 & 0.000581 & 0.004645 & -0.0017 & -0.1049 \\
+300000 & Corner, 1 & 4 & 0.003539 & 0.001151 & 0.007275 & -0.0022 & -0.1327 \\
+300000 & Wall, 0.1 & 4 & 0.003223 & 0.000859 & 0.006203 & -0.0017 & -0.1120 \\
+\bottomrule
+\end{tabular}
+
+\caption{Intervention means across four networks per condition and bank. Loss columns are increases relative to intact prediction; Random matches rank and Matched also matches training removed energy. Position columns are changes relative to intact $R^2$. Intervention anchor loss is not the full developmental evaluation loss.}\label{tab:interventions}
+\end{table}
+\source{~/symm/results/overfolding_remaining_v2/bank_reports.json}
+
+Energy-matched random removals cause greater mean prediction damage in each reported condition and bank. They also cause more position-readout damage. Thus a loss increase after candidate removal does not isolate a causal room-memory channel. The candidate subspace remains a candidate: neither its construction nor perturbation damage proves selective identity storage or predictive use.
+
+\section{The normative extension implemented in this chat}
+\subsection{Define the experienced process}
+Let $S_t$ be state, $O_t$ observation, $A_t$ action, and $H_t=(O_0,A_0,\ldots,A_{t-1},O_t)$ history. For initial distribution $p_0$, transition kernel $T$, observation kernel $G$, and fixed policy $\pi$, the experienced trajectory law is
+\begin{equation}
+ p_0(s_0)G(o_0\mid s_0)
+ \prod_{t=0}^{n-1}\pi(a_t\mid h_t)T(s_{t+1}\mid s_t,a_t)G(o_{t+1}\mid s_{t+1}).
+\end{equation}
+Here history uses the action information actually available to the encoder. If the network receives a compressed movement signal instead, that signal and its observation kernel must replace unavailable action detail. A benchmark must not silently give its encoder more information than the network receives.
+
+Geometry alone does not specify this law. Field of view, landmark placement, noise, and policy determine experienced information. A fixed policy can avoid distinguishing views or visit them frequently. A learned policy would introduce feedback between representation and information acquisition; that extension was discussed but not implemented. Joint predictive-model and policy objectives have prior foundations~\cite{stillinteractive}.
+
+\subsection{An explicit representation constraint}
+For a finite history set, deterministic encoder $Z=e(H)$, target $Y$, and loss $\ell$, define
+\begin{equation}
+ D_{\mathrm{det}}(C)=\min_{e:\mathcal H(e(H))\le C}\min_g
+                 \E[\ell(Y,g(e(H)))].
+\end{equation}
+Entropy $\mathcal H(Z)$ is measured in bits. This is an explicit code cost, not neuron count, metabolic expenditure, or decoder accuracy. The expectation uses the declared process. Restricting the encoder to recursively updatable states would add a further constraint.
+
+This is a deterministic finite-encoder benchmark, not the unrestricted stochastic rate--distortion function. Predictive complexity and approximate causal representations have an existing theoretical basis~\cite{stillcausal}. The work here instantiates a small enumerated example; it does not introduce rate--distortion theory.
+
+\subsection{Exact finite example}
+Let $X\in\{0,1\}$ be balanced room identity. A cue location is encountered with probability $q$, independently of identity. When encountered, it reports the identity with error probability $\eta\in[0,1/2]$. Otherwise the observation is a distinct no-cue symbol. The observation $U$ has probabilities
+\begin{equation}
+ P(U)=(q/2,1-q,q/2),\qquad P(X=1\mid U)=(\eta,1/2,1-\eta).
+\end{equation}
+The future target is $Y=\Delta X+\xi$, with independent zero-mean noise of variance $\sigma^2$. No further identifying observation arrives before the target. Here $q$ controls encounter probability, $\eta$ evidence reliability, and $\Delta$ the target distinction.
+
+For any deterministic partition of the positive-probability observations, set $w_z=P(Z=z)$ and $b_z=P(X=1\mid Z=z)$. The optimal squared-error predictor is $g(z)=\Delta b_z$. Conditional variance gives
+\begin{align}
+ \mathcal H(Z)&=-\sum_z w_z\log_2w_z,\\
+ D(e)&=\sigma^2+\Delta^2\sum_z w_zb_z(1-b_z).
+\end{align}
+The code enumerates every partition and retains the nondominated cost--error pairs. Therefore the optimum is global within this finite deterministic family, rather than a local result from iterative optimization.
+
+The constant encoder has error $\sigma^2+\Delta^2/4$. Preserving the whole observation gives error
+\begin{equation}
+ \sigma^2+\Delta^2\left[(1-q)/4+q\eta(1-\eta)\right].
+\end{equation}
+At $q=0$ or $\eta=1/2$, observations provide no identity evidence. At $\Delta=0$, identity has no predictive benefit even if it is observable. These limiting cases separate unavailable information from information irrelevant to the target.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lr}
+\toprule
+Encoder cost (bits) & Optimal MSE \\
+\midrule
+0.000000 & 0.250000 \\
+0.811278 & 0.196667 \\
+1.500000 & 0.170000 \\
+\bottomrule
+\end{tabular}
+
+\caption{Exact enumerated frontier for $q=0.5$, $\eta=0.1$, $\Delta=1$, $\sigma=0$. Each row becomes available at the stated cost. Between costs, the deterministic optimum stays at the preceding row; no stochastic interpolation is implied.}\label{tab:frontier}
+\end{table}
+\source{project5_symmetry/analysis/predictive_benchmark.py}
+
+This example omits recurrent memory erosion and the distribution of cue gaps. It is a tractable normative illustration, not a model of the entire maze's developmental trajectory.
+
+\subsection{What the network comparison does and does not provide}
+The pilot supplies prediction loss and accessible identity scores. The finite example supplies a cost--error frontier. Their processes, targets, and representation constraints are not matched. Their losses therefore cannot be subtracted to claim an optimality gap. Hidden size and fitted decoder bits cannot be placed on the example's entropy axis without an additional operational definition.
+
+The requested same-process comparison remains unfinished. It requires the same experienced process, prediction side information, target distribution, and representation constraint for both the optimal benchmark and the learned system. Only then can learning trajectories be compared with that benchmark without assuming convergence to it.
+
+\section{Development, stability, and the broader theory discussed}
+The broader proposal asks how environmental structure and experienced information constrain the development and stability of representations. Its variables include geometry, field of view, cue noise, policy, target horizon, capacity, hidden noise, and training history. The current pilot cannot assign a separate causal contribution to each variable.
+
+Three stability questions must remain distinct. Memory stability concerns identity during silent movement. Training stability concerns whether identity persists under continued optimization. Transfer stability concerns what happens after a policy or observation change. The current lag analysis addresses the first imperfectly. Capacity and unlearning experiments would address the second. Policy and sensory interventions would address the third.
+
+A physics-based account of learning was discussed as a future theory of transition times, constraint-dependent thresholds, and dependence on prior training. A sigmoid fit alone is not evidence of a phase transition. A threshold inferred from one architecture would not be a universal constant. No scaling law, hysteresis effect, or history-dependent endpoint has been demonstrated here.
+
+The multimodal extension would specify a joint observation kernel for vision and other signals, including their dependence. Additional channels can change distinguishability only through what they reveal about the relevant distinction. The capacity extension would vary the admissible representation and learning architecture. Neither more modalities nor more neurons guarantees a particular learned outcome under the current evidence.
+
+\section{Computational-neuroscience interpretation}
+The proposed contribution is a normative reference and a set of interventions that distinguish unavailable evidence, low predictive relevance, and failure to acquire or maintain useful memory. It is not a claim that the brain optimizes the implemented objective or that the pilot has demonstrated such optimization.
+
+The animal proposal uses visually similar compartments, comparing exposure with compartment-dependent reward while recording representations during learning. The intended prediction is reduced repetition when compartment identity becomes useful. Changes in behavior, sampling policy, attention, or sensory experience could also change the recorded representations. Those channels need controls before attributing a change specifically to predictive value.
+
+Reward enters this proposal by analogy. The trained networks predict views, whereas the animal task introduces reward contingencies. A future reward-prediction target could make that connection explicit without changing the views; it remains a proposed extension.
+
+The conversation connected the question to Grieves and colleagues' compartment study and to predictive-map accounts of hippocampal representation. These are background connections, not replications. The project's existing citation ledger records the separate recording and discrimination cohorts in the Grieves study. This report does not add new animal measurements or assert that the proposed longitudinal discrimination experiment is absent from the literature. That novelty question requires a completed targeted literature audit.
+
+\section{What was added to the paper}
+The canonical eLife manuscript received an approximate-symmetry Results passage and a bounded normative Discussion passage. The supplement received the experienced-process definition, finite benchmark, and pilot measurement limits. The original exact-symmetry theorem was preserved. References, numerical provenance, and the project status were updated. The separate bioRxiv version was not updated as part of that extension.
+
+The original plan reserved the larger dial sweeps and developmental programme for a follow-up paper. The later user request authorized adding a narrow normative extension and existing pilot analyses. This report preserves that distinction: it gathers the whole conversation without treating all proposed work as evidence ready for the main paper.
+
+\section{Unfinished work and decisions}
+\begin{longtable}{p{.32\linewidth}p{.60\linewidth}}
+\toprule Work & Status and inference it would enable \\
+\midrule\endhead
+Full landmark and tint sweeps & Not completed. Required for the proposed held-out cross-dial collapse and matched-value comparisons. \\
+Matched reference loss & Not available for this pilot. Required for the proposed normalized $v$. \\
+Capacity and unlearning controls & Scientific experiments unrun. Needed to distinguish storage capacity, acquisition, and persistence under prediction alone. \\
+Horizon, truncation, size, and hidden-noise sweeps & Unrun. Needed before attributing a threshold to objective value alone. \\
+Weak-signal decoder power & Synthetic checks exist, but they do not certify sensitivity to every weak pilot signal. Failure to decode is not an absence proof. \\
+Same-process normative comparison & Unfinished. Requires matching targets, side information, and representation cost. \\
+Developmental transition and inverse-value timing & Not established. Candidate fits do not identify a credible transition. \\
+Policy and field-of-view interventions & Proposed. Needed to isolate the distribution of experienced information from fixed geometry. \\
+Animal discrimination experiment & Proposed. Requires a literature audit and a separate biological protocol. \\
+Cloud cost reconciliation & This report does not audit the final bill or current instance state. \\
+\bottomrule
+\end{longtable}
+
+The highest-priority theoretical gap is the unmatched normative comparison. The highest-priority mechanistic gap is the missing capacity and unlearning controls. Improving long-gap evaluation coverage is necessary before interpreting the weak-condition retention tails. None of these items was silently launched while preparing this report.
+
+\appendix
+\section{Artifact map and reproduction}
+All raw result paths below are on the CPU fleet under \path{~/symm/results/}. They are not dependencies needed to compile this standalone TeX file.
+\begin{longtable}{p{.48\linewidth}p{.44\linewidth}}
+\toprule Artifact & Contents \\
+\midrule\endhead
+\path{overfolding_review40k/per_network.csv} & Per-network checkpoint metrics and fit flags. \\
+\path{overfolding_review40k/report.json} & Development coverage and candidate fits. \\
+\path{overfolding_review40k/primary_question.json} & Initial join of evidence, value, floors, and retention. \\
+\path{overfolding_review40k/measurement_audit.json} & Interior/outside decomposition and silence audit. \\
+\path{overfolding_interpret_final_v1/} & Original paired-clock, decoder, and subspace results. \\
+\path{overfolding_remaining_v2/bank_reports.json} & Final repeated-bank decoding and energy controls. \\
+\path{overfolding_information_v1/report.json} & Per-checkpoint probability scoring. \\
+\path{overfolding_information_v1/normative_manuscript.json} & Finite benchmark and contextual pilot comparison. \\
+\path{overfolding_information_v1/export_study_report.py} & Script that regenerates this report's numerical tables. \\
+\path{overfolding_information_v1/study_report_export/tables.json} & Exported tables, coverage, source paths, and audit counts. \\
+\bottomrule
+\end{longtable}
+
+The earlier reports and source snapshots remain in their original output directories. The optimized pilot S3 prefix is recorded in \path{project5_symmetry/HANDOFF.md}. Signed access files are private operational artifacts and are not part of this report.
+
+To regenerate the numerical tables on the fleet, invoke \path{~/symm/venv/bin/python} with \path{~/symm/results/overfolding_information_v1/export_study_report.py} as its script argument.
+To compile the standalone report from its directory:
+\begin{quote}\ttfamily
+latexmk -pdf -interaction=nonstopmode -halt-on-error\\
+overfolding\_study\_report.tex
+\end{quote}
+
+\section{Verification scope and corrections retained}
+The report preserves the distinctions between original specification, implemented estimand, completed result, and proposal. Numerical table export reads existing per-network summaries and recalculates condition means. Existing planted-signal and null tests check the relevant scoring paths, tint marginalization, controlled subspace removal, retention fitting, and finite benchmark limits. These checks do not establish statistical power for every biological or network claim.
+
+The report records the following corrections rather than hiding their history: nonzero baseline value from outside-room targets; different trainer and future-only lag conventions; future tint-gate marginalization; corridor-clock disagreement with no change to scored pilot lags; energy confounding in equal-rank interventions; and the lack of identification for several retention tails and developmental fits.
+
+The mathematical example is exact within its declared family. The network observations remain exploratory. No formal whole-manuscript certification, complete literature review, animal replication, universal threshold, or causal explanation of forgetting is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{stillcausal} S. Still, J. P. Crutchfield, and C. J. Ellison.
+\emph{Optimal Causal Inference: Estimating Stored Information and Approximating Causal Architecture}.
+\href{https://arxiv.org/abs/0708.1580}{arXiv:0708.1580}, revised 2010.
+\bibitem{stillinteractive} S. Still.
+\emph{Information theoretic approach to interactive learning}.
+EPL 85, 28005 (2009).
+\href{https://arxiv.org/abs/0709.1948}{arXiv:0709.1948}.
+\bibitem{xu} Y. Xu et al.
+\emph{A Theory of Usable Information Under Computational Constraints} (2020).
+\href{https://arxiv.org/abs/2002.10689}{arXiv:2002.10689}.
+\end{thebibliography}
+\end{document}
