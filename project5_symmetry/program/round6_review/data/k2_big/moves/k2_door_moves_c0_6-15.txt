@@ -1,0 +1,5 @@
+networks 8; lags 6-15
+moves since informative input: near median 5.0, far median 9.0
+lag only: near-far mean 0.016 (min -0.044, max 0.060), 5/8 positive, sign p 0.727, wilcoxon p 0.195, matched weight 1201
+lag x moves bin: near-far mean 0.064 (min -0.006, max 0.118), 7/8 positive, sign p 0.0703, wilcoxon p 0.0156, matched weight 792
+lag x displacement: near-far mean 0.071 (min 0.012, max 0.118), 8/8 positive, sign p 0.00781, wilcoxon p 0.00781, matched weight 654

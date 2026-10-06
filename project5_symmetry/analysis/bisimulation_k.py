@@ -350,13 +350,13 @@ def bin_rows(pred, E, cells, seed, tag):
     return rows
 
 
-def part_decode(out_dir, runs, data, max_elig, threads):
+def part_decode(out_dir, runs, data, max_elig, threads, ckpts=None):
     import sklearn
     import torch
     from scipy.stats import spearmanr
     from project5_symmetry.analysis.room_decoding_block4 import LazyTrajectoryDataset
     from project5_symmetry.analysis.run_compartments import label_rooms
-    from project5_symmetry.analysis.run_spectrum import model_from_checkpoint
+    from project5_symmetry.analysis.l5_room_eval import load as l5_load
     from project5_symmetry.analysis.stage2_retention import logit, null_codes, path_predictions
     from project5_symmetry.environments.compartment_arenas import SIZE
     torch.set_num_threads(threads)
@@ -400,11 +400,16 @@ def part_decode(out_dir, runs, data, max_elig, threads):
     allpred.update(tid=tid, t=E['t'], room=room, cells=cells, dist=E['dist'], since_last=E['since_last'],
                    since_first=E['since_first'], **{f'd{k}': E[f'd{k}'] for k in KS})
     summ = []
-    for sd in range(20, 28):
-        ckp = Path(runs) / f'seed_{sd}' / 'ckpt_final.pt'
+    if ckpts:   # lines "TAG PATH"; default: j3_comp seeds 20-27, final
+        jobs = [ln.split() for ln in Path(ckpts).read_text().splitlines() if ln.strip()]
+    else:
+        jobs = [(f'seed_{sd}', str(Path(runs) / f'seed_{sd}' / 'ckpt_final.pt')) for sd in range(20, 28)]
+    for tag_, ckp in jobs:
+        ckp = Path(ckp)
         ck = torch.load(ckp, map_location='cpu', weights_only=False)
+        sd = int(ck['meta']['seed'])
         assert ck['meta']['mode'] == 'translation' and ck['meta']['k'] == 5
-        model = model_from_checkpoint(ck, torch.device('cpu')).eval()
+        model = l5_load(ck).eval()   # handles the L5 LeakyLayerNorm cell; else model_from_checkpoint
         torch.manual_seed(sd)
         H = np.empty((len(room), model.rnn.cell.hidden_size), np.float32)
         uid = np.unique(tid)
@@ -421,9 +426,9 @@ def part_decode(out_dir, runs, data, max_elig, threads):
         del model, ck
         pnet = path_predictions({'net_logit': (H, logit)}, room, cells, tid, elig, seed)
         del H
-        br = bin_rows(nullp | pnet, E, cells, seed, f'seed_{sd}')
+        br = bin_rows(nullp | pnet, E, cells, seed, tag_)
         rows += br
-        s = dict(network=f'seed_{sd}', checkpoint=str(ckp), step=step)
+        s = dict(network=tag_, checkpoint=str(ckp), step=step)
         for gname, tag in (('door_distance', ''), ('since_junction_last>20 & door_distance', 'lag>20_')):
             dd = [r for r in br if r['group'] == gname and r['n_scored'] >= 50]
             s[f'{tag}n_dist_bins'] = len(dd)
@@ -432,7 +437,7 @@ def part_decode(out_dir, runs, data, max_elig, threads):
                 s[f'{tag}spearman_acc_vs_frac_d{k}'] = float(spearmanr([r['net_logit'] for r in dd], fr)[0])
                 s[f'{tag}spearman_accminusF_vs_frac_d{k}'] = float(
                     spearmanr([r['net_logit'] - r['mem_logit'] for r in dd], fr)[0])
-        allpred[f'seed_{sd}'] = pnet['net_logit'].astype(np.int8)
+        allpred[tag_] = pnet['net_logit'].astype(np.int8)
         np.savez(out / 'bisim_predictions.npz', **allpred)   # small: 60,000 x int8 per code
         s['peak_rss_mb'] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
         summ.append(s)
@@ -449,6 +454,7 @@ def main():
     ap.add_argument('--data', default=str(Path.home() / 'symm/data/compartment/translation'))
     ap.add_argument('--max-elig', type=int, default=60_000)
     ap.add_argument('--threads', type=int, default=4)
+    ap.add_argument('--ckpts', default=None, help='file of "TAG PATH" lines (decode part); default j3_comp 20-27')
     a = ap.parse_args()
     Path(a.out).mkdir(parents=True, exist_ok=True)
     if a.part == 'selftest':
@@ -456,7 +462,7 @@ def main():
     elif a.part == 'worth':
         part_worth(a.out)
     else:
-        part_decode(a.out, a.runs, a.data, a.max_elig, a.threads)
+        part_decode(a.out, a.runs, a.data, a.max_elig, a.threads, a.ckpts)
 
 
 if __name__ == '__main__':
