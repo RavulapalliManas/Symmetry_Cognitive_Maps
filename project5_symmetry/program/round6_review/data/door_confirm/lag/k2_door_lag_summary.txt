@@ -1,0 +1,18 @@
+networks: 12 (r3base_s20,r3base_s21,r3base_s22,r3base_s23,r3base_s24,r3base_s25,r5base_s20,r5base_s21,r5base_s22,r5base_s23,r5base_s24,r5base_s25)
+validation V2 = 0.491, V3 = 0.511
+D1 near-far, lag>20: n_networks=12, mean=0.01471, min=-0.003023, max=0.03808, n_positive=10, sign_test_p=0.03857, wilcoxon_p=0.003418
+D2 near: (6-10) - (11-20): n_networks=12, mean=0.1052, min=0.08522, max=0.1355, n_positive=12, sign_test_p=0.0004883, wilcoxon_p=0.0004883
+D2 near: (11-20) - (>20): n_networks=12, mean=0.3556, min=0.3345, max=0.3774, n_positive=12, sign_test_p=0.0004883, wilcoxon_p=0.0004883
+D2 far: (6-10) - (11-20): n_networks=12, mean=0.2151, min=0.02577, max=0.333, n_positive=12, sign_test_p=0.0004883, wilcoxon_p=0.0004883
+D2 far: (11-20) - (>20): n_networks=12, mean=0.04089, min=-0.004149, max=0.1311, n_positive=11, sign_test_p=0.006348, wilcoxon_p=0.0009766
+D3 d5=1 - d5=0, lag>20, near: n_networks=12, mean=0.0244, min=0.003883, max=0.06333, n_positive=12, sign_test_p=0.0004883, wilcoxon_p=0.0004883
+state counts (first network; identical for all, same states): 6-10/near/all=2083, 6-10/near/d5=1=85, 6-10/mid/all=734, 6-10/mid/d5=1=2, 6-10/far/all=65, 6-10/far/d5=1=0, 11-20/near/all=2920, 11-20/near/d5=1=152, 11-20/mid/all=4520, 11-20/mid/d5=1=17, 11-20/far/all=3974, 11-20/far/d5=1=0, >20/near/all=9401, >20/near/d5=1=638, >20/mid/all=32130, >20/mid/d5=1=154, >20/far/all=64042, >20/far/d5=1=0
+mean excess lag 6-10 door near: 0.477 (networks 0.470 to 0.482)
+mean excess lag 6-10 door mid: 0.438 (networks 0.392 to 0.481)
+mean excess lag 6-10 door far: 0.258 (networks 0.046 to 0.431)
+mean excess lag 11-20 door near: 0.372 (networks 0.337 to 0.397)
+mean excess lag 11-20 door mid: 0.235 (networks 0.178 to 0.323)
+mean excess lag 11-20 door far: 0.043 (networks -0.004 to 0.136)
+mean excess lag >20 door near: 0.016 (networks -0.002 to 0.038)
+mean excess lag >20 door mid: 0.008 (networks 0.002 to 0.012)
+mean excess lag >20 door far: 0.002 (networks -0.002 to 0.005)

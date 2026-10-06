@@ -19,6 +19,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--npz', required=True); ap.add_argument('--data', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--lags', default='11,25')
 ap.add_argument('--prefix', default='seed_', help='score networks whose key starts with this')
+ap.add_argument('--networks', default=None, help='comma list; overrides --prefix')
 a = ap.parse_args()
 z = dict(np.load(a.npz))
 files = sorted(Path(a.data).glob('traj_*.npz'))
@@ -34,7 +35,8 @@ for j in np.unique(tid):
     disp[m] = np.abs(P[t[m]] - P[s0]).sum(1)
 room, dist = z['room'], z['dist']
 mem = (z['mem_logit'] == room).astype(float)
-nets = [k for k in z if k.startswith(a.prefix)]
+nets = a.networks.split(',') if a.networks else [k for k in z if k.startswith(a.prefix)]
+assert all(n in z and n not in ('room', 'room_') for n in nets), nets
 l0, l1 = map(int, a.lags.split(','))
 near, far = dist <= 2, dist >= 5
 lines = [f'networks {len(nets)}; lags {l0}-{l1}',
@@ -58,5 +60,5 @@ for name, strat in (('lag only', lambda m: lag), ('lag x moves bin', lambda m: l
                  f'sign p {binomtest(k, len(d)).pvalue:.3g}, wilcoxon p {wilcoxon(d).pvalue:.3g}, matched weight {den:.0f}')
 Path(a.out).mkdir(parents=True, exist_ok=True)
 np.savez(Path(a.out) / 'moves.npz', moves=moves, disp=disp)
-(Path(a.out) / f'k2_door_moves_{a.prefix}{a.lags.replace(",", "-")}.txt').write_text('\n'.join(lines) + '\n')
+(Path(a.out) / f'k2_door_moves_{"list" if a.networks else a.prefix}{a.lags.replace(",", "-")}.txt').write_text('\n'.join(lines) + '\n')
 print('\n'.join(lines))
