@@ -1,0 +1,63 @@
+\subsection{Beyond the forced fold: the networks keep a knowable room for about fifteen steps}
+\label{sec:overfold}
+
+The theorem says when a network \emph{must} fold. The identical rooms ask a second question: when the
+room can be known, does the network keep it? To separate the two cases we computed, for every step, the
+best accuracy any learner could reach from the full history of inputs, by running the exact Bayesian
+filter over the maze's states (Methods). In translated rooms this ceiling is $0.500$ on $79\%$ of room
+steps ($239{,}314$ of $301{,}357$), because the agent has not yet seen the junction of the corridor, the
+only place where the two rooms differ. On those steps the fold is forced. On the remaining $21\%$ the
+ceiling is $1.000$: an ideal observer knows the room and never forgets it.
+
+On the knowable steps the networks remember the room, and then lose it (Fig.~\ref{fig:overfold}b). Room
+decoding stays at $0.97$ or above from the fourth step after the last input that told the rooms apart
+(the earliest a room step can come) to the tenth, falls to half of what the ceiling allows above the floor
+after $14.6$ steps ($95\%$ interval $14.0$ to $15.2$, $n = 8$ networks),
+and is back at the floor after about thirty, where the networks keep a fraction $0.010$ of what the
+ceiling allows ($95\%$ interval $-0.009$ to $0.029$). The loss costs them something: remembering the room
+would lower their prediction error on these steps by up to $6.1\%$ of its converged value (Methods). We call this \emph{over-folding}: a code that
+merges states its inputs have already told apart.
+
+The memory has a place in the code, and removing it removes the memory and nothing else
+(Fig.~\ref{fig:overfold}c). The difference between the states of a path and of the matched path through
+the other room occupies $20$ to $24$ dimensions of the $500$ ($95\%$ of its variance). Projecting these
+dimensions out at every step drops room decoding to the floor ($0.46$ to $0.52$, against a floor of $0.47$
+to $0.53$, $8$ networks), while position within a room is still decoded at $R^2 = 0.997$. Projecting out a
+random subspace of the same size and variance leaves the room readout within $0.014$ of intact.
+
+Over-folding is not forced by the network's capacity or by the length of its training window
+(Fig.~\ref{fig:overfold}d). We retrained the networks with one change at a time ($6$ seeds per arm, each
+against the same seeds trained unchanged). With an added loss that asks the network to report the room on
+every step, it keeps the room indefinitely: beyond thirty steps it keeps a fraction $0.990$ of what the ceiling allows
+($95\%$ interval $0.979$ to $1.000$), against $0.021$ for the same seeds trained unchanged, higher in all six
+pairs, and its map is intact ($R^2 = 0.995$). A network of this size can hold the memory. With training paths and backpropagation three times as long, the memory is no longer: its half-life is $15.0$ steps
+(interval $14.4$ to $15.6$) against $14.8$ (interval $14.1$ to $15.7$) for the same seeds (paired Wilcoxon
+$p = 0.69$). The training window does not cut it short. Our
+reading, which these controls support but do not prove, is that the prediction objective rewards the
+memory too rarely and too weakly: the room changes the next five views on only $0.8\%$ of the steps
+where it is known.
+
+Which steps the networks keep the room on supports this reading. If the networks kept what prediction
+needs, they would keep the room where it changes the upcoming views and drop it elsewhere. They do not.
+Six to ten steps after the junction they keep the room where it changes nothing in the next five views
+($0.981$), and more than twenty steps after it they lose the room where it does matter ($0.538$, against a
+floor of $0.534$). Retention follows the time since the informative input, not its usefulness for
+prediction (Supplementary Information).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_overfold.pdf}
+\caption{\textbf{Beyond the forced fold.} Translated rooms. (\textbf{a}) Room steps on which an ideal
+observer, given the full history, cannot know the room (the agent has not yet seen the corridor junction;
+ceiling $0.5$) and can know it (ceiling $1.0$); exact Bayesian filter over $301{,}357$ room steps.
+(\textbf{b}) Room decoding against steps since the last input that differed between the rooms (path-held-out
+decoder; mean $\pm$ s.d.\ over $n = 8$ networks); dashed, a memoryless code through the same pipeline;
+dotted, the ceiling. (\textbf{c}) The same readout with the room-difference subspace projected out at every
+step, and with a random subspace of equal dimension and variance projected out; position within a room
+stays at $R^2 = 0.997$. (\textbf{d}) Retrained controls, one change each, $6$ seeds per arm (dots) against the same seeds trained
+unchanged: the fraction of the ceiling's room information kept more than thirty steps after the last
+informative input, with an added room-report loss and with training paths and backpropagation of $600$
+steps.}
+\label{fig:overfold}
+\end{figure}
+

@@ -16,7 +16,7 @@ heading signal already differ from those of the twin. That count sets a limit fo
 current input. The trained networks match it to within $0.024$ on average across all twelve
 combinations of arena and signal (Supplementary Information). The limit is even visible where nothing is
 folded. Under \textit{axis} in the asymmetric arena, $6.6\%$ of states happen to share their input with
-the state a half-turn away, so the networks reach $0.964$ rather than $1.000$. Memory could in principle carry a network beyond this limit in the asymmetric arena; we did not see it do so, which suggests that the networks separate twins from what they currently see and the heading they currently receive.
+the state a half-turn away, so the networks reach $0.964$ rather than $1.000$. Memory could carry a network beyond this limit: the exact ceiling from the full history of inputs is $1.000$ in the asymmetric arena, and a smooth place code read through the same decoder reaches $0.999$. The networks stay $0.03$ to $0.05$ below it, which suggests that they separate twins mostly from what they currently see and the heading they currently receive (Supplementary Information).
 
 If the objective never requires twin identity, why do the recurrent networks learn it? Our reading, which the next result supports but does not prove, is that prediction makes them use the heading signal, and a network that uses a signal that differs between twins separates them as a by-product. We kept the network, the signal and the
 data and changed only the prediction horizon $k$, the number of future views predicted at each step. At

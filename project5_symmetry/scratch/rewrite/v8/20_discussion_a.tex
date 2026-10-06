@@ -138,7 +138,9 @@ cells, and the main results come from one architecture and size. Silencing is ac
 animal. The head-direction signal is supplied rather than learned, except in one control in which the
 network builds it from its own turns. The room mazes satisfy the theorem only approximately, because
 the corridor between rooms breaks the symmetry. The networks also fold translated rooms more completely
-than rats do: they keep only a brief memory of the last room entered, they show none of the small rate
+than rats do: they keep the room for about fifteen steps after the last input that told the rooms apart (``Beyond the
+forced fold''), where an animal can carry its last entryway for at least five seconds \citep{keinath2020},
+they show none of the small rate
 differences between repeated fields that \citet{spiers2015} reported, and they do not anchor to one
 orientation as disoriented mice do \citep{keinath2017}. A comparison with fifteen observations from the
 animal literature finds five reproduced (two only in direction), three partly reproduced or consistent,

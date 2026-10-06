@@ -384,6 +384,40 @@ $0.00216$), the isotypic re-run $n = 5$ (floor $0.0079$). Accuracies of folded c
 to their $1/|G|$ floor by a one-sample $t$-test. No results were
 excluded; models failing a criterion are reported as such rather than dropped.
 
+\paragraph{The exact ceiling.} Views and movement signals are deterministic functions of the state (cell,
+heading and room) and the action, so the posterior over states given the history of inputs can be computed
+exactly by a forward filter over the enumerated states, under the random-walk policy and the uniform start
+of the training data. The ceiling for a label (the twin member, or the room) is the expected largest
+posterior probability of the label at each step, averaged over $2{,}000$ sampled paths of $200$ steps. The
+filter was validated on a toy arena with an exact half-turn symmetry and no heading signal (ceiling $0.500$
+at every step) and on one with a unique landmark (ceiling $1.000$). Training added input dropout and
+hidden-state noise, which the filter does not model, so the ceiling is an upper bound.
+
+\paragraph{Retention and its lag.} A room step is silent when the rendered view and the movement signal at
+the state equal those at the matched state of the other room; the lag is the number of steps since the last
+step that was not silent. The corridor arms render identically in both arrangements and so count as silent:
+the lag clock starts at the junction view, not at room entry. Retention at each lag is room decoding with the
+path-held-out decoder, on steps where the ceiling is at least $0.99$, scaled between a memoryless code run
+through the same pipeline and the ceiling; the half-life is the model-free lag at which this scaled value
+first falls below one half. The predictive worth of remembering the room is the expected reduction of the
+squared error of the next $k = 5$ views when the Bayes-optimal predictor knows the room, against one that
+holds the room at its prior on silent steps, conditioned on the actual future movement inputs as in the
+network's own rollout; it is reported relative to the networks' converged loss and is an upper bound.
+
+\paragraph{The room-memory subspace.} For each network, paths that passed the junction were paired with the
+same action sequence entering the other room; the room-difference subspace is spanned by the principal
+directions holding $95\%$ of the variance of the difference between paired states over lags $0$ to $30$.
+Ablation projects this subspace out of the hidden state at every step from the last informative step on,
+inside the network's own forward pass; the control projects out a random subspace of equal dimension and
+variance, orthogonal to it. The room decoder is trained on intact states and applied unchanged.
+
+\paragraph{Retrained controls.} Two-room translation networks were retrained from the initial weights of
+the original networks (seeds $20$ to $25$), each arm differing from a same-seed baseline in one change, as
+verified by unit tests: (i) an added loss, weight $1$, on a linear readout of the room from the hidden
+state at every room-interior step; (ii) training paths and truncated backpropagation of $600$ steps instead
+of $200$, with $96$ loss positions per path instead of $32$, so that loss positions per step are unchanged.
+Training ran on one L40S GPU; all arms were evaluated on the same $200$-step data.
+
 \paragraph{Tests behind the Results.} The main text gives one number per claim; the tests are collected
 here, in the order of the Results. \emph{Matched pair:} in the half-turn arena every \textit{flip} network
 scores above every \textit{axis} network (Mann--Whitney $U = 0$, $p = 1.1\times10^{-5}$, the floor for $10$
