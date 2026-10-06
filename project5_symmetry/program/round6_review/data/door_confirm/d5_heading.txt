@@ -1,0 +1,5 @@
+near & lag>20 states 9401; P(d5=1 | facing) = 0.196, P(d5=1 | not facing) = 0.026; d5=1 states facing: 0.708; median lag d5=1 61.5, d5=0 62.0; P(d5=1 | next move closer) = 0.290, P(d5=1 | not) = 0.030
+d5 contrast, overall: mean 0.0244 (min 0.0039, max 0.0633), 12/12 positive, Wilcoxon p 0.000488
+d5 contrast, within facing strata: mean 0.0382 (min 0.0147, max 0.0744), 12/12 positive, Wilcoxon p 0.000488
+d5 contrast, within exact lag x next-move-closer strata: mean 0.0245 (min -0.0341, max 0.0553), 10/12 positive, Wilcoxon p 0.00684
+facing contrast (facing - not), near & lag>20: mean -0.0231 (min -0.0344, max -0.0116), 0/12 positive, Wilcoxon p 0.000488
