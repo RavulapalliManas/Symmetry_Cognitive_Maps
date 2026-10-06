@@ -1041,11 +1041,16 @@ indefinitely. Room decoding over all room steps rises only to $0.580$, because m
 junction (Section~\ref{si:ceiling}). Declared prediction: tail retention $0.8$ or more with the map kept: held.
 
 \paragraph{Heading decorrelated from the room in training.} During training only, the heading input of rotation
-networks came from an independent random walk; evaluation used the true heading. With identical held inputs, no
-position has two stable points in the retrained networks ($0$ of $40$), against $31$ of $120$ in the same-seed
-networks trained unchanged. The evidence is weak. The decorrelated arm was evaluated on $2$ networks and $40$
-positions, not $6$ networks and $120$, and the paired test on $2$ networks cannot fall below $p = 0.5$. The
-declared prediction ($2$ of $40$ or fewer) held, on this weak evidence.
+networks came from an independent random walk; evaluation used the true heading. With identical held inputs,
+$1$ of $120$ positions has two or more stable points in the retrained networks, against $31$ of $120$ in the
+same-seed networks trained unchanged ($6$ networks each; fewer in all $6$ pairs, paired Wilcoxon $p = 0.031$).
+The declared prediction ($6$ of $120$ or fewer) held. Its interpretation is confounded. The retrained networks do
+not encode the room at all: room decoding over room-interior states is $0.518$ (interval $0.511$ to $0.525$),
+at the floor of a memoryless code (about $0.51$), against $0.995$ for the unchanged networks, while their map
+of position is intact ($Q = 0.978$ against $0.982$, $p = 0.31$). In rotated rooms the heading is the only cue
+to the room, so decorrelating it removed the room information from training, not only the correlation between
+heading and room. The test therefore does not separate ``the attractors come from the heading--room
+correlation'' from ``the attractors need the room to be identifiable in training''.
 
 \begin{figure}[!htbp]
 \centering
