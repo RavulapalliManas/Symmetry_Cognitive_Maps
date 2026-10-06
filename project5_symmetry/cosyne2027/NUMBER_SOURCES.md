@@ -25,6 +25,9 @@ precision. n is counted with len() (networks, steps or pairs, as stated).
 | 6.1 | 6.1 | 57774 | `same` | v = V_mean / L_ref (%) | ok |
 | 7.4 | 7.4 | 1 | `cosyne2027/data/panel_c.csv (c_table.py; r from program/round6_review/data/payoff_ratio.txt)` | 0.008 ln2 / r, x 1e3 | ok |
 | 338 | 338 | 1 | `same` | ratio report / prediction payoff | ok |
+| 2.6 | 2.6 | 3 | `cosyne2027/data/pilot_v1/pilot_conditions.csv` | max landmark W / baseline v | ok |
+| -0.03 | -0.03 | 4 | `cosyne2027/data/pilot_v1/pilot_networks.csv` | lowest condition median R20 | ok |
+| 0.00 | 0.00 | 4 | `same` | highest condition median R20 (printed 0.00) | ok |
 | 0.51 | 0.51 | 6 | `cosyne2027/data/gaps_v1/gap1_td_per_network.csv` | base_tr mean auc_cross_strat_know_final | ok |
 | 0.97 | 0.97 | 6 | `cosyne2027/data/gaps_v1/gap1_td_per_network.csv` | roomaux mean auc_cross_strat_know_final | ok |
 | 1.03 | 1.03 | 6 | `same` | base_tr mean ratio_VB_VA_know | ok |

@@ -48,8 +48,8 @@ differ. (b) Room decoding on held-out paths against steps since the rooms last d
 (mean $\pm$ s.d., 8 networks); dotted, the ideal observer; dashed, a memoryless code. (c) Room
 knowledge kept at 20 steps or more (fraction of the ideal observer above the floor), one dot per
 network, against the largest loss reduction that remembering the room can give per knowable step;
-navy, prediction only; orange, an added room report on a random 0.8\%, 4\%, 20\% or 100\% of room
-steps; bars, medians. (d) Left: a value readout trained with reward in room A, scored on knowable
+navy filled, prediction only; navy open, prediction with a landmark in room B (three placements); orange,
+an added room report on a random 0.8\%, 4\%, 20\% or 100\% of room steps; bars, medians. (d) Left: a value readout trained with reward in room A, scored on knowable
 steps; area under the curve for the rewarded zone against its twin in room B (dashed, chance). Right:
 the model's prediction for two identical cue cards crossed with a head-direction lesion.}
 \end{figure}
@@ -69,7 +69,9 @@ or more keep at least 0.95, so retention saturates; it is not a graded law.
 \textbf{What differs is the size of the payoff.} Per knowable step, remembering the room can lower
 the prediction loss by at most $2.2\times10^{-5}$, which is 6.1\% of the converged loss. A report on
 0.8\% of steps can pay up to $7.4\times10^{-3}$, 338 times more. Both are upper bounds on loss
-payoffs, not measured gradients.
+payoffs, not measured gradients. A landmark in room B that makes remembering the room up to 2.6 times more
+useful for prediction left retention at the floor (medians $-0.03$ to $0.00$, 4 networks per level). These
+networks did not use the landmark itself to tell the rooms apart, so this test is weak.
 
 \textbf{Forgetting has a cost} (Fig.~1d). A temporal-difference value readout trained with reward in
 one room cannot tell it from the other on knowable steps (area under the curve 0.51, 6 networks).

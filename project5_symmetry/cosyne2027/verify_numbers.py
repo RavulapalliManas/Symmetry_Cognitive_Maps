@@ -87,6 +87,15 @@ add('7.4', q * 1e3, 1, 'cosyne2027/data/panel_c.csv (c_table.py; r from program/
     '0.008 ln2 / r, x 1e3', '{:.1f}')
 add('338', q / w.V_mean, 1, 'same', 'ratio report / prediction payoff', '{:.0f}')
 
+# landmark pilot (main-text clock)
+pcn = pd.read_csv(HERE / 'data/pilot_v1/pilot_conditions.csv'); pcn = pcn[pcn.analysis == 'main_clock']
+add('2.6', pcn.W.max() / w.v, len(pcn), 'cosyne2027/data/pilot_v1/pilot_conditions.csv', 'max landmark W / baseline v',
+    '{:.1f}')
+pnn = pd.read_csv(HERE / 'data/pilot_v1/pilot_networks.csv'); pnn = pnn[pnn.analysis == 'main_clock']
+mm = pnn.groupby('condition').R20.median(); cc = pnn.groupby('condition').size()
+add('-0.03', mm.min(), int(cc.min()), 'cosyne2027/data/pilot_v1/pilot_networks.csv', 'lowest condition median R20', '{:.2f}')
+add('0.00', mm.max(), int(cc.min()), 'same', 'highest condition median R20 (printed 0.00)', '{:.2f}')
+
 # value readout and repetition (gaps)
 t = pd.read_csv(HERE / 'data/gaps_v1/gap1_td_per_network.csv')
 for arm, pr in (('base_tr', '0.51'), ('roomaux', '0.97')):

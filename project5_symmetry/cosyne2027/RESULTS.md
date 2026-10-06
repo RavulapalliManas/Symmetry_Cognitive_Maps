@@ -39,12 +39,23 @@ Source: `data/gaps_v1/`.
 | Field repetition across rooms | 0.997 | 0.893 (0.789 to 0.982) | 6 of 6 |
 | Position within a room, R2 | 0.957 | 0.955 | p = 1.0 |
 
-## Declared outcomes (a) and (b)
+## Declared outcomes (a) and (b): not decided
 
-Not decided. Both are defined on purely predictive conditions (worth W varied without a supervised loss). The
-landmark-pilot reanalysis and the feasibility check for such conditions were still running when this abstract was
-built. Condition b3 holds: a supervised reward moves retention (Round 5 P0). The abstract therefore states the cause
-as a comparison of payoff size at a matched rate, not as outcome (a) or (b).
+Landmark pilot (data/pilot_v1; 3 conditions x 4 networks, 80,000 steps; main-text clock):
+
+| Condition | W | F | R20 median [95% CI] | half-life, main clock | half-life, junction clock (sensitivity) |
+|---|---|---|---|---|---|
+| wall c0.1 | 0.038 | 0.305 | 0.003 [-0.021, 0.027] | undefined, 4 of 4 | 14.9 (13.7 to 15.9) |
+| centre c0.25 | 0.039 | 0.381 | -0.027 [-0.044, 0.019] | undefined, 4 of 4 | 14.8 (13.9 to 15.5) |
+| corner c1 | 0.160 | 0.218 | -0.001 [-0.017, 0.019] | undefined, 4 of 4 | 14.8 (14.7 to 15.3) |
+
+- (a) is not supported: R20 stays at the floor across the pilot's W range; Spearman(W, R20) = 0.0, n = 12.
+- (b)'s conditions hold on the pilot (half-life 14.8 to 14.9 from the junction, R20 <= 0.10, b3 holds), but the
+  pilot's W spans 4.2x, below the declared 10x. Outcome (b) is therefore not confirmed.
+- The networks did not use the landmark to tell the rooms apart: room decoding is below half the ceiling one step
+  after a landmark view in all 12. The ideal-observer W may overstate the worth the networks can use.
+- Feasibility (no training): three-level predictive sets meeting the design rule exist (landmark contrast >= 0.5,
+  W span 12.6x; tint at q = 0.1, 25.5x), each with drawbacks listed in data/pilot_v1/README.md. Not trained.
 
 ## What did not work
 
@@ -61,8 +72,8 @@ as a comparison of payoff size at a matched rate, not as outcome (a) or (b).
 - No statement about animals is a finding. Both animal statements are model predictions.
 - The 338x payoff ratio compares two upper bounds on loss reduction. It is not a measured gradient, and it ignores
   the readout head and gradient clipping (program/round6_review/data/payoff_ratio.txt, commit b9ebb4cd).
-- "Prediction pays too little" is supported by one matched-rate comparison and the bound. A purely predictive
-  manipulation of payoff size has not been trained.
+- "Prediction pays too little" is supported by one matched-rate comparison, the bound, and a 4.2x landmark
+  pilot that moved nothing. A purely predictive manipulation spanning 10x or more has not been trained.
 - Rewarding the room lowers repetition in the model but does not abolish it (0.893).
 - The main text says retention follows time, not usefulness. A later exploratory re-analysis (round6_review) finds
   a door-distance effect inside the window; the abstract states neither.

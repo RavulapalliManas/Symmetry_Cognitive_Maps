@@ -45,3 +45,15 @@ paragraph follows whichever outcome the data support.
 - A condition whose visual difference makes the room readable from the current view on most knowable steps has no
   long silent lags; it does not test memory. Each predictive condition must keep enough silent, knowable steps at
   lags > 30 (exact-filter count >= 1,000 per condition before training).
+
+## Correction (added 2026-10-06, after the pilot reanalysis; the predictions above are unchanged)
+
+The line "The landmark pilot ... was trained for its own step budget, not 80,000 steps" is wrong. The pilot
+checkpoints record n_steps = 80,000 (paths of 600 steps). Source: data/pilot_v1/README.md. The pilot remains
+exploratory: 4 networks per condition, and its worth spans 4.2x (0.038 to 0.160), below the declared 10x, so it
+cannot decide outcome (a) or (b).
+
+Departure from the plotting rule above: figure panel c places the Round 5 report arms and the prediction-only
+networks on one axis, the largest loss reduction per knowable step that remembering the room can give
+(prediction: W x L_ref; report: p ln 2 / r, program/round6_review/data/payoff_ratio.txt). This axis is not W. Both
+quantities are upper bounds on loss reduction, and their comparison is an inference, not a measured gradient.

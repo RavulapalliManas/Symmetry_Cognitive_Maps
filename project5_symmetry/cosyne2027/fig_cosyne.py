@@ -72,25 +72,27 @@ def panel_b(ax):
 def panel_c(ax):
     c = pd.read_csv(HERE / 'data/panel_c.csv')
     rng = np.random.default_rng(1)
-    for fam, col, mk in (('prediction only', NAVY, 'o'), ('room report', ORANGE, 's')):
+    for fam, col, mk, fc in (('prediction only', NAVY, 'o', NAVY), ('prediction, landmark', NAVY, 'o', 'none'),
+                             ('room report', ORANGE, 's', ORANGE)):
         s = c[c.family == fam]
-        ax.scatter(s.x * np.exp(rng.uniform(-0.08, 0.08, len(s))), s.y, s=13, color=col, marker=mk, lw=0,
-                   alpha=0.85, label=fam, zorder=3)
-        m = s.groupby('x').y.median()
+        ax.scatter(s.x * np.exp(rng.uniform(-0.08, 0.08, len(s))), s.y, s=13, edgecolors=col, facecolors=fc,
+                   marker=mk, lw=0.8, alpha=0.85, label=fam.replace('prediction, landmark', 'prediction, landmark in B'),
+                   zorder=3)
+        m = s.groupby('arm').agg(x=('x', 'first'), y=('y', 'median')).set_index('x').y
         for xv, yv in m.items():
             ax.plot([xv / 1.3, xv * 1.3], [yv, yv], color='k', lw=1, zorder=4)
     ax.axhline(0, color=GREY, lw=0.6, ls='--')
     v = c[c.family == 'prediction only'].x.iloc[0]
     q = c[c.arm == 'room_p008'].x.iloc[0]
-    ax.add_patch(FancyArrowPatch((v * 1.6, 0.5), (q / 1.6, 0.5), arrowstyle='<->', mutation_scale=7, lw=0.8,
+    ax.add_patch(FancyArrowPatch((v * 1.6, 0.4), (q / 1.6, 0.4), arrowstyle='<->', mutation_scale=7, lw=0.8,
                                  color='k'))
-    ax.text(np.sqrt(v * q), 0.55, f'{q / v:.0f}\u00d7 larger', ha='center', fontsize=6.5)
+    ax.text(np.sqrt(v * q), 0.45, f'{q / v:.0f}\u00d7 larger', ha='center', fontsize=6.5)
     ax.text(q, 0.08, 'same 0.8%\nof steps', ha='center', fontsize=5.8, color=ORANGE)
     ax.set_xscale('log'); ax.set_ylim(-0.12, 1.12)
     ax.set_xlabel('loss saved per knowable step by remembering the room')
     ax.set_ylabel('room kept beyond 20 steps\n(fraction of ideal observer)')
     ax.legend(frameon=False, loc='upper left', bbox_to_anchor=(0.0, 0.92))
-    ax.set_title('At the same rate, a larger payoff\nkeeps the room (n = 6 per arm).', loc='left')
+    ax.set_title('At the same rate, a larger payoff\nkeeps the room (n = 4 to 6 per arm).', loc='left')
 
 
 def panel_d(axl, axr):
