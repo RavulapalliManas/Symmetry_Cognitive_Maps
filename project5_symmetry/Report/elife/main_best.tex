@@ -398,9 +398,9 @@ step, remembering the room can lower the report loss at this rate by $338$ times
 the prediction loss (both upper bounds; Methods). Our reading, which these results support but do not
 prove, is that the prediction objective pays too little for the memory to outlast its decay.
 
-Where the networks keep the room shows both limits at work. A state can hold the room only where the
-room is expected to matter, because it has not yet seen the movements that will reveal it; in this maze,
-that is near a door. At lags of eleven to twenty-five steps, matched for the number of moves since the
+Where the networks keep the room shows both limits at work. The state at a step has seen at most the
+next movement, not the later ones that will reveal the room, so it can hold the room only where the room
+is expected to matter; in this maze, that is near a door. At lags of eleven to twenty-five steps, matched for the number of moves since the
 informative input, room decoding above a memoryless code is $0.210$ higher within two cells of a door than
 five or more cells away ($8$ of $8$ networks; $0.198$ in $8$ networks with independent initial weights),
 against $0.045$ in the same networks before training. We found this in an analysis we had not planned,
