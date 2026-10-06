@@ -1,0 +1,81 @@
+           arm  seed   ckpt  n_room  n_all  n_paths    tint  eval_pixel_noise  A_room_logit  A_room_knn  A_mem_logit  A_path_logit       Q  peak_rss_mb
+6          cue    20  final   16176  11988      154  0.0275              0.05        0.9979      0.9984       0.8193        0.7552  0.9866     687.8750
+7          cue    21  final   17834  15764      154  0.0275              0.05        0.9977      0.9980       0.8275        0.7824  0.9861     668.3047
+8          cue    22  final   16396  14430      154  0.0275              0.05        0.9982      0.9978       0.8315        0.7814  0.9860     639.8008
+9          cue    23  final   16233  12968      154  0.0275              0.05        0.9975      0.9982       0.8219        0.7741  0.9849     683.2891
+10         cue    24  final   15250  13496      154  0.0275              0.05        0.9961      0.9961       0.8294        0.7748  0.9849     648.6797
+11         cue    25  final   15764  13946      154  0.0275              0.05        0.9979      0.9972       0.8357        0.7915  0.9836     689.9258
+0   cue_hdwalk    20  final   16176  11988      154  0.0275              0.05        0.9943      0.8820       0.8193        0.7552  0.9739     660.7695
+1   cue_hdwalk    21  final   17834  15764      154  0.0275              0.05        0.9954      0.9088       0.8275        0.7824  0.9776     669.5508
+2   cue_hdwalk    22  final   16396  14430      154  0.0275              0.05        0.9948      0.8871       0.8315        0.7814  0.9742     677.3320
+3   cue_hdwalk    23  final   16233  12968      154  0.0275              0.05        0.9949      0.8939       0.8219        0.7741  0.9765     707.5859
+4   cue_hdwalk    24  final   15250  13496      154  0.0275              0.05        0.9919      0.8814       0.8294        0.7748  0.9676     641.1719
+5   cue_hdwalk    25  final   15764  13946      154  0.0275              0.05        0.9963      0.8978       0.8357        0.7915  0.9734     679.5664
+           A_room_logit                 A_room_knn                 A_mem_logit                       Q                
+                   mean     min     max       mean     min     max        mean     min     max    mean     min     max
+arm                                                                                                                   
+cue              0.9975  0.9961  0.9982     0.9976  0.9961  0.9984      0.8275  0.8193  0.8357  0.9854  0.9836  0.9866
+cue_hdwalk       0.9946  0.9919  0.9963     0.8919  0.8814  0.9088      0.8275  0.8193  0.8357  0.9739  0.9676  0.9776
+           arm variant    condition  seed  n_positions  n_ge2  n_room_pure  n_one_shared  frac_inits_converged
+0          cue       i    identical    20           20      6            5            14                   1.0
+1          cue       i    identical    21           20      8            7            12                   1.0
+2          cue       i    identical    22           20      4            4            16                   1.0
+3          cue       i    identical    23           20      6            5            14                   1.0
+4          cue       i    identical    24           20      6            6            14                   1.0
+5          cue       i    identical    25           20      8            8            12                   1.0
+6          cue      ii  identical_B    20           20      3            2            17                   1.0
+7          cue      ii  identical_B    21           20      8            8            12                   1.0
+8          cue      ii  identical_B    22           20      1            1            19                   1.0
+9          cue      ii  identical_B    23           20      5            3            15                   1.0
+10         cue      ii  identical_B    24           20      4            2            16                   1.0
+11         cue      ii  identical_B    25           20      6            5            14                   1.0
+12         cue     iii       actual    20           20     20           20             0                   1.0
+13         cue     iii       actual    21           20     20           19             0                   1.0
+14         cue     iii       actual    22           20     20           20             0                   1.0
+15         cue     iii       actual    23           20     20           20             0                   1.0
+16         cue     iii       actual    24           20     20           20             0                   1.0
+17         cue     iii       actual    25           20     20           20             0                   1.0
+18  cue_hdwalk       i    identical    20           20      0            0            20                   1.0
+19  cue_hdwalk       i    identical    21           20      0            0            20                   1.0
+20  cue_hdwalk       i    identical    22           20      0            0            20                   1.0
+21  cue_hdwalk       i    identical    23           20      0            0            20                   1.0
+22  cue_hdwalk       i    identical    24           20      0            0            20                   1.0
+23  cue_hdwalk       i    identical    25           20      0            0            20                   1.0
+24  cue_hdwalk      ii  identical_B    20           20      0            0            20                   1.0
+25  cue_hdwalk      ii  identical_B    21           20      0            0            20                   1.0
+26  cue_hdwalk      ii  identical_B    22           20      0            0            20                   1.0
+27  cue_hdwalk      ii  identical_B    23           20      0            0            20                   1.0
+28  cue_hdwalk      ii  identical_B    24           20      0            0            20                   1.0
+29  cue_hdwalk      ii  identical_B    25           20      0            0            20                   1.0
+30  cue_hdwalk     iii       actual    20           20     20           20             0                   1.0
+31  cue_hdwalk     iii       actual    21           20     20           20             0                   1.0
+32  cue_hdwalk     iii       actual    22           20     20           20             0                   1.0
+33  cue_hdwalk     iii       actual    23           20     20           20             0                   1.0
+34  cue_hdwalk     iii       actual    24           20     20           20             0                   1.0
+35  cue_hdwalk     iii       actual    25           20     20           20             0                   1.0
+                    n_positions  n_ge2  n_room_pure  n_one_shared
+variant arm                                                      
+i       cue                 120     38           35            82
+        cue_hdwalk          120      0            0           120
+ii      cue                 120     27           21            93
+        cue_hdwalk          120      0            0           120
+iii     cue                 120    120          119             0
+        cue_hdwalk          120    120          120             0
+       quantity variant  n_pairs  sum_or_mean_cue  sum_or_mean_cue_hdwalk  n_hdwalk_greater  n_hdwalk_less  wilcoxon_W  wilcoxon_p_exact
+0  A_room_logit                6           0.9975                  0.9946                 0              6         0.0            0.0312
+1    A_room_knn                6           0.9976                  0.8919                 0              6         0.0            0.0312
+2             Q                6           0.9854                  0.9739                 0              6         0.0            0.0312
+3         n_ge2       i        6          38.0000                  0.0000                 0              6         0.0            0.0312
+4   n_room_pure       i        6          35.0000                  0.0000                 0              6         0.0            0.0312
+5         n_ge2      ii        6          27.0000                  0.0000                 0              6         0.0            0.0312
+6   n_room_pure      ii        6          21.0000                  0.0000                 0              6         0.0            0.0312
+7         n_ge2     iii        6         120.0000                120.0000                 0              0         NaN               NaN
+8   n_room_pure     iii        6         119.0000                120.0000                 1              0         0.0            1.0000
+                       prediction variant                                                          value                                                            bar verdict                  n  wilcoxon_p_exact_n_ge2
+0                              P0          cue mean 0.9975 min 0.9961; cue_hdwalk mean 0.9946 min 0.9919  room decoding >= 0.95 in both arms (arm mean; min also given)    HELD       6+6 networks                     NaN
+1  H8a (scored: round-3 protocol)       i                                   cue 38/120, cue_hdwalk 0/120                          cue_hdwalk <= 6/120 and cue >= 20/120    HELD  120+120 positions                 0.03125
+2  H8b (scored: round-3 protocol)       i                                                  |38 - 0| = 38                                        arms differ by < 10/120  FAILED  120+120 positions                 0.03125
+3      H8a (reported, not scored)      ii                                   cue 27/120, cue_hdwalk 0/120                          cue_hdwalk <= 6/120 and cue >= 20/120    HELD  120+120 positions                 0.03125
+4      H8b (reported, not scored)      ii                                                  |27 - 0| = 27                                        arms differ by < 10/120  FAILED  120+120 positions                 0.03125
+5      H8a (reported, not scored)     iii                                cue 120/120, cue_hdwalk 120/120                          cue_hdwalk <= 6/120 and cue >= 20/120  FAILED  120+120 positions                     NaN
+6      H8b (reported, not scored)     iii                                                |120 - 120| = 0                                        arms differ by < 10/120    HELD  120+120 positions                     NaN

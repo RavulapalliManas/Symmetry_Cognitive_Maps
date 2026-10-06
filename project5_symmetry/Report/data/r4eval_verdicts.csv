@@ -1,0 +1,8 @@
+prediction,variant,value,bar,verdict,n,wilcoxon_p_exact_n_ge2
+P0,,cue mean 0.9975 min 0.9961; cue_hdwalk mean 0.9946 min 0.9919,room decoding >= 0.95 in both arms (arm mean; min also given),HELD,6+6 networks,
+H8a (scored: round-3 protocol),i,"cue 38/120, cue_hdwalk 0/120",cue_hdwalk <= 6/120 and cue >= 20/120,HELD,120+120 positions,0.03125
+H8b (scored: round-3 protocol),i,|38 - 0| = 38,arms differ by < 10/120,FAILED,120+120 positions,0.03125
+"H8a (reported, not scored)",ii,"cue 27/120, cue_hdwalk 0/120",cue_hdwalk <= 6/120 and cue >= 20/120,HELD,120+120 positions,0.03125
+"H8b (reported, not scored)",ii,|27 - 0| = 27,arms differ by < 10/120,FAILED,120+120 positions,0.03125
+"H8a (reported, not scored)",iii,"cue 120/120, cue_hdwalk 120/120",cue_hdwalk <= 6/120 and cue >= 20/120,FAILED,120+120 positions,
+"H8b (reported, not scored)",iii,|120 - 120| = 0,arms differ by < 10/120,HELD,120+120 positions,

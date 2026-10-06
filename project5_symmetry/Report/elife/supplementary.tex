@@ -1052,6 +1052,23 @@ to the room, so decorrelating it removed the room information from training, not
 heading and room. The test therefore does not separate ``the attractors come from the heading--room
 correlation'' from ``the attractors need the room to be identifiable in training''.
 
+\paragraph{Heading decorrelated, with the room kept identifiable.} To separate the two readings we added a faint
+cue to every view in one room ($7/255$ added to each pixel of room~B, with pixel noise of s.d.\ $0.05$) and trained
+two arms on rotated rooms from the same $6$ seeds: one with the true heading and one with the heading from an
+independent random walk. Predictions were declared before training. The cue made the room identifiable in both
+arms: room decoding over room-interior states is $0.998$ (minimum $0.996$) with the true heading and $0.995$
+(minimum $0.992$) with the decorrelated heading (declared bar $0.95$; held). A decoder of the current input alone
+reads $0.83$ in both arms. With the same held input for both starting rooms (the room-A view without the cue, as
+in the round above), $38$ of $120$ positions have two or more stable points with the true heading, and $0$ of
+$120$ with the decorrelated heading (fewer in all $6$ pairs, $p = 0.031$). Holding the cued room-B view instead
+gives $27$ against $0$ of $120$. The declared prediction that the attractors come from the heading--room
+correlation ($6$ of $120$ or fewer with the decorrelated heading, $20$ or more with the true heading) held; the
+alternative that they need only an identifiable room (arms within $10$ of $120$) failed. With the decorrelated
+heading the room is still decoded, but it is not held by the dynamics: a nearest-neighbour decoder reads $0.892$
+against $0.998$, and every position has one fixed point shared by both rooms. Two limits apply. The held input
+contradicts one room's cue without noise, a stronger conflict than any input in training. The map is slightly
+worse with the decorrelated heading ($Q = 0.974$ against $0.985$, lower in all $6$ pairs, $p = 0.031$).
+
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/figS_program_overview.pdf}
