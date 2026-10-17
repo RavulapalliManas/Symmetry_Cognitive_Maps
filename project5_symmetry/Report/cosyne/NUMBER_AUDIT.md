@@ -130,3 +130,4 @@ Recomputed this session from the files named. Model CSVs and rat outputs are on 
 | 14.6 (13.9-15.7) | half-life | `Report/data/stage2_retention_networks.csv` | translation, step 80000 | 14.618 (13.94-15.68) | 8 |
 | 0.990 vs 0.021 | room-report loss | `Report/data/r3eval_networks.csv` | roomaux vs base_tr, final | 0.9899, 0.0210 | 6 each |
 | 98 of 98 | synthetic checks | `field_class/selftest/selftest_checks.csv` | run 2, column `passed` | 98 rows, 0 False (read 2026-10-18) | 98 |
+| 14.4, 0.511 | 15-NN half-life and tail | `Report/data/stage2_retention_networks.csv` | translation, step 80000, `half_lag_net_knn`, `tail_net_knn` | 14.398 (13.885-15.069), 0.511 (0.496-0.530) | 8 |
