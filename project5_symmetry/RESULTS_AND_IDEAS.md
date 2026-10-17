@@ -374,3 +374,138 @@ Design for view size x arena size: scratch/rewrite/DESIGN_view_arena_SR.md (awai
 - Hidden-size ablation (100, 250, 1000; C2 axis and half): never run; listed as a limitation.
 - Training-length check (when disambiguation accuracy plateaus, from saved checkpoints, CPU only): not run;
   could cut training 4x if accuracy settles by about 20k steps.
+
+## 10. State of the work, ideas discussed, and open questions (2026-10-15)
+
+The user dropped the Cosyne 2027 abstract on 2026-10-15. This section records the over-folding results
+(2026-10-04 to 10-06), the literature review of 2026-10-15, and the directions discussed. No experiment in
+10.3 is designed or approved.
+
+Over-folding: the network merges two rooms that the exact Bayes filter over the full history can tell
+apart. Numbers in 10.1 are copied from the named files, not recomputed on 2026-10-15.
+
+### 10.1 What the over-folding program analyzed
+
+| Result | Number (n) | Source |
+|---|---|---|
+| Room memory after the last informative input | half-lag 14.6 steps [14.0, 15.2] (n = 8); lost after about 30 steps | `program/ANALYSIS_20261005.md` §2 |
+| Memory is worth something to prediction | worth 0.061 of the converged loss (k = 5) | same, §1 |
+| Truncation is not the cause | 600-step truncation: half-life 14.99 against 14.84 for 200 steps, p = 0.69 (n = 6) | same, round-3 addendum |
+| A room-report loss keeps the room | tail retention 0.990 against 0.021, 6/6 pairs, p = 0.031 | same |
+| Rotation attractors come from the heading-room correlation | 38/120 positions against 0/120 with decorrelated heading, p = 0.031 (n = 6) | same, round-4 addendum |
+| Report rate sweep (median tail retention) | p = 0: 0.009; 0.008: 0.668; 0.04: 0.970; 0.2: 1.000; 1: 0.954 (n = 6 each) | `program/round6_review/RESULTS_20261006.md` §2 |
+| Payoff per event | report at p = 0.008 pays 337.5 times the prediction payoff | same, §3 |
+| Door effect (declared confirmation) | near minus far 0.213, 12/12, p = 0.00049; untrained 0.045 to 0.064 | same, §7 |
+
+Reading [INFERRED, RESULTS_20261006.md §5]: the payoff size per event, not rarity and not truncation, limits
+what the network keeps. This is a loss-payoff argument, not a measured gradient.
+
+Explainer figure (2026-10-15): `program/figures/fig_fold_explainer.png`, script `analysis/fig_fold_explainer.py`,
+outputs `~/symm/results/fig_fold_explainer/` on cpu-angad (stats.json, room_decoding_by_lag.csv). One j3_comp
+network per maze (seed 20); held input: 0 of 5 translation positions and 5 of 40 rotation positions keep two end
+points (split > 0.1). Panel f uses the 30 Round 5 networks.
+
+Not done:
+- Round 6 (payoff titration and the k = 1 door test) trained on 2026-10-06. Its evaluation is not in the
+  repository.
+- The realized-d5 residual (0.025, confirmation set) is not explained (RESULTS_20261006.md §8).
+
+### 10.2 What the literature review found
+
+Agent notes (20 agents, three rounds) are in `scratch/rewrite/lit_20261015/`. Agent quotes are unverified
+unless the row says "checked". I checked rows marked ✓ against the primary source.
+
+| Topic | Finding | Effect on this work |
+|---|---|---|
+| Quotient bound | special case of causal states (Shalizi and Crutchfield 2001), bisimulation (Givan et al. 2003), MDP homomorphisms; Nguyen et al. 2023 Lemma 1 not read | the fold theorem is not new |
+| Levenstein et al. 2024 | no symmetric arena and no symmetry claim (agent regex over both bioRxiv versions) | no overlap on the fold |
+| Raju et al. 2024 (CSCG) | repeated fields in identical rooms without a compass, explained as failed context splitting | competing account; a training-length test at fixed symmetry separates them |
+| Duvelle et al. 2021 | four identical boxes: global map, minimal repetition (✓ PDF heading "Place cells encoded position mainly in a global reference frame"); "Doors were not overrepresented" (agent quote, not checked) | not cited in the paper; contests the door effect |
+| Sun et al. 2025, Nature 640:165 ✓ | next-input-predicting RNNs, LSTMs and transformers "achieved high accuracy in predicting next sensory inputs without developing the orthogonalized representations"; softmax RNNs and Hebbian soft winner-take-all RNNs orthogonalize; CSCG matches the learning order | prior art for over-folding; data public (Figshare doi 10.25378/janelia.27273552) |
+| McCallum 1993, 1995 (utile distinctions) | keep a state distinction only when it helps; criterion not read | owns the concept "keep what pays" |
+| Gradient starvation, simplicity bias | Pezeshki et al. 2021; Hermann and Lampinen 2020 (agent) | the established names a referee will use |
+| Vafa et al. 2024 | next-token validity near 100% with an incoherent implied map (agent) | same pattern in a transformer |
+| Schaeffer, Khona and Fiete 2022 | results reflect implementation choices; asks for hyperparameter sweeps | no hidden-size or learning-rate sweep exists here |
+
+Citation checks for the paper:
+- Smith 2019 is a behavioural study. The field-repetition lesion result is Harland et al. 2017.
+- An agent did not find Sharp 1990, which `references.bib` cites. Check it.
+- Nobody found a researcher named "Sabrina Du". Ask the user for a paper or affiliation.
+
+What stays new [INFERRED]: retention measured against the exact Bayes ceiling while payoff is varied, and a
+law that predicts when the merge happens. No agent found either; the searches were partial.
+
+### 10.3 Directions discussed (none designed)
+
+1. Ideal-observer analysis as a model-comparison method. Compute what is knowable at each step, then ask
+   whether a model and CA1 drop the same distinctions in the same order. First step: check that the Sun et
+   al. data support an ideal observer.
+2. The payoff law. Tests proposed by agents:
+   - a report rate x per-event payoff grid (product law: iso-retention slope -1);
+   - a collapse of retention onto p x Delta x T (agent derivation, no source);
+   - replay anchored at room entries against random-start replay, before and after the merge;
+   - the lazy-limit output-rescaling control (Chizat et al. 2019);
+   - a soft winner-take-all hidden layer, after Sun et al. 2025.
+3. Offline decoding of room identity from rollouts against waking activity, on existing networks. No
+   training.
+4. Hippocampal principles that scale to AI. Agent verdicts, not measured:
+
+| Principle | Hippocampal evidence | Evidence at scale | Verdict |
+|---|---|---|---|
+| Content-addressable memory | moderate (CA3) | attention is a modern Hopfield update; retrieval models | already transferred |
+| Fast exact store beside a slow learner | moderate | KV cache plus weights; delta-rule fast weights | already transferred |
+| Experience replay | causal (ripple manipulations) | DQN, Rainbow | transferred as sample reuse, not consolidation |
+| Latent prediction | indirect | SPR, BYOL, JEPA | transferred; predictive coding networks lag backprop beyond about 7 layers |
+| Pattern separation, state splitting | strong (Sun et al. 2025 ✓) | no scaled test found | open |
+| Consolidation into slow weights; BTSP | moderate | no scaled test found | open |
+
+5. A state-splitting test: three aliased task families (two-room gridworld, Sun et al. tracks, a small route
+   task after Vafa et al.), a transformer and a GRU at three sizes, four splitting mechanisms. Metrics:
+   retention against the ideal observer, detour robustness, transfer.
+
+### 10.4 Open decisions for the user
+1. The fold paper: continue it, rebuild it around over-folding, or set it aside for direction 10.3.4/10.3.5.
+2. Evaluate Round 6, or not.
+3. Which citations go into the manuscript: Duvelle 2021, Sun 2025, McCallum 1993/1995, Vafa 2024.
+
+### 10.5 Field-level analysis and symmetry kinds (2026-10-17)
+
+Outputs on cpu-angad under `/mnt/data/manasvenkatasairavulapalli/symm_cosyne/`. Scripts: `analysis/field_class.py`,
+`analysis/harland_partner.py`. Numbers recounted from the CSVs on 2026-10-17.
+
+| Result | Number (n) | Source |
+|---|---|---|
+| Translated rooms: extra fields at the twin, room known to the exact filter | 0.844 (0.826-0.897), placement shuffle 0.266, 8/8 networks | `field_class/field_class_translation.csv` |
+| Same, room not known | 0.854 (0.825-0.884), 8/8 | same |
+| Twin-heading share of partner activity, unselected (untuned 0.25) | translation 0.441; s2 full 0.331 vs same heading 0.30; rotation 0.357 vs 0.32 | `field_class/heading_check/heading_check_summary.csv` |
+| Rats, parallel layout, extra fields at the translated partner | 0.307, cell shuffle 0.090, 711 tests, 9 rats | `harland2017/out/tests.csv` |
+| Rats, radial layout, at the rotated partner | 0.176, cell shuffle 0.097, 529 tests, 7 rats | same |
+
+- The open-arena "over-folded" class is not supported: in s2 full, partner activity does not prefer the twin heading
+  (0.331 vs 0.30). Only the room result is a single-unit over-folding claim.
+- Exploratory (postdiction): in s2 const, 0.384 of unexplained extra fields lie at a quarter-turn image (chance
+  about 0.019). A quarter turn is a symmetry of the square walls, not of the s2 landmarks.
+- The rat deposit identifies one lesion rat (5420); the lesion effect is not testable from it.
+
+Symmetry kinds. The map folds under the input symmetry group, the arena symmetries that also leave the egocentric
+view, the speed and heading input, the policy and the start distribution unchanged. A global symmetry holds on every
+path, so the fold is forced. A local symmetry holds inside a region only (room interiors); the history breaks it,
+and over-folding is the learner's response to it. A reflection mirrors the egocentric view, so it is not an input
+symmetry unless the views are mirror-symmetric.
+
+Declared predictions, written before the analyses below produced data:
+- P-TG (`analysis/twin_geometry.py`, running): the normalized twin separation S(lag) in translated rooms halves within
+  14.6 +- 3.7 steps (25% of the decoder half-life) and is within noise of 0 beyond 30 steps; in rotated rooms S stays
+  above its translated value at every lag. Failure: a half-life outside that interval, or a k-nearest-neighbour
+  decoder that stays above 0.6 beyond 30 steps (room information present but not linearly readable).
+- Relative frame: already measured, not a new prediction (`analysis/run_within_episode_phase.py`; Methods paragraph
+  "Position relative to the start of an episode", `Report/elife/main_best.tex` 989-1008). Balanced accuracy for
+  "still in the start half" is 0.66-0.74 near episode start and decays to 0.52-0.53 by 100+ steps (n = 10 per
+  signal). Open question: is its decay time the same as the room-memory half-life (14.6 steps)? Not computed.
+- P-MR (mirror rooms) is withdrawn as a test: no room-interior view is flip-symmetric (design review 2026-10-18,
+  not enumerated), so the bound already predicts no fold and the run could only confirm. A useful version needs
+  an arena whose views are mirror-symmetric, so the reflection is a true input symmetry.
+- Scaling (design only, not approved): the half-life already rises with training, 13.69 at 32k to 14.62 at 80k
+  steps, paired +0.92, 7/8 networks up (recounted 2026-10-18; the agent's p = 0.0097 not recomputed) (`Report/data/stage2_development_checkpoints.csv`); tail retention
+  stays at the floor (max 0.043). The payoff, capacity and context-splitting accounts must be separated on tail
+  retention, not on the half-life.

@@ -105,3 +105,28 @@ rotated value -0.080 is a mean; the median over networks is -0.112.
 - Ground-truth validation exists in the data folder for the history ceiling
   (`ceiling_validation_curves.csv`) and the worth estimate (`worth_validation_toy.csv`). This audit did
   not re-run those validations.
+
+## Field-level rewrite (2026-10-18)
+
+Recomputed this session from the files named. Model CSVs and rat outputs are on cpu-angad under
+`/mnt/data/manasvenkatasairavulapalli/symm_cosyne/`; the figure script `analysis/fig_cosyne_fields.py` writes
+`fig/fig_fields_stats.json` from the same files.
+
+| number | wording | source | filter | recomputed | n |
+|---|---|---|---|---|---|
+| 84% / 0.844 (0.826-0.897) | twin share, room known | `field_class/field_class_translation.csv` | field_frac 0.5, threshold 0.99, visit_set resolved | median 0.8441 | 8 networks |
+| 85% / 0.854 | twin share, room not known | same | visit_set unresolved | median 0.8543 | 8 |
+| 10% / 0.097 | borrowed-position null | same, `shuffle_borrow_rate` | resolved | median 0.0970; p_image_vs_borrow max 0.001 | 8 |
+| 0.441 | twin-heading share, unselected | `field_class/heading_check/heading_check_summary.csv` | translation, `unsel_multi_pooled_frac_d0` | resolved: median 0.4410 (0.4390-0.4491), recomputed 2026-10-18 | 8 |
+| 0.303 vs 0.097 | rotated rooms residual | `field_class/field_class_rotation.csv` | resolved | 0.3035, borrow 0.0973 | 8 |
+| 31% vs 9% | rats, parallel, shift | `harland2017/out/tests.csv`, `summary.txt` line 108 | thr 0.5, valid | 0.3066, cell shuffle 0.090 | 711 tests, 9 rats |
+| 18% vs 10% | rats, radial, rotation | same | thr 0.5, valid | 0.1758, cell shuffle 0.098 | 529 tests, 7 rats |
+| 0.287, 0.152 | thr 0.3 | `tests.csv` | thr 0.3 | 0.287, 0.152 | 1169, 880 tests |
+| 6 of 7 | parallel r > radial r | `summary.txt` line 90 | rats with both layouts | 6/7 | 7 rats |
+| 61 days | recording days | `summary.txt` inventory lines | sum over rats | 61 | 9 rats |
+| 0.952, 0.501, 0.963, 0.964 | matched pair | `Report/data/phase_block_fresh.csv` | as rows 5-9 above | 0.9517, 0.5005, 0.9626, 0.9635 | 10 each |
+| 0.472, 0.248 | C4 caps | `Report/data/phase_s4_c4_block.csv` | axis, const | 0.4718, 0.2478 | 8 each |
+| 21% | room knowable | `Report/data/ceiling_tworoom_summary.csv` | translation, full | 0.2059 | 301,357 steps |
+| 14.6 (13.9-15.7) | half-life | `Report/data/stage2_retention_networks.csv` | translation, step 80000 | 14.618 (13.94-15.68) | 8 |
+| 0.990 vs 0.021 | room-report loss | `Report/data/r3eval_networks.csv` | roomaux vs base_tr, final | 0.9899, 0.0210 | 6 each |
+| 98 of 98 | synthetic checks | `field_class/selftest/selftest_checks.csv` | run 2, column `passed` | 98 rows, 0 False (read 2026-10-18) | 98 |

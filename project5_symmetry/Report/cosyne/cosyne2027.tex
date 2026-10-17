@@ -1,6 +1,7 @@
 % COSYNE 2027 abstract. Two pages, US Letter, >= 0.5in margins, body >= 12 pt,
 % captions and references 10 pt. Double-blind: no names, affiliations, or
 % acknowledgments anywhere, including PDF metadata.
+% Number sources: NUMBER_AUDIT.md (2026-10-06) and RESULTS_AND_IDEAS.md section 10.5 (2026-10-17/18).
 \documentclass[12pt]{article}
 \usepackage[letterpaper,margin=0.55in]{geometry}
 \usepackage[T1]{fontenc}
@@ -9,7 +10,7 @@
 \usepackage{tikz}
 \usepackage[font=footnotesize,labelfont=bf,skip=3pt]{caption}
 \usepackage[hidelinks,pdfauthor={},pdfcreator={},pdfproducer={},
-  pdftitle={Heading signals fold predictive spatial maps along the symmetries they cannot break}]{hyperref}
+  pdftitle={Place-field repetition in predictive maps does not track sensory ambiguity}]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 \pagestyle{empty}
@@ -26,99 +27,109 @@
 
 \begin{document}
 
-{\large\bfseries Heading signals fold predictive spatial maps along the symmetries they cannot break\par}
+{\large\bfseries Place-field repetition in predictive maps does not track sensory ambiguity\par}
 \vspace{4pt}
 
 \textbf{Summary.}
-Place cells fire at the same spot in identical rooms set side by side, but much less when the rooms
-are rotated, and head-direction lesions bring the repetition back. Why does a head-direction signal
-keep rotated rooms apart? It carries heading information, and it also reads differently at matching
-spots in rotated rooms. A lesion removes both properties. We separated them in recurrent networks
-trained only to predict their next view, which develop place cells. Each network received one of two
-one-bit heading signals: a half-turn leaves the first unchanged and reverses the second. In an arena
-with a half-turn symmetry, networks given the reversing signal told a position from its rotated twin
-at 0.95 decoding accuracy; networks given the unchanged signal stayed at chance (0.50; 10 networks
-each). Without symmetry, the two signals performed identically (0.96). The map depends not on how
-much the signal says about heading but on whether the symmetry changes it. We prove that when a
-symmetry leaves every input unchanged, heading signal included, no decoder of the network state can
-name the twin above one over the number of twins; networks in a four-fold arena approach these
-limits with nothing fitted. Networks trained in two identical rooms keep translated rooms on one map
-and rotated rooms on two. Silencing their heading signal merges the rotated rooms and barely changes
-the translated rooms, in the direction of head-direction lesion effects in rats. The shared code
-constrains learning: a linear value readout cannot learn a reward in one of two translated rooms
-without assigning it to the other. Beyond this forced limit, networks also forget a room their
-inputs have already identified, losing half of it within about 15 steps. Place-field repetition
-therefore reports which symmetries the head-direction input fails to break.
+Place cells often fire at the same spot in identical compartments. The usual reading is that the
+senses cannot tell the compartments apart, and predictive models fit it: networks trained to predict
+their next view develop place cells and represent beliefs close to those of a Bayesian observer. We
+tested this reading one field at a time. In recurrent networks trained only to predict their next view,
+an exact Bayesian filter labelled every step by whether the input history so far identified the room.
+In two translated rooms, 84\% of extra fields sat at the matching spot in the other room on steps where
+the filter knew the room, and 85\% where it did not (8 of 8 networks; 10\% when field positions are
+borrowed from other units). Repetition therefore persists where the senses are not ambiguous; the
+networks lose half of their room information within 15 steps of the last informative view. What the
+inputs do force is set by symmetry, and a heading signal breaks it through the symmetry, not through
+the information it carries: two one-bit heading signals, one reversed by a half-turn and one left
+unchanged, gave 0.95 and 0.50 twin decoding in a half-turn-symmetric arena, and 0.96 for both without
+that symmetry (10 networks each). In public rat CA1 recordings from four identical compartments, extra
+fields sat at the shifted partner in parallel compartments (31\% against 9\% for borrowed positions;
+9 rats) and at the rotated partner in radial compartments (18\% against 10\%; 7 rats), so the partner
+follows the layout's symmetry, as the model predicts. A global symmetry forces repetition; a local one,
+which the path history breaks, leaves repetition to the learner. Comparing each field with an ideal
+observer separates the two.
 
 \begin{figure}[!h]
 \centering
-\panel{0.88\textwidth}{0 168 0 131}{../elife/figures/fig1_overview.pdf}{a}{16}\\[2pt]
-\panel{0.27\textwidth}{257 133 0 130}{../elife/figures/fig_matched.pdf}{b}{10}\hfill
-\panel{0.44\textwidth}{0 0 177 0}{../elife/figures/fig_rooms.pdf}{c}{12}
-\caption{(a) Arenas with no symmetry ($C_1$), a half-turn ($C_2$) or quarter-turn ($C_4$) symmetry.
-When a rotation in the group $G$ leaves views and movement input unchanged, twins (an orbit of $G$)
-give identical inputs and share one network state, so the map is a map of the quotient $X/G$; a
-heading signal that differs between twins breaks the chain. (b) Disambiguation accuracy for the two one-bit
-signals, one dot per network ($n=10$ per group); dashed, chance. (c) Two identical rooms, 8
-networks per arrangement: fields repeat and the room is not decoded under translation; the reverse
-under rotation; position within a room is kept in both.}
+\includegraphics[width=\textwidth]{figures/fig_fields.pdf}
+\caption{Extra place fields at the symmetry partner. (a) Model, two translated rooms (8 networks, lines
+pair each network): share of extra fields at the twin position on steps where the exact filter knows
+the room and where it does not; dashed, the same share when extra-field positions are borrowed from
+other units. (b) Model rooms (dots, networks) and rats (dots, rats; bar, pooled over cell-sessions).
+Each rat layout is scored under the mapping its symmetry predicts (filled: shift for parallel, rotation
+for radial) and under the other mapping (open). Dashed, borrowed-position null per group.}
 \end{figure}
 
-\newpage
-\textbf{Question.} Fields repeat across identical compartments related by translation
+\begin{figure}[!b]
+\centering
+\panel{0.27\textwidth}{257 133 0 130}{../elife/figures/fig_matched.pdf}{a}{10}\hspace{1.5em}
+\panel{0.40\textwidth}{207 134 0 0}{../elife/figures/fig_overfold.pdf}{b}{15}
+\caption{(a) Twin decoding for the two one-bit heading signals, one dot per network ($n=10$ per group);
+dashed, chance. (b) Room decoding in translated rooms against steps since the last input that differed
+between rooms (8 networks); dotted, the ideal observer; dashed, a memoryless code.}
+\end{figure}
+
+\vspace{-6pt}
+{\footnotesize\textbf{Terms.} \emph{Extra field}: any field of a unit beyond its strongest.
+\emph{Twin} or \emph{partner}: the position a symmetry of the arena maps the strongest field onto.
+\emph{Room known}: the exact filter assigns $\geq 0.99$ to one room.\par}
+
+
+\textbf{Question.} Fields repeat across identical compartments related by a shift
 \cite{spiers2015,grieves2016} and much less across rotated ones; head-direction lesions restore
-repetition in rotated compartments only \cite{harland2017}. The usual account credits directional
-information. A lesion cannot test this, because it also removes the difference the signal makes at
-matching spots of rotated rooms. A one-bit signal separates the two accounts.
+repetition in rotated compartments \cite{harland2017}. Predictive networks reproduce place cells
+\cite{levenstein2024} and approximate Bayesian beliefs \cite{kim2026}. If repetition reported sensory
+ambiguity, it would vanish wherever the history identifies the compartment. We test this with an exact
+ideal observer, which a recording cannot provide.
 
-\textbf{Approach.} Recurrent networks (500 units) trained only to predict upcoming views on random
-walks develop place cells \cite{levenstein2024}. Each network received one heading signal:
-\textit{full} (2 bits), \textit{flip} (1 bit, reversed by a half-turn), \textit{axis} (1 bit,
-unchanged by a half-turn) or \textit{const} (0 bits). A linear decoder, tested on held-out paths and
-twin sets, reads which twin the agent occupies (disambiguation accuracy).
+\textbf{Approach.} Recurrent networks (500 units) trained only to predict upcoming egocentric views on
+random walks. Each network receives one heading signal: \textit{full} (2 bits), \textit{flip} (1 bit,
+reversed by a half-turn), \textit{axis} (1 bit, unchanged by a half-turn) or \textit{const} (0 bits).
+The exact filter runs on each network's own trajectories. Fields: contiguous bins above 0.5 of the
+unit's peak over all visits, maps built separately on resolved and unresolved steps, bins with fewer
+than 10 visits excluded, partner match within one cell. The pipeline recovers planted forced,
+history-separable and random second fields in 98 of 98 synthetic checks before any network is scored.
 
-\textbf{Results.} (1) \emph{Theorem.} If a rotation group $G$ leaves the views, the movement input
-(heading signal included), the movement policy and the start distribution unchanged, the network
-state cannot depend on which twin the agent occupies, and decoding is bounded by $1/|G|$. This
-specialises belief invariance in symmetric partially observed processes \cite{nguyen2023equivariant}.
-(2) \emph{Matched pair} (Fig.~1b). In $C_2$, \textit{flip} gives 0.952 and \textit{axis} 0.501 (10
-networks each; ranges do not overlap); in $C_1$ they give 0.963 and 0.964. In $C_4$, four-way
-decoding approaches the predicted caps: 0.472 for \textit{axis} (cap 1/2) and 0.248 for
-\textit{const} (cap 1/4). (3) \emph{Identical rooms} (Fig.~1c, 2a). Repetition (median unit
-correlation, mean over 8 networks) is 0.997 across translated and $-0.080$ across rotated rooms. In a
-replicate set (6 networks per maze), silencing the heading signal raises rotated-room repetition from
-$-0.137$ to 0.958 and moves translated rooms from 0.997 to 0.982. (4) \emph{Learning.} A linear
-temporal-difference readout separates the rewarded room within 1 to 8 episodes under rotation and in
-none of 8 networks under translation (area under the curve 0.499 after 1,000 episodes). (5)
-\emph{Beyond the bound} (Fig.~2b). An exact Bayesian filter shows that the room is knowable on 21\% of
-steps in translated rooms. Decoding stays at or above 0.96 up to ten steps after the last informative
-input and falls halfway to the floor after 14.6 steps (8 networks). An added room-report loss keeps it
-(6 networks). (6) \emph{Objective.} With reconstruction ($k=0$), twin decoding is near chance for
-every signal (0.54); one step of prediction restores it under \textit{full} and \textit{flip}.
+\textbf{Results.} (1) \emph{Bound.} If a rotation group $G$ leaves views, movement input (heading
+included), policy and start distribution unchanged, no decoder of the state names the twin above
+$1/|G|$, a special case of belief invariance in symmetric partially observed processes
+\cite{nguyen2023equivariant}. Networks reach it with nothing fitted: in $C_4$, four-way decoding is
+0.472 (\textit{axis}, cap 1/2) and 0.248 (\textit{const}, cap 1/4; 8 networks each).
+(2) \emph{Symmetry, not information.} In $C_2$, \textit{flip} gives 0.952 and \textit{axis} 0.501
+(ranges 0.947--0.958 and 0.496--0.510); in $C_1$, 0.963 and 0.964 (10 networks each).
+(3) \emph{Fields outlast ambiguity} (Fig.~1a). In translated rooms the room is knowable on 21\% of
+steps, yet the twin share is 0.844 (0.826--0.897) on those steps and 0.854 on the rest; borrowed null
+0.097, every network above it ($p = 0.001$ each, 1,000 draws). Partner activity is heading-matched:
+0.441 of it falls at the twin heading against 0.25 for an untuned unit. Room decoding halves 14.6 steps
+after the last informative view (13.9--15.7); an added room-report loss keeps it (tail retention 0.990
+against 0.021, 6 networks each). (4) \emph{Rats} (Fig.~1b). Deposit of \cite{harland2017}: 9 rats,
+61 recording days. At 0.5 of peak, the predicted partner wins in both layouts and over all six
+60\textdegree{} rotations; at 0.3 of peak, 0.287 and 0.152. Parallel repetition exceeds radial in 6 of
+7 rats, the published direction.
 
-\textbf{Significance.} For theorists, the result states which places a self-supervised predictive map
-must merge, from the arena's symmetry and the input alone. For experimentalists, it predicts that two
-identical cue cards on opposite walls \cite{lachance2024} produce repeated fields only after a
-head-direction lesion, and that a symmetric single-cell map is not
-sufficient evidence of a population fold.
+\textbf{Limits.} The deposit identifies one lesion rat, so the lesion effect is not tested here.
+Cell-sessions are not unique neurons. Rotated model rooms keep a residual partner share (0.303 against
+0.097), and so do rats in radial compartments. In open arenas, partner fields do not prefer the twin
+heading, so we claim history-independent repetition for rooms only. The filter is noise-free, so the
+knowable share is an upper bound.
 
-\begin{figure}[!h]
-\centering
-\panel{0.35\textwidth}{0 0 205 160}{../elife/figures/fig_lesion.pdf}{a}{12}\hfill
-\panel{0.39\textwidth}{207 134 0 0}{../elife/figures/fig_overfold.pdf}{b}{15}
-\caption{(a) Two-room maze, original set (8 networks per maze): silencing the heading signal on a
-fraction of steps raises repetition across rotated rooms only; position within a room ($R^2$) is kept. (b) Room decoding in translated
-rooms against steps since the last input that differed between rooms (8 networks); dotted, the ideal
-observer; dashed, a memoryless code.}
-\end{figure}
+\textbf{Significance.} Repetition has two sources an ideal observer separates: a global symmetry of the
+input, which no learner can break, and a local one, which the path history breaks and the predictive
+learner leaves unbroken. Predictions: two identical cue cards on opposite walls, which make
+retrosplenial head-direction cells bidirectional \cite{lachance2024}, repeat place fields across a
+half-turn only if that bidirectional signal reaches the hippocampus; and compartment identity decoded
+from CA1 decays with time since the animal left the corridor, while fields stay repeated.
 
-\vspace{-8pt}
+
+
 {\footnotesize\renewcommand{\section}[2]{\textbf{References}\par}
 \begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{spiers2015} Spiers HJ, Hayman RMA, Jovalekic A, Marozzi E, Jeffery KJ (2015) \emph{Cereb Cortex} 25:10--25.
 \bibitem{grieves2016} Grieves RM, Jenkins BW, Harland BC, Wood ER, Dudchenko PA (2016) \emph{Hippocampus} 26:118--134.
 \bibitem{harland2017} Harland B, Grieves RM, Bett D, Stentiford R, Wood ER, Dudchenko PA (2017) \emph{Curr Biol} 27:2706--2712.
 \bibitem{levenstein2024} Levenstein D, Efremov A, Eyono RH, Peyrache A, Richards BA (2024) \emph{bioRxiv} 10.1101/2024.04.28.591528.
+\bibitem{kim2026} Kim Y, Kang YHR (2026) \emph{bioRxiv} 10.64898/2026.06.03.729991.
 \bibitem{nguyen2023equivariant} Nguyen H, Baisero A, Klee D, Wang D, Platt R, Amato C (2023) \emph{Conf Robot Learning} (CoRL).
 \bibitem{lachance2024} LaChance PA, Hasselmo ME (2024) \emph{Nat Commun} 15:8025.
 \end{thebibliography}}
