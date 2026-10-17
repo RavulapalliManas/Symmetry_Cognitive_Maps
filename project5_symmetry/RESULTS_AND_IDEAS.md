@@ -483,8 +483,10 @@ Outputs on cpu-angad under `/mnt/data/manasvenkatasairavulapalli/symm_cosyne/`. 
 
 - The open-arena "over-folded" class is not supported: in s2 full, partner activity does not prefer the twin heading
   (0.331 vs 0.30). Only the room result is a single-unit over-folding claim.
-- Exploratory (postdiction): in s2 const, 0.384 of unexplained extra fields lie at a quarter-turn image (chance
-  about 0.019). A quarter turn is a symmetry of the square walls, not of the s2 landmarks.
+- Exploratory (postdiction): in s2 const, 0.239 of all extra fields (0.225-0.263, 10/10 networks) lie at quarter-turn
+  images, uniform chance 0.019; closed-loop goal choices in the same networks go 0.088 to each quarter-turn image
+  (`checks/u1/u1_networks.csv`). A quarter turn is a symmetry of the square walls, not of the s2 landmarks
+  (approximate symmetry). Recomputed 2026-10-18 by `analysis/fig_cosyne_fields.py`.
 - The rat deposit identifies one lesion rat (5420); the lesion effect is not testable from it.
 
 Symmetry kinds. The map folds under the input symmetry group, the arena symmetries that also leave the egocentric

@@ -131,3 +131,13 @@ Recomputed this session from the files named. Model CSVs and rat outputs are on 
 | 0.990 vs 0.021 | room-report loss | `Report/data/r3eval_networks.csv` | roomaux vs base_tr, final | 0.9899, 0.0210 | 6 each |
 | 98 of 98 | synthetic checks | `field_class/selftest/selftest_checks.csv` | run 2, column `passed` | 98 rows, 0 False (read 2026-10-18) | 98 |
 | 14.4, 0.511 | 15-NN half-life and tail | `Report/data/stage2_retention_networks.csv` | translation, step 80000, `half_lag_net_knn`, `tail_net_knn` | 14.398 (13.885-15.069), 0.511 (0.496-0.530) | 8 |
+
+### Symmetry-kinds rewrite (2026-10-18)
+
+| number | wording | source | filter | recomputed | n |
+|---|---|---|---|---|---|
+| 38% / 0.377 | s2 const extra fields at the half-turn image | `field_class/field_class_s2_const.csv` | unresolved, field_frac 0.5 | median 0.3769; borrow null 0.024 | 10 networks |
+| 24% / 0.239 (0.225-0.263) | at quarter-turn images | `field_class/field_class_s2_const_fields.csv`, `analysis/fig_cosyne_fields.py` quarter_shares | Euclidean <= 1 cell, coordinates 1..18 | median 0.2393; uniform chance 0.0186; 10/10 above | 6,659 extra fields |
+| 0.389, 0.389, 0.088 | goal choices: goal, half-turn, each quarter-turn | `~/symm/results/checks/u1/u1_networks.csv` | s2, const, trained, readout q | f_true 0.389, f_180 0.389, f_90 0.088, f_270 0.088 | 10 |
+| 0.736 (null 0.052) | s4 const extra fields at rotation images | `field_class/field_class_s4_const.csv` | unresolved | median 0.736; borrow 0.052 | 8 |
+| Science 345:814-817 | Rich et al. 2014 | web search, Science supplement and Janelia accepted version | | | |
