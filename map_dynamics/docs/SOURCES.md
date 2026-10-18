@@ -237,3 +237,18 @@ Open data for cross-checking: a search snippet describes the Tanni et al. 2022 [
 | [George et al. 2023, eLife](https://pmc.ncbi.nlm.nih.gov/articles/PMC10019887/) | STDP with theta phase precession learns successor-like fields; "Without theta phase precession, STDP fails to learn a successor representation reflecting the current policy"; R² to TD 0.87 (loop) against 0.63 without precession. | About 100k of 294k characters |
 
 Torus-constraint consequences in the design record are derivations, not sourced findings. The torus literature list from that search (Burak & Fiete 2009 excepted, verified earlier) came from memory and is unverified.
+
+### Grid-torus phenomena for the anchoring decomposition, 18 October 2026
+
+| Source | Verified content | Read |
+|---|---|---|
+| [Fyhn et al. 2007](https://doi.org/10.1038/nature05601) | "global remapping is always accompanied by a coordinate shift in the firing vertices of the grid cells"; co-localized grid fields "move and rotate in concert". Spacing preservation not in the abstract. | Abstract |
+| [Barry et al. 2007](https://doi.org/10.1038/nn1905) | Grid scales "vary parametrically with changes to a familiar environment's size and shape". Decline with experience not verified. | Abstract |
+| [Stensola et al. 2015](https://doi.org/10.1038/nature14151) | Grid axes offset from walls, "invariably accompanied by an elliptic distortion"; near-absence of rotation in novel environments. | Abstract |
+| [Krupic et al. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4576734) | Hexagonal symmetry "permanently broken" in trapezoids. | Summarized page |
+| [Derdikman et al. 2009](https://doi.org/10.1038/nn.2396) | In the hairpin maze "the grid representation was fragmented into repeating submaps". | Abstract |
+| [Yoon et al. 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3797513) | "The relationships between cell pairs are conserved despite extensive deformations of single-neuron responses." | About 100k of 109k characters |
+| [Carpenter et al. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4425461) | With prolonged experience, grid firing "formed a single, continuous representation that spanned both compartments". | Summary |
+| [Duvelle et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7988036) | "CA1 place cells provide a spatial map that does not explicitly include connectivity". | About 100k of 153k characters |
+| [Stensola et al. 2012](https://doi.org/10.1038/nature11649) | Successive module spacing ratios "fluctuated around a constant value of 1.42 (s.d. = 0.02". | Main-text passage |
+| [Fiete, Burak, Brookings 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC6670990) | Range for unambiguous position "vastly greater than the approximately 1-10 m periods of individual lattices". | Abstract |
