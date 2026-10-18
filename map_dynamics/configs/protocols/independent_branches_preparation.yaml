@@ -1,0 +1,114 @@
+schema_version: 1
+program: learning_when_to_share_a_cognitive_map
+status: protocols_prepared_not_executed
+owner: root_agent
+execution_authorized: false
+scientific_status: hypotheses_untested
+source_design: docs/decisions/perception_rearing_policy.md
+parent_registry: registries/preparation.yaml
+compute_provider: AWS_only
+budget_boundary: The current replacement allowance funds X1-objective-comparison only. These branches need declared execution budgets before training.
+shared_contract:
+  inputs: Only declared sensory, movement, instruction and past-feedback channels; analyst coordinates, context and identifiers stay excluded.
+  units: Independently initialized network and independent layout; repeated trials and ages do not create network replications.
+  splits: Keep complete trajectory families and symmetry partners together. Fit estimators on fitting families only; seal final testing.
+  matching: Pair initialization and external histories where the contrast permits; separate model, environment, action, noise and analysis streams.
+  reports: Preserve all attempts, failures, censored and unrun arms; report behavior, representation and available evidence separately.
+  inference: Proposed comparisons are exploratory. No biological mechanism or universal architecture claim follows from this preparation.
+  execution_dependencies: Freeze seed/layout lists, numeric resource caps and source manifests before each branch launch. Do not inherit old GPU allowances.
+branches:
+  spatial_evidence:
+    experiment_id: X1-sensory-factors
+    question: How does the distribution of identifying evidence affect context learning and spatial coding?
+    status: protocol_prepared_environment_amendment_required
+    existing_components: [src/map_dynamics/transient.py, src/map_dynamics/series_tasks.py]
+    contrasts:
+      visibility: Vary rendered contrast with cue truthfulness fixed.
+      reliability: Vary cue truthfulness with visibility fixed.
+      spatial_distribution: Move symmetry-related reliability fields while balancing visits and cue-age distributions.
+      timing: Change exposure time on matched routes while recording cue location and pre-cue history.
+    controls: [zero_contrast, uninformative_cue, exact_observer, matched_twin_histories, scene_embedded_vs_reserved_pixel_cue]
+    primary_measurements: [available_context_evidence, context_retention_by_age, original_policy_accuracy, cross_context_spatial_transfer]
+    confound: Moving a cue can change local views and experience. Original field-peak arms do not isolate a reliability-gradient effect.
+    implementation_needed: Scene-embedded cue contract and matched encounter banks; existing reserved-pixel cues remain a labelled control.
+    scientific_failure: If an exact observer cannot distinguish the conditions, failed context behavior is not evidence of learned forgetting.
+    independent_of: AWS objective-comparison learning outcome; environment and bank preparation can proceed separately.
+  memory_dynamics:
+    experiment_id: X2-D-preparation
+    question: Is relevant context lost, temporally recoded, or available but unused by the policy?
+    status: protocol_prepared_parent_selection_required
+    existing_components: [scripts/analyze_memory_diagnostics.py, scripts/test_frozen_readout_intervention.py, src/map_dynamics/memory_gradients.py]
+    contrasts: Quiet versus distracting versus conflicting delays with recurrent weights frozen during probes.
+    controls: Fit age-specific and pooled readouts on fitting families; compare original and refitted decision heads on identical states.
+    perturbations: Fit the context subspace on fitting data; compare targeted and norm-matched control perturbations at declared times.
+    primary_measurements: [context_decoding, temporal_decoder_transfer, original_policy_accuracy, perturbation_effect_on_behavior]
+    confound: A post hoc selected checkpoint and reused recurrent noise do not establish a reliable training rescue.
+    implementation_needed: Parent selection before fresh testing; new route and internal-noise banks; causal perturbation/control contract.
+    scientific_failure: Decoder failure alone cannot establish erasure. A perturbation without a matched control cannot establish a specific causal role.
+    independent_of: New archive inspection and assay preparation can proceed without waiting for unrelated active-task learning.
+  active_checking:
+    experiment_id: X3-checking-preparation
+    question: When does an agent reacquire information, and does its changed experience affect representation learning?
+    status: protocol_prepared_navigation_control_required
+    existing_components: [src/map_dynamics/active_learning.py, src/map_dynamics/series_tasks.py, scripts/run_learning_controls.py]
+    first_comparison: Reproduce cue and goal reachability with an observation-only learned navigation control in the checking arena.
+    main_comparison: Informative versus equally costly uninformative detours; vary detour length separately from explicit sensing cost.
+    learning_modes: [task_only, joint, predictive_stop_gradient_actor]
+    controls: No cue-visit reward; matched movement costs and episode limits; evaluate greedy and sampled policies; report cue encounters.
+    primary_measurements: [task_return, informative_encounters, excess_path_length, retained_context, standardized_spatial_transfer]
+    causal_comparison: Randomize evidence availability and separate frozen-weight policy responses from later changes under learning.
+    confound: Extra movement, changed visual input, failed navigation or different cue exposure can explain apparent checking effects.
+    implementation_needed: Equal-cost null detour contract and complete evidence-exposure logs; use fresh on-policy rollouts for actor updates.
+    scientific_failure: A policy that cannot navigate cannot establish a memory-versus-checking tradeoff.
+    independent_of: Forced-route objective comparison; navigation calibration can run under a separate declared cap.
+  early_experience:
+    experiment_id: X4-R-preparation
+    question: Does early cue experience change later context learning under common conditions?
+    status: protocol_prepared_later_learning_control_required
+    existing_components: [src/map_dynamics/series.py, configs/protocols/series_L4_pilot.yaml]
+    main_comparison: Reliable versus uninformative early cues, followed by identical later cue reliability and response rule.
+    matching: Pair initialization, total interactions, early cue opportunities, later data sequence and adaptation updates.
+    controls: Common-experience baseline; immediate cue-recognition control; identical later task and fixed endpoint.
+    primary_measurements: [later_learning_curve, context_retention, cross_context_spatial_transfer, adaptation_interference]
+    confound: Different total exposure or failed later task learning can mimic a developmental effect.
+    implementation_needed: Freeze exposure schedules and common later banks; record phase boundaries and optimizer-state policy.
+    scientific_failure: Different final scores without successful common-task learning do not establish history-dependent representational development.
+    independent_of: Protocol and bank preparation do not depend on active navigation.
+  internal_needs:
+    experiment_id: X3-S-preparation
+    question: Do modeled internal needs change decisions immediately, or change the representation through later experience and learning?
+    status: protocol_prepared_competing_goal_learning_required
+    existing_components: [src/map_dynamics/series_tasks.py, src/map_dynamics/active_learning.py]
+    main_comparison: Probe different declared energy states from the same checkpoint with weights frozen, then compare matched adaptation conditions.
+    controls: Common diagnostic histories, standardized map probes and matched exposure; keep energy input and goal utility explicit.
+    primary_measurements: [goal_choice, task_return, cue_visits, context_retention, spatial_transfer_before_and_after_learning]
+    confound: A policy change can occur without a learned map change. The current prototype holds modeled energy fixed within an episode.
+    implementation_needed: Verify competing-goal competence and freeze the energy/utility contract; dynamic physiological state is not implemented by renaming this input.
+    scientific_failure: Choice changes alone do not establish representational reorganization or an animal motivational mechanism.
+    independent_of: Frozen-weight probes can use any prospectively selected competent parent, independent of rearing.
+  transfer:
+    experiment_id: X5-T-preparation
+    question: Do measurements made before transfer predict behavior and adaptation in new tasks or environments?
+    status: protocol_prepared_held_out_layout_bank_required
+    existing_components: [src/map_dynamics/series.py, src/map_dynamics/series_tasks.py]
+    main_comparisons: Test held-out routes, moved landmarks and changed physical extent separately; keep repeated-context count and discretization as distinct axes.
+    stages: Score no-update transfer, then fixed-readout learning, then matched-budget adaptation with the optimizer policy declared.
+    controls: Untrained and current-input predictors; matched initialization and task support; distinguish layout replications from trial replications.
+    primary_measurements: [zero_shot_behavior, fixed_readout_learning, adaptation_cost, interference, predicted_vs_observed_transfer]
+    confound: A barrier change can alter routes and sensory exposure. A fitted explanation after transfer is not a prospective prediction.
+    implementation_needed: Freeze independent layouts and predictions before final evaluation; do not recycle the existing single barrier layout as independent replication.
+    scientific_failure: Failed source-task competence blocks a transfer claim; failed prospective prediction remains a negative result.
+    independent_of: Held-out bank preparation can proceed while source networks train.
+  architecture_and_credit_assignment:
+    experiment_id: cross_branch-mechanism-replications
+    question: Which observed effects depend on memory architecture or the rule that assigns learning credit?
+    status: protocol_prepared_adapters_and_derivations_required
+    architecture_contrast: Begin with a gated recurrent comparator on the same sensory contract and objective; retain Transformer, Mamba and structured alternatives as later targeted contrasts.
+    credit_assignment_contrast: Compare BPTT with an explicitly derived online/local alternative while holding the cell and objective fixed where mathematically valid.
+    controls: Match permitted inputs, initial-state/noise policy, interaction budget and evaluation banks; report parameter count and runtime rather than assuming equal capacity.
+    complete_state: Record every memory-bearing state, including both hidden and cell states for an LSTM.
+    primary_measurements: [behavior, context_retention, spatial_transfer, learning_curve, runtime]
+    confound: Changing architecture, objective, optimizer and credit assignment together cannot isolate any one factor.
+    implementation_needed: Complete-state adapters and a derivation for any claimed local rule; an Adam-to-SGD change is not a biological plasticity model.
+    scientific_failure: A matched alternative solving the task limits a failure to the tested implementation/protocol, not an architecture-wide or biological conclusion.
+    independent_of: Adapter design and derivations can proceed now; empirical replications require declared compute caps and an interpretable assay.

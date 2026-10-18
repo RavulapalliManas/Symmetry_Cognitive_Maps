@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena and experiment review</title>
+<style>
+body{margin:0;color:var(--foreground,#202528);font:15px/1.5 var(--font-sans,system-ui,sans-serif)}
+*{box-sizing:border-box}main{max-width:100%;padding:0}h2{font-size:21px;font-weight:500;margin:25px 0 8px}h3{font-size:16px;font-weight:500;margin:0 0 8px}p{margin:8px 0 12px}a{color:inherit;text-underline-offset:3px}
+.secondary{color:var(--muted-foreground,#586166)}.label{font-size:12px;letter-spacing:.05em;text-transform:uppercase}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel{min-width:0}figure{margin:0}figcaption{margin-top:6px}.map{width:100%;height:auto;display:block}.actual{width:100%;max-width:340px;height:auto;image-rendering:pixelated;display:block}.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.step{padding:6px 10px;background:var(--muted,#eef0f1);border-radius:4px}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:12px;height:12px;display:inline-block}.note{border-left:3px solid var(--border,#cfd5d8);padding-left:12px}.strip{display:flex;gap:7px;flex-wrap:wrap}.strip a{font-size:13px;padding:4px 0;margin-right:12px}.section{padding-bottom:16px;border-bottom:1px solid var(--border,#d6dadd)}.review{margin-bottom:16px}.review .label{color:var(--warning-foreground,#7c5219)}.map text{font:500 17px system-ui;fill:var(--foreground,#202528);paint-order:stroke;stroke:var(--background,#fff);stroke-width:3px;stroke-linejoin:round}.map .route{fill:none;stroke:var(--chart-1,#087f86);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.map .alternative{fill:none;stroke:var(--foreground,#202528);stroke-width:3;stroke-dasharray:7 6}.map .marker{fill:var(--background,#fff);stroke:var(--foreground,#202528);stroke-width:2}.map .info{fill:var(--chart-1,#087f86);fill-opacity:.12;stroke:var(--chart-1,#087f86);stroke-width:2;stroke-dasharray:6 4}.map .zone{fill:var(--chart-2,#c08122);fill-opacity:.17;stroke:var(--chart-2,#c08122);stroke-width:2}.map .wall{fill:var(--muted-foreground,#586166)}button{font:inherit}details{margin-top:14px}summary{cursor:pointer}code{font-size:13px}footer{padding:16px 0;font-size:13px}
+@media(max-width:520px){.pair{grid-template-columns:1fr}.actual{max-width:100%}}
+@media print{.pair{grid-template-columns:1fr 1fr}.section{break-inside:avoid}.strip{display:none}body{font-size:12px}}
+</style>
+</head>
+<body><main id="arena-review">
+<div class="review"><span class="label">Visual review · simulator expansion paused</span>
+<p>Current arena: real simulator render. Experiments below: proposed layouts and protocols, not executed environments or results.</p>
+<p class="secondary">All maps show the analyst’s overhead view. The agent receives a local view, not this map, its labels, routes, or heat overlays.</p></div>
+<nav class="strip" aria-label="Experiment designs">
+<a href="#baseline">Current arena</a><a href="#exp1">Relevance</a><a href="#exp2">Information field</a><a href="#exp3">Memory</a><a href="#exp4">Checking</a><a href="#exp5">Early experience</a><a href="#exp6">Needs</a><a href="#exp7">Transfer</a>
+</nav>
+<section class="section" id="baseline">
+<h2>Current arena and pilot</h2>
+<div class="pair"><figure><img class="actual" src="data:image/png;base64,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" alt="Actual top-down MiniGrid render: a square with paired blue staircases and paired red crosses, related by a half turn."><figcaption>Existing arena, rendered from the pinned simulator. The red triangle is the agent.</figcaption></figure>
+<figure><div class="arena" data-kind="pilot"></div><figcaption>Existing reliability field, shown as an analyst overlay. The cue appears at the reset site; the floor does not glow.</figcaption></figure></div>
+<div class="legend"><span><i class="swatch" style="background:#28649a"></i>Staircase floor landmark</span><span><i class="swatch" style="background:#a24944"></i>Cross floor landmark</span><span>C: cue encounter</span><span>D: response point</span></div>
+<div class="line"><span class="step">Cue at reset</span><span>→</span><span class="step">Fixed movement or immediate response</span><span>→</span><span class="step">Binary response</span></div>
+<p class="secondary">There is no central dividing wall. Upper and lower paired domains are analysis labels. The transient cue is a reserved-pixel overlay.</p>
+</section>
+<section class="section" id="exp1" data-experiment="X1-relevance">
+<h2>Does the task teach the map what to distinguish?</h2>
+<p class="label secondary">Proposed · task relevance · existing arena geometry</p>
+<div class="pair"><figure><h3>Shared rule</h3><div class="arena" data-kind="shared"></div><figcaption>The same answer rule applies in both contexts. The cue can be ignored.</figcaption></figure><figure><h3>Context-dependent rule</h3><div class="arena" data-kind="specific"></div><figcaption>The answer rule changes with context. The cue identifies which rule applies.</figcaption></figure></div>
+<p>Keep cue histories and imposed routes matched. Change the answer rule, not the visual layout.</p>
+<p class="secondary">Measure: development of context coding, shared spatial coding, and decisions. Equal context coding would challenge the proposed task-relevance effect.</p>
+<div class="line"><span class="step">Matched experience</span>→<span class="step">Different task demands</span>→<span class="step">Common diagnostic routes</span></div>
+</section>
+<section class="section" id="exp2" data-experiment="X1-spatial-development">
+<h2>Does differentiation follow information or decisions?</h2>
+<p class="label secondary">Proposed · relocate evidence and decisions independently</p>
+<div class="pair"><figure><h3>Move the cue field</h3><div class="arena" data-kind="field"></div><figcaption>Solid field: reference location. Dashed field: alternate location. D stays fixed.</figcaption></figure><figure><h3>Move the decision</h3><div class="arena" data-kind="decision"></div><figcaption>Keep the field fixed. Compare D with D′ on matched route banks.</figcaption></figure></div>
+<p>Move paired field centers together to preserve the half-turn symmetry. Balance visits to each site.</p>
+<p class="secondary">Measure: where context coding develops during training. Match cue age, local exposure, and route duration before attributing an effect to distance.</p>
+</section>
+<section class="section" id="exp3" data-experiment="X2-memory-dynamics">
+<h2>What changes after the cue disappears?</h2>
+<p class="label secondary">Proposed · matched routes · frozen network weights during probes</p>
+<div class="pair"><figure><h3>Quiet delay</h3><div class="arena" data-kind="quiet"></div><figcaption>A cue, an ambiguous route, then a response. No added distractor.</figcaption></figure><figure><h3>Interference during the delay</h3><div class="arena" data-kind="interference"></div><figcaption>X marks a proposed temporary distractor. It must not reveal the correct context.</figcaption></figure></div>
+<div class="line"><span class="step">Cue</span>→<span class="step">Quiet / distractor / conflicting cue</span>→<span class="step">Matched response</span></div>
+<p class="secondary">Measure: context accessibility over time, reader transfer across time, and behavioral effects of targeted versus control perturbations. Reader failure does not prove erasure.</p>
+</section>
+<section class="section" id="exp4" data-experiment="X3-active-checking">
+<h2>When does the agent return to check?</h2>
+<p class="label secondary">Proposed · active movement · requires a new action and observer contract</p>
+<div class="pair"><figure><h3>Informative detour</h3><div class="arena" data-kind="checking"></div><figcaption>Choose the direct route or visit C again before answering at D.</figcaption></figure><figure><h3>Matched uninformative detour</h3><div class="arena" data-kind="null-check"></div><figcaption>The detour costs the same but its cue carries no context evidence.</figcaption></figure></div>
+<p>Change checking cost and cue reliability separately. The drawn routes are alternatives, not learned behavior.</p>
+<p class="secondary">Measure: checking choices, reward, errors, and retention on common routes. Equal detour use in the null condition would challenge an information-seeking interpretation.</p>
+</section>
+<section class="section" id="exp5" data-experiment="X4-rearing">
+<h2>Does early experience change later learning?</h2>
+<p class="label secondary">Proposed · same layout · different early evidence statistics</p>
+<div class="pair"><figure><h3>Early reliable cues</h3><div class="arena" data-kind="rich"></div><figcaption>Early encounters carry dependable context evidence.</figcaption></figure><figure><h3>Early unreliable cues</h3><div class="arena" data-kind="poor"></div><figcaption>The cues look the same, but their relationship to context is unreliable.</figcaption></figure></div>
+<div class="line"><span class="step">Different early experience</span>→<span class="step">Same later environment</span>→<span class="step">Same tests and adaptation budget</span></div>
+<p class="secondary">Measure: later recognition, retention, and adaptation. Match total exposure and control presentation order. A difference does not establish an irreversible critical period.</p>
+</section>
+<section class="section" id="exp6" data-experiment="X3-internal-needs">
+<h2>Do needs change actions first, then maps?</h2>
+<p class="label secondary">Proposed · modeled energy · same external arena</p>
+<div class="pair"><figure><h3>Higher energy</h3><div class="arena" data-kind="high-energy"></div><figcaption>Both goals remain available. Internal energy is an explicit agent input.</figcaption></figure><figure><h3>Lower energy</h3><div class="arena" data-kind="low-energy"></div><figcaption>Change energy while keeping the external scene and initial weights matched.</figcaption></figure></div>
+<div class="line"><span class="step">Freeze weights: test choices</span>→<span class="step">Allow learning: record experience</span>→<span class="step">Common routes: test maps</span></div>
+<p class="secondary">F marks food; G marks a competing goal. Goal values and energy costs remain to be fixed. Changed choices alone do not establish changed representations.</p>
+</section>
+<section class="section" id="exp7" data-experiment="X5-transfer">
+<h2>Can map measurements predict adaptation?</h2>
+<p class="label secondary">Proposed · held-out layouts · illustrative symmetric barrier variant</p>
+<div class="pair"><figure><h3>Training layout</h3><div class="arena" data-kind="train-layout"></div><figcaption>Measure the map before the agent encounters the new layout.</figcaption></figure><figure><h3>Candidate held-out layout</h3><div class="arena" data-kind="transfer"></div><figcaption>Paired barriers change routes. Landmark relocation and larger arenas are separate transfer tests.</figcaption></figure></div>
+<div class="line"><span class="step">Freeze predictions</span>→<span class="step">Test without weight updates</span>→<span class="step">Measure adaptation separately</span></div>
+<p class="secondary">Compare predictions with prior accuracy and cue-age baselines. The held-out layout bank, dimensions, and exposure budgets are not frozen yet.</p>
+</section>
+<footer>Design review only. No predicted learning curves or simulated results appear here. The existing pilot protocol remains frozen. Proposed cue, decision, goal, and route markers are analyst annotations.</footer>
+<details><summary>Source and implementation boundary</summary><p>Current floor coordinates and image come from the pinned <code>legacy_reference/project5_symmetry/environments/arena.py</code>. The current field follows <code>TransientTask</code>. New panels are schematics using those floor coordinates.</p><p>Existing task: cue at reset, forced movement, final response. Proposed additions: cue encounters away from reset, active checking, distractors, experience schedules, internal energy, and held-out layouts. These additions are not yet simulator features.</p><p>Rendering references: <a href="https://minigrid.farama.org/environments/minigrid/">MiniGrid documentation</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg">SVG documentation</a>.</p></details>
+</main>
+<script>
+// Source-derived floor tiles; all added routes and markers are analyst annotations.
+const floorTiles = [{"row":2,"col":14,"rgb":[0.45,0.0,0.0]},{"row":2,"col":15,"rgb":[0.45,0.0,0.0]},{"row":3,"col":2,"rgb":[0.0,0.0,0.45]},{"row":3,"col":3,"rgb":[0.0,0.0,0.45]},{"row":3,"col":4,"rgb":[0.0,0.0,0.45]},{"row":3,"col":5,"rgb":[0.0,0.0,0.45]},{"row":3,"col":6,"rgb":[0.0,0.0,0.45]},{"row":3,"col":7,"rgb":[0.0,0.0,0.45]},{"row":3,"col":14,"rgb":[0.45,0.0,0.0]},{"row":3,"col":15,"rgb":[0.45,0.0,0.0]},{"row":4,"col":3,"rgb":[0.0,0.0,0.45]},{"row":4,"col":4,"rgb":[0.0,0.0,0.45]},{"row":4,"col":5,"rgb":[0.0,0.0,0.45]},{"row":4,"col":6,"rgb":[0.0,0.0,0.45]},{"row":4,"col":7,"rgb":[0.0,0.0,0.45]},{"row":4,"col":12,"rgb":[0.45,0.0,0.0]},{"row":4,"col":13,"rgb":[0.45,0.0,0.0]},{"row":4,"col":14,"rgb":[0.45,0.0,0.0]},{"row":4,"col":15,"rgb":[0.45,0.0,0.0]},{"row":4,"col":16,"rgb":[0.45,0.0,0.0]},{"row":4,"col":17,"rgb":[0.45,0.0,0.0]},{"row":5,"col":4,"rgb":[0.0,0.0,0.45]},{"row":5,"col":5,"rgb":[0.0,0.0,0.45]},{"row":5,"col":6,"rgb":[0.0,0.0,0.45]},{"row":5,"col":7,"rgb":[0.0,0.0,0.45]},{"row":5,"col":12,"rgb":[0.45,0.0,0.0]},{"row":5,"col":13,"rgb":[0.45,0.0,0.0]},{"row":5,"col":14,"rgb":[0.45,0.0,0.0]},{"row":5,"col":15,"rgb":[0.45,0.0,0.0]},{"row":5,"col":16,"rgb":[0.45,0.0,0.0]},{"row":5,"col":17,"rgb":[0.45,0.0,0.0]},{"row":6,"col":5,"rgb":[0.0,0.0,0.45]},{"row":6,"col":6,"rgb":[0.0,0.0,0.45]},{"row":6,"col":7,"rgb":[0.0,0.0,0.45]},{"row":6,"col":14,"rgb":[0.45,0.0,0.0]},{"row":6,"col":15,"rgb":[0.45,0.0,0.0]},{"row":7,"col":6,"rgb":[0.0,0.0,0.45]},{"row":7,"col":7,"rgb":[0.0,0.0,0.45]},{"row":7,"col":14,"rgb":[0.45,0.0,0.0]},{"row":7,"col":15,"rgb":[0.45,0.0,0.0]},{"row":8,"col":7,"rgb":[0.0,0.0,0.45]},{"row":8,"col":14,"rgb":[0.45,0.0,0.0]},{"row":8,"col":15,"rgb":[0.45,0.0,0.0]},{"row":11,"col":4,"rgb":[0.45,0.0,0.0]},{"row":11,"col":5,"rgb":[0.45,0.0,0.0]},{"row":11,"col":12,"rgb":[0.0,0.0,0.45]},{"row":12,"col":4,"rgb":[0.45,0.0,0.0]},{"row":12,"col":5,"rgb":[0.45,0.0,0.0]},{"row":12,"col":12,"rgb":[0.0,0.0,0.45]},{"row":12,"col":13,"rgb":[0.0,0.0,0.45]},{"row":13,"col":4,"rgb":[0.45,0.0,0.0]},{"row":13,"col":5,"rgb":[0.45,0.0,0.0]},{"row":13,"col":12,"rgb":[0.0,0.0,0.45]},{"row":13,"col":13,"rgb":[0.0,0.0,0.45]},{"row":13,"col":14,"rgb":[0.0,0.0,0.45]},{"row":14,"col":2,"rgb":[0.45,0.0,0.0]},{"row":14,"col":3,"rgb":[0.45,0.0,0.0]},{"row":14,"col":4,"rgb":[0.45,0.0,0.0]},{"row":14,"col":5,"rgb":[0.45,0.0,0.0]},{"row":14,"col":6,"rgb":[0.45,0.0,0.0]},{"row":14,"col":7,"rgb":[0.45,0.0,0.0]},{"row":14,"col":12,"rgb":[0.0,0.0,0.45]},{"row":14,"col":13,"rgb":[0.0,0.0,0.45]},{"row":14,"col":14,"rgb":[0.0,0.0,0.45]},{"row":14,"col":15,"rgb":[0.0,0.0,0.45]},{"row":15,"col":2,"rgb":[0.45,0.0,0.0]},{"row":15,"col":3,"rgb":[0.45,0.0,0.0]},{"row":15,"col":4,"rgb":[0.45,0.0,0.0]},{"row":15,"col":5,"rgb":[0.45,0.0,0.0]},{"row":15,"col":6,"rgb":[0.45,0.0,0.0]},{"row":15,"col":7,"rgb":[0.45,0.0,0.0]},{"row":15,"col":12,"rgb":[0.0,0.0,0.45]},{"row":15,"col":13,"rgb":[0.0,0.0,0.45]},{"row":15,"col":14,"rgb":[0.0,0.0,0.45]},{"row":15,"col":15,"rgb":[0.0,0.0,0.45]},{"row":15,"col":16,"rgb":[0.0,0.0,0.45]},{"row":16,"col":4,"rgb":[0.45,0.0,0.0]},{"row":16,"col":5,"rgb":[0.45,0.0,0.0]},{"row":16,"col":12,"rgb":[0.0,0.0,0.45]},{"row":16,"col":13,"rgb":[0.0,0.0,0.45]},{"row":16,"col":14,"rgb":[0.0,0.0,0.45]},{"row":16,"col":15,"rgb":[0.0,0.0,0.45]},{"row":16,"col":16,"rgb":[0.0,0.0,0.45]},{"row":16,"col":17,"rgb":[0.0,0.0,0.45]},{"row":17,"col":4,"rgb":[0.45,0.0,0.0]},{"row":17,"col":5,"rgb":[0.45,0.0,0.0]}];
+const root = document.getElementById('arena-review');
+const NS = 'http://www.w3.org/2000/svg';
+function node(tag, attrs = {}, text) {
+  const el = document.createElementNS(NS, tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+function map(container) {
+  const kind = container.dataset.kind;
+  const svg = node('svg', {viewBox:'0 0 400 400', class:'map', role:'img', 'aria-label':kind + ' arena schematic; analyst annotations are not agent inputs'});
+  svg.append(node('title', {}, kind + ': paired-landmark square arena'));
+  const tiles = new Map(floorTiles.map(t => [t.row + ',' + t.col, t.rgb]));
+  for (let row=0; row<20; row++) for (let col=0; col<20; col++) {
+    const rgb = tiles.get(row + ',' + col);
+    const color = row===0||row===19||col===0||col===19 ? 'var(--muted-foreground,#586166)' : rgb ? (rgb[2]>0 ? '#28649a' : '#a24944') : 'var(--muted,#e7eaec)';
+    svg.append(node('rect', {x:col*20, y:row*20, width:20, height:20, fill:color, stroke:'var(--background,#fff)', 'stroke-opacity':'.12','stroke-width':'.6'}));
+  }
+  function field(center, dashed=false, heat=false) {
+    const twin=[19-center[0],19-center[1]];
+    if(heat) for(let row=1;row<19;row++) for(let col=1;col<19;col++) {
+      const d=Math.min((col-center[0])**2+(row-center[1])**2,(col-twin[0])**2+(row-twin[1])**2);
+      svg.append(node('rect',{x:col*20,y:row*20,width:20,height:20,fill:'var(--chart-1,#087f86)','fill-opacity':.65*Math.exp(-d/18)}));
+    }
+    for(const [col,row] of [center,twin]) svg.append(node('circle',{cx:col*20+10,cy:row*20+10,r:44,fill:'none',stroke:'var(--chart-1,#087f86)','stroke-width':2,'stroke-dasharray':dashed?'7 6':'none'}));
+  }
+  function mark(col,row,label,shape='circle') {
+    const x=col*20+10,y=row*20+10;
+    svg.append(shape==='square' ? node('rect',{x:x-13,y:y-13,width:26,height:26,rx:3,class:'marker'}) : node('circle',{cx:x,cy:y,r:14,class:'marker'}));
+    svg.append(node('text',{x,y:y+5,'text-anchor':'middle'},label));
+  }
+  function route(points,alternative=false) {
+    svg.append(node('polyline',{points:points.map(([col,row])=>[col*20+10,row*20+10].join(',')).join(' '),class:alternative?'alternative':'route'}));
+  }
+  function pairedRoute(points) {route(points);route(points.map(([x,y])=>[19-x,19-y]));}
+  function pairedMark(x,y,label){mark(x,y,label);mark(19-x,19-y,label);}
+  if(kind==='pilot') {field([4,4],false,true);pairedMark(4,4,'C');mark(8,4,'M');mark(12,4,'F');}
+  else if(kind==='shared'||kind==='specific') {
+    pairedRoute([[4,4],[8,4],[8,7],[12,7]]);pairedMark(4,4,'C');pairedMark(12,7,'D');
+  } else if(kind==='field') {field([4,4],false,true);field([9,4],true);pairedMark(4,4,'C');pairedMark(9,4,'C′');pairedMark(14,7,'D');}
+  else if(kind==='decision') {field([4,4],false,true);pairedMark(4,4,'C');pairedMark(10,7,'D');pairedMark(15,7,'D′');}
+  else if(kind==='quiet'||kind==='interference') {
+    pairedRoute([[4,4],[8,4],[8,7],[13,7]]);
+    if(kind==='interference') {svg.append(node('rect',{x:140,y:60,width:60,height:60,class:'zone'}));mark(8,4,'X','square');mark(11,15,'X','square');}
+    pairedMark(4,4,'C');pairedMark(13,7,'D');
+  } else if(kind==='checking'||kind==='null-check') {
+    route([[10,8],[15,8]],true);route([[10,8],[7,8],[7,4],[15,4],[15,8]]);
+    field([7,4],false,kind==='checking');mark(10,8,'S');pairedMark(7,4,kind==='checking'?'C':'?');mark(15,8,'D');
+  } else if(kind==='rich'||kind==='poor') {if(kind==='rich')field([4,4],false,true);else field([4,4],true);pairedRoute([[4,4],[8,4],[8,7],[13,7]]);pairedMark(4,4,'C');pairedMark(13,7,'D');}
+  else if(kind==='high-energy'||kind==='low-energy') {
+    field([4,4]);mark(4,4,'C');mark(10,8,'S');mark(5,8,'F','square');mark(15,5,'G','square');route([[10,8],[5,8]],true);route([[10,8],[15,8],[15,5]],true);
+  } else if(kind==='train-layout'||kind==='transfer') {
+    if(kind==='transfer') {for(let row=3;row<=8;row++) {svg.append(node('rect',{x:160,y:row*20,width:20,height:20,class:'wall'}));svg.append(node('rect',{x:220,y:(19-row)*20,width:20,height:20,class:'wall'}));}}
+    pairedMark(4,4,'C');pairedMark(15,7,'D');
+    pairedRoute(kind==='transfer'?[[4,4],[6,4],[6,2],[10,2],[10,7],[15,7]]:[[4,4],[10,4],[10,7],[15,7]]);
+    pairedMark(4,4,'C');pairedMark(15,7,'D');
+  }
+  container.append(svg);
+}
+for(const container of root.querySelectorAll('.arena')) map(container);
+// Preview diagnostics check the delivered artifact, not scientific hypotheses.
+const errors=[];
+const panels=root.querySelectorAll('[data-experiment]');
+if(panels.length!==7)errors.push('Expected seven experiment designs');
+if(root.querySelectorAll('svg.map').length!==15)errors.push('Expected current field plus paired experiment maps');
+for(const tile of floorTiles)if(!floorTiles.some(t=>t.col===19-tile.col&&t.row===19-tile.row&&t.rgb.join()===tile.rgb.join()))errors.push('Floor symmetry mismatch');
+const picture=root.querySelector('.actual');
+picture.addEventListener('load',()=>{if(picture.naturalWidth!==480||picture.naturalHeight!==480)console.error('Current render dimensions differ');});
+picture.addEventListener('error',()=>console.error('Current arena image failed to load'));
+if(errors.length)throw Error(errors.join('; '));
+console.log('REVIEW_CHECK: seven experiment designs; fifteen schematic maps; source-derived floor symmetry passed.');
+requestAnimationFrame(()=>console.log('LAYOUT_CHECK:',document.documentElement.scrollWidth<=window.innerWidth?'no horizontal overflow':'HORIZONTAL OVERFLOW'));
+</script></body></html>

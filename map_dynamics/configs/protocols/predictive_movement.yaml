@@ -1,0 +1,31 @@
+schema_version: 1
+experiment_id: predictive-movement
+mode: exploratory_feasibility
+question: Does experienced transition structure change predictive representations when position-heading exposure is exactly matched?
+arena: unchanged_legacy_C2World
+model: {cell: pinned_LayerNormRNNCellEager, hidden_size: 500, prediction_horizon: 5, noise_std: 0.03, hidden_init_sigma: 0.1, rollout_noise_std: 0.0}
+inputs: {RGB: unchanged_full_147_values, motion: realized_arrival_speed_axis_heading_previous_primitive_action, future_movement: withheld_zero_on_prediction_branch, queries: absent}
+objective: mean_squared_error_future_RGB_offsets_1_through_horizon
+learning: {optimizer: Adam, learning_rate: 0.001, gradient_clip: 1.0, epochs: 20, batch_size: 32, frames: 32, checkpoint_every_epochs: 5}
+design:
+  seeds: [31, 32, 33]
+  arms: [A, B, A_shuffled, B_shuffled]
+  movement_map_seed: 6101
+  regime_A_probability_map0: 0.9
+  regime_B_probability_map0: 0.1
+  exposure: Every valid position-heading state starts once per epoch; every shared time-step movement map is a legal-state permutation. Each frame therefore has exactly equal exposure across regimes.
+  shuffled_control: Permute complete observation-motion pairs within each trajectory; preserve the sequence multiset. This is an intentionally nonphysical temporal control.
+  replicate: Independently initialized network; pair arms within initialization. Trajectories and offsets are repeated observations.
+  pairing: Identical initial weights, reset/noise streams, initial-state batching and update counts across arms.
+evaluation:
+  validation_seed: 310000
+  testing_seed: 410000
+  trajectories: 128
+  batch_size: 32
+  regimes: [A, B]
+  primary: Future RGB MSE on fresh common trajectory banks, with each model evaluated on both regimes.
+  baselines: [repeat_current_frame, shared_initial_model, independently_temporally_shuffled_training]
+  secondary: State geometry against realized future observations on identical evaluation histories; exploratory and no context/report decoder.
+  selection: Fixed epoch endpoint, all declared seeds; final testing never selects settings or checkpoint.
+resources: {AWS_spending_cap_USD: 20, allocation_seconds: 10800, maximum_concurrent_workers: 1, host_MemoryMax_GiB: 8, CUDA_allocator_cap_GiB: 4, output_cap_GiB: 2, threads: 2}
+claim_boundary: Experience-specific prediction and geometry in one arena. No claim of biological memory, navigation skill, new architecture or complete predictive-map theory.

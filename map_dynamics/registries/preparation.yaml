@@ -1,0 +1,2356 @@
+schema_version: 1
+symmetry_causal_followup:
+  date: '2026-10-18'
+  owner: root_agent
+  authorization: Owner requests all experiments in project5_symmetry/RESULTS_AND_IDEAS.md section10.9. Use the existing bounded CPU host; no new allocation or old deadline extension.
+  status: transport_recovery_running_on_existing_bounded_CPU
+  protocol: configs/protocols/symmetry_causal_followup_CPU.yaml
+  design: ../project5_symmetry/RESULTS_AND_IDEAS.md#109-strengthening-the-central-symmetry-contribution-2026-10-18
+  question: Does inferable room identity change native predictions, persist after report withdrawal, and support output-only transfer?
+  mode: exploratory_post_campaign_followup
+  host: i-0ff587abd9c055629
+  region: us-east-1
+  root: /var/tmp/manas-symmetry-causal-20261018
+  interpreter: /var/tmp/manas-symmetry-settings-20261018/venv/bin/python
+  archive: s3://pythia-fork-experiments-434457397267/capstate/acq/overfolding/symmetry_causal_followup_20261018
+  new_instances: 0
+  original_absolute_stop_epoch: 1792374237
+  resource_limits: {MemoryMax_GiB: 2, CPUQuota_percent: 200, RuntimeMaxSec: 7200, storage_GiB: 4}
+  worker: scripts/run_symmetry_causal_followup_CPU.py
+  service: manas-symmetry-causal-followup
+  launch_SSM: c9c34e61-9c1b-4aeb-984e-9e1361c1cced
+  execution_deadline_epoch: 1792338078
+  protocol_sha256: 676492e833152ede9457363d2eff9646cb9c8781dd2f5cbb483289f0bdeb8186
+  first_live_evidence_SSM: ad6546ad-2c75-4439-955c-4e6919edfd98
+  log: /var/tmp/manas-symmetry-causal-20261018/worker.log
+  current_checkpoint: First worker stops at an S3 signature error. Its partial outputs are preserved and archived. A separate transport-corrected attempt continues execution-only pending cases under the same deadline and scientific settings.
+  attempts:
+    original:
+      service: manas-symmetry-causal-followup
+      exit_code: 1
+      failure: HTTP403 SignatureDoesNotMatch at the first archive upload; urllib adds an unsigned default Content-Type.
+      evidence_SSM: d4025f22-aa9c-4325-8176-b3501d4fe951
+      native_status_counts: {assay_unidentifiable: 18, notstarted: 6}
+      boundary: An incomplete roomaux_s24_initial directory marks an interrupted execution; it is not an additional completed model.
+      transfer: notstarted
+      withdrawal: notstarted
+      archived: final.tgz
+      archive_HTTP: 200
+      archive_bytes: 200875965
+    transport_recovery:
+      service: manas-symmetry-causal-followup-transport2
+      root: /var/tmp/manas-symmetry-causal-20261018/attempt_02
+      launch_SSM: 900f4b3a-e674-4a62-ba42-ab72309dea78
+      execution_deadline_epoch: 1792338078
+      native_records: 6
+      selection: Original execution status, not scientific scores. Preserve all original rows and merge provenance before recount.
+      correction: Sign ContentType application/gzip and send the identical header. No model, split, horizon, window, seed, or update change.
+      archive_prefix: attempt_02/
+      lineage: attempt_02/preserved_attempt_01.json
+      status: running_pending_live_readout
+  transport_check:
+    command: AWS urllib PUT with original signed empty header, then explicitly signed application/gzip; archive failed attempt with its signed header.
+    result: Both controls return HTTP200; failed-attempt archive returns HTTP200.
+    evidence_SSM: 841e1f10-f72d-47c5-a4c5-5bb4cda0aca0
+  completion_monitor:
+    task: scheduled-task:command:mcp:689351fe-5dd8-4780-9cef-2ac756ba7802:schedule-task:symmetry-causal-followup-20261018-monitor-v1
+    cadence_seconds: 300
+    next_run_UTC: '2026-10-18T13:56:31.152Z'
+    enabled: true
+    stop_rule: Disable after verified recount, archival and interpretation, or when further authorized progress is impossible. Do not terminate the shared CPU host.
+  branches:
+    native:
+      implementation: ../project5_symmetry/analysis/native_future_intervention.py
+      denominator: All six paired base_tr and roomaux seeds at original initialization and final checkpoints.
+      registered_records: 24
+      bank: {seed: 74183, paths: 128, frames: 400, fit_paths: 64, minimum_recent_match: 8, pair_cap: 256}
+      boundary: Trained horizon only. Missing differing futures are unidentifiable, not a negative mechanism result.
+    withdrawal:
+      implementation: ../project5_symmetry/experiments/train_room_withdrawal.py
+      arms: [P_to_P, R_to_P, R_to_R]
+      paired_seeds: [20, 21, 22, 23, 24, 25]
+      updates: 1000
+      optimizer: Common reset of original RMSprop; no exact optimizer continuation claim.
+      boundary: Fixed report head is not refitted decoding; P parent report heads are untrained references.
+    transfer:
+      implementation: src/map_dynamics/transfer_followup.py
+      selected: All failed P7 head arms; original completed comparators reused without score selection.
+      boundary: New correction outputs never replace original failed rows. Fixed cross-device compatibility gate precedes training.
+    population_replay:
+      status: existing_population_controls_reused_new_room_replay_not_identifiable_in_cue_pilot
+      boundary: Anchor-only movement recordings lack the full time-series population contract. Generated feedback is not biological replay.
+  preparation:
+    source: prepared/preparation.json
+    source_archive_sha256: 070e09ad6b51e393033eb4aadb5959b98c232c110bb90af767be24a84167ae75
+    original_training_files: 10000
+    split_paths: {train: 512, validation: 128, test: 128}
+    source_compatibility: Five model/environment/trainer source files match the original archived bytes.
+    overlap_check: No exact NPZ-file hash overlap with archived training members or across new splits.
+    service: manas-symmetry-prepare
+    exit_code: 0
+    evidence_SSM: 6387d2da-4aeb-48c7-ae52-9d6a95406020
+  verification:
+    transport_failure: Omitted root tests package files caused a namespace collision. Exact repository package files restore imports; assertions remain unchanged.
+    native_red: Missing native_future_intervention module; import failure preserved.
+    withdrawal_red: Missing train_room_withdrawal module after transport repair; exit2 preserved.
+    transfer_red: AssertionError Transfer correction is missing; two failed tests, exit1 preserved.
+    combined_failure: Legacy analysis imports globally disable gradients. Subsequent withdrawal backward calls fail; four failures and eleven passes remain in focused.log.
+    correction: Contain legacy-import gradient state in the new wrapper; preserve legacy source.
+    latest_command: python -m pytest -c /dev/null --import-mode=importlib -q tests/project5_symmetry/test_native_future_intervention.py tests/project5_symmetry/test_room_withdrawal.py
+    latest_SSM: c4c798d4-490c-479a-b72d-8a81ae2eb81c
+    combined_green: 16 passed, 1 inherited TorchScript deprecation warning in 4.59s; service exit0.
+    combined_green_evidence_SSM: d23ede5e-64a2-42f2-9a27-f145f37c05fb
+    transfer_green: 3 passed, 1 inherited warning in 2.61s; service exit0.
+    transfer_green_evidence_SSM: 023c246b-14aa-4b45-b8b9-be6f53e5063d
+    recounter_green: 1 passed in 0.06s; service exit0.
+    recounter_green_evidence_SSM: d4025f22-aa9c-4325-8176-b3501d4fe951
+  selection: Every seed and fixed endpoint; no test selection, horizon extension, successful-arm filter, or replacement allocation.
+  recounter: scripts/recount_symmetry_causal_followup.py
+  next_action: Monitor the live worker and S3 transport, recount raw outputs, interpret all statuses, and stop this campaign's services within the existing bound.
+cue_relocation_campaign:
+  date: '2026-10-18'
+  owner: root_agent
+  authorization: Owner approves the fixed-geometry cue-relocation follow-up and a fresh USD20 total AWS cap.
+  status: completed_raw_verified_archived_interpreted_allocation_closed
+  question: Does predictive transfer after landmark relocation exceed matched current-view prediction?
+  protocol: configs/protocols/cue_relocation_A10G.yaml
+  design: docs/decisions/perception_rearing_policy.md#cue-relocation-follow-up-18-october-2026
+  AWS_total_cap_USD: 20
+  allocation_seconds: 7200
+  deployment:
+    instance: i-05a0cc13d62282c4f
+    region: us-east-1
+    zone: us-east-1b
+    instance_type: g5.xlarge
+    archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/cue_relocation_20261018_0363c14e0b3d
+    deadline_UTC: '2026-10-18T15:23:35Z'
+    security_group: sg-00b98cc9b5b76fe4e
+    termination_schedule: map-dynamics-cue-stop-0363c14e0b3d
+    records: /var/lib/map-dynamics-cue
+    source: /opt/map-dynamics-cue
+    budget_record: budget-armed.json
+    maximum_instances: 1
+    IP: 44.201.87.153
+    root_volume: vol-0e379ea87c85e4d74
+    root_delete_on_termination: true
+    service: map-dynamics-cue-campaign.service
+    status: terminated_root_deleted
+    SSH: Dedicated group permits the two observed owner egress addresses as individual /32 rules. Remove the group at closeout.
+  original_cutoff_UTC: '2026-10-18T15:23:35Z'
+  allocation_attempts:
+    - status: rejected_before_instance_creation
+      zone: us-east-1a
+      client_token: cue-317455d28b72
+      AWS_error: Server.InsufficientInstanceCapacity
+      AWS_event: 11997e03-0b45-4cf4-bc12-438f7a383aa7
+      archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/cue_relocation_20261018_317455d28b72
+      evidence: CloudTrail RunInstances event and exact task-tag instance lookup returning an empty list.
+      cleanup: Launcher deletes temporary group sg-0e83a97579cfc980e. Exact lookup at closeout returns InvalidGroup.NotFound, exit254.
+      next: One request in an AWS-recommended available zone; same cutoff, no replacement of a running instance.
+  execution_boundary: Separate allocation; no change to the closed expansion, multisensory or legacy campaigns. No replacement or extension.
+  assumptions: Traversable landmarks preserve physical transitions. Relocation changes sensory targets and exposure; measure both and compare all learners on identical target trajectories.
+  source_models: Fresh paired rnn/reset models in the four-landmark square arena; archived legacy-arena checkpoints are not matching source endpoints.
+  replication: Three paired network initializations; one fixed source/target layout pair is not an environment-generalization sample.
+  planned_checks: tests/test_cue_relocation.py on the dedicated AWS worker; render actual source and target before training.
+  results:
+    source: campaign/recount.json
+    code: src/map_dynamics/cue_relocation.py:recount
+    declared_cases: 42
+    completed_cases: 42
+    complete_coverage: true
+    failures: []
+    exits: {training: 0, recount: 0, worker: 0, archive: 0}
+    score_mismatches: []
+    raw_trace: Every saved curve score verifies against its raw NPZ. Recorded targets, stable masks and repeated-frame baselines match the saved bank, which matches the saved world tables.
+    seeds: [71, 72, 73]
+    replicate_unit: Network initialization; fitting and evaluation banks are shared across networks. Descendants share source parents.
+    primary_zero_shot_relocated_RGB_MSE:
+      rnn: {mean: 0.005948046353142725, min: 0.005897344378127629, max: 0.00598362289512457, n: 3}
+      reset: {mean: 0.009275255025820262, min: 0.009104352813111973, max: 0.009394166115587495, n: 3}
+      repeat: 0.042424363827555246
+    unchanged_zero_shot_RGB_MSE: {rnn: 0.00594316982225845, reset: 0.00923851511740108, n_each: 3}
+    relocated_stable_scene_MSE: {rnn: 0.005729312570071141, reset: 0.009102885964878266, n_each: 3}
+    relocated_adaptation_average_RGB_MSE:
+      pretrained_rnn: 0.007328353774963899
+      pretrained_reset: 0.00920777246442586
+      scratch_rnn: 0.027050169014849152
+      scratch_reset: 0.026670529847753848
+      n_each: 3
+    offset_boundary: Every paired seed favors the local control at offset1. Offset2 is mixed. Offsets3/4/5 favor recurrence in every pair before adaptation, in both unchanged and relocated conditions.
+    interpretation: Useful predictive history survives this relocation. Its advantage also occurs without relocation and survives stable-scene scoring. Landmark use and reusable spatial abstraction remain unestablished.
+    limits: One fixed layout pair; shared trajectory banks; extra source updates confound source-specific reuse with generic pretraining; changed cue exposure; no pixel p-values.
+    budget: USD20 is the authorization, not an invoice; final billing is not reconciled.
+    independent_review: Read-only reviewer verifies archived computed metadata and source. Confirms per-offset reversal, preserved stable-scene advantage, correct adaptation estimand, no replication inflation, and unresolved landmark dependence. No blocking issue found in the inspected path; reviewer does not rerun raw NPZ analysis.
+  closeout:
+    instance_state: terminated
+    instance_wait_command: aws ec2 wait instance-terminated --region us-east-1 --instance-ids i-05a0cc13d62282c4f
+    instance_wait_exit_code: 0
+    root_volume_result: InvalidVolume.NotFound
+    root_volume_check_exit_code: 254
+    security_group_delete_exit_code: 0
+    termination_schedule_delete_exit_code: 0
+    source_and_results: Preserved in the separate S3 archive.
+    replacement_instance: false
+    deadline_extension: false
+    recurring_monitor: No new recurring monitor created; the closed expanded-study monitor remains disabled.
+    final_invoice: not_reconciled
+  latest_monitor:
+    service: map-dynamics-cue-campaign.service
+    service_state: completed_instance_terminated
+    declared_cases: 42
+    counts: {complete: 42}
+    observed_failures: []
+    source: /var/lib/map-dynamics-cue/campaign/progress.json
+    boundary: Full exits and raw recount read from S3. AWS waiter confirms termination; exact root lookup confirms deletion.
+  checks:
+    command: PYTHONPATH=src MAP_DYNAMICS_LEGACY_ROOT=/opt/map-dynamics-cue/legacy_reference OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_cue_relocation.py
+    result: '4 passed, 1 warning in 22.01s'
+    exit_code: 0
+    warning: Pinned legacy torch.jit.script_method deprecation.
+    boundary: Engineering checks, not scientific results. Model core, local control, planted scoring, actual render and serializable preparation contract checked on AWS.
+  preparation:
+    path: /var/lib/map-dynamics-cue/preparation_resolved
+    service_exit_code: 0
+    cases: 42
+    testing_opened: false
+    arena_image: preparation_resolved/arenas.png
+    arena_displayed_before_training: true
+    transition_tables_identical: true
+    exposure_boundary: Same landmark count and colors do not match visible cue exposure; actual validation measurements are retained in preparation.json.
+    corrected_attempt: Initial preparation fails to serialize NumPy marker-coordinate integers. A failing integration test reproduces it; conversion to Python integers fixes it. Failed preparation is preserved under preparation/.
+  next_action: Allocation is closed. Retain all evidence; cue-removal, motion-only and independent-layout comparisons are future proposals, not further jobs under this allocation.
+predictive_expansion_plan:
+  date: '2026-10-18'
+  owner: root_agent
+  status: closed_archived_interpreted_with_P7_head_failures
+  authorization: Owner requests implementation and efficient AWS A10G execution, and approves a new USD50 total cap.
+  question: When does sensory prediction require reusable spatial relationships beyond local observation and movement statistics?
+  design: docs/decisions/perception_rearing_policy.md#expanded-predictive-representation-experiments
+  sources: docs/SOURCES.md#expanded-predictive-study-planning-18-october-2026
+  mode: exploratory_controlled_pilot
+  deployment:
+    instance: i-08df0bf66d0ddce56
+    region: us-east-1
+    instance_type: g5.xlarge
+    archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/predictive_expansion_20261018_4b1eaf68a711
+    deadline_UTC: "2026-10-18T18:59:46Z"
+    security_group: sg-05f73e4d9620ea17a
+    allocation_seconds: 28800
+    status: terminated_root_deleted_temporary_resources_removed
+    root_volume: vol-01ff001044654499e
+    root_delete_on_termination: true
+    service: map-dynamics-expansion-campaign.service
+    log: /var/lib/map-dynamics-expansion/campaign.log
+    worker_result: /var/lib/map-dynamics-expansion/worker.exit
+    recounter: scripts/recount_predictive_expansion.py
+    independent_termination_schedule: map-dynamics-stop-4b1eaf68a711
+    guest_budget_timer: map-dynamics-expansion-budget
+    note: One A10G allocation; no replacement or deadline extension. Earlier campaigns are not modified.
+  existing_evidence: predictive_movement_preparation
+  interpretation_amendment: The completed pilot supports experience-specific forecasts; local prediction remains a competing explanation and curriculum benefit remains untested.
+  execution_authorized: true
+  AWS_spending_cap_USD: 50
+  dependency_order:
+    - P1-local-prediction
+    - P2-predictive-aliasing
+    - P3-prediction-horizon
+    - P4-environment-structure and P5-spatial-evidence as separate comparisons
+    - P6-experience-order and P7-predictive-transfer as separate comparisons
+    - P8-model-and-objective-controls on selected contrasts
+  experiments:
+    P1-local-prediction: {depends_on: [], question: 'Can current-input or finite-window prediction explain the recurrent result?'}
+    P2-predictive-aliasing: {depends_on: [P1-local-prediction], question: 'Does permitted history improve forecasts when complete current inputs match?'}
+    P3-prediction-horizon: {depends_on: [P1-local-prediction, P2-predictive-aliasing], question: 'Does predictive scale change the history advantage?'}
+    P4-environment-structure: {depends_on: [P1-local-prediction, P2-predictive-aliasing], question: 'Do forecasts follow appearance or legal connectivity?'}
+    P5-spatial-evidence: {depends_on: [P1-local-prediction], question: 'How do separately controlled visibility and reliability gradients affect prediction?'}
+    P6-experience-order: {depends_on: [P1-local-prediction], question: 'Does ordering matched intact experience improve common-target adaptation?'}
+    P7-predictive-transfer: {depends_on: [source_endpoint_and_independent_transfer_layouts], optional_parents: [P3-prediction-horizon, P4-environment-structure, P6-experience-order], question: 'Do predictive states reduce learning cost after route or environment changes?'}
+    P8-model-and-objective-controls: {depends_on: [selected_P2_or_P7_contrast], question: 'Which effects depend on objective or learner rather than the tested information structure?'}
+  independent_branches: P5 and P6 can proceed after P1 without a positive P3 result; the order is a priority, not an all-branches success gate.
+  replication: Three paired network initializations are frozen for exploration, not confirmatory power. Children share parent networks; jobs and trajectories do not increase independent network n.
+  protocol_boundary: New behavior needs versioned executable protocols. Preserve the frozen movement pilot and its horizon, arm, resource and timeout gates.
+  shared_state_boundary: Do not modify, restart or charge the separately registered multisensory campaign. Inspect compatible archived outputs before duplicating architecture or width comparisons.
+  stopped: [query_tasks, context_report_supervision, memory_access_diagnostics]
+  deferred: [active_sampling, internal_needs, reward_learning, local_credit_assignment]
+  missing_before_launch: []
+  deferred_measurements: [P5_complete_uncertainty_bound, nuisance_adjusted_population_geometry]
+  checks:
+    command: python3 inline metadata check using PyYAML, difflib and pathlib
+    result: PASS for YAML parsing, experiment identifiers, new local anchors, original-content preservation and added-line whitespace
+    boundary: Documentation checks only; no simulation or training runs in this planning task.
+    corrected_attempts: Initial wrapper incorrectly expected no-index diff exit0 for changed files; direct whitespace inspection replaces that assumption. YAML parsing then caught unquoted question marks in flow values; quoting fixes them without changing the questions.
+  executable_protocol: configs/protocols/predictive_expansion_A10G.yaml
+  implementation: src/map_dynamics/predictive_expansion.py
+  worker: scripts/run_predictive_expansion_AWS.sh
+  focused_check: {command: "PYTHONPATH=src MAP_DYNAMICS_LEGACY_ROOT=/opt/map-dynamics-expansion/legacy_reference .venv/bin/python -m pytest -q tests/test_predictive_expansion.py", result: "7 passed, 1 warning in 12.16s", exit_code: 0}
+  review: Independent source review caught a barrier-policy confound; fixed primitive-action probabilities and shared physical starts now control it. The added P2 challenge generator has no execution blocker; positive observers use the original stream prior, not a selected-population error floor.
+  preparation:
+    path: /var/lib/map-dynamics-expansion/resolved_preparation
+    result: prepared
+    testing_opened: false
+    service_exit_code: 0
+    batch: 256
+    device: NVIDIA A10G
+    protocol_sha256: e5e24acaf6fc72c25601c01b5f369829c4c589ef77c3e01b20b9745001f786a4
+    source_manifest_sha256: 5a2b1784a65241748022872a5a27c179e3e94b8cea79b2b0fce5cde2f615d70a
+    source_overlay: execution-overlay.tar.gz
+    gallery: [resolved_preparation/arena_designs.png, resolved_preparation/actual_sensory_inputs.png]
+    gallery_displayed_before_training: true
+    P2_validation_challenge_trajectories: {A_positive: 96, A_impossible: 96, B_positive: 96, B_impossible: 96}
+    denominator_source: resolved_preparation/preparation.json
+    preserved_prior_phases: [preparation, validation_preparation]
+    amendment_trigger: Natural validation banks contain sparse positive aliases and no identical-history negative pairs. Added prespecified controlled challenges before testing; no model-score selection.
+  declared_jobs: 291
+  jobs_by_family: {P1: 36, P3: 24, P4: 45, P5: 54, P6: 27, P7: 90, P8: 15}
+  matrix_source: campaign/matrix.json
+  latest_monitor:
+    checked_UTC: '2026-10-18T12:42:34Z'
+    allocation_state: terminated
+    source: campaign/recount.json
+    declared_jobs: 291
+    status_counts: {complete: 276, failed: 15}
+    failure_records:
+      experiment: P7
+      mode: head
+      observed_worlds: [base, recolor, barrier1, barrier2, barrier3]
+      seeds: [41, 42, 43]
+      observed_failed_jobs: 15
+      error: 'RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn'
+    command: Archived full recount.log and exit records; EC2 describe-instances and describe-volumes for the dedicated instance and root volume.
+    boundary: Completed cases verify against raw recordings. The full matrix remains incomplete because head-only learning fails.
+  completion_monitor:
+    task: scheduled-task:command:mcp:d883778e-471f-4b05-bbdf-71171824ad26:schedule-task:predictive-expansion-4b1eaf68a711-monitor-v1
+    cadence_seconds: 300
+    enabled: false
+    next_run_UTC: null
+    stop_rule: Disable after archive verification and allocation closeout, or report a binding failure without replacement spend.
+  current_checkpoint: Allocation closed. Raw recount verifies completed jobs, all experiment families are interpreted, and failed head-only arms remain failed. AWS confirms instance termination and root deletion. Temporary security group and termination schedule are removed, and the recurring monitor is disabled. No replacement, retry or frozen-source change occurs.
+  completion:
+    declared_jobs: 291
+    completed_jobs: 276
+    failed_jobs: 15
+    failures: P7 head-only transfer across base, recolor and barrier1/2/3, for seeds41/42/43.
+    complete_coverage: false
+    exits: {training: 2, recount: 0, worker: 2, archive: 0}
+    raw_recount:
+      command: python scripts/recount_predictive_expansion.py /var/lib/map-dynamics-expansion/campaign
+      source: campaign/recount.json
+      full_log: recount.log
+      missing_expected_artifacts: []
+      score_mismatches: []
+      boundary: Recounts completed cases and retains failed cases. Exit0 does not mean the full matrix succeeds.
+    scalar_summary: campaign/descriptive_summary.json
+    summary_source: campaign/descriptive_summary_source.py
+    seed_ids: [41, 42, 43]
+    interpretation: docs/decisions/perception_rearing_policy.md#expanded-predictive-results-18-october-2026
+    cost_boundary: USD50 remains the hard authorization, not an invoice. No additional allocation is launched; final billing is not reconciled.
+    interpretation_review: Independent read-only reviewer confirms local sufficiency remains competitive, the favored AB proposal is unsupported at the declared adaptation endpoint, and transfer does not require observed history in these tests. Failed head-only arms cannot establish reuse or failed reuse.
+    closeout:
+      instance_state: terminated
+      instance_check_exit_code: 0
+      root_volume_result: InvalidVolume.NotFound
+      root_volume_check_exit_code: 254
+      security_group_delete_exit_code: 0
+      security_group_absence_result: InvalidGroup.NotFound
+      security_group_absence_check_exit_code: 254
+      termination_schedule_delete_exit_code: 0
+      termination_schedule_absence_result: ResourceNotFoundException
+      termination_schedule_absence_check_exit_code: 254
+      recurring_monitor_enabled: false
+      S3_results: preserved
+  P7_head_failure:
+    status: confirmed_implementation_bug_no_live_fix_or_retry
+    source: src/map_dynamics/predictive_expansion.py:freeze_core
+    failure_route: named_parameters yields native.W_out for the aliased output weight. The name-based outlayer filter freezes it, leaving no trainable parameter.
+    diagnostic: diagnostics/head_freeze.json
+    diagnostic_result: {trainable_after_freeze: [], outlayer_weight_requires_grad: false, native_W_out_is_outlayer_weight: true}
+    diagnostic_exit_code: 0
+    affected_inference: Head-only transfer adaptation and its comparison with full adaptation are unavailable. This runtime error is not evidence against predictive representations or biological learning.
+    coverage_gap: Focused prelaunch checks did not exercise a head-only learning update.
+    candidate_correction: In a separately versioned change, freeze the model and explicitly enable parameters of the output module, then test that only that module updates. Not applied to the frozen run.
+    reference: https://docs.pytorch.org/docs/2.14/generated/torch.nn.Module.html#torch.nn.Module.named_parameters
+  descriptive_analysis:
+    status: final_scalar_summary_archived_raw_recount_verified_completed_cases
+    service: map-dynamics-expansion-descriptive.service
+    source: campaign/descriptive_summary_source.py
+    output: campaign/descriptive_summary.json
+    archived_mode_label: The summary retains pending_raw_recount from creation. The subsequent independent recount verifies completed-case scores; the original summary is preserved.
+    log: /var/lib/map-dynamics-expansion/descriptive-summary.log
+    command: python descriptive_summary_source.py campaign --archive ORIGINAL_ARCHIVE/campaign --deadline 1792349986
+    calibration: Standard-library mean and normalized trapezoidal area return their planted constant and linear answers before aggregation.
+    service_check: {ActiveState: active, ExecMainStatus: 0}
+    latest_observed_counts: {complete: 276, failed: 15}
+    resource_limits: {memory_MiB: 128, CPU_quota_percent: 20, runtime_max_seconds: 1800}
+    boundary: Aggregates saved scalar scores with source IDs and seed denominators. Does not fit models, load checkpoints, select arms, or replace independent NPZ recount. No frozen training source is changed.
+  geometry_cue_extension:
+    trigger: Owner requests non-square arenas and richer arena cues; square is a reference, not the scope of the predictive program.
+    status: environments_implemented_AWS_checked_and_rendered_no_training
+    source: src/map_dynamics/predictive_arenas.py
+    renderer: scripts/render_arena_review.py --geometry-cues
+    design: docs/decisions/perception_rearing_policy.md#geometry-and-landmark-extension-18-october-2026
+    shapes: [square, rectangle, circle, l_shape, annulus, two_rooms]
+    cue_conditions: [none, repeated, distinct, relocated, sparse, dense, conflict]
+    archive_relative_path: arena_extension_resolved
+    previous_preview: arena_extension
+    actual_previews: [arena_extension_resolved/geometry.png, arena_extension_resolved/cues.png]
+    source_and_counts: arena_extension_resolved/arena.json
+    focused_check: {command: 'PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_predictive_arenas.py', result: '6 passed in 2.33s', exit_code: 0}
+    render_service: map-dynamics-arena-extension-resolved.service
+    render_exit_code: 0
+    memory_cap: 2GiB
+    CPU_quota: 100_percent
+    correction: Focused palette check caught sparse/dense color-diversity confounding; both now use the same palette and color proportions. Earlier preview is preserved.
+    source_review: Nonblocking landmarks and separate geometry masks inspected. Identity conflict means color permutation at fixed sites, not multisensory conflict.
+    boundaries: Shapes have unequal area and exposure; circle and annulus are lattice approximations. Arbitrary-shape state enumeration and training integration remain pending; do not reuse C2 twins without an applicable symmetry.
+    next_priority: Cue relocation within one shape, followed by transfer across shapes with local and scratch baselines.
+    budget_boundary: Preview uses the current AWS allocation. No additional instance, training job, or deadline extension is launched.
+  next_action: No further job is authorized in this allocation. Preserve the failed head-only arms; future work starts from the geometry/cue design and a separately versioned freeze correction.
+multisensory_symmetry_campaign:
+  date: '2026-10-18'
+  owner: root_agent_single_writer
+  forecast_diagnosis_followup:
+    authorization: Owner requests analysis of the completed forecast failure; no retraining or new allocation.
+    status: completed_verified_archived
+    question: Does saved forecast error track fitting of sampled continuations, sensory channels, or the unobserved next movement?
+    source: scripts/analyze_multisensory_forecasts.py
+    output_archive: interpretation_v1/forecast_diagnosis_v1/
+    host: i-0ff587abd9c055629
+    region: us-east-1
+    service: multisensory-forecast-diagnosis-v1
+    launch_SSM: 120ce425-c968-4c15-8f43-b5ffddfe6fe2
+    completion_SSM: c6026b14-3542-48e5-a3fc-7f220182639d
+    readout_launch_SSM: 8f178d4d-4fbf-4c40-97c5-8b22652d1df2
+    readout_verification_SSM: e2d031d2-9411-4394-a313-0a13ec6a3a94
+    archive_SSM: 21f3096b-a6c8-41a3-837e-6e933a65b8d4
+    archive_verification: Nonempty source, world snapshot, seed rows, report, summary, command records and complete logs confirmed by S3 HeadObject. Archived analysis and readout exit files both contain zero.
+    exit_codes: {diagnosis: 0, independent_seed_readout: 0}
+    preparation_failure: SSMacc0d2af-80f1-4f1c-b45c-f78448805365 returns exit2 because the inspected source filename omits its v1 suffix. Corrected source read returns exit0 in SSM96253688-0f42-4d2b-9be8-825c72f71418. No worker changed.
+    selection: Every registered arm and original training snapshot; no checkpoint selection, refitting, protocol changes or new test bank.
+    method: Exact full-state conditional mean under the source movement probabilities; channel errors and the identity model_MSE=oracle_realized_MSE+deviation_MSE-2*residual_alignment.
+    positive_control: Prediction equal to planted residual gives positive alignment and zero error.
+    negative_controls: Conditional-mean prediction gives zero alignment; opposite residual gives negative alignment and increased error.
+    limits: {memory_max_bytes: 2147483648, CPU_quota_percent: 100, runtime_max_seconds: 900, original_stop_epoch: 1792374237}
+    verification: Every scored saved target reproduces exactly from the physical model and reconstructed command. All prior forecast scores agree. All group means recomputed from seed rows agree. Both managed jobs finish inactive with exit0.
+    registered_runs: 219
+    saved_training_stages: 876
+    replicate_unit: Three paired seeds per matched condition; seed changes both initialization and trajectory bank.
+    below_repeat_by_step: {0: 0, 300: 219, 1000: 148, 3000: 30}
+    fitting_error_falls_heldout_error_rises_300_to_3000: 208
+    final_fit_alignment_exceeds_heldout: 219
+    primary_GRU_transient_prediction:
+      width: 128
+      paired_seeds: 3
+      fitting_MSE_by_step: {300: 0.041981163858615146, 1000: 0.02661927072868496, 3000: 0.010475894630485252}
+      heldout_MSE_by_step: {300: 0.04336172842518484, 1000: 0.0777559139905628, 3000: 0.1597034806689844}
+      heldout_repeat_MSE: 0.06671521892655367
+      full_state_oracle_realized_heldout_MSE: 0.040200388418079096
+      final_fitting_residual_alignment: 0.030458680061763468
+      final_heldout_residual_alignment: 0.0012582549210042907
+    result: Saved early stages generalize relative to repetition; later training overfits the fixed path bank. Fitting-only residual alignment supports fitting sampled continuations. Almost all primary transient-odor excess forecast error is visual.
+    symmetry_result: The full-state postcue conditional forecast is invariant to room shifts for no-cue and transient-odor conditions without an entity. Continuous odor breaks this invariance. Absolute room identity is not required by the postcue transient prediction target.
+    source_sha256: 9df08457a92f4833d1fcd088ee2b1ba420c7514ec711fbfd415fc25565c8f453
+    world_source_sha256: 6ef5b2bf64e7fcecb08e497fe35849ed41206a236f2b5ba8c48d6f182655bc23
+    command: /var/tmp/manas-symmetry-settings-20261018/venv/bin/python /var/tmp/manas-multisensory-symmetry-20261018/forecast_diagnosis_v1/source.py --transport /var/tmp/manas-multisensory-symmetry-20261018/forecast_diagnosis_v1/transport.json --recordings /var/tmp/manas-multisensory-symmetry-20261018/interpretation_v1/recordings.json --world-source /var/tmp/manas-multisensory-symmetry-20261018/e7bf43bc/map_dynamics/src/map_dynamics/multisensory_world.py --out /var/tmp/manas-multisensory-symmetry-20261018/forecast_diagnosis_v1/outputs --stop-epoch 1792374237
+    conclusion: Late-training overfitting is observed. Experience reuse is a candidate cause requiring a separately registered intervention. No early checkpoint replaces the registered endpoint.
+    boundary: Post hoc analysis is exploratory. The oracle receives privileged state and is not an agent-accessible baseline. Seeds remain the replication units.
+  status: complete_archived_interpreted_GPU_terminated_measurement_limits_recorded
+  approved_total_USD: 50
+  authorization: Owner approves USD50 total for this new on-demand L4 campaign; earlier USD20 pilot is separate and complete.
+  protocol: configs/protocols/multisensory_symmetry_L4.yaml
+  source: [src/map_dynamics/multisensory_world.py, src/map_dynamics/symmetry_models.py, src/map_dynamics/population_topology.py, src/map_dynamics/symmetry_campaign.py]
+  archive: s3://pythia-fork-experiments-434457397267/capstate/acq/overfolding/multisensory_symmetry_20261018_0150a315/
+  GPU_launched: true
+  instance: i-01107f659e0ffd247
+  region: us-east-2
+  instance_type: g6.2xlarge
+  provisioning: on_demand
+  launch_time_UTC: '2026-10-18T09:44:01Z'
+  stop_epoch: 1792374237
+  root_volume: vol-089469654cb5cb871
+  root_delete_on_termination: true
+  shutdown_behavior: terminate
+  conservative_reservation_USD: 24.2
+  reservation_boundary: Runtime limit plus storage/transfer reserve; not an invoice or measured expenditure.
+  service: context-reuse.service
+  log: /opt/context-reuse/artifacts/worker.log
+  parent_budget_timer: multisensory-parent-budget.timer
+  parent_timer_verified: ActiveState=active; NextElapseUSecRealtime=Mon 2026-10-19 01:43:57 UTC; SSM4698f088-b705-4318-9806-68bb34d4c94c exit0.
+  bootstrap_boundary: Cloud-init config phase still running at first inspection; training is not inferred from EC2 running status.
+  bootstrap_result: Worker active; original budget timer and parent timer verified active at the same deadline.
+  calibration:
+    selected_batch_size: 256
+    cases: 9
+    selection: Maximum aggregate examples per second across three architecture families, without scientific testing scores.
+    artifact: artifacts/train/gpu_benchmark.json
+    actual_environment: artifacts/environment.json
+    result: Finite CUDA training completed initial registered arms; initial/final populations, transfer bank and complete checkpoint confirmed in S3.
+  latest_archived_progress:
+    completed_status_rows: 219
+    total_registered: 219
+    artifact: artifacts/train/campaign_status.json
+    boundary: Operational progress recounted from the live archive; this is not a learning or topology finding.
+    archive_timestamp_UTC: '2026-10-18T10:33:32Z'
+  latest_live_monitor:
+    timestamp_UTC: '2026-10-18T10:36:05.974676+00:00'
+    command: python3 /opt/context-reuse/artifacts/monitor/monitor_campaign.py
+    SSM: d3f85027-48d5-4c2f-9258-251f8bcc46e8
+    exit_code: 0
+    registered: 219
+    status_counts: {completed: 219}
+    completed_with_missing_expected_artifacts: 0
+    artifact: artifacts/monitor/snapshot.json
+    source: operations/monitor_campaign.py
+    GPU_samples: 3000
+    GPU_invalid_rows: 0
+    GPU_whole_worker_sample_mean_percent: 51.52466666666667
+    GPU_recent_samples: 300
+    GPU_recent_sample_mean_percent: 29.893333333333334
+    GPU_peak_device_memory_MiB: 1106.0
+    worker_cgroup_memory_current_bytes: 10575966208
+    worker_cgroup_memory_peak_bytes: 10681380864
+    worker_cgroup_memory_max_bytes: 12884901888
+    timer_check_SSM: d3f85027-48d5-4c2f-9258-251f8bcc46e8
+    timer_result: Both timers active at original stop epoch; worker active and running; exit0.
+    analysis_status: This live snapshot precedes completed analysis; final coverage, recount and resource closeout appear below.
+    invoiced_cost: unverified
+  CUDA_peak_scope: The per-row peak_cuda_bytes field is the process high-water mark since the last benchmark reset, not an isolated per-model peak. Use the GPU time series for utilization; do not present that field as a per-model allocation measurement.
+  monitor:
+    cadence_seconds: 600
+    next_run_UTC: null
+    enabled: false
+    deleted: true
+    task_id: scheduled-task:command:mcp:689351fe-5dd8-4780-9cef-2ac756ba7802:schedule-task:multisensory-symmetry-0150a315-monitor-v1
+    closeout: Disabled and then deleted after verified archive, numerical recount, interpretation and resource closeout. T3 confirms deleted=true.
+  declared_runs: 219
+  independent_seeds: [0, 1, 2]
+  steps_per_run: 3000
+  dependencies: Focused invariants -> hardware throughput calibration -> frozen resolved batch -> training -> population assays and interpretation.
+  current_checkpoint: All registered arms and population recordings recounted without missing artifacts or numerical mismatches. Forecast-generalization failure and task-dependent postcue access are interpreted separately. L4 terminated, root volume absent and scheduled monitor disabled.
+  checks:
+    focused_command: python -m pytest -q --tb=line tests/test_multisensory_world.py tests/test_symmetry_models.py tests/test_population_topology.py tests/test_symmetry_campaign.py
+    focused_result: {passed: 36, warnings: 2, exit_code: 0}
+    focused_SSM: 76928937-2d98-4ae8-bfd6-b8c1d90b7290
+    warnings: Constant-coordinate planted fixture gives undefined R2; JSON reports the undefined score as null.
+    worker_config_SSM: 4b81ab13-6562-415b-a6e7-6c92e3c1307f
+    worker_config_result: Old default and campaign analyze accepted; unknown module, training evaluator and over-budget configuration rejected; exit0.
+    evidence: development/checks/ under the campaign archive.
+  review: Independent integration review identified width-dependent minibatch RNG consumption. Separate sampling and noise streams now pass the width-pairing regression.
+  failures_preserved: Missing modules before implementation; missing ripser dependency; held-out-fitted distance normalization; incomplete RNG restoration; missing time-control implementation. Monitoring serialization failed before dispatch on 18 October; datetime conversion corrected without worker changes.
+  next_action: Campaign closed. A new campaign or retraining requires a separate authorization; preserve these results and measurement limits.
+  scientific_status: Exploratory evidence for task-dependent postcue accessibility under tested architectures. Most forecasts miss the held-out repeat-frame baseline; predictive compression, reusable modules, biological replay and attractors remain unsupported.
+  numerical_recount:
+    status: complete_no_mismatches
+    source: scripts/recount_multisensory_symmetry.py
+    source_archive: interpretation_v1/source_presigned.py
+    maintained_source_archive: interpretation_v1/maintained_source.py
+    maintained_source_check_SSM: 91b57161-6668-47d6-acc3-0c72d463561d
+    maintained_source_check_exit: 0
+    source_boundary: The executed source is immutable. The maintained recipe removes an unused binding; metric functions and numerical outputs are unchanged.
+    output_archive: interpretation_v1/
+    host: i-0ff587abd9c055629
+    region: us-east-1
+    service: multisensory-recount-v1
+    log: /var/tmp/manas-multisensory-symmetry-20261018/recount_v1.log
+    launch_SSM: abd66a1d-8860-4160-81d5-dea949122ce2
+    memory_max_bytes: 2147483648
+    runtime_max_seconds: 900
+    original_stop_epoch: 1792374237
+    selection: All registered runs and fixed population recordings; paired network seeds define replication.
+    check_SSM: 6511a38b-ed97-44ab-9d32-08963fcf977a
+    check_result: Planted mean, paired-seed difference, null difference and persistence checks passed; exit0.
+    transport_failure: Direct source transfer returned S3 HeadObject403 on the existing CPU role; SSMad7c4358-590b-4a18-8776-51a70cab5625 exit1. Scoped presigned transport replaces direct access without IAM or credential changes.
+    boundary: Recompute raw task-head and forecast errors, per-path readout means, stored persistence lifetimes and paired contrasts. Do not refit or tune scientific estimators.
+    completion_SSM: 4d4c1f03-b856-4c4d-b237-17de97b6916c
+    exit_code: 0
+    report: interpretation_v1/recount.json
+    records: interpretation_v1/recordings.json
+    paired_comparisons: interpretation_v1/paired_contrasts.json
+    report_table_SSM: de76f4f9-ab53-4c82-94e5-8d616f487cf0
+    number_audit_SSM: a41f8d49-200c-48d9-a136-9e31c184bc55
+    number_audit: {values_checked: 55, mismatches: 0, paired_seed_denominators_checked: true, exit_code: 0}
+    output_boundary: The earlier verbose detail readout exceeds SSM output capacity; the compact readout and complete JSON preserve the evidence.
+    next_action: Read the completed interpretation before proposing a separately authorized protocol.
+  efficiency_amendment:
+    authorization: Owner requests campaign-level efficiency and memory optimization during the active allocation.
+    boundary: Preserve training mathematics, dataset, seeds, update counts, scientific estimators and the original dollar/deadline limits.
+    status: analysis_only_optimization_completed_without_estimator_changes
+    source: src/map_dynamics/symmetry_campaign.py
+    changes: Reuse the loaded activity arrays for task scoring; stream independent recordings through at most three spawned CPU workers, each with its own output directory.
+    focused_check_SSM: 9e7848cd-0320-4bae-8ac1-0c2066942c32
+    focused_command: python -m pytest -q --tb=line tests/test_symmetry_campaign.py
+    focused_result: {passed: 5, warnings: 6, exit_code: 0}
+    initial_red: Duplicate activity reload and unbounded worker configuration fail before implementation; SSM2445ad5b-a19e-40c2-9539-e1cbe87e81d8 exit1.
+    benchmark_source: performance/benchmark_analysis.py in the campaign archive.
+    benchmark_SSM: 74b219f0-24c7-4976-939c-90fb1e21f921
+    benchmark_artifact: artifacts/performance/analysis_comparison.json
+    benchmark_result:
+      recordings: 24
+      original_seconds: 41.28569805999996
+      candidate_seconds: 16.375347983999973
+      speedup: 2.5212104255945826
+      scientific_summary_rows_exactly_equal: true
+      original_cgroup_peak_bytes: 541597696
+      candidate_cgroup_peak_bytes: 1755725824
+      enforced_benchmark_memory_bytes: 6442450944
+      exit_code: 0
+    memory_boundary: Parallelism increases aggregate accounted memory; it stays below the benchmark cap. Each worker loads one recording once, rather than loading it again for task scoring. Cgroup accounting is not total physical RSS.
+    benchmark_selection: Fixed first completed recordings by registered schedule, never by scientific score.
+    deployment_rule: Require exactly equal scientific rows and improved wall time before applying the analysis-only amendment. Training functions must remain unchanged.
+    deployment_SSM: 51c8d07c-966f-4839-a8b8-06b6cfe8e812
+    deployment_result: Analysis-only AST change verified; all other module nodes, including training functions and main, remain identical; atomic replacement returned exit0.
+    amendment_manifest: artifacts/performance/analysis_amendment.json
+    provenance_boundary: The active trainer retains its original loaded module. Later checkpoint hashes reflect the revised on-disk analysis file. Both source snapshots and the exact change are preserved; training mathematics and random streams remain identical.
+    completion: All population analyses completed under the amended bounded worker configuration; evaluation and archive exit codes are zero.
+    next_action: Retain measured bounds and benchmark provenance; do not claim universal hardware saturation.
+  completed_result:
+    coverage_source: interpretation_v1/coverage.json
+    registered: 219
+    completed: 219
+    failed: 0
+    censored: 0
+    not_started: 0
+    population_recordings: 1095
+    missing_expected_artifacts: 0
+    numerical_mismatches: 0
+    exit_codes: {training: 0, evaluation: 0, original: 0, periodic_sync_failed: 0, final_sync: 0, final: 0}
+    independent_paired_seeds: [0, 1, 2]
+    replicate_boundary: Seed changes both initialization and generated paths. Frames, twins, checkpoints and conditions are dependent; the frozen protocol metadata does not isolate initialization variance.
+    main_contrast: Transient odor; population width128; refitted context-goal error on held-out paths. Context training adds room-dependent supervision to prediction.
+    common_current_input_MSE: 0.043022423
+    common_context_blind_MSE: 0.039770852
+    context_blind_boundary: Oracle reference receives the true local goal field; it is not a fitted sensory agent.
+    transient_context_MSE_by_family: {rnn: 0.039465792, gru: 0.019307998, transformer: 0.040132402}
+    transient_GRU_trained_head_MSE: 0.019291622
+    source: interpretation_v1/groups.json and paired_contrasts.json
+    interpretation: Task-dependent access to an informative history is clearest for the tested GRU. Room decoding, goal output and topology are separate assays; these do not identify memory duration or a biological mechanism.
+    forecast_failure:
+      mode: exploratory_post_hoc_diagnosis_of_observed_failure
+      source: interpretation_v1/learning_audit.json
+      recipe: interpretation_v1/learning_audit.py
+      launch_SSM: aae46351-af0f-43cc-81cc-296a8fbf370d
+      verification_SSM: c4078b0d-bcee-4206-9109-80d0689e79db
+      counts_SSM: 657d0a5b-a1a2-4a07-ba52-073f5e468748
+      exit_code: 0
+      all_runs_exceeding_heldout_repeat: 189
+      all_runs: 219
+      prediction_only_exceeding_heldout_repeat: 89
+      prediction_only_runs: 96
+      fitting_forecasts_below_repeat: 219
+      memory_max_bytes: 2147483648
+      runtime_max_seconds: 600
+      finding: A fitting-to-held-out generalization gap blocks a successful-predictive-learning or predictive-compression interpretation. Inspected time alignment and export order show no confirmed defect. The cause remains unresolved.
+    measurement_limits:
+      - Initial and trained populations both receive fitted linear readouts; decoder access does not establish behavioral use or information absence.
+      - Shared and context trained heads have different targets; compare their refitted common context-goal errors instead.
+      - Postcue averages do not establish final-step retention or a memory lifetime.
+      - Time-mean subtraction is partial and refits scaling; H1 differences are not a temporal decomposition.
+      - Unit shuffles are conditional references; persistence does not establish attractors, grid cells or room memory.
+      - Transfer changes geometry and trajectory distribution together, with no adaptation or initial transfer recording.
+      - Equal plotted width leaves parameter count and complete Transformer memory unmatched.
+      - Identical agent/object observations cannot establish social cognition; this campaign adds no offline replay assay.
+  resource_closeout:
+    timestamp_UTC: '2026-10-18T10:57:08.712385+00:00'
+    instance: i-01107f659e0ffd247
+    instance_state: terminated
+    root_volume: vol-089469654cb5cb871
+    volume_result: InvalidVolume.NotFound
+    source: operations/resource_closeout.json
+    original_stop_epoch: 1792374237
+    replacement_instance_allocated: false
+    invoiced_cost: unverified
+    boundary: This closeout applies to this campaign instance; separately authorized research allocations remain outside its scope.
+
+  documentation_closeout:
+    files: [README.md, docs/decisions/perception_rearing_policy.md, registries/preparation.yaml]
+    checks: Campaign YAML, unchanged original cap/deadline, new block whitespace and local links/anchors pass. AWS numerical claim audit matches every checked value and verifies the paired-seed denominators.
+    numerical_check: interpretation_v1/check_report_numbers.py
+    numerical_check_SSM: a41f8d49-200c-48d9-a136-9e31c184bc55
+    source_protocol_unchanged: true
+    scope: Current campaign section only; other research branches and authorizations remain unchanged.
+
+research_program_execution:
+  status: predictive_only_movement_pilot_complete_archived_GPU_terminated
+  owner: root_agent
+  broader_question: How do experience, environmental structure and prediction horizon shape predictive spatial representations?
+  branch_protocols: configs/protocols/independent_branches_preparation.yaml
+  active_execution_target: predictive-movement
+  scope_change: Owner stops query and memory-access work and authorizes predictive-only movement training. Earlier protocols and results remain historical.
+  independent_preparation: [predictive_movement, prediction_horizon, spatial_transfer]
+  deferred_branches: [active_checking, early_experience, internal_needs, architecture_and_credit_assignment]
+  stopped_branches: [query_tasks, memory_access_diagnostics]
+  independence: Objective-comparison results do not block independent environment, diagnostic-bank or adapter preparation.
+  compute: AWS_only; other branch training is not charged to the objective-comparison replacement allowance.
+  scientific_status: Proposed mechanisms remain untested; protocol preparation is not a learning or biological result.
+predictive_movement_preparation:
+  owner: root_agent_single_writer
+  status: complete_archived_GPU_terminated
+  authorization: Owner requests AWS L4 or A10G and approves USD20 maximum for this new predictive-only pilot.
+  question: How do experienced transition statistics shape sensory predictions and the learned spatial representation when location exposure is matched?
+  mode: exploratory_feasibility
+  controls: Same arena and renderer, paired initial weights and update budgets, equal position-heading exposure, shuffled-sequence training, initial models and repeat-frame prediction.
+  primary_metric: Held-out future RGB mean squared error on common trajectory banks, evaluated under each movement regime.
+  selection: Fixed endpoint and every declared initialization; no selection using final testing results.
+  excludes: Query tasks, context-report supervision, actor or critic learning and memory-access diagnosis.
+  instance: i-04d87c94025f39684
+  region: us-east-1
+  instance_type: g5.xlarge
+  deadline_UTC: '2026-10-18T12:23:53Z'
+  allocation_seconds: 10800
+  spending_cap_USD: 20
+  security_group: sg-0df9e896613d385be
+  SSH: Existing symm-l40s key; dedicated group permits the orchestration machine IPv4 only.
+  archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/predictive_movement_20261018_94f83eb55a0e
+  launcher: scripts/launch_predictive_AWS.py
+  bootstrap: scripts/start_predictive_AWS.sh
+  source_base_revision: c234a65e88037a067cffa4d397e3270032b4eac6
+  source_boundary: New package files remain untracked; the execution source snapshot and per-file hashes define the runnable revision.
+  protocol: configs/protocols/predictive_movement.yaml
+  implementation: src/map_dynamics/predictive_movement.py
+  worker: scripts/run_predictive_AWS.sh
+  service: map-dynamics-predictive-campaign
+  output: /var/lib/map-dynamics-predictive/campaign
+  log: /var/lib/map-dynamics-predictive/campaign.log
+  focused_check:
+    command: PYTHONPATH=/opt/map-dynamics-predictive/src MAP_DYNAMICS_LEGACY_ROOT=/opt/map-dynamics-predictive/legacy_reference .venv/bin/python -m pytest -q tests/test_predictive_movement.py
+    result: '4 passed, 1 warning in 15.69s'
+    exit_code: 0
+    boundary: Preserved TorchScript deprecation warning. Tests cover exposure, leakage, checkpoint continuation and planted geometry controls; these are not scientific findings.
+    initial_setup_attempt: First test command ran before locked dependencies finished and returned No module named pytest. It is not counted as a numerical test result.
+    red_stage: Before implementation, the available focused checks failed on the explicit missing-module assertion.
+  GPU_profile:
+    status: profile_complete
+    archive_suffix: profile/
+    final_testing_opened: false
+    source: profile/summary.json and managed profile journal
+    boundary: One validation-only engineering epoch and an initial baseline, not a scientific pilot result.
+    movement_audit: {n_states: 1296, fraction_different_destinations: 0.16049382716049382, queries: false, future_inputs_on_prediction_branch: false}
+  execution_snapshot: source_execution.tar.gz in the run archive; immutable scientific files and dependency lock also have per-file hashes in campaign/source_manifest.json.
+  recount:
+    recipe: scripts/recount_predictive_movement.py
+    status: complete_no_forecast_score_mismatches
+    output: recount/recount.json in the run archive
+    boundary: Raw forecast and repeat-frame errors are recomputed; geometry remains source-indexed, not independently recounted by this recipe.
+    deployment_failures: A local syntax check caught an unclosed tuple before this recipe ran. An early remote install preceded file transfer completion and failed. The corrected recipe is transferred under a new name before installation.
+    verified_coverage: {evaluation_jobs: 15, trained_networks: 12, shared_initial_networks: 3, missing_jobs: [], unexpected_jobs: [], mismatches: []}
+    raw_process_exit: Not captured before the host began shutdown; complete=true and empty mismatches are verified directly from the durable recount artifact.
+  network_event: Orchestration IPv4 changed; owned SSH rule was replaced with the new single-address rule. Managed training and S3 archival remained active.
+  numerical_contract: Full raw RGB; speed, axis heading and previous primitive action; no query or reward; zero future movement and zero rollout noise on prediction branches.
+  exposure_contract: Every state starts once per epoch; both actual primitive transition maps are permutations. Position-heading counts match exactly across regimes.
+  expected_jobs: {trained: 12, shared_initial: 3, seeds: [31, 32, 33], arms: [A, B, A_shuffled, B_shuffled]}
+  failure_boundary: Keep incomplete arms and timeout outcomes; no automatic extension, retry or replacement allocation.
+  result:
+    completed_UTC: '2026-10-18T09:42:39.939003+00:00'
+    source: campaign/summary.json and recount/recount.json in the run archive
+    raw_predictions: campaign/<arm>__seed<seed>/testing_<regime>/batch_<index>.npz
+    metric_recipe: scripts/recount_predictive_movement.py
+    worker_exit_code: 0
+    archive_exit_code: 0
+    completed_epochs_per_trained_network: 20
+    initialization_replicates: 3
+    trajectories_per_test_regime_per_network: 128
+    repeated_measurement_boundary: Movement draws, trajectories, offsets, pixels and distance pairs are not independent network replicates.
+    forecast_MSE:
+      columns: [seed, A_trained_test_A, B_trained_test_A, A_trained_test_B, B_trained_test_B]
+      values:
+        - [31, 0.004688333233251119, 0.012703799332037153, 0.013932418028637672, 0.004996176678843462]
+        - [32, 0.004781979950711976, 0.013591581204391346, 0.013705529357302427, 0.005346218031216389]
+        - [33, 0.004615668204407679, 0.012904657181222046, 0.013818245374964627, 0.005091374588768477]
+      repeat_frame: {test_A: 0.0478624867907852, test_B: 0.04783471075858614}
+      shared_initial:
+        - {seed: 31, test_A: 0.05024942180183284, test_B: 0.050291614305817946}
+        - {seed: 32, test_A: 0.04981816988516053, test_B: 0.04991252384580828}
+        - {seed: 33, test_A: 0.04996172708959649, test_B: 0.0499614079080918}
+      shuffled_training:
+        - {seed: 31, A_shuffled_test_A: 0.02889635272663015, A_shuffled_test_B: 0.030565248078894096, B_shuffled_test_A: 0.03023937945067599, B_shuffled_test_B: 0.029400227888949214}
+        - {seed: 32, A_shuffled_test_A: 0.02887699054139492, A_shuffled_test_B: 0.030538793512789868, B_shuffled_test_A: 0.030224962323378825, B_shuffled_test_B: 0.029346008456921154}
+        - {seed: 33, A_shuffled_test_A: 0.02891806835783196, A_shuffled_test_B: 0.030323735928232017, B_shuffled_test_A: 0.030256520771870687, B_shuffled_test_B: 0.029335750680638473}
+    observed_pattern: Every paired initialization favors matching the training and test movement regime. Intact temporal training beats both corresponding shuffled controls and the initial/repeat-frame baselines on held-out predictions.
+    geometry:
+      source_selector: recount/recount.json rows/<job>/evaluation/<regime>/geometry_from_source_summary
+      raw_source: campaign/<job>/testing_<regime>/geometry.npz
+      recipe: src/map_dynamics/predictive_movement.py geometry_metrics
+      observation: The declared rank-distance metric relates state geometry to realized future observations after controlling current visual distances in intact-trained models; initial and shuffled controls differ.
+      boundary: Geometry metrics are source-indexed and covered by planted controls, not independently recounted by the forecast recipe. Partial correlation does not isolate a mechanism or prove a reusable cognitive map.
+    inference: Predictive training acquires experience-specific sensory forecasts under matched position-heading exposure, accompanied by changed state geometry.
+    limits: One arena and one constructed movement contrast; descriptive pilot with paired initialization replicates. The comparison does not establish that prediction is uniquely necessary, general navigation competence or a biological mechanism.
+    next_direction: Test prediction horizon first, then transfer to changed arena connectivity. Query or memory-access success is not a prerequisite.
+  closeout:
+    status: GPU_terminated_task_volumes_empty
+    verification: Root describe-instances returns terminated; describe-volumes with the experiment tag returns an empty list. Both commands exit 0.
+    termination: Guest shutdown follows successful archival; forced termination is requested while EC2 still reports shutting-down. Root subsequently verifies terminated.
+    termination_source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-terminate-methods.html
+    security_group: Temporary task-only group deleted after instance termination.
+    scheduler: Independent task-only termination schedule deleted after instance termination.
+    final_invoice: unverified
+    no_additional_allocation: true
+arena_design_review:
+  date: '2026-10-17'
+  status: user_approved_implemented_and_exploratory_pilot_complete
+  owner: implementer
+  request: Show arenas and experiment designs before proceeding with simulator implementation.
+  gallery: docs/arena_gallery.html
+  design_record: docs/decisions/perception_rearing_policy.md
+  render_script: scripts/render_arena_review.py
+  render_output: cpu-angad:~/symm/results/map_dynamics/arena_design_review_20261017
+  render_status: real_existing_arena_rendered_no_training
+  renderer_check:
+    command: ssh cpu-angad 'systemd-run --user --scope -p MemoryMax=2G -p CPUQuota=100% env OPENBLAS_NUM_THREADS=1 timeout 60 ~/symm/results/map_dynamics/gpu_preparation_20261017/source/.venv/bin/python ~/symm/render_arena_review.py --legacy-root ~/symm/results/map_dynamics/spatial_L4_pilot_20261017/source/legacy_reference --output ~/symm/results/map_dynamics/arena_design_review_20261017'
+    exit_code: 0
+    output: '{"status":"render_only_no_training","condition":"s2","image_shape":[480,480,3]}'
+    failed_attempt: Initial renderer imported Pillow, which is absent; exit 1. Reused the already locked pygame-ce image writer; no dependency change.
+  browser_preview:
+    tool: html_preview
+    widths_checked: [728, 360]
+    result: Seven experiment panels and fifteen schematic maps rendered; source-derived floor symmetry passed; no horizontal overflow or console errors.
+    visual_inspection: Current render and all proposed panels inspected, including a separate preview of the final needs and transfer panels.
+  designs: [task_relevance, spatial_development, memory_dynamics, active_checking, early_experience, internal_needs, transfer]
+  boundary: Existing arena image is real; proposed experiment panels are schematics, not executed simulators or results.
+  simulator_expansion_started: true
+  new_training_launched: true
+  additional_paid_compute_authorized: true
+  next_action: Interpret the archived pilot within its learning limitations; no automatic additional launch.
+approved_series_implementation:
+  date: '2026-10-17'
+  status: complete_pilot_endpoints_recomputed_instance_and_disk_removed
+  owner: implementer
+  visual_design_approved: true
+  config: configs/protocols/series_L4_pilot.yaml
+  new_approved_gpu_hours_including_setup: 2
+  old_spatial_pilot_budget_reused: false
+  campaign_authorized: false
+  source_files: [src/map_dynamics/series_tasks.py, src/map_dynamics/active_learning.py, src/map_dynamics/series.py]
+  changed_existing_paths: [src/map_dynamics/diagnostics.py, src/map_dynamics/learning.py, src/map_dynamics/cli.py]
+  source_staging: cpu-angad:~/symm/results/map_dynamics/series_implementation_20261017/source
+  single_writer: root_agent_series_runner
+  launch_script: scripts/start_series_L4.sh
+  run_script: scripts/run_series_L4.sh
+  intended_instance: map-dynamics-series-l4-20261017
+  intended_archive: gs://perseus-swe-rl/scratch/map_dynamics/approved_series_L4_20261017/
+  launch:
+    instance: map-dynamics-series-l4-20261017
+    project: cedar-gearbox-478600-d7
+    zone: us-central1-a
+    creation_timestamp: '2026-10-17T06:32:01.601-07:00'
+    machine_type: g2-standard-4
+    GPU: one_NVIDIA_L4
+    provisioning: SPOT
+    enforced_max_run_seconds: 7200
+    termination_action: DELETE
+    boot_disk_auto_delete: true
+    automatic_restart: false
+    process_timeout_seconds: 4200
+    service: map-dynamics-series.service
+    log: /var/lib/map-dynamics-series/pilot.log
+    frozen_source: gs://perseus-swe-rl/scratch/map_dynamics/approved_series_L4_20261017/source.tar.gz
+    upload_correction: Hub storage upload failed with insufficient scopes; existing Mac cloud identity uploaded the same source successfully. No credential changes.
+    launch_record_local_transport: /private/tmp/map-dynamics-series-launch.json
+    final_state: deleted
+    boot_disk_removed: true
+    confirmed_absent_UTC: '2026-10-17T13:55:18.544108+00:00'
+    conservative_allocation_wall_seconds: 1396.943108
+    allocation_boundary: Wall-time upper bound from creation to confirmed absence, not an invoice or measured GPU utilization.
+    closeout_record: gs://perseus-swe-rl/scratch/map_dynamics/approved_series_L4_20261017/closeout.json
+    future_automatic_runs_authorized: false
+    GPU_smoke:
+      command: uv run --locked --extra science-gpu pytest -q 'tests/test_series.py::test_active_update_and_checkpoint_restore_actual_policy[cuda]'
+      result: {passed: 1, warnings: 1, exit_code: 0}
+      log: gs://perseus-swe-rl/scratch/map_dynamics/approved_series_L4_20261017/gpu-smoke.log
+  analysis_recipe: scripts/summarize_series.py
+  pilot_results:
+    status: complete_exploratory_pilot
+    process_exit: 0
+    archive_exit: 0
+    declared_rows: 30
+    completed_rows: 30
+    training_rows: 28
+    frozen_parent_probe_rows: 2
+    initialization_seeds: [9, 10]
+    replicate_boundary: Conditions share initialization seeds for paired comparisons; frozen-parent probes and transfer children are not extra independent draws.
+    recomputation_exit: 0
+    recomputation_command: python summarize_series.py --pilot pilot --output analysis
+    raw_mirror: cpu-angad:~/symm/results/map_dynamics/approved_series_L4_20261017/pilot
+    endpoint_table: cpu-angad:~/symm/results/map_dynamics/approved_series_L4_20261017/analysis/endpoints.csv
+    analysis_json: cpu-angad:~/symm/results/map_dynamics/approved_series_L4_20261017/analysis/summary.json
+    analysis_archive: gs://perseus-swe-rl/scratch/map_dynamics/approved_series_L4_20261017/analysis.tar.gz
+    saved_state_accuracy_matches_reported: true
+    held_out_trials_per_forced_network: 32
+    held_out_families_per_forced_network: 8
+    shared_rule_accuracy:
+      initial: [0.5, 0.40625]
+      final: [1.0, 1.0]
+    context_specific_relevance_accuracy:
+      initial: [0.5, 0.46875]
+      final: [0.5, 0.5]
+    other_forced_and_frozen_probe_final_accuracy: 0.5
+    greedy_active_goal_completions_per_condition_and_seed: 0
+    evaluated_greedy_episodes_per_condition_and_seed: 8
+    learning_failures:
+      - Context-dependent forced tasks remained at chance; this is not a demonstrated forgetting mechanism.
+      - Final greedy active policies reached no goals; successful checking or need-dependent control is not established.
+      - Rearing comparisons are at a behavioral floor; no early-experience effect can be inferred from equality at chance.
+      - The transfer parent did not learn the context-dependent task; learned-context transfer is not tested by its child.
+    scientific_hypotheses_supported: false
+  implementation_references:
+    - {url: 'https://gymnasium.farama.org/api/env/', use: Reset/step timing and termination versus truncation, accessed: '2026-10-17'}
+    - {url: 'https://github.com/pytorch/examples/blob/main/reinforcement_learning/actor_critic.py', use: Existing actor-critic pattern; recurrent integration and finite-horizon weighting are project implementations, accessed: '2026-10-17'}
+    - {url: 'https://numpy.org/doc/stable/reference/generated/numpy.load.html', use: One NPZ recording at a time with explicit file closure, accessed: '2026-10-17'}
+  checkpoint:
+    decision: Preserve the completed frozen pilot, including unsuccessful learning; no tuning, retries, or additional paid launch occurred.
+    completed_implementation: All seven experiment families execute in the CPU smoke; CUDA continuation passes.
+    live_progress: All declared rows completed and endpoint recomputation exited zero; the VM and boot disk are removed.
+    failed_attempts_preserved: Initial missing-feature checks; exact-cue test configuration error; actor-gradient red; hub scope failures.
+    artifact_paths: [gs://perseus-swe-rl/scratch/map_dynamics/approved_series_L4_20261017/, cpu-angad:~/symm/results/map_dynamics/series_implementation_20261017/]
+    remaining: []
+    next_scientific_work: Establish context-task and active-task learning controls under a separately specified training protocol before interpreting rearing, checking, or transfer.
+  implementation_checks:
+    initial_red: {failed: 8, exit_code: 1, log: cpu-angad:~/symm/results/map_dynamics/series_implementation_20261017/series_before.log}
+    first_green_attempt: One failed assertion expected a perfect cue but omitted cue_reliability=1; seven other checks passed. The intended exact-cue test now specifies its reliability explicitly.
+    review_trigger: An independent source review found episode-length weighting in the active actor loss and missing series source hashes in forced checkpoints.
+    corrections: Sum discounted actor terms per episode; detach the value baseline; average over episodes; record series task/world/runner hashes in checkpoints.
+    actor_gradient_red: {failed: 1, exit_code: 1, log: cpu-angad:~/symm/results/map_dynamics/series_implementation_20261017/actor_before.log}
+    final_check_log: cpu-angad:~/symm/results/map_dynamics/series_implementation_20261017/series_final_checks.log
+    final_result: {passed: 12, skipped: 1, warnings: 1, exit_code: 0}
+    skipped: CUDA continuation is deferred to the single GPU smoke check.
+    warning: inherited_legacy_TorchScript_deprecation
+    command: python -m pytest -q tests/test_series.py tests/test_x1.py::test_query_and_rule_change_target_without_changing_experience tests/test_x1.py::test_checkpoint_continuation_restores_optimizer_data_and_torch_rng tests/test_x1.py::test_spatial_cue_field_is_symmetric_and_observer_uses_site_reliability
+  lifecycle_control: Hub service identity lacks Compute API scopes; use the existing Mac gcloud identity without credential changes. All computation remains remote.
+  boundaries:
+    - Spatial arms sample field peaks; they test cue and decision locations rather than cue reliability.
+    - Active movement uses a separately versioned signal/action interface and fresh on-policy episodes.
+    - Energy is fixed within an episode; it changes terminal goal utility.
+    - Memory probes inherit their parent network; they are not additional independent networks.
+    - Transfer copies parent weights and resets optimizer state; pre-adaptation and post-adaptation results stay separate.
+    - All original hypotheses remain untested by implementation checks.
+objective_comparison_preparation:
+  date: '2026-10-18'
+  status: AWS_pilot_training_complete_partial_evaluation_recomputed
+  owner: root_agent
+  authorization: User approves on-demand A10G with a USD10 ceiling. One allocation retains the remaining6915-second cap including setup through shutdown; no automatic replacement.
+  protocol: configs/protocols/X1_objective_comparison.yaml
+  parent: configs/protocols/X1.yaml
+  original_spec: docs/RESEARCH_SPEC.md
+  experiment_id: X1-objective-comparison
+  scientific_status: exploratory_context_learning_failure_mechanism_unresolved
+  launchable: false
+  executable_runner: scripts/run_objective_comparison.py
+  planned_networks: {main: 15, capacity_control: 3, total: 18}
+  primary_question: Does context-dependent task learning alter retention while preserving reusable spatial coding under matched sensory experience?
+  primary_contrast: joint_context_minus_joint_shared, with predictive-only and paired task-only contrasts.
+  proposed_GPU_seconds: 7200
+  GPU_budget_authorized: true
+  proposed_budget_includes: [setup, profiling, training, evaluation, archival, shutdown]
+  design_amendments:
+    - Reuse the identical predictive-only baseline across rule scores instead of training redundant copies.
+    - Add a pure context-supervision capacity control with no critic, entropy, or predictive objective.
+    - Fix a balanced training delay distribution and explicitly retain the fixed-horizon cue-position confound.
+    - Evaluate new route and internal-noise samples; seal final testing until the fixed endpoint or resource stop.
+    - Measure spatial transfer against within-context, untrained, current-input, and mean-coordinate baselines.
+  existing_components: [src/map_dynamics/learning.py, src/map_dynamics/series_tasks.py, src/map_dynamics/diagnostics.py]
+  remaining_work: Recover the missing endpoint evaluations and initial baselines before interpreting spatial development. Diagnose delayed context learning separately from prediction, architecture and experience. No additional training or allocation is launched automatically.
+  result_analysis:
+    owner: root_agent_single_writer
+    status: recomputed_available_artifacts_worker_terminated
+    instance: i-061d4262e6aa02bb0
+    instance_type: c6i.large
+    authorization: Analyze existing results within the owner's USD10 ceiling; no retraining or additional GPU allocation.
+    maximum_allocation_seconds: 1200
+    allocation_deadline_UTC: 2026-10-17T23:28:25Z
+    independent_termination_UTC: 2026-10-17T23:26:55Z
+    host_memory_GiB: 2
+    CPU_quota: 2
+    managed_service: map-dynamics-analysis.service
+    script: scripts/summarize_objective_comparison.py
+    archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_ondemand_20261018_corrected/analysis_20261018/
+    command: /var/lib/map-dynamics-analysis/venv/bin/python /var/lib/map-dynamics-analysis/recipe.py --archive-root s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_ondemand_20261018_corrected/campaign --output /var/lib/map-dynamics-analysis/result
+    exit_code: 0
+    verification: Positive/negative metric calibration and duplicate rejection passed; raw classification, coordinate MSE, and saved sensory-error means agree with archived scores within relative1e-6 or absolute1e-8 tolerance.
+    score_mismatches: 0
+    independent_review: Targets, testing splits, age averaging and network replication checked against the probe implementation. All available evaluations use checkpoint_update1200; all planned networks have endpoint checkpoints and nonempty training logs.
+    recipe_scope: This observed inventory is verified. Reuse on other interrupted campaigns needs explicit endpoint eligibility, missing-log/bank handling and complete per-seed baseline checks; this receipt does not validate such reuse.
+    source_sha256: 60ca562eefb95be5ac9626714ddaa6559048d66d89adb313c6986ff2aaf9096a
+    artifacts: [analysis.json, input_manifest.json, recipe.py, worker.log, analysis.exit]
+    coverage:
+      planned_networks: 18
+      training_endpoints: 18
+      updates_per_network: 1200
+      evaluated_networks: 16
+      missing_evaluations: [task_context__seed23, context_supervised__seed23]
+      initial_baselines_available: 0
+      trials_per_age_per_network: 128
+      families_per_age_per_network: 32
+      replication: Network initialization is the independent unit; families and ages are repeated within each network.
+    results:
+      shared_rule_actor: {joint_n: 3, task_only_n: 3, accuracy_each_seed_each_age: 1.0}
+      context_dependent_actor: {joint_n: 3, task_only_n: 2, accuracy_each_available_seed_each_age: 0.5}
+      direct_context_supervision:
+        evaluated_n: 2
+        response_cue_ages: [4, 8, 16, 32, 64]
+        seed21: [1.0, 0.859375, 0.484375, 0.5, 0.5]
+        seed22: [0.6875, 0.625, 0.484375, 0.5, 0.5]
+        criterion: At least0.9 at every trained cue age; neither available seed passes.
+      pooled_context_accuracy:
+        predictive: {n: 3, mean: 0.5010416666666667}
+        joint_shared: {n: 3, mean: 0.5135416666666667}
+        joint_context: {n: 3, mean: 0.49895833333333334}
+        task_shared: {n: 3, mean: 0.515625}
+        task_context: {n: 2, mean: 0.5015625}
+        context_supervised: {n: 2, mean: 0.6375}
+      spatial: Raw coordinate errors are verified but vary widely across task-trained networks. Missing untrained baselines block learned-map development claims; near-equal within/cross errors alone do not establish useful spatial coding.
+      sensory_prediction: Every available predictive-only age/seed score beats repeat-current-frame prediction; this comparator does not replace an untrained baseline.
+    interpretation: The frozen training recipe solves the shared rule but fails context-dependent behavior. The direct-supervision criterion also fails, so missing context coding does not identify a predictive-objective mechanism. Chance decoding is not absence of all information.
+    next: Recover missing evaluations and initial baselines from preserved checkpoints before interpreting spatial development; then isolate the failure of delayed context learning with a working capacity control.
+    cleanup: Both the A10G instance and CPU analysis instance are terminated; task-tagged volume lookup returns an empty list. Actual billing is unverified.
+    boundary: Existing job.exit and archive.exit report zero, but the campaign summary remains running and evaluation artifacts are missing. Do not interpret those markers as complete scientific execution.
+  checkpoint_followup:
+    date: '2026-10-18'
+    status: completed_archived_worker_terminated
+    owner: root_agent_single_writer
+    scope: Recover missing endpoint evaluations and shared initial baselines; compare matched pre/post-query states and identical-state outputs; audit spatial-decoder sensitivity.
+    scientific_mode: exploratory_frozen_checkpoint_reanalysis_no_retraining
+    authorization: User requests all three analyses and ten Luna literature agents, then approves USD5 maximum for one CPU worker with a ninety-minute allocation limit, automatic termination and incremental S3 archival.
+    code_owner: checkpoint_followup_subagent
+    execution_owner: aws_followup_execution_subagent
+    instance: i-04917acee711253d6
+    allocation_deadline_UTC: '2026-10-18T09:22:12Z'
+    independent_termination_UTC: '2026-10-18T09:20:42Z'
+    service: map-dynamics-checkpoint-followup
+    log: /var/lib/map-dynamics-followup/worker.log
+    deployment: {launcher: scripts/launch_checkpoint_followup_AWS.py, worker: scripts/run_checkpoint_followup_AWS.sh, launch_exit_code: 0}
+    failed_attempt:
+      instance: i-00ab237ec40048b0a
+      state: terminated
+      task_volumes: []
+      archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_ondemand_20261018_corrected/checkpoint_followup_20261018/
+      worker_exit_code: 1
+      phase: locked_dependency_setup_before_tests
+      error: 'hatchling.build.build_editable: OSError: License file does not exist: LICENSE'
+      cause: The immutable campaign source archive omits the package license file required for an editable build.
+      scientific_work: Tests, recovery, diagnostics and summary did not run.
+      cleanup_verification: Root describe-instances confirms terminated and describe-volumes returns an empty task-tagged list.
+    corrective_attempt:
+      instance: i-0400f02a4e7728463
+      launch_exit_code: 0
+      scope: One manual corrective replacement within the current USD5 cap and original absolute deadline; at most one concurrent worker and no retry loop.
+      archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_ondemand_20261018_corrected/checkpoint_followup_20261018_corrected/
+      correction: Install locked dependencies with uv sync --locked --extra science --no-install-project; import unchanged archived source through PYTHONPATH; run commands without implicit resync.
+      source: https://docs.astral.sh/uv/concepts/projects/sync/
+      reporting: Include the standalone summary before shutdown and record final archival status separately.
+      deadline_UTC: '2026-10-18T09:22:12Z'
+      scientific_settings: Unchanged checkpoints, source modules, dependency lock, fitting/testing families, models, targets, thresholds and estimators.
+      result: Focused tests pass, then the unchanged training-resume loader rejects CUDA-to-CPU checkpoint loading before any recovered evaluation.
+      verification:
+        command: PYTHONPATH=/var/lib/map-dynamics-followup/archived/src uv run --project /var/lib/map-dynamics-followup/archived --no-sync pytest -q /var/lib/map-dynamics-followup/followup/tests/test_checkpoint_followup.py
+        output_summary: '2 passed in 4.97s'
+        tests_exit_code: 0
+        recover_exit_code: 1
+        worker_exit_code: 1
+        archive_exit_code: 0
+      error: 'ValueError: Checkpoint contract differs from this learner'
+      source_observation: The training-resume contract includes device and full torch build version. The archived campaign uses CUDA; this worker uses CPU.
+      cleanup: Execution owner confirms terminated and no task-tagged volumes remain; closeout.json preserves the failure.
+    inference_correction:
+      status: all_analysis_stages_passed_archived_terminated
+      instance: i-04917acee711253d6
+      launch_exit_code: 0
+      scope: Separate inference-only import with exact semantic/schema/protocol/weight checks and explicit device/build portability metadata; original training-resume loader remains unchanged.
+      source: https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html#saving-loading-model-across-devices
+      compatibility: Compare CPU replay with preserved GPU activity and logits using the same saved inputs/reset/noise at fixed tolerances; failure blocks recurrent recovery.
+      ordering: Diagnose existing recordings first, then assess replay compatibility, then recover missing endpoints and initial baselines, then diagnose recovered recordings and summarize partial or complete coverage.
+      limits: Final bounded replacement remains inside the current USD5 cap and original absolute deadline; no further automatic attempt or tolerance change.
+      archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_ondemand_20261018_corrected/checkpoint_followup_20261018_inference/
+      preserved_training_loader: src/map_dynamics/learning.py remains byte-identical to the archived source; no training continuation check is removed.
+      portability_contract: Only CPU destination and equal base torch version with an explicitly recorded device/build difference are permitted. All semantic fields, legacy runtime, protocol, tensor names and tensor shapes must match.
+      inference_state: Model weights only, frozen evaluation mode; optimizer and RNG continuation are not restored or claimed.
+      numerical_verification:
+        focused_command: PYTHONPATH=/var/lib/map-dynamics-followup/archived/src uv run --project /var/lib/map-dynamics-followup/archived --no-sync pytest -q /var/lib/map-dynamics-followup/followup/tests/test_checkpoint_followup.py
+        output_summary: '3 passed in 5.32s'
+        exit_code: 0
+        source: checkpoint_followup_20261018_inference/tests.log
+        boundary: These focused checks validate analysis behavior; they do not establish scientific results or completion of all jobs.
+      first_durable_receipt: result/diagnostics/predictive__seed21/receipt.json
+      observed_execution_differences: [device_cuda_to_cpu, torch_2_14_1_cu130_to_2_14_1_cpu]
+      reference_replay:
+        status: passed
+        reference: predictive__seed21
+        receipt: result/compatibility.json
+        cue_ages: [4, 8, 16, 32, 64]
+        trials_per_age: 384
+        relative_tolerance: 0.00001
+        absolute_tolerance: 0.00001
+        result: Every reference bank passes activity/logit allclose and exact decision agreement.
+        boundary: This reference check does not establish recurrent parity for every checkpoint.
+    recipe: scripts/analyze_checkpoint_followup.py
+    summary_recipe: scripts/summarize_checkpoint_followup.py
+    tests: tests/test_checkpoint_followup.py
+    frozen_source: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_ondemand_20261018_corrected/campaign/source.tar.gz
+    frozen_config: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_ondemand_20261018_corrected/campaign/config.json
+    output_archive_proposed: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_ondemand_20261018_corrected/checkpoint_followup_20261018/
+    recovery:
+      missing_endpoints: [task_context__seed23, context_supervised__seed23]
+      initial_baselines: [initial_baseline_seed21, initial_baseline_seed22, initial_baseline_seed23]
+      initial_deduplication: Verify model tensor equality across every arm before reusing one initial model per seed.
+      preservation: Write recovered evaluations outside immutable campaign directories; retain all original scores.
+    matched_states:
+      features: Same-episode activity immediately before and after final query.
+      comparisons: [age_specific_linear_context, age_specific_knn_context, cross_time_linear_context, trained_actor, refitted_linear_output, query_stratified_context_and_XOR]
+      fitting: Fitting families only; retain family splits and archived internal-noise samples.
+      boundary: Pre-query actor output is counterfactual. Refitted heads are age-specific and do not establish one common-head rescue across ages. Query-stratified diagnostics use analyst query labels and cannot count as pre-query policy behavior. Predictive-only actor is untrained.
+    spatial:
+      original: Preserve registered context-centered StandardScaler and Ridge alpha1 scores.
+      sensitivity: Standardized and unscaled features; SVD Ridge with declared penalties; select by within-context validation error only.
+      diagnostics: Fitting variances and singular values, coordinate support, state norms, per-trial errors and out-of-arena predictions.
+      boundary: No testing-fitted centering, alignment, clipping, parameter selection or replacement of the original assay.
+    proposed_resources: {spend_ceiling_USD: 5, aggregate_allocation_window_seconds: 5400, maximum_concurrent_instances: 1, instance_type: c6i.xlarge, host_GiB: 8, MemoryMax_GiB: 4, CPUQuota_percent: 200, new_training_updates: 0}
+    verification:
+      source_parse_exit_code: 0
+      source_parse_output: Analysis recipes and focused test report syntax OK
+      numerical_tests: focused_checks_pass_exit0
+      recovered_results: complete
+      complete_campaign_followup: true
+      stage_exit_codes: {tests: 0, diagnose_saved: 0, compatibility: 0, recover: 0, diagnose_new: 0, summarize: 0}
+      worker_exit_code: 0
+      archive_exit_code: 0
+      summary_command: /var/lib/map-dynamics-followup/archived/.venv/bin/python /var/lib/map-dynamics-followup/followup/scripts/summarize_checkpoint_followup.py --campaign /var/lib/map-dynamics-followup/campaign --result /var/lib/map-dynamics-followup/result --output /var/lib/map-dynamics-followup/result/followup-summary.json
+      summary_output: All expected recovery and diagnostic receipts present; missing_artifacts and mismatches are empty.
+    results:
+      archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_ondemand_20261018_corrected/checkpoint_followup_20261018_inference/
+      source: result/followup-summary.json
+      recipe: scripts/summarize_checkpoint_followup.py
+      metric_verification: Recount targets/predictions and per-row coordinate errors; retain original assay scores and validation selection. No stored/recomputed score mismatches.
+      coverage:
+        trained_endpoint_evaluations: 18
+        shared_initial_evaluations: 3
+        diagnostic_evaluation_jobs: 21
+        recovered_evaluations: [task_context__seed23, context_supervised__seed23, initial_baseline_seed21, initial_baseline_seed22, initial_baseline_seed23]
+        seeds_per_arm: 3
+        testing_trials_per_age_per_network: 128
+        spatial_prediction_rows_per_direction_per_network: 640
+        missing_artifacts: []
+        mismatches: []
+        boundary: The declared_networks field counts evaluation jobs including initial baselines. Shared initials, ages and trials are not additional independent network replicates.
+      behavior:
+        arms: [task_context, joint_context]
+        response_cue_ages: [4, 8, 16, 32, 64]
+        seeds: [21, 22, 23]
+        post_query_trained_actor_accuracy: 0.5
+        post_query_age_specific_refitted_output_accuracy: 0.5
+        selector: networks/<arm>__seed<seed>/matched_states/<age>/post/{trained_actor,refitted_output}/accuracy
+        finding: The tested task training recipe fails; age-specific output replacement does not rescue the context-dependent task arms.
+      short_delay_readout_examples:
+        boundary: These examples show decoder dependence; they are not selected network rescue rates or evidence of query-induced erasure.
+        seed21_age4:
+          arm: context_supervised
+          pre_query_linear_context_accuracy: 0.9375
+          post_query_linear_context_accuracy: 0.7890625
+          post_query_knn_context_accuracy: 1.0
+          post_query_trained_context_actor_accuracy: 1.0
+        seed22_age4:
+          arm: context_supervised
+          post_query_trained_context_actor_accuracy: 0.6875
+          post_query_refitted_context_output_accuracy: 0.859375
+        long_delay_boundary: Tested direct-context readouts remain at or near chance at the longest ages. Chance does not prove absence of all information.
+      spatial:
+        original_selector: networks/<job>/spatial/original/<within_or_cross>/MSE
+        selected_selector: networks/<job>/spatial/selected/metrics/testing_<within_or_cross>/MSE
+        paired_predictive:
+          - {seed: 21, original_within_MSE: 8.440172705036556, original_cross_MSE: 8.439316740103608, initial_original_within_MSE: 385.91470966320423, initial_original_cross_MSE: 427.5320595553939, selected_within_MSE: 7.951666159384761, selected_cross_MSE: 7.951702212353173, initial_selected_within_MSE: 22.31419881552587, initial_selected_cross_MSE: 23.115610996379914}
+          - {seed: 22, original_within_MSE: 14.899991065476124, original_cross_MSE: 14.900423215571132, initial_original_within_MSE: 71.47824129101772, initial_original_cross_MSE: 38.995923768964246, selected_within_MSE: 9.980253081151773, selected_cross_MSE: 9.980270739408967, initial_selected_within_MSE: 21.472646806607035, initial_selected_cross_MSE: 21.473382835831874}
+          - {seed: 23, original_within_MSE: 11.349798057051107, original_cross_MSE: 11.349859959283254, initial_original_within_MSE: 59.66467293332295, initial_original_cross_MSE: 61.89106043372487, selected_within_MSE: 9.17444508889659, selected_cross_MSE: 9.174444476413058, initial_selected_within_MSE: 20.476164708700512, initial_selected_cross_MSE: 20.476682615062373}
+        current_input: {original_within_MSE: 28.921700792935663, original_cross_MSE: 28.921700792935663, selected_within_MSE: 21.132210284699063, selected_cross_MSE: 21.132210284699063}
+        estimator_sensitivity_example:
+          network: joint_context__seed21
+          original_within_MSE: 52277.04424515056
+          original_cross_MSE: 52277.72936830242
+          selected_within_MSE: 16.76842774796446
+          selected_cross_MSE: 16.76843290814005
+          selected_standardized: false
+          selected_alpha: 100.0
+          original_minus_matched_SVD_within_MSE: 0.000000001877197064459324
+          interpretation: Scaling and regularization change the extreme errors; the matched SVD solver reproduces them. The failure is not restricted to cross-context transfer.
+        finding: Predictive spatial errors improve over paired initial and current-input baselines in every seed under both estimators.
+        boundary: Conditional analyst context centering remains. This is exploratory spatial decodability, not unconditional map sharing, navigation competence, a remapping mechanism or a population-level effect estimate.
+      causal_boundary: The query transition also changes time, movement, sensory input and noise. No isolated query intervention, gradient intervention or training rescue is performed.
+      sensory_boundary: Sensory metrics remain indexed to stored evaluation summaries; this follow-up does not independently recount their raw arrays.
+    closeout:
+      source: checkpoint_followup_20261018_inference/closeout.json
+      instance_state: terminated
+      task_volumes: []
+      observed_UTC: '2026-10-18T08:38:30.763411+00:00'
+      verification: Root describe-instances confirms all follow-up allocations terminated; root describe-volumes returns an empty project-tagged list. Both commands exit 0.
+      billing: Final invoice not yet verified; retain the USD5 authorization and original absolute deadline as recorded limits.
+    literature:
+      requested_agents: 10
+      returned_agents: 10
+      model: gpt-6-luna
+      provider: codex
+      integration: docs/SOURCES.md#checkpoint-follow-up-literature-18-october-2026
+      task_client_request_prefix: mapd-followup-20261018-literature-
+      task_suffixes: [memory_gradients, memory_training, decoding_use, query_interference, spatial_decoders, remapping_geometry, predictive_maps, objective_interference, active_checking_needs, experience_transfer]
+      independent_verifier: literature_verification_subagent
+      corrections: Rose2016Science attribution replaces the returned Wolff/CurrentBiology attribution; Wolff2017 replaces the returned Wimber attribution for dynamic hidden states.
+      boundary: Independent searches do not establish a mechanism in this project. Primary-access limitations remain explicit in the source ledger.
+    next: No compute remains active for this follow-up. Before further training, specify a matched experiment that separates short-delay learning, delayed retention and credit assignment; retain the other scientific branches.
+  AWS_deployment:
+    owner: root_agent_single_writer
+    region: us-east-1
+    status: terminated_training_complete_evaluation_incomplete
+    L4_attempted_zones: [us-east-1b, us-east-1d]
+    L4_provisioning_result: InsufficientInstanceCapacity in each attempted zone; CLI exit254 with automatic API retries disabled.
+    source_archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_AWS_20261018/source.tar.gz
+    budget_role: arn:aws:iam::434457397267:role/map-dynamics-budget-20261018
+    budget_role_scope: Terminate only EC2 instances tagged Project=map-dynamics-objective-20261018 in this account and region.
+    AWS_schedule_status: ENABLED; schedule configuration is archived in budget-armed.json. The worker requires that record before its CUDA check.
+    instance_id: i-0b0f1738be54a2e44
+    launch_UTC: 2026-10-17T21:54:53Z
+    allocation_deadline_UTC: 2026-10-17T23:41:12Z
+    termination_schedule: map-dynamics-stop-855e4b5635d046a9
+    termination_schedule_UTC: 2026-10-17T23:39:42Z
+    on_demand_archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_ondemand_20261018_corrected/
+    CUDA_validation: passed
+    corrected_CUDA_check:
+      command: .venv/bin/python scripts/check_objective_cuda.py
+      exit_code: 0
+      output: CUDA_smoke_pass, GPU NVIDIA A10G
+      arms: [predictive, joint_context, task_context, context_supervised]
+      coverage: Matched observations, signals, initial states and noise; objective updates; exact checkpoint continuation metrics and weights.
+      warning: PyTorch reports torch.jit.script_method deprecation in the preserved legacy source.
+      evidence: gpu-smoke.log and gpu-smoke.exit in the corrected on-demand archive.
+    first_on_demand_attempt:
+      instance: i-09c798fc3a086574a
+      archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_ondemand_20261018/
+      GPU: NVIDIA_A10G_detected
+      setup: succeeded
+      cleanup: Instance terminated; force termination requested after prolonged shutting-down state.
+      check_exit: 1
+      job_exit: 1
+      archive_exit: 0
+      failure: Check reused cuda-smoke.pt across arms; the second arm save correctly raised FileExistsError.
+      partial_check: Predictive arm update and exact continuation passed; no complete CUDA pass or scientific training.
+      repair: scripts/check_objective_cuda.py uses an arm-specific checkpoint filename; overwrite protection and all assertions remain unchanged.
+      budget: Corrective attempt ends before the original deadline. Gap time reduces its allowance. The first instance was shutting-down at launch, then confirmed terminated; AWS documents no instance usage billing in shutting-down.
+      billing_source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+    scientific_training: all_planned_networks_reached_fixed_endpoint
+    campaign_started_UTC: 2026-10-17T21:58:31.670070Z
+    campaign_summary_observation: {status: running, device: cuda, networks: 18, archived_updates_each: 1200, evaluations: 16, final_testing_opened: true, scientific_hypotheses_supported: false}
+    closeout_boundary: job.exit0 and archive.exit0 conflict with incomplete evaluation coverage and stale running summary. Early-stop cause is not established; completion markers do not establish scientific completion.
+    managed_service: map-dynamics-objective.service
+    managed_invocation: e700ec4d9acf4610b7059454d3166fb8
+    guest_shutdown_timer: map-dynamics-budget.timer
+    additional_GPU_allocation_wall_seconds: closed_actual_allocation_and_bill_not_reconciled
+    instance_type: g5.xlarge
+    A10G_initial_instance_type: g5.xlarge
+    A10G_initial_capacity_failures: [us-east-1d, us-east-1a, us-east-1b]
+    previous_instance_type: g6.xlarge
+    A10G_authorization: User says try a10g. Device substitution only; scientific settings and remaining time/memory caps remain unchanged.
+    A10G_archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_20261018/
+    A10G_attempts:
+      - {instance_type: g5.xlarge, zone: us-east-1d, archive_suffix: objective_comparison_A10G_20261018}
+      - {instance_type: g5.xlarge, zone: us-east-1a, archive_suffix: objective_comparison_A10G_20261018_use1a}
+      - {instance_type: g5.xlarge, zone: us-east-1b, archive_suffix: objective_comparison_A10G_20261018_use1b}
+      - {instance_type: g5.2xlarge, zone: us-east-1a, archive_suffix: objective_comparison_A10G_20261018_g52x_use1a}
+    A10G_attempt_result: Every request returned InsufficientInstanceCapacity, AWS CLI exit254 and launcher exit1; no instance was allocated.
+    A10G_artifact_root: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/
+    on_demand:
+      authorized: true
+      total_spend_ceiling_USD: 10
+      instance_type: g5.xlarge
+      USD_per_hour: '1.0060000000'
+      maximum_compute_USD_rounded_up: '1.94'
+      calculation: ceil_to_cent(1.006 * 6915 / 3600)
+      excludes: [EBS, S3, taxes]
+      price_snapshot: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_A10G_20261018_g52x_use1a/deployment/ondemand-price.json
+    boot_disk_GiB: 75
+    rejected_provisioning_request:
+      error: InvalidBlockDeviceMapping
+      reason: Requested50GiB root volume was smaller than the selected AMI snapshot minimum75GiB.
+      instance_created: false
+      correction: Use the image minimum75GiB; retain the existing absolute deadline and scientific resource caps.
+    provisioning: one_on_demand_instance_terminate_on_shutdown
+    original_AWS_maximum_wall_seconds: 6915
+    maximum_wall_seconds: 6383
+    derivation: floor(7200 minus the preserved284.347467-second upper bound for the GCP attempt).
+    archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_AWS_20261018/
+    source: Local package source; no new jobs or source staging on GCP.
+    scripts: [scripts/launch_objective_AWS.py, scripts/start_objective_AWS.sh, scripts/run_objective_AWS.sh, scripts/check_objective_cuda.py]
+    launcher_boundary: One instance and no provisioning loop; occupied archive prefixes and budget expansion are rejected. Failure to arm the independent termination target terminates the newly allocated task instance.
+    prepared_source_archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/objective_comparison_AWS_20261018/prepared_source.tar.gz
+    host_cap_GiB: 8
+    CUDA_allocator_cap_GiB: 4
+    CPU_threads: 2
+    independent_controls: AWS Scheduler termination target restricted by project tag; guest shutdown timer; managed service deadline; absolute learner deadline.
+    spot_replacement: false
+    science_settings: Unchanged arms, seeds, model, observations, losses, optimizer, training endpoint, family splits and measurements.
+    transport_check:
+      command: PYTHONPATH=map_dynamics/src python3 -m unittest discover -s map_dynamics/tests -p test_s3_archive.py -v
+      red: {exit_code: 1, reason: Missing S3 transport module before implementation}
+      result: {tests: 3, exit_code: 0}
+      coverage: S3 command argument handling, self-log exclusion, non-AWS destination rejection, upload failure propagation and launch-budget expansion rejection before cloud calls.
+      boundary: Fake CLI transport and local argument checks; real cloud arming, CUDA and scientific training remain unvalidated.
+    shell_verification:
+      command: bash -n map_dynamics/scripts/start_objective_AWS.sh map_dynamics/scripts/run_objective_AWS.sh
+      exit_code: 0
+    task_resource_verification:
+      command: AWS describe-instances for the A10G and analysis instance; describe-volumes filtered to Project=map-dynamics-objective-20261018 in us-east-1.
+      instances: [{Id: i-0b0f1738be54a2e44, State: terminated, Type: g5.xlarge}, {Id: i-061d4262e6aa02bb0, State: terminated, Type: c6i.large}]
+      volumes: []
+      volume_check: Task-tagged volume list is empty after cleanup.
+      exit_code: 0
+      boundary: Task-tagged resources only; unrelated account infrastructure was not audited.
+  deployment:
+    owner: root_agent_single_writer
+    instance: map-dynamics-objective-l4-20261018
+    creation_timestamp: '2026-10-17T12:53:17.190-07:00'
+    confirmed_state: deleted_after_spot_preemption
+    preemption_event_UTC: '2026-10-17T19:54:47.418068Z'
+    preemption_evidence: compute.instances.preempted in cloud_events.json
+    closeout: gs://perseus-swe-rl/scratch/map_dynamics/objective_comparison_L4_20261018/closeout.json
+    confirmed_absent_UTC: '2026-10-17T19:58:01.537467+00:00'
+    boot_disk_removed: true
+    allocation_wall_upper_bound_seconds: 284.347467
+    remaining_aggregate_budget_seconds: 6915.652533
+    allocation_boundary: Conservative creation-to-confirmed-absence wall bound, not billed GPU usage.
+    CUDA_validation_status: not_reached
+    training_results_saved: false
+    job_exit_code: not_recorded_VM_preempted_during_dependency_installation
+    automatic_deletion_UTC: '2026-10-17T21:53:12Z'
+    allocation_record: gs://perseus-swe-rl/scratch/map_dynamics/objective_comparison_L4_20261018/launch.json
+    frozen_source: gs://perseus-swe-rl/scratch/map_dynamics/objective_comparison_L4_20261018/source.tar.gz
+    source_copy: cpu-angad:~/symm/results/map_dynamics/objective_comparison_L4_20261018/source/
+    project: cedar-gearbox-478600-d7
+    zone: us-central1-a
+    machine_type: g2-standard-4
+    GPU: one_NVIDIA_L4
+    provisioning: SPOT
+    maximum_allocation_seconds: 7200
+    independent_termination: fixed_absolute_timestamp_DELETE_with_boot_disk_auto_delete
+    automatic_restart: false
+    replacement_authorized: false
+    scripts: [scripts/start_objective_L4.sh, scripts/run_objective_L4.sh]
+    service: map-dynamics-objective.service
+    output: /var/lib/map-dynamics-objective/campaign
+    archive: gs://perseus-swe-rl/scratch/map_dynamics/objective_comparison_L4_20261018/
+    memory_caps: {host_GiB: 8, CUDA_allocator_GiB: 4, CPU_threads: 2}
+    CUDA_check: Full-dimension matched inputs and objective updates plus exact checkpoint continuation on predictive, joint-context, task-context and pure context supervision.
+  implementation_verification:
+    command: python -m pytest -q tests/test_objective_comparison.py tests/test_x1.py::test_checkpoint_continuation_restores_optimizer_data_and_torch_rng tests/test_x1.py::test_loss_gradients_reach_only_declared_parameters
+    expected_red: {failed: 5, exit_code: 1, log: cpu-angad:~/symm/results/map_dynamics/objective_comparison_preparation/objective_red.log}
+    focused: {passed: 11, warnings: 1, exit_code: 0, log: cpu-angad:~/symm/results/map_dynamics/objective_comparison_preparation/objective_checked.log}
+    warning: Inherited legacy TorchScript deprecation.
+  CPU_profile:
+    status: complete
+    service: map-dynamics-objective-profile-20261018.service
+    session: objective-profile-20261018
+    output: cpu-angad:~/symm/results/map_dynamics/objective_comparison_preparation/profile
+    cap: {wall_seconds: 120, MemoryMax_GiB: 2, CPUQuota_percent: 200, threads: 1}
+    dimensions: {hidden_size: 500, frames: 65, batch_families: 8, diagnostic_families: 96, epochs_per_update: 2}
+    boundary: One update for each of predictive-only, joint-context, task-context and pure context-supervision; one validation age; testing stays closed. No scientific learning claim.
+    exit_code: 0
+    service_exit_code: 0
+    script_wall_seconds: 32.29465148411691
+    completed_objective_paths: 4
+    updates_per_path: 1
+    final_testing_opened: false
+    summary: cpu-angad:~/symm/results/map_dynamics/objective_comparison_preparation/profile/summary.json
+    journal: cpu-angad:~/symm/results/map_dynamics/objective_comparison_preparation/profile_journal.log
+    maximum_memory_usage: not_recorded_by_this_transient_service
+    compact_archive:
+      object: gs://perseus-swe-rl/scratch/map_dynamics/objective_comparison_preparation/engineering_closeout.tar.gz
+      bytes: 24415608
+      generation: 1792266312762243
+      upload_exit_code: 0
+      cloud_readback_gzip_exit_code: 0
+      includes: Source snapshot, checkpoints, input banks, prediction rows, summaries and logs.
+      boundary: Full population/noise arrays remain on the permanent fleet host; they are excluded from this compact archive and reproducible from its inputs, seeds, source and checkpoints.
+  preparation_verification:
+    command: Fleet Python yaml.safe_load plus assertions for arm counts, budget sum, optimizer steps, cue-age indexing, and nonlaunchable status.
+    exit_code: 0
+    result: {yaml_consistent: true, main_networks: 15, control_networks: 3, total_networks: 18, proposed_total_GPU_seconds: 7200, optimizer_steps_per_network: 2400, cue_age_indexing_matches: true, launchable: false, compute_authorized: false}
+    boundary: Source-file consistency only; no runtime, scientific measurement, resource enforcement, or learning result is verified.
+    source_copy: cpu-angad:~/symm/results/map_dynamics/objective_comparison_preparation/source/map_dynamics/
+  checkpoint:
+    completed: Concrete protocol, matched collector integration, control and analysis implementation, managed-limit hooks, focused checks and the single bounded CPU profile.
+    next: Use the raw-recomputed partial result above. Recover the missing endpoint evaluations and untrained baselines before a spatial-development conclusion.
+    boundary: Training endpoints and available evaluations are verified. Scientific campaign completion is not established; context learning and supervision criteria fail in the available evidence. The existing GCP results remain historical.
+memory_failure_diagnosis:
+  date: '2026-10-17'
+  status: exploratory_diagnosis_complete_training_censored_by_fixed_process_limit
+  owner: root_agent
+  authorization: User requests testing the plausible explanations; bounded CPU diagnosis, no paid GPU launch.
+  config: configs/protocols/memory_diagnostics_CPU.yaml
+  runner: scripts/run_memory_diagnostics.py
+  frozen_readout_recipe: scripts/analyze_memory_diagnostics.py
+  gradient_recipe: src/map_dynamics/memory_gradients.py
+  recomputation_recipe: scripts/summarize_memory_diagnostics.py
+  binary_feedback_recipe: scripts/analyze_ppo_feedback.py
+  question: Separate reporting bugs, timing-dependent readout, sensory-context confounds, optimization, and curriculum interference.
+  dependencies: [focused_known_answer_checks, frozen_readouts, matched_training, raw_prediction_recomputation]
+  inputs: cpu-angad:~/symm/results/map_dynamics/learning_controls_20261017/calibration
+  output: cpu-angad:~/symm/results/map_dynamics/memory_diagnostics_20261017/
+  archive: gs://perseus-swe-rl/scratch/map_dynamics/memory_diagnostics_20261017/
+  resource_limits: {training_wall_seconds: 1200, per_arm_seconds: 60, frozen_analysis_seconds: 180, MemoryMax_GiB: 2, CPUQuota_percent: 200, threads: 1, new_GPU_runs: 0}
+  selection: All frozen conditions and initialization seeds; no retries, cap increases, timing exclusions, or threshold changes.
+  split: Fresh evaluation seed and route families; decoder preprocessing fits fitting families only; matched trials stay grouped.
+  replicate_unit: Independently initialized network; initialization seeds paired across conditions.
+  tests: [tests/test_memory_diagnostics.py, tests/test_memory_readouts.py, tests/test_memory_gradients.py]
+  verification: {focused_passed: 12, focused_exit_code: 0, warnings: 3, log: checked.log}
+  regression_verification: {passed: 1, exit_code: 0, warnings: 1, log: manifest_checked.log}
+  final_verification: {passed: 13, exit_code: 0, warnings: 3, log: final_checked.log}
+  active_service: map-dynamics-memory-diagnostics-20261017-repair1.service
+  active_session: memory-diagnostics-20261017-repair1
+  training_output: cpu-angad:~/symm/results/map_dynamics/memory_diagnostics_20261017/training_repair1
+  source_snapshot: source_repair1
+  frozen_readouts: {status: complete, exit_code: 0, output: frozen_readouts, raw_predictions: frozen_readouts/predictions.jsonl, archive: frozen_readouts.tar.gz}
+  results:
+    training_process_exit_code: 124
+    training_process_limit_seconds: 1080
+    declared_networks: 36
+    completed_networks: 28
+    interrupted_networks: 1
+    networks_not_started: 7
+    complete_networks_passing_all_age_criterion: 0
+    criterion: 0.9
+    testing_trials_per_age: 32
+    testing_route_families_per_age: 8
+    replicate_unit: Independent initialization; retain each seed, not pooled trials as independent networks.
+    raw_source_status: One row remains running and seven not_started in the immutable source summary because the outer process limit stopped the writer.
+    censoring_interpretation: The process is stopped. The running row is interrupted; the not_started rows are unrun, not measured failures.
+    recomputation: {exit_code: 0, output: analysis/summary.json, raw_predictions: analysis/new_readout_predictions.jsonl, log: analysis.log}
+    binary_feedback: {exit_code: 0, saved_rollouts: 108, training_trials: 3456, correct_label_reconstructions: 3456, missing_pairs: 0, output: feedback/summary.json, raw_trials: feedback/trials.jsonl, log: feedback.log}
+    saved_curriculum_response_pooled_accuracy_by_age: [0.9375, 0.75, 0.34375, 0.75, 0.875, 0.875]
+    moving_direct_PPO_actor_cue_to_final_gradient_ratio_at_update_1000:
+      seed_11: 1.3892979773668034e-13
+      seed_12: 4.595899306333113e-14
+      seed_13: 3.650105837150663e-11
+    moving_mixed_supervised_mean_seed_accuracy: 0.7447916666666666
+    moving_mixed_PPO_mean_seed_accuracy: 0.5121527777777778
+    comparison_networks_per_group: 3
+    stationary_supervised_incomplete: Direct seed11 completes; direct seed12 is interrupted; direct seed13 and sequential/mixed arms do not start.
+  interpretation:
+    supported:
+      - Actual sampled PPO actor-loss gradients attenuate across the delay during direct training; this is not the earlier frozen cross-entropy diagnostic.
+      - Age-specific readouts can recover responses where pooled and cross-age linear readouts fail; no universal decoder or absence-of-information claim follows.
+      - Failures persist with stationary views and a fixed cue location, so changing arena scenes is not necessary for failure.
+      - Neither mixed exposure alone nor supervised response learning alone supplies a reliable rescue under the completed fixed-budget comparisons.
+      - Mixed supervised learning improves the descriptive average over mixed PPO on moving routes, but every completed network fails the unchanged all-age criterion.
+      - Saved action and deterministic correctness feedback reconstruct the true binary training label without privileged agent input.
+    unresolved:
+      - The relative causal roles of gradient attenuation, actor-critic interference, recurrent noise, normalization, and optimization budget.
+      - Stationary supervised sequential/mixed comparisons censored by the process limit.
+      - A matched gated-memory comparison and causal state perturbations; neither is launched.
+      - Biological equivalence, attractors, and predictive-map-sharing causes are not established; these diagnosis arms use task-only learning.
+  report: memory-diagnosis.html
+  archive_status: Source snapshots and compact closeout archive verified; full archive reconstructed from bounded uploaded parts.
+  archive_transfer:
+    untrusted_object: results.tar.gz
+    failure: SSH producer timed out; the original pipeline reported the consumer success despite the producer failure. Do not use this object.
+    preservation: Failed object remains recorded; no data deleted and no timeout relaxed.
+    repair: A complete archive on the fleet passes gzip -t; bounded part uploads use pipefail, then GCS composes ordered parts into results_complete.tar.gz.
+    trusted_object: results_complete.tar.gz
+    trusted_object_bytes: 179499186
+    trusted_object_generation: 1792263000469247
+    uploaded_part_count: 11
+    complete_source_gzip_test_exit_code: 0
+    part_manifest: results_parts/manifest.json
+    compact_object: closeout.tar.gz
+    compact_gzip_test_exit_code: 0
+  frozen_readout_intervention:
+    status: complete_fresh_all_age_criterion_passes_in_one_selected_network
+    recipe: scripts/test_frozen_readout_intervention.py
+    question: Can a common supervised linear actor rescue behavior in a network whose pooled response decoder passes across ages?
+    selection: Inspect every completed network; select the sole network whose pooled response decoder passes the unchanged all-age criterion. Post hoc candidate selection.
+    selected_network: moving_fixed_horizon__supervised_response__mixed__seed12
+    fitting: Original fitting families across all cue ages; unchanged StandardScaler and LogisticRegression settings.
+    fresh_evaluation_seed: 20261020
+    evaluation_families: 24
+    split: Fresh routes; whole-family split; fresh testing labels never fit the readout.
+    state_noise_generator_seed: 1701
+    updates: Recurrent and critic weights fixed; replace the actor by folding the fitted scaler and linear classifier into its logits. No optimizer updates.
+    baseline: Original actor on identical hidden states for new routes; reset states and recurrent noise reuse the original evaluation sample.
+    criterion: 0.9
+    selection_after_evaluation: No retries, new seeds, threshold changes, or candidate search after fresh results.
+    resource_limits: {wall_seconds: 60, MemoryMax_GiB: 2, CPUQuota_percent: 200, threads: 1}
+    output: cpu-angad:~/symm/results/map_dynamics/memory_diagnostics_20261017/frozen_readout_intervention/
+    boundary: One post hoc selected network; inference intervention rather than an optimizer or training-protocol rescue.
+    execution: {exit_code: 0, service: memory-frozen-head-20261017.service, log: frozen_readout_intervention.log}
+    result:
+      source: frozen_readout_intervention/summary.json
+      raw_predictions: frozen_readout_intervention/predictions.jsonl
+      raw_recount: frozen_readout_intervention/raw_recount.json
+      raw_recount_exit_code: 0
+      prediction_rows: 576
+      ages: [0, 2, 4, 8, 16, 24]
+      original_actor_correct: [27, 28, 32, 29, 26, 24]
+      replacement_actor_correct: [32, 32, 32, 32, 32, 30]
+      null_cue_replacement_correct: [16, 16, 16, 16, 16, 16]
+      testing_trials_per_age: 32
+      testing_families_per_age: 8
+      original_actor_all_age_criterion: false
+      replacement_actor_all_age_criterion: true
+      non_actor_tensors_byte_equal: true
+      folded_predictions_match_sklearn: true
+      inference_artifact: frozen_readout_intervention/frozen_head_intervention.pt
+    archive: {object: frozen_intervention_closeout.tar.gz, bytes: 1197477, generation: 1792263358797564, upload_exit_code: 0, remote_readback_gzip_exit_code: 0}
+  adversarial_audit:
+    date: '2026-10-18'
+    status: measurements_supported_causal_explanation_unresolved
+    independent_reviews: [adversarial_evidence, adversarial_learning, adversarial_scope]
+    scope: Read-only code and raw-artifact audits; root checks disputed findings; no training or behavior changes.
+    conclusion: The diagnosis localizes failures and demonstrates a selected-checkpoint intervention; it does not identify why training produced the failing weights.
+    findings:
+      - Task-only diagnostic arms omit predictive loss and cannot identify a predictive-map mechanism.
+      - Supervised response arms retain critic and entropy losses; they do not isolate pure supervised sequence learning.
+      - Gradient attenuation develops during unsuccessful training, but saved stage-boundary profiles do not identify causal order.
+      - Fresh routes reuse the original reset states and recurrent noise; generalization to new noise samples remains untested.
+      - Balanced opposite-label twins prevent reused noise alone from disclosing the target; no demonstrated target leakage was found in the audited paths.
+      - Cue removal creates identical-input opposite-label pairs, so chance performance is a structural control rather than independent evidence of generalization.
+      - The inspected final-response PPO sign, full replay, and truncation paths supply no clear implementation error explaining the failure; the broader implementation is not certified.
+    evidence:
+      task_only: scripts/run_memory_diagnostics.py:118
+      supervised_auxiliaries: scripts/run_memory_diagnostics.py:150
+      gradient_boundary: src/map_dynamics/memory_gradients.py:28
+      original_noise_sample: src/map_dynamics/learning.py:224
+      intervention_noise_sample: scripts/test_frozen_readout_intervention.py:118
+      original_causal_contrast: docs/RESEARCH_SPEC.md:147
+      raw_intervention: frozen_readout_intervention/predictions.jsonl
+      raw_gradients: training_repair1/moving_fixed_horizon__ppo__direct__seed*/gradients.jsonl
+    root_checks: {raw_prediction_recount_exit_code: 0, gradient_profile_recount_exit_code: 0, noise_array_comparison_exit_code: 0}
+    correction: Retain measured results. Do not present an available readout or attenuated loss gradient as the established cause of the learning failure.
+    unresolved: Relative roles of co-adaptation, critic gradients, normalization, recurrent noise, and optimization; relationship to the original predictive-map question.
+  checkpoint:
+    completed: Frozen protocol, focused checks, preserved launch failure and repair, saved-state and new final-state readouts, bounded training, raw recomputation, binary-feedback audit, and fresh frozen actor intervention.
+    current: Main raw archive is durably composed. Frozen actor intervention passes on fresh routes in one selected network; original actor fails. No training remains active.
+    next: Return to the original predictive-only, joint, and task-only causal contrast before extending readout optimization. Keep the current assay as a task-only diagnostic. Any new training needs a separately declared cap.
+    remaining_boundaries: No reliable training rescue across initializations, universal mechanism, animal result, or architecture comparison is established.
+  failed_bootstrap:
+    service: map-dynamics-memory-diagnostics-20261017.service
+    exit_code: 1
+    reason: Relative package root and absolute runner path were incompatible when recording source hashes.
+    training_updates: 0
+    log: training.log
+    regression: tests/test_memory_diagnostics.py::test_cli_relative_root_records_manifest_before_training
+    regression_red: {failed: 1, exit_code: 1, log: manifest_red.log}
+    preservation: Original source archive, logs, and incomplete output remain unchanged; repair uses source_repair1 and training_repair1.
+  boundaries:
+    - Exploratory computational diagnosis; no biological mechanism or exhaustive explanation claim.
+    - Stationary cue-first trials isolate post-cue duration but change total trial length; moving trials preserve the original calibration.
+    - Supervised response learning uses the correct-label loss directly; action plus deterministic binary correctness feedback already identifies that label.
+    - Architecture comparison remains a separate conditional step after working robust controls.
+  interpretation_amendment:
+    reason: The frozen protocol describes supervised response learning as richer teaching information. That wording is imprecise for this deterministic binary task.
+    correction: Chosen action plus binary correctness identifies the target; the comparison changes the objective and credit assignment, not the recoverable feedback information.
+    treatment: Preserve the frozen protocol and source snapshots; no training behavior or metric changes.
+  sources:
+    - https://docs.pytorch.org/docs/2.14/generated/torch.autograd.grad.html
+    - https://scikit-learn.org/stable/modules/cross_validation.html
+    - https://proceedings.mlr.press/v97/haviv19a.html
+learning_controls_calibration:
+  date: '2026-10-17'
+  status: complete_CPU_calibration_recomputed_long_delay_rescued_timing_criterion_failed
+  owner: root_agent
+  authorization: User requests execution of the proposed controls with efficiency and correctness. No new GPU allocation.
+  config: configs/protocols/learning_controls_CPU.yaml
+  runner: scripts/run_learning_controls.py
+  analysis_recipe: scripts/summarize_learning_controls.py
+  task: src/map_dynamics/series_tasks.py:FixedHorizonCueTask
+  checks: tests/test_learning_controls.py
+  question: Can the existing learner solve visible context and a short navigation task before testing delayed memory?
+  dependency_order: [visible_cue, independent_short_navigation, matched_direct_delay, matched_delay_curriculum]
+  fixed_protocol:
+    initialization_seed: 11
+    forced_horizon_transitions: 24
+    cue_ages: [0, 2, 4, 8, 16, 24]
+    updates_per_stage: 200
+    active_updates: 256
+    resource_limits: {CPU_threads: 1, MemoryMax_GiB: 2, global_seconds: 600, per_arm_seconds: 180}
+    success_criterion: 0.9
+    selection: Delayed comparisons require visible-cue learning to pass. Navigation runs independently. Retain all failures and blocked rows; no retries.
+  confound_control: Cue duration in the original task changes movement; the new overlay changes cue timing on an identical fixed-horizon route.
+  boundary: A capacity/learning calibration on the same arena; random routes differ from the historical series waypoints. Not a matched rescue of that entire pilot.
+  verification:
+    initial_red: {failed: 2, exit_code: 1, reason: Missing new control class and configuration}
+    test_correction: Cue symbol uses first-channel greater than second-channel; argmax would invert the inherited encoding. The assertion now follows that encoding.
+    log: cpu-angad:~/symm/results/map_dynamics/learning_controls_20261017/controls_checked.log
+    command: python -m pytest -q tests/test_learning_controls.py
+    result: {passed: 2, warnings: 1, exit_code: 0}
+    warning: inherited_legacy_TorchScript_deprecation
+  service: map-dynamics-learning-controls-20261017.service
+  log: cpu-angad:~/symm/results/map_dynamics/learning_controls_20261017/calibration.log
+  source_archive: gs://perseus-swe-rl/scratch/map_dynamics/learning_controls_20261017/source.tar.gz
+  output: cpu-angad:~/symm/results/map_dynamics/learning_controls_20261017/calibration
+  archive: gs://perseus-swe-rl/scratch/map_dynamics/learning_controls_20261017/
+  results_archive: gs://perseus-swe-rl/scratch/map_dynamics/learning_controls_20261017/results.tar.gz
+  recomputed_results: cpu-angad:~/symm/results/map_dynamics/learning_controls_20261017/analysis/summary.json
+  results:
+    training_service_result: success
+    training_service_exit_code: 0
+    service_active_state: inactive
+    training_and_evaluation_wall_seconds: 99.66060239635408
+    declared_rows: 4
+    completed_rows: 4
+    initialization_seed: 11
+    forced_updates_per_arm: 1200
+    matched_initial_weights_verified: true
+    forced_testing_trials_per_age: 32
+    forced_testing_families_per_age: 8
+    visible_accuracy_initial: 0.5
+    visible_accuracy_final: 1.0
+    navigation_initial_positive_reward_episodes: 0
+    navigation_final_greedy_positive_reward_episodes: 16
+    navigation_final_sampled_positive_reward_episodes: 12
+    navigation_evaluation_episodes_per_policy: 16
+    cue_ages: [0, 2, 4, 8, 16, 24]
+    direct_delay_final_accuracy: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+    curriculum_final_accuracy: [0.90625, 0.4375, 0.09375, 0.96875, 1.0, 1.0]
+    curriculum_final_refitted_response_accuracy: [1.0, 0.96875, 0.96875, 1.0, 1.0, 1.0]
+    curriculum_reversed_cue_accuracy: [0.09375, 0.5625, 0.90625, 0.03125, 0.0, 0.0]
+    curriculum_zero_contrast_accuracy: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+    visible_criterion_met: true
+    navigation_criterion_met: true
+    direct_delay_criterion_met: false
+    curriculum_all_ages_criterion_met: false
+    criterion_not_relaxed: true
+    analysis_command: python summarize_learning_controls.py --root source --calibration calibration --output analysis
+    analysis_exit_code: 0
+    known_answer_accuracy_controls: {correct: 1.0, reversed: 0.0, constant: 0.5}
+    checked_frozen_replay_decisions_match_saved: true
+    new_GPU_runs: 0
+  interpretation:
+    supported: The existing cell can solve this long-delay calibration after the declared curriculum. Matched direct training remains at chance.
+    limitation: The curriculum fails the prospective criterion across cue ages. A refitted response readout succeeds at a shorter age where the trained actor fails.
+    candidate: Cue timing changes the alignment between the state representation and the trained actor; temporal recoding or interference remains unproven.
+    inference_boundary: One initialization; new random-route calibration rather than a matched rescue of the historical waypoint pilot; no biological or universal architecture claim.
+  checkpoint:
+    completed: All declared control rows completed within the fixed CPU cap; endpoints recomputed; frozen cue interventions verified; no GPU launch or retry.
+    remaining: []
+    archive_confirmed: true
+    next_scientific_work: Freeze a mixed-cue-age comparator and fresh evaluation routes before changing training; test timing robustness without relaxing the failed criterion.
+  architecture_comparison: Deferred because the prospective criterion across cue ages failed; the current cell already has a constructive long-delay solution in this calibration.
+  sources:
+    - {url: 'https://proceedings.mlr.press/v97/haviv19a.html', use: Prior work on training protocols and delayed classification, accessed: '2026-10-17'}
+    - {url: 'https://gymnasium.farama.org/api/env/', use: Preserve existing action and termination/truncation interface, accessed: '2026-10-17'}
+approved_series_interpretation:
+  date: '2026-10-17'
+  status: complete_exploratory_frozen_analysis
+  owner: root_agent
+  question: Locate failed cue use and active behavior before interpreting the broader experiment comparisons.
+  source_pilot: gs://perseus-swe-rl/scratch/map_dynamics/approved_series_L4_20261017/
+  recipe: scripts/interpret_series.py
+  raw_results: cpu-angad:~/symm/results/map_dynamics/approved_series_L4_20261017/interpretation/summary.json
+  incremental_results: cpu-angad:~/symm/results/map_dynamics/approved_series_L4_20261017/interpretation/rows.jsonl
+  plot: cpu-angad:~/symm/results/map_dynamics/approved_series_L4_20261017/interpretation/cue-retention.html
+  archive: gs://perseus-swe-rl/scratch/map_dynamics/approved_series_L4_20261017/interpretation.tar.gz
+  compute: {host: cpu-angad, MemoryMax_GiB: 2, CPUQuota_percent: 200, timeout_seconds: 300, new_GPU_runs: 0, parameter_updates: 0}
+  service: run-r4699c44e65c149bdb6d1afc5a758e16f.scope
+  command: python interpret_series.py --pilot pilot --legacy-root ../series_implementation_20261017/source/legacy_reference --output interpretation
+  exit_code: 0
+  source_rows: 30
+  analyzed_training_rows: 28
+  skipped_frozen_parent_probe_rows: 2
+  selection: Every completed training row; frozen-parent probe rows are not additional initialized networks.
+  split: Preserve original fitting and testing route families; post hoc analysis, not a fresh confirmatory sample.
+  calibration:
+    planted_context_accuracy: 1.0
+    null_accuracy: 0.5
+    planted_pair_distance_by_frame: [1.0, 0.0, 0.0]
+    replay_policy_decisions_match_saved: true
+  context_specific:
+    initialization_seeds: [9, 10]
+    testing_trials_per_initialization: 32
+    testing_route_families_per_initialization: 8
+    final_cue_context_decoder_accuracy: [1.0, 1.0]
+    final_decision_context_decoder_accuracy: [0.5, 0.5]
+    cue_flip_changed_final_decisions: [0, 0]
+    cue_flip_max_probability_change: [5.960464477539063e-08, 2.9802322387695312e-08]
+    paired_hidden_distance_at_cue: [0.26889803892919306, 0.16685883334077017]
+    paired_hidden_distance_at_decision: [2.617998549134198e-07, 1.0501042462758127e-07]
+    exact_equal_final_pairs: [1, 8]
+    evaluated_pairs_per_initialization: 16
+    diagnostic_CE_cue_to_query_gradient_ratio: [4.057943658318901e-11, 8.754506609877371e-11]
+    gradient_boundary: Frozen supervised cross-entropy diagnostic; not the realized PPO training gradient or proof of the training cause.
+  active:
+    checking_seed9_training_episodes_per_arm: 128
+    checking_seed9_cue_encounters_cheap_costly_null: [0, 0, 0]
+    checking_seed9_final_model_parameters_equal: true
+    greedy_seed9_cheap_action: right_turn_at_every_step
+    greedy_seed9_low_energy_action: stay_at_every_step
+    reachability_control: Privileged shortest paths put every cue and goal site within the episode deadline; no observation-only policy baseline claimed.
+  supported_interpretation: Current cue influence contracts across the delay; active agents fail to acquire useful routes and sample little informative evidence.
+  candidate_explanation: Temporal credit assignment with vanishing cue sensitivity; sparse task rewards and insufficient useful active experience.
+  unresolved: Why optimization produces these weights; architecture versus training protocol versus reward design; possible remaining implementation errors.
+  excluded_inference: No attractor, biological mechanism, architecture-wide incapacity, predictive-compression cause, or absence of all residual information is established.
+  design_limitation: Broader comparisons ran before working delayed-task and navigation learning controls.
+  next_controls: [matched_delay_curriculum_with_visible_cue_control, short_route_navigation_learning_control, matched_memory_architecture_comparison_after_baselines_work]
+  new_paid_run_authorized: false
+  sources:
+    - {url: 'https://docs.pytorch.org/docs/2.14/generated/torch.autograd.grad.html', use: Frozen input-gradient calculation, accessed: '2026-10-17'}
+    - {url: 'https://scikit-learn.org/stable/modules/cross_validation.html', use: Held-out evaluation and preprocessing restricted to fitting data, accessed: '2026-10-17'}
+    - {url: 'https://arxiv.org/abs/1211.5063', use: Established recurrent-network gradient failures; not evidence of this pilot's training cause, accessed: '2026-10-17'}
+scope: reference_pipeline_CPU_development_and_authorized_exploratory_L4_pilot
+campaign_authorized: false
+scientific_runs_launched: true
+exploratory_pilot_authorized: true
+confirmatory_campaign_launched: false
+training_runner_implemented: true
+training_runner_scope: bounded_CPU_development_frozen_spatial_pilot_and_approved_exploratory_series
+proposed_resource_limits:
+  max_memory_gib_per_process: 2
+  cpu_threads_per_process: 2
+  concurrent_jobs: 1
+  approved_gpu_hours: 2
+  approved_monetary_budget: null
+  artifact_root: null
+  durable_archive: null
+requirements:
+  - id: legacy_assets
+    stage: M0
+    owner: user_and_implementer
+    needed: Reconcile the manuscript fingerprint; selected checkpoints and trajectory stores are located on cpu-angad.
+    status: assets_located_manuscript_pending
+  - id: legacy_revision
+    stage: M0
+    owner: implementer
+    needed: Pin checkpoint-compatible source and record dirty-source differences and tested heading aliases.
+    status: unresolved
+  - id: vertical_slice
+    stage: M0-M1
+    owner: implementer
+    needed: Implement and verify the real legacy replay, observer, split isolation, recording, and source-linked analysis.
+    status: reference_slice_implemented_campaign_diagnostics_pending
+  - id: pilot_protocol
+    stage: M2
+    owner: user_and_implementer
+    needed: Define cue timing, layout, training delay distribution, rewards, optimizer schedule, split manifests, and stopping budgets.
+    status: exploratory_spatial_pilot_frozen_confirmatory_protocol_pending
+  - id: pilot_implementation
+    stage: M2
+    owner: implementer
+    needed: Implement and test transient-cue tasks, loss routing, decision timing, recurrent replay, and exact continuation.
+    status: bounded_development_verified_campaign_pending
+  - id: compute_and_storage
+    stage: before_any_scientific_launch
+    owner: user
+    needed: Approve target hardware, hard compute limits, output location, durable archive, and the frozen campaign after profiling.
+    status: exploratory_two_hour_spot_L4_pilot_authorized_confirmatory_campaign_pending
+
+implementation:
+  legacy_reference:
+    status: executed
+    config: configs/protocols/X0_replay.yaml
+    output: cpu-angad:~/symm/results/map_dynamics/x0/reference_01
+    verified: [native_state_equivalence, source_fingerprint, exact_C2_inputs, sparse_observer, split_isolation, diagnostic_readouts]
+    pending: [manuscript_reconciliation, legacy_alias_reconciliation, original_optimizer_continuation, cloud_archive]
+  X1:
+    status: bounded_development_verified_campaign_pending
+    config: configs/protocols/X1_development.yaml
+    implementation: [src/map_dynamics/transient.py, src/map_dynamics/learning.py]
+    scope: CPU_software_development_no_scientific_hypothesis_test
+    software_verification:
+      date: '2026-10-16'
+      command: MAP_DYNAMICS_LEGACY_ROOT=legacy_reference uv run --locked --extra science pytest -q tests
+      result: {passed: 41, exit_code: 0, warnings: 1}
+      warning: inherited_legacy_TorchScript_deprecation
+      log: cpu-angad:~/symm/results/map_dynamics/x1_development_20261016/tests_reviewed.log
+      verified: [paired_input_identity, domain_restriction, single_cue_posterior, final_feedback_timing, gradient_routing, native_prediction_equivalence, prediction_state_isolation, exact_optimizer_and_RNG_continuation, evaluation_RNG_isolation, protocol_mismatch_rejection]
+    development_run:
+      command: uv run --locked --extra science map-dynamics --root . develop-x1 --config configs/protocols/X1_development.yaml --output NEW_FLEET_DIRECTORY
+      result: {status: complete_development_run, exit_code: 0}
+      output: cpu-angad:~/symm/results/map_dynamics/x1_development_20261016/smoke_reviewed
+      log: cpu-angad:~/symm/results/map_dynamics/x1_development_20261016/smoke_reviewed.log
+      boundary: verifies_execution_and_artifact_production_not_learning_quality_or_hypotheses
+    preparation_check: {status: preparation_consistent, launchable: false, exit_code: 0}
+    independent_review:
+      status: completed_finding_addressed_by_regression
+      finding: effective_legacy_input_projection_flag_missing_from_checkpoint_contract
+      correction: record_effective_flag_and_reject_changed_execution_path_on_resume
+      regression: test_resume_rejects_changed_legacy_gradient_execution_path
+    decision_record:
+      date: '2026-10-16'
+      rationale: Establish one complete forced-route task before active checking or architecture expansion.
+      affected_experiments: [X1]
+      observation_change: Reserve_first_two_RGB_pixels_for_context_cue_and_final_query_in_every_frame
+      task_rules: shared_reports_query_context_specific_reports_query_XOR_context
+      rewards: {correct: 1, incorrect: 0, before_commitment: 0}
+      delay_unit: transitions_since_last_cue_frame
+      cue_noise: one_binary_draw_repeated_for_cue_duration
+      spatial_scope: fixed_start_and_twin_with_routes_restricted_to_corresponding_domains
+      learning: legacy_pRNN_cell_and_rollout_new_arrival_inputs_Adam_no_dropout_full_episode_PPO_replay
+      task_gradients: final_agent_selected_response_only_no_actor_loss_on_forced_movement
+      prediction: legacy_branch_does_not_mutate_live_population
+      migration: no_legacy_source_or_checkpoint_semantics_changed
+      sources:
+        checkpoint_state: https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html
+        environment_timing: https://gymnasium.farama.org/api/env/
+        recurrent_PPO: https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/
+      verification: tests/test_x1.py
+    pending: [full_scale_training_runner, room_report_capacity_control, fixed_readout_transfer, campaign_protocol_and_budget, independent_layouts, durable_archive]
+    verification_attempts:
+      - log: cpu-angad:~/symm/results/map_dynamics/x1_development_20261016/tests_before.log
+        result: expected_failure_missing_transient_and_learning_modules_exit_1
+      - log: cpu-angad:~/symm/results/map_dynamics/x1_development_20261016/tests_contract_before.log
+        result: expected_failures_final_action_counter_invalid_settings_and_resume_protocol_exit_1
+      - log: cpu-angad:~/symm/results/map_dynamics/x1_development_20261016/review_before.log
+        result: expected_failure_resume_accepted_changed_legacy_execution_flag_exit_1
+  X2_to_X5:
+    status: preparation_only
+
+research_review:
+  date: '2026-10-16'
+  status: completed_metadata_review
+  mode: exploratory_literature_and_dataset_review
+  requested_model: gpt-6-luna
+  scope: biological_datasets_novelty_learning_algorithms_and_optimality
+  outputs: ranked_datasets_prior_art_and_falsifiable_research_options
+  source_strategy: primary_papers_and_actual_dataset_or_author_code_repositories
+  acceptance: distinguish_verified_access_from_reported_access_and_proposals_from_results
+  scientific_hypotheses_promoted: false
+  downloads_or_experiments_authorized_by_review: false
+  workstreams:
+    rodent_datasets: {owner: rodent_datasets, status: reviewed}
+    insect_fish_datasets: {owner: insect_fish_datasets, status: reviewed}
+    behavior_multisensory_datasets: {owner: behavior_multisensory_datasets, status: reviewed}
+    novelty: {owner: novelty_review, status: reviewed}
+    learning_algorithms: {owner: learning_algorithms_review, status: reviewed}
+    optimality: {owner: optimality_review, status: reviewed}
+  verification_boundary:
+    - Primary papers, repository descriptions, and public file listings were inspected.
+    - No raw file was downloaded, parsed, counted, or analyzed.
+    - Public listing does not establish complete stimulus reconstruction or synchronized coverage.
+    - Dataset licenses require record-specific review before reuse.
+  verification_attempts:
+    - check: remote_metadata_and_preparation
+      result: failed_exit_1
+      signal: KeyError_research_review
+      cause: relative_copy_wrote_nested_directory_instead_of_canonical_registry
+      correction: copy_to_explicit_remote_filenames_and_repeat_unchanged_check
+  datasets:
+    de_cothi_cross_species:
+      organism: rat_and_human
+      paper: https://doi.org/10.1016/j.cub.2022.06.090
+      dataset: https://zenodo.org/records/6734981
+      code: https://github.com/willdecothi/Predictive-maps-in-rats-and-humans
+      access: public_data_and_code_archive_listing_transfer_untested
+      use: behavioral_transfer_and_detour_shortcut_adaptation_on_homologous_mazes
+      limitation: behavioral_data_without_neural_map_development_and_species_have_different_sensory_interfaces
+    sun_2acdc:
+      organism: mouse
+      paper: https://doi.org/10.1038/s41586-024-08548-w
+      dataset: https://doi.org/10.25378/janelia.27273552
+      code: https://github.com/sprustonlab/OSM_Paper_Figures
+      access: public_listing_and_paper_data_statement_verified_transfer_untested
+      use: longitudinal_CA1_code_development_and_cue_delay_choice
+      limitation: head_fixed_tracks_without_voluntary_cue_reacquisition_or_exact_spatial_symmetry
+    prince_cue_update:
+      organism: mouse
+      paper: https://doi.org/10.1038/s41467-025-60122-8
+      dataset: https://dandiarchive.org/dandiset/001371
+      version: '0.260831.0201'
+      code: https://github.com/stephprince/update-project
+      access: public_NWB_listing_OpenAccess_CC_BY_4_0_transfer_untested
+      use: CA1_and_prefrontal_responses_and_choices_after_new_information
+      limitation: no_same_unit_tracking_across_sessions_or_voluntary_cue_checking
+    dorian_odor_delay:
+      organism: mouse
+      paper: https://doi.org/10.1016/j.celrep.2025.116383
+      dataset: https://doi.org/10.5061/dryad.vdncjsz7p
+      code: https://github.com/ccdorian/dDNMS2025
+      access: public_processed_neural_behavioral_file_listing_transfer_untested
+      use: odor_memory_delay_expectation_and_reversal
+      limitation: nonspatial_task_and_incomplete_physical_odor_waveform_reconstruction
+    torigoe_avoidance:
+      organism: adult_zebrafish
+      paper: https://doi.org/10.1038/s41467-021-26010-7
+      dataset: https://ssbd.riken.jp/repository/223/
+      smaller_release: https://zenodo.org/records/5195611
+      access: public_listing_CC_BY_NC_4_0_on_SSBD_transfer_untested
+      use: learning_and_neural_responses_to_sensorimotor_feedback_and_rule_changes
+      limitation: avoidance_task_without_spatial_map_or_active_checking_assay
+    currier_airflow:
+      organism: drosophila
+      paper: https://doi.org/10.7554/eLife.61510
+      dataset: https://doi.org/10.5061/dryad.vq83bk3rh
+      access: public_file_listing_transfer_untested
+      use: directional_visual_odor_airflow_responses_and_orientation_perturbation
+      limitation: neural_and_behavioral_experiments_are_separate_and_not_longitudinal_map_learning
+    shatzer_audiovisual:
+      organism: human
+      paper: https://doi.org/10.1111/ejn.13843
+      dataset: https://data.mendeley.com/datasets/bt8mngzd35/1
+      access: public_EEG_trial_log_listing_CC_BY_4_0_transfer_untested
+      use: sensory_reliability_and_onset_conflict
+      limitation: speech_synchrony_task_without_spatial_learning_or_longitudinal_training
+    yang_place_cells:
+      organism: larval_zebrafish
+      paper: https://doi.org/10.1038/s41586-024-07867-2
+      code: https://github.com/RoLiLab/fish_place_cell_Yang_2024
+      access: raw_recordings_on_request_source_data_and_analysis_code_public
+      use: spatial_map_similarity_and_cue_manipulation
+      limitation: unavailable_raw_time_series_for_immediate_public_data_reanalysis
+    palieri_homeostatic_navigation:
+      organism: larval_zebrafish
+      paper: https://doi.org/10.1016/j.cub.2023.12.030
+      dataset: https://zenodo.org/records/10281421
+      access: public_archive_listing_license_not_verified_transfer_untested
+      use: temperature_salinity_navigation_and_perturbation
+      limitation: homeostatic_sensorimotor_task_without_learned_spatial_memory_assay
+  recommended_empirical_anchors:
+    longitudinal_neural_learning: sun_2acdc
+    cross_species_behavior: de_cothi_cross_species
+    nonvisual_memory: dorian_odor_delay
+    delivered_cue_updates: prince_cue_update
+    additional_organisms: [torigoe_avoidance, currier_airflow]
+  empirical_admission_requirements:
+    - Inspect a bounded metadata and processed-trace subset before choosing analyses or download budgets.
+    - Verify trial timing, subject identifiers, cell registration, and neural-behavior synchronization in files.
+    - Reconstruct the animal's permitted evidence; label missing sensory streams as unknown rather than blocked.
+    - Separate learning across sessions from within-trial state changes and acute perturbation responses.
+    - Define an observation model before comparing artificial activity with calcium, spikes, or EEG.
+    - Match tasks and observables before interpreting differences between organisms.
+  prior_art:
+    sun_2025:
+      source: https://doi.org/10.1038/s41586-024-08548-w
+      overlap: longitudinal_map_learning_and_CSCG_RNN_LSTM_Transformer_comparisons
+      verification: parent_read_primary_article_methods_and_data_statement
+      consequence: architecture_comparison_and_map_development_alone_do_not_establish_novelty
+    low_2023:
+      source: https://elifesciences.org/articles/86943
+      code: https://github.com/ahwillia/rnn_remapping_paper
+      overlap: recurrent_navigation_context_inference_and_aligned_remapping
+      verification: subagent_primary_review_parent_checked_author_repository
+    cone_clopath_2024:
+      source: https://doi.org/10.1038/s41467-024-44871-6
+      code: https://github.com/ianconehed/latent_reps_hpc
+      overlap: task_relevant_representation_and_behavior_codevelopment_with_plateau_learning
+      verification: subagent_primary_review
+    tem_2020:
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7707106/
+      code: https://github.com/djcrw/generalising-structural-knowledge
+      overlap: reusable_relational_structure_sensory_grounding_and_transfer
+      verification: subagent_primary_review
+    predictive_map_2017:
+      source: https://doi.org/10.1038/nn.4650
+      overlap: policy_dependent_predictive_spatial_representations
+      verification: subagent_primary_review
+    cscg_active_inference_2023:
+      source: https://arxiv.org/abs/2308.08307
+      publication_type: preprint
+      overlap: map_learning_information_seeking_and_planning_under_ambiguity
+      verification: parent_checked_primary_abstract
+    de_cothi_2022:
+      dataset_reference: de_cothi_cross_species
+      overlap: homologous_rat_human_navigation_and_RL_agent_comparison
+      verification: parent_checked_primary_paper_data_statement_and_repository
+    kim_2026:
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC13232270/
+      doi: '10.64898/2026.02.07.704615'
+      publication_type: preprint_not_peer_reviewed
+      overlap: developmental_geometry_and_dynamics_reanalysis_of_Sun_dataset
+      verification: subagent_read_primary_text_parent_fetch_blocked
+      code_access: subagent_reports_release_planned_after_acceptance_not_parent_verified
+  novelty_assessment:
+    exhaustive_search: false
+    novelty_established: false
+    candidates:
+      information_retention_and_use:
+        question: Can separate information, memory, and policy failures predict held-out perturbation responses?
+        design: matched_inputs_fixed_and_refitted_readouts_targeted_and_matched_control_perturbations
+        failure_interpretation: equivalent_simple_decay_predictions_or_general_disruption_weaken_mechanism_specific_claims
+      memory_and_checking:
+        question: How do randomized cue access and checking costs alter persistent memory and later learning?
+        design: randomized_costs_standardized_retention_and_controlled_future_evidence
+        failure_interpretation: better_behavior_without_retention_change_supports_compensation_rather_than_stronger_memory
+      prospective_transfer:
+        question: Do pre-transfer population measurements predict adaptation cost beyond simple task descriptors?
+        design: freeze_predictor_before_held_out_layouts_and_compare_simple_baselines
+        failure_interpretation: no_incremental_prediction_limits_the_generalization_claim
+  learning_comparisons:
+    status: proposed_not_implemented
+    source_links:
+      uoro: https://arxiv.org/abs/1702.05043
+      uoro_implementation_example: https://github.com/petered/uoro-demo
+      rflo: https://elifesciences.org/articles/43299
+      rflo_author_code: https://github.com/murray-lab/rflo-learning
+      eprop: https://doi.org/10.1038/s41467-020-17236-y
+      eprop_author_code: https://github.com/IGITUGraz/eligibility_propagation
+      reward_modulated_learning: https://elifesciences.org/articles/20899
+      btsp: https://doi.org/10.1126/science.aan3846
+      cscg: https://doi.org/10.1038/s41467-021-22559-5
+      cscg_author_code: https://github.com/vicariousinc/naturecomm_cscg
+      transformer: https://arxiv.org/abs/1706.03762
+      mamba: https://arxiv.org/abs/2312.00752
+    source_verification:
+      parent_checked: [uoro, uoro_implementation_example, rflo_author_code, eprop_author_code, cscg_author_code]
+      remaining_papers: subagent_primary_review_not_independently_executed_or_reproduced
+    ordered_comparisons:
+      - Keep the legacy cell and objective fixed while changing temporal credit windows on bounded episodes.
+      - Choose windows relative to cue-to-feedback delay; identical effective windows cannot test credit assignment.
+      - Consider UORO as a general online gradient estimator; measure estimator variance and computation.
+      - Use CSCG as a learned latent-state model distinct from the known-model Bayes observer.
+      - Compare pRNN, GRU or LSTM, causal Transformer, and Mamba under matched declared input histories and objectives.
+      - Treat RFLO, e-prop, reward-modulated, or plateau plasticity as mechanism-specific extensions with explicit cell assumptions.
+    compatibility_boundary:
+      source: legacy_reference/utils/thetaRNN.py
+      cell: LayerNormRNNCellEager
+      finding: hidden_wide_normalization_couples_units_and_requires_explicit_derivation_for_local_plasticity
+      verification: parent_and_learning_algorithms_agent_read_cell_source
+      consequence: changing_normalization_or_cell_together_with_rule_is_not_an_isolated_rule_comparison
+    controls:
+      - Distinguish objective, gradient estimator or plasticity rule, optimizer, inference procedure, and architecture.
+      - Count all persistent memory, including LSTM cell states, Transformer caches, and Mamba state or buffers.
+      - Match experience and report parameter, memory, update, and measured compute budgets separately.
+      - Use development data for tuning and held-out routes or layouts for comparison.
+      - Retain nonconvergence and compare both matched experience and matched competence where attainable.
+  optimality:
+    status: proposed_benchmarks_not_computed
+    sources:
+      finite_horizon_pomdp: https://doi.org/10.1287/opre.21.5.1071
+      solver_reference: https://www.pomdp.org/code/
+      rate_distortion: https://doi.org/10.1016/j.cognition.2016.03.020
+      resource_rationality: https://doi.org/10.1017/S0140525X1900061X
+      biological_energy: https://doi.org/10.1038/236
+    definitions:
+      inference: Bayes_context_loss_given_the_exact_permitted_history_and_generative_model
+      control: expected_total_reward_with_declared_horizon_travel_and_sensing_costs
+      memory: best_value_within_a_declared_memory_or_information_constraint
+      learning: task_performance_as_a_function_of_separate_interaction_update_and_compute_budgets
+      biological_energy: requires_calibrated_biological_costs_not_weight_norm_or_prediction_accuracy
+    recommended_first_benchmark: small_finite_cue_delay_choice_task_with_optional_costly_sensing
+    exactness_boundary: exact_filter_and_finite_horizon_control_for_small_known_models_approximate_bounds_or_explicit_controller_classes_at_scale
+    distinctions:
+      - Bayes classification accuracy is not reward-optimal navigation or checking.
+      - Memory-state dimension is not automatically a mutual-information budget.
+      - A known-model oracle and a learned model have different prior knowledge; report both.
+      - A better policy under the same model, objective, evidence, and cost refutes the claimed policy optimum.
+      - Do not retune a resource-cost model after observing the final organism or layout results.
+  next_actions:
+    - Select a bounded Sun processed-data subset and the de Cothi behavioral release for metadata-level task reconstruction.
+    - Amend the mutable protocol with explicit observations, reward, sensing costs, and memory budgets before implementation.
+    - Build the common finite task and learner, then run controlled comparisons and prospective tests.
+    - Keep additional organisms and local plasticity as question-driven extensions rather than a full Cartesian campaign.
+
+discussion_checkpoint:
+  date: '2026-10-17'
+  status: design_saved_perception_increment_verified
+  owner: project_owner_and_implementer
+  design: docs/decisions/perception_rearing_policy.md
+  scope: perception_rearing_predictive_maps_internal_and_external_state_policy_learning
+  retained_decisions:
+    - Keep both the minimal predictive learner and an explicit visual-encoder comparison.
+    - Separate cue validity from visibility, encoder access, retention, and actual policy use.
+    - Keep sensory access, architecture, objective, credit assignment, optimizer, and experience separate.
+    - Preserve map development, contraction, recoding, interference, perturbation recovery, history, and prospective transfer.
+    - Retain rearing and state-dependent policy learning as connected arms with common-history controls.
+    - Distinguish internal body state from recurrent state and keep true external state out of the ordinary policy.
+    - Keep external, intrinsic prediction-error, and homeostatic rewards as declared separate conditions.
+    - Treat a pixel predictor as a conditional observation model; planning and counterfactual validity need separate tests.
+    - Retain model families, modality perturbations, biological datasets, and local rules as selected extensions.
+  amendments:
+    X1-P:
+      owner: implementer
+      parent: X1
+      status: implemented_bounded_development_verified_scientific_pilot_pending
+      question: Does visual encoding change immediate cue access and delayed context use?
+      comparisons: [identity, frozen_random_cnn, trainable_cnn]
+      factors: [cue_contrast_separate_from_cue_validity]
+      primary_metrics: [cue_symbol_linear, cue_context_linear, post_cue_context_linear, context_linear, policy_accuracy]
+      split: fixed_trajectory_families_with_twins_and_queries_kept_together
+      replicate_unit: independently_initialized_network_in_scientific_pilot_not_frames
+      selection_rule: all_declared_development_arms_reported_no_endpoint_selection
+      failure_interpretation: encoder_effect_is_not_evidence_of_a_V1_mechanism_or_retention_change
+      missing_for_science: [immediate_response_learning_criterion_and_matched_training, pretrained_encoder_if_required, scene_embedded_cues, independent_layouts, frozen_protocol_and_budget]
+    X4-R:
+      owner: project_owner_and_implementer
+      parent: X4
+      status: proposed_not_implemented
+      question: Does rearing leave a difference after current sensory histories are matched?
+      comparisons: [different_cue_motion_statistics_then_common_tests, matched_experience_order, optimizer_reset_control]
+      primary_metrics: [initial_cue_access, retention, adaptation_cost, old_task_interference]
+      split: development_worlds_then_untouched_common_test_histories
+      replicate_unit: network
+      failure_interpretation: current_perceptual_difficulty_or_unequal_exposure_cannot_establish_a_memory_mechanism
+      inherited_design: project5_symmetry/program/round6_review/DESIGN_bridge_rearing_NEXTPAPER.md
+    X3-S:
+      owner: project_owner_and_implementer
+      parent: X3
+      status: proposed_not_implemented
+      question: How do internal_needs_and_external_evidence_change_policy_and_subsequent_map_learning?
+      comparisons: [body_state_withheld_input_or_input_and_target, frozen_map, frozen_policy, closed_loop, cross_yoked_predictive_learning]
+      primary_metrics: [acute_choice, encountered_evidence, standardized_retention, subsequent_learning]
+      split: common_history_probes_separate_from_policy_generated_training
+      replicate_unit: independently_branched_network_and_policy_pair
+      failure_interpretation: behavioral_compensation_is_not_automatically_stronger_memory
+      inherited_design: project7_retention/reports/framework.md
+    X2-RP:
+      owner: implementer
+      parent: X2
+      status: proposed_not_implemented
+      question: Does_learned_spatial_structure_constrain_offline_replay_and_its_state_dependence?
+      prerequisites: [verified_online_context_decodability, full_state_recording, declared_offline_inputs]
+      failure_interpretation: ambiguous_or_off_manifold_decoding_blocks_room_specific_replay_claims
+  development:
+    question: Do cue contrast and encoder arms execute with correct information and gradient contracts?
+    scientific_hypotheses_supported: false
+    authorized_scope: existing_bounded_CPU_software_development
+    config: configs/protocols/X1_perception_development.yaml
+    run_root: cpu-angad:~/symm/results/map_dynamics/perception_development_20261017
+    caps: {max_memory_gib: 2, cpu_threads: 2, max_wall_seconds_per_run: 120, concurrent_jobs: 1, max_updates_per_run: 4}
+    proposed_arms: {visual_encoder: [identity, frozen_cnn, trainable_cnn], cue_contrast: [0.0, 0.25, 1.0], seed: 9}
+    status: complete_development_matrix
+    logs: {red: tests_before.log, focused: tests_after.log, final: tests_final.log, matrix: matrix.log}
+    red: {failed: 6, deselected: 18, exit_code: 1, interpretation: expected_missing_cue_contrast_and_encoder_features}
+    focused: {passed: 24, warnings: 1, exit_code: 0, warning: inherited_legacy_TorchScript_deprecation}
+    final_check:
+      command: MAP_DYNAMICS_LEGACY_ROOT=legacy_reference uv run --locked --extra science pytest -q tests/test_x1.py
+      result: {passed: 24, warnings: 1, exit_code: 0}
+      verified: [contrast_validity_separation, null_and_positive_cue_readouts, paired_core_and_RNG_initialization, framewise_encoder, frozen_and_trainable_gradient_routing, unchanged_raw_RGB_targets, exact_encoder_checkpoint_continuation]
+    matrix:
+      summary: matrix.json
+      command: bash perception_development_20261017/matrix.sh
+      attempted: 9
+      completed: 9
+      exit_code: 0
+      updates_per_arm: 4
+      independent_replicates_per_arm: 1
+      artifact_check: three_checkpoints_and_fifteen_population_files_present_per_arm
+      interpretation: software_execution_and_diagnostic_artifacts_not_a_scientific_learning_comparison
+    durable_archive: gs://perseus-swe-rl/scratch/map_dynamics/perception_development_20261017/
+    archive_method: completed_arm_tar_streamed_via_Mac_transport_no_local_data_copy
+    preparation_check:
+      command: uv run --locked map-dynamics --root . validate
+      result: {status: preparation_consistent, launchable: false, scientific_execution_verified: false, exit_code: 0}
+      logs: [preparation.log, preparation.exit]
+  immediate_response_development:
+    owner: implementer
+    parent: X1-P
+    question: Does the learner execute task-only updates while cue and query remain visible at commitment?
+    status: implemented_focused_tests_and_development_controls_verified
+    scientific_hypotheses_supported: false
+    scientific_capacity_established: false
+    authorized_scope: bounded_CPU_software_development
+    config: configs/protocols/X1_immediate_development.yaml
+    run_root: cpu-angad:~/symm/results/map_dynamics/immediate_development_20261017
+    source_copy: source/
+    session: map-dynamics-immediate-matrix
+    caps: {max_memory_gib: 2, cpu_threads: 2, max_wall_seconds_per_run: 120, concurrent_jobs: 1, max_updates_per_run: 4}
+    declared_arms: {visual_encoder: [identity, frozen_cnn, trainable_cnn], cue_contrast: [0.0, 1.0], seed: 9}
+    timing: zero_delay_commits_on_last_cue_frame_one_frame_with_cue_duration_one
+    objective: task_only_PPO_no_context_supervision_no_prediction_loss
+    positive_control: visible_truthful_cue
+    negative_control: zero_contrast_paired_twins_with_balanced_response_targets
+    diagnostic_banks: fixed_family_splits_at_zero_and_eight_transition_delays
+    split: twins_and_queries_stay_in_one_trajectory_family
+    replicate_unit: independently_initialized_network_not_frames
+    selection_rule: report_all_declared_arms_including_failures
+    interpretation: delayed_probes_measure_transfer_from_immediate_training_not_matched_delayed_training
+    failure_interpretation: short_run_or_failed_recognition_cannot_establish_forgetting
+    logs: {red: tests_before.log, first_green: tests_after.log, focused: tests_final.log, matrix: matrix.log}
+    red: {failed: 8, passed: 27, warnings: 1, exit_code: 1, interpretation: expected_zero_delay_rejected_by_task_and_runner}
+    verification_attempts:
+      - log: tests_after.log
+        result: {failed: 1, passed: 34, warnings: 1, exit_code: 1}
+        cause: new_multiframe_test_incorrectly_expected_zero_action_encoding_after_stationary_frames
+        correction: assert_zero_initial_action_and_speed_then_exact_stationary_action_encoding
+    focused_check:
+      command: MAP_DYNAMICS_LEGACY_ROOT=legacy_reference uv run --locked --extra science pytest -q tests/test_x1.py
+      result: {passed: 35, warnings: 1, exit_code: 0}
+      warning: inherited_legacy_TorchScript_deprecation
+      verified: [cue_visible_at_commitment, exact_stationary_motion_contract, postaction_feedback, null_twin_equality, task_gradients, all_encoder_paths, exact_checkpoint_continuation, runner_recordings, predictive_horizon_rejection]
+    matrix:
+      command: bash immediate_development_20261017/matrix.sh
+      summary: matrix.json
+      attempted: 6
+      completed: 6
+      exit_code: 0
+      updates_per_arm: 4
+      independent_replicates_per_arm: 1
+      interpretation: execution_check_not_successful_recognition_or_a_retention_result
+    artifact_check:
+      command: source/.venv/bin/python check_artifacts.py
+      result: {artifacts_present: true, attempted: 6, completed: 6, exit_code: 0}
+      evidence: artifact_check.json
+      checkpoints_per_arm: 3
+      population_files_per_arm: 6
+    preparation_check:
+      command: uv run --locked map-dynamics --root . validate
+      result: {status: preparation_consistent, launchable: false, scientific_execution_verified: false, exit_code: 0}
+      logs: [preparation.log, preparation.exit]
+    durable_archive: gs://perseus-swe-rl/scratch/map_dynamics/immediate_development_20261017/
+    archived_arm_objects_verified: 6
+    archive_method: completed_arm_tar_streamed_via_Mac_transport_no_local_data_copy
+    remaining: [recognition_criterion, matched_training_comparison, independent_network_replicates, scientific_budget]
+    implementation_source:
+      url: https://gymnasium.farama.org/api/env/
+      checked: official_documentation_read_2026_10_17
+      supports: reward_follows_selected_action
+      excerpt: The reward as a result of taking the action.
+  gpu_pilot_preparation:
+    owner: implementer_and_project_owner
+    date: '2026-10-17'
+    requested: [arena_development, information_distribution, fixed_pilot_design, spot_L4_learning_pilots, focused_verification]
+    status: frozen_pilot_complete_accuracy_recomputed_instance_and_disk_removed
+    design_frozen: true
+    gradient_definition: spatial_Gaussian_cue_reliability_field_contrast_fixed
+    approved_gpu_hours: 2
+    instance_provisioned: true
+    scientific_hypotheses_supported: false
+    source_and_logs: cpu-angad:~/symm/results/map_dynamics/gpu_preparation_20261017
+    existing_scope: legacy_C2_world_and_pRNN_with_separate_visibility_and_reliability
+    device_support: [CPU_or_CUDA_constructor, CUDA_checkpoint_RNG, CPU_diagnostic_exports]
+    package_extras: {CPU: science, CUDA: science-gpu, mutually_exclusive: true}
+    lock_check: {command: uv lock, exit_code: 0, log: lock.log}
+    focused_check:
+      command: MAP_DYNAMICS_LEGACY_ROOT=legacy_reference uv run --locked --extra science pytest -q tests/test_x1.py::test_encoder_checkpoint_continuation_restores_exact_updates
+      result: {passed: 1, skipped: 1, warnings: 1, exit_code: 0}
+      log: device_check.log
+      limitation: CUDA_case_skipped_on_CPU_host_no_GPU_execution_claim
+      warning: inherited_legacy_TorchScript_deprecation
+    red:
+      result: {failed: 1, skipped: 1, warnings: 1, exit_code: 1}
+      log: gpu_device_before.log
+      reason: learner_rejected_device_argument_before_implementation
+    cloud_candidate:
+      project: cedar-gearbox-478600-d7
+      zone: us-central1-a
+      machine_type: g2-standard-4
+      GPU: nvidia-l4
+      provisioning_model: SPOT
+      quota_check: regional_spot_L4_quota_available_not_a_capacity_reservation
+      image_project: ubuntu-os-accelerator-images
+      image: ubuntu-accelerator-2404-amd64-with-nvidia-580-v20261016
+      required_launch_controls: [user_supplied_max_run_duration, automatic_termination, incremental_archive, one_writer, managed_runner]
+      instance: map-dynamics-l4-pilot-20261017
+      instance_start: '2026-10-17T12:06:37.024Z'
+      max_run_duration_seconds: 7200
+      automatic_restart: false
+      termination_action: DELETE
+      boot_disk_auto_delete: true
+      managed_service: map-dynamics-pilot.service
+      launch_record: cpu-angad:~/symm/results/map_dynamics/spatial_L4_pilot_20261017/launch.json
+      final_instance_state: deleted
+      boot_disk_removed: true
+      allocation_record: gs://perseus-swe-rl/scratch/map_dynamics/spatial_L4_pilot_20261017/closeout.json
+      allocation_wall_upper_bound_seconds: 1582.544
+      allocation_within_authorized_limit: true
+      future_automatic_runs_authorized: false
+    frozen_pilot:
+      config: configs/protocols/X1_spatial_L4_pilot.yaml
+      scope: exploratory_learning_pilot_not_a_confirmatory_campaign
+      owner: implementer
+      question: Does the fixed learner acquire cue-dependent responses immediately and after a delay at declared reliability sites?
+      world: pinned_C2_18_by_18_arena
+      cue_field: Gaussian_distance_to_nearest_of_centers_4_4_and_15_15_sigma_3_cells_floor_half_peak_one
+      exposure: one_symbol_at_known_start_site_then_cue_removed
+      observer: public_fixed_start_protocol_determines_site_reliability_no_analyst_state_input
+      visual_path: identity
+      recurrent_model: pinned_pRNN_cell_32_units
+      primary_contrast: task_only_immediate_versus_delayed_within_each_site
+      secondary_contrast: joint_versus_task_only_at_near_delayed_site
+      controls: [null_immediate, null_delayed, exact_observer, paired_twins_and_queries]
+      split: fitting_validation_testing_by_trajectory_family_all_twins_and_queries_together
+      replicate_unit: independently_initialized_network
+      primary_metrics: [policy_accuracy, bayes_decision_accuracy, context_linear]
+      recognition_criterion: near_immediate_policy_accuracy_at_least_0_9_at_final_fixed_checkpoint
+      stopping: fixed_update_or_wall_time_budget_never_observed_performance
+      selection: all_declared_arms_seeds_failures_and_time_limits_reported
+      inference_boundary: site_comparisons_change_local_views_and_reliability_and_do_not_isolate_a_causal_gradient_effect
+      information_boundary: failed_readout_is_not_proof_that_information_is_absent
+      scientific_hypotheses_supported: false
+      scientific_campaign_authorized: false
+      GPU_limit: one_L4_instance_with_max_run_duration_7200_seconds_including_setup_no_automatic_restarts
+      output: /var/lib/map-dynamics/pilot
+      durable_archive: gs://perseus-swe-rl/scratch/map_dynamics/spatial_L4_pilot_20261017/
+    spatial_check:
+      command: MAP_DYNAMICS_LEGACY_ROOT=legacy_reference uv run --locked --extra science pytest -q tests/test_x1.py::test_spatial_cue_field_is_symmetric_and_observer_uses_site_reliability
+      red: {failed: 1, warnings: 1, exit_code: 1, log: spatial_before.log}
+      result: {passed: 1, warnings: 1, exit_code: 0, log: spatial_after.log}
+      verified: [exact_field_symmetry, ordered_site_reliability, observer_likelihood_at_each_site, delayed_twin_identity, invisible_cue_null]
+    GPU_smoke:
+      command: uv run --locked --extra science-gpu pytest -q tests/test_x1.py::test_spatial_cue_field_is_symmetric_and_observer_uses_site_reliability tests/test_x1.py::test_encoder_checkpoint_continuation_restores_exact_updates
+      result: {passed: 3, warnings: 1, exit_code: 0}
+      GPU: NVIDIA_L4
+      logs: gs://perseus-swe-rl/scratch/map_dynamics/spatial_L4_pilot_20261017/gpu-smoke.log
+      boundary: software_contracts_verified_not_learning_quality
+    pilot_results:
+      status: complete_pilot
+      declared_runs: 18
+      attempted_runs: 18
+      completed_runs: 18
+      GPU_job_exit_code: 0
+      seeds: [9, 10]
+      updates_per_run: 1000
+      testing_trials_per_network: 128
+      testing_families_per_network: 32
+      independent_replicate_unit: network_not_trial
+      recognition_eligible_runs: 2
+      recognition_passed_runs: 2
+      near_immediate_initial_accuracy: [0.5, 0.5]
+      accuracy_by_condition_in_seed_order:
+        near_immediate: [1.0, 1.0]
+        middle_immediate: [0.65625, 0.75]
+        far_immediate: [0.5, 0.5]
+        null_immediate: [0.5, 0.5]
+        near_delayed: [0.5, 0.5]
+        middle_delayed: [0.5, 0.5]
+        far_delayed: [0.5, 0.5]
+        null_delayed: [0.5, 0.5]
+        near_joint_delayed: [0.5, 0.5]
+      immediate_capacity_established_for_near_site: true
+      delayed_task_learned_within_budget: false
+      recomputation: CPU_policy_from_checkpoint_and_recorded_states_matches_all_CUDA_endpoint_accuracies
+      analysis_exit_code: 0
+      script: scripts/summarize_spatial_pilot.py
+      summary: cpu-angad:~/symm/results/map_dynamics/spatial_L4_pilot_20261017/pilot/policy_summary.json
+      table: cpu-angad:~/symm/results/map_dynamics/spatial_L4_pilot_20261017/pilot/policy_summary.csv
+      source_results: cpu-angad:~/symm/results/map_dynamics/spatial_L4_pilot_20261017/pilot
+      archive: gs://perseus-swe-rl/scratch/map_dynamics/spatial_L4_pilot_20261017/
+      analysis_archive: gs://perseus-swe-rl/scratch/map_dynamics/spatial_L4_pilot_20261017/analysis.tar.gz
+      interpretation: near_site_immediate_recognition_succeeds_delayed_learning_remains_at_chance_in_this_budget
+      limitation: two_networks_per_condition_in_one_layout_do_not_identify_forgetting_vs_optimization_or_unused_information
+      scientific_hypotheses_supported: false
+    remaining: []
+    next_scientific_work: inspect_existing_decoder_trajectories_then_delayed_supervised_capacity_control_before_a_forgetting_claim
+    sources:
+      runtime_limit: https://docs.cloud.google.com/compute/docs/instances/limit-vm-runtime
+      G2_setup: https://docs.cloud.google.com/ai-hypercomputer/docs/create/create-vm-g2
+      CUDA_dependencies: https://docs.astral.sh/uv/guides/integration/pytorch/
+      CUDA_RNG: https://docs.pytorch.org/docs/stable/generated/torch.cuda.set_rng_state.html
+  sources:
+    levenstein:
+      url: https://doi.org/10.1101/2024.04.28.591528
+      version: bioRxiv_v2_2024_06_04
+      checked: full_text_snapshot_read_in_this_thread
+      supports: prior_experience_and_cortical_hierarchy_are_explicit_future_directions_not_novel_by_themselves
+      excerpt: Future work could explore how sequential prediction behaves in networks with structured initializations and/or training on multiple continuously learned environments.
+    sabrina_du:
+      url: https://msurjonline.mcgill.ca/article/view/437
+      doi: 10.26443/msurj.v21i2.437
+      checked: journal_abstract_and_McGill_poster_read_in_this_thread
+      publication_type: showcase_proceedings_abstract
+      supports: sensory_prediction_error_as_intrinsic_reward_for_actor_critic_exploration_is_prior_work
+      excerpt: used its prediction error as the intrinsic reward to train an Actor-Critic agent
+      correction: supersedes_older_failed_identity_search_no_name_substitution_is_needed
+    fiser:
+      url: https://pubmed.ncbi.nlm.nih.gov/27618309/
+      checked: primary_abstract
+      supports: experience_changes_spatial_expectations_in_mouse_V1
+      excerpt: activity of neurons in layer 2/3 of mouse primary visual cortex (V1) becomes increasingly informative of spatial location
+    sun:
+      url: https://doi.org/10.1038/s41586-024-08548-w
+      checked: primary_full_text_read_in_this_thread
+      supports: final_codes_and_learning_trajectories_are_distinct_model_tests
+      excerpt: CSCG uniquely replicates both the end-state and the step-by-step learning trajectory observed in animals
+    madar:
+      url: https://doi.org/10.1038/s41593-025-01894-6
+      checked: primary_abstract_read_in_this_thread
+      supports: learning_rule_comparisons_against_measured_place_field_shifts_already_exist
+      excerpt: behavioral timescale synaptic plasticity (BTSP), rather than Hebbian spike-timing-dependent plasticity (STDP), best explains PF shifting dynamics
+    lin:
+      url: https://arxiv.org/abs/2510.09951v3
+      checked: primary_abstract_and_methods_read_in_this_thread
+      publication_status: accepted_ICLR_2026
+      supports: input_sparsity_and_memory_architecture_interactions_are_quantified_prior_work
+      excerpt: but not under dense input
+  next:
+    - Establish successful immediate-response learning and matched training before interpreting delayed cue failures as forgetting.
+    - Develop scene-embedded cues and independent layouts with declared observation contracts.
+    - Freeze a scientific pilot with independent network replicates and a hard budget before GPU training.
+    - Implement rearing and state-dependent policy comparisons after the perception pilot is interpretable.

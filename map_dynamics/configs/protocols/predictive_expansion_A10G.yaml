@@ -1,0 +1,88 @@
+schema_version: 1
+experiment_id: predictive-expansion-A10G-v1
+mode: exploratory_controlled_pilot
+owner: root_agent
+seeds: [41, 42, 43]
+frames: 64
+anchors: [15, 23, 31, 39, 47]
+reference_width: 128
+reference_cell: pinned_LayerNormRNNCellEager
+reset: deterministic_zero_per_episode_or_declared_window
+noise_std: 0
+future_movement: withheld_zero
+main_horizon: 5
+horizons: [1, 5, 15]
+primitive_action_probabilities: {A: [0.2, 0.05, 0.65, 0.1], B: [0.05, 0.2, 0.65, 0.1]}
+training:
+  epochs: 40
+  candidate_batches: [128, 256]
+  batch_selection: Maximum validation-only aggregate examples per second across rnn and window16; fixed before testing.
+  optimizer: Adam
+  learning_rate: 0.001
+  gradient_clip: 1
+  curriculum_block_epochs: 5
+  common_adaptation_epochs: 10
+  transfer_epochs: 10
+  optimizer_control_SGD_learning_rate: 0.01
+  hoist_input_projection: true
+  precision: float32
+  compile: false
+evaluation:
+  independent_draws_per_regime: 8
+  trajectories_per_draw: 16
+  offsets: every_offset_within_the_scored_horizon
+  primary: Future RGB MSE by offset and condition, plus paired initialization differences.
+  aliasing: Complete-current-input twins; actual-policy exact history and current-input observers; natural identical-history controls.
+  geometry: Save anchor states; geometry-only claims remain secondary and require motion/history nuisance controls.
+  equivalence_margin_MSE: 0.0005
+  equivalence_boundary: Proposed practical tolerance fixed before fresh evaluation; three seeds give descriptive comparisons, not a powered equivalence study.
+splits:
+  movement_map_seed: 8101
+  fitting_sequence_seed: 1000000
+  validation_sequence_seed: 2000000
+  testing_sequence_seed: 3000000
+  transfer_fitting_sequence_seed: 4000000
+  transfer_testing_sequence_seed: 5000000
+  selection: All seeds and fixed endpoints; no setting or arm is selected using final testing.
+  unit: Complete trajectory draw including every starting-state twin and time point.
+experiments:
+  P1: {regimes: [A, B], families: [linear, mlp, reset, window4, window16, rnn]}
+  P2:
+    training: reuse_P1_P3_P8
+    observer: actual_map_mixture_and_complete_arrival_motion
+    contexts_or_queries: absent
+    challenge_anchor: 47
+    positive: At most eight input-twin pairs per draw, selected by different exact history forecasts without model scores or realized future errors.
+    impossible: At most eight appearance-and-heading pairs per draw, with identical legal no-op histories through anchor47 and different hidden-state future expectations.
+    negative_oracle: Conditional pair prior and known no-op intervention; analytic squared-error risk. This intervention is not an in-distribution learning criterion.
+    validation_seed: 2100000
+    testing_seed: 3100000
+    regime_B_seed_offset: 10000
+  P3: {regimes: [A, B], families: [rnn, window16], additional_horizons: [1, 15]}
+  P4: {worlds: [base, distinct, barrier1, barrier2, barrier3], families: [rnn, window16, reset], regime: A, sampling: fixed_primitive_action_probabilities_across_layouts}
+  P5: {world: cues, fields: [visibility_uniform, visibility_up, visibility_down, reliability_uniform, reliability_up, reliability_down], families: [rnn, window16, reset], regime: A}
+  P6: {schedules: [AB, BA, interleaved], family: rnn, adaptation: common_balanced, optimizer_branches: [continued, reset]}
+  P7: {worlds: [base, recolor, barrier1, barrier2,barrier3], family: rnn, modes: [frozen, head, full, scratch], local_controls: [scratch_mlp, pretrained_reset_full], source: fixed_P4_base_A_endpoint, sampling: same_fixed_primitive_action_policy_as_P4}
+  P8: {controls: [gru67, rnn500, reconstruction, SGD, shuffle], regime: A, family_reference: rnn128}
+resources:
+  AWS_total_cap_USD: 50
+  maximum_instance_seconds: 28800
+  instance: g5.xlarge
+  GPU: A10G
+  concurrent_GPU_workers: 1
+  host_memory_GiB: 12
+  CUDA_memory_GiB: 8
+  output_GiB: 4
+  source_and_checkpoint_policy: No retries, replacement instance, deadline extension, or silent truncation of the declared matrix.
+amendments:
+  - Reference width128, zero reset and noiseless dynamics isolate predictive history; this is a versioned experiment, not numerical replication of the previous width500 noisy pilot.
+  - Direct linear/MLP heads differ from autonomous recurrent rollout; the reset-at-anchor native model controls that decoder difference.
+  - Horizons beyond direct-head training are not scored for linear/MLP; recurrent extrapolation is labelled separately.
+  - P5 masks both possible stochastic marker colors in its primary target; complete RGB error remains a secondary output.
+  - Curriculum favored-order prediction is AB better than balanced interleaving on common-adaptation MSE; BA is the reverse-order control. A null or reverse effect rejects that proposal.
+  - Existing reviewed C2 arena and paired-barrier design supply layouts; render every actual variant before scientific training.
+  - P4/P7 use identical primitive-action probabilities across layouts, with a common physical evaluation-start pool. Visits can change after collisions; uniform per-frame exposure is not claimed for these arms.
+  - Barrier arms change rendered walls as well as legal transitions; a successful contrast does not isolate connectivity from sensory consequences.
+  - P7 source endpoints are P4 base models under the same primitive-action policy. This avoids attributing a source-to-transfer policy change to connectivity.
+  - P5 excludes stochastic marker pixels from its primary target but does not implement an exact uncertainty bound for all remaining sensory futures.
+  - This cap and worker do not modify or share funding with the separate multisensory campaign.

@@ -1,0 +1,55 @@
+schema_version: 1
+experiment_id: cue-relocation-A10G-v1
+mode: exploratory_controlled_pilot
+owner: root_agent
+question: Does predictive transfer after landmark relocation exceed matched current-view prediction?
+seeds: [71, 72, 73]
+families: [rnn, reset]
+width: 128
+geometry: square
+source_cues: distinct
+target_cues: [distinct, relocated]
+transfer_modes: [frozen, full, scratch]
+frames: 64
+anchors: [15, 23, 31, 39, 47]
+horizon: 5
+movement: permutation_maps_seed8101_regimeA
+input: RGB147_speed1_axis_heading4_previous_action4_spare_zero1
+future_inputs: zero
+training:
+  source_epochs: 40
+  adaptation_epochs: 10
+  batch_size: 256
+  optimizer: Adam
+  learning_rate: 0.001
+  gradient_clip: 1
+  source_seed: 6100000
+  adaptation_seed: 6400000
+  minibatch_seed: 6600000
+evaluation:
+  validation_seed: 6200000
+  testing_seed: 6500000
+  draws: 8
+  trajectories_per_draw: 16
+  curve_epochs: [0, 2, 5, 10]
+  primary: Paired recurrent-minus-reset full-RGB MSE at each offset before adaptation on relocated cues.
+  adaptation_primary: Paired recurrent-minus-reset normalized trapezoidal adaptation-average full-RGB MSE.
+  secondary: Stable-scene MSE excluding pixels changed by relocation in either world; unchanged-arena contrast; pretrained-minus-scratch adaptation error.
+  reporting: Every seed, offset, condition and curve point; no endpoint selection or pixel p-values.
+  limits: An advantage is evidence for useful history in this task, not proof of a spatial map or biological mechanism.
+  selection: No model or layout selection using final testing; validation is engineering-only.
+resources:
+  AWS_total_cap_USD: 20
+  maximum_instance_seconds: 7200
+  maximum_instances: 1
+  host_memory_GiB: 12
+  CUDA_memory_GiB: 8
+  output_GiB: 1
+  retries: 0
+  deadline_extension: false
+  provider: AWS
+  instance: g5.xlarge
+  GPU: A10G
+  archive: new_unique_prefix_required
+failure_interpretation: Retain failed and deadline-censored cases; failed parents block their children; never impute scores.
+boundary: Fresh source models are required because the four-landmark arena differs from archived legacy training arenas. The closed expanded campaign is preserved.

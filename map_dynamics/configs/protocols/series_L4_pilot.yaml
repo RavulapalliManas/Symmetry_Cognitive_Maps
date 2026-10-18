@@ -1,0 +1,66 @@
+schema_version: 1
+experiment_id: approved-series-pilot
+purpose: series_exploratory_GPU_pilot
+status: frozen_pilot
+frozen_date: '2026-10-17'
+device: cuda
+legacy_root: legacy_reference
+approved_gpu_hours: 2
+max_wall_seconds: 4200
+max_wall_seconds_per_arm: 100
+max_host_mem_gib: 8
+max_gpu_mem_gib: 4
+threads: 2
+seed_order: [9, 10]
+forced_updates: 200
+active_updates: 32
+checkpoint_every: 100
+batch_families: 8
+evaluation_families: 24
+active_episodes: 4
+evaluation_episodes: 8
+active_max_steps: 64
+hidden_size: 32
+prediction_horizon: 2
+delay: 24
+learning_rate: 0.001
+noise_std: 0.03
+learning_success_is_not_a_stopping_rule: true
+independent_unit: initialized_network
+memory_probe_unit: inherited_parent_network_not_an_independent_replication
+selection: all_declared_arms_all_seeds_no_retries
+split: paired_contexts_and_queries_stay_in_one_route_family
+active_evaluation: fixed_reset_seeds_greedy_and_sampled_policies
+limitations:
+  - Exploratory engineering pilot; not a confirmatory test of the original hypotheses.
+  - Route endpoints and sensory exposure differ in spatial and transfer arms.
+  - Spatial arms sample the peak of each field; they test location, not differences in cue reliability.
+  - Active tasks use reserved-pixel encounter signals; natural landmark recognition remains separate.
+  - Modeled energy stays fixed within each episode; goal utility depends on that energy.
+  - Sparse rewards may fail within this budget; failed learning is retained.
+  - One barrier layout does not establish generalization across layouts.
+arms:
+  - {id: relevance_shared, experiment: relevance, kind: forced, task: {rule: shared_rule}}
+  - {id: relevance_specific, experiment: relevance, kind: forced, task: {rule: context_specific_rule}}
+  - id: spatial_reference
+    experiment: spatial
+    kind: forced
+    task: {cue_step: 10, cue_position: [4, 4], cue_field: {center: [4, 4], sigma_cells: 3.0}}
+  - id: spatial_cue_shift
+    experiment: spatial
+    kind: forced
+    task: {cue_step: 10, cue_position: [8, 4], cue_field: {center: [8, 4], sigma_cells: 3.0}}
+  - id: spatial_decision_shift
+    experiment: spatial
+    kind: forced
+    task: {cue_step: 10, cue_position: [4, 4], decision_position: [15, 7], cue_field: {center: [4, 4], sigma_cells: 3.0}}
+  - {id: memory_probes, experiment: memory, kind: probes, parent: relevance_specific}
+  - {id: checking_cheap, experiment: checking, kind: active, mode: predictive_stop_gradient_actor, environment: {checking_cost: 0.0}}
+  - {id: checking_costly, experiment: checking, kind: active, mode: predictive_stop_gradient_actor, environment: {checking_cost: 0.1}}
+  - {id: checking_null, experiment: checking, kind: active, mode: predictive_stop_gradient_actor, environment: {checking_cost: 0.0, cue_reliability: 0.5}}
+  - {id: checking_task_only, experiment: checking, kind: active, mode: task_only, environment: {checking_cost: 0.0}}
+  - {id: rearing_reliable, experiment: rearing, kind: forced, early_reliability: 1.0, common_reliability: 0.75}
+  - {id: rearing_uninformative, experiment: rearing, kind: forced, early_reliability: 0.5, common_reliability: 0.75}
+  - {id: needs_high, experiment: needs, kind: active, mode: task_only, environment: {goal_mode: needs, energy: 1.0}}
+  - {id: needs_low, experiment: needs, kind: active, mode: task_only, environment: {goal_mode: needs, energy: 0.25}}
+  - {id: transfer_barriers, experiment: transfer, kind: forced, layout: barriers, parent: relevance_specific, initialization: parent_weights_fresh_optimizer}

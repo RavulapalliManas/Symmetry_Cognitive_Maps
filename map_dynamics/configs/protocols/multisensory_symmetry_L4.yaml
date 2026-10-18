@@ -1,0 +1,96 @@
+experiment_id: multisensory_symmetry_20261018_0150a315
+mode: exploratory_controlled_comparisons
+question: How do symmetry-breaking sensory histories, architecture and population width change retained room information and population topology?
+owner: root_agent_single_writer
+replicate_unit: network_initialization_seed
+seeds: [0, 1, 2]
+families: [rnn, gru, transformer]
+widths: [128]
+objectives: [prediction, context]
+world:
+  n_rooms: 4
+  side: 5
+  steps: 64
+  seed: 9017
+  topology: ring
+  noise_std: 0.0
+  cue_duration: 3
+  max_bytes: 536870912
+comparisons:
+  - name: sensory_evidence
+    conditions:
+      - &none {name: no_cue, odor: none, social: none}
+      - &continuous {name: continuous_odor, odor: continuous, social: none}
+      - &transient {name: transient_odor, odor: transient, social: none}
+      - {name: parity_odor, odor: complementary, social: none}
+  - name: repeated_cue_negative_control
+    families: [gru]
+    conditions: [{name: repeated_odor, odor: repeated, social: none}]
+  - name: other_agent_information
+    conditions:
+      - {name: symmetric_agent, odor: none, social: symmetric}
+      - {name: anchored_agent, odor: none, social: informative}
+      - {name: matched_object, odor: none, social: moving_object}
+  - name: combined_evidence
+    families: [gru]
+    conditions: [{name: parity_and_agent, odor: complementary, social: informative}]
+  - name: population_width
+    widths: [64]
+    conditions: [*none, *continuous, *transient]
+  - name: shared_task_control
+    objectives: [shared]
+    conditions: [*none, *continuous, *transient]
+training:
+  steps: 3000
+  batch_size: 256
+  benchmark_batches: [64, 256, 512]
+  benchmark_selection: One common batch chosen by aggregate training throughput; no scientific scores enter selection.
+  lr: 0.001
+  layers: 1
+  noise_std: 0.01
+  activity_weight: 0.0
+  loss_start_t: 4
+  n_train_paths: 128
+  n_test_paths: 64
+  analysis_paths: 32
+  snapshot_steps: [0, 300, 1000, 3000]
+  log_every: 100
+  max_mem_mb: 12288
+transfer:
+  topology: chain
+  adaptation: none
+  split: transfer
+analysis:
+  max_points: 256
+  max_fit_points: 4096
+  max_map_points: 8192
+  max_memory_bytes: 2147483648
+  start_t: 4
+  sample_seed: 1729
+  n_shuffles: 5
+  maxdim: 1
+  min_state_count: 2
+estimands:
+  - Paired seed differences in held-out room decoding and context-goal error, relative to initialization and current input.
+  - Cue-by-objective and cue-by-architecture interactions; width contrast remains a population constraint, not an equal-memory comparison.
+  - Persistence lifetimes on full training-standardized activity, with independent-unit shuffles and training-fitted time-mean subtraction.
+  - Frozen-model ring-to-chain transfer on fresh independent trajectories, without adaptation or test-score selection.
+selection: Every registered run and fixed checkpoint; failed and deadline-censored arms remain in the denominator.
+limits:
+  approved_total_usd: 50
+  max_instance_hours: 16
+  storage_transfer_reserve_usd: 5
+  n_gpu: 1
+  gpu: NVIDIA_L4
+  provisioning: on_demand
+  cuda_memory_gib: 20
+  worker_memory_gib: 12
+  retries: No automatic new allocation; all attempts share the original absolute campaign deadline.
+boundaries:
+  - Abstract ray-based vision and prescribed odor fields; no naturalistic sensor or animal-data claim.
+  - Scripted agent and byte-identical moving object distinguish information access; they do not test social cognition.
+  - Equal final population width does not equal parameter count or complete memory capacity across architecture families.
+  - Refitted decoding does not establish behavioral use or information absence; trained-head error is reported separately.
+  - Persistent homology does not identify an attractor, a grid cell, or equivalence between neural topology and arena topology.
+  - Paired trajectory twins and checkpoints are dependent observations; independent network seeds define replication.
+  - Active policy learning, rearing and internal-needs branches remain visible in the maintained program and are not executed by this campaign.

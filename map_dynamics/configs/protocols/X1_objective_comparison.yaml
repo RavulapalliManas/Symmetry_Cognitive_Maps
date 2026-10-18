@@ -1,0 +1,194 @@
+schema_version: 1
+experiment_id: X1-objective-comparison
+status: AWS_A10G_on_demand_authorized_launching
+date: '2026-10-18'
+owner: root_agent
+mode: exploratory_feasibility_not_confirmatory
+question: Does context-dependent task learning change context retention while preserving reusable spatial coding under identical sensory experience?
+parent_protocol: configs/protocols/X1.yaml
+scientific_status: hypotheses_untested
+authorization: User approves on-demand A10G with a USD10 ceiling. One allocation retains the remaining6915-second cap including setup through shutdown. No automatic replacement or retry.
+execution_authorized: true
+launchable: true
+
+design:
+  initialization_seeds: [21, 22, 23]
+  replicate_unit: Independently initialized network; pair objective and rule contrasts within each seed.
+  shared_rule: response_equals_current_query
+  context_specific_rule: response_equals_query_XOR_context
+  main_arms:
+    - {id: predictive, mode: predictive_only, rule: shared_rule, score_rules: [shared_rule, context_specific_rule]}
+    - {id: joint_shared, mode: joint, rule: shared_rule}
+    - {id: joint_context, mode: joint, rule: context_specific_rule}
+    - {id: task_shared, mode: task_only, rule: shared_rule}
+    - {id: task_context, mode: task_only, rule: context_specific_rule}
+  positive_controls:
+    - id: context_supervised
+      mode: context_supervision_only
+      target: true_context_at_final_response
+      loss: cross_entropy_only
+      prediction_weight: 0.0
+      value_weight: 0.0
+      entropy_weight: 0.0
+      boundary: Capacity control for retaining context; not a response-policy or neuroscience comparator.
+  predictive_reuse: Train predictive once per seed because sensory input and prediction loss are identical across response rules. Two diagnostic response rules are not two trained replicates.
+  proposed_main_networks: 15
+  proposed_control_networks: 3
+  proposed_total_networks: 18
+  selection: All declared seeds and arms, including failures; no best-seed selection or replacement runs.
+
+task:
+  implementation_to_reuse: src/map_dynamics/series_tasks.py:FixedHorizonCueTask
+  world: C2World
+  layout: existing_18_by_18_C2
+  horizon_transitions: 64
+  frames: 65
+  cue_duration: 1
+  cue_contrast: 1.0
+  cue_reliability: 0.95
+  cue_field: null
+  heading: axis
+  cue_age_steps: [4, 8, 16, 32, 64]
+  training_schedule: Repeat a seeded permutation of all cue ages per five updates; use the identical sequence for every arm and seed.
+  cue_position_boundary: Cue age changes its position and pre-cue history on the fixed route. Conclusions concern these matched routes, not a pure duration effect.
+  context_boundary: Restrict paired routes to corresponding domains using the existing task; do not reinterpret context after an unhandled domain crossing.
+  permitted_inputs: RGB_view_speed_axis_heading_previous_forced_action
+  excluded_inputs: [true_context, coordinates, cue_age, family_id, future_motion, current_response_reward]
+  information_contract: Cue and query are identical across rules; rule changes only the reward target. Analyst labels never enter policy inputs.
+
+model:
+  cell: pinned_legacy_LayerNormRNNCellEager
+  hidden_size: 500
+  prediction_horizon: 5
+  truncation_steps: 200
+  visual_encoder: identity
+  noise_std: 0.03
+  hidden_init_sigma: 0.1
+  initialization: Fresh weights; exact copies within each seed across arms before any update.
+  boundary: New task-learning protocol with the preserved cell; not reproduction of the legacy optimizer or trained checkpoints.
+
+learning:
+  optimizer: Adam
+  learning_rate: 0.001
+  rollout_updates: 1200
+  epochs_per_rollout: 2
+  optimizer_steps_per_network: 2400
+  batch_families: 8
+  trials_per_family: 4
+  prediction_weight: 1.0
+  value_weight: 0.5
+  entropy_weight: 0.01
+  ppo_clip: 0.2
+  gradient_clip: 1.0
+  advantage_normalization: false
+  prediction_target: Existing raw_RGB over realized future movement on an isolated branch.
+  task_loss: Existing terminal-response PPO; no actor loss on forced movement.
+  joint_boundary: Task pressure includes actor, critic, and entropy gradients. This comparison does not isolate their individual contributions.
+  checkpoints_at_updates: [0, 200, 400, 600, 800, 1000, 1200]
+  work_order: Round-robin checkpoint blocks across every arm and seed; restore complete optimizer and random state at each block.
+  matching: Match sensory banks, cue draws, reset/noise samples, delay sequence, updates and epochs. Log interactions and predictive target counts separately.
+  prediction_compute_boundary: Predictive modes require more computation per update; report runtime rather than treating equal wall time as equal training.
+
+randomness_and_splits:
+  root_seed: 20261018
+  derivation: NumPy SeedSequence([root_seed, stream_id, initialization_seed, update_or_bank_id, role_id]). Record every resolved seed in the manifest.
+  common_streams: Use initialization_seed0 for route, cue, delay-order and family-split streams so their external data match across model seeds. Route bank_id is fixed across diagnostic cue ages.
+  per_model_streams: Use the declared initialization seed for model, reset/noise and action streams. Separate noise by fitting/validation/testing role after splitting whole families.
+  stream_ids: {model: 1, training_route: 2, training_noise: 3, action: 4, diagnostic_route: 5, diagnostic_noise: 6, family_split: 7, delay_order: 8, analysis: 9}
+  role_ids: {training: 0, fitting: 1, validation: 2, testing: 3}
+  pairing: External routes and cues are common across seeds and arms. Reset/noise are paired across arms within a seed. Action draws use their separate stream.
+  diagnostic_families_per_age: 96
+  family_roles: Equal whole-family fitting, validation, and testing splits; twins and both queries remain together across all ages and checkpoints.
+  testing_noise: Testing reset/noise seeds differ from training, fitting, and validation seeds. Never use the previous evaluation seed1701.
+  diagnostic_routes: Use a separate route stream from training. Save concrete banks and identifiers before evaluation.
+  final_testing: Seal final testing labels and scores until the fixed training endpoint or resource stop. Earlier plots use fitting and validation families.
+  adaptation: No head replacement, test-chosen decoder, threshold tuning, or new evaluation seeds after testing results appear.
+
+measurements:
+  context_retention:
+    feature: Hidden state at frame63, before the final query at frame64.
+    actual_cue_ages: [3, 7, 15, 31, 63]
+    target: true_context
+    estimator: StandardScaler_then_LogisticRegression_C1_max_iter1000_random_state0
+    fitting: Fit one pooled-age decoder on fitting families; evaluate separately at each age on testing families.
+    primary_summary: Equal-weight mean of the testing accuracies across the five actual cue ages.
+    primary_contrast: Within-seed joint_context_minus_joint_shared; report the predictive baseline and task_context_minus_task_shared alongside it.
+    secondary: Age-specific linear and fixed five-neighbor distance-weighted decoders; chance linear decoding is not absence of information.
+  spatial_reuse:
+    feature: Same pre-query states and family split as context retention.
+    coordinate_target: For context0 use (x,y); for context1 use (19-x,19-y). These orbit coordinates remain analyst labels.
+    fitting: Estimate each context's population mean on fitting families only. Subtract its fixed fitting mean, then fit StandardScaler_and_Ridge_alpha1 on one context.
+    testing: Apply the unchanged readout to held-out families in the same and opposite contexts; reverse training context and average both directions.
+    outputs: [within_context_coordinate_MSE, cross_context_coordinate_MSE, cross_minus_within_MSE]
+    units: Mean squared error per coordinate in squared grid cells.
+    primary_contrast: Within-seed change in joint_context spatial errors relative to joint_shared and predictive, alongside its context-retention change.
+    baselines: [initial_untrained_network, current_RGB_and_motion_with_same_Ridge_pipeline, fitting_mean_coordinate]
+    support: Use the same paired routes, query balance, ages and coordinate support in every model. Never add alignment fitted on testing data.
+    boundary: Tests shared linear coordinate coding after removing fitting-set context offsets; not every possible shared geometry or proof of a cognitive map.
+  behavior:
+    task_agents: Original actor testing accuracy by response rule and cue age at frame64; never replace it.
+    predictive_agent: No trained actor; report fixed-setting diagnostic response decoding under both rules, separately from behavior.
+    learning_criterion: 0.9
+    capacity_criterion: Context-supervised control reaches 0.9 at every trained cue age on testing families.
+    boundary: These are feasibility criteria, not hypothesis significance thresholds.
+  sensory_prediction:
+    outputs: [raw_RGB_MSE, arena_RGB_MSE_excluding_first6_reserved_components]
+    baselines: [initial_network_prediction, repeat_current_frame]
+    evaluation: No-grad prediction branch with identical held-out movement; current policy and live state never receive future inputs.
+    boundary: Reserved cue/query pixels remain in the training loss. Their separate score prevents unpredictable overlay errors from being mistaken for arena-prediction failure.
+  reporting:
+    independent_n: Count completed networks from manifests; trajectories and cue ages are repeated measurements.
+    contrasts: Report each seed and its paired changes; this exploratory pilot does not estimate a confirmatory sample size or declare statistical significance.
+    no_pooling: Do not pool trials as independent network replicates or count the reused predictive model twice.
+
+interpretation:
+  candidate_support: Context-demand effects on retained context must accompany a usable spatial code and learned sensory prediction. Report all spatial errors; do not select a favorable axis.
+  tradeoff: Improved context retention with poorer spatial transfer indicates a tradeoff, not preserved spatial reuse.
+  no_effect: If the controls and task learning work but the predicted representation change is absent, report that null result without another repair branch.
+  learning_failure: If context supervision works but context-dependent policies fail, report a learning failure; do not infer irrelevance of task demand or a predictive-map mechanism.
+  capacity_failure: If the supervision control fails, do not interpret missing context coding as an identified mechanism.
+  sensory_only: If spatial scores show no learning beyond the untrained/current-input baselines, do not claim development of a learned spatial map.
+  censoring: Keep every interrupted and unrun arm. Primary endpoint is update1200; if incomplete, label its contrast unavailable. A separately labelled common earlier checkpoint may describe progress, never substitute a successful endpoint.
+  limits: One layout and an exploratory seed set cannot establish biological equivalence, a universal mechanism, active compensation, or transfer across environments.
+  preservation_boundary: Spatial preservation and null effects are descriptive pilot patterns. This draft does not define a confirmatory noninferiority margin or license an equivalence claim.
+
+proposed_resources:
+  status: AWS_replacement_authorized_with_remaining_aggregate_cap
+  cloud_provider: AWS_only
+  AWS_allocation_wall_seconds: 6915
+  compute: one_on_demand_A10G
+  total_GPU_wall_seconds: 7200
+  includes: [allocation_and_setup, profiling, training, evaluation, archive_and_shutdown]
+  setup_and_profile_seconds: 600
+  training_phase_seconds: 5400
+  analysis_archive_shutdown_reserve_seconds: 1200
+  per_network_training_seconds: 240
+  host_memory_GiB: 8
+  cuda_memory_GiB: 4
+  CPU_threads: 2
+  one_network_at_a_time: true
+  planning_bound: 2GiB runtime reserve + 64*32*65*(500+157)*4 graph bytes + 32*P parameter/optimizer bytes; evaluation is no_grad and streams one age bank at a time.
+  recording_bound: At most384*65*500*4 bytes for one activity bank; never accumulate multiple networks.
+  max_spatial_states_per_split: 4096
+  budget_enforcement: Independent allocation-age shutdown plus managed process deadlines; no automatic replacement instance, retries, time extensions, or reduced model/threshold after a cap binds.
+  storage: AWS instance scratch plus incremental S3 archives under a new single-writer run prefix.
+
+readiness:
+  executable_runner: scripts/run_objective_comparison.py
+  engineering_profile_command: PYTHONPATH=src python scripts/run_objective_comparison.py --root . --config configs/protocols/X1_objective_comparison.yaml --output /NEW/FLEET/PROFILE --profile --device cpu --max-wall-seconds 120
+  launch_command: PYTHONPATH=src python scripts/run_objective_comparison.py --root . --config configs/protocols/X1_objective_comparison.yaml --output /NEW/AWS/CAMPAIGN --device cuda --max-wall-seconds 6915 --archive-root s3://NEW_AUTHORIZED_PREFIX --allocation-deadline-utc ACTUAL_ALLOCATION_EXPIRY
+  existing_components: [src/map_dynamics/learning.py, src/map_dynamics/series_tasks.py, src/map_dynamics/diagnostics.py]
+  required_integration: []
+  implemented: Matched streams, pure supervision, round-robin checkpoint blocks, cross-context spatial scores, final-test separation, source snapshots, incremental S3 archives, and absolute process deadlines.
+  deployment_requirements: An independent VM allocation-lifetime shutdown and managed service must be installed by the paid-launch provisioning step. The Python process deadline alone is not a VM shutdown guarantee.
+  before_launch: Freeze the AWS source manifest, install independent AWS termination plus the guest deadline, and run the declared CUDA check inside the remaining aggregate budget.
+  CPU_profile: Completed once with the declared 500-unit model, 65 frames, 8 training families and 96 diagnostic families. Four objective paths run one update each; validation only. Full scientific training and CUDA remain unverified.
+  CPU_profile_artifact: cpu-angad:~/symm/results/map_dynamics/objective_comparison_preparation/profile/
+  source_revision: Actual CPU source hashes and snapshot are recorded in the profile source_manifest.json; campaign source freeze remains part of paid deployment.
+  source_boundary: Preserve supplied templates, claims, legacy reference, previous frozen protocols, and results.
+  dependencies: [CPU_profile, new_compute_approval, source_and_bank_freeze, managed_service_and_independent_VM_shutdown, CUDA_smoke]
+sources:
+  - docs/RESEARCH_SPEC.md
+  - docs/IMPLEMENTATION_PLAN.md
+  - https://scikit-learn.org/stable/common_pitfalls.html
+  - https://scikit-learn.org/stable/modules/cross_validation.html

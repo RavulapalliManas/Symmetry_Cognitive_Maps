@@ -1,0 +1,40 @@
+schema_version: 1
+experiment_id: learning-controls-calibration
+purpose: bounded_CPU_learning_calibration
+status: frozen_exploratory_calibration
+seed: 11
+device: cpu
+legacy_root: legacy_reference
+max_wall_seconds: 600
+max_wall_seconds_per_arm: 180
+max_mem_gib: 2
+threads: 1
+hidden_size: 32
+horizon: 24
+cue_ages: [0, 2, 4, 8, 16, 24]
+updates_per_stage: 200
+batch_families: 8
+evaluation_families: 24
+evaluation_seed: 20261018
+active_updates: 256
+active_episodes: 4
+evaluation_episodes: 16
+success_criterion: 0.9
+forced_mode: task_only
+learning_rate: 0.001
+noise_std: 0.03
+navigation_environment:
+  start_state: [4, 4, 0]
+  cue_position: [7, 4]
+  decision_position: [15, 8]
+  food_position: [15, 5]
+  other_position: [5, 4]
+  goal_mode: needs
+  energy: 1.0
+  max_steps: 8
+selection: Visible control first; navigation independent; direct-delay and curriculum comparisons require the visible control to pass. No retries.
+matching: Forced arms share initialization, routes, noise draws, fixed horizon, and total update budget. Only cue timing differs.
+boundary: One initialization for calibration; no confirmatory inference or architecture comparison until learning controls work.
+sources:
+  - https://proceedings.mlr.press/v97/haviv19a.html
+  - https://gymnasium.farama.org/api/env/

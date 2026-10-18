@@ -1,0 +1,49 @@
+schema_version: 1
+experiment_id: X1-P-spatial-pilot
+purpose: exploratory_GPU_learning_pilot
+status: frozen_pilot
+frozen_date: '2026-10-17'
+legacy_root: legacy_reference
+device: cuda
+approved_gpu_hours: 2
+max_wall_seconds: 4200
+max_wall_seconds_per_arm: 180
+max_gpu_mem_gib: 4
+max_host_mem_gib: 8
+threads: 2
+seed_order: [9, 10]
+updates: 1000
+checkpoint_every: 100
+batch_families: 16
+evaluation_families: 96
+hidden_size: 32
+prediction_horizon: 5
+visual_encoder: identity
+noise_std: 0.03
+hidden_init_sigma: 0.1
+learning_rate: 0.001
+prediction_weight: 1.0
+value_weight: 0.5
+entropy_weight: 0.01
+ppo_clip: 0.2
+ppo_epochs: 2
+gradient_clip: 1.0
+cue_duration: 1
+cue_contrast: 1.0
+cue_reliability: 1.0
+cue_field: {center: [4, 4], sigma_cells: 3.0}
+heading: axis
+rule: context_specific_rule
+immediate_recognition_criterion: 0.9
+selection_rule: all_arms_seeds_and_failures_reported_no_performance_based_stopping
+replicate_unit: independently_initialized_network
+arms:
+  - {id: near_immediate, start_state: [4, 4, 0], delay: 0, mode: task_only}
+  - {id: middle_immediate, start_state: [8, 4, 0], delay: 0, mode: task_only}
+  - {id: far_immediate, start_state: [12, 4, 0], delay: 0, mode: task_only}
+  - {id: null_immediate, start_state: [4, 4, 0], delay: 0, mode: task_only, cue_reliability: 0.5, cue_contrast: 0.0, cue_field: null}
+  - {id: near_delayed, start_state: [4, 4, 0], delay: 16, mode: task_only}
+  - {id: middle_delayed, start_state: [8, 4, 0], delay: 16, mode: task_only}
+  - {id: far_delayed, start_state: [12, 4, 0], delay: 16, mode: task_only}
+  - {id: null_delayed, start_state: [4, 4, 0], delay: 16, mode: task_only, cue_reliability: 0.5, cue_contrast: 0.0, cue_field: null}
+  - {id: near_joint_delayed, start_state: [4, 4, 0], delay: 16, mode: joint}

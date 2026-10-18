@@ -1,0 +1,58 @@
+schema_version: 1
+id: symmetry_causal_followup_CPU_v1
+mode: exploratory_post_campaign_followup
+authorization: Owner requests all experiments in RESULTS_AND_IDEAS section10.9; use existing bounded AWS CPU host only.
+source_selection: All six paired round3 base_tr and roomaux endpoints; no score selection.
+replicate_unit: Paired network initialization seed. Paths, stages and continuation branches are repeated measurements.
+seeds: [20, 21, 22, 23, 24, 25]
+source_archive: s3://pythia-fork-experiments-434457397267/capstate/acq/round3
+native_output:
+  stages: [initial, final]
+  modes: [native_masked, teacher_forced_reconstruction, prediction_feedback]
+  paths: 128
+  frames: 400
+  fitting_paths: 64
+  state_cap: 60000
+  pair_cap: 256
+  minimum_matched_recent_inputs: 8
+  bank_seed: 74183
+  pair_selection: Bank-only stratification by equal or different physical futures; never use model scores.
+  horizon: Trained checkpoint k; no extension after seeing eligibility or scores.
+  primary: Correct-future signed preference under intact and donor states, with matched controls.
+  failure_interpretation: No differing futures means unidentifiable, not absence of predictive memory use.
+withdrawal:
+  arms: [P_to_P, R_to_P, R_to_R]
+  updates: 1000
+  batch: 8
+  saved_endpoints: [0, 1000]
+  optimizer: Reset identical original RMSprop configuration in every continuation.
+  fresh_paths: {train: 512, validation: 128, test: 128}
+  split_seeds: {train: 79101, validation: 79102, test: 79103}
+  source_training_overlap: Reject exact duplicate archived training members or cross-split NPZs.
+  primary: Fixed-endpoint prediction error and room report; separate refitted decoding requires its own assay.
+  boundary: Bounded continuation tests stability over the declared updates, not asymptotic persistence.
+transfer:
+  source: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/predictive_expansion_20261018_4b1eaf68a711/campaign
+  corrected_arms: All failed P7 output-only arms.
+  comparators: Reuse every corresponding original completed P7 comparator; preserve original failed rows.
+  source_compatibility: Exact test targets, masks, repeat targets and draw IDs; initial predictions and activity within fixed tolerances.
+  atol: 0.000001
+  rtol: 0.00001
+  training: Original fixed data seeds, batch, horizon, widths and update budgets.
+population_replay:
+  status: Reuse existing bounded population analyses; new room replay requires identifiable native-output contrast.
+  excluded_claims: [attractor_dynamics_from_persistence, grid_cells_from_loops, social_cognition_from_scripted_entities]
+resources:
+  host: i-0ff587abd9c055629
+  region: us-east-1
+  new_instances: 0
+  memory_GiB: 2
+  CPU_quota_percent: 200
+  managed_runtime_seconds: 7200
+  original_absolute_stop_epoch: 1792374237
+  stop_rule: Use the earlier of the managed deadline and original stop. Never extend either.
+  storage_GiB: 4
+  stream_archive_seconds: 120
+  one_writer: One worker per experiment output directory.
+  preserve: [complete, failed, censored, blocked, notstarted]
+selection: No model-score selection, test tuning, horizon extension or hidden replacement runs.

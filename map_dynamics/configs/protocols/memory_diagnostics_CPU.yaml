@@ -1,0 +1,41 @@
+schema_version: 1
+experiment_id: memory-diagnostics-20261017
+purpose: bounded_exploratory_memory_diagnosis
+status: frozen_before_execution
+device: cpu
+threads: 1
+max_mem_gib: 2
+max_wall_seconds: 1080
+per_arm_seconds: 60
+initialization_seeds: [11, 12, 13]
+cue_ages: [0, 2, 4, 8, 16, 24]
+horizon: 24
+updates_per_age: 200
+batch_families: 8
+evaluation_families: 24
+evaluation_seed: 20261019
+schedules: [direct, sequential, mixed]
+objectives: [ppo, supervised_response]
+sensory_conditions: [moving_fixed_horizon, stationary_cue_first]
+hidden_size: 32
+learning_rate: 0.001
+noise_std: 0.03
+criterion: 0.9
+selection: Every declared arm and seed; fixed budgets; no retries, extensions, or timing exclusions.
+replicate_unit: Independently initialized network; seeds paired across conditions.
+estimands:
+  - Common versus age-specific linear readout on saved states.
+  - Sequential versus mixed timing exposure at matched age counts and optimizer steps.
+  - PPO versus explicit supervised response objective with identical agent inputs and auxiliary losses.
+  - Timing robustness on moving routes versus a stationary cue-first memory assay.
+  - Actual PPO loss gradients through hidden states on sampled training rollouts before selected updates.
+boundaries:
+  - Exploratory diagnosis following inspection of the pilot; not confirmatory neuroscience evidence.
+  - Stationary trials vary duration; moving trials vary cue position and pre-cue history.
+  - Direct stationary training has more transitions than the balanced schedules; optimizer steps remain matched.
+  - Supervised targets enter the training loss but never the agent inputs; this comparator has richer teaching information.
+  - No architecture-wide, animal, attractor, or irreversible-learning conclusion.
+sources:
+  - https://docs.pytorch.org/docs/2.14/generated/torch.autograd.grad.html
+  - https://scikit-learn.org/stable/modules/cross_validation.html
+  - https://proceedings.mlr.press/v97/haviv19a.html
