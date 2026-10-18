@@ -55,6 +55,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--protocol', type=Path, default=ROOT / 'configs/protocols/torus_anchoring_A10G.yaml')
+    parser.add_argument('--logged-only', action='store_true', help='Summarize only jobs present in status.jsonl')
     args = parser.parse_args()
     from map_dynamics.legacy import LegacyModules
     from map_dynamics.population_topology import persistence_summary
@@ -63,9 +64,13 @@ def main():
     config = yaml.safe_load(args.protocol.read_text())
     legacy = LegacyModules(ROOT / 'legacy_reference')
     rows = load(args.output)
-    status = {}
+    status, unparseable = {}, 0
     for line in (args.output / 'status.jsonl').read_text().splitlines():
-        row = json.loads(line)
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            unparseable += 1
+            continue
         status[row['id']] = row['status']
     layouts = [config['source']] + [t for t in config['targets'] if t != config['source']]
     layout_worlds = {name: build_world(legacy, name, config['group']) for name in layouts}
@@ -93,7 +98,7 @@ def main():
                                                                         keep_cells=common))
                                             for _ in range(config.get('null_draws', 9))]
         return null_cache[(layout, metric)]
-    planned = jobs(config)
+    planned = [j for j in jobs(config) if j['id'] in status] if args.logged_only else jobs(config)
     per_job, curves = [], []
     for job in planned:
         analysis = args.output / 'analysis' / job['id']
@@ -133,7 +138,7 @@ def main():
                      'residual_source': a['residual'], 'residual_target': b['residual']}
                     for a, b in zip(source_rows['anchoring'], final['anchoring'])]
         per_job.append(entry)
-    summary = {'protocol': str(args.protocol), 'denominator': {s: list(status.values()).count(s)
+    summary = {'protocol': str(args.protocol), 'unparseable_status_lines': unparseable, 'denominator': {s: list(status.values()).count(s)
                                                               for s in sorted(set(status.values()))},
                'planned': len(planned), 'jobs': per_job, 'curves': curves}
     (args.output / 'torus_summary.json').write_text(json.dumps(summary, indent=2, default=float) + '\n')

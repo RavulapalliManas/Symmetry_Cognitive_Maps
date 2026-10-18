@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import time
 import traceback
 from concurrent.futures import ProcessPoolExecutor
@@ -67,6 +68,8 @@ def main():
     parser.add_argument('--train-stop-seconds', type=float, default=2400)
     parser.add_argument('--device', default='cuda')
     parser.add_argument('--profile', action='store_true', help='Time two epochs of one source job and exit')
+    parser.add_argument('--conditions', nargs='*', help='Run only these condition tags, e.g. none-m00 none-m50')
+    parser.add_argument('--min-free-gb', type=float, default=15.0)
     args = parser.parse_args()
     import torch
     from map_dynamics.legacy import LegacyModules
@@ -78,6 +81,10 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     layouts = [config['source']] + [t for t in config['targets'] if t != config['source']]
     planned = jobs(config)
+    if args.conditions:
+        planned = [j for j in planned if f"{j.get('objects', 's1')}-m{int(round(100 * j.get('mask', 0.0))):02d}" in args.conditions]
+        if not planned:
+            raise ValueError(f'No jobs match conditions {args.conditions}')
     object_conditions = sorted({job.get('objects', 's1') for job in planned})
     worlds = {(o, name): build_world(legacy, name, config['group'], o) for o in object_conditions for name in layouts}
     ambiguity = {f'{o}|{name}': {'states': len(w.states),
@@ -111,8 +118,11 @@ def main():
 
     def log(row):
         finished[row['id']] = row['status']
+        row['free_gb'] = round(shutil.disk_usage(args.output).free / 2**30, 2)
         with status_path.open('a') as handle:
             handle.write(json.dumps(row) + '\n')
+            handle.flush()
+            os.fsync(handle.fileno())
 
     evaluation = config['evaluation']
     pool = ProcessPoolExecutor(max_workers=2)
@@ -121,6 +131,9 @@ def main():
         for job in planned:
             if time.time() >= args.deadline_epoch - args.train_stop_seconds:
                 log({'id': job['id'], 'status': 'unstarted', 'reason': 'training stop before deadline'})
+                continue
+            if shutil.disk_usage(args.output).free / 2**30 < args.min_free_gb:
+                log({'id': job['id'], 'status': 'unstarted', 'reason': f'free disk below {args.min_free_gb} GB'})
                 continue
             if job['parent'] is not None and finished.get(job['parent']) != 'completed':
                 log({'id': job['id'], 'status': 'unstarted', 'reason': f"parent {job['parent']} not completed"})

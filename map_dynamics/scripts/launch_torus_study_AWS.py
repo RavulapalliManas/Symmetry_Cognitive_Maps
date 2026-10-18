@@ -28,6 +28,8 @@ def main():
     parser.add_argument('--subnet-id', default='subnet-0c9de258f49defd6e')
     parser.add_argument('--dry-run', action='store_true', help='Build the bundle and user data; launch nothing')
     parser.add_argument('--protocol', default='configs/protocols/torus_anchoring_A10G.yaml')
+    parser.add_argument('--conditions', nargs='*', default=[])
+    parser.add_argument('--summarize-archive', default='', help='Earlier run archive whose analyses are summarized here')
     args = parser.parse_args()
     os.environ.update(AWS_DEFAULT_REGION='us-east-1', AWS_MAX_ATTEMPTS='1')
 
@@ -70,6 +72,7 @@ mkdir -p "$records" /opt/map-dynamics-torus "$out"
 exec > >(tee -a "$records/bootstrap.log") 2>&1
 deadline_epoch=$(date -d "$ALLOCATION_DEADLINE_UTC" +%s)
 systemd-run --unit=map-dynamics-torus-budget --on-active="$(( deadline_epoch - $(date +%s) - 45 ))s" /sbin/shutdown -h now
+( while sleep 300; do df -h / | tail -1 >> "$records/disk.log"; done ) &
 finish() {
   aws s3 cp "$records/bootstrap.log" "$MAP_DYNAMICS_ARCHIVE/bootstrap.log" --only-show-errors || true
   aws s3 sync "$out" "$MAP_DYNAMICS_ARCHIVE/output" --only-show-errors || true
@@ -96,11 +99,21 @@ aws s3 cp "$records/setup.ready" "$MAP_DYNAMICS_ARCHIVE/setup.ready" --only-show
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 "$py" -m pytest -q tests/test_torus_study.py tests/test_torus_anchoring.py tests/test_place_criteria.py tests/test_topology_arenas.py 2>&1 | tee "$out/focused_tests.log"
 "$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out/profile" --deadline-epoch "$deadline_epoch" --profile
-"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out" --deadline-epoch "$deadline_epoch" --train-stop-seconds 2400 || echo "study exit $?" >> "$out/exit.log"
+"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out" --deadline-epoch "$deadline_epoch" --train-stop-seconds 2400 $CONDITIONS || echo "study exit $?" >> "$out/exit.log"
 "$py" scripts/summarize_torus_study.py --output "$out" --protocol "$PROTOCOL" || echo "summary exit $?" >> "$out/exit.log"
+if [ -n "$SUMMARIZE_ARCHIVE" ]; then
+  mkdir -p "$out/earlier"
+  aws s3 sync "$SUMMARIZE_ARCHIVE/output/analysis" "$out/earlier/analysis" --only-show-errors
+  aws s3 cp "$SUMMARIZE_ARCHIVE/output/status.jsonl" "$out/earlier/status.jsonl" --only-show-errors
+  "$py" scripts/summarize_torus_study.py --output "$out/earlier" --protocol "$PROTOCOL" --logged-only || echo "earlier summary exit $?" >> "$out/exit.log"
+fi
+df -h / > "$out/disk_final.txt"
 date -u +%FT%TZ > "$out/finished"
 '''
+    conditions = ('--conditions ' + ' '.join(shlex.quote(c) for c in args.conditions)) if args.conditions else ''
     user_data = ('#!/usr/bin/env bash\nexport PROTOCOL=' + shlex.quote(args.protocol) +
+                 '\nexport CONDITIONS=' + shlex.quote(conditions) +
+                 '\nexport SUMMARIZE_ARCHIVE=' + shlex.quote(args.summarize_archive) +
                  '\nexport MAP_DYNAMICS_ARCHIVE=' + shlex.quote(archive) +
                  '\nexport ALLOCATION_DEADLINE_UTC=' + shlex.quote(stamp) + '\n' + bootstrap)
     with tempfile.TemporaryDirectory(prefix='mapd-torus-source-') as temporary:
@@ -137,7 +150,7 @@ date -u +%FT%TZ > "$out/finished"
                 MinCount=1, MaxCount=1, KeyName='symm-l40s', SubnetId=args.subnet_id,
                 SecurityGroupIds=[group], IamInstanceProfile={'Name': 'acq-stageA-profile'},
                 InstanceInitiatedShutdownBehavior='terminate', MetadataOptions={'HttpTokens': 'required'},
-                BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'VolumeSize': 75, 'VolumeType': 'gp3',
+                BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'VolumeSize': 200, 'VolumeType': 'gp3',
                                                                          'DeleteOnTermination': True}}],
                 UserData=base64.b64encode(user_data.encode()).decode(),
                 TagSpecifications=[{'ResourceType': r, 'Tags': tags} for r in ('instance', 'volume')])
@@ -154,7 +167,8 @@ date -u +%FT%TZ > "$out/finished"
                 '--schedule-expression', 'at(' + (deadline - timedelta(seconds=90)).strftime('%Y-%m-%dT%H:%M:%S') + ')',
                 '--schedule-expression-timezone', 'UTC', '--flexible-time-window', '{"Mode":"OFF"}',
                 '--action-after-completion', 'DELETE', '--target', 'file://' + str(staging / 'target.json'))
-            record = dict(instance_id=instance, archive=archive, protocol=args.protocol, deadline_UTC=stamp, allocation_seconds=SECONDS,
+            record = dict(instance_id=instance, archive=archive, protocol=args.protocol, conditions=args.conditions,
+                          summarize_archive=args.summarize_archive, prior_spend_USD_estimate=3.7, deadline_UTC=stamp, allocation_seconds=SECONDS,
                           authorization_USD=20, hourly_instance_USD=rates[0], instance_type='g5.xlarge',
                           security_group=group, schedule=schedule, launch=launch,
                           reservations_USD={'compute': 7.5, 'disk_archive_transfer': 2, 'margin': 10.5})
