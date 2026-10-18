@@ -252,3 +252,13 @@ Torus-constraint consequences in the design record are derivations, not sourced 
 | [Duvelle et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7988036) | "CA1 place cells provide a spatial map that does not explicitly include connectivity". | About 100k of 153k characters |
 | [Stensola et al. 2012](https://doi.org/10.1038/nature11649) | Successive module spacing ratios "fluctuated around a constant value of 1.42 (s.d. = 0.02". | Main-text passage |
 | [Fiete, Burak, Brookings 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC6670990) | Range for unambiguous position "vastly greater than the approximately 1-10 m periods of individual lattices". | Abstract |
+
+### Torus detection and decoding methods, 18 October 2026
+
+| Source | Verified content | Read |
+|---|---|---|
+| [Gardner et al. 2021 preprint](https://www.biorxiv.org/content/10.1101/2021.02.25.432776v1.full) and [code](https://github.com/erikher/GridCellTorus) | z-scored activity "projected to its 6 first principal components"; fuzzy downsampling to 1,200 points (notebook `n_points = 1200`, cosine metric); Ripser with Z47; null by rolling each cell's rate "a random length", 1,000 times, maximum shuffled lifetime per dimension, called a heuristic; torus = "four bars of substantial length"; decoding at birth + 0.99 of the second H1 bar's lifetime. | 300k of 301k characters; notebook parameter cell |
+| [de Silva, Morozov, Vejdemo-Johansson 2011](https://ar5iv.labs.arxiv.org/html/0905.4887) | Integer lift of the F_p cocycle; least-squares smoothing with LSQR; coordinate f mod 1. | Full text |
+| [Rybakken, Baas, Dunn 2019](https://arxiv.org/pdf/1711.07205) | PCA to 6; Ripser over F47; scale a + 0.9(b - a) gave a better parametrisation. | Methods, appendices C and D |
+| [Scoccola, Gakhar, Perea 2023](https://ar5iv.labs.arxiv.org/html/2212.07201) | Circle maps from independent classes can be correlated; lattice reduction decorrelates toroidal coordinates (DREiMac `ToroidalCoords`). | Full text |
+| [Schøyen et al. 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10589895/) | Trained attractor RNN: 6 PCs, Ripser p = 47; torus identified visually; no shuffle criterion found. | 100k of 126k |
