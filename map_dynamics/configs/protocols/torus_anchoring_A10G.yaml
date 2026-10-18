@@ -1,0 +1,93 @@
+schema_version: 1
+experiment_id: torus-anchoring-A10G-v1
+mode: exploratory_controlled_pilot
+owner: root_agent
+question: >-
+  Does a preconfigured toroidal state space change how a sequential predictive
+  learner's spatial code develops, anchors and remaps when it moves from an open
+  arena to a ring, a sham-cut ring or a cut ring?
+background: >-
+  Levenstein et al. (2024) name structured initializations and multiple continuously
+  learned environments as future work. Guardamagna et al. (2026, preprint) report a
+  toroidal grid-cell manifold before spatial experience that is later anchored by
+  experience. Derivation in map_dynamics/src/map_dynamics/torus_anchoring.py.
+priors:
+  none: Prior channels are zero. The network must build any spatial state itself.
+  plane: Two unbounded coordinates, encoder(first view) + V * integrated displacement. Same path-integration information as torus, no periodic topology.
+  torus: One 2-torus, phase = angle(encoder(first view)) + V * integrated displacement (mod 1), fed as cos and sin.
+  torus2: Two 2-tori; the second velocity map starts at the first divided by 1.42 (Stensola et al. 2012 module ratio).
+prior_channels: 8
+seeds: [81, 82, 83, 84, 85, 86]
+width: 500
+cell: legacy pRNN_th with LayerNormRNNCellEager, act_size 18 (10 motion + 8 prior), unchanged otherwise
+group: topology
+source: open
+targets: [open, ring, sham_ring, cut_ring]
+objects: s1
+frames: 64
+anchors: [15, 23, 31, 39, 47]
+horizon: 5
+future_inputs: zero, including prior channels
+policy: legacy PAPER_ACTION_PROBS first four entries renormalized (left 0.15, right 0.15, forward 0.60, stay 0.10), independent per trajectory
+heading: full
+motion: speed, full heading one-hot after the step, previous action one-hot, one zero spare
+training:
+  source_epochs: 40
+  target_epochs: 40
+  batch_size: 256
+  optimizer: Adam
+  learning_rate: 0.001
+  gradient_clip: 1
+  transfer_optimizer: fresh Adam at the switch (the cue-relocation convention)
+  scratch: target training from the paired source initialization
+  bank_seed: 7100000
+  minibatch_seed: 7300000
+checkpoint_epochs: [0, 1, 2, 4, 8, 16, 32, 40]
+evaluation:
+  bank_seed: 7500000
+  trajectories: 256
+  place_shuffles: 100
+  place_min_shift: 16
+  topology_points: cells of the layout (at most 324), rate-map cloud, 19 unit shuffles
+priority: >-
+  Jobs run in this order until the deadline: for each seed, source then the four
+  transfers for none and torus; then plane; then scratch for ring, sham_ring and
+  cut_ring for none and torus; then torus2. Unstarted and deadline-censored jobs stay
+  in the denominator.
+prediction_scope: >-
+  Amended 2026-10-18 before any real data, after a width-16 one-epoch smoke run:
+  P1, P2 and P3 are evaluated only where the anchoring residual is below 0.1 cycles
+  at the compared checkpoints. An unanchored torus has per-trajectory start phases,
+  so its cell-averaged phase map and winding are undefined; such cases are reported
+  as not anchored and stay in the denominator.
+predictions:
+  P1_rigid_remapping: Torus arms keep the anchoring scale within 0.9 to 1.1 and anisotropy below 0.1 from end of source to end of target; offset and rotation may change. Refuted by anisotropy of 0.1 or more.
+  P2_connectivity_invisible_to_torus: Torus winding around the ring hole is 0 for ring and sham_ring in every seed. Refuted by any nonzero winding.
+  P3_sham_equals_cut_at_torus: Torus fit residual and anchoring scale for sham_ring and cut_ring differ by less than the across-seed SD. Refuted by a larger difference.
+  P4_population_loop: Rate-map H1 lifetime above its unit-shuffle reference is larger for ring and sham_ring than for cut_ring in the none arm. Refuted if cut_ring is equal or larger. This is exploratory; a null is informative.
+  P5_order: In torus arms the anchoring residual falls below 0.1 cycles at an earlier checkpoint than the place-unit fraction reaches half its final value. Refuted by the reverse order.
+  P6_prior_topology: Torus and plane arms differ in target-phase prediction error or place-unit fraction by more than the across-seed SD. A null means periodic topology adds nothing beyond path-integration information.
+measures: >-
+  Five-step prediction MSE on a fixed evaluation bank; place units by the shuffle
+  criterion (place_criteria.py); rate maps; torus anchoring fit, decomposition and
+  winding (torus_anchoring.py); rate-map persistence with unit-shuffle nulls
+  (population_topology.py); population-vector correlation between end of source and
+  target checkpoints on shared cells.
+replication: Six paired network seeds per arm. Checkpoints, cells and frames are dependent observations.
+resources:
+  AWS_total_cap_USD: 20
+  maximum_instance_seconds: 18000
+  maximum_instances: 1
+  instance: g5.xlarge
+  GPU: A10G
+  host_memory_GiB: 12
+  output_GiB: 40
+  retries: 0
+  deadline_extension: false
+  provider: AWS
+  archive: new_unique_prefix_required
+failure_interpretation: Failed, nonconvergent and deadline-censored jobs remain in the denominator; failed parents block their children; never impute.
+boundary: >-
+  Exploratory. The torus is an imposed state space, not a learned one, so this tests
+  consequences of the prior, not whether predictive learning creates a torus. An
+  advantage does not establish a biological mechanism.

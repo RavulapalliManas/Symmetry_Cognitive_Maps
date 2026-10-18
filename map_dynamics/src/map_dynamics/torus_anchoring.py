@@ -70,12 +70,11 @@ def decompose_change(L_from, L_to):
     """
     M = (np.linalg.inv(np.asarray(L_from, float)) @ np.asarray(L_to, float)).T
     U, s, Vt = np.linalg.svd(M)
-    R = U @ Vt
-    if np.linalg.det(R) < 0:
-        raise ValueError('Anchoring change includes a reflection')
+    reflection = bool(np.linalg.det(M) < 0)
+    R = U @ np.diag([1.0, -1.0 if reflection else 1.0]) @ Vt
     rotation = float(np.degrees(np.arctan2(R[1, 0], R[0, 0])))
     return {'rotation_deg': rotation, 'scales': s.tolist(),
-            'anisotropy': float(s[0] / s[1] - 1.0)}
+            'anisotropy': float(s[0] / s[1] - 1.0), 'reflection': reflection}
 
 
 def offset_shift(offset_from, offset_to):

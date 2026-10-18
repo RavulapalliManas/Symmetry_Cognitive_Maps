@@ -50,6 +50,12 @@ def test_change_decomposition_recovers_rotation_and_scale(rotation, scale):
     assert abs(change['rotation_deg'] - rotation) < 1.0
 
 
+def test_reflection_is_reported_not_raised():
+    flip = np.array([[1.0, 0.0], [0.0, -1.0]])
+    change = decompose_change(L0, L0 @ flip)
+    assert change['reflection'] and np.allclose(change['scales'], [1, 1])
+
+
 def test_shear_is_reported_as_anisotropy():
     rng = np.random.default_rng(3)
     x = _grid()

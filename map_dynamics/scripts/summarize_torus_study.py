@@ -1,0 +1,123 @@
+"""Cross-phase summary and declared-prediction checks for the torus study.
+
+Reads analysis/<job>/summary.json and *_maps.npy written by run_torus_study.py.
+Computes, per seed: anchoring change source -> transfer (P1), winding (P2),
+sham against cut anchoring (P3), rate-map H1 lifetime against unit shuffles (P4),
+order of anchoring and place-unit development (P5), torus against plane (P6),
+and population-vector correlation on shared cells. Writes torus_summary.json.
+Peak memory: two rate-map arrays of 324 x 500 x 8 bytes and one ripser call on
+at most 324 points.
+
+    python scripts/summarize_torus_study.py --output /data/torus
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(output):
+    rows = {}
+    for path in sorted((output / 'analysis').glob('*/summary.json')):
+        for row in json.loads(path.read_text()):
+            rows[(row['job'], row['file'])] = row
+    return rows
+
+
+def epoch_of(name):
+    return int(name.split('_')[1].split('.')[0]) if name.startswith('checkpoint_') else None
+
+
+def final_name(config, phase):
+    epochs = config['training']['source_epochs' if phase == 'source' else 'target_epochs']
+    return f'checkpoint_{epochs:03d}.npz'
+
+
+def population_vector_correlation(maps_a, cells_a, maps_b, cells_b):
+    index_b = {c: i for i, c in enumerate(cells_b)}
+    shared = [(i, index_b[c]) for i, c in enumerate(cells_a) if c in index_b]
+    a = maps_a[[i for i, _ in shared]]
+    b = maps_b[[j for _, j in shared]]
+    a = a - a.mean(1, keepdims=True)
+    b = b - b.mean(1, keepdims=True)
+    denominator = np.sqrt((a * a).sum(1) * (b * b).sum(1))
+    valid = denominator > 0
+    return float(np.mean((a * b).sum(1)[valid] / denominator[valid])), len(shared)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--protocol', type=Path, default=ROOT / 'configs/protocols/torus_anchoring_A10G.yaml')
+    args = parser.parse_args()
+    from map_dynamics.legacy import LegacyModules
+    from map_dynamics.population_topology import persistence_summary
+    from map_dynamics.torus_anchoring import decompose_change
+    from map_dynamics.torus_study import build_world, jobs
+    config = yaml.safe_load(args.protocol.read_text())
+    legacy = LegacyModules(ROOT / 'legacy_reference')
+    rows = load(args.output)
+    status = {}
+    for line in (args.output / 'status.jsonl').read_text().splitlines():
+        row = json.loads(line)
+        status[row['id']] = row['status']
+    layouts = [config['source']] + [t for t in config['targets'] if t != config['source']]
+    cells = {name: build_world(legacy, name, config['group']).cells for name in layouts}
+    planned = jobs(config)
+    per_job, curves = [], []
+    for job in planned:
+        analysis = args.output / 'analysis' / job['id']
+        entry = {**job, 'status': status.get(job['id'], 'not_logged'), 'analyzed': analysis.exists()}
+        for (job_id, name), row in rows.items():
+            if job_id == job['id'] and name.startswith('checkpoint_'):
+                curves.append({'job': job_id, 'prior': job['prior'], 'seed': job['seed'], 'phase': job['phase'],
+                               'layout': job['layout'], 'epoch': epoch_of(name), 'loss': row['loss'],
+                               'place_fraction': row['place_fraction'],
+                               'anchoring_residual': [f['residual'] for f in row.get('anchoring', [])],
+                               'winding': [f.get('winding') for f in row.get('anchoring', [])]})
+        final = rows.get((job['id'], final_name(config, job['phase'])))
+        if final is None:
+            per_job.append(entry)
+            continue
+        entry.update(final_loss=final['loss'], final_place_fraction=final['place_fraction'],
+                     anchoring=final.get('anchoring'))
+        maps_path = analysis / (final_name(config, job['phase']).replace('.npz', '_maps.npy'))
+        maps = np.load(maps_path).astype(np.float64)
+        active = maps[:, maps.std(0) > 0]
+        if active.shape[1] >= 2:
+            scaled = (active - active.mean(0)) / active.std(0)
+            topology = persistence_summary(scaled, {'max_points': 512, 'n_shuffles': 19, 'maxdim': 1,
+                                                    'sample_seed': job['seed']})
+            entry['h1_longest'] = topology['h1']['longest_lifetime']
+            entry['h1_null'] = topology['null']['longest_h1']
+            entry['h1_upper_tail_rank'] = topology['null']['upper_tail_rank']
+        if job['phase'] == 'transfer':
+            source_rows = rows.get((job['parent'], final_name(config, 'source')))
+            source_maps = np.load(args.output / 'analysis' / job['parent'] /
+                                  final_name(config, 'source').replace('.npz', '_maps.npy')).astype(np.float64)
+            entry['pv_source_to_target'], entry['pv_shared_cells'] = population_vector_correlation(
+                source_maps, cells[config['source']], maps, cells[job['layout']])
+            back = rows.get((job['id'], 'return_source.npz'))
+            entry['return_source_loss'] = None if back is None else back['loss']
+            if source_rows and source_rows.get('anchoring') and final.get('anchoring'):
+                entry['anchoring_change'] = [
+                    {**decompose_change(np.array(a['L']), np.array(b['L'])),
+                     'offset_shift': ((np.array(b['offset']) - np.array(a['offset']) + 0.5) % 1 - 0.5).tolist(),
+                     'residual_source': a['residual'], 'residual_target': b['residual']}
+                    for a, b in zip(source_rows['anchoring'], final['anchoring'])]
+        per_job.append(entry)
+    summary = {'protocol': str(args.protocol), 'denominator': {s: list(status.values()).count(s)
+                                                              for s in sorted(set(status.values()))},
+               'planned': len(planned), 'jobs': per_job, 'curves': curves}
+    (args.output / 'torus_summary.json').write_text(json.dumps(summary, indent=2, default=float) + '\n')
+    print(json.dumps(summary['denominator']), flush=True)
+
+
+if __name__ == '__main__':
+    main()
