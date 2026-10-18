@@ -59,7 +59,7 @@ def main():
     from map_dynamics.legacy import LegacyModules
     from map_dynamics.population_topology import persistence_summary
     from map_dynamics.torus_anchoring import decompose_change
-    from map_dynamics.torus_study import build_world, jobs
+    from map_dynamics.torus_study import build_world, jobs, smooth_field_population
     config = yaml.safe_load(args.protocol.read_text())
     legacy = LegacyModules(ROOT / 'legacy_reference')
     rows = load(args.output)
@@ -68,7 +68,31 @@ def main():
         row = json.loads(line)
         status[row['id']] = row['status']
     layouts = [config['source']] + [t for t in config['targets'] if t != config['source']]
-    cells = {name: build_world(legacy, name, config['group']).cells for name in layouts}
+    layout_worlds = {name: build_world(legacy, name, config['group']) for name in layouts}
+    cells = {name: w.cells for name, w in layout_worlds.items()}
+    null_cache = {}
+    # Loop comparisons use only the cut ring's cells, so every layout's cloud has the same points.
+    common = list(cells['cut_ring']) if 'cut_ring' in cells else None
+
+    def restrict(maps, layout):
+        index = {c: i for i, c in enumerate(cells[layout])}
+        return maps[[index[c] for c in common]]
+
+    def h1(maps):
+        active = maps[:, maps.std(0) > 0]
+        if active.shape[1] < 2:
+            return None
+        scaled = (active - active.mean(0)) / active.std(0)
+        return persistence_summary(scaled, {'max_points': 512, 'n_shuffles': 1, 'maxdim': 1})['h1']['longest_lifetime']
+
+    def null_h1(layout, metric):
+        if (layout, metric) not in null_cache:
+            rng = np.random.default_rng(1 if metric == 'geodesic' else 2)
+            null_cache[(layout, metric)] = [h1(smooth_field_population(layout_worlds[layout], config['width'],
+                                                                        config.get('null_sigma', 2.0), rng, metric,
+                                                                        keep_cells=common))
+                                            for _ in range(config.get('null_draws', 9))]
+        return null_cache[(layout, metric)]
     planned = jobs(config)
     per_job, curves = [], []
     for job in planned:
@@ -89,14 +113,11 @@ def main():
                      anchoring=final.get('anchoring'))
         maps_path = analysis / (final_name(config, job['phase']).replace('.npz', '_maps.npy'))
         maps = np.load(maps_path).astype(np.float64)
-        active = maps[:, maps.std(0) > 0]
-        if active.shape[1] >= 2:
-            scaled = (active - active.mean(0)) / active.std(0)
-            topology = persistence_summary(scaled, {'max_points': 512, 'n_shuffles': 19, 'maxdim': 1,
-                                                    'sample_seed': job['seed']})
-            entry['h1_longest'] = topology['h1']['longest_lifetime']
-            entry['h1_null'] = topology['null']['longest_h1']
-            entry['h1_upper_tail_rank'] = topology['null']['upper_tail_rank']
+        if job['phase'] == 'transfer' and job['layout'] in ('ring', 'sham_ring', 'cut_ring'):
+            entry['h1_longest'] = h1(restrict(maps, job['layout']))
+            entry['h1_cells'] = len(common)
+            entry['h1_null_geodesic'] = null_h1(job['layout'], 'geodesic')
+            entry['h1_null_euclidean'] = null_h1(job['layout'], 'euclidean')
         if job['phase'] == 'transfer':
             source_rows = rows.get((job['parent'], final_name(config, 'source')))
             source_maps = np.load(args.output / 'analysis' / job['parent'] /

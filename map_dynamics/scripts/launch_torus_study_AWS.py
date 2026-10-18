@@ -27,6 +27,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--subnet-id', default='subnet-0c9de258f49defd6e')
     parser.add_argument('--dry-run', action='store_true', help='Build the bundle and user data; launch nothing')
+    parser.add_argument('--protocol', default='configs/protocols/torus_anchoring_A10G.yaml')
     args = parser.parse_args()
     os.environ.update(AWS_DEFAULT_REGION='us-east-1', AWS_MAX_ATTEMPTS='1')
 
@@ -53,8 +54,11 @@ def main():
     if len(rates) != 1 or rates[0] > 1.5:
         raise ValueError('Instance price exceeds the compute reservation')
     identifier = uuid.uuid4().hex[:12]
-    archive = 's3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/torus_anchoring_20261018_' + identifier
     root = Path(__file__).resolve().parents[1]
+    if not (root / args.protocol).is_file():
+        raise ValueError(f'Protocol not found: {args.protocol}')
+    stem = Path(args.protocol).stem.replace('_A10G', '')
+    archive = f's3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/{stem}_20261018_' + identifier
     deadline = datetime.now(timezone.utc) + timedelta(seconds=SECONDS)
     stamp = deadline.strftime('%Y-%m-%dT%H:%M:%SZ')
     bootstrap = r'''set -Eeuo pipefail
@@ -91,12 +95,13 @@ aws s3 cp "$records/setup.ready" "$MAP_DYNAMICS_ARCHIVE/setup.ready" --only-show
   done ) &
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 "$py" -m pytest -q tests/test_torus_study.py tests/test_torus_anchoring.py tests/test_place_criteria.py tests/test_topology_arenas.py 2>&1 | tee "$out/focused_tests.log"
-"$py" scripts/run_torus_study.py --protocol configs/protocols/torus_anchoring_A10G.yaml --output "$out/profile" --deadline-epoch "$deadline_epoch" --profile
-"$py" scripts/run_torus_study.py --protocol configs/protocols/torus_anchoring_A10G.yaml --output "$out" --deadline-epoch "$deadline_epoch" --train-stop-seconds 2400 || echo "study exit $?" >> "$out/exit.log"
-"$py" scripts/summarize_torus_study.py --output "$out" || echo "summary exit $?" >> "$out/exit.log"
+"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out/profile" --deadline-epoch "$deadline_epoch" --profile
+"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out" --deadline-epoch "$deadline_epoch" --train-stop-seconds 2400 || echo "study exit $?" >> "$out/exit.log"
+"$py" scripts/summarize_torus_study.py --output "$out" --protocol "$PROTOCOL" || echo "summary exit $?" >> "$out/exit.log"
 date -u +%FT%TZ > "$out/finished"
 '''
-    user_data = ('#!/usr/bin/env bash\nexport MAP_DYNAMICS_ARCHIVE=' + shlex.quote(archive) +
+    user_data = ('#!/usr/bin/env bash\nexport PROTOCOL=' + shlex.quote(args.protocol) +
+                 '\nexport MAP_DYNAMICS_ARCHIVE=' + shlex.quote(archive) +
                  '\nexport ALLOCATION_DEADLINE_UTC=' + shlex.quote(stamp) + '\n' + bootstrap)
     with tempfile.TemporaryDirectory(prefix='mapd-torus-source-') as temporary:
         staging = Path(temporary)
@@ -149,7 +154,7 @@ date -u +%FT%TZ > "$out/finished"
                 '--schedule-expression', 'at(' + (deadline - timedelta(seconds=90)).strftime('%Y-%m-%dT%H:%M:%S') + ')',
                 '--schedule-expression-timezone', 'UTC', '--flexible-time-window', '{"Mode":"OFF"}',
                 '--action-after-completion', 'DELETE', '--target', 'file://' + str(staging / 'target.json'))
-            record = dict(instance_id=instance, archive=archive, deadline_UTC=stamp, allocation_seconds=SECONDS,
+            record = dict(instance_id=instance, archive=archive, protocol=args.protocol, deadline_UTC=stamp, allocation_seconds=SECONDS,
                           authorization_USD=20, hourly_instance_USD=rates[0], instance_type='g5.xlarge',
                           security_group=group, schedule=schedule, launch=launch,
                           reservations_USD={'compute': 7.5, 'disk_archive_transfer': 2, 'margin': 10.5})

@@ -1,0 +1,96 @@
+schema_version: 1
+experiment_id: torus-anchoring-A10G-v2
+mode: exploratory_controlled_pilot
+owner: root_agent
+question: >-
+  When the current view does not fix position, does a preconfigured torus anchor to
+  the world, and how does it change the development, remapping and loop structure of
+  a sequential predictive learner moved from an open arena to ring, sham-cut and cut
+  arenas?
+amends: >-
+  torus-anchoring-A10G-v1 (archive torus_anchoring_20261018_9c46e0e5ff20) ran 156 of
+  156 jobs. With every view visible and s1 objects (0.34 bits single-view entropy) the
+  network down-weighted the prior channels and no torus anchored (residual 0.278
+  cycles against 0.289 for random phases). v2 makes path integration necessary.
+  The unit-shuffle loop null placed every arena at the minimum rank; v2 replaces it.
+priors:
+  none: Prior channels are zero.
+  plane: encoder(first view) + V * integrated displacement, unbounded.
+  torus: angle(encoder(first view)) + V * integrated displacement (mod 1), as cos and sin.
+prior_channels: 8
+conditions:
+  - {objects: s1, mask: 0.5}
+  - {objects: s1, mask: 0.8}
+  - {objects: none, mask: 0.0}
+  - {objects: none, mask: 0.5}
+mask_contract: >-
+  Each input frame after frame 0 is hidden independently with probability mask; a
+  hidden frame enters as a zero view. Targets are always the true views. The same
+  mask rule applies to training and evaluation banks.
+seeds: [91, 92, 93, 94, 95, 96]
+width: 500
+cell: legacy pRNN_th with LayerNormRNNCellEager, act_size 18 (10 motion + 8 prior)
+group: topology
+source: open
+targets: [open, ring, sham_ring, cut_ring]
+frames: 64
+anchors: [15, 23, 31, 39, 47]
+horizon: 5
+future_inputs: zero, including prior channels
+policy: legacy PAPER_ACTION_PROBS first four entries renormalized, independent per trajectory
+heading: full
+training:
+  source_epochs: 40
+  target_epochs: 40
+  batch_size: 256
+  optimizer: Adam
+  learning_rate: 0.001
+  gradient_clip: 1
+  transfer_optimizer: fresh Adam at the switch
+  bank_seed: 8100000
+  minibatch_seed: 8300000
+checkpoint_epochs: [0, 1, 2, 4, 8, 16, 32, 40]
+evaluation:
+  bank_seed: 8500000
+  trajectories: 256
+  place_shuffles: 100
+  place_min_shift: 16
+null_sigma: 4.0
+null_draws: 9
+loop_null: >-
+  Random smooth fields, as many as the network has units, smoothed with a Gaussian
+  kernel over geodesic distance (respects connectivity) or Euclidean distance (ignores
+  walls and cuts). All loop comparisons use the cut ring's cells only, so every cloud
+  has the same points; the Euclidean null is then identical across layouts. Sigma 4
+  cells was fixed before any network data by ground-truth calibration: at sigma 1.5
+  and 2 the geodesic null did not separate sham from cut (0.292 vs 0.302; 0.247 vs
+  0.266), at sigma 4 it did (0.585 vs 0.135), with Euclidean nulls equal. Sigma 4
+  also matches the project5 field area of about 40 cells. 9 draws each.
+priority: Conditions in the listed order; within a condition, seeds, then priors none, plane, torus; each source before its transfers.
+prediction_scope: P1, P2 and P3 use only anchored fits (residual below 0.1 cycles at both compared checkpoints).
+predictions:
+  P7_anchoring: In at least one masked or object-free condition, the torus anchoring residual at the end of source training is below 0.1 cycles in 4 or more of 6 seeds. Refuted if fewer.
+  P8_prior_benefit: Under objects none, and under s1 with mask 0.8, the torus and plane priors give lower final source loss than none by more than the across-seed SD. Refuted if not.
+  P6_prior_topology: Torus and plane differ in final loss or place-unit fraction by more than the across-seed SD in a condition where P8 holds. A null means periodic topology adds nothing beyond path-integration information.
+  P1_rigid_remapping: Among anchored torus fits, scales stay within 0.9 to 1.1 and anisotropy below 0.1 from end of source to end of transfer.
+  P2_winding: Among anchored torus fits on ring and sham_ring, winding around the hole is 0.
+  P3_sham_equals_cut_at_torus: Among anchored fits, sham and cut residuals differ by less than the across-seed SD.
+  P4_connectivity: In the none prior, on the cut ring's cells, the learned sham-minus-cut H1 difference is smaller than the geodesic-null sham-minus-cut difference (a connectivity-blind code, as Duvelle et al. 2021 report for CA1). Refuted if it is as large or larger. Sham and cut render identical views on these cells.
+  P5_order: In anchored torus seeds, anchoring falls below 0.1 cycles at an earlier checkpoint than the place-unit fraction gain over epoch 0 reaches half its final value.
+place_development: Place-unit fraction is reported as the change from epoch 0 of the same network, because untrained networks scored 0.68 to 0.72 in v1.
+measures: Five-step prediction MSE; place units (place_criteria.py); anchoring fit, change and winding (torus_anchoring.py); rate-map H1 with smooth-field nulls; population-vector correlation on shared cells; loss back in the source arena.
+replication: Six paired network seeds per arm. Checkpoints, cells and frames are dependent observations.
+resources:
+  AWS_total_cap_USD: 20
+  prior_spend_USD: 1.65 (v1)
+  maximum_instance_seconds: 18000
+  maximum_instances: 1
+  instance: g5.xlarge
+  GPU: A10G
+  output_GiB: 40
+  retries: 0
+  deadline_extension: false
+  provider: AWS
+  archive: new_unique_prefix_required
+failure_interpretation: Failed, nonconvergent and deadline-censored jobs remain in the denominator; failed parents block their children; never impute.
+boundary: Exploratory. The torus is imposed, not learned; results concern consequences of the prior, not its origin or a biological mechanism.

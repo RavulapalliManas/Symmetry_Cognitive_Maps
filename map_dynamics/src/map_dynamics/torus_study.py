@@ -29,9 +29,9 @@ UNIT = np.array([[1., 0.], [0., 1.], [-1., 0.], [0., -1.]], dtype=np.float32)  #
 MODULE_RATIO = 1.42
 
 
-def build_world(legacy, layout, group='topology'):
+def build_world(legacy, layout, group='topology', objects='s1'):
     """States (x, y, heading), legal transitions for actions 0-3, and views in [0, 1]."""
-    env = legacy.arenas.PixelObsWrapper(TopologyArena(layout, 's1', group), tile_size=1)
+    env = legacy.arenas.PixelObsWrapper(TopologyArena(layout, objects, group), tile_size=1)
     env.reset(seed=0)
     inner = env.unwrapped
     cells = [tuple(c) for c in np.argwhere(inner.passable)]
@@ -50,7 +50,7 @@ def build_world(legacy, layout, group='topology'):
     finally:
         env.close()
     cell_index = {c: i for i, c in enumerate(cells)}
-    return SimpleNamespace(layout=layout, states=states, next=transition, views=views, cells=cells,
+    return SimpleNamespace(layout=layout, objects=objects, states=states, next=transition, views=views, cells=cells,
                            cell_of_state=np.array([cell_index[(x, y)] for x, y, _ in states]),
                            sham=sham_mask(layout))
 
@@ -60,8 +60,12 @@ def policy(legacy):
     return p / p.sum()
 
 
-def make_bank(world, probabilities, seed, *, frames=64, starts=None):
-    """Independent trajectories under the fixed action policy; motion holds agent-visible signals."""
+def make_bank(world, probabilities, seed, *, frames=64, starts=None, mask=0.0):
+    """Independent trajectories under the fixed action policy; motion holds agent-visible signals.
+
+    `visible` marks input frames whose view is shown; hidden frames enter the model
+    as a zero view. Frame 0 is always visible. Targets always use the true views.
+    """
     rng = np.random.default_rng(seed)
     starts = np.arange(len(world.states)) if starts is None else np.asarray(starts)
     n = len(starts)
@@ -75,7 +79,9 @@ def make_bank(world, probabilities, seed, *, frames=64, starts=None):
         motion[:, t, 0] = np.abs(step).sum(1)
         motion[np.arange(n), t, 5 + actions[:, t - 1]] = 1
     motion[:, :, 1:5] = np.eye(4, dtype=np.float32)[world.states[states, 2]]
-    return {'states': states, 'obs': world.views[states], 'motion': motion}
+    visible = np.random.default_rng(seed + 9_000_000).random((n, frames)) >= mask
+    visible[:, 0] = True
+    return {'states': states, 'obs': world.views[states], 'motion': motion, 'visible': visible}
 
 
 class PriorPredictor(nn.Module):
@@ -140,8 +146,9 @@ class PriorPredictor(nn.Module):
         return torch.stack(predictions, dim=2)
 
 
-def forecast_loss(model, obs, motion, anchors):
-    prediction = model.forecast(obs, motion, anchors)
+def forecast_loss(model, obs, motion, anchors, visible=None):
+    shown = obs if visible is None else obs * visible[..., None]
+    prediction = model.forecast(shown, motion, anchors)
     target = torch.stack([obs[:, a + 1:a + model.horizon + 1] for a in anchors], dim=1)
     return (prediction - target).square().mean()
 
@@ -151,11 +158,12 @@ def train_epoch(model, optimizer, bank, batch_size, anchors, seed):
     device = next(model.parameters()).device
     obs = torch.from_numpy(bank['obs']).to(device)
     motion = torch.from_numpy(bank['motion']).to(device)
+    visible = torch.from_numpy(bank['visible'].astype(np.float32)).to(device)
     order = torch.randperm(len(obs), generator=torch.Generator().manual_seed(seed)).to(device)
     total = 0.0
     for index in order.split(batch_size):
         optimizer.zero_grad(set_to_none=True)
-        loss = forecast_loss(model, obs[index], motion[index], anchors)
+        loss = forecast_loss(model, obs[index], motion[index], anchors, visible[index])
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
         optimizer.step()
@@ -173,8 +181,9 @@ def record(model, bank, anchors):
     device = next(model.parameters()).device
     obs = torch.from_numpy(bank['obs']).to(device)
     motion = torch.from_numpy(bank['motion']).to(device)
-    activity, phase = model.forward_states(obs, motion)
-    loss = float(forecast_loss(model, obs, motion, anchors))
+    visible = torch.from_numpy(bank['visible'].astype(np.float32)).to(device)
+    activity, phase = model.forward_states(obs * visible[..., None], motion)
+    loss = float(forecast_loss(model, obs, motion, anchors, visible))
     return {'loss': loss, 'activity': activity.cpu().numpy().astype(np.float16),
             'phase': None if phase is None else phase.cpu().numpy().astype(np.float32),
             'states': bank['states']}
@@ -230,6 +239,8 @@ def analyze(world, recording, rng, *, place_shuffles=100, min_shift=16):
 
 def jobs(config):
     """Every job with its parent, in the protocol's priority order."""
+    if 'conditions' in config:
+        return conditioned_jobs(config)
     out = []
     targets = config['targets']
 
@@ -256,13 +267,33 @@ def jobs(config):
     return out
 
 
-def evaluation_bank(world, probabilities, config):
+def conditioned_jobs(config):
+    """Version 2: for each condition, prior and seed, one source job then its transfers."""
+    out = []
+    for condition in config['conditions']:
+        for seed in config['seeds']:
+            for prior in config['priors']:
+                tag = f"{condition['objects']}-m{int(round(100 * condition['mask'])):02d}"
+                source = f'{prior}-{tag}-s{seed}-source'
+                common = {'prior': prior, 'seed': seed, 'objects': condition['objects'], 'mask': condition['mask']}
+                out.append({'id': source, **common, 'phase': 'source', 'layout': config['source'], 'parent': None})
+                for target in config['targets']:
+                    out.append({'id': f'{prior}-{tag}-s{seed}-transfer-{target}', **common, 'phase': 'transfer',
+                                'layout': target, 'parent': source})
+    return out
+
+
+def world_key(job):
+    return (job.get('objects', 's1'), job['layout'])
+
+
+def evaluation_bank(world, probabilities, config, mask=0.0):
     """Fixed evaluation trajectories per layout; the seed depends on the layout name only."""
     layout_index = GROUPS[config['group']].index(world.layout)
     seed = config['evaluation']['bank_seed'] + 1000 * layout_index
     n = config['evaluation']['trajectories']
     starts = np.random.default_rng(seed).choice(len(world.states), n, replace=len(world.states) < n)
-    return make_bank(world, probabilities, seed + 1, frames=config['frames'], starts=starts)
+    return make_bank(world, probabilities, seed + 1, frames=config['frames'], starts=starts, mask=mask)
 
 
 def run_job(legacy, config, job, worlds, output, device, deadline):
@@ -270,7 +301,8 @@ def run_job(legacy, config, job, worlds, output, device, deadline):
     destination = Path(output) / 'jobs' / job['id']
     destination.mkdir(parents=True, exist_ok=False)
     (destination / 'job.json').write_text(json.dumps(job, indent=2) + '\n')
-    world = worlds[job['layout']]
+    world = worlds[world_key(job)]
+    mask = job.get('mask', 0.0)
     probabilities = policy(legacy)
     training = config['training']
     anchors = tuple(config['anchors'])
@@ -280,7 +312,7 @@ def run_job(legacy, config, job, worlds, output, device, deadline):
         model.load_state_dict(parent['model'])
     optimizer = torch.optim.Adam(model.parameters(), lr=training['learning_rate'])
     epochs = training['source_epochs'] if job['phase'] == 'source' else training['target_epochs']
-    eval_bank = evaluation_bank(world, probabilities, config)
+    eval_bank = evaluation_bank(world, probabilities, config, mask)
     checkpoints = set(config['checkpoint_epochs'])
     losses = []
     start = time.monotonic()
@@ -295,13 +327,13 @@ def run_job(legacy, config, job, worlds, output, device, deadline):
         if time.time() >= deadline - 120:
             raise TimeoutError('Allocation deadline; job censored')
         bank = make_bank(world, probabilities, training['bank_seed'] + 1000 * job['seed'] + epoch,
-                         frames=config['frames'])
+                         frames=config['frames'], mask=mask)
         losses.append(train_epoch(model, optimizer, bank, training['batch_size'], anchors,
                                   training['minibatch_seed'] + epoch))
         del bank
     if job['phase'] == 'transfer':
-        source_world = worlds[config['source']]
-        recording = record(model, evaluation_bank(source_world, probabilities, config), anchors)
+        source_world = worlds[(job.get('objects', 's1'), config['source'])]
+        recording = record(model, evaluation_bank(source_world, probabilities, config, mask), anchors)
         np.savez_compressed(destination / 'return_source.npz', activity=recording['activity'],
                             phase=np.zeros(0) if recording['phase'] is None else recording['phase'],
                             states=recording['states'], loss=recording['loss'])
@@ -311,3 +343,40 @@ def run_job(legacy, config, job, worlds, output, device, deadline):
         {'loss': losses, 'seconds': time.monotonic() - start}, indent=2) + '\n')
     return {'id': job['id'], 'status': 'completed', 'seconds': time.monotonic() - start,
             'final_loss': losses[-1] if losses else None}
+
+
+def smooth_field_population(world, n_units, sigma, rng, metric, keep_cells=None):
+    """Random smooth fields on the layout's cells: (n_cells, n_units), optionally restricted.
+
+    Distances use all of the layout's cells; `keep_cells` then selects the rows, so
+    layouts can be compared on an identical cell set (the cut ring's cells).
+
+    metric='geodesic' smooths along legal paths, so a cut separates the fields on
+    its two sides; metric='euclidean' smooths across walls and cuts alike. A code
+    that tracks connectivity should resemble the geodesic population; a code that
+    tracks visual or Euclidean similarity should resemble the Euclidean one.
+    Memory: n_cells^2 x 8 bytes (at most 839,808) plus n_cells x n_units x 8.
+    """
+    from map_dynamics.topology_arenas import SIZE, geodesic_distances
+    cells = np.asarray(world.cells, dtype=float)
+    if metric == 'euclidean':
+        # Euclidean smoothing ignores walls, so it is computed on the kept cells only:
+        # layouts compared on one cell set then receive identical null fields.
+        points = cells if keep_cells is None else np.asarray(keep_cells, dtype=float)
+        distance = np.sqrt(((points[:, None] - points[None]) ** 2).sum(-1))
+        return np.exp(-distance ** 2 / (2 * sigma ** 2)) @ rng.standard_normal((len(points), n_units))
+    elif metric == 'geodesic':
+        mask = np.zeros((SIZE, SIZE), bool)
+        mask[tuple(np.asarray(world.cells).T)] = True
+        order, distance = geodesic_distances(mask)
+        if order != list(world.cells):
+            raise ValueError('Cell order differs between the world and the geodesic table')
+        distance = distance.astype(float)
+    else:
+        raise ValueError(f'Unknown metric {metric}')
+    kernel = np.exp(-distance ** 2 / (2 * sigma ** 2))
+    fields = kernel @ rng.standard_normal((len(cells), n_units))
+    if keep_cells is None:
+        return fields
+    index = {tuple(c): i for i, c in enumerate(world.cells)}
+    return fields[[index[tuple(c)] for c in keep_cells]]

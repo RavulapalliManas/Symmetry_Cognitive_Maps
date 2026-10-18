@@ -110,3 +110,63 @@ def test_job_denominator_and_parent_order():
     for job in planned:
         assert job['parent'] is None or job['parent'] in seen
         seen.add(job['id'])
+
+
+PROTOCOL_V2 = yaml.safe_load((ROOT / 'configs/protocols/torus_anchoring_v2_A10G.yaml').read_text())
+
+
+def test_mask_hides_the_declared_fraction_and_keeps_frame_zero(legacy, worlds):
+    bank = make_bank(worlds['open'], policy(legacy), 5, frames=64, mask=0.8)
+    assert bank['visible'][:, 0].all()
+    assert abs(1 - bank['visible'][:, 1:].mean() - 0.8) < 0.01
+    model = PriorPredictor(legacy, 'torus', 16, 0)
+    loss = train_epoch(model, torch.optim.Adam(model.parameters(), lr=1e-3),
+                       {k: v[:64] for k, v in bank.items()}, 32, (15, 23), 0)
+    assert np.isfinite(loss)
+
+
+def test_hidden_frames_reach_the_model_as_zero_views(legacy, worlds):
+    from map_dynamics.torus_study import forecast_loss
+    bank = make_bank(worlds['open'], policy(legacy), 6, frames=64, starts=np.arange(4), mask=1.0)
+    model = PriorPredictor(legacy, 'none', 16, 0)
+    obs, motion = torch.from_numpy(bank['obs']), torch.from_numpy(bank['motion'])
+    visible = torch.from_numpy(bank['visible'].astype(np.float32))
+    blank = obs.clone()
+    blank[:, 1:] = 0
+    with torch.no_grad():
+        assert torch.allclose(forecast_loss(model, obs, motion, (15,), visible),
+                              forecast_loss(model, blank, motion, (15,), None) * 0 +
+                              (model.forecast(blank, motion, (15,)) -
+                               torch.stack([obs[:, 16:21]], 1)).square().mean())
+
+
+def test_object_free_arena_is_more_ambiguous(legacy):
+    from map_dynamics.topology_arenas import single_view_entropy
+    rich = build_world(legacy, 'open', 'topology', 's1')
+    empty = build_world(legacy, 'open', 'topology', 'none')
+    assert single_view_entropy(empty.views).mean() > single_view_entropy(rich.views).mean() + 1.0
+
+
+def test_v2_job_denominator_and_parent_order():
+    planned = jobs(PROTOCOL_V2)
+    assert len(planned) == 4 * 6 * 3 * 5 and len({j['id'] for j in planned}) == len(planned)
+    seen = set()
+    for job in planned:
+        assert job['parent'] is None or job['parent'] in seen
+        seen.add(job['id'])
+
+
+def test_geodesic_null_sees_the_cut_and_euclidean_null_does_not(worlds):
+    from map_dynamics.population_topology import persistence_summary
+    from map_dynamics.torus_study import smooth_field_population
+    common = worlds['cut_ring'].cells
+
+    def h1(world, metric, seed):
+        fields = smooth_field_population(world, 120, 4.0, np.random.default_rng(seed), metric, keep_cells=common)
+        z = (fields - fields.mean(0)) / fields.std(0)
+        return persistence_summary(z, {'max_points': 512, 'n_shuffles': 1})['h1']['longest_lifetime']
+
+    geo = {n: np.mean([h1(worlds[n], 'geodesic', s) for s in range(3)]) for n in ('sham_ring', 'cut_ring')}
+    euc = {n: np.mean([h1(worlds[n], 'euclidean', s) for s in range(3)]) for n in ('sham_ring', 'cut_ring')}
+    assert geo['sham_ring'] - geo['cut_ring'] > 0.2
+    assert euc['sham_ring'] == euc['cut_ring']

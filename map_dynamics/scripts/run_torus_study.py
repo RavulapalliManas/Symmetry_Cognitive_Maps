@@ -29,7 +29,7 @@ def file_sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def analyze_job(output, job_id, layout, source_layout, group, shuffles, min_shift):
+def analyze_job(output, job_id, layout, source_layout, group, shuffles, min_shift, objects='s1'):
     os.environ.update(OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1')
     import torch
     from map_dynamics.legacy import LegacyModules
@@ -39,10 +39,10 @@ def analyze_job(output, job_id, layout, source_layout, group, shuffles, min_shif
     job_dir = Path(output) / 'jobs' / job_id
     destination = Path(output) / 'analysis' / job_id
     destination.mkdir(parents=True, exist_ok=True)
-    worlds = {layout: build_world(legacy, layout, group)}
+    worlds = {layout: build_world(legacy, layout, group, objects)}
     files = sorted(job_dir.glob('checkpoint_*.npz'))
     if (job_dir / 'return_source.npz').exists():
-        worlds[source_layout] = build_world(legacy, source_layout, group)
+        worlds[source_layout] = build_world(legacy, source_layout, group, objects)
         files.append(job_dir / 'return_source.npz')
     rows = []
     for path in files:
@@ -70,15 +70,22 @@ def main():
     args = parser.parse_args()
     import torch
     from map_dynamics.legacy import LegacyModules
+    from map_dynamics.topology_arenas import single_view_entropy
     from map_dynamics.torus_study import (build_world, jobs, make_bank, policy, PriorPredictor,
                                           run_job, train_epoch)
     config = yaml.safe_load(args.protocol.read_text())
     legacy = LegacyModules(ROOT / 'legacy_reference')
     args.output.mkdir(parents=True, exist_ok=True)
     layouts = [config['source']] + [t for t in config['targets'] if t != config['source']]
-    worlds = {name: build_world(legacy, name, config['group']) for name in layouts}
+    planned = jobs(config)
+    object_conditions = sorted({job.get('objects', 's1') for job in planned})
+    worlds = {(o, name): build_world(legacy, name, config['group'], o) for o in object_conditions for name in layouts}
+    ambiguity = {f'{o}|{name}': {'states': len(w.states),
+                                 'mean_single_view_entropy_bits': float(single_view_entropy(w.views).mean())}
+                 for (o, name), w in worlds.items()}
+    (args.output / 'view_ambiguity.json').write_text(json.dumps(ambiguity, indent=2) + '\n')
     if args.profile:
-        world = worlds[config['source']]
+        world = worlds[(object_conditions[0], config['source'])]
         model = PriorPredictor(legacy, 'torus', config['width'], 0, config['horizon']).to(args.device)
         optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
         timings = []
@@ -93,12 +100,11 @@ def main():
         (args.output / 'profile.json').write_text(json.dumps(report, indent=2) + '\n')
         print(json.dumps(report), flush=True)
         return
-    planned = jobs(config)
     manifest = {'protocol': str(args.protocol), 'protocol_sha256': file_sha(args.protocol),
                 'source_sha256': {str(p.relative_to(ROOT)): file_sha(p)
                                   for p in sorted((ROOT / 'src').rglob('*.py'))},
                 'deadline_epoch': args.deadline_epoch, 'jobs': planned,
-                'layout_states': {k: len(v.states) for k, v in worlds.items()}}
+                'view_ambiguity': ambiguity}
     (args.output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     status_path = args.output / 'status.jsonl'
     finished = {}
@@ -126,7 +132,8 @@ def main():
                 print(json.dumps(result), flush=True)
                 pending.append(pool.submit(analyze_job, str(args.output), job['id'], job['layout'],
                                            config['source'], config['group'],
-                                           evaluation['place_shuffles'], evaluation['place_min_shift']))
+                                           evaluation['place_shuffles'], evaluation['place_min_shift'],
+                                           job.get('objects', 's1')))
             except TimeoutError as exc:
                 log({'id': job['id'], 'status': 'censored', 'reason': str(exc)})
             except Exception as exc:
