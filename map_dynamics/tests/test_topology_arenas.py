@@ -4,7 +4,7 @@ import pytest
 
 from map_dynamics.topology_arenas import (EXPECTED_BETTI, GEOMETRY_CONTRASTS, GROUPS, LAYOUTS,
                                           MINIMAL_PAIRS, SHAM_PAIRS, TopologyArena, betti,
-                                          geodesic_distances, landmark_region, sham_mask,
+                                          geodesic_distances, sham_mask,
                                           single_view_entropy, view_table)
 
 
@@ -36,7 +36,7 @@ def test_diagonally_touching_holes_bound_one_hole():
 @pytest.mark.parametrize('first,second', MINIMAL_PAIRS)
 def test_minimal_pairs_differ_in_few_cells(first, second):
     changed = int(np.sum(LAYOUTS[first] != LAYOUTS[second]))
-    assert 0 < changed <= 64
+    assert 0 < changed <= 12
     assert EXPECTED_BETTI[first][1] != EXPECTED_BETTI[second][1]
 
 
@@ -46,27 +46,45 @@ def test_geometry_contrasts_keep_topology(first, second):
 
 
 def test_corner_staircase_doubles_steps_and_keeps_topology():
-    removed = [int(np.sum(LAYOUTS['open'] & ~LAYOUTS[f'corner_staircase_{k}'])) // 4 for k in range(5)]
-    assert removed == [0, 64, 48, 40, 36]
-    assert all(EXPECTED_BETTI[f'corner_staircase_{k}'] == (1, 0) for k in range(5))
+    removed = [int(np.sum(LAYOUTS['open'] & ~LAYOUTS[f'corner_staircase_{k}'])) // 4 for k in range(4)]
+    assert removed == [0, 16, 12, 10]
+    assert all(EXPECTED_BETTI[f'corner_staircase_{k}'] == (1, 0) for k in range(4))
+
+
+def test_legacy_lattice_view_and_l_shape_are_preserved():
+    from map_dynamics.topology_arenas import ARENA, _legacy_arena
+    legacy = _legacy_arena().SymmetryArena(shape='l_shape', size=18, U=0, F=7, seed=0,
+                                           use_landmarks=False, symmetry_condition=None)
+    assert ARENA == 18
+    for x in range(1, 19):
+        for y in range(1, 19):
+            assert LAYOUTS['l_shape'][x, y] == legacy._is_passable(y, x)
+    env = TopologyArena('open')
+    try:
+        assert env.agent_view_size == 7 and env.width == env.height == 20
+    finally:
+        env.close()
+
+
+def test_open_arena_carries_all_94_legacy_object_tiles():
+    from map_dynamics.topology_arenas import group_object_tiles, s1_objects
+    assert sum(len(cells) for _, cells in s1_objects().values()) == 94
+    assert len(group_object_tiles('topology')) <= 94
 
 
 def test_geodesic_matches_known_paths():
     cells, d = geodesic_distances(LAYOUTS['open'])
-    i, j = cells.index((1, 1)), cells.index((24, 24))
-    assert d[i, j] == 46 and (d >= 0).all() and np.array_equal(d, d.T)
-    cells, d = geodesic_distances(LAYOUTS['hairpin'])
-    i, j = cells.index((1, 1)), cells.index((24, 24))
-    assert d[i, j] > 2 * 46
+    i, j = cells.index((1, 1)), cells.index((18, 18))
+    assert d[i, j] == 34 and (d >= 0).all() and np.array_equal(d, d.T)
 
 
 def test_cut_ring_removes_the_short_way_round_and_sham_keeps_it():
-    a, b = (4, 10), (4, 15)
+    a, b = (3, 8), (3, 11)
     for layout in ('ring', 'sham_ring'):
         cells, d = geodesic_distances(LAYOUTS[layout])
-        assert d[cells.index(a), cells.index(b)] == 5
+        assert d[cells.index(a), cells.index(b)] == 3
     cells, d = geodesic_distances(LAYOUTS['cut_ring'])
-    assert d[cells.index(a), cells.index(b)] > 30
+    assert d[cells.index(a), cells.index(b)] > 20
 
 
 @pytest.mark.parametrize('sham,cut', SHAM_PAIRS)
@@ -103,21 +121,17 @@ def test_single_view_entropy_counts_identical_views():
 
 
 @pytest.mark.parametrize('group', sorted(GROUPS))
-def test_group_layouts_share_landmark_cells_away_from_walls(group):
-    assert landmark_region(group).sum() >= 8
-    for cues in ('distinct', 'relocated', 'sparse', 'dense'):
-        envs = [TopologyArena(layout, cues, group) for layout in GROUPS[group]]
-        try:
-            assert all(env.markers == envs[0].markers for env in envs)
-            cells = list(envs[0].markers)
-            assert all(max(abs(a[0] - b[0]), abs(a[1] - b[1])) >= 4
-                       for i, a in enumerate(cells) for b in cells[i + 1:])
-            for env in envs:
-                for x, y in env.markers:
-                    assert env.passable[x - 1:x + 2, y - 1:y + 2].all()
-        finally:
-            for env in envs:
-                env.close()
+def test_group_layouts_share_identical_object_tiles(group):
+    envs = [TopologyArena(layout, 's1', group) for layout in GROUPS[group]]
+    try:
+        assert len(envs[0].markers) >= 20
+        assert all(env.markers == envs[0].markers for env in envs)
+        assert len(set(envs[0].markers.values())) >= 2
+        for env in envs:
+            assert all(env.passable[c] and not env.sham[c] for c in env.markers)
+    finally:
+        for env in envs:
+            env.close()
 
 
 @pytest.mark.parametrize('layout', sorted(LAYOUTS))

@@ -1,45 +1,37 @@
-"""Arenas with controlled topology and geometry for the topology-before-geometry extension.
+"""Arenas with controlled topology and geometry on the legacy 18 x 18 interior.
 
-Forked from project5_symmetry/environments/topology_arenas.py (cubical Betti
-count, hole-size calibration) onto the PredictiveArena lattice and cue contract.
+The lattice, the 7 x 7 egocentric view, the four s1 landmark objects (staircase,
+cross, chevron, castle) and the L shape come unchanged from the pinned legacy
+arena (legacy_reference/project5_symmetry/environments/arena.py), which follows
+Levenstein et al. (2024). The cubical Betti count and the hole layouts (annulus,
+theta, figure8) come from project5_symmetry/environments/topology_arenas.py.
 These layouts enter no frozen campaign; rendering them authorizes no training.
 
-All layouts share one 26 x 26 lattice (24 x 24 interior). Loop corridors are at
-least 4 cells wide, the width that kept a detectable H1 bar for an ideal place
-code in project5. Layouts are compared only inside a GROUP; every layout in a
-group carries identical landmark cells, so the group differs only in walls.
-Landmark cells differ between groups, so cross-group contrasts are not matched.
+Layouts are compared only inside a GROUP. Every layout in a group carries the
+same object tiles: the s1 tiles that are passable and not sham in every member.
+Object tiles therefore never differ inside a group; only walls differ.
 
-    topology        b1 ladder 0, 1, 2, 4; cut and door minimal pairs; hairpin
-    levenstein_shape  open and the L, U and T rooms of Levenstein et al. (2024)
-    triangle        right triangle with and without a loop, cut and sham
-    corner_staircase  square whose corners are refined self-similarly
+    topology          open, ring, theta, figure8 (b1 0, 1, 2, 2); cut, sham and door pairs
+    levenstein_shape  open and the L (legacy definition), U and T rooms
+    triangle          right triangle with and without a loop; cut and sham
+    corner_staircase  square whose 4 x 4 corners are refined self-similarly
 
 Minimal pairs change b1 with a few wall cells. A cut also changes the views
-near it, so each cut has a SHAM partner: the same cells look exactly like wall
+near it, so each cut has a SHAM partner whose cut cells render exactly as wall
 but are passable. Sham and cut layouts render identical views at every pose
-off the sham cells and differ only in legal transitions (connectivity).
+off the sham cells and differ only in legal transitions.
 
-    ring        vs cut_ring          b1 1 vs 0   one corridor blocked
-    sham_ring   vs cut_ring          b1 1 vs 0   same views, connectivity only
-    figure8     vs cut_figure8       b1 2 vs 1   middle bridge blocked
-    two_doors   vs one_door          b1 1 vs 0   one door closed
-    sham_door   vs one_door          b1 1 vs 0   same views, connectivity only
-
-corner_staircase_k replaces each 8 x 8 corner square by a staircase of 2^(k-1)
-steps (k = 1 removes the whole square, k = 4 is a one-cell diagonal chamfer).
-The corner count doubles with k while the boundary length stays fixed; this is
-self-similar refinement on a lattice, not a boundary of fractal dimension > 1.
-Area also changes with k (576, 320, 384, 416, 432 cells), so corner count and
-area are confounded in this series.
-
-A periodic torus needs a wrapping movement contract and is not implemented.
-Peak arrays: 26 x 26 x 8 bytes per mask; geodesic matrix n^2 x 8 bytes,
-at most 576^2 x 8 = 2,654,208 bytes; one view table n_poses x 147 bytes.
+Coordinates: masks are indexed [x, y] = [col, row] on a 20 x 20 lattice with
+the interior at 1..18, as MiniGrid's grid.set(col, row) in the legacy arena.
+Peak arrays: 20 x 20 x 8 bytes per mask; geodesic matrix at most
+324^2 x 8 = 839,808 bytes; one view table n_poses x 147 bytes.
 """
 from __future__ import annotations
 
+import importlib.util
 from collections import deque
+from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 from minigrid.core.grid import Grid
@@ -47,16 +39,36 @@ from minigrid.core.mission import MissionSpace
 from minigrid.core.world_object import Floor, Wall
 from minigrid.minigrid_env import MiniGridEnv
 
-from map_dynamics.predictive_arenas import CUES, PredictiveArena
+ARENA = 18
+SIZE = ARENA + 2
+LEGACY_ARENA = Path(__file__).resolve().parents[2] / 'legacy_reference/project5_symmetry/environments/arena.py'
 
-SIZE = 26
-CENTER = (SIZE - 1) / 2
-MIN_SEPARATION = 4
+
+@lru_cache(maxsize=1)
+def _legacy_arena():
+    spec = importlib.util.spec_from_file_location('legacy_arena_for_topology', LEGACY_ARENA)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@lru_cache(maxsize=1)
+def s1_objects():
+    """{object name: (MiniGrid colour, set of (x, y) cells)} from the legacy builders."""
+    legacy = _legacy_arena()
+    objects = {}
+    for name, build, rgb in (('staircase', legacy._staircase_q1, legacy.BLUE),
+                             ('cross', legacy._cross_q2, legacy.RED),
+                             ('chevron', legacy._chevron_q3, legacy.GREEN),
+                             ('castle', legacy._castle_q4, legacy.YELLOW)):
+        color = legacy._LANDMARK_RGB_TO_COLOR[tuple(rgb)]
+        objects[name] = (color, frozenset((c, r) for r, c in build(rgb)))
+    return objects
 
 
 def _interior():
     x, y = np.indices((SIZE, SIZE))
-    return x, y, (x >= 1) & (x <= SIZE - 2) & (y >= 1) & (y <= SIZE - 2)
+    return x, y, (x >= 1) & (x <= ARENA) & (y >= 1) & (y <= ARENA)
 
 
 def _walls(*blocks, base=None):
@@ -71,77 +83,79 @@ def _walls(*blocks, base=None):
 def _triangle():
     """Right isosceles staircase triangle with legs on the top and left walls."""
     x, y, inside = _interior()
-    return inside & (x + y <= SIZE - 1)
+    return inside & (x + y <= ARENA + 1)
 
 
-def _corner_staircase(level):
-    """Remove cells under a 2^(level-1)-step staircase inside each 8 x 8 corner."""
+def _corner_staircase(level, side=4):
+    """Remove cells under a 2^(level-1)-step staircase inside each side x side corner."""
     x, y, mask = _interior()
     if level == 0:
         return mask
-    steps, side = 2 ** (level - 1), 8
+    steps = 2 ** (level - 1)
     s = side // steps
-    for cx in (1, SIZE - 2):
-        for cy in (1, SIZE - 2):
+    for cx in (1, ARENA):
+        for cy in (1, ARENA):
             i, j = np.abs(x - cx), np.abs(y - cy)
-            within = (i < side) & (j < side)
-            mask &= ~(within & ((i // s) + (j // s) < steps))
+            mask &= ~((i < side) & (j < side) & ((i // s) + (j // s) < steps))
     return mask
 
 
-RING_HOLE = (9, 16, 9, 16)
-RING_CUT = (1, 8, 12, 13)
-DOOR_SHUT = (12, 13, 19, 22)
-TRIANGLE_HOLE = (6, 9, 6, 9)
-TRIANGLE_CUT = (1, 5, 7, 8)
+# project5 hole layouts, converted from (row, col) to (x, y) blocks.
+RING_HOLE = (7, 12, 7, 12)
+RING_CUT = (1, 6, 9, 10)
+FIGURE8_HOLES = ((4, 7, 8, 11), (11, 14, 8, 11))
+FIGURE8_BRIDGE = (8, 10, 9, 10)
+THETA_HOLES = ((7, 12, 5, 8), (7, 12, 11, 14))
+DOOR_WALLS = ((9, 10, 1, 1), (9, 10, 5, 14), (9, 10, 18, 18))
+DOOR_SHUT = (9, 10, 15, 17)
+TRIANGLE_HOLE = (5, 7, 5, 7)
+TRIANGLE_CUT = (1, 4, 6, 6)
 
 LAYOUTS = {
     'open': _walls(),
     'ring': _walls(RING_HOLE),
     'cut_ring': _walls(RING_HOLE, RING_CUT),
     'sham_ring': _walls(RING_HOLE),
-    'ring_small': _walls((11, 14, 11, 14)),
-    'figure8': _walls((5, 10, 10, 15), (15, 20, 10, 15)),
-    'cut_figure8': _walls((5, 10, 10, 15), (15, 20, 10, 15), (11, 14, 12, 13)),
-    'pillars4': _walls((6, 9, 6, 9), (16, 19, 6, 9), (6, 9, 16, 19), (16, 19, 16, 19)),
-    'two_doors': _walls((12, 13, 1, 2), (12, 13, 7, 18), (12, 13, 23, 24)),
-    'one_door': _walls((12, 13, 1, 2), (12, 13, 7, 18), DOOR_SHUT, (12, 13, 23, 24)),
-    'sham_door': _walls((12, 13, 1, 2), (12, 13, 7, 18), (12, 13, 23, 24)),
-    'hairpin': _walls((5, 5, 1, 20), (10, 10, 5, 24), (15, 15, 1, 20), (20, 20, 5, 24)),
-    'l_shape': _walls((13, 24, 13, 24)),
-    'u_shape': _walls((9, 16, 1, 16)),
-    't_shape': _walls((1, 8, 9, 24), (17, 24, 9, 24)),
+    'theta': _walls(*THETA_HOLES),
+    'figure8': _walls(*FIGURE8_HOLES),
+    'cut_figure8': _walls(*FIGURE8_HOLES, FIGURE8_BRIDGE),
+    'two_doors': _walls(*DOOR_WALLS),
+    'one_door': _walls(*DOOR_WALLS, DOOR_SHUT),
+    'sham_door': _walls(*DOOR_WALLS),
+    'l_shape': _walls((10, 18, 10, 18)),
+    'u_shape': _walls((7, 12, 1, 12)),
+    't_shape': _walls((1, 6, 7, 18), (13, 18, 7, 18)),
     'triangle': _triangle(),
     'triangle_ring': _walls(TRIANGLE_HOLE, base=_triangle()),
     'cut_triangle_ring': _walls(TRIANGLE_HOLE, TRIANGLE_CUT, base=_triangle()),
     'sham_triangle_ring': _walls(TRIANGLE_HOLE, base=_triangle()),
-    **{f'corner_staircase_{k}': _corner_staircase(k) for k in range(5)},
+    **{f'corner_staircase_{k}': _corner_staircase(k) for k in range(4)},
 }
 # Passable cells rendered exactly as wall; sham layouts copy their cut partner's views.
 SHAM = {'sham_ring': RING_CUT, 'sham_door': DOOR_SHUT, 'sham_triangle_ring': TRIANGLE_CUT}
 
 EXPECTED_BETTI = {
     'open': (1, 0), 'ring': (1, 1), 'cut_ring': (1, 0), 'sham_ring': (1, 1),
-    'ring_small': (1, 1), 'figure8': (1, 2), 'cut_figure8': (1, 1), 'pillars4': (1, 4),
-    'two_doors': (1, 1), 'one_door': (1, 0), 'sham_door': (1, 1), 'hairpin': (1, 0),
+    'theta': (1, 2), 'figure8': (1, 2), 'cut_figure8': (1, 1),
+    'two_doors': (1, 1), 'one_door': (1, 0), 'sham_door': (1, 1),
     'l_shape': (1, 0), 'u_shape': (1, 0), 't_shape': (1, 0), 'triangle': (1, 0),
     'triangle_ring': (1, 1), 'cut_triangle_ring': (1, 0), 'sham_triangle_ring': (1, 1),
-    **{f'corner_staircase_{k}': (1, 0) for k in range(5)},
+    **{f'corner_staircase_{k}': (1, 0) for k in range(4)},
 }
 GROUPS = {
-    'topology': ('open', 'ring', 'cut_ring', 'sham_ring', 'ring_small', 'figure8',
-                 'cut_figure8', 'pillars4', 'two_doors', 'one_door', 'sham_door', 'hairpin'),
+    'topology': ('open', 'ring', 'cut_ring', 'sham_ring', 'theta', 'figure8', 'cut_figure8',
+                 'two_doors', 'one_door', 'sham_door'),
     'levenstein_shape': ('open', 'l_shape', 'u_shape', 't_shape'),
     'triangle': ('triangle', 'triangle_ring', 'cut_triangle_ring', 'sham_triangle_ring'),
-    'corner_staircase': tuple(f'corner_staircase_{k}' for k in range(5)),
+    'corner_staircase': tuple(f'corner_staircase_{k}' for k in range(4)),
 }
 # Few-cell edits that change b1; sham pairs also hold every off-sham view fixed.
 MINIMAL_PAIRS = (('ring', 'cut_ring'), ('figure8', 'cut_figure8'), ('two_doors', 'one_door'),
                  ('triangle_ring', 'cut_triangle_ring'))
 SHAM_PAIRS = (('sham_ring', 'cut_ring'), ('sham_door', 'one_door'),
               ('sham_triangle_ring', 'cut_triangle_ring'))
-# Within-group only: landmark cells differ between groups.
-GEOMETRY_CONTRASTS = (('ring', 'ring_small'), ('open', 'hairpin'))
+# Within-group, b1 fixed: homotopy-equivalent layouts with different geometry.
+GEOMETRY_CONTRASTS = (('theta', 'figure8'),)
 
 
 def betti(mask):
@@ -190,26 +204,6 @@ def geodesic_distances(mask):
     return cells, distances
 
 
-class ShamWall(Wall):
-    """Renders, encodes and occludes exactly as Wall, but the agent can enter it."""
-
-    def can_overlap(self):
-        return True
-
-
-def _group_of(layout):
-    return next(name for name, members in GROUPS.items() if layout in members)
-
-
-def landmark_region(group):
-    """Cells whose 3 x 3 neighbourhood is passable and non-sham in every group layout."""
-    shared = np.logical_and.reduce([LAYOUTS[name] & ~sham_mask(name) for name in GROUPS[group]])
-    clear = np.zeros_like(shared)
-    clear[1:-1, 1:-1] = np.logical_and.reduce(
-        [shared[1 + dx:SIZE - 1 + dx, 1 + dy:SIZE - 1 + dy] for dx in (-1, 0, 1) for dy in (-1, 0, 1)])
-    return clear
-
-
 def sham_mask(layout):
     x, y, _ = _interior()
     if layout not in SHAM:
@@ -218,42 +212,39 @@ def sham_mask(layout):
     return (x >= x0) & (x <= x1) & (y >= y0) & (y <= y1)
 
 
-class TopologyArena(PredictiveArena):
-    """PredictiveArena action and cue semantics on a topology layout."""
+def group_object_tiles(group):
+    """{(x, y): colour} for s1 tiles passable and non-sham in every layout of the group."""
+    shared = np.logical_and.reduce([LAYOUTS[n] & ~sham_mask(n) for n in GROUPS[group]])
+    return {cell: color for color, cells in s1_objects().values()
+            for cell in cells if shared[cell]}
 
-    def __init__(self, layout, cues='distinct', group=None):
-        if layout not in LAYOUTS or cues not in CUES:
-            raise ValueError('Unknown topology layout or cue condition')
+
+def _group_of(layout):
+    return next(name for name, members in GROUPS.items() if layout in members)
+
+
+class ShamWall(Wall):
+    """Renders, encodes and occludes exactly as Wall, but the agent can enter it."""
+
+    def can_overlap(self):
+        return True
+
+
+class TopologyArena(MiniGridEnv):
+    """Legacy lattice, view and object colours on a topology layout; objects never block."""
+
+    def __init__(self, layout, objects='s1', group=None):
+        if layout not in LAYOUTS or objects not in ('s1', 'none'):
+            raise ValueError('Unknown topology layout or object condition')
         self.group = group or _group_of(layout)
         if layout not in GROUPS[self.group]:
             raise ValueError(f'{layout} is not in group {self.group}')
-        self.shape_name, self.cue_condition = layout, cues
+        self.shape_name, self.object_condition = layout, objects
         self.passable = LAYOUTS[layout].copy()
         self.sham = sham_mask(layout)
-        self.markers = self._markers(cues)
-        MiniGridEnv.__init__(self, mission_space=MissionSpace(mission_func=lambda: 'explore'),
-                             width=SIZE, height=SIZE, max_steps=100000, agent_view_size=7)
-
-    def _markers(self, cues):
-        """PredictiveArena placement rescaled to this lattice, on group-shared cells."""
-        if cues == 'none':
-            return {}
-        count = 2 if cues == 'sparse' else 8 if cues == 'dense' else 4
-        radius = (4.5 if cues == 'relocated' else 7.) * (SIZE - 2) / 18
-        available = list(map(tuple, np.argwhere(landmark_region(self.group))))
-        markers = {}
-        colors = ('red', 'blue', 'green', 'yellow')
-        for i, angle in enumerate(np.pi / 4 + np.arange(count) * 2 * np.pi / count):
-            target = np.array([CENTER + radius * np.cos(angle), CENTER + radius * np.sin(angle)])
-            point = min(available, key=lambda p: float(np.sum((np.asarray(p) - target) ** 2)))
-            # Keep landmarks MIN_SEPARATION apart (Chebyshev) on sparse shared regions.
-            available = [p for p in available
-                         if max(abs(p[0] - point[0]), abs(p[1] - point[1])) >= MIN_SEPARATION]
-            color = colors[(i + (1 if cues == 'conflict' else 0)) % 4]
-            if cues in ('sparse', 'dense'):
-                color = colors[i % 2]
-            markers[point] = 'red' if cues == 'repeated' else color
-        return markers
+        self.markers = group_object_tiles(self.group) if objects == 's1' else {}
+        super().__init__(mission_space=MissionSpace(mission_func=lambda: 'explore'),
+                         width=SIZE, height=SIZE, max_steps=100000, agent_view_size=7)
 
     def _gen_grid(self, width, height):
         self.grid = Grid(width, height)
