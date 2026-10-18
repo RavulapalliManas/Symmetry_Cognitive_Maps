@@ -200,3 +200,27 @@ The [EC2 RunInstances API](https://docs.aws.amazon.com/AWSEC2/latest/APIReferenc
 [EventBridge CreateSchedule API](https://docs.aws.amazon.com/scheduler/latest/APIReference/API_CreateSchedule.html)
 support the existing one-instance allocation and independent termination pattern.
 The fresh allocation uses a separate cap and archive; closed studies remain immutable.
+
+## Environment transfer, size and development literature, 18 October 2026
+
+A second-model verifier opened each source below. Reads were limited to about the first 100,000 characters of each page, and quotes passed through a summarizing fetch tool. Recheck a quote against the page before it enters a manuscript.
+
+| Source | Verified content | Read |
+|---|---|---|
+| [Levenstein et al. 2024, v2](https://www.biorxiv.org/content/10.1101/2024.04.28.591528v2.full) | "An 18×18 L-shaped room"; a 7×7 tile visual field (Figure 2 caption); Figure S5 shows U-shaped, circular and T-shaped rooms; future work names multiple continuously learned environments. The exact sentence is not recovered. | 100k of 226k characters |
+| [Wang, Morris, Derdikman, Chaudhari, Balasubramanian 2026](https://arxiv.org/abs/2605.21356) | Recurrent network of 2,048 Dale's-law units "trained to predict the next sensory observation from masked previous sensory observations and egocentric motion"; place-cell counts rise before grid-cell counts over training; some runs are sequential (open field, then hairpin; wall removal). No formal remapping analysis found. | Main text and appendix S.1 to S.8 |
+| [Pettersen et al. 2025, eLife RP99302](https://pmc.ncbi.nlm.nih.gov/articles/PMC12303569/) | Trained on a mixed set of geometries; "learns global, rate, and geometric remapping" with fixed weights after training; no grid-like units; field enlargement in large arenas is described qualitatively only. | 100k of 166k |
+| [Low, Giocomo, Williams 2023, eLife](https://pmc.ncbi.nlm.nih.gov/articles/PMC10328512/) | Context changes are cued pulses at random times within sequences; results for final trained models only. | 100k of 153k |
+| [Kappel & Cheng 2025, Front Comput Neurosci](https://www.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2024.1462110/full) | Deep RL agent trained in A then B; "Signs of global remapping were found in all layers"; analysis at phase boundaries. | 100k of 119k |
+| [Fenton et al. 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2695947/) | 68 cm cylinder against a 150 × 140 cm chamber: fields 30% larger; 3.4 against 1.3 fields per cell; fields cover 7% against 27% of the floor. | 100k of 124k |
+| [Park, Dvorak, Fenton 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3137630/) | 76 cm cylinder against a 1.8 × 1.4 m box; 60.7% (34/56) of active CA1 cells had one field in the cylinder; multiple fields in the box. | Full text |
+| [Tanni, de Cothi, Barry 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9616721/) | Four real arenas, each double the previous area, largest 8.75 m²; fields near walls small and numerous; field size grows with distance from the wall; more fields per cell in larger arenas. The visual-change sentence is paraphrased only. | 100k of 130k |
+| [Harland et al. 2021](https://www.biorxiv.org/content/10.1101/2021.02.15.431172v1.full) | Megaspace 5.3 × 3.5 m; 82% of cells had 2 to 5 subfields. | 100k of 174k |
+| [Cressant, Muller, Poucet 1997](https://pmc.ncbi.nlm.nih.gov/articles/PMC6573492/) | Central objects did not control angular field position; peripheral objects gave "virtually ideal control". | 100k of 110k |
+| [Muller & Kubie 1987](https://pmc.ncbi.nlm.nih.gov/articles/PMC6568940/) | Cue-card rotation rotated fields equally; card width did not change field size or shape. | Abstract only |
+| [Muessig et al. 2016, Cereb Cortex](https://academic.oup.com/cercor/article/26/8/3627/2367688) | From postnatal day 16, place cells "generate new representations upon exposure to a novel context". | 100k of 136k |
+| [Bjerknes et al. 2018, PNAS](https://pmc.ncbi.nlm.nih.gov/articles/PMC5816199/) | Place cells at about 2.5 weeks; regular grid firing only after weaning, in week 4. | Full text |
+| [Rosenberg et al. 2021, eLife](https://pmc.ncbi.nlm.nih.gov/articles/PMC8294850/) | Binary-tree maze with 63 branch points; "A maze of tunnels is in fact a natural environment for a burrowing rodent." | 100k of 173k |
+| [Grijseels et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8291744/) | Methods identify "vastly different numbers of place cells"; information method: shifts of at least 5 s, 500 shuffles, top 5%; the peak method uses the top 1%. | 100k of 181k |
+
+Open data for cross-checking: a search snippet describes the Tanni et al. 2022 [UCL record](https://rdr.ucl.ac.uk/articles/dataset/Supporting_data_for_State_transitions_in_the_statistically_stable_place_cell_population_are_determined_by_rate_of_perceptual_change/18128891) as CA1 units from 5 rats in 4 sizes, NWB, CC BY 4.0. The page returned HTTP 403, so it is unverified. No open dataset was found for remapping between shapes or for juvenile development.
