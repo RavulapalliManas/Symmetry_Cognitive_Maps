@@ -284,15 +284,31 @@ def jobs(config):
     return out
 
 
+def condition_tag(condition):
+    """objects-mNN, then -given or -withheld and -echo when the condition sets them."""
+    tag = f"{condition['objects']}-m{int(round(100 * condition['mask'])):02d}"
+    if 'future' in condition:
+        tag += f"-{condition['future']}"
+    if condition.get('train', 'full') != 'full':
+        tag += f"-{condition['train']}"
+    return tag
+
+
 def conditioned_jobs(config):
-    """Version 2: for each condition, prior and seed, one source job then its transfers."""
+    """Version 2: for each condition, prior and seed, one source job then its transfers.
+
+    A condition may also set `future` (withheld or given; default withheld) and
+    `train` (full, or echo: the cell is frozen and only the readout trains).
+    """
     out = []
     for condition in config['conditions']:
         for seed in config['seeds']:
             for prior in config['priors']:
-                tag = f"{condition['objects']}-m{int(round(100 * condition['mask'])):02d}"
+                tag = condition_tag(condition)
                 source = f'{prior}-{tag}-s{seed}-source'
-                common = {'prior': prior, 'seed': seed, 'objects': condition['objects'], 'mask': condition['mask']}
+                common = {'prior': prior, 'seed': seed, 'objects': condition['objects'], 'mask': condition['mask'],
+                          'future': condition.get('future', 'withheld'), 'train': condition.get('train', 'full'),
+                          'tag': tag}
                 out.append({'id': source, **common, 'phase': 'source', 'layout': config['source'], 'parent': None})
                 for target in config['targets']:
                     out.append({'id': f'{prior}-{tag}-s{seed}-transfer-{target}', **common, 'phase': 'transfer',
@@ -314,20 +330,35 @@ def evaluation_bank(world, probabilities, config, mask=0.0):
 
 
 def run_job(legacy, config, job, worlds, output, device, deadline):
-    """Train one job with checkpoint recordings; save complete state at the end."""
+    """Train one job with checkpoint recordings; save complete state at the end.
+
+    job['future'] (default withheld) selects the rollout and is written to job.json
+    from the built model, so the record cannot disagree with what trained.
+    job['train'] = 'echo' freezes every parameter except the readout: an echo-state
+    baseline whose random cell supplies the only memory. Weights are saved at every
+    checkpoint when config['save_weights'] is true (about 1.4 MB each at width 500).
+    """
     destination = Path(output) / 'jobs' / job['id']
     destination.mkdir(parents=True, exist_ok=False)
-    (destination / 'job.json').write_text(json.dumps(job, indent=2) + '\n')
     world = worlds[world_key(job)]
     mask = job.get('mask', 0.0)
     probabilities = policy(legacy)
     training = config['training']
     anchors = tuple(config['anchors'])
-    model = PriorPredictor(legacy, job['prior'], config['width'], job['seed'], config['horizon']).to(device)
+    model = PriorPredictor(legacy, job['prior'], config['width'], job['seed'], config['horizon'],
+                           future=job.get('future', 'withheld')).to(device)
+    job = {**job, 'future': model.future, 'train': job.get('train', 'full')}
+    (destination / 'job.json').write_text(json.dumps(job, indent=2) + '\n')
     if job['parent'] is not None:
         parent = torch.load(Path(output) / 'jobs' / job['parent'] / 'final.pt', map_location=device)
         model.load_state_dict(parent['model'])
-    optimizer = torch.optim.Adam(model.parameters(), lr=training['learning_rate'])
+    if job['train'] == 'echo':
+        trained = list(model.native.outlayer.parameters())
+        for parameter in model.parameters():
+            parameter.requires_grad_(any(parameter is p for p in trained))
+    elif job['train'] != 'full':
+        raise ValueError(f"Unknown train mode {job['train']}")
+    optimizer = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=training['learning_rate'])
     epochs = training['source_epochs'] if job['phase'] == 'source' else training['target_epochs']
     eval_bank = evaluation_bank(world, probabilities, config, mask)
     checkpoints = set(config['checkpoint_epochs'])
@@ -339,6 +370,8 @@ def run_job(legacy, config, job, worlds, output, device, deadline):
             np.savez_compressed(destination / f'checkpoint_{epoch:03d}.npz', activity=recording['activity'],
                                 phase=np.zeros(0) if recording['phase'] is None else recording['phase'],
                                 states=recording['states'], loss=recording['loss'])
+            if config.get('save_weights', False):
+                torch.save(model.state_dict(), destination / f'weights_{epoch:03d}.pt')
         if epoch == epochs:
             break
         if time.time() >= deadline - 120:

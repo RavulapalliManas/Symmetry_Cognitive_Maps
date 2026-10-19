@@ -91,3 +91,24 @@ def test_withheld_future_marginalizes_the_policy():
     assert all(np.isfinite(result[name][1]).all() for name in ('history', 'current'))
     for start, k in product(range(L), range(2)):
         assert np.isclose(result['history'][0][start, 0, k].sum(), target[start, 0, k].sum())
+
+
+def test_windowed_observer_spans_current_to_full_history():
+    """window 0 is the current observer; a window reaching frame 0 is the full history; in between is monotone."""
+    world = _corridor()
+    bank = _bank(world, np.arange(L), np.zeros((L, 8), int))
+    anchors, horizon, probabilities = [4], 3, [0.5, 0.5, 0.0, 0.0]
+    target = targets(bank, anchors, horizon)
+    full = forecasts(world, bank, anchors, horizon, probabilities)
+    errors = []
+    for window in (0, 1, 2, 4, 8):
+        result = forecasts(world, bank, anchors, horizon, probabilities, window=window)
+        assert np.allclose(result['current'][0], full['current'][0])
+        errors.append(((result['history'][0] - target) ** 2).mean())
+        if window == 0:
+            assert np.allclose(result['history'][0], full['current'][0])
+            assert np.allclose(result['history'][1], full['current'][1])
+        if window >= 4:
+            assert np.allclose(result['history'][0], full['history'][0])
+    assert all(a >= b - 1e-12 for a, b in zip(errors, errors[1:]))
+    assert errors[0] > errors[-1]

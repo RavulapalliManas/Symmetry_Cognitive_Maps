@@ -82,7 +82,8 @@ def main():
     layouts = [config['source']] + [t for t in config['targets'] if t != config['source']]
     planned = jobs(config)
     if args.conditions:
-        planned = [j for j in planned if f"{j.get('objects', 's1')}-m{int(round(100 * j.get('mask', 0.0))):02d}" in args.conditions]
+        planned = [j for j in planned
+                   if j.get('tag', f"{j.get('objects', 's1')}-m{int(round(100 * j.get('mask', 0.0))):02d}") in args.conditions]
         if not planned:
             raise ValueError(f'No jobs match conditions {args.conditions}')
     object_conditions = sorted({job.get('objects', 's1') for job in planned})

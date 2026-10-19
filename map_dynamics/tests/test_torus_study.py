@@ -200,3 +200,41 @@ def test_given_future_rollout_feeds_each_step_its_own_movement_and_is_causal(leg
         withheld = model.forecast(obs, motion, anchors)
         # Frame anchors[0] + 2 lies after anchor 4 but inside the observed history of anchor 9.
         assert torch.allclose(withheld[:, 0], model.forecast(obs, changed, anchors)[:, 0])
+
+
+PROTOCOL_V4 = yaml.safe_load((ROOT / 'configs/protocols/fidelity_v4_L4.yaml').read_text())
+
+
+def test_v4_jobs_carry_future_and_train_in_their_tags():
+    planned = jobs(PROTOCOL_V4)
+    assert len(planned) == 8 * 3 and len({j['id'] for j in planned}) == 24
+    assert all(j['parent'] is None for j in planned)
+    tags = {j['tag'] for j in planned}
+    assert tags == {'none-m00-given', 'card-m00-given', 's1-m00-given', 'none-m00-withheld', 's1-m00-withheld',
+                    'none-m00-given-echo', 'card-m00-given-echo', 's1-m00-given-echo'}
+    assert {(j['future'], j['train']) for j in planned} == {('given', 'full'), ('withheld', 'full'), ('given', 'echo')}
+    assert jobs(PROTOCOL_V2)[0]['future'] == 'withheld' and jobs(PROTOCOL_V2)[0]['train'] == 'full'
+
+
+def test_run_job_records_the_built_future_mode_and_echo_trains_the_readout_only(legacy, tmp_path):
+    import time
+    from map_dynamics.torus_study import run_job
+    config = {**PROTOCOL_V4, 'width': 16, 'checkpoint_epochs': [0, 1],
+              'training': {**PROTOCOL_V4['training'], 'source_epochs': 1},
+              'evaluation': {**PROTOCOL_V4['evaluation'], 'trajectories': 8}}
+    worlds = {('none', 'open'): build_world(legacy, 'open', 'topology', 'none')}
+    planned = [j for j in jobs(config) if j['seed'] == 201 and j['objects'] == 'none' and j['future'] == 'given']
+    assert [j['train'] for j in planned] == ['full', 'echo']
+    for job in planned:
+        result = run_job(legacy, config, job, worlds, tmp_path, 'cpu', time.time() + 600)
+        assert result['status'] == 'completed'
+        folder = tmp_path / 'jobs' / job['id']
+        import json
+        written = json.loads((folder / 'job.json').read_text())
+        assert written['future'] == 'given' and written['train'] == job['train']
+        before = torch.load(folder / 'weights_000.pt')
+        after = torch.load(folder / 'weights_001.pt')
+        cell_moved = any(not torch.equal(before[k], after[k]) for k in before if k.startswith('native.rnn.'))
+        readout_moved = not torch.equal(before['native.outlayer.0.weight'], after['native.outlayer.0.weight'])
+        assert readout_moved
+        assert cell_moved == (job['train'] == 'full')

@@ -30,6 +30,10 @@ def main():
     parser.add_argument('--protocol', default='configs/protocols/torus_anchoring_A10G.yaml')
     parser.add_argument('--conditions', nargs='*', default=[])
     parser.add_argument('--summarize-archive', default='', help='Earlier run archive whose analyses are summarized here')
+    parser.add_argument('--instance-type', default='g5.xlarge', help='g5.xlarge (A10G) or g6.xlarge (L4)')
+    parser.add_argument('--allocation-seconds', type=int, default=SECONDS)
+    parser.add_argument('--price-cap', type=float, default=1.5, help='Maximum verified on-demand USD per hour')
+    parser.add_argument('--prior-spend-usd', type=float, default=3.7, help='Estimated spend before this launch')
     args = parser.parse_args()
     os.environ.update(AWS_DEFAULT_REGION='us-east-1', AWS_MAX_ATTEMPTS='1')
 
@@ -45,7 +49,7 @@ def main():
     if image['State'] != 'available' or image.get('ProductCodes'):
         raise ValueError('Requires available AMI without a billed software product')
     prices = aws('pricing', 'get-products', '--service-code', 'AmazonEC2', '--filters',
-        'Type=TERM_MATCH,Field=instanceType,Value=g5.xlarge',
+        'Type=TERM_MATCH,Field=instanceType,Value=' + args.instance_type,
         'Type=TERM_MATCH,Field=location,Value=US East (N. Virginia)',
         'Type=TERM_MATCH,Field=operatingSystem,Value=Linux',
         'Type=TERM_MATCH,Field=tenancy,Value=Shared',
@@ -53,15 +57,18 @@ def main():
         'Type=TERM_MATCH,Field=capacitystatus,Value=Used')
     rates = [float(d['pricePerUnit']['USD']) for p in map(json.loads, prices['PriceList'])
         for t in p['terms']['OnDemand'].values() for d in t['priceDimensions'].values() if d['unit'] == 'Hrs']
-    if len(rates) != 1 or rates[0] > 1.5:
+    if len(rates) != 1 or rates[0] > args.price_cap:
         raise ValueError('Instance price exceeds the compute reservation')
+    seconds = args.allocation_seconds
+    compute_reservation = round(rates[0] * seconds / 3600, 2)
     identifier = uuid.uuid4().hex[:12]
     root = Path(__file__).resolve().parents[1]
     if not (root / args.protocol).is_file():
         raise ValueError(f'Protocol not found: {args.protocol}')
-    stem = Path(args.protocol).stem.replace('_A10G', '')
-    archive = f's3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/{stem}_20261018_' + identifier
-    deadline = datetime.now(timezone.utc) + timedelta(seconds=SECONDS)
+    stem = Path(args.protocol).stem.replace('_A10G', '').replace('_L4', '')
+    today = datetime.now(timezone.utc).strftime('%Y%m%d')
+    archive = f's3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/{stem}_{today}_' + identifier
+    deadline = datetime.now(timezone.utc) + timedelta(seconds=seconds)
     stamp = deadline.strftime('%Y-%m-%dT%H:%M:%SZ')
     bootstrap = r'''set -Eeuo pipefail
 export PATH=/root/.local/bin:/usr/local/bin:$PATH
@@ -97,7 +104,7 @@ aws s3 cp "$records/setup.ready" "$MAP_DYNAMICS_ARCHIVE/setup.ready" --only-show
     aws s3 cp "$records/bootstrap.log" "$MAP_DYNAMICS_ARCHIVE/progress/bootstrap.log" --only-show-errors || true
   done ) &
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
-"$py" -m pytest -q tests/test_torus_study.py tests/test_torus_anchoring.py tests/test_place_criteria.py tests/test_topology_arenas.py 2>&1 | tee "$out/focused_tests.log"
+"$py" -m pytest -q tests/test_observer_bounds.py tests/test_torus_study.py tests/test_torus_anchoring.py tests/test_place_criteria.py tests/test_topology_arenas.py 2>&1 | tee "$out/focused_tests.log"
 "$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out/profile" --deadline-epoch "$deadline_epoch" --profile
 "$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out" --deadline-epoch "$deadline_epoch" --train-stop-seconds 2400 $CONDITIONS || echo "study exit $?" >> "$out/exit.log"
 "$py" scripts/summarize_torus_study.py --output "$out" --protocol "$PROTOCOL" || echo "summary exit $?" >> "$out/exit.log"
@@ -146,7 +153,7 @@ date -u +%FT%TZ > "$out/finished"
             aws('ec2', 'authorize-security-group-ingress', '--group-id', group, '--protocol', 'tcp', '--port', '22',
                 '--cidr', ip + '/32')
             tags = [{'Key': 'Project', 'Value': 'map-dynamics-torus-anchoring'}, {'Key': 'Owner', 'Value': 'manas'}]
-            request = dict(ClientToken='torus-' + identifier, ImageId=image['ImageId'], InstanceType='g5.xlarge',
+            request = dict(ClientToken='torus-' + identifier, ImageId=image['ImageId'], InstanceType=args.instance_type,
                 MinCount=1, MaxCount=1, KeyName='symm-l40s', SubnetId=args.subnet_id,
                 SecurityGroupIds=[group], IamInstanceProfile={'Name': 'acq-stageA-profile'},
                 InstanceInitiatedShutdownBehavior='terminate', MetadataOptions={'HttpTokens': 'required'},
@@ -168,10 +175,12 @@ date -u +%FT%TZ > "$out/finished"
                 '--schedule-expression-timezone', 'UTC', '--flexible-time-window', '{"Mode":"OFF"}',
                 '--action-after-completion', 'DELETE', '--target', 'file://' + str(staging / 'target.json'))
             record = dict(instance_id=instance, archive=archive, protocol=args.protocol, conditions=args.conditions,
-                          summarize_archive=args.summarize_archive, prior_spend_USD_estimate=3.7, deadline_UTC=stamp, allocation_seconds=SECONDS,
-                          authorization_USD=20, hourly_instance_USD=rates[0], instance_type='g5.xlarge',
+                          summarize_archive=args.summarize_archive, prior_spend_USD_estimate=args.prior_spend_usd,
+                          deadline_UTC=stamp, allocation_seconds=seconds,
+                          authorization_USD=20, hourly_instance_USD=rates[0], instance_type=args.instance_type,
                           security_group=group, schedule=schedule, launch=launch,
-                          reservations_USD={'compute': 7.5, 'disk_archive_transfer': 2, 'margin': 10.5})
+                          reservations_USD={'compute': compute_reservation, 'disk_archive_transfer': 2,
+                                            'margin': round(20 - args.prior_spend_usd - compute_reservation - 2, 2)})
             upload(record, 'budget-armed.json')
             print(json.dumps({k: record[k] for k in ('instance_id', 'archive', 'deadline_UTC', 'security_group',
                                                      'schedule', 'hourly_instance_USD')}), flush=True)

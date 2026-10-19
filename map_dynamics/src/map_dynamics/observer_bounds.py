@@ -88,14 +88,21 @@ def policy_matrix(world, probabilities):
     return P
 
 
-def forecasts(world, bank, anchors, horizon, probabilities, future='given', heading=True):
+def forecasts(world, bank, anchors, horizon, probabilities, future='given', heading=True, window=None):
     """Observer forecasts (n, anchors, horizon, 147) and anchor entropies (n, anchors), per observer.
 
     heading=False drops the allocentric heading channel from the evidence; turns remain
     known through the action identities, so heading is integrated but never observed.
+
+    window=w limits the history observer to the inputs of frames anchor - w .. anchor,
+    starting from the exact marginal at frame anchor - w - 1. window=0 reproduces the
+    current observer; a window reaching frame 0 reproduces the full history. The gap
+    this observer closes at small w is what a short input memory can earn without a map.
     """
     if future not in ('given', 'withheld'):
         raise ValueError("future must be 'given' or 'withheld'")
+    if window is not None and window < 0:
+        raise ValueError('window must be a non-negative number of frames')
     tables = _tables(world)
     obs, motion = bank['obs'], bank['motion']
     visible = bank.get('visible', np.ones(obs.shape[:2], bool))
@@ -126,12 +133,25 @@ def forecasts(world, bank, anchors, horizon, probabilities, future='given', head
         b = np.where(belief > 0, belief, 1.0)
         return -(belief * np.log2(b)).sum(1)
 
+    def windowed(t, marginals):
+        """Belief at frame t from the inputs of frames t - window .. t and the exact marginal before them."""
+        t0 = t - window
+        if t0 <= 0:
+            b, first = _normalize(np.full((n, S), 1.0 / S) * evidence(0)), 1
+        else:
+            b, first = np.tile(marginals[t0 - 1], (n, 1)), t0
+        for s in range(first, t + 1):
+            b = _normalize(_transition(world, tables, b, actions[:, s], motion[:, s], heading) * evidence(s))
+        return b
+
+    marginals = [marginal]
     belief = _normalize(np.full((n, S), 1.0 / S) * evidence(0))
     for t in range(max(anchors) + 1):
         previous = marginal
         if t:
             belief = _normalize(_transition(world, tables, belief, actions[:, t], motion[:, t], heading) * evidence(t))
             marginal = np.einsum('s,st->t', marginal, P)
+            marginals.append(marginal)
         if t in anchors:
             a = list(anchors).index(t)
             if t:
@@ -139,7 +159,8 @@ def forecasts(world, bank, anchors, horizon, probabilities, future='given', head
             else:
                 local = np.tile(marginal, (n, 1))
             local = _normalize(local * evidence(t))
-            for name, b in (('history', belief), ('current', local)):
+            history = belief if window is None else windowed(t, marginals)
+            for name, b in (('history', history), ('current', local)):
                 out[name][0][:, a] = forecast(b, t)
                 out[name][1][:, a] = entropy(b)
     return out
