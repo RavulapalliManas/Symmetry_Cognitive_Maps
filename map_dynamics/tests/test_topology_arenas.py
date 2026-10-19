@@ -166,3 +166,22 @@ def test_card_marks_only_north_wall_tiles_and_changes_views_near_it():
     finally:
         plain.close()
         card.close()
+
+
+def test_east_card_is_the_north_card_rotated_90_degrees_clockwise():
+    """Every view in card_east equals the card view at the pose rotated 90 degrees counterclockwise."""
+    north, east = TopologyArena('open', 'card'), TopologyArena('open', 'card_east')
+    try:
+        north.reset(seed=0)
+        east.reset(seed=0)
+        poses, north_views = view_table(north)
+        _, east_views = view_table(east)
+        index = {tuple(p): i for i, p in enumerate(poses)}
+        for i, (x, y, h) in enumerate(poses):
+            # Clockwise rotation about the centre (9.5, 9.5) in MiniGrid axes (y down): (x, y) -> (19 - y, x);
+            # heading index (E, S, W, N) advances by one.
+            j = index[(19 - y, x, (h + 1) % 4)]
+            assert np.array_equal(north_views[i], east_views[j])
+    finally:
+        north.close()
+        east.close()

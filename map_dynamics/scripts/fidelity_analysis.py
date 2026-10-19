@@ -93,6 +93,117 @@ def darkness_probe(model, world, bank, anchors, K):
     return rows
 
 
+def network_windows(model, bank, anchors, windows):
+    """Network forecast error with its history cut to w frames: the hidden state starts at zero
+    at frame anchor - w, as the windowed observer starts from the marginal. None means full history."""
+    from map_dynamics.torus_study import forecast_loss
+    obs = torch.from_numpy(bank['obs'])
+    motion = torch.from_numpy(bank['motion'])
+    visible = torch.from_numpy(bank['visible'].astype(np.float32))
+    out = {}
+    with torch.no_grad():
+        for w in windows:
+            if w is None:
+                out['full'] = float(forecast_loss(model, obs, motion, tuple(anchors), visible))
+                continue
+            losses = []
+            for a in anchors:
+                t0 = max(a - w, 0)
+                frames = slice(t0, a + model.horizon + 1)
+                losses.append(float(forecast_loss(model, obs[:, frames], motion[:, frames], (a - t0,), visible[:, frames])))
+            out[str(w)] = float(np.mean(losses))
+    return out
+
+
+def _signals(world, states, actions, heading_shown):
+    """Motion inputs (n, steps, 10) for a state path (n, steps + 1) and the actions between its states."""
+    n, steps = actions.shape
+    motion = np.zeros((n, steps, 10), np.float32)
+    motion[:, :, 0] = np.abs(world.states[states[:, 1:], :2] - world.states[states[:, :-1], :2]).sum(-1)
+    if heading_shown:
+        motion[:, :, 1:5] = np.eye(4, dtype=np.float32)[world.states[states[:, 1:], 2]]
+    motion[np.arange(n)[:, None], np.arange(steps)[None], 5 + actions] = 1
+    return motion
+
+
+def counterfactual_probe(model, world, bank, anchors, K, probabilities, heading_shown, seed=0):
+    """Dark rollout on the movement of a different legal path from the same anchor state.
+
+    A decoder fitted on true-path dark states (first half of trajectories) is applied to
+    counterfactual dark states (second half). A path integrator's decoded position follows the
+    counterfactual path; a code that ignores movement stays near the true path or the anchor.
+    """
+    obs = torch.from_numpy(bank['obs'])
+    motion = torch.from_numpy(bank['motion'])
+    n = len(obs)
+    half = n // 2
+    anchors = [a for a in anchors if a + K < obs.shape[1]]
+    rng = np.random.default_rng(seed)
+    position = world.states[bank['states'], :2].astype(float)
+    with torch.no_grad():
+        lit, _ = model.forward_states(obs, motion)
+    true_path = np.stack([bank['states'][:, a:a + K + 1] for a in anchors], 1).reshape(-1, K + 1)
+    true_actions = np.stack([bank['motion'][:, a + 1:a + K + 1, 5:9].argmax(-1) for a in anchors], 1).reshape(-1, K)
+    alt_actions = rng.choice(4, size=true_actions.shape, p=probabilities)
+    alt_path = np.empty_like(true_path)
+    alt_path[:, 0] = true_path[:, 0]
+    for k in range(K):
+        alt_path[:, k + 1] = world.next[alt_path[:, k], alt_actions[:, k]]
+
+    def dark_states(path, actions):
+        signals = torch.from_numpy(_signals(world, path, actions, heading_shown))
+        hidden = lit[:, anchors].reshape(-1, model.width)
+        out = []
+        with torch.no_grad():
+            for k in range(K):
+                x = torch.cat([torch.zeros(len(hidden), 147), signals[:, k], torch.zeros(len(hidden), 8)], -1)
+                hidden, _ = model.native.rnn.cell(x, torch.zeros_like(hidden), (hidden, 0))
+                out.append(hidden.numpy().astype(np.float64))
+        return out
+
+    true_dark, alt_dark = dark_states(true_path, true_actions), dark_states(alt_path, alt_actions)
+    rows_fit = np.arange(len(true_path)) < half * len(anchors)
+    rows = []
+    for k in range(1, K + 1):
+        xy_true = world.states[true_path[:, k], :2].astype(float)
+        xy_alt = world.states[alt_path[:, k], :2].astype(float)
+        index = {c: i for i, c in enumerate(world.cells)}
+        onehot = np.zeros((rows_fit.sum(), len(world.cells)))
+        onehot[np.arange(rows_fit.sum()), [index[tuple(map(int, c))] for c in xy_true[rows_fit]]] = 1
+        guess = np.asarray(world.cells, float)[ridge_decode(true_dark[k - 1][rows_fit], onehot,
+                                                            alt_dark[k - 1][~rows_fit]).argmax(1)]
+        error = lambda xy: float(np.sqrt(((guess - xy[~rows_fit]) ** 2).sum(1)).mean())
+        rows.append({'k': k, 'to_counterfactual_path': error(xy_alt), 'to_true_path': error(xy_true),
+                     'path_separation': float(np.sqrt(((xy_alt - xy_true)[~rows_fit] ** 2).sum(1)).mean())})
+    return rows
+
+
+def heading_probe(model, bank, world, rotated_bank=None):
+    """Heading decoding accuracy from lit states, and, for a rotated-card bank with the same
+    state sequences, the fraction of decoded headings equal to true heading + r for r = 0..3."""
+    def states(b):
+        with torch.no_grad():
+            activity, _ = model.forward_states(torch.from_numpy(b['obs']), torch.from_numpy(b['motion']))
+        return activity.numpy().astype(np.float64)
+    heading = world.states[bank['states'], 2]
+    n = len(heading)
+    half = n // 2
+    lit = states(bank)
+    width = lit.shape[-1]
+    fit = lit[:half, 1:].reshape(-1, width)
+    target = np.eye(4)[heading[:half, 1:].ravel()]
+    decoded = ridge_decode(fit, target, lit[half:, 1:].reshape(-1, width)).argmax(1)
+    truth = heading[half:, 1:].ravel()
+    out = {'accuracy': float((decoded == truth).mean()), 'majority_baseline': float(np.bincount(truth).max() / len(truth))}
+    if rotated_bank is not None:
+        if not np.array_equal(rotated_bank['states'], bank['states']):
+            raise ValueError('Rotation probe needs the same state sequences')
+        rotated = states(rotated_bank)[half:, 1:].reshape(-1, width)
+        decoded = ridge_decode(fit, target, rotated).argmax(1)
+        out['rotated_card_offsets'] = {str(r): float((decoded == (truth + r) % 4).mean()) for r in range(4)}
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True, help='downloaded run output directory')
@@ -101,6 +212,8 @@ def main():
     parser.add_argument('--dark-checkpoints', type=int, nargs='*', default=[0, 40])
     parser.add_argument('--dark-frames', type=int, default=10)
     parser.add_argument('--width', type=int, default=None, help='network width if the run overrode the protocol')
+    parser.add_argument('--probes', nargs='*', default=['darkness'],
+                        help='darkness, windows, counterfactual, heading (heading adds the card-rotation probe for card arms)')
     args = parser.parse_args()
     if ROOT in args.results.resolve().parents:
         raise SystemExit('Write results outside the checkout')
@@ -118,18 +231,27 @@ def main():
     anchors, horizon = config['anchors'], config['horizon']
     worlds, banks, observers = {}, {}, {}
 
-    def observer(objects, future):
-        key = (objects, future)
+    def world_of(objects):
+        if objects not in worlds:
+            worlds[objects] = build_world(legacy, config['source'], config['group'], objects)
+        return worlds[objects]
+
+    def bank_of(objects, mask, heading):
+        key = (objects, mask, heading)
+        if key not in banks:
+            banks[key] = evaluation_bank(world_of(objects), probabilities, config, mask, heading)
+        return banks[key]
+
+    def observer(objects, future, mask=0.0, heading='given'):
+        key = (objects, future, mask, heading)
         if key not in observers:
-            if objects not in worlds:
-                worlds[objects] = build_world(legacy, config['source'], config['group'], objects)
-                banks[objects] = evaluation_bank(worlds[objects], probabilities, config)
-            world, bank = worlds[objects], banks[objects]
+            world, bank = world_of(objects), bank_of(objects, mask, heading)
             target = targets(bank, anchors, horizon)
-            full = forecasts(world, bank, anchors, horizon, probabilities, future=future)
+            shown = heading == 'given'
+            full = forecasts(world, bank, anchors, horizon, probabilities, future=future, heading=shown)
             row = {name: float(((full[name][0] - target) ** 2).mean()) for name in ('history', 'current')}
             for w in DARK_WINDOWS:
-                result = forecasts(world, bank, anchors, horizon, probabilities, future=future, window=w)
+                result = forecasts(world, bank, anchors, horizon, probabilities, future=future, heading=shown, window=w)
                 row[f'window_{w}'] = float(((result['history'][0] - target) ** 2).mean())
             observers[key] = row
         return observers[key]
@@ -137,7 +259,9 @@ def main():
     records = []
     for folder in sorted((args.output / 'jobs').iterdir()):
         job = json.loads((folder / 'job.json').read_text())
-        bounds = observer(job['objects'], job['future'])
+        mask, heading = job.get('mask', 0.0), job.get('heading', 'given')
+        bounds = observer(job['objects'], job['future'], mask, heading)
+        bank = bank_of(job['objects'], mask, heading)
         gap = bounds['current'] - bounds['history']
         summary_path = args.output / 'analysis' / job['id'] / 'summary.json'
         places = {r['file']: r for r in json.loads(summary_path.read_text())} if summary_path.exists() else {}
@@ -154,10 +278,20 @@ def main():
                 model = PriorPredictor(legacy, job['prior'], config['width'], job['seed'], horizon, future=job['future'])
                 model.load_state_dict(torch.load(weights, map_location='cpu'))
                 model.eval()
-                row['darkness'] = darkness_probe(model, worlds[job['objects']], banks[job['objects']],
-                                                 anchors, args.dark_frames)
+                world = world_of(job['objects'])
+                if 'darkness' in args.probes:
+                    row['darkness'] = darkness_probe(model, world, bank, anchors, args.dark_frames)
+                if 'windows' in args.probes:
+                    row['network_windows'] = network_windows(model, bank, anchors, list(DARK_WINDOWS) + [0, 1, 2, None])
+                if 'counterfactual' in args.probes:
+                    row['counterfactual'] = counterfactual_probe(model, world, bank, anchors, args.dark_frames,
+                                                                 probabilities, heading == 'given')
+                if 'heading' in args.probes:
+                    rotated = bank_of('card_east', mask, heading) if job['objects'] == 'card' else None
+                    row['heading'] = heading_probe(model, bank, world, rotated)
             checkpoints.append(row)
         records.append({'job': job['id'], 'objects': job['objects'], 'future': job['future'], 'train': job['train'],
+                        'mask': mask, 'heading': heading,
                         'seed': job['seed'], 'observer': bounds, 'checkpoints': checkpoints})
         print(json.dumps({'job': job['id'], 'final': checkpoints[-1] if checkpoints else None}), flush=True)
     (args.results / 'fidelity.json').write_text(json.dumps(

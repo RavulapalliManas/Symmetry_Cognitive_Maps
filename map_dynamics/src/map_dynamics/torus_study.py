@@ -84,6 +84,14 @@ def make_bank(world, probabilities, seed, *, frames=64, starts=None, mask=0.0):
     return {'states': states, 'obs': world.views[states], 'motion': motion, 'visible': visible}
 
 
+def withhold_heading(bank):
+    """Zero the allocentric heading channels (motion 1-4). Turns stay known through the action
+    one-hot (motion 5-8), so heading must be integrated; observer_bounds heading=False matches."""
+    motion = bank['motion'].copy()
+    motion[..., 1:5] = 0
+    return {**bank, 'motion': motion}
+
+
 class PriorPredictor(nn.Module):
     """pRNN_th with a prior state appended to the motion input."""
 
@@ -291,14 +299,17 @@ def condition_tag(condition):
         tag += f"-{condition['future']}"
     if condition.get('train', 'full') != 'full':
         tag += f"-{condition['train']}"
+    if condition.get('heading', 'given') != 'given':
+        tag += '-nohd'
     return tag
 
 
 def conditioned_jobs(config):
     """Version 2: for each condition, prior and seed, one source job then its transfers.
 
-    A condition may also set `future` (withheld or given; default withheld) and
-    `train` (full, or echo: the cell is frozen and only the readout trains).
+    A condition may also set `future` (withheld or given; default withheld),
+    `train` (full, or echo: the cell is frozen and only the readout trains) and
+    `heading` (given, or withheld: motion channels 1-4 are zero).
     """
     out = []
     for condition in config['conditions']:
@@ -308,7 +319,7 @@ def conditioned_jobs(config):
                 source = f'{prior}-{tag}-s{seed}-source'
                 common = {'prior': prior, 'seed': seed, 'objects': condition['objects'], 'mask': condition['mask'],
                           'future': condition.get('future', 'withheld'), 'train': condition.get('train', 'full'),
-                          'tag': tag}
+                          'heading': condition.get('heading', 'given'), 'tag': tag}
                 out.append({'id': source, **common, 'phase': 'source', 'layout': config['source'], 'parent': None})
                 for target in config['targets']:
                     out.append({'id': f'{prior}-{tag}-s{seed}-transfer-{target}', **common, 'phase': 'transfer',
@@ -320,13 +331,14 @@ def world_key(job):
     return (job.get('objects', 's1'), job['layout'])
 
 
-def evaluation_bank(world, probabilities, config, mask=0.0):
+def evaluation_bank(world, probabilities, config, mask=0.0, heading='given'):
     """Fixed evaluation trajectories per layout; the seed depends on the layout name only."""
     layout_index = GROUPS[config['group']].index(world.layout)
     seed = config['evaluation']['bank_seed'] + 1000 * layout_index
     n = config['evaluation']['trajectories']
     starts = np.random.default_rng(seed).choice(len(world.states), n, replace=len(world.states) < n)
-    return make_bank(world, probabilities, seed + 1, frames=config['frames'], starts=starts, mask=mask)
+    bank = make_bank(world, probabilities, seed + 1, frames=config['frames'], starts=starts, mask=mask)
+    return withhold_heading(bank) if heading == 'withheld' else bank
 
 
 def run_job(legacy, config, job, worlds, output, device, deadline):
@@ -347,7 +359,9 @@ def run_job(legacy, config, job, worlds, output, device, deadline):
     anchors = tuple(config['anchors'])
     model = PriorPredictor(legacy, job['prior'], config['width'], job['seed'], config['horizon'],
                            future=job.get('future', 'withheld')).to(device)
-    job = {**job, 'future': model.future, 'train': job.get('train', 'full')}
+    job = {**job, 'future': model.future, 'train': job.get('train', 'full'), 'heading': job.get('heading', 'given')}
+    if job['heading'] not in ('given', 'withheld'):
+        raise ValueError(f"Unknown heading mode {job['heading']}")
     (destination / 'job.json').write_text(json.dumps(job, indent=2) + '\n')
     if job['parent'] is not None:
         parent = torch.load(Path(output) / 'jobs' / job['parent'] / 'final.pt', map_location=device)
@@ -360,7 +374,7 @@ def run_job(legacy, config, job, worlds, output, device, deadline):
         raise ValueError(f"Unknown train mode {job['train']}")
     optimizer = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=training['learning_rate'])
     epochs = training['source_epochs'] if job['phase'] == 'source' else training['target_epochs']
-    eval_bank = evaluation_bank(world, probabilities, config, mask)
+    eval_bank = evaluation_bank(world, probabilities, config, mask, job['heading'])
     checkpoints = set(config['checkpoint_epochs'])
     losses = []
     start = time.monotonic()
@@ -378,12 +392,14 @@ def run_job(legacy, config, job, worlds, output, device, deadline):
             raise TimeoutError('Allocation deadline; job censored')
         bank = make_bank(world, probabilities, training['bank_seed'] + 1000 * job['seed'] + epoch,
                          frames=config['frames'], mask=mask)
+        if job['heading'] == 'withheld':
+            bank = withhold_heading(bank)
         losses.append(train_epoch(model, optimizer, bank, training['batch_size'], anchors,
                                   training['minibatch_seed'] + epoch))
         del bank
     if job['phase'] == 'transfer':
         source_world = worlds[(job.get('objects', 's1'), config['source'])]
-        recording = record(model, evaluation_bank(source_world, probabilities, config, mask), anchors)
+        recording = record(model, evaluation_bank(source_world, probabilities, config, mask, job['heading']), anchors)
         np.savez_compressed(destination / 'return_source.npz', activity=recording['activity'],
                             phase=np.zeros(0) if recording['phase'] is None else recording['phase'],
                             states=recording['states'], loss=recording['loss'])

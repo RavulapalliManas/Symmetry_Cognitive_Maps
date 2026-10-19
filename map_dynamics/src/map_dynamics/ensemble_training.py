@@ -36,7 +36,7 @@ from map_dynamics.torus_study import forecast_loss
 class TrajectorySampler:
     """Device-resident worlds (one per model, equal state counts) and make_bank-equivalent sampling."""
 
-    def __init__(self, worlds, probabilities, device):
+    def __init__(self, worlds, probabilities, device, withhold_heading=None):
         sizes = {len(w.states) for w in worlds}
         if len(sizes) != 1:
             raise ValueError('Ensemble worlds must have equal state counts')
@@ -47,6 +47,8 @@ class TrajectorySampler:
         self.xy = torch.stack([torch.as_tensor(w.states[:, :2]) for w in worlds]).to(device)
         self.heading = torch.stack([torch.as_tensor(w.states[:, 2]) for w in worlds]).to(device)
         self.probabilities = torch.as_tensor(probabilities, dtype=torch.float32, device=device)
+        withheld = [False] * len(worlds) if withhold_heading is None else list(withhold_heading)
+        self.heading_shown = torch.tensor([0.0 if w else 1.0 for w in withheld], device=device).view(-1, 1, 1, 1)
         self.device = device
 
     def sample(self, frames, generator, mask=0.0):
@@ -64,7 +66,7 @@ class TrajectorySampler:
             motion[:, :, t, 0] = step.abs().sum(-1).float()
             motion[:, :, t, 5:9] = nn.functional.one_hot(actions[:, :, t - 1], 4).float()
         heading = self.heading[rows[:, :, None], states]
-        motion[..., 1:5] = nn.functional.one_hot(heading, 4).float()
+        motion[..., 1:5] = nn.functional.one_hot(heading, 4).float() * self.heading_shown
         visible = torch.rand(K, S, frames, generator=generator, device=self.device) >= mask
         visible[:, :, 0] = True
         return states, motion, visible
@@ -216,17 +218,20 @@ def run_group(legacy, config, group, worlds, output, device, deadline, seed):
         models.append(model.to(device))
         folder = Path(output) / 'jobs' / job['id']
         folder.mkdir(parents=True, exist_ok=False)
-        written = {**job, 'future': model.future, 'train': job.get('train', 'full'),
+        written = {**job, 'future': model.future, 'train': job.get('train', 'full'), 'heading': job.get('heading', 'given'),
                    'trainer': 'ensemble', 'ensemble_size': len(group), 'ensemble_seed': seed}
         (folder / 'job.json').write_text(json.dumps(written, indent=2) + '\n')
         folders.append(folder)
     ensemble = Ensemble(models, [job.get('train', 'full') for job in group], anchors, training['learning_rate'])
-    sampler = TrajectorySampler([worlds[world_key(job)] for job in group], probabilities, device)
+    sampler = TrajectorySampler([worlds[world_key(job)] for job in group], probabilities, device,
+                                [job.get('heading', 'given') == 'withheld' for job in group])
     generator = torch.Generator(device=device).manual_seed(seed)
     banks = {}
+    eval_key = lambda job: (world_key(job), job.get('heading', 'given'))
     for job in group:
-        if world_key(job) not in banks:
-            banks[world_key(job)] = evaluation_bank(worlds[world_key(job)], probabilities, config, mask)
+        if eval_key(job) not in banks:
+            banks[eval_key(job)] = evaluation_bank(worlds[world_key(job)], probabilities, config, mask,
+                                                   job.get('heading', 'given'))
     templates = [PriorPredictor(legacy, job['prior'], config['width'], job['seed'], config['horizon'],
                                 future=job.get('future', 'withheld')).to(device) for job in group]
     checkpoints = set(config['checkpoint_epochs'])
@@ -236,7 +241,7 @@ def run_group(legacy, config, group, worlds, output, device, deadline, seed):
         if epoch in checkpoints:
             for k, job in enumerate(group):
                 model = ensemble.load_into(templates[k], k)
-                recording = record(model, banks[world_key(job)], anchors)
+                recording = record(model, banks[eval_key(job)], anchors)
                 np.savez_compressed(folders[k] / f'checkpoint_{epoch:03d}.npz', activity=recording['activity'],
                                     phase=np.zeros(0) if recording['phase'] is None else recording['phase'],
                                     states=recording['states'], loss=recording['loss'])
@@ -253,7 +258,8 @@ def run_group(legacy, config, group, worlds, output, device, deadline, seed):
         model = ensemble.load_into(templates[k], k)
         if job['phase'] == 'transfer':
             source_key = (job.get('objects', 's1'), config['source'])
-            recording = record(model, evaluation_bank(worlds[source_key], probabilities, config, mask), anchors)
+            recording = record(model, evaluation_bank(worlds[source_key], probabilities, config, mask,
+                                                      job.get('heading', 'given')), anchors)
             np.savez_compressed(folders[k] / 'return_source.npz', activity=recording['activity'],
                                 phase=np.zeros(0) if recording['phase'] is None else recording['phase'],
                                 states=recording['states'], loss=recording['loss'])

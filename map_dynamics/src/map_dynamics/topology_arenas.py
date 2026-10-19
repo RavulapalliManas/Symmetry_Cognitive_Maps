@@ -115,8 +115,12 @@ TRIANGLE_CUT = (1, 4, 6, 6)
 # in a 90 cm cylinder (50.9 degrees); Muller and Kubie (1987) used 100 degrees of arc.
 # Purple because no s1 object uses it. Wall cells only; legal movement is unchanged.
 CARD = (6, 13, 0, 0)
+# The same card rotated 90 degrees clockwise about the arena centre: east wall, rows 6-13.
+# A cue-rotation probe (Muller and Kubie 1987; Taube, Muller and Ranck 1990) moves a trained
+# network from 'card' to 'card_east'.
+CARDS = {'card': CARD, 'card_east': (19, 19, 6, 13)}
 CARD_COLOR = 'purple'
-OBJECT_CONDITIONS = ('s1', 'none', 'card')
+OBJECT_CONDITIONS = ('s1', 'none', 'card', 'card_east')
 
 LAYOUTS = {
     'open': _walls(),
@@ -251,8 +255,8 @@ class TopologyArena(MiniGridEnv):
         self.sham = sham_mask(layout)
         self.markers = group_object_tiles(self.group) if objects == 's1' else {}
         x, y, _ = _interior()
-        x0, x1, y0, y1 = CARD
-        self.card = ((x >= x0) & (x <= x1) & (y >= y0) & (y <= y1)) if objects == 'card' else np.zeros((SIZE, SIZE), bool)
+        x0, x1, y0, y1 = CARDS.get(objects, (-1, -1, -1, -1))
+        self.card = (x >= x0) & (x <= x1) & (y >= y0) & (y <= y1)
         super().__init__(mission_space=MissionSpace(mission_func=lambda: 'explore'),
                          width=SIZE, height=SIZE, max_steps=100000, agent_view_size=7)
 

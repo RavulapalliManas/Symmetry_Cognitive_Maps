@@ -78,3 +78,12 @@ def test_sampler_matches_make_bank_semantics(setting):
     frequency = np.bincount(actions.ravel(), minlength=4) / actions.size
     assert np.allclose(frequency, policy(legacy), atol=0.01)
     assert visible.all()
+
+
+def test_sampler_withholds_heading_per_model_only(setting):
+    legacy, worlds = setting
+    sampler = TrajectorySampler(worlds, policy(legacy), 'cpu', withhold_heading=[False, True])
+    _, motion, _ = sampler.sample(16, torch.Generator().manual_seed(2))
+    assert motion[0, ..., 1:5].sum(-1).eq(1).all()
+    assert motion[1, ..., 1:5].eq(0).all()
+    assert motion[1, :, 1:, 5:9].sum(-1).eq(1).all()          # turns stay known through the action one-hot
