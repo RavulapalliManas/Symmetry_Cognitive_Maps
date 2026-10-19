@@ -57,7 +57,7 @@ def darkness_probe(model, world, bank, anchors, K):
     the dark decoder on permuted states; 'center_guess' always answers the mean position. The exact observer keeps position exactly in
     darkness here, because movement is deterministic and speed and heading are given.
     """
-    obs = torch.from_numpy(bank['obs'])
+    obs = torch.from_numpy(bank['obs'] * bank['visible'][..., None])     # the views the network was shown
     motion = torch.from_numpy(bank['motion'])
     n = len(obs)
     half = n // 2
@@ -133,7 +133,7 @@ def counterfactual_probe(model, world, bank, anchors, K, probabilities, heading_
     counterfactual dark states (second half). A path integrator's decoded position follows the
     counterfactual path; a code that ignores movement stays near the true path or the anchor.
     """
-    obs = torch.from_numpy(bank['obs'])
+    obs = torch.from_numpy(bank['obs'] * bank['visible'][..., None])     # the views the network was shown
     motion = torch.from_numpy(bank['motion'])
     n = len(obs)
     half = n // 2
@@ -183,7 +183,8 @@ def heading_probe(model, bank, world, rotated_bank=None):
     state sequences, the fraction of decoded headings equal to true heading + r for r = 0..3."""
     def states(b):
         with torch.no_grad():
-            activity, _ = model.forward_states(torch.from_numpy(b['obs']), torch.from_numpy(b['motion']))
+            activity, _ = model.forward_states(torch.from_numpy(b['obs'] * b['visible'][..., None]),
+                                               torch.from_numpy(b['motion']))
         return activity.numpy().astype(np.float64)
     heading = world.states[bank['states'], 2]
     n = len(heading)

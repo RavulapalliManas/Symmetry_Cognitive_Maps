@@ -1,0 +1,181 @@
+schema_version: 1
+experiment_id: map-emergence-L4-v4
+status: training_length_pending_v4b_curves
+mode: hypothesis_test_with_exploratory_probes
+owner: root_agent
+question: Does position information beyond the current view emerge in a sequential predictive RNN in proportion
+  to how much only long memory can reduce forecast error, and is that information a map (held in darkness and updated
+  by self-motion, including counterfactual movement) or a short memory?
+supersedes: map-emergence-A10G-v3 (never run). v3 trained 240 Adam steps per job; the v4 pilot showed that leaves
+  every network above the current-view bound.
+design_sources: 'Panel review 2026-10-19 (/tmp/panel_review): windowed observer, echo-state null, darkness probe,
+  heading-withheld arm, fixed arena size, no torus world, declared monotonicity test. v4 pilot and v4b convergence
+  run.'
+x_axis:
+  definition: Long-memory requirement R = E_history(window 4) - E_history(full), exact observers, future movement
+    given, heading given, evaluation bank of 256 trajectories (scripts/windowed_observer_sweep.py, /tmp/v4_requirement/windows.json).
+    Fixed before training.
+  values:
+    s1-m00: 0.00022
+    s1-m50: 0.00132
+    card-m00: 0.00198
+    card-m50: 0.00376
+    none-m00: 0.00214
+    none-m50: 0.00398
+  why_not_the_full_gap: 'With mask 0.5 the full gap E_current - E_history is 0.013-0.015 in every arena, s1 included,
+    and a 4-frame window closes 0.91 of it in s1: the mask mostly demands a short memory.'
+factors:
+  environment: objects s1, card, none x view mask 0, 0.5 (6 levels, ordered by R)
+  heading: given (compass one-hot) or withheld (motion channels 1-4 zero; turns known from the action one-hot)
+  train: full, or echo (readout only; heading given only)
+conditions:
+- objects: s1
+  mask: 0.0
+  future: given
+- objects: s1
+  mask: 0.0
+  future: given
+  heading: withheld
+- objects: s1
+  mask: 0.0
+  future: given
+  train: echo
+- objects: s1
+  mask: 0.5
+  future: given
+- objects: s1
+  mask: 0.5
+  future: given
+  heading: withheld
+- objects: s1
+  mask: 0.5
+  future: given
+  train: echo
+- objects: card
+  mask: 0.0
+  future: given
+- objects: card
+  mask: 0.0
+  future: given
+  heading: withheld
+- objects: card
+  mask: 0.0
+  future: given
+  train: echo
+- objects: card
+  mask: 0.5
+  future: given
+- objects: card
+  mask: 0.5
+  future: given
+  heading: withheld
+- objects: card
+  mask: 0.5
+  future: given
+  train: echo
+- objects: none
+  mask: 0.0
+  future: given
+- objects: none
+  mask: 0.0
+  future: given
+  heading: withheld
+- objects: none
+  mask: 0.0
+  future: given
+  train: echo
+- objects: none
+  mask: 0.5
+  future: given
+- objects: none
+  mask: 0.5
+  future: given
+  heading: withheld
+- objects: none
+  mask: 0.5
+  future: given
+  train: echo
+fixed: 18 x 18 open arena, legacy policy, legacy pRNN_th width 500, future movement given, horizon 5, anchors [15,
+  23, 31, 39, 47], 64 frames
+priors:
+- none
+prior_channels: 8
+seeds:
+- 301
+- 302
+- 303
+width: 500
+cell: legacy pRNN_th with LayerNormRNNCellEager, act_size 18 (10 motion + 8 prior)
+group: topology
+source: open
+targets: []
+frames: 64
+anchors:
+- 15
+- 23
+- 31
+- 39
+- 47
+horizon: 5
+policy: legacy PAPER_ACTION_PROBS first four entries renormalized, independent per trajectory
+training:
+  source_epochs: null
+  target_epochs: null
+  batch_size: 256
+  optimizer: Adam
+  learning_rate: 0.001
+  gradient_clip: 1
+  bank_seed: 9600000
+  minibatch_seed: 9700000
+  trainer: ensemble_training.py, groups by mask, 9 models per group (6 groups)
+checkpoint_epochs: null
+save_weights: true
+evaluation:
+  bank_seed: 9800000
+  trajectories: 256
+  place_shuffles: 100
+  place_min_shift: 16
+jobs: 6 environments x (full compass, full heading-withheld, echo compass) x 3 seeds = 54 source jobs
+measures:
+  primary: Network long-memory gain G = E_network(window 4) - E_network(full history) on the evaluation bank (fidelity_analysis.network_windows),
+    against R. The network window resets the hidden state 4 frames before the anchor.
+  darkness: Population-vector decoding from rollout states, k = 1..10 (k > 5 beyond the training horizon), against
+    lit, shuffled, center guess and echo.
+  counterfactual: Dark rollout on a different legal path from the anchor state; decoded position error to the counterfactual
+    and to the true path.
+  heading: 'Heading decoding accuracy; card arms only: decoded heading offsets r = 0..3 after moving the network
+    to card_east (cue control predicts r = 3).'
+  secondary: E_network vs E_current and E_history; U; place units as change from epoch 0.
+probe_validation: 'tests/test_fidelity_probes.py: an exact integrator follows the counterfactual path and a frozen
+  memory does not; a view code shifts decoded heading by r = 3 under card rotation and matches the exact view-only
+  decoder (0.355 vs 0.357).'
+predictions:
+  P1_requirement: 'Across the 6 environments ordered by R, G (full training, heading given) increases: Jonckheere-Terpstra
+    test, seeds as replicates, one-sided p < 0.05. Refuted otherwise. Six ordered levels cannot separate a step
+    from a linear rise; that shape is not claimed.'
+  P2_learning: In every environment with R > 0.001, G under full training exceeds G under echo by more than the
+    across-seed SD.
+  P3_darkness: In card and none at mask 0, dark decoding error at k = 5 is below the center guess and below echo
+    by more than the across-seed SD.
+  P4_integration: Where P3 holds, decoded position at k = 5 is closer to the counterfactual path than to the true
+    path in all 3 seeds.
+  P5_cue_control: 'Heading withheld, card at mask 0: heading decoding exceeds the majority baseline, and after moving
+    to card_east the offset r = 3 is the most frequent in all 3 seeds. In the compass arm the most frequent offset
+    is r = 0 (the heading input dominates).'
+interpretation_boundary: One arena size and policy, three seeds. P1 concerns use of long history for forecasting;
+  P3 and P4 are the tests of a map. A positive result is a computational result about this learner, not a biological
+  mechanism.
+resources:
+  provider: AWS
+  instance: g6.xlarge (L4)
+  throughput: 16.5 model-epochs/s measured (ensemble profile, archive fidelity_v4b_20261019_76417f34b1ac)
+  estimated_USD: set with the training length
+  AWS_total_cap_USD: 20
+  prior_spend_USD_estimated: about 7.1 (v1, v2, v4 pilot, v4b, ensemble profile; not invoiced)
+  maximum_instances: 1
+  retries: 0
+  archive: new_unique_prefix_required
+post_analysis:
+- '"$py" scripts/fidelity_analysis.py --output "$out" --results "$out/fidelity" --protocol configs/protocols/map_emergence_v4_L4.yaml
+  --dark-checkpoints 0 FINAL --probes darkness windows counterfactual heading'
+failure_interpretation: Failed, nonconvergent and deadline-censored jobs remain in the denominator; never impute.
