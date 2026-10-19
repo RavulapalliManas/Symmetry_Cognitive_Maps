@@ -30,6 +30,10 @@ def main():
     parser.add_argument('--subnet-id', nargs='+', default=SUBNETS,
                         help='subnets tried in order; the next is tried only on InsufficientInstanceCapacity')
     parser.add_argument('--workers', type=int, default=1, help='jobs trained at once on the GPU')
+    parser.add_argument('--ensemble', type=int, default=0, help='jobs batched into one ensemble (0: off)')
+    parser.add_argument('--profile-args', default='--profile-workers 1 2 4 6',
+                        help='extra arguments for the profile step, e.g. --profile-ensemble 6 12 24')
+    parser.add_argument('--profile-only', action='store_true', help='run tests and the profile, then archive')
     parser.add_argument('--dry-run', action='store_true', help='Build the bundle and user data; launch nothing')
     parser.add_argument('--protocol', default='configs/protocols/torus_anchoring_A10G.yaml')
     parser.add_argument('--conditions', nargs='*', default=[])
@@ -108,9 +112,10 @@ aws s3 cp "$records/setup.ready" "$MAP_DYNAMICS_ARCHIVE/setup.ready" --only-show
     aws s3 cp "$records/bootstrap.log" "$MAP_DYNAMICS_ARCHIVE/progress/bootstrap.log" --only-show-errors || true
   done ) &
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
-"$py" -m pytest -q tests/test_observer_bounds.py tests/test_torus_study.py tests/test_torus_anchoring.py tests/test_place_criteria.py tests/test_topology_arenas.py 2>&1 | tee "$out/focused_tests.log"
-"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out/profile" --deadline-epoch "$deadline_epoch" --profile --profile-workers 1 2 4 6
-"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out" --deadline-epoch "$deadline_epoch" --train-stop-seconds 2400 --workers "$WORKERS" $CONDITIONS || echo "study exit $?" >> "$out/exit.log"
+"$py" -m pytest -q tests/test_ensemble_training.py tests/test_observer_bounds.py tests/test_torus_study.py tests/test_torus_anchoring.py tests/test_place_criteria.py tests/test_topology_arenas.py 2>&1 | tee "$out/focused_tests.log"
+"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out/profile" --deadline-epoch "$deadline_epoch" --profile $PROFILE_ARGS
+if [ "$PROFILE_ONLY" = 1 ]; then date -u +%FT%TZ > "$out/finished"; exit 0; fi
+"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out" --deadline-epoch "$deadline_epoch" --train-stop-seconds 2400 --workers "$WORKERS" --ensemble "$ENSEMBLE" $CONDITIONS || echo "study exit $?" >> "$out/exit.log"
 printf '%s\n' "$POST_COMMANDS" > "$records/post.sh"
 if [ -s "$records/post.sh" ]; then py="$py" out="$out" bash -x "$records/post.sh" || echo "post exit $?" >> "$out/exit.log"; fi
 "$py" scripts/summarize_torus_study.py --output "$out" --protocol "$PROTOCOL" || echo "summary exit $?" >> "$out/exit.log"
@@ -130,6 +135,9 @@ date -u +%FT%TZ > "$out/finished"
     user_data = ('#!/usr/bin/env bash\nexport PROTOCOL=' + shlex.quote(args.protocol) +
                  '\nexport CONDITIONS=' + shlex.quote(conditions) +
                  '\nexport WORKERS=' + str(args.workers) +
+                 '\nexport ENSEMBLE=' + str(args.ensemble) +
+                 '\nexport PROFILE_ARGS=' + shlex.quote(args.profile_args) +
+                 '\nexport PROFILE_ONLY=' + ('1' if args.profile_only else '0') +
                  '\nexport POST_COMMANDS=' + shlex.quote(post) +
                  '\nexport SUMMARIZE_ARCHIVE=' + shlex.quote(args.summarize_archive) +
                  '\nexport MAP_DYNAMICS_ARCHIVE=' + shlex.quote(archive) +

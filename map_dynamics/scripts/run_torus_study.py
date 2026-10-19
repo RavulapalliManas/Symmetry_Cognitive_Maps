@@ -124,6 +124,34 @@ def profile_concurrency(protocol, device, counts, epochs=3):
     return rows
 
 
+def profile_ensemble(legacy, config, world, device, sizes, epochs=3):
+    """Aggregate epochs per second for ensembles of each size, one world, the first condition's mode."""
+    import torch
+    from map_dynamics.ensemble_training import Ensemble, TrajectorySampler, train_epoch as ensemble_epoch
+    from map_dynamics.torus_study import PriorPredictor, policy
+    condition = (config.get('conditions') or [{}])[0]
+    rows = []
+    for K in sizes:
+        models = [PriorPredictor(legacy, 'none', config['width'], k, config['horizon'],
+                                 future=condition.get('future', 'withheld')).to(device) for k in range(K)]
+        ensemble = Ensemble(models, ['full'] * K, config['anchors'], 1e-3)
+        sampler = TrajectorySampler([world] * K, policy(legacy), device)
+        generator = torch.Generator(device=device).manual_seed(0)
+        ensemble_epoch(ensemble, sampler, config['frames'], config['training']['batch_size'], generator)  # warm-up
+        torch.cuda.synchronize() if device == 'cuda' else None
+        start = time.monotonic()
+        for _ in range(epochs):
+            ensemble_epoch(ensemble, sampler, config['frames'], config['training']['batch_size'], generator)
+        torch.cuda.synchronize() if device == 'cuda' else None
+        seconds = time.monotonic() - start
+        rows.append({'ensemble': K, 'seconds': seconds, 'epochs_per_second': K * epochs / seconds,
+                     'peak_cuda_bytes': torch.cuda.max_memory_allocated() if device == 'cuda' else None})
+        print(json.dumps(rows[-1]), flush=True)
+        del models, ensemble, sampler
+        torch.cuda.empty_cache() if device == 'cuda' else None
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--protocol', type=Path, required=True)
@@ -138,6 +166,10 @@ def main():
                         help='jobs trained at once on the one GPU; a job starts only after its parent completed')
     parser.add_argument('--profile-workers', type=int, nargs='*', default=[],
                         help='with --profile, also measure throughput at these worker counts')
+    parser.add_argument('--ensemble', type=int, default=0,
+                        help='train up to this many jobs of one rollout mode as one batched ensemble')
+    parser.add_argument('--profile-ensemble', type=int, nargs='*', default=[],
+                        help='with --profile, also measure ensemble throughput at these sizes')
     args = parser.parse_args()
     import torch
     from map_dynamics.legacy import LegacyModules
@@ -175,6 +207,8 @@ def main():
                   'peak_cuda_bytes': torch.cuda.max_memory_allocated() if args.device == 'cuda' else None}
         if args.profile_workers:
             report['concurrency'] = profile_concurrency(str(args.protocol), args.device, args.profile_workers)
+        if args.profile_ensemble:
+            report['ensemble'] = profile_ensemble(legacy, config, world, args.device, args.profile_ensemble)
         (args.output / 'profile.json').write_text(json.dumps(report, indent=2) + '\n')
         print(json.dumps(report), flush=True)
         return
@@ -205,7 +239,48 @@ def main():
                                    evaluation['place_shuffles'], evaluation['place_min_shift'],
                                    job.get('objects', 's1')))
 
-    if args.workers > 1:
+    if args.ensemble > 0:
+        from map_dynamics.ensemble_training import groups, run_group
+        waiting = list(planned)
+        job_deadline = args.deadline_epoch - args.train_stop_seconds + 600
+        while waiting:
+            ready = []
+            for job in list(waiting):
+                parent = job['parent']
+                if parent is not None and parent not in finished:
+                    continue
+                waiting.remove(job)
+                if parent is not None and finished[parent] != 'completed':
+                    log({'id': job['id'], 'status': 'unstarted', 'reason': f'parent {parent} not completed'})
+                elif time.time() >= args.deadline_epoch - args.train_stop_seconds:
+                    log({'id': job['id'], 'status': 'unstarted', 'reason': 'training stop before deadline'})
+                else:
+                    ready.append(job)
+            if not ready:
+                if waiting:
+                    raise RuntimeError('Jobs wait on parents that never ran')
+                break
+            for number, group in enumerate(groups(ready, args.ensemble)):
+                if time.time() >= args.deadline_epoch - args.train_stop_seconds:
+                    for job in group:
+                        log({'id': job['id'], 'status': 'unstarted', 'reason': 'training stop before deadline'})
+                    continue
+                seed = config['training']['bank_seed'] + 7919 * (len(finished) + number)
+                try:
+                    for row in run_group(legacy, config, group, worlds, args.output, args.device, job_deadline, seed):
+                        log(row)
+                        print(json.dumps(row), flush=True)
+                    for job in group:
+                        analyze_later(job)
+                except TimeoutError as exc:
+                    for job in group:
+                        log({'id': job['id'], 'status': 'censored', 'reason': str(exc)})
+                except Exception as exc:
+                    for job in group:
+                        log({'id': job['id'], 'status': 'failed', 'error': repr(exc), 'traceback': traceback.format_exc()})
+                finally:
+                    torch.cuda.empty_cache() if args.device == 'cuda' else None
+    elif args.workers > 1:
         import multiprocessing
         from concurrent.futures import FIRST_COMPLETED, wait
         trainers = ProcessPoolExecutor(max_workers=args.workers, mp_context=multiprocessing.get_context('spawn'))
