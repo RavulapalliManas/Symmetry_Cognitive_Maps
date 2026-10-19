@@ -1,0 +1,88 @@
+schema_version: 1
+experiment_id: map-emergence-A10G-v3
+status: proposed_for_owner_review_not_authorized
+mode: exploratory_controlled_pilot
+owner: root_agent
+question: >-
+  When the forecasting objective rewards knowing position beyond the current view,
+  does a sequential predictive learner build that knowledge, how does it develop over
+  training, and after transfer does its population code join places that the agent
+  can walk between but cannot see between (sham door) more than places it cannot
+  walk between (cut)?
+why_v3: >-
+  torus-anchoring-A10G-v1 and v2 withheld future movement during the rollout. Exact
+  observers (src/map_dynamics/observer_bounds.py, evaluation bank, objects none,
+  open arena) give a current-input forecast error of 0.0281 and a full-history error
+  of 0.0276 under that objective: history can remove 2% of the error. With future
+  movement given, the same bounds are 0.0051 and 0.0004 (92%). Levenstein et al.
+  (2024): "To learn the attractor map, the network had to be provided with the
+  prospective sequence of future speed and head direction." The v2 networks matched
+  the current-view bound (seed 91: view explains 0.638 of activity variance, state
+  0.632, cross-validated). The map_dynamics shared contract withholds future
+  movement and says conditional forecasting "would require a separate protocol";
+  this is that protocol.
+factors:
+  future: {withheld: rollout inputs zero (v2 negative control), given: legacy pRNN_th rollout with the movement signals of each predicted frame}
+  cue: {card: 8-tile north-wall card (47.9 degrees from centre), s1: legacy s1 floor objects}
+fixed:
+  lattice: legacy 18 x 18 interior, 7 x 7 x 3 egocentric view, tile_size 1
+  policy: legacy PAPER_ACTION_PROBS first four entries (rotate 0.15, 0.15, forward 0.60, stay 0.10)
+  inputs: view, speed, allocentric heading one-hot, arriving action one-hot; prior channels zero
+  cell: legacy pRNN_th, LayerNormRNNCellEager, width 500, horizon 5, anchors [15, 23, 31, 39, 47], 64 frames
+  mask: 0.0
+  training: {epochs: 40, batch_size: 256, optimizer: Adam, learning_rate: 0.001, gradient_clip: 1, transfer_optimizer: fresh Adam}
+  checkpoints: [0, 1, 2, 4, 8, 16, 32, 40]
+seeds: [101, 102, 103, 104, 105, 106]
+jobs:
+  source: 2 future x 2 cue x 6 seeds on open = 24
+  transfer: each source to open, ring, sham_ring, cut_ring = 96
+  scratch: future given, cue card, ring, sham_ring, cut_ring, 6 seeds = 18 (untrained baselines and savings)
+  total: 138
+environment_cards: >-
+  scripts/render_environment_cards.py renders every arena and its exact fields
+  before training; the owner reviews them. Exact anchor occupancy under the legacy
+  policy has min/max 0.12: corners are visited about 8 times as often as interior
+  cells, because a forward step into a wall leaves the agent in place.
+measures:
+  map_use: >-
+    U = (E_current - E_network) / (E_current - E_history) on the held-out evaluation
+    bank, with exact observer errors from the same bank and objective. U = 0 means
+    no better than the best current-input predictor; U = 1 means as good as the
+    ideal history observer. Reported per checkpoint and seed with raw errors.
+  bridging: >-
+    bridging_index (src/map_dynamics/bridging.py) on the cut ring's cells, sham minus
+    cut, at each transfer checkpoint. Exact null: any current-view code gives 0.
+    Learned effect: end of transfer minus transfer epoch 0 of the same network, and
+    against scratch epoch 0. Calibration: the exact successor representation at
+    discounts 0.8 and 0.95 gives sham minus cut of 0.027 and 0.248 (card arena).
+  secondary: >-
+    place units (place_criteria.py) as change from epoch 0; position decoding among
+    states that share a view, against the untrained network; population-vector
+    correlation between arenas; loss back in the source arena.
+  exploratory: >-
+    persistent homology of per-heading rate maps after PCA to 6 components. It
+    separates ring from cut only for broad codes (SR discount 0.95: 0.753 vs 0.118;
+    discount 0.8: 0.454 vs 0.329), so a null on network codes is uninformative unless
+    their bridging exceeds the discount-0.95 calibration.
+predictions:
+  P1_map_use: Under future given with the card, U at epoch 40 exceeds 0.5 in at least 5 of 6 seeds. Refuted otherwise.
+  P2_objective: Under future withheld, E_network is not below E_current minus the across-seed SD of E_network. A map is not learned when the objective does not reward it.
+  P3_cue: Under future given, the card arm reaches a larger E_current minus E_network gap than the s1 arm, whose exact gap is at most 0.0008.
+  P4_development: Under future given with the card, U rises monotonically across checkpoints after epoch 1 in at least 5 of 6 seeds.
+  P5_connectivity: Under future given with the card, end-of-transfer sham minus cut bridging exceeds its transfer-epoch-0 value by more than the across-seed SD. A null is consistent with the CA1 result of Duvelle et al. (2021).
+interpretation_boundary: >-
+  Exploratory, one lattice, one policy, six network seeds. A positive U shows use of
+  history for these forecasts, not a biological mechanism. Bridging can arise from
+  memory of recent states; only the change over learning against the same network's
+  epoch 0 is attributed to learning.
+resources:
+  provider: AWS
+  instance: g5.xlarge (A10G)
+  estimated_jobs_seconds: 138 x about 30
+  estimated_USD: 2.0
+  AWS_total_cap_USD: 20
+  prior_spend_USD_estimated: 5.5 (v1 1.65, v2 attempt one 2.1, v2 rerun 1.78; not invoiced)
+  maximum_instances: 1
+  retries: 0
+  archive: new_unique_prefix_required
+failure_interpretation: Failed, nonconvergent and deadline-censored jobs remain in the denominator; failed parents block their children; never impute.
