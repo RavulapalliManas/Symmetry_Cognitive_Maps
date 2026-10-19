@@ -60,6 +60,70 @@ def analyze_job(output, job_id, layout, source_layout, group, shuffles, min_shif
     return job_id
 
 
+_WORKER = {}
+
+
+def train_job(protocol, output, job, device, deadline):
+    """Train one job in a spawned worker; legacy modules and worlds are cached per process."""
+    os.environ.update(OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1')
+    import torch
+    from map_dynamics.legacy import LegacyModules
+    from map_dynamics.torus_study import build_world, run_job, world_key
+    torch.set_num_threads(1)
+    if 'legacy' not in _WORKER:
+        _WORKER['legacy'] = LegacyModules(ROOT / 'legacy_reference')
+        _WORKER['config'] = yaml.safe_load(Path(protocol).read_text())
+        _WORKER['worlds'] = {}
+    legacy, config, worlds = _WORKER['legacy'], _WORKER['config'], _WORKER['worlds']
+    needed = [world_key(job)] + ([(job.get('objects', 's1'), config['source'])] if job['phase'] == 'transfer' else [])
+    for objects, layout in needed:
+        if (objects, layout) not in worlds:
+            worlds[(objects, layout)] = build_world(legacy, layout, config['group'], objects)
+    try:
+        return run_job(legacy, config, job, worlds, output, device, deadline)
+    finally:
+        torch.cuda.empty_cache() if device == 'cuda' else None
+
+
+def profile_worker(protocol, device, epochs, barrier):
+    """Train `epochs` epochs of one width-matched source model; return wall seconds after the barrier."""
+    os.environ.update(OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1')
+    import torch
+    from map_dynamics.legacy import LegacyModules
+    from map_dynamics.torus_study import PriorPredictor, build_world, make_bank, policy, train_epoch
+    torch.set_num_threads(1)
+    config = yaml.safe_load(Path(protocol).read_text())
+    legacy = LegacyModules(ROOT / 'legacy_reference')
+    condition = (config.get('conditions') or [{}])[0]
+    world = build_world(legacy, config['source'], config['group'], condition.get('objects', 's1'))
+    model = PriorPredictor(legacy, 'none', config['width'], 0, config['horizon'],
+                           future=condition.get('future', 'withheld')).to(device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+    banks = [make_bank(world, policy(legacy), 99 + e, frames=config['frames']) for e in range(epochs)]
+    train_epoch(model, optimizer, banks[0], config['training']['batch_size'], tuple(config['anchors']), 0)  # warm-up
+    barrier.wait()
+    start = time.monotonic()
+    for e, bank in enumerate(banks):
+        train_epoch(model, optimizer, bank, config['training']['batch_size'], tuple(config['anchors']), e)
+    torch.cuda.synchronize() if device == 'cuda' else None
+    return time.monotonic() - start
+
+
+def profile_concurrency(protocol, device, counts, epochs=3):
+    """Aggregate epochs per second when `n` jobs train at once on one GPU, for each n in counts."""
+    import multiprocessing
+    context = multiprocessing.get_context('spawn')
+    rows = []
+    for n in counts:
+        with context.Manager() as manager:
+            barrier = manager.Barrier(n)
+            with ProcessPoolExecutor(max_workers=n, mp_context=context) as workers:
+                seconds = list(workers.map(profile_worker, [protocol] * n, [device] * n, [epochs] * n, [barrier] * n))
+        rows.append({'workers': n, 'seconds': seconds, 'epochs_per_second': n * epochs / max(seconds)})
+        print(json.dumps(rows[-1]), flush=True)
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--protocol', type=Path, required=True)
@@ -70,6 +134,10 @@ def main():
     parser.add_argument('--profile', action='store_true', help='Time two epochs of one source job and exit')
     parser.add_argument('--conditions', nargs='*', help='Run only these condition tags, e.g. none-m00 none-m50')
     parser.add_argument('--min-free-gb', type=float, default=15.0)
+    parser.add_argument('--workers', type=int, default=1,
+                        help='jobs trained at once on the one GPU; a job starts only after its parent completed')
+    parser.add_argument('--profile-workers', type=int, nargs='*', default=[],
+                        help='with --profile, also measure throughput at these worker counts')
     args = parser.parse_args()
     import torch
     from map_dynamics.legacy import LegacyModules
@@ -105,6 +173,8 @@ def main():
             timings.append(time.monotonic() - start)
         report = {'seconds_per_epoch': timings, 'states': len(world.states),
                   'peak_cuda_bytes': torch.cuda.max_memory_allocated() if args.device == 'cuda' else None}
+        if args.profile_workers:
+            report['concurrency'] = profile_concurrency(str(args.protocol), args.device, args.profile_workers)
         (args.output / 'profile.json').write_text(json.dumps(report, indent=2) + '\n')
         print(json.dumps(report), flush=True)
         return
@@ -128,7 +198,53 @@ def main():
     evaluation = config['evaluation']
     pool = ProcessPoolExecutor(max_workers=2)
     pending = []
-    if True:
+
+    def analyze_later(job):
+        pending.append(pool.submit(analyze_job, str(args.output), job['id'], job['layout'],
+                                   config['source'], config['group'],
+                                   evaluation['place_shuffles'], evaluation['place_min_shift'],
+                                   job.get('objects', 's1')))
+
+    if args.workers > 1:
+        import multiprocessing
+        from concurrent.futures import FIRST_COMPLETED, wait
+        trainers = ProcessPoolExecutor(max_workers=args.workers, mp_context=multiprocessing.get_context('spawn'))
+        waiting, running = list(planned), {}
+        job_deadline = args.deadline_epoch - args.train_stop_seconds + 600
+        while waiting or running:
+            for job in list(waiting):
+                if len(running) >= args.workers:
+                    break
+                parent = job['parent']
+                if parent is not None and parent not in finished:
+                    continue                                    # parent still running or queued
+                waiting.remove(job)
+                if parent is not None and finished[parent] != 'completed':
+                    log({'id': job['id'], 'status': 'unstarted', 'reason': f'parent {parent} not completed'})
+                elif time.time() >= args.deadline_epoch - args.train_stop_seconds:
+                    log({'id': job['id'], 'status': 'unstarted', 'reason': 'training stop before deadline'})
+                elif shutil.disk_usage(args.output).free / 2**30 < args.min_free_gb:
+                    log({'id': job['id'], 'status': 'unstarted', 'reason': f'free disk below {args.min_free_gb} GB'})
+                else:
+                    running[trainers.submit(train_job, str(args.protocol), str(args.output), job,
+                                            args.device, job_deadline)] = job
+            if not running:
+                continue
+            done, _ = wait(list(running), return_when=FIRST_COMPLETED)
+            for future in done:
+                job = running.pop(future)
+                try:
+                    result = future.result()
+                    log(result)
+                    print(json.dumps(result), flush=True)
+                    analyze_later(job)
+                except TimeoutError as exc:
+                    log({'id': job['id'], 'status': 'censored', 'reason': str(exc)})
+                except Exception as exc:
+                    log({'id': job['id'], 'status': 'failed', 'error': repr(exc),
+                         'traceback': ''.join(traceback.format_exception(exc))})
+        trainers.shutdown()
+    else:
         for job in planned:
             if time.time() >= args.deadline_epoch - args.train_stop_seconds:
                 log({'id': job['id'], 'status': 'unstarted', 'reason': 'training stop before deadline'})
@@ -144,26 +260,23 @@ def main():
                                  args.deadline_epoch - args.train_stop_seconds + 600)
                 log(result)
                 print(json.dumps(result), flush=True)
-                pending.append(pool.submit(analyze_job, str(args.output), job['id'], job['layout'],
-                                           config['source'], config['group'],
-                                           evaluation['place_shuffles'], evaluation['place_min_shift'],
-                                           job.get('objects', 's1')))
+                analyze_later(job)
             except TimeoutError as exc:
                 log({'id': job['id'], 'status': 'censored', 'reason': str(exc)})
             except Exception as exc:
                 log({'id': job['id'], 'status': 'failed', 'error': repr(exc), 'traceback': traceback.format_exc()})
             finally:
                 torch.cuda.empty_cache() if args.device == 'cuda' else None
-        for future in pending:
-            remaining = args.deadline_epoch - 600 - time.time()
-            try:
-                future.result(timeout=max(remaining, 1))
-            except Exception as exc:
-                with (args.output / 'analysis_errors.jsonl').open('a') as handle:
-                    handle.write(json.dumps({'error': repr(exc)}) + '\n')
-        cancelled = sum(not f.done() for f in pending)
-        pool.shutdown(wait=False, cancel_futures=True)
-        (args.output / 'analysis_cancelled.json').write_text(json.dumps({'not_finished': cancelled}) + '\n')
+    for future in pending:
+        remaining = args.deadline_epoch - 600 - time.time()
+        try:
+            future.result(timeout=max(remaining, 1))
+        except Exception as exc:
+            with (args.output / 'analysis_errors.jsonl').open('a') as handle:
+                handle.write(json.dumps({'error': repr(exc)}) + '\n')
+    cancelled = sum(not f.done() for f in pending)
+    pool.shutdown(wait=False, cancel_futures=True)
+    (args.output / 'analysis_cancelled.json').write_text(json.dumps({'not_finished': cancelled}) + '\n')
     counts = {}
     for status in finished.values():
         counts[status] = counts.get(status, 0) + 1

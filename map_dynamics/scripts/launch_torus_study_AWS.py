@@ -21,11 +21,15 @@ import tempfile
 import uuid
 
 SECONDS = 18000
+SUBNETS = ['subnet-0c9de258f49defd6e', 'subnet-0aee7b5bb95b13ab5', 'subnet-05702a0e006064b84',   # us-east-1a, b, c
+           'subnet-0d5acc69bda30e1ba', 'subnet-0358a06ed2d08fed6']                               # us-east-1d, f
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--subnet-id', default='subnet-0c9de258f49defd6e')
+    parser.add_argument('--subnet-id', nargs='+', default=SUBNETS,
+                        help='subnets tried in order; the next is tried only on InsufficientInstanceCapacity')
+    parser.add_argument('--workers', type=int, default=1, help='jobs trained at once on the GPU')
     parser.add_argument('--dry-run', action='store_true', help='Build the bundle and user data; launch nothing')
     parser.add_argument('--protocol', default='configs/protocols/torus_anchoring_A10G.yaml')
     parser.add_argument('--conditions', nargs='*', default=[])
@@ -105,8 +109,10 @@ aws s3 cp "$records/setup.ready" "$MAP_DYNAMICS_ARCHIVE/setup.ready" --only-show
   done ) &
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 "$py" -m pytest -q tests/test_observer_bounds.py tests/test_torus_study.py tests/test_torus_anchoring.py tests/test_place_criteria.py tests/test_topology_arenas.py 2>&1 | tee "$out/focused_tests.log"
-"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out/profile" --deadline-epoch "$deadline_epoch" --profile
-"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out" --deadline-epoch "$deadline_epoch" --train-stop-seconds 2400 $CONDITIONS || echo "study exit $?" >> "$out/exit.log"
+"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out/profile" --deadline-epoch "$deadline_epoch" --profile --profile-workers 1 2 4 6
+"$py" scripts/run_torus_study.py --protocol "$PROTOCOL" --output "$out" --deadline-epoch "$deadline_epoch" --train-stop-seconds 2400 --workers "$WORKERS" $CONDITIONS || echo "study exit $?" >> "$out/exit.log"
+printf '%s\n' "$POST_COMMANDS" > "$records/post.sh"
+if [ -s "$records/post.sh" ]; then py="$py" out="$out" bash -x "$records/post.sh" || echo "post exit $?" >> "$out/exit.log"; fi
 "$py" scripts/summarize_torus_study.py --output "$out" --protocol "$PROTOCOL" || echo "summary exit $?" >> "$out/exit.log"
 if [ -n "$SUMMARIZE_ARCHIVE" ]; then
   mkdir -p "$out/earlier"
@@ -117,9 +123,14 @@ fi
 df -h / > "$out/disk_final.txt"
 date -u +%FT%TZ > "$out/finished"
 '''
+    import yaml
+    # post_analysis: shell lines run on the instance after training; $py and $out are set.
+    post = '\n'.join(yaml.safe_load((root / args.protocol).read_text()).get('post_analysis', []))
     conditions = ('--conditions ' + ' '.join(shlex.quote(c) for c in args.conditions)) if args.conditions else ''
     user_data = ('#!/usr/bin/env bash\nexport PROTOCOL=' + shlex.quote(args.protocol) +
                  '\nexport CONDITIONS=' + shlex.quote(conditions) +
+                 '\nexport WORKERS=' + str(args.workers) +
+                 '\nexport POST_COMMANDS=' + shlex.quote(post) +
                  '\nexport SUMMARIZE_ARCHIVE=' + shlex.quote(args.summarize_archive) +
                  '\nexport MAP_DYNAMICS_ARCHIVE=' + shlex.quote(archive) +
                  '\nexport ALLOCATION_DEADLINE_UTC=' + shlex.quote(stamp) + '\n' + bootstrap)
@@ -154,15 +165,25 @@ date -u +%FT%TZ > "$out/finished"
                 '--cidr', ip + '/32')
             tags = [{'Key': 'Project', 'Value': 'map-dynamics-torus-anchoring'}, {'Key': 'Owner', 'Value': 'manas'}]
             request = dict(ClientToken='torus-' + identifier, ImageId=image['ImageId'], InstanceType=args.instance_type,
-                MinCount=1, MaxCount=1, KeyName='symm-l40s', SubnetId=args.subnet_id,
+                MinCount=1, MaxCount=1, KeyName='symm-l40s', SubnetId=args.subnet_id[0],
                 SecurityGroupIds=[group], IamInstanceProfile={'Name': 'acq-stageA-profile'},
                 InstanceInitiatedShutdownBehavior='terminate', MetadataOptions={'HttpTokens': 'required'},
                 BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'VolumeSize': 200, 'VolumeType': 'gp3',
                                                                          'DeleteOnTermination': True}}],
                 UserData=base64.b64encode(user_data.encode()).decode(),
                 TagSpecifications=[{'ResourceType': r, 'Tags': tags} for r in ('instance', 'volume')])
-            upload(request, 'launch-request.json')
-            launch = aws('ec2', 'run-instances', '--cli-input-json', 'file://' + str(staging / 'launch-request.json'))
+            attempts = []
+            for subnet in args.subnet_id:
+                request.update(SubnetId=subnet, ClientToken=f'torus-{identifier}-{subnet[-6:]}')
+                upload(request, 'launch-request.json')
+                try:
+                    launch = aws('ec2', 'run-instances', '--cli-input-json', 'file://' + str(staging / 'launch-request.json'))
+                    break
+                except subprocess.CalledProcessError as exc:
+                    attempts.append({'subnet': subnet, 'stderr': exc.stderr})
+                    if 'InsufficientInstanceCapacity' not in (exc.stderr or '') or subnet == args.subnet_id[-1]:
+                        raise
+            upload(attempts, 'capacity-attempts.json')
             instance = launch['Instances'][0]['InstanceId']
             target = {'Arn': 'arn:aws:scheduler:::aws-sdk:ec2:terminateInstances',
                       'RoleArn': 'arn:aws:iam::434457397267:role/map-dynamics-budget-20261018',
