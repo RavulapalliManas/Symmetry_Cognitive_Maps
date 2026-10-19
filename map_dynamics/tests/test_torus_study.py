@@ -170,3 +170,33 @@ def test_geodesic_null_sees_the_cut_and_euclidean_null_does_not(worlds):
     euc = {n: np.mean([h1(worlds[n], 'euclidean', s) for s in range(3)]) for n in ('sham_ring', 'cut_ring')}
     assert geo['sham_ring'] - geo['cut_ring'] > 0.2
     assert euc['sham_ring'] == euc['cut_ring']
+
+
+def test_given_future_rollout_feeds_each_step_its_own_movement_and_is_causal(legacy, worlds):
+    """Step k receives a zero view plus the signals of frame anchor + k, and nothing later."""
+    world = worlds['open']
+    bank = make_bank(world, policy(legacy), 5, frames=24, starts=np.arange(6))
+    obs, motion = torch.from_numpy(bank['obs']), torch.from_numpy(bank['motion'])
+    model = PriorPredictor(legacy, 'none', 32, 0, horizon=3, future='given').eval()
+    anchors = [4, 9]
+    with torch.no_grad():
+        given = model.forecast(obs, motion, anchors)
+        activity, _ = model.forward_states(obs, motion)
+        manual = torch.empty_like(given)
+        for a, t in enumerate(anchors):
+            hidden = activity[:, t]
+            for k in range(3):
+                x = torch.cat([torch.zeros_like(obs[:, 0]), motion[:, t + k + 1],
+                               torch.zeros(len(obs), PRIOR_CHANNELS)], dim=-1)
+                hidden, _ = model.native.rnn.cell(x, torch.zeros_like(hidden), (hidden, 0))
+                manual[:, a, k] = model.native.outlayer(hidden)
+        assert torch.allclose(given, manual, atol=1e-5)
+        changed = motion.clone()
+        changed[:, anchors[0] + 2, 5:9] = changed[:, anchors[0] + 2, 5:9].roll(1, dims=-1)
+        moved = model.forecast(obs, changed, anchors)
+        assert torch.allclose(moved[:, 0, 0], given[:, 0, 0])            # step 1 precedes the change
+        assert not torch.allclose(moved[:, 0, 1], given[:, 0, 1])        # step 2 receives it
+        model.future = 'withheld'
+        withheld = model.forecast(obs, motion, anchors)
+        # Frame anchors[0] + 2 lies after anchor 4 but inside the observed history of anchor 9.
+        assert torch.allclose(withheld[:, 0], model.forecast(obs, changed, anchors)[:, 0])

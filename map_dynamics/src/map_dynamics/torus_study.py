@@ -87,10 +87,13 @@ def make_bank(world, probabilities, seed, *, frames=64, starts=None, mask=0.0):
 class PriorPredictor(nn.Module):
     """pRNN_th with a prior state appended to the motion input."""
 
-    def __init__(self, legacy, prior, width, seed, horizon=5):
+    def __init__(self, legacy, prior, width, seed, horizon=5, future='withheld'):
         super().__init__()
         if prior not in PRIORS:
             raise ValueError(f'Unknown prior {prior}')
+        if future not in ('withheld', 'given'):
+            raise ValueError("future must be 'withheld' or 'given'")
+        self.future = future
         torch.manual_seed(seed)
         self.prior, self.width, self.horizon = prior, width, horizon
         self.native = legacy.architectures.pRNN_th(
@@ -136,6 +139,20 @@ class PriorPredictor(nn.Module):
         return activity, phase
 
     def forecast(self, obs, motion, anchors):
+        """Predictions (B, anchors, horizon, 147) of the views at anchor + 1 .. anchor + horizon.
+
+        withheld: rollout inputs are zero (v1, v2). given: the legacy pRNN_th rollout
+        (_rollout_from_anchors), whose step k receives a zero view and the movement
+        signals of frame anchor + k, as in Levenstein et al. (2024).
+        """
+        if self.future == 'given':
+            frames = max(anchors) + self.horizon + 1
+            prior, _ = self.prior_state(obs[:, :frames], motion[:, :frames])
+            signals = torch.cat([motion[:, :frames], prior], dim=-1)
+            activity, _ = self.forward_states(obs[:, :frames], motion[:, :frames])
+            index = torch.as_tensor(list(anchors), device=obs.device)
+            rollout = self.native._rollout_from_anchors(activity, signals, index)
+            return rollout[:, 1:].permute(0, 2, 1, 3)
         activity, _ = self.forward_states(obs[:, :max(anchors) + 1], motion[:, :max(anchors) + 1])
         hidden = activity[:, list(anchors)].reshape(-1, self.width)
         blank = obs.new_zeros(len(hidden), 147 + 10 + PRIOR_CHANNELS)

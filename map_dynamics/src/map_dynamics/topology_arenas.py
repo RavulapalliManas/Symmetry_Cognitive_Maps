@@ -110,6 +110,13 @@ DOOR_WALLS = ((9, 10, 1, 1), (9, 10, 5, 14), (9, 10, 18, 18))
 DOOR_SHUT = (9, 10, 15, 17)
 TRIANGLE_HOLE = (5, 7, 5, 7)
 TRIANGLE_CUT = (1, 4, 6, 6)
+# Polarizing cue card on the north wall: 8 of the 18 north-wall tiles, centred, which subtend
+# 47.9 degrees from the arena centre. Bjerknes et al. (2018, PMC5816199) used a 40 cm card
+# in a 90 cm cylinder (50.9 degrees); Muller and Kubie (1987) used 100 degrees of arc.
+# Purple because no s1 object uses it. Wall cells only; legal movement is unchanged.
+CARD = (6, 13, 0, 0)
+CARD_COLOR = 'purple'
+OBJECT_CONDITIONS = ('s1', 'none', 'card')
 
 LAYOUTS = {
     'open': _walls(),
@@ -234,7 +241,7 @@ class TopologyArena(MiniGridEnv):
     """Legacy lattice, view and object colours on a topology layout; objects never block."""
 
     def __init__(self, layout, objects='s1', group=None):
-        if layout not in LAYOUTS or objects not in ('s1', 'none'):
+        if layout not in LAYOUTS or objects not in OBJECT_CONDITIONS:
             raise ValueError('Unknown topology layout or object condition')
         self.group = group or _group_of(layout)
         if layout not in GROUPS[self.group]:
@@ -243,6 +250,9 @@ class TopologyArena(MiniGridEnv):
         self.passable = LAYOUTS[layout].copy()
         self.sham = sham_mask(layout)
         self.markers = group_object_tiles(self.group) if objects == 's1' else {}
+        x, y, _ = _interior()
+        x0, x1, y0, y1 = CARD
+        self.card = ((x >= x0) & (x <= x1) & (y >= y0) & (y <= y1)) if objects == 'card' else np.zeros((SIZE, SIZE), bool)
         super().__init__(mission_space=MissionSpace(mission_func=lambda: 'explore'),
                          width=SIZE, height=SIZE, max_steps=100000, agent_view_size=7)
 
@@ -255,7 +265,7 @@ class TopologyArena(MiniGridEnv):
                 elif self.passable[x, y]:
                     tile = Floor(self.markers.get((x, y), 'grey'))
                 else:
-                    tile = Wall()
+                    tile = Wall(CARD_COLOR) if self.card[x, y] else Wall()
                 self.grid.set(x, y, tile)
         self.agent_pos = np.argwhere(self.passable & ~self.sham)[0]
         self.agent_dir = 0

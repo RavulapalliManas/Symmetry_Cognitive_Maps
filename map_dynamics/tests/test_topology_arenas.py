@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from map_dynamics.topology_arenas import (EXPECTED_BETTI, GEOMETRY_CONTRASTS, GROUPS, LAYOUTS,
+from map_dynamics.topology_arenas import (CARD, CARD_COLOR, EXPECTED_BETTI, OBJECT_CONDITIONS, SIZE, GEOMETRY_CONTRASTS, GROUPS, LAYOUTS,
                                           MINIMAL_PAIRS, SHAM_PAIRS, TopologyArena, betti,
                                           geodesic_distances, sham_mask,
                                           single_view_entropy, view_table)
@@ -87,9 +87,10 @@ def test_cut_ring_removes_the_short_way_round_and_sham_keeps_it():
     assert d[cells.index(a), cells.index(b)] > 20
 
 
+@pytest.mark.parametrize('objects', OBJECT_CONDITIONS)
 @pytest.mark.parametrize('sham,cut', SHAM_PAIRS)
-def test_sham_and_cut_render_identical_views_off_the_sham_cells(sham, cut):
-    sham_env, cut_env = TopologyArena(sham), TopologyArena(cut)
+def test_sham_and_cut_render_identical_views_off_the_sham_cells(sham, cut, objects):
+    sham_env, cut_env = TopologyArena(sham, objects), TopologyArena(cut, objects)
     try:
         assert sham_env.markers == cut_env.markers
         sham_poses, sham_views = view_table(sham_env)
@@ -146,3 +147,22 @@ def test_movement_respects_walls_and_enters_sham_cells(layout):
             assert tuple(env.agent_pos) == ((x + 1, y) if mask[x + 1, y] else (x, y))
     finally:
         env.close()
+
+
+def test_card_marks_only_north_wall_tiles_and_changes_views_near_it():
+    plain, card = TopologyArena('open', 'none'), TopologyArena('open', 'card')
+    try:
+        card.reset(seed=0)
+        x0, x1, y0, y1 = CARD
+        coloured = {(x, y) for x in range(SIZE) for y in range(SIZE) if card.grid.get(x, y).color == CARD_COLOR}
+        assert coloured == {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+        assert all(card.grid.get(x, y).type == 'wall' for x, y in coloured)
+        assert np.array_equal(plain.passable, card.passable)
+        poses, plain_views = view_table(plain)
+        _, card_views = view_table(card)
+        changed = np.any(plain_views != card_views, axis=(1, 2, 3))
+        assert changed.any() and not changed.all()
+        assert len(np.unique(card_views.reshape(len(poses), -1), axis=0)) > len(np.unique(plain_views.reshape(len(poses), -1), axis=0))
+    finally:
+        plain.close()
+        card.close()
