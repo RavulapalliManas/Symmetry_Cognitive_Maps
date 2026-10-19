@@ -120,3 +120,12 @@ def test_symmetry_probe_reads_a_rotation_folded_code_as_rotated_images(setting):
     observed, null = result['observed'], result['permuted_null']
     assert observed['rotated_image'] > 0.5 and observed['rotated_image'] > 5 * null['rotated_image']
     assert observed['mirror_image'] < 2 * null['mirror_image'] + 0.02
+
+
+def test_geometry_probe_reads_a_place_code_as_a_full_map_and_runs_on_the_views(setting):
+    legacy, world, bank = setting
+    result = probes.geometry_probe(probes.lit_states(FakeModel(world, bank, True), bank), world, bank)
+    assert result['map_class'] == 'full'
+    assert result['srsa'] > 0.5
+    views = probes.geometry_probe(bank['obs'] * bank['visible'][..., None], world, bank)
+    assert views['n_cells'] == result['n_cells']

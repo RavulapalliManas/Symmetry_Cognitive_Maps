@@ -7,7 +7,9 @@ loss), the exact observer errors on the same bank and future mode (E_current,
 E_history, windowed at 4, 8, 16 frames), the residual E_network - E_history, the
 map-use index U, and the place-unit count. For jobs with saved weights at the listed
 checkpoints: the darkness probe (darkness_probe), which decodes position from the
-rollout states that run on a zero view plus movement.
+rollout states that run on a zero view plus movement. The geometry probe (geometry_probe)
+gives sRSA, isometry stresses against the room, its quotients and sham groups, and the loop
+count (map_dynamics.map_geometry); it also runs once per bank on the masked views.
 
     python scripts/fidelity_analysis.py --output /tmp/fidelity_v4/output --results /tmp/fidelity_v4/results
 
@@ -112,6 +114,27 @@ def symmetry_probe(model, world, bank, burn_in=15, seed=0):
     null = fractions(truth[np.random.default_rng(seed).permutation(len(truth))])
     return {'observed': observed, 'permuted_null': null,
             'mean_error_cells': float(np.sqrt(((guess - truth) ** 2).sum(1)).mean())}
+
+
+def geometry_probe(features, world, bank, burn_in=15):
+    """sRSA over states and map_geometry over position means, from lit states after burn_in.
+    features: (n, T, width) network states, or the masked views for the input baseline."""
+    from map_dynamics.map_geometry import map_geometry, position_means, srsa
+    features = np.asarray(features)[:, burn_in:]
+    flat = features.reshape(-1, features.shape[-1])
+    cell = world.cell_of_state[bank['states'][:, burn_in:]].ravel()
+    cells = np.asarray(world.cells, float)
+    means, keep = position_means(flat, cell, len(cells))
+    out = map_geometry(means, cells[keep])
+    out['srsa'] = srsa(flat, cells[cell])
+    return out
+
+
+def lit_states(model, bank):
+    obs = torch.from_numpy(bank['obs'] * bank['visible'][..., None])
+    with torch.no_grad():
+        activity, _ = model.forward_states(obs, torch.from_numpy(bank['motion']))
+    return activity.numpy()
 
 
 def darkness_probe(model, world, bank, anchors, K):
@@ -281,7 +304,8 @@ def main():
     parser.add_argument('--dark-frames', type=int, default=10)
     parser.add_argument('--width', type=int, default=None, help='network width if the run overrode the protocol')
     parser.add_argument('--probes', nargs='*', default=['darkness'],
-                        help='darkness, windows, counterfactual, symmetry, heading (heading adds the card-rotation probe for card arms)')
+                        help='darkness, windows, counterfactual, symmetry, heading (heading adds the card-rotation probe for card arms), '
+                             'geometry (sRSA, isometry to the room and its quotients, loop count; also on the view input)')
     args = parser.parse_args()
     if ROOT in args.results.resolve().parents:
         raise SystemExit('Write results outside the checkout')
@@ -297,7 +321,7 @@ def main():
     legacy = LegacyModules(ROOT / 'legacy_reference')
     probabilities = policy(legacy)
     anchors, horizon = config['anchors'], config['horizon']
-    worlds, banks, observers = {}, {}, {}
+    worlds, banks, observers, inputs = {}, {}, {}, {}
 
     def world_of(objects):
         if objects not in worlds:
@@ -356,13 +380,20 @@ def main():
                                                                  probabilities, heading == 'given')
                 if 'symmetry' in args.probes:
                     row['symmetry'] = symmetry_probe(model, world, bank)
+                if 'geometry' in args.probes:
+                    row['geometry'] = geometry_probe(lit_states(model, bank), world, bank)
                 if 'heading' in args.probes:
                     rotated = bank_of('card_east', mask, heading) if job['objects'] == 'card' else None
                     row['heading'] = heading_probe(model, bank, world, rotated)
             checkpoints.append(row)
-        records.append({'job': job['id'], 'objects': job['objects'], 'future': job['future'], 'train': job['train'],
-                        'mask': mask, 'heading': heading,
-                        'seed': job['seed'], 'observer': bounds, 'checkpoints': checkpoints})
+        record = {'job': job['id'], 'objects': job['objects'], 'future': job['future'], 'train': job['train'],
+                  'mask': mask, 'heading': heading, 'seed': job['seed'], 'observer': bounds, 'checkpoints': checkpoints}
+        if 'geometry' in args.probes:
+            key = (job['objects'], mask, heading)
+            if key not in inputs:
+                inputs[key] = geometry_probe(bank['obs'] * bank['visible'][..., None], world_of(job['objects']), bank)
+            record['input_geometry'] = inputs[key]
+        records.append(record)
         print(json.dumps({'job': job['id'], 'final': checkpoints[-1] if checkpoints else None}), flush=True)
     (args.results / 'fidelity.json').write_text(json.dumps(
         {'protocol': str(args.protocol), 'output': str(args.output), 'jobs': records}, indent=2) + '\n')
