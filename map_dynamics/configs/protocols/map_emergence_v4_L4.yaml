@@ -1,6 +1,6 @@
 schema_version: 1
 experiment_id: map-emergence-L4-v4
-status: training_length_pending_v4b_curves
+status: authorized_by_owner_2026-10-19
 mode: hypothesis_test_with_exploratory_probes
 owner: root_agent
 question: Does position information beyond the current view emerge in a sequential predictive RNN in proportion
@@ -119,8 +119,8 @@ anchors:
 horizon: 5
 policy: legacy PAPER_ACTION_PROBS first four entries renormalized, independent per trajectory
 training:
-  source_epochs: null
-  target_epochs: null
+  source_epochs: 6000
+  target_epochs: 6000
   batch_size: 256
   optimizer: Adam
   learning_rate: 0.001
@@ -128,7 +128,22 @@ training:
   bank_seed: 9600000
   minibatch_seed: 9700000
   trainer: ensemble_training.py, groups by mask, 9 models per group (6 groups)
-checkpoint_epochs: null
+checkpoint_epochs:
+- 0
+- 1
+- 2
+- 4
+- 8
+- 16
+- 32
+- 64
+- 128
+- 256
+- 512
+- 1024
+- 2048
+- 4096
+- 6000
 save_weights: true
 evaluation:
   bank_seed: 9800000
@@ -146,6 +161,10 @@ measures:
   heading: 'Heading decoding accuracy; card arms only: decoded heading offsets r = 0..3 after moving the network
     to card_east (cue control predicts r = 3).'
   secondary: E_network vs E_current and E_history; U; place units as change from epoch 0.
+  symmetry: 'symmetry_probe: MLP-decoded cell within 1 cell of the truth, of a 90/180/270-degree rotation of the
+    truth, or of a mirror image, each against a permuted-truth null. Validated on a rotation-folded code (tests/test_fidelity_probes.py).'
+  decoder: All position probes use an MLP classifier (256 ReLU units) on the GPU; the linear population-vector decoder
+    missed position in v4b. Darkness and counterfactual decoding at k = 1, 2, 5, 10.
 probe_validation: 'tests/test_fidelity_probes.py: an exact integrator follows the counterfactual path and a frozen
   memory does not; a view code shifts decoded heading by r = 3 under card rotation and matches the exact view-only
   decoder (0.355 vs 0.357).'
@@ -155,13 +174,17 @@ predictions:
     from a linear rise; that shape is not claimed.'
   P2_learning: In every environment with R > 0.001, G under full training exceeds G under echo by more than the
     across-seed SD.
-  P3_darkness: In card and none at mask 0, dark decoding error at k = 5 is below the center guess and below echo
-    by more than the across-seed SD.
+  P3_darkness: In card and none at mask 0, MLP dark decoding error at k = 5 (own decoder) is below the center guess
+    and below echo by more than the across-seed SD.
   P4_integration: Where P3 holds, decoded position at k = 5 is closer to the counterfactual path than to the true
     path in all 3 seeds.
   P5_cue_control: 'Heading withheld, card at mask 0: heading decoding exceeds the majority baseline, and after moving
     to card_east the offset r = 3 is the most frequent in all 3 seeds. In the compass arm the most frequent offset
     is r = 0 (the heading input dominates).'
+  P6_symmetry: 'Declared from v4b seed 201, tested on seeds 301-303. Full training, mask 0: in none, the rotated-image
+    fraction exceeds 3 times its null and the mirror-image fraction does not exceed 1.5 times its null, in all 3
+    seeds. In card, the truth fraction exceeds that of none (the card breaks the rotation symmetry). With heading
+    withheld the rotated-image fraction in none is at least that with heading given.'
 interpretation_boundary: One arena size and policy, three seeds. P1 concerns use of long history for forecasting;
   P3 and P4 are the tests of a map. A positive result is a computational result about this learner, not a biological
   mechanism.
@@ -169,13 +192,29 @@ resources:
   provider: AWS
   instance: g6.xlarge (L4)
   throughput: 16.5 model-epochs/s measured (ensemble profile, archive fidelity_v4b_20261019_76417f34b1ac)
-  estimated_USD: set with the training length
+  estimated_USD: 5.5
   AWS_total_cap_USD: 20
-  prior_spend_USD_estimated: about 7.1 (v1, v2, v4 pilot, v4b, ensemble profile; not invoiced)
+  prior_spend_USD_estimated: 7.5 (v1 1.65, v2 2.1 + 1.78, v4 pilot 0.21, v4b 1.5, ensemble profile 0.3; not invoiced)
   maximum_instances: 1
   retries: 0
   archive: new_unique_prefix_required
+  on_demand_USD_per_hour: 0.8048 (pricing API, 2026-10-19)
+  allocation_seconds: 32400
+  training_seconds_estimate: 54 x 6000 / 16.5 model-epochs per second = 19,600 (5.5 h)
+  post_analysis_estimate: about 1 h on the GPU
+  compute_reservation_USD: 7.24
 post_analysis:
 - '"$py" scripts/fidelity_analysis.py --output "$out" --results "$out/fidelity" --protocol configs/protocols/map_emergence_v4_L4.yaml
-  --dark-checkpoints 0 FINAL --probes darkness windows counterfactual heading'
+  --dark-checkpoints 0 1024 6000 --probes darkness windows counterfactual symmetry heading'
 failure_interpretation: Failed, nonconvergent and deadline-censored jobs remain in the denominator; never impute.
+training_length_basis: 'v4b (archive fidelity_v4b_20261019_e52b93b5dec1, 2000 epochs = 12k steps, n=3 per arm):
+  held-out E_network none:open given 0.00079 (E_current 0.00496, E_history 0.00033), card 0.00118, s1 0.00143 (above
+  its E_current 0.00068). Training loss over the last 500 epochs fell by -2.5e-5 per 1000 epochs in none, -2.3e-4
+  in card and -8.3e-4 in s1. s1 sits lowest on the x-axis, so undertraining there biases toward P1; 6000 epochs
+  (36k steps) is chosen to let it converge. Each job reports the slope of its last 1000 epochs; arms still falling
+  by more than 5% per 1000 epochs are flagged.'
+v4b_findings_used: 'Readout-only networks never approached the current-view bound (0.027 none), so a random cell
+  does not supply the history use. Linear and nearest-neighbour decoders did not find position in none and card;
+  an MLP decoder did (none, seed 201: within 1 cell of the truth 0.255, of a rotated image 0.659 against a 0.056
+  null, of a mirror image 0.046 against 0.070). The network represents position up to the room rotations. Found
+  post hoc on one seed; P6 tests it on new seeds.'

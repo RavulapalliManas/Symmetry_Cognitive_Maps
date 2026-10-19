@@ -35,13 +35,83 @@ def ridge_decode(features_fit, target_fit, features_test, alpha=1.0):
     return np.einsum('ni,it->nt', Xt, beta)
 
 
-def cell_decode_error(features_fit, xy_fit, features_test, xy_test, cells):
-    """Population-vector decoder: ridge onto a one-hot of the cell, argmax, error in cells."""
+DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
+
+
+def mlp_classifier(features_fit, labels_fit, classes, epochs=30, seed=0):
+    """One hidden layer of 256 ReLU units, cross-entropy, Adam 1e-3, batches of 512; standardized
+    inputs. Linear and nearest-neighbour decoders missed position that this decoder finds (v4b
+    empty arena: exact cell 0.21 against 0.06 for the readout-only network). Returns predict()."""
+    torch.manual_seed(seed)
+    X = torch.as_tensor(features_fit, dtype=torch.float32, device=DEVICE)
+    mu, sd = X.mean(0), X.std(0) + 1e-6
+    X = (X - mu) / sd
+    Y = torch.as_tensor(np.asarray(labels_fit), dtype=torch.long, device=DEVICE)
+    net = torch.nn.Sequential(torch.nn.Linear(X.shape[1], 256), torch.nn.ReLU(), torch.nn.Linear(256, classes)).to(DEVICE)
+    optimizer = torch.optim.Adam(net.parameters(), lr=1e-3)
+    generator = torch.Generator(device='cpu').manual_seed(seed)
+    for _ in range(epochs):
+        for index in torch.randperm(len(X), generator=generator).to(DEVICE).split(512):
+            optimizer.zero_grad()
+            torch.nn.functional.cross_entropy(net(X[index]), Y[index]).backward()
+            optimizer.step()
+
+    def predict(features):
+        with torch.no_grad():
+            Z = (torch.as_tensor(features, dtype=torch.float32, device=DEVICE) - mu) / sd
+            return net(Z).argmax(1).cpu().numpy()
+    return predict
+
+
+def cell_index(cells, xy):
     index = {c: i for i, c in enumerate(cells)}
-    onehot = np.zeros((len(xy_fit), len(cells)))
-    onehot[np.arange(len(xy_fit)), [index[tuple(map(int, c))] for c in xy_fit]] = 1
-    guess = np.asarray(cells, float)[ridge_decode(features_fit, onehot, features_test).argmax(1)]
+    return np.array([index[tuple(map(int, c))] for c in xy])
+
+
+def cell_decode_error(features_fit, xy_fit, features_test, xy_test, cells, decoder='mlp'):
+    """Decode the cell (argmax over cells) and return the mean error in cells.
+    decoder='linear' is the population-vector decoder (ridge onto a one-hot of the cell)."""
+    if decoder == 'linear':
+        onehot = np.eye(len(cells))[cell_index(cells, xy_fit)]
+        chosen = ridge_decode(features_fit, onehot, features_test).argmax(1)
+    else:
+        chosen = mlp_classifier(features_fit, cell_index(cells, xy_fit), len(cells))(features_test)
+    guess = np.asarray(cells, float)[chosen]
     return float(np.sqrt(((guess - xy_test) ** 2).sum(1)).mean())
+
+
+ROTATIONS = ((0, -1, 1, 0), (-1, 0, 0, -1), (0, 1, -1, 0))
+MIRRORS = ((-1, 0, 0, 1), (1, 0, 0, -1), (0, 1, 1, 0), (0, -1, -1, 0))
+
+
+def symmetry_probe(model, world, bank, burn_in=15, seed=0):
+    """Fractions of MLP-decoded cells within 1 cell (L1) of the truth, of a rotation of the truth
+    about the arena centre, or of a mirror image, each with a null from permuted truths."""
+    obs = torch.from_numpy(bank['obs'] * bank['visible'][..., None])
+    with torch.no_grad():
+        activity, _ = model.forward_states(obs, torch.from_numpy(bank['motion']))
+    activity = activity.numpy()[:, burn_in:]
+    cells = np.asarray(world.cells, float)
+    cell = world.cell_of_state[bank['states'][:, burn_in:]]
+    half = len(activity) // 2
+    width = activity.shape[-1]
+    chosen = mlp_classifier(activity[:half].reshape(-1, width), cell[:half].ravel(), len(cells), seed=seed)(
+        activity[half:].reshape(-1, width))
+    guess, truth = cells[chosen], cells[cell[half:].ravel()]
+
+    def fractions(target):
+        q = target - 9.5
+        near = lambda xy: np.abs(guess - xy).sum(1) <= 1
+        image = lambda m: np.stack([m[0] * q[:, 0] + m[1] * q[:, 1], m[2] * q[:, 0] + m[3] * q[:, 1]], 1) + 9.5
+        exact = near(target)
+        rotated = np.any([near(image(m)) for m in ROTATIONS], 0) & ~exact
+        mirrored = np.any([near(image(m)) for m in MIRRORS], 0) & ~exact & ~rotated
+        return {'truth': float(exact.mean()), 'rotated_image': float(rotated.mean()), 'mirror_image': float(mirrored.mean())}
+
+    observed = fractions(truth)
+    null = fractions(truth[np.random.default_rng(seed).permutation(len(truth))])
+    return {'observed': observed, 'permuted_null': null,
+            'mean_error_cells': float(np.sqrt(((guess - truth) ** 2).sum(1)).mean())}
 
 
 def darkness_probe(model, world, bank, anchors, K):
@@ -78,7 +148,7 @@ def darkness_probe(model, world, bank, anchors, K):
     lit_fit, xy_lit_fit = lit[:half].reshape(-1, width), position[:half].reshape(-1, 2)
     center = xy_lit_fit.mean(0)
     rows = []
-    for k in range(1, K + 1):
+    for k in [k for k in (1, 2, 5, 10) if k <= K]:
         frames = [a + k for a in anchors]
         xy_fit, xy_test = position[:half, frames].reshape(-1, 2), position[half:, frames].reshape(-1, 2)
         dark_fit, dark_test = dark[k - 1][:half].reshape(-1, width), dark[k - 1][half:].reshape(-1, width)
@@ -164,14 +234,11 @@ def counterfactual_probe(model, world, bank, anchors, K, probabilities, heading_
     true_dark, alt_dark = dark_states(true_path, true_actions), dark_states(alt_path, alt_actions)
     rows_fit = np.arange(len(true_path)) < half * len(anchors)
     rows = []
-    for k in range(1, K + 1):
+    for k in [k for k in (1, 2, 5, 10) if k <= K]:
         xy_true = world.states[true_path[:, k], :2].astype(float)
         xy_alt = world.states[alt_path[:, k], :2].astype(float)
-        index = {c: i for i, c in enumerate(world.cells)}
-        onehot = np.zeros((rows_fit.sum(), len(world.cells)))
-        onehot[np.arange(rows_fit.sum()), [index[tuple(map(int, c))] for c in xy_true[rows_fit]]] = 1
-        guess = np.asarray(world.cells, float)[ridge_decode(true_dark[k - 1][rows_fit], onehot,
-                                                            alt_dark[k - 1][~rows_fit]).argmax(1)]
+        predict = mlp_classifier(true_dark[k - 1][rows_fit], cell_index(world.cells, xy_true[rows_fit]), len(world.cells))
+        guess = np.asarray(world.cells, float)[predict(alt_dark[k - 1][~rows_fit])]
         error = lambda xy: float(np.sqrt(((guess - xy[~rows_fit]) ** 2).sum(1)).mean())
         rows.append({'k': k, 'to_counterfactual_path': error(xy_alt), 'to_true_path': error(xy_true),
                      'path_separation': float(np.sqrt(((xy_alt - xy_true)[~rows_fit] ** 2).sum(1)).mean())})
@@ -214,7 +281,7 @@ def main():
     parser.add_argument('--dark-frames', type=int, default=10)
     parser.add_argument('--width', type=int, default=None, help='network width if the run overrode the protocol')
     parser.add_argument('--probes', nargs='*', default=['darkness'],
-                        help='darkness, windows, counterfactual, heading (heading adds the card-rotation probe for card arms)')
+                        help='darkness, windows, counterfactual, symmetry, heading (heading adds the card-rotation probe for card arms)')
     args = parser.parse_args()
     if ROOT in args.results.resolve().parents:
         raise SystemExit('Write results outside the checkout')
@@ -287,6 +354,8 @@ def main():
                 if 'counterfactual' in args.probes:
                     row['counterfactual'] = counterfactual_probe(model, world, bank, anchors, args.dark_frames,
                                                                  probabilities, heading == 'given')
+                if 'symmetry' in args.probes:
+                    row['symmetry'] = symmetry_probe(model, world, bank)
                 if 'heading' in args.probes:
                     rotated = bank_of('card_east', mask, heading) if job['objects'] == 'card' else None
                     row['heading'] = heading_probe(model, bank, world, rotated)

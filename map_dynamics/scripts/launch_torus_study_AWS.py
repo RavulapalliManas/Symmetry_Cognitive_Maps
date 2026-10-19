@@ -166,6 +166,13 @@ date -u +%FT%TZ > "$out/finished"
             capture_output=True, text=True, timeout=20).stdout.strip()
         ipaddress.IPv4Address(ip)
         instance = group = None
+        # Groups of earlier launches outlive their self-terminated instances; delete the unused ones.
+        for stale in aws('ec2', 'describe-security-groups', '--filters',
+                         'Name=group-name,Values=map-dynamics-torus-*')['SecurityGroups']:
+            try:
+                aws('ec2', 'delete-security-group', '--group-id', stale['GroupId'])
+            except subprocess.CalledProcessError:
+                pass                                           # still attached to a running instance
         try:
             group = aws('ec2', 'create-security-group', '--group-name', 'map-dynamics-torus-' + identifier,
                 '--description', 'Dedicated torus anchoring SSH', '--vpc-id', 'vpc-0d40637a6bff5b7b4')['GroupId']

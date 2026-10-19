@@ -96,3 +96,27 @@ def test_rotated_card_shifts_a_view_code_by_minus_90_degrees(setting):
     assert abs(result['accuracy'] - exact) < 0.02
     offsets = result['rotated_card_offsets']
     assert max(offsets, key=offsets.get) == '3'
+
+
+def test_symmetry_probe_reads_a_rotation_folded_code_as_rotated_images(setting):
+    """A code that knows position only up to the room's rotations decodes to rotated images, not mirrors."""
+    legacy, world, bank = setting
+    cells = np.asarray(world.cells, float)
+    q = cells - 9.5
+    canonical = {}
+    for i, (x, y) in enumerate(q):
+        orbit = [(x, y), (-y, x), (-x, -y), (y, -x)]
+        canonical[i] = min(orbit)
+    keys = {k: n for n, k in enumerate(sorted(set(canonical.values())))}
+    folded = np.eye(len(keys))[[keys[canonical[c]] for c in world.cell_of_state]]   # state -> orbit one-hot
+
+    class Folded:
+        width = folded.shape[1]
+
+        def forward_states(self, obs, motion):
+            return torch.from_numpy(folded[bank['states'][:, :obs.shape[1]]]).float(), None
+
+    result = probes.symmetry_probe(Folded(), world, bank)
+    observed, null = result['observed'], result['permuted_null']
+    assert observed['rotated_image'] > 0.5 and observed['rotated_image'] > 5 * null['rotated_image']
+    assert observed['mirror_image'] < 2 * null['mirror_image'] + 0.02
