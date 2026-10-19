@@ -6,10 +6,8 @@ and outside the checkout. Per job and checkpoint: E_network (the recorded evalua
 loss), the exact observer errors on the same bank and future mode (E_current,
 E_history, windowed at 4, 8, 16 frames), the residual E_network - E_history, the
 map-use index U, and the place-unit count. For jobs with saved weights at the listed
-checkpoints: the darkness probe, where the view is hidden for k = 1..K frames after
-anchor 23 while movement continues; (x, y) is ridge-decoded from the hidden state at
-frame 23 + k with a decoder fitted on lit frames of other trajectories, and the exact
-observer's posterior entropy under the same dark window is reported beside it.
+checkpoints: the darkness probe (darkness_probe), which decodes position from the
+rollout states that run on a zero view plus movement.
 
     python scripts/fidelity_analysis.py --output /tmp/fidelity_v4/output --results /tmp/fidelity_v4/results
 
@@ -27,50 +25,71 @@ import torch
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-DARK_ANCHOR = 23
 DARK_WINDOWS = (4, 8, 16)
 
 
 def ridge_decode(features_fit, target_fit, features_test, alpha=1.0):
     X = np.concatenate([features_fit, np.ones((len(features_fit), 1))], 1)
-    beta = np.linalg.solve(X.T @ X + alpha * np.eye(X.shape[1]), X.T @ target_fit)
+    beta = np.linalg.solve(np.einsum('ni,nj->ij', X, X) + alpha * np.eye(X.shape[1]), np.einsum('ni,nt->it', X, target_fit))
     Xt = np.concatenate([features_test, np.ones((len(features_test), 1))], 1)
-    return Xt @ beta
+    return np.einsum('ni,it->nt', Xt, beta)
 
 
-def darkness_probe(model, world, bank, probabilities, config, K):
-    """Decoding error (cells) at frame DARK_ANCHOR + k with the view dark since the anchor, k = 1..K."""
-    from map_dynamics.observer_bounds import forecasts
+def cell_decode_error(features_fit, xy_fit, features_test, xy_test, cells):
+    """Population-vector decoder: ridge onto a one-hot of the cell, argmax, error in cells."""
+    index = {c: i for i, c in enumerate(cells)}
+    onehot = np.zeros((len(xy_fit), len(cells)))
+    onehot[np.arange(len(xy_fit)), [index[tuple(map(int, c))] for c in xy_fit]] = 1
+    guess = np.asarray(cells, float)[ridge_decode(features_fit, onehot, features_test).argmax(1)]
+    return float(np.sqrt(((guess - xy_test) ** 2).sum(1)).mean())
+
+
+def darkness_probe(model, world, bank, anchors, K):
+    """Position decoding from the rollout states, which run on a zero view plus movement.
+
+    From each anchor the cell is stepped K times with a zero view and the movement of
+    frame anchor + k, exactly as the trained rollout (_rollout_from_anchors). Steps
+    beyond the training horizon are out of the trained range. (x, y) at frame anchor + k
+    is decoded by a population-vector decoder (cell_decode_error) fitted on half the
+    trajectories and tested on the other half: on the step-k states themselves
+    (dark_own_decoder), or with the decoder of the lit states at every frame
+    (dark_lit_decoder). 'lit' decodes the lit state at the same frame; 'shuffled' tests
+    the dark decoder on permuted states; 'center_guess' always answers the mean position. The exact observer keeps position exactly in
+    darkness here, because movement is deterministic and speed and heading are given.
+    """
     obs = torch.from_numpy(bank['obs'])
     motion = torch.from_numpy(bank['motion'])
     n = len(obs)
     half = n // 2
-    position = world.states[bank['states'], :2].astype(float)                      # (n, T, 2)
+    anchors = [a for a in anchors if a + K < obs.shape[1]]
+    position = world.states[bank['states'], :2].astype(float)
     with torch.no_grad():
         lit, _ = model.forward_states(obs, motion)
-        dark_obs = obs.clone()
-        dark_obs[:, DARK_ANCHOR + 1:DARK_ANCHOR + K + 1] = 0
-        dark, _ = model.forward_states(dark_obs, motion)
-    lit, dark = lit.numpy().astype(np.float64), dark.numpy().astype(np.float64)
-    fit_x = lit[:half].reshape(-1, lit.shape[-1])
-    fit_y = position[:half].reshape(-1, 2)
-    visible = np.ones(bank['obs'].shape[:2], bool)
-    visible[:, DARK_ANCHOR + 1:DARK_ANCHOR + K + 1] = False
-    dark_bank = {**bank, 'visible': visible}
-    frames = [DARK_ANCHOR + k for k in range(1, K + 1)]
-    exact = forecasts(world, {k: v[half:] for k, v in dark_bank.items()}, frames, 1, probabilities,
-                      future=model.future)
+        prior, _ = model.prior_state(obs, motion)
+        signals = torch.cat([motion, prior], dim=-1)
+        hidden = lit[:, anchors].reshape(-1, model.width)
+        dark = []
+        for k in range(1, K + 1):
+            x = torch.cat([torch.zeros(len(hidden), 147), signals[:, [a + k for a in anchors]].reshape(len(hidden), -1)], -1)
+            hidden, _ = model.native.rnn.cell(x, torch.zeros_like(hidden), (hidden, 0))
+            dark.append(hidden.reshape(n, len(anchors), -1).numpy().astype(np.float64))
+    lit = lit.numpy().astype(np.float64)
+    width = lit.shape[-1]
+    lit_fit, xy_lit_fit = lit[:half].reshape(-1, width), position[:half].reshape(-1, 2)
+    center = xy_lit_fit.mean(0)
     rows = []
-    for k, frame in enumerate(frames, start=1):
-        truth = position[half:, frame]
-        errors = {}
-        for name, activity in (('lit', lit), ('dark', dark)):
-            guess = ridge_decode(fit_x, fit_y, activity[half:, frame])
-            errors[name] = float(np.sqrt(((guess - truth) ** 2).sum(1)).mean())
-        shuffled = ridge_decode(fit_x, fit_y, activity[half:, frame][np.random.default_rng(k).permutation(half)])
-        errors['shuffled'] = float(np.sqrt(((shuffled - truth) ** 2).sum(1)).mean())
-        rows.append({'k': k, 'decode_error_cells': errors,
-                     'exact_dark_entropy_bits': float(exact['history'][1][:, k - 1].mean())})
+    for k in range(1, K + 1):
+        frames = [a + k for a in anchors]
+        xy_fit, xy_test = position[:half, frames].reshape(-1, 2), position[half:, frames].reshape(-1, 2)
+        dark_fit, dark_test = dark[k - 1][:half].reshape(-1, width), dark[k - 1][half:].reshape(-1, width)
+        lit_test = lit[half:, frames].reshape(-1, width)
+        shuffled = dark_test[np.random.default_rng(k).permutation(len(dark_test))]
+        errors = {'dark_own_decoder': cell_decode_error(dark_fit, xy_fit, dark_test, xy_test, world.cells),
+                  'dark_lit_decoder': cell_decode_error(lit_fit, xy_lit_fit, dark_test, xy_test, world.cells),
+                  'lit': cell_decode_error(lit_fit, xy_lit_fit, lit_test, xy_test, world.cells),
+                  'shuffled': cell_decode_error(dark_fit, xy_fit, shuffled, xy_test, world.cells),
+                  'center_guess': float(np.sqrt(((xy_test - center) ** 2).sum(1)).mean())}
+        rows.append({'k': k, 'beyond_training_horizon': k > model.horizon, 'decode_error_cells': errors})
     return rows
 
 
@@ -136,7 +155,7 @@ def main():
                 model.load_state_dict(torch.load(weights, map_location='cpu'))
                 model.eval()
                 row['darkness'] = darkness_probe(model, worlds[job['objects']], banks[job['objects']],
-                                                 probabilities, config, args.dark_frames)
+                                                 anchors, args.dark_frames)
             checkpoints.append(row)
         records.append({'job': job['id'], 'objects': job['objects'], 'future': job['future'], 'train': job['train'],
                         'seed': job['seed'], 'observer': bounds, 'checkpoints': checkpoints})

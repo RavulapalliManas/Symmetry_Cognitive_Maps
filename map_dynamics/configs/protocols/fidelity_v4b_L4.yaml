@@ -1,0 +1,150 @@
+schema_version: 1
+experiment_id: map-fidelity-L4-v4b
+status: authorized_by_owner_2026-10-19
+mode: convergence_rerun_of_map-fidelity-L4-v4
+owner: root_agent
+question: Does the pinned reimplementation of the Levenstein et al. (2024) predictive RNN build position information
+  beyond the current view when the rollout receives future movement, and how much of that information does a frozen
+  random cell with a trained readout (echo state) already supply?
+why: torus-anchoring v1 and v2 trained with future movement withheld, and run_job did not pass a future argument,
+  so no network in this repository has trained in given mode. The claim that the v1 and v2 nulls arose from the
+  withheld objective rests on exact observer bounds alone (history removes 2% of error withheld, 92% given, none:open).
+  A panel review (2026-10-19) ranked a direct test of that claim, an echo-state null and a darkness probe ahead
+  of any environment sweep.
+conditions:
+- objects: none
+  mask: 0.0
+  future: given
+- objects: card
+  mask: 0.0
+  future: given
+- objects: s1
+  mask: 0.0
+  future: given
+- objects: none
+  mask: 0.0
+  future: withheld
+- objects: s1
+  mask: 0.0
+  future: withheld
+- objects: none
+  mask: 0.0
+  future: given
+  train: echo
+- objects: card
+  mask: 0.0
+  future: given
+  train: echo
+- objects: s1
+  mask: 0.0
+  future: given
+  train: echo
+train_contract: full trains every parameter. echo freezes the cell, encoder and prior velocity and trains the readout
+  only, so its memory is the random LayerNorm cell with 0.5 I on the recurrent weights (legacy neuralTimescale 2).
+future_contract: 'given: the legacy pRNN_th rollout; forecast step k receives a zero view and the speed, heading
+  one-hot and arriving action of frame anchor + k. withheld: zero rollout inputs (v1, v2). run_job writes the built
+  model''s mode to job.json.'
+departures_from_legacy_training: Sparse anchors (5 of 64 frames; the legacy forward rolls out from every frame),
+  zero initial hidden state and zero noise (legacy draws uniform(0, 0.1)), an arriving-action one-hot the 2024 network
+  lacked, and 8 zero prior channels. Not varied here; listed so a failed replication can be attributed.
+priors:
+- none
+prior_channels: 8
+seeds:
+- 201
+- 202
+- 203
+width: 500
+cell: legacy pRNN_th with LayerNormRNNCellEager, act_size 18 (10 motion + 8 prior)
+group: topology
+source: open
+targets: []
+frames: 64
+anchors:
+- 15
+- 23
+- 31
+- 39
+- 47
+horizon: 5
+policy: legacy PAPER_ACTION_PROBS first four entries renormalized, independent per trajectory
+heading: full
+training:
+  source_epochs: 2000
+  target_epochs: 2000
+  batch_size: 256
+  optimizer: Adam
+  learning_rate: 0.001
+  gradient_clip: 1
+  bank_seed: 9100000
+  minibatch_seed: 9300000
+checkpoint_epochs:
+- 0
+- 1
+- 2
+- 4
+- 8
+- 16
+- 32
+- 64
+- 128
+- 256
+- 512
+- 1024
+- 2000
+save_weights: true
+evaluation:
+  bank_seed: 9500000
+  trajectories: 256
+  place_shuffles: 100
+  place_min_shift: 16
+measures:
+  primary: 'Raw evaluation forecast error per checkpoint beside the exact observer errors on the same bank (observer_bounds.forecasts,
+    same future mode): E_current, E_history, and windowed E_history at w = 1, 2, 4, 8, 16. Report E_network - E_history
+    (the residual) and the map-use index U = (E_current - E_network) / (E_current - E_history) for full and echo
+    training. U is not reported for withheld arms (denominator 0.0005).'
+  darkness: 'From saved weights at epochs 0, 256 and 2000 (scripts/fidelity_analysis.py darkness_probe): from each
+    anchor the cell runs k = 1..10 steps on a zero view plus movement, as the trained rollout does (k > 5 is beyond
+    the training horizon). Position is decoded by a population-vector decoder (ridge onto a one-hot of the cell,
+    argmax), fitted on half the trajectories. Baselines: lit states at the same frame, shuffled states, and the
+    center guess. Decoder check on synthetic codes: Gaussian place fields 0.94 cells, noise 9.14, center guess 6.85.'
+  secondary: place units (place_criteria.py) as change from epoch 0; position decoding among shared-view states.
+predictions:
+  F1_replication: Under given, full training, s1:open at epoch 40 shows a place-unit fraction above its epoch-0
+    value by more than the across-seed SD in all 3 seeds. Refuted otherwise; then the reimplementation does not
+    reproduce the 2024 result and no sweep is interpretable.
+  F2_objective: Under given, full training, none:open and card:open reach E_network below E_current by more than
+    the across-seed SD of E_network. Under withheld they do not.
+  F3_echo: The residual E_network - E_history under full training is below the echo residual by more than the across-seed
+    SD in none:open and card:open. If not, the random cell supplies the history use and training adds nothing measurable.
+  F4_memory: 'Declared before the windowed observer runs: if the w = 4 observer closes more than 80% of E_current
+    - E_history in none:open, U cannot separate a map from a short memory and the darkness probe is the primary
+    measure of v4.'
+  F5_darkness: Under given, full training, at epoch 2000, the dark decoding error at k = 5 is below the center guess
+    and below the readout-only (echo) value by more than the across-seed SD in none:open and card:open.
+resources:
+  provider: AWS
+  instance: g6.2xlarge (L4, 8 vCPU)
+  on_demand_USD_per_hour: 0.9776 (pricing API, 2026-10-19)
+  allocation_seconds: 10800
+  estimated_jobs_seconds: 24 x about 480, 4 at a time
+  compute_reservation_USD: 2.93
+  estimated_USD: 1.0
+  AWS_total_cap_USD: 20
+  prior_spend_USD_estimated: 5.7 (v1 1.65, v2 2.1 + 1.78, v4 pilot 0.21; not invoiced)
+  maximum_instances: 1
+  retries: 0
+  archive: new_unique_prefix_required
+  workers: 4
+failure_interpretation: Failed, nonconvergent and deadline-censored jobs remain in the denominator; never impute.
+boundary: A fidelity pilot in one 18 x 18 arena family. It decides whether v4 (environment requirement as the x-axis,
+  darkness decoding as the primary measure) is worth running. It tests no biological hypothesis.
+amends: 'map-fidelity-L4-v4 (archive fidelity_v4_20261019_85d0e6ad8da9) ran 24 of 24 jobs with 40 epochs (240 Adam
+  steps). Every network ended above the current-view bound (none:open given: 0.0200 +- 0.0006 against 0.00496, n=3)
+  with loss still falling 5e-4 per epoch. F2 failed; F1 and F3 passed but cannot be read while the network is above
+  the current-view bound. v4b changes only the training length, the checkpoints and the darkness probe (rollout
+  states, population-vector decoder).'
+jobs: 8 conditions x 3 seeds = 24 source jobs, no transfers
+post_analysis:
+- '"$py" scripts/fidelity_analysis.py --output "$out" --results "$out/fidelity" --protocol configs/protocols/fidelity_v4b_L4.yaml
+  --dark-checkpoints 0 256 2000'
