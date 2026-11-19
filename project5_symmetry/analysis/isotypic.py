@@ -43,10 +43,17 @@ ARENA_DEFAULT = 18
 
 
 def rate_maps(hidden: np.ndarray, positions: np.ndarray, arena: int = ARENA_DEFAULT) -> np.ndarray:
-    """(n_pos, n_units) + 1-indexed (col,row) positions -> (n_units, arena, arena)."""
-    maps = np.full((hidden.shape[1], arena, arena), np.nan)
-    maps[:, positions[:, 1] - 1, positions[:, 0] - 1] = hidden.T
-    return np.nan_to_num(maps)
+    """(n_states, n_units) + 1-indexed (col,row) positions -> (n_units, arena, arena).
+
+    Each cell holds the MEAN state over its visits; unvisited cells are 0. With one state per
+    cell the result is unchanged. Before 2026-11-20 this function assigned
+    maps[:, row, col] = hidden.T, so with repeated cells (raw states, as run_spectrum.py passes)
+    each cell kept only its LAST visit (tests/project5_symmetry/test_isotypic.py)."""
+    flat = (positions[:, 1] - 1) * arena + (positions[:, 0] - 1)
+    acc = np.zeros((arena * arena, hidden.shape[1]))
+    np.add.at(acc, flat, hidden)
+    cnt = np.bincount(flat, minlength=arena * arena)
+    return (acc / np.maximum(cnt, 1)[:, None]).T.reshape(hidden.shape[1], arena, arena)
 
 
 def isotypic_power(field: np.ndarray, remove_constant: bool = True) -> np.ndarray:
