@@ -1,0 +1,78 @@
+{
+ "experiment": "T_gru_control_amendment2",
+ "amendment": {
+  "written_utc": "2026-11-22T23:35:56Z",
+  "amends": {
+   "project7_retention/predictions/T_gru_control.json": {
+    "content_sha256": "1413a444a79496cb5422d434ac8d544f6ca2584eff1e3285d4b524742e17a33a",
+    "file_sha256": "c98d35126262f3380315fd5fb5313d11c5c753298484384fd266496d19c513db"
+   },
+   "project7_retention/predictions/T_gru_control_amendment1.json": {
+    "content_sha256": "400f912e5fd97b20db429b1f6fe3b2671a271c5e90d2f643f3c18cc601fb539e",
+    "file_sha256": "7e95ccea84720131f5933b0e4117f67d5d7bde0a8a20b49df9f152a0a2d1e18b"
+   }
+  },
+  "decided_by": "parent agent (instruction after the horizon chain, 22 Nov 2026): score the registered primary as registered",
+  "written_before": "any GRU network is scored (40 of 40 trained and mirrored)",
+  "code": {
+   "sha256": {
+    "project7_retention/analysis/audit/gru_strength.py": "d8638a48992abb265597f613c83f861354aab7c8c81e13913cc4d36f038d2e3c",
+    "project7_retention/analysis/audit/timing_strength.py": "d7c006852325818b9cf4a5f27c448dfa8a36dd8ffe812dfc5487eba629512278",
+    "project7_retention/analysis/audit/repchange.py": "2afc20e52110612623e69a07d38e1ec7a41cb0e1a534398e55efbc2ffa08a67b",
+    "project7_retention/analysis/audit/timing_floor.py": "d0f86f4cb9f051eb3f37335b673c4229abd7711a29a114db89beadb74654e9a0",
+    "tests/project7_retention/test_audit_gru_strength.py": "2effb31a7f4969903129fd61ddcc739708fd40a48b99ff9b0f8b3aa141f5cbff"
+   },
+   "tests": "test_audit_gru_strength.py, 4 passed (cpu-angad): planted cell x delay interaction recovered (slope 0.2); a pure cell shift gives an interval containing 0 and the verdict against; fewer than 4 worlds not computable; the planted bias read at the matched strength exactly; the loader builds the GRU cell (gate keys) and leaves the tanh path identical to repchange.load_core, and a GRU ckpt_0 shares weight_ih, weight_hh and bias with the tanh network of the same seed",
+   "measure": "timing_strength.run_network unchanged; repchange.load_core replaced by gru_strength.load_core_any (train.build_net with the config's cell, strict state-dict load)"
+  },
+  "networks": {
+   "gru_runs": [
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781406/runs/T_gru_control/Y3/f8dd7cbda6c137d8/seed_20",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781406/runs/T_gru_control/Y3/f8dd7cbda6c137d8/seed_21",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781406/runs/T_gru_control/Y3/f8dd7cbda6c137d8/seed_22",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781406/runs/T_gru_control/Y3/f8dd7cbda6c137d8/seed_23",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781406/runs/T_gru_control/Y3/f8dd7cbda6c137d8/seed_24",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/2d1f45ab9ced0348/seed_20",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/2d1f45ab9ced0348/seed_21",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/2d1f45ab9ced0348/seed_22",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/2d1f45ab9ced0348/seed_23",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/2d1f45ab9ced0348/seed_24",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/867d6c22f894676c/seed_20",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/867d6c22f894676c/seed_21",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/867d6c22f894676c/seed_22",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/867d6c22f894676c/seed_23",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/867d6c22f894676c/seed_24",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/9f65f33387c6a355/seed_20",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/9f65f33387c6a355/seed_21",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/9f65f33387c6a355/seed_22",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/9f65f33387c6a355/seed_23",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/9f65f33387c6a355/seed_24",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/cd8496f68001d302/seed_20",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/cd8496f68001d302/seed_21",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/cd8496f68001d302/seed_22",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/cd8496f68001d302/seed_23",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/cd8496f68001d302/seed_24",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/f414700fae17e8c7/seed_20",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/f414700fae17e8c7/seed_21",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/f414700fae17e8c7/seed_22",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/f414700fae17e8c7/seed_23",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781410/runs/T_gru_control/Y3/f414700fae17e8c7/seed_24",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781418/runs/T_gru_control/Y3/055f0147431aa5ce/seed_20",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781418/runs/T_gru_control/Y3/055f0147431aa5ce/seed_21",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781418/runs/T_gru_control/Y3/055f0147431aa5ce/seed_22",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781418/runs/T_gru_control/Y3/055f0147431aa5ce/seed_23",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781418/runs/T_gru_control/Y3/055f0147431aa5ce/seed_24",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781418/runs/T_gru_control/Y3/0a99f485b061a6ba/seed_20",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781418/runs/T_gru_control/Y3/0a99f485b061a6ba/seed_21",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781418/runs/T_gru_control/Y3/0a99f485b061a6ba/seed_22",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781418/runs/T_gru_control/Y3/0a99f485b061a6ba/seed_23",
+    "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61781418/runs/T_gru_control/Y3/0a99f485b061a6ba/seed_24"
+   ],
+   "n_gru": 40,
+   "tanh": "the T_timing_strength rows (audit_20261121/timing_floor/strength) of the 8 worlds, seeds 20-24"
+  },
+  "rules": "primary, beside-it planted bias and verdict exactly as T_gru_control amendment 1 (implemented in gru_strength.primary and gru_strength.planted_bias); the joint Cox secondary is not part of this scoring"
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "0a32bcb421a35437cf778a695af67c983b516d9c2a4bb09327d278896f9ab679"
+}

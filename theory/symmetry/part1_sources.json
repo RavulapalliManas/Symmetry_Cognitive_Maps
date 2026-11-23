@@ -1,0 +1,762 @@
+[
+ {
+  "macro": "PoneQuotientWorlds",
+  "file": "project7_retention/reports/data/part1_oracle.csv",
+  "csv": {
+   "where": {
+    "experiment": "Y1",
+    "key": "all",
+    "quantity": "worlds"
+   },
+   "column": "value"
+  },
+  "fmt": "{:.0f}",
+  "note": "worlds in the harmonic-quotient oracle check"
+ },
+ {
+  "macro": "PoneQuotientHold",
+  "file": "project7_retention/reports/data/part1_oracle.csv",
+  "csv": {
+   "where": {
+    "experiment": "Y1",
+    "key": "all",
+    "quantity": "worlds_holding"
+   },
+   "column": "value"
+  },
+  "fmt": "{:.0f}",
+  "note": "worlds whose bisimulation blocks equal the G_q orbits"
+ },
+ {
+  "macro": "PoneDefectBiasOne",
+  "file": "project7_retention/reports/data/part1_oracle.csv",
+  "csv": {
+   "where": {
+    "experiment": "Y5",
+    "key": "Y5_mirror_bias1:mirror",
+    "quantity": "defect_k1"
+   },
+   "column": "value"
+  },
+  "fmt": "{:.1e}",
+  "note": "equivariance defect, k = 1, mirror arena, turning bias 1, 648 pairs"
+ },
+ {
+  "macro": "PoneHalfTurnControl",
+  "file": "project7_retention/reports/data/part1_oracle.csv",
+  "csv": {
+   "where": {
+    "experiment": "Y5",
+    "key": "Y5_arena_s2_bias1:half_turn",
+    "quantity": "frac_equivalent"
+   },
+   "column": "value"
+  },
+  "fmt": "{:.2f}",
+  "note": "fraction of half-turn twin pairs predictively equivalent, arena s2, bias 1"
+ },
+ {
+  "macro": "PoneVoneLtwo",
+  "file": "project7_retention/reports/data/part1_oracle.csv",
+  "csv": {
+   "where": {
+    "experiment": "Y4",
+    "key": "L2_mu0.0625",
+    "quantity": "v1_pred_mean"
+   },
+   "column": "value"
+  },
+  "fmt": "{:.2e}",
+  "note": "mean V_1 at the prediction step, L = 2, d' = 0.25"
+ },
+ {
+  "macro": "PoneVoneLsixteen",
+  "file": "project7_retention/reports/data/part1_oracle.csv",
+  "csv": {
+   "where": {
+    "experiment": "Y4",
+    "key": "L16_mu0.0625",
+    "quantity": "v1_pred_mean"
+   },
+   "column": "value"
+  },
+  "fmt": "{:.2e}",
+  "note": "mean V_1 at the prediction step, L = 16, d' = 0.25"
+ },
+ {
+  "macro": "PoneFigCtwoNthreeZero",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC2_harmonic3"
+   },
+   "column": "forbidden_zero"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y1_hexC2_harmonic3: forbidden-merge index, step 0, mean over seeds"
+ },
+ {
+  "macro": "PoneFigCtwoNthreeFinal",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC2_harmonic3"
+   },
+   "column": "forbidden_final"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y1_hexC2_harmonic3: forbidden-merge index, trained, mean over seeds"
+ },
+ {
+  "macro": "PoneFigCtwoNthreeDelta",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC2_harmonic3"
+   },
+   "column": "forbidden_delta"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y1_hexC2_harmonic3: change in forbidden-merge index, mean over seeds"
+ },
+ {
+  "macro": "PoneFigCtwoNthreeLo",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC2_harmonic3"
+   },
+   "column": "forbidden_lo"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y1_hexC2_harmonic3: 95% CI lower bound of the change"
+ },
+ {
+  "macro": "PoneFigCtwoNthreeHi",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC2_harmonic3"
+   },
+   "column": "forbidden_hi"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y1_hexC2_harmonic3: 95% CI upper bound of the change"
+ },
+ {
+  "macro": "PoneFigCtwoNthreeN",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC2_harmonic3"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y1_hexC2_harmonic3: networks (seeds)"
+ },
+ {
+  "macro": "PoneFigCthreeNtwoZero",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC3_harmonic2"
+   },
+   "column": "forbidden_zero"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y1_hexC3_harmonic2: forbidden-merge index, step 0, mean over seeds"
+ },
+ {
+  "macro": "PoneFigCthreeNtwoFinal",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC3_harmonic2"
+   },
+   "column": "forbidden_final"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y1_hexC3_harmonic2: forbidden-merge index, trained, mean over seeds"
+ },
+ {
+  "macro": "PoneFigCthreeNtwoDelta",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC3_harmonic2"
+   },
+   "column": "forbidden_delta"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y1_hexC3_harmonic2: change in forbidden-merge index, mean over seeds"
+ },
+ {
+  "macro": "PoneFigCthreeNtwoLo",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC3_harmonic2"
+   },
+   "column": "forbidden_lo"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y1_hexC3_harmonic2: 95% CI lower bound of the change"
+ },
+ {
+  "macro": "PoneFigCthreeNtwoHi",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC3_harmonic2"
+   },
+   "column": "forbidden_hi"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y1_hexC3_harmonic2: 95% CI upper bound of the change"
+ },
+ {
+  "macro": "PoneFigCthreeNtwoN",
+  "file": "project7_retention/reports/data/part1_fig1_effects.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_hexC3_harmonic2"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y1_hexC3_harmonic2: networks (seeds)"
+ },
+ {
+  "macro": "PoneFigContrast",
+  "file": "project7_retention/reports/data/part1_fig1_contrast.csv",
+  "csv": {
+   "where": {
+    "tag": "pooled"
+   },
+   "column": "contrast"
+  },
+  "fmt": "{:.2f}",
+  "note": "within-network control: change in forbidden minus change in required index, pooled over 4 conditions"
+ },
+ {
+  "macro": "PoneFigContrastLo",
+  "file": "project7_retention/reports/data/part1_fig1_contrast.csv",
+  "csv": {
+   "where": {
+    "tag": "pooled"
+   },
+   "column": "lo"
+  },
+  "fmt": "{:.2f}",
+  "note": "within-network control: change in forbidden minus change in required index, pooled over 4 conditions"
+ },
+ {
+  "macro": "PoneFigContrastHi",
+  "file": "project7_retention/reports/data/part1_fig1_contrast.csv",
+  "csv": {
+   "where": {
+    "tag": "pooled"
+   },
+   "column": "hi"
+  },
+  "fmt": "{:.2f}",
+  "note": "within-network control: change in forbidden minus change in required index, pooled over 4 conditions"
+ },
+ {
+  "macro": "PoneFigContrastN",
+  "file": "project7_retention/reports/data/part1_fig1_contrast.csv",
+  "csv": {
+   "where": {
+    "tag": "pooled"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "within-network control: change in forbidden minus change in required index, pooled over 4 conditions"
+ },
+ {
+  "macro": "PoneFigRegPass",
+  "file": "project7_retention/reports/data/part1_fig1_registered.csv",
+  "csv": {
+   "where": {
+    "tag": "all"
+   },
+   "column": "passing"
+  },
+  "fmt": "{:.0f}",
+  "note": "networks passing the Y1 rule as registered, final checkpoints"
+ },
+ {
+  "macro": "PoneFigRegN",
+  "file": "project7_retention/reports/data/part1_fig1_registered.csv",
+  "csv": {
+   "where": {
+    "tag": "all"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "networks passing the Y1 rule as registered, final checkpoints"
+ },
+ {
+  "macro": "PoneFigNoisyOffMax",
+  "file": "project7_retention/reports/data/part1_fig1_registered.csv",
+  "csv": {
+   "where": {
+    "tag": "Y1_s4_harmonic1_noisy"
+   },
+   "column": "off_quotient_max"
+  },
+  "fmt": "{:.2f}",
+  "note": "largest off-quotient mass, noisy compass, square C4 arena (bar 0.1)"
+ },
+ {
+  "macro": "PoneYtwoMirrorFitZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_mirror_const",
+    "latent": "mirror",
+    "step": "0"
+   },
+   "column": "r2"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_mirror_const mirror step 0: r2, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoMirrorIdZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_mirror_const",
+    "latent": "mirror",
+    "step": "0"
+   },
+   "column": "r2_identity"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_mirror_const mirror step 0: r2_identity, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoMirrorPassZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_mirror_const",
+    "latent": "mirror",
+    "step": "0"
+   },
+   "column": "passing"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_mirror_const mirror step 0: passing, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoMirrorNZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_mirror_const",
+    "latent": "mirror",
+    "step": "0"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_mirror_const mirror step 0: n, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoMirrorFitFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_mirror_const",
+    "latent": "mirror",
+    "step": "final"
+   },
+   "column": "r2"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_mirror_const mirror step final: r2, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoMirrorIdFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_mirror_const",
+    "latent": "mirror",
+    "step": "final"
+   },
+   "column": "r2_identity"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_mirror_const mirror step final: r2_identity, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoMirrorPassFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_mirror_const",
+    "latent": "mirror",
+    "step": "final"
+   },
+   "column": "passing"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_mirror_const mirror step final: passing, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoMirrorNFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_mirror_const",
+    "latent": "mirror",
+    "step": "final"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_mirror_const mirror step final: n, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectMirrorFitZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "mirror",
+    "step": "0"
+   },
+   "column": "r2"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_rectangle_const mirror step 0: r2, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectMirrorIdZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "mirror",
+    "step": "0"
+   },
+   "column": "r2_identity"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_rectangle_const mirror step 0: r2_identity, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectMirrorPassZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "mirror",
+    "step": "0"
+   },
+   "column": "passing"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_rectangle_const mirror step 0: passing, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectMirrorNZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "mirror",
+    "step": "0"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_rectangle_const mirror step 0: n, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectMirrorFitFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "mirror",
+    "step": "final"
+   },
+   "column": "r2"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_rectangle_const mirror step final: r2, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectMirrorIdFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "mirror",
+    "step": "final"
+   },
+   "column": "r2_identity"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_rectangle_const mirror step final: r2_identity, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectMirrorPassFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "mirror",
+    "step": "final"
+   },
+   "column": "passing"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_rectangle_const mirror step final: passing, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectMirrorNFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "mirror",
+    "step": "final"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_rectangle_const mirror step final: n, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoHalfTurnFitZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_arena_s2_const",
+    "latent": "half_turn",
+    "step": "0"
+   },
+   "column": "r2"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_arena_s2_const half_turn step 0: r2, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoHalfTurnIdZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_arena_s2_const",
+    "latent": "half_turn",
+    "step": "0"
+   },
+   "column": "r2_identity"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_arena_s2_const half_turn step 0: r2_identity, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoHalfTurnPassZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_arena_s2_const",
+    "latent": "half_turn",
+    "step": "0"
+   },
+   "column": "passing"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_arena_s2_const half_turn step 0: passing, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoHalfTurnNZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_arena_s2_const",
+    "latent": "half_turn",
+    "step": "0"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_arena_s2_const half_turn step 0: n, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoHalfTurnFitFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_arena_s2_const",
+    "latent": "half_turn",
+    "step": "final"
+   },
+   "column": "r2"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_arena_s2_const half_turn step final: r2, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoHalfTurnIdFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_arena_s2_const",
+    "latent": "half_turn",
+    "step": "final"
+   },
+   "column": "r2_identity"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_arena_s2_const half_turn step final: r2_identity, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoHalfTurnPassFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_arena_s2_const",
+    "latent": "half_turn",
+    "step": "final"
+   },
+   "column": "passing"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_arena_s2_const half_turn step final: passing, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoHalfTurnNFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_arena_s2_const",
+    "latent": "half_turn",
+    "step": "final"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_arena_s2_const half_turn step final: n, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectHalfTurnFitZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "half_turn",
+    "step": "0"
+   },
+   "column": "r2"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_rectangle_const half_turn step 0: r2, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectHalfTurnIdZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "half_turn",
+    "step": "0"
+   },
+   "column": "r2_identity"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_rectangle_const half_turn step 0: r2_identity, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectHalfTurnPassZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "half_turn",
+    "step": "0"
+   },
+   "column": "passing"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_rectangle_const half_turn step 0: passing, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectHalfTurnNZero",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "half_turn",
+    "step": "0"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_rectangle_const half_turn step 0: n, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectHalfTurnFitFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "half_turn",
+    "step": "final"
+   },
+   "column": "r2"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_rectangle_const half_turn step final: r2, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectHalfTurnIdFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "half_turn",
+    "step": "final"
+   },
+   "column": "r2_identity"
+  },
+  "fmt": "{:.2f}",
+  "note": "Y2_rectangle_const half_turn step final: r2_identity, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectHalfTurnPassFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "half_turn",
+    "step": "final"
+   },
+   "column": "passing"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_rectangle_const half_turn step final: passing, seeds 20-24"
+ },
+ {
+  "macro": "PoneYtwoRectHalfTurnNFinal",
+  "file": "project7_retention/reports/data/part1_fig1_y2.csv",
+  "csv": {
+   "where": {
+    "tag": "Y2_rectangle_const",
+    "latent": "half_turn",
+    "step": "final"
+   },
+   "column": "n"
+  },
+  "fmt": "{:.0f}",
+  "note": "Y2_rectangle_const half_turn step final: n, seeds 20-24"
+ }
+]

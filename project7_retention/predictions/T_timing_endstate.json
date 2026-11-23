@@ -1,0 +1,33 @@
+{
+ "experiment": "T_timing_endstate",
+ "registration": {
+  "decided_by": "parent agent under the owner's delegation (ledger \"Strength reanalysis\", 22 Nov 2026)",
+  "statement": "written after the T_timing_strength results were known (validation FAILED: planted slopes -0.093, -0.085, -0.059, -0.034; real slope -0.257 [-0.369, -0.145]; above-limit -0.208) and before this test was computed",
+  "question": "Is there a delay effect on the end-state code strength once the planted measurement bias at the network's own strength is removed?",
+  "data": "the T_timing_strength rows (200 networks, 40 worlds); networks above the detection limit (S >= L, S > 0)",
+  "matched_bias": "pooled planted curve m_k = median over all networks of log10 S*_planted at s_k (0.001, 0.003, 0.01, 0.03); world curve w_k = median over the world's networks; u = log10 strength where the pooled curve equals the network's real log10 S* (linear interpolation, clamped to the planted range); dev = (w_k - m_k) at u (linear in log10 s, clamped): the expected measurement offset of the world at a code of the network's own strength",
+  "statistic": "D = slope of log10 S* on log2(1 + delay) minus slope of dev on log2(1 + delay) (OLS over the above-limit networks); 95% percentile interval from a world-cluster bootstrap (5,000 resamples of worlds, the curves recomputed per resample); the real and bias slopes reported beside it",
+  "claim_rule": "a delay effect on the end state is claimed only if the interval of D excludes 0",
+  "outcomes": [
+   "D interval below 0: delay lowers the end-state code strength beyond the measurement bias (the end-state reading of H-hold)",
+   "D interval containing 0: no end-state delay effect beyond the bias is shown",
+   "D interval above 0: longer delay goes with stronger end-state codes beyond the bias, against H-hold's end-state reading"
+  ],
+  "limits": [
+   "above-limit networks only: worlds whose networks never exceed the limit drop out (selection on the outcome); the dropped fraction is reported",
+   "networks whose strength lies outside the planted range are clamped to its ends; the fraction is reported"
+  ],
+  "code": {
+   "sha256": {
+    "project7_retention/analysis/audit/timing_endstate.py": "54bcd9cb092b17f65ce4b21f2e8a8a770337c9b8c35d7ca4ffb13f4dfee4fa52",
+    "project7_retention/analysis/audit/timing_strength.py": "d7c006852325818b9cf4a5f27c448dfa8a36dd8ffe812dfc5487eba629512278",
+    "tests/project7_retention/test_audit_timing_endstate.py": "4c9a53fe6929ec2a154f8029d23b56ab7bb7f1fa5ec181d9f698d0f465037ec6"
+   },
+   "tests": "test_audit_timing_endstate.py: 3 passed in 1.58s"
+  },
+  "command": "timing_endstate.py endstate --rows ~/symm/results/project7/audit_20261121/timing_floor/strength --out .../timing_floor/strength/endstate.json",
+  "written_utc": "2026-11-22T09:29:56Z"
+ },
+ "content_sha256_rule": "sha256 of json.dumps(registration, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "b218e1f5dab923f4654d13d72bad916197873833c5583baa7b62c10ad8d0647f"
+}

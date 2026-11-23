@@ -1,0 +1,2454 @@
+{
+ "experiment": "T_CL_core",
+ "written_utc": "2026-11-22T08:14:49Z",
+ "prediction": {
+  "question": "Which A distinctions survive learning B, what predicts survival (channel energy, oracle value V5, oracle bound, representation change during A, weight overlap), and does the erosion sit in the write (input) or the hold (recurrent persistence)?",
+  "status": "CONFIRMATORY CORE of the continual-learning section, registered before any core network was trained (parent approval under the owner's delegation, ledger 22 Nov 08:20 UTC, test 5; cap $6.7 including the s1 arm). The pilot (T_CL_pilot.json, 1ab4da20..., verdict GO: D 0.056 [0.024, 0.089], n 10) is exploratory and is not pooled into any confirmatory test here.",
+  "hash_rule": "content_sha256 = sha256 of json.dumps(this document without content_sha256, sort_keys=True, separators=(',', ':')), UTF-8; file written with indent=1",
+  "known_at_writing": {
+   "A_end_states": "audit_20261121/timing/endpoints/endpoints_fig4_Y3_Y3b2.jsonl (acc_TT - chance: floor 0.078-0.185, wall 0.056-0.058, odour 0.044-0.050, vision_C1 0.514-0.534)",
+   "pilot": "runs/T_CL_pilot (A_to_A, A_to_B) for floor_n1_r1 and wall_n1_r1, seeds 20-24; survival scored (T_CL_pilot/rows.jsonl 6402189d): floor D 0.082 [0.051, 0.113], wall D 0.031 [-0.029, 0.090]. Write and hold were NOT computed on any network before this file.",
+   "B_nat1": "bcand/table.csv: bound and V5 within 0.1% of A in all 7 worlds; share of B views seen in A 0.000",
+   "B_s1": "world_check.json: share of B views seen in A 0.218-0.318; vision gives the quadrant in 3 of 4 quadrants",
+   "predictors": "Y3.json oracle (V5, bound, delay_secondary_mean); audit_20261121/input_audit/y3_inputs.json (channel energy = total_var of the breaking channel; cue_energy secondary); repchange_fig4.jsonl cos_dist. Spearman over 7 worlds: cue_energy-bound 0.964, channel_energy-V5 -0.607, channel_energy-bound 0.464, V5-bound 0.107",
+   "hold_eligibility": "floor r1 worlds sense on every step (delay 0) and vision_C1 carries the cue in the current view, so the hold is not measurable there; floor r2 lags are 1-2 steps (mean 0.49). Only wall_n1_r1 (delay 21.3) and odour_n1_r1 (12.6) give cue-free stretches long enough for a persistence time.",
+   "speed": "Y3 logs: 27.424 ms per S = 20 step, 16.978 ms at S = 10, 13.061 ms at S = 5. The pilot ran 33.315 and 37.036 ms per S = 10 step on 61781406 and 61781418 (2.0-2.2x the Y3 rate), 1.56 GPU h against a 0.75 h quote."
+  },
+  "design": {
+   "A": [
+    "y3_floor_n1_r1",
+    "y3_floor_n1_r2",
+    "y3_floor_n2_r1",
+    "y3_floor_n2_r2",
+    "y3_wall_n1_r1",
+    "y3_odour_n1_r1",
+    "y3_vision_C1"
+   ],
+   "B": "nat1: A params + walls natural, scene_seed 1",
+   "s1": "A params with symmetry s1 (cue devalued in 3 of 4 quadrants)",
+   "groups": {
+    "G150": [
+     "y3_floor_n1_r1",
+     "y3_floor_n1_r2",
+     "y3_floor_n2_r1",
+     "y3_floor_n2_r2",
+     "y3_wall_n1_r1"
+    ],
+    "G149": [
+     "y3_odour_n1_r1"
+    ],
+    "G155": [
+     "y3_vision_C1"
+    ]
+   },
+   "seeds": "20-24 in every arm; unit = source network; arms paired by source (same ckpt_0)",
+   "reuse": "floor_n1_r1 and wall_n1_r1 in SEQ_B and CONT_A are the pilot networks (identical configuration); they are not retrained. Confirmatory tests of survival (H1-H4, H6) use the 5 other worlds only; the 7-world versions are secondary.",
+   "arms": {
+    "SEQ_B": {
+     "G150": [
+      "cl_B_floor_n1_r2_nat1:20-24",
+      "cl_B_floor_n2_r1_nat1:20-24",
+      "cl_B_floor_n2_r2_nat1:20-24"
+     ],
+     "G149": [
+      "cl_B_odour_n1_r1_nat1:20-24"
+     ],
+     "G155": [
+      "cl_B_vision_C1_nat1:20-24"
+     ]
+    },
+    "CONT_A": {
+     "G150": [
+      "y3_floor_n1_r2:20-24",
+      "y3_floor_n2_r1:20-24",
+      "y3_floor_n2_r2:20-24"
+     ],
+     "G149": [
+      "y3_odour_n1_r1:20-24"
+     ],
+     "G155": [
+      "y3_vision_C1:20-24"
+     ]
+    },
+    "SEQ_A2": {
+     "G150": [
+      "y3_floor_n1_r1:20-24",
+      "y3_floor_n1_r2:20-24",
+      "y3_floor_n2_r1:20-24",
+      "y3_floor_n2_r2:20-24",
+      "y3_wall_n1_r1:20-24"
+     ],
+     "G149": [
+      "y3_odour_n1_r1:20-24"
+     ],
+     "G155": [
+      "y3_vision_C1:20-24"
+     ]
+    },
+    "FRZ_Win_B": {
+     "G150": [
+      "cl_B_floor_n1_r1_nat1:20-24",
+      "cl_B_floor_n1_r2_nat1:20-24",
+      "cl_B_floor_n2_r1_nat1:20-24",
+      "cl_B_floor_n2_r2_nat1:20-24",
+      "cl_B_wall_n1_r1_nat1:20-24"
+     ],
+     "G149": [
+      "cl_B_odour_n1_r1_nat1:20-24"
+     ],
+     "G155": [
+      "cl_B_vision_C1_nat1:20-24"
+     ]
+    },
+    "FRZ_W_B": {
+     "G150": [
+      "cl_B_floor_n1_r1_nat1:20-24",
+      "cl_B_floor_n1_r2_nat1:20-24",
+      "cl_B_floor_n2_r1_nat1:20-24",
+      "cl_B_floor_n2_r2_nat1:20-24",
+      "cl_B_wall_n1_r1_nat1:20-24"
+     ],
+     "G149": [
+      "cl_B_odour_n1_r1_nat1:20-24"
+     ],
+     "G155": [
+      "cl_B_vision_C1_nat1:20-24"
+     ]
+    },
+    "FRESH_B": {
+     "G150": [
+      "cl_B_floor_n1_r1_nat1:20-24",
+      "cl_B_floor_n1_r2_nat1:20-24",
+      "cl_B_floor_n2_r1_nat1:20-24",
+      "cl_B_floor_n2_r2_nat1:20-24",
+      "cl_B_wall_n1_r1_nat1:20-24"
+     ],
+     "G149": [
+      "cl_B_odour_n1_r1_nat1:20-24"
+     ],
+     "G155": [
+      "cl_B_vision_C1_nat1:20-24"
+     ]
+    },
+    "INT_AB": {
+     "G150": [
+      "y3_floor_n1_r1+cl_B_floor_n1_r1_nat1:20-24",
+      "y3_floor_n1_r2+cl_B_floor_n1_r2_nat1:20-24",
+      "y3_floor_n2_r1+cl_B_floor_n2_r1_nat1:20-24",
+      "y3_floor_n2_r2+cl_B_floor_n2_r2_nat1:20-24",
+      "y3_wall_n1_r1+cl_B_wall_n1_r1_nat1:20-24"
+     ],
+     "G149": [
+      "y3_odour_n1_r1+cl_B_odour_n1_r1_nat1:20-24"
+     ],
+     "G155": [
+      "y3_vision_C1+cl_B_vision_C1_nat1:20-24"
+     ]
+    },
+    "S1_B": {
+     "G150": [
+      "cl_S1_floor_n1_r1:20-24",
+      "cl_S1_floor_n1_r2:20-24",
+      "cl_S1_floor_n2_r1:20-24",
+      "cl_S1_floor_n2_r2:20-24",
+      "cl_S1_wall_n1_r1:20-24"
+     ],
+     "G149": [
+      "cl_S1_odour_n1_r1:20-24"
+     ],
+     "G155": [
+      "cl_S1_vision_C1:20-24"
+     ]
+    }
+   }
+  },
+  "measures": {
+   "survival": "project7_retention/analysis/continual/pilot.py survival(source, target), as T_CL_pilot: A-end decoder (timing.fit_final_decoder) read on the target network run on held-out A paths (400 x 200); floor = the source ckpt_0; S = (acc_tgt - f) / (acc_src - f). Secondary: S_chance, refit accuracy, and the floor read on FRESH_B (same seed, same ckpt_0) in place of ckpt_0.",
+   "write": "input write into the distinction at the cue (weights erasure.py input_jvp, Q3 definition applied to quarter_turn): cue steps = held-out A steps where the breaking channel is informative (layouts.informative_states); per cue step w = || P_U dF/dx(x_c, h_{c-1}) (xbar_twin - xbar_c) ||, xbar the breaking channel's emission mean (other columns 0), xbar_twin the mean over the state's quarter-turn twins, P_U the projection on the source's A-end quarter_turn residual class means (timing.unit_residuals); per network the mean over cue steps.",
+   "hold": "donor-patch persistence (weights donor_patch.py propagate_states and its r measure, applied to quarter_turn): chains = cue steps c followed by at least 8 non-informative steps; donor = a held-out state of the same network at a quarter-turn twin of S[c], at its own cue step; h_c replaced by h_donor, propagated with the recipient's real inputs; r(tau) = <P_U(h'_{c+tau} - h_{c+tau}), Delta> / |Delta|^2, Delta = P_U(h_donor - h_c); T = first tau with r < 1/e (linear interpolation), censored at the chain end; per network the median T over chains (at least 50 chains). Control: same-class donor (a state of the same class at its own cue step), expected r near 0 at tau = 1.",
+   "erosion": "per source, against its own A_to_A partner: E_write = ln(w_CONT / w_SEQ), E_hold = ln(T_CONT / T_SEQ) (positive = more loss after B than after continued A); Q = E_hold - E_write.",
+   "interference": "repchange.distinction_measures(X0 = source A-end states, XT = SEQ_B checkpoint states, A paths) cos_dist and gain_dist against B progress from the training-log pred_loss",
+   "recovery": "SEQ_A2 training-log pred_loss: updates to 1.05 x the source A-end loss against the source run's own curve; savings = 1 - t_A2 / t_A",
+   "transfer": "SEQ_B against FRESH_B pred_loss: ln of the area under the curve over log10(update), and updates to 1.05 x FRESH_B final loss",
+   "overlap": "O = ||P_U dW||_F^2 / ||dW||_F^2 / (r / 500), dW = [W, W_in] at the arm end minus the source; 1 = random",
+   "code_rule": "write, hold, interference, recovery, transfer and overlap code (project7_retention/analysis/continual/) is written after this file, validated on known answers, run first on the pilot networks (development, exploratory), and frozen with its sha256 by an amendment BEFORE any core network is scored. survival is frozen now (pilot.py)."
+  },
+  "predictions": {
+   "H1_interference": {
+    "test": "mean over the 25 new-world sources of D = S(CONT_A) - S(SEQ_B), 95% t-interval above 0",
+    "falsifier": "If the interval includes 0 or lies below 0, learning B does not remove A distinctions beyond continued-A drift in the new worlds."
+   },
+   "H2_interleaving": {
+    "test": "mean of S(INT_AB) - S(SEQ_B) over the same 25 sources, interval above 0",
+    "falsifier": "If the interval includes 0 or lies below 0, interleaving does not protect A distinctions."
+   },
+   "H3_input_given": {
+    "test": "S(SEQ_B) of input-given worlds (floor n1_r2, n2_r1, n2_r2, vision_C1) minus memory-held (odour_n1_r1), difference of means, Welch 95% interval above 0",
+    "falsifier": "If the interval includes 0 or lies below 0, input-given distinctions do not survive B better than memory-held ones. One memory-held world is new; wall is pilot data, secondary only."
+   },
+   "H4_freeze_crossover": {
+    "test": "[S(FRZ_W_B) - S(FRZ_Win_B)] memory-held minus input-given (7 worlds; wall included because no frozen arm exists in the pilot), Welch interval above 0",
+    "falsifier": "If the interval includes 0 or lies below 0, freezing recurrent weights does not protect memory-held distinctions more than input-given ones."
+   },
+   "H5_content": {
+    "test": "Spearman of world-mean residual S(SEQ_B) after O against channel_energy (+, 6 worlds without vision_C1), V5 (+, 7) and bound (+, 7); exact one-sided permutation p",
+    "falsifier": "A wrong-signed rho means the predictor does not predict survival at fixed overlap; a right-signed rho with p > 0.05 is inconclusive (bars rho >= 0.771 at n = 6, 0.714 at n = 7)."
+   },
+   "H6_savings": {
+    "test": "savings > 0 over the 25 new-world sources",
+    "falsifier": "If the interval includes 0 or lies below 0, nothing of A that speeds relearning survives B."
+   },
+   "H7_transfer": {
+    "test": "ln AUC(SEQ_B) - ln AUC(FRESH_B) < 0 over 35 sources",
+    "falsifier": "If the interval includes 0 or lies above 0, A does not speed the learning of B."
+   },
+   "H_hold": {
+    "claim": "The erosion of the A distinction after B sits in the hold (recurrent persistence) more than in the write (input).",
+    "sample": "wall_n1_r1 and odour_n1_r1 sources, seeds 20-24 (n = 10; SEQ_B = runs/T_CL_pilot/A_to_B for wall, core SEQ_B for odour; CONT_A likewise). Eligibility: at least 50 chains per network in both arms.",
+    "test": "Q = E_hold - E_write, mean with 95% t-interval (df n - 1); E_hold and E_write each with their own interval",
+    "outcome_hold": "Q interval above 0 and E_hold interval above 0: erosion sits in the hold (H-hold supported)",
+    "outcome_write": "Q interval below 0 and E_write interval above 0: erosion sits in the write (the reverse outcome; counts against H-hold)",
+    "outcome_neither": "otherwise: not separated at n = 10 (inconclusive), with E_hold and E_write reported",
+    "falsifier": "If Q's interval lies below 0 with E_write above 0, the erosion after B is in the input write, not the recurrent hold, and H-hold's account of forgetting fails.",
+    "secondary": "E_write in the five floor worlds and vision_C1 (write only); the same decomposition for FRZ_W_B and FRZ_Win_B against CONT_A, where H-hold predicts FRZ_W_B keeps the hold (E_hold near 0) and FRZ_Win_B keeps the write."
+   }
+  },
+  "competing_accounts": {
+   "overlap": "survival set by O alone: one curve across SEQ_B, FRZ_Win_B, FRZ_W_B; separated if arms differ at matched O",
+   "content": "at matched O, survival follows channel energy, V5 or bound (H5)",
+   "lazy": "B learned in the lazy regime: S(SEQ_B) >= 0.9 in every world and global cos >= 0.9; falsified if any world's interval lies below 0.9",
+   "rational_downweighting": "S1_B against SEQ_B (paired): lower survival under s1, where vision makes the cue redundant, reads as dropping a redundant cue; equal survival reads as interference alone"
+  },
+  "statistics": "unit = source network; paired by source across arms; per-world paired t-intervals (n = 5); pooled t-intervals over sources; Holm over H1-H4 at 0.05; H_hold separate (single test, its own falsifier). Exclusion: a source enters a survival ratio only if acc_src - f >= 0.02.",
+  "trainer": {
+   "diff": "continual_trainer.diff 8a20655abdc3dd0749e1c33314845565740f545136c4d308ddbebd78a5d57a9f",
+   "required_after": {
+    "train_py": "0625cdcd13e39f185464a3b061a5a418be1118c4e1a69d55d4f6a7f2eae7a929",
+    "sampler_py": "df9a70ccd8583827424672cb0434e2089abfffafd74e7664c5bb63e3e5993ff6"
+   },
+   "arms": {
+    "SEQ_B": {
+     "G150": {
+      "nets": [
+       "cl_B_floor_n1_r2_nat1:20-24",
+       "cl_B_floor_n2_r1_nat1:20-24",
+       "cl_B_floor_n2_r2_nat1:20-24"
+      ],
+      "init_from": "A source (Y3 run ckpt_final of the same world and seed)",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_floor_n1_r2_nat1:20-24",
+       "cl_B_floor_n2_r1_nat1:20-24",
+       "cl_B_floor_n2_r2_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/SEQ_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_SEQ_B_G150.json",
+       "--init-opt",
+       "load"
+      ]
+     },
+     "G149": {
+      "nets": [
+       "cl_B_odour_n1_r1_nat1:20-24"
+      ],
+      "init_from": "A source (Y3 run ckpt_final of the same world and seed)",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_odour_n1_r1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/SEQ_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_SEQ_B_G149.json",
+       "--init-opt",
+       "load"
+      ]
+     },
+     "G155": {
+      "nets": [
+       "cl_B_vision_C1_nat1:20-24"
+      ],
+      "init_from": "A source (Y3 run ckpt_final of the same world and seed)",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_vision_C1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/SEQ_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_SEQ_B_G155.json",
+       "--init-opt",
+       "load"
+      ]
+     }
+    },
+    "CONT_A": {
+     "G150": {
+      "nets": [
+       "y3_floor_n1_r2:20-24",
+       "y3_floor_n2_r1:20-24",
+       "y3_floor_n2_r2:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "y3_floor_n1_r2:20-24",
+       "y3_floor_n2_r1:20-24",
+       "y3_floor_n2_r2:20-24",
+       "--out",
+       "runs/T_CL_core/CONT_A",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_CONT_A_G150.json",
+       "--init-opt",
+       "load"
+      ]
+     },
+     "G149": {
+      "nets": [
+       "y3_odour_n1_r1:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "y3_odour_n1_r1:20-24",
+       "--out",
+       "runs/T_CL_core/CONT_A",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_CONT_A_G149.json",
+       "--init-opt",
+       "load"
+      ]
+     },
+     "G155": {
+      "nets": [
+       "y3_vision_C1:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "y3_vision_C1:20-24",
+       "--out",
+       "runs/T_CL_core/CONT_A",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_CONT_A_G155.json",
+       "--init-opt",
+       "load"
+      ]
+     }
+    },
+    "SEQ_A2": {
+     "G150": {
+      "nets": [
+       "y3_floor_n1_r1:20-24",
+       "y3_floor_n1_r2:20-24",
+       "y3_floor_n2_r1:20-24",
+       "y3_floor_n2_r2:20-24",
+       "y3_wall_n1_r1:20-24"
+      ],
+      "init_from": "the SEQ_B network of the same world and seed (runs/T_CL_pilot/A_to_B for floor_n1_r1 and wall_n1_r1)",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "y3_floor_n1_r1:20-24",
+       "y3_floor_n1_r2:20-24",
+       "y3_floor_n2_r1:20-24",
+       "y3_floor_n2_r2:20-24",
+       "y3_wall_n1_r1:20-24",
+       "--out",
+       "runs/T_CL_core/SEQ_A2",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "2000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_SEQ_A2_G150.json",
+       "--init-opt",
+       "load"
+      ]
+     },
+     "G149": {
+      "nets": [
+       "y3_odour_n1_r1:20-24"
+      ],
+      "init_from": "the SEQ_B network of the same world and seed (runs/T_CL_pilot/A_to_B for floor_n1_r1 and wall_n1_r1)",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "y3_odour_n1_r1:20-24",
+       "--out",
+       "runs/T_CL_core/SEQ_A2",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "2000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_SEQ_A2_G149.json",
+       "--init-opt",
+       "load"
+      ]
+     },
+     "G155": {
+      "nets": [
+       "y3_vision_C1:20-24"
+      ],
+      "init_from": "the SEQ_B network of the same world and seed (runs/T_CL_pilot/A_to_B for floor_n1_r1 and wall_n1_r1)",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "y3_vision_C1:20-24",
+       "--out",
+       "runs/T_CL_core/SEQ_A2",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "2000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_SEQ_A2_G155.json",
+       "--init-opt",
+       "load"
+      ]
+     }
+    },
+    "FRZ_Win_B": {
+     "G150": {
+      "nets": [
+       "cl_B_floor_n1_r1_nat1:20-24",
+       "cl_B_floor_n1_r2_nat1:20-24",
+       "cl_B_floor_n2_r1_nat1:20-24",
+       "cl_B_floor_n2_r2_nat1:20-24",
+       "cl_B_wall_n1_r1_nat1:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_floor_n1_r1_nat1:20-24",
+       "cl_B_floor_n1_r2_nat1:20-24",
+       "cl_B_floor_n2_r1_nat1:20-24",
+       "cl_B_floor_n2_r2_nat1:20-24",
+       "cl_B_wall_n1_r1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/FRZ_Win_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_FRZ_Win_B_G150.json",
+       "--init-opt",
+       "load",
+       "--freeze",
+       "W_in"
+      ]
+     },
+     "G149": {
+      "nets": [
+       "cl_B_odour_n1_r1_nat1:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_odour_n1_r1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/FRZ_Win_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_FRZ_Win_B_G149.json",
+       "--init-opt",
+       "load",
+       "--freeze",
+       "W_in"
+      ]
+     },
+     "G155": {
+      "nets": [
+       "cl_B_vision_C1_nat1:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_vision_C1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/FRZ_Win_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_FRZ_Win_B_G155.json",
+       "--init-opt",
+       "load",
+       "--freeze",
+       "W_in"
+      ]
+     }
+    },
+    "FRZ_W_B": {
+     "G150": {
+      "nets": [
+       "cl_B_floor_n1_r1_nat1:20-24",
+       "cl_B_floor_n1_r2_nat1:20-24",
+       "cl_B_floor_n2_r1_nat1:20-24",
+       "cl_B_floor_n2_r2_nat1:20-24",
+       "cl_B_wall_n1_r1_nat1:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_floor_n1_r1_nat1:20-24",
+       "cl_B_floor_n1_r2_nat1:20-24",
+       "cl_B_floor_n2_r1_nat1:20-24",
+       "cl_B_floor_n2_r2_nat1:20-24",
+       "cl_B_wall_n1_r1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/FRZ_W_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_FRZ_W_B_G150.json",
+       "--init-opt",
+       "load",
+       "--freeze",
+       "W"
+      ]
+     },
+     "G149": {
+      "nets": [
+       "cl_B_odour_n1_r1_nat1:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_odour_n1_r1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/FRZ_W_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_FRZ_W_B_G149.json",
+       "--init-opt",
+       "load",
+       "--freeze",
+       "W"
+      ]
+     },
+     "G155": {
+      "nets": [
+       "cl_B_vision_C1_nat1:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_vision_C1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/FRZ_W_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_FRZ_W_B_G155.json",
+       "--init-opt",
+       "load",
+       "--freeze",
+       "W"
+      ]
+     }
+    },
+    "FRESH_B": {
+     "G150": {
+      "nets": [
+       "cl_B_floor_n1_r1_nat1:20-24",
+       "cl_B_floor_n1_r2_nat1:20-24",
+       "cl_B_floor_n2_r1_nat1:20-24",
+       "cl_B_floor_n2_r2_nat1:20-24",
+       "cl_B_wall_n1_r1_nat1:20-24"
+      ],
+      "init_from": null,
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_floor_n1_r1_nat1:20-24",
+       "cl_B_floor_n1_r2_nat1:20-24",
+       "cl_B_floor_n2_r1_nat1:20-24",
+       "cl_B_floor_n2_r2_nat1:20-24",
+       "cl_B_wall_n1_r1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/FRESH_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000"
+      ]
+     },
+     "G149": {
+      "nets": [
+       "cl_B_odour_n1_r1_nat1:20-24"
+      ],
+      "init_from": null,
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_odour_n1_r1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/FRESH_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000"
+      ]
+     },
+     "G155": {
+      "nets": [
+       "cl_B_vision_C1_nat1:20-24"
+      ],
+      "init_from": null,
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_B_vision_C1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/FRESH_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000"
+      ]
+     }
+    },
+    "INT_AB": {
+     "G150": {
+      "nets": [
+       "y3_floor_n1_r1+cl_B_floor_n1_r1_nat1:20-24",
+       "y3_floor_n1_r2+cl_B_floor_n1_r2_nat1:20-24",
+       "y3_floor_n2_r1+cl_B_floor_n2_r1_nat1:20-24",
+       "y3_floor_n2_r2+cl_B_floor_n2_r2_nat1:20-24",
+       "y3_wall_n1_r1+cl_B_wall_n1_r1_nat1:20-24"
+      ],
+      "init_from": null,
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "y3_floor_n1_r1+cl_B_floor_n1_r1_nat1:20-24",
+       "y3_floor_n1_r2+cl_B_floor_n1_r2_nat1:20-24",
+       "y3_floor_n2_r1+cl_B_floor_n2_r1_nat1:20-24",
+       "y3_floor_n2_r2+cl_B_floor_n2_r2_nat1:20-24",
+       "y3_wall_n1_r1+cl_B_wall_n1_r1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/INT_AB",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "160000",
+       "--data-offset",
+       "1000000"
+      ]
+     },
+     "G149": {
+      "nets": [
+       "y3_odour_n1_r1+cl_B_odour_n1_r1_nat1:20-24"
+      ],
+      "init_from": null,
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "y3_odour_n1_r1+cl_B_odour_n1_r1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/INT_AB",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "160000",
+       "--data-offset",
+       "1000000"
+      ]
+     },
+     "G155": {
+      "nets": [
+       "y3_vision_C1+cl_B_vision_C1_nat1:20-24"
+      ],
+      "init_from": null,
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "y3_vision_C1+cl_B_vision_C1_nat1:20-24",
+       "--out",
+       "runs/T_CL_core/INT_AB",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "160000",
+       "--data-offset",
+       "1000000"
+      ]
+     }
+    },
+    "S1_B": {
+     "G150": {
+      "nets": [
+       "cl_S1_floor_n1_r1:20-24",
+       "cl_S1_floor_n1_r2:20-24",
+       "cl_S1_floor_n2_r1:20-24",
+       "cl_S1_floor_n2_r2:20-24",
+       "cl_S1_wall_n1_r1:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_S1_floor_n1_r1:20-24",
+       "cl_S1_floor_n1_r2:20-24",
+       "cl_S1_floor_n2_r1:20-24",
+       "cl_S1_floor_n2_r2:20-24",
+       "cl_S1_wall_n1_r1:20-24",
+       "--out",
+       "runs/T_CL_core/S1_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_S1_B_G150.json",
+       "--init-opt",
+       "load"
+      ]
+     },
+     "G149": {
+      "nets": [
+       "cl_S1_odour_n1_r1:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_S1_odour_n1_r1:20-24",
+       "--out",
+       "runs/T_CL_core/S1_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_S1_B_G149.json",
+       "--init-opt",
+       "load"
+      ]
+     },
+     "G155": {
+      "nets": [
+       "cl_S1_vision_C1:20-24"
+      ],
+      "init_from": "A source",
+      "argv": [
+       "python",
+       "-m",
+       "project7_retention.training.train",
+       "--nets",
+       "cl_S1_vision_C1:20-24",
+       "--out",
+       "runs/T_CL_core/S1_B",
+       "--device",
+       "cuda",
+       "--compile",
+       "reduce-overhead",
+       "--k",
+       "5",
+       "--hidden",
+       "500",
+       "--init",
+       "seed",
+       "--source",
+       "online",
+       "--log-ckpts",
+       "20",
+       "--state-every",
+       "5000",
+       "--resume",
+       "--workers",
+       "16",
+       "--pin",
+       "--predictions",
+       "project7_retention/predictions/T_CL_core.json",
+       "--n-steps",
+       "80000",
+       "--data-offset",
+       "1000000",
+       "--init-ckpt",
+       "runs/T_CL_core/init_map_S1_B_G155.json",
+       "--init-opt",
+       "load"
+      ]
+     }
+    }
+   },
+   "init_map_rule": "MAP \"tag:seed\" -> a copy of the source run directory (config.json, ckpt_final.pt) placed as <dir>/<source config_hash>/seed_NN with the source ensemble's resume file in <dir>, as on the mirror. Each arm network's config.json records init_ckpt.sha256; it must equal ckpt_final_sha256 above.",
+   "order": "SEQ_A2 starts after SEQ_B ends (it needs SEQ_B ckpt_final and resume files at step 80,000); all other arms are independent",
+   "check": "each launched network's config.json init_ckpt.sha256 must equal the registered source ckpt_final_sha256 (sources below; SEQ_A2 sources: the SEQ_B and pilot A_to_B ckpt_final files, recorded by amendment when they exist)",
+   "quote": {
+    "network_updates": "23.6 M (G150 16.4 M, G149 3.6 M, G155 3.6 M)",
+    "at_Y3_log_rate": "11.54 GPU h, 14.43 h with 25% margin, $5.77-6.49",
+    "at_pilot_rate": "24.28 GPU h, 30.35 h with margin, $12.14-13.66 (above the $6.7 cap)",
+    "speed_gate": "before committing the arms, time 2,000 updates of the first G150 ensemble (S = 25) on the target instance; launch the rest only if the measured ms per network-update is at most 1.25 x 1.371 ms (the S = 20 Y3 rate); otherwise stop and re-quote to the parent. Stop all arms when spend reaches $6.7."
+   }
+  },
+  "sources": {
+   "y3_floor_n2_r2:20": {
+    "config_hash": "028ac322ac3c5c77",
+    "ckpt_final_sha256": "0db9870a3ff5f050271bbc9942ff616d4bdfeff7d7cb0fa24f4e5ad0b1dd53f9",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/028ac322ac3c5c77/seed_20"
+   },
+   "y3_floor_n2_r2:21": {
+    "config_hash": "028ac322ac3c5c77",
+    "ckpt_final_sha256": "3e2e77953525c7284fffd811eef49f4919b690034140497796b61b2aae4aaeba",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/028ac322ac3c5c77/seed_21"
+   },
+   "y3_floor_n2_r2:22": {
+    "config_hash": "028ac322ac3c5c77",
+    "ckpt_final_sha256": "d3112d1f7486c85c063c541ce342de0c223a20f7554f6e9cf4fd7cc7491ac378",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/028ac322ac3c5c77/seed_22"
+   },
+   "y3_floor_n2_r2:23": {
+    "config_hash": "028ac322ac3c5c77",
+    "ckpt_final_sha256": "bdb7ed6ca1d22b0f1b2370f59c3196c20fadbd460c3dc0eb3757bf2d58e0e68d",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/028ac322ac3c5c77/seed_23"
+   },
+   "y3_floor_n2_r2:24": {
+    "config_hash": "028ac322ac3c5c77",
+    "ckpt_final_sha256": "2f7ff06b393c6931193fb4238fa6ec77304d971199c24c76ef60999397c61f50",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/028ac322ac3c5c77/seed_24"
+   },
+   "y3_floor_n1_r1:20": {
+    "config_hash": "7f7a81a091647179",
+    "ckpt_final_sha256": "6dec1ec1449304cfcda68e35371290a388aed528e3252e604cb2f9981b39896c",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/7f7a81a091647179/seed_20"
+   },
+   "y3_floor_n1_r1:21": {
+    "config_hash": "7f7a81a091647179",
+    "ckpt_final_sha256": "ca3979f0e6d78b9d38b93381f8d302dab6df608beba223e2091ea06a059cc8cb",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/7f7a81a091647179/seed_21"
+   },
+   "y3_floor_n1_r1:22": {
+    "config_hash": "7f7a81a091647179",
+    "ckpt_final_sha256": "a63da37924e26279f1d475ce9247cdf8c4ae43acd8552bb6f8cfff563a6099c0",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/7f7a81a091647179/seed_22"
+   },
+   "y3_floor_n1_r1:23": {
+    "config_hash": "7f7a81a091647179",
+    "ckpt_final_sha256": "854544d670e03812f3ca1b2b0775f20d75a1a15fd779812bfc357fd987bd6bf3",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/7f7a81a091647179/seed_23"
+   },
+   "y3_floor_n1_r1:24": {
+    "config_hash": "7f7a81a091647179",
+    "ckpt_final_sha256": "068c8432e71fb5f1476ea2156c964f52a44c2c5fa93e26bba44b0713b8375edd",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/7f7a81a091647179/seed_24"
+   },
+   "y3_odour_n1_r1:20": {
+    "config_hash": "992ea876563cbcb0",
+    "ckpt_final_sha256": "273f2d09fc60d76919c3254a4cbe9cc15657549fbb5218233ea921053851d494",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/992ea876563cbcb0/seed_20"
+   },
+   "y3_odour_n1_r1:21": {
+    "config_hash": "992ea876563cbcb0",
+    "ckpt_final_sha256": "28b075762741dc3a3d0d207926b5aa3f4f2f3775fb494bd5d94dadac5dda84b9",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/992ea876563cbcb0/seed_21"
+   },
+   "y3_odour_n1_r1:22": {
+    "config_hash": "992ea876563cbcb0",
+    "ckpt_final_sha256": "a09515c99b1b72aeb3dd911e453af79323d9f42c01c82b6713f4a46aa0514f77",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/992ea876563cbcb0/seed_22"
+   },
+   "y3_odour_n1_r1:23": {
+    "config_hash": "992ea876563cbcb0",
+    "ckpt_final_sha256": "7c5f40b5e800a6a19a534393256a8fa9c20e9d322130b50d7dd81f982eb57d37",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/992ea876563cbcb0/seed_23"
+   },
+   "y3_odour_n1_r1:24": {
+    "config_hash": "992ea876563cbcb0",
+    "ckpt_final_sha256": "5e6ead8754b75bf39ce6ad51aaf1b683d0d2f0cba36a92f72b0d2cf632715a02",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/992ea876563cbcb0/seed_24"
+   },
+   "y3_floor_n1_r2:20": {
+    "config_hash": "b1966563255c1469",
+    "ckpt_final_sha256": "fd55fa10d7c5f7a0cc6eab6afbc1e625496464fbe549f05e27375bd1c2bbd759",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/b1966563255c1469/seed_20"
+   },
+   "y3_floor_n1_r2:21": {
+    "config_hash": "b1966563255c1469",
+    "ckpt_final_sha256": "93abce12e4f749658fe13d33098d5f633bef75858d87aad8c1393ca08ffa4f61",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/b1966563255c1469/seed_21"
+   },
+   "y3_floor_n1_r2:22": {
+    "config_hash": "b1966563255c1469",
+    "ckpt_final_sha256": "b7fbc778039819c951c6a86088b58ffaa1cfd377d52d7899f439ae4284269789",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/b1966563255c1469/seed_22"
+   },
+   "y3_floor_n1_r2:23": {
+    "config_hash": "b1966563255c1469",
+    "ckpt_final_sha256": "07303ab0ccb02b8ada1d71e0e62e10084cc814766132e43a1820e1ffcd6c8239",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/b1966563255c1469/seed_23"
+   },
+   "y3_floor_n1_r2:24": {
+    "config_hash": "b1966563255c1469",
+    "ckpt_final_sha256": "c47200f8b4c3768b0ca9f2bbc7e46fa0c1839aa4f4a38cdca31e3309d8b81339",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/b1966563255c1469/seed_24"
+   },
+   "y3_floor_n2_r1:20": {
+    "config_hash": "d1327dc693f9f725",
+    "ckpt_final_sha256": "f99b5366a028552493907425680765cf61323ee636a327e636a7b75b5e2ee6ff",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/d1327dc693f9f725/seed_20"
+   },
+   "y3_floor_n2_r1:21": {
+    "config_hash": "d1327dc693f9f725",
+    "ckpt_final_sha256": "1495d9598760cf8231f96b860f5bb4f414f6e5b6016abe0179f26876d9183c7b",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/d1327dc693f9f725/seed_21"
+   },
+   "y3_floor_n2_r1:22": {
+    "config_hash": "d1327dc693f9f725",
+    "ckpt_final_sha256": "ad7baec35b66359a3b0d4b1a2c38eb7ddc507cff8b0c38dcdbde7ce55a2dbf81",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/d1327dc693f9f725/seed_22"
+   },
+   "y3_floor_n2_r1:23": {
+    "config_hash": "d1327dc693f9f725",
+    "ckpt_final_sha256": "60ba1270f2c27bfb3c3b2e08946de283415b3f2200b30e40fc15a39d921dbb45",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/d1327dc693f9f725/seed_23"
+   },
+   "y3_floor_n2_r1:24": {
+    "config_hash": "d1327dc693f9f725",
+    "ckpt_final_sha256": "3917caf2102bbcb44ff733fce86b5245fa22f7d435b1e3ee06bcdaaa18ba5b86",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665759/runs/Y3/d1327dc693f9f725/seed_24"
+   },
+   "y3_wall_n1_r1:20": {
+    "config_hash": "054a9afd6f04de86",
+    "ckpt_final_sha256": "ce72d26d8bfd76494853b9d49e296b0e6060be29b8d9a4641e24cf108a9c12d4",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665755/runs/Y3/054a9afd6f04de86/seed_20"
+   },
+   "y3_wall_n1_r1:21": {
+    "config_hash": "054a9afd6f04de86",
+    "ckpt_final_sha256": "700dd63de2195301a3f0ef7815f34163c12a855b5ab3cd3412d139ea192ec689",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665755/runs/Y3/054a9afd6f04de86/seed_21"
+   },
+   "y3_wall_n1_r1:22": {
+    "config_hash": "054a9afd6f04de86",
+    "ckpt_final_sha256": "b9e6c4e3ad7a8f5d29bf9761780841bb0eb31bd8b117da45ffd687b601536beb",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665755/runs/Y3/054a9afd6f04de86/seed_22"
+   },
+   "y3_wall_n1_r1:23": {
+    "config_hash": "054a9afd6f04de86",
+    "ckpt_final_sha256": "662b1d58a879595c7791abbfc81bf0d6325a81410b7971af3181c38228b35a6a",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665755/runs/Y3/054a9afd6f04de86/seed_23"
+   },
+   "y3_wall_n1_r1:24": {
+    "config_hash": "054a9afd6f04de86",
+    "ckpt_final_sha256": "0478406b33b3aca0edaa6f44438d489f97d1e2d038e23112cd717d635bb868ef",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665755/runs/Y3/054a9afd6f04de86/seed_24"
+   },
+   "y3_vision_C1:20": {
+    "config_hash": "68a880429d6293ee",
+    "ckpt_final_sha256": "b0bc51cf6658d6fe465d6c713d7c3448b4abca4d324bb3647a9fb0b1bdd0afd7",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665755/runs/Y3/68a880429d6293ee/seed_20"
+   },
+   "y3_vision_C1:21": {
+    "config_hash": "68a880429d6293ee",
+    "ckpt_final_sha256": "e32d666169241f001dafd6e4510c5fb8c5be60e511f282674c8ec637da0e2e4f",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665755/runs/Y3/68a880429d6293ee/seed_21"
+   },
+   "y3_vision_C1:22": {
+    "config_hash": "68a880429d6293ee",
+    "ckpt_final_sha256": "7ff0cf1a5c2afa05d220e385baa4327947d64c938a5001a9ecfec06191a7a637",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665755/runs/Y3/68a880429d6293ee/seed_22"
+   },
+   "y3_vision_C1:23": {
+    "config_hash": "68a880429d6293ee",
+    "ckpt_final_sha256": "91e75d8c5b8109f4dfa7f6afda3668a050c04f01f3bb84024f808e60c00e2a0f",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665755/runs/Y3/68a880429d6293ee/seed_23"
+   },
+   "y3_vision_C1:24": {
+    "config_hash": "68a880429d6293ee",
+    "ckpt_final_sha256": "75db2d50ead18bd9fa2d22e243b989295dc6509b79ab7ae4bc40106f08d16cdf",
+    "mirror_run": "~/symm/results/project7/gpu_mirror_61665755/runs/Y3/68a880429d6293ee/seed_24"
+   }
+  },
+  "code_sha256": {
+   "project7_retention/analysis/continual/pilot.py": "cbc61c1fed2204c43d6bd7c517f0e2efce6f07267faa4c1e5de5fc02d5080241",
+   "project7_retention/analysis/audit/repchange.py": "2afc20e52110612623e69a07d38e1ec7a41cb0e1a534398e55efbc2ffa08a67b",
+   "project7_retention/analysis/audit/timing.py": "2da54a9a91b7a9fc7f35741db14c41bb3d65101f545e0a8d2d789a9b96c66411",
+   "project7_retention/analysis/audit/untrained.py": "b2602ec3c0fdd872dfbc422a3ff7562c3704acc8b5a7dc614d2d9014be8b8278",
+   "project7_retention/analysis/symmetry_part1.py": "5b8b511596f849571740c0d7ec17b25f80fd330f694f0a2a80d94f3a1f626e9a",
+   "project7_retention/analysis/weights/donor_patch.py": "3c33af269da1a8cbabfd99fa5f61c2bbac13af235844d77150bd50ba75ae2938",
+   "project7_retention/analysis/weights/erasure.py": "b10aaea733f413546610c5fc33961d7cb4e2000778dba1e00b1ce4514087f720",
+   "project7_retention/analysis/weights/jacobian_retention.py": "874214a98b55bd5a094a152ad7a10f1dfdb2ddf3933e123e7943c14e7914780d",
+   "project7_retention/training/bridge.py": "094fd40785c6aa649fc86ed7a0ed0fdabdc0003dc8fba673bfc4eda0fecff338",
+   "project7_retention/pomdp/layouts.py": "77a28c4eb022e13b57eb586f5b26fb37182581082610e517d240cea41095b040",
+   "project7_retention/scenes.py": "7e492d68fc39f52f785f8d257eb822cb665b94baff035e94487fcc566cf040d6",
+   "project7_retention/predictions/Y3.json": "9d78c8ec91cac585f2ca88cf7ce5f6820a6c04abe5d5b0cedc62dbdcdef21e43",
+   "project7_retention/predictions/T_CL_pilot.json": "e4f700998c3ff1c2ed09d0fb46e4bf333f366e5504fc9a99abed41ef398d3db7"
+  }
+ },
+ "entries": {
+  "y3_floor_n1_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.1,
+     "floor_target": true
+    },
+    "spec_hash": "d61f3bfde584018858ec82133883532b75257f2bab8e59481d38f3cdb4d3fdec"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "floor",
+    "latent": "quarter_turn",
+    "N": 1296,
+    "n": 500,
+    "T": 200,
+    "bound": 0.7985184967052655,
+    "bound_n": 100500,
+    "V1": 0.0006742825373959465,
+    "V5": 0.0006198504858792656,
+    "delay_secondary": 0.0,
+    "delay_secondary_mean": 0.0,
+    "delay_secondary_p90": 0.0,
+    "n_onsets": 623,
+    "delay_primary": 0.0,
+    "delay_primary_n": 623,
+    "breaking_channels": "floor",
+    "informative_fraction": "floor=1.0000",
+    "dprime": "floor=2.563",
+    "time_to_0p9": 37.0,
+    "n_reached": 439,
+    "ablation": "floor:0.5485;hd:0.0000;vision:0.4435",
+    "half_turn_bound": 0.8808391340107076
+   }
+  },
+  "cl_B_floor_n1_r1_nat1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "scene_seed": 1,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.1,
+     "floor_target": true
+    },
+    "spec_hash": "b3dff2789acbe7fa2211eb7304e9e905f682447978b94b82455c6764b0ef3f57",
+    "tag": "cl_B_floor_n1_r1_nat1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "cl_S1_floor_n1_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.1,
+     "floor_target": true
+    },
+    "spec_hash": "ccb3f2cd77d9e9f5f94ce70037d07c1a5387c2b5665c1db1a7119bb192e62c59",
+    "tag": "cl_S1_floor_n1_r1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "y3_floor_n1_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.1,
+     "floor_rate": 0.5,
+     "floor_target": true
+    },
+    "spec_hash": "e02c4f6039176b7bcf163d5fa8de5674f7ed44b78e733c746937ca823b719bdb"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "floor",
+    "latent": "quarter_turn",
+    "N": 1296,
+    "n": 500,
+    "T": 200,
+    "bound": 0.7783712215945615,
+    "bound_n": 100500,
+    "V1": 0.00026956544650163264,
+    "V5": 0.0002445511261000414,
+    "delay_secondary": 0.0,
+    "delay_secondary_mean": 0.48973143759873616,
+    "delay_secondary_p90": 1.0,
+    "n_onsets": 633,
+    "delay_primary": 0.0,
+    "delay_primary_n": 633,
+    "breaking_channels": "floor",
+    "informative_fraction": "floor=1.0000",
+    "dprime": "floor=1.049",
+    "time_to_0p9": 46.0,
+    "n_reached": 433,
+    "ablation": "floor:0.5284;hd:0.0000;vision:0.4326",
+    "half_turn_bound": 0.8673652892750262
+   }
+  },
+  "cl_B_floor_n1_r2_nat1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "scene_seed": 1,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.1,
+     "floor_rate": 0.5,
+     "floor_target": true
+    },
+    "spec_hash": "3ac08a659fe7a29af6fa058cbf44571ce1541a884a73d5d5f37ec0a9c71fc19e",
+    "tag": "cl_B_floor_n1_r2_nat1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "cl_S1_floor_n1_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.1,
+     "floor_rate": 0.5,
+     "floor_target": true
+    },
+    "spec_hash": "3af8be1c93a1b987d3636b8098438c79299feb55fabf8e34ea93c8471f45b388",
+    "tag": "cl_S1_floor_n1_r2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "y3_floor_n2_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.3,
+     "floor_target": true
+    },
+    "spec_hash": "a7e1ef14cf5f0993fef924c28de4eaed90bfd35994b45078c5c199303e2cb7f3"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "floor",
+    "latent": "quarter_turn",
+    "N": 1296,
+    "n": 500,
+    "T": 200,
+    "bound": 0.7432340664601099,
+    "bound_n": 100500,
+    "V1": 0.00030724635038128237,
+    "V5": 0.00027836346715313514,
+    "delay_secondary": 0.0,
+    "delay_secondary_mean": 0.0,
+    "delay_secondary_p90": 0.0,
+    "n_onsets": 1156,
+    "delay_primary": 0.0,
+    "delay_primary_n": 1156,
+    "breaking_channels": "floor",
+    "informative_fraction": "floor=1.0000",
+    "dprime": "floor=1.049",
+    "time_to_0p9": 56.0,
+    "n_reached": 418,
+    "ablation": "floor:0.4932;hd:0.0000;vision:0.4147",
+    "half_turn_bound": 0.8418388858747422
+   }
+  },
+  "cl_B_floor_n2_r1_nat1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "scene_seed": 1,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.3,
+     "floor_target": true
+    },
+    "spec_hash": "8668339ec0941d35a9e02cce9c4b9400daec179ea83c7134bb9b3de21f148d50",
+    "tag": "cl_B_floor_n2_r1_nat1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "cl_S1_floor_n2_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.3,
+     "floor_target": true
+    },
+    "spec_hash": "9043355f6511908a6a489684c91a4db51068a7188c810b3172c9628aa86fe302",
+    "tag": "cl_S1_floor_n2_r1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "y3_floor_n2_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.3,
+     "floor_rate": 0.5,
+     "floor_target": true
+    },
+    "spec_hash": "751d537cd295b210389a389162ef5856b4fd2109811705e95b4c69e47d8f8b84"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "floor",
+    "latent": "quarter_turn",
+    "N": 1296,
+    "n": 500,
+    "T": 200,
+    "bound": 0.6782019128722222,
+    "bound_n": 100500,
+    "V1": 7.433289076592759e-05,
+    "V5": 6.730928829533291e-05,
+    "delay_secondary": 0.0,
+    "delay_secondary_mean": 0.48957388939256574,
+    "delay_secondary_p90": 1.0,
+    "n_onsets": 1103,
+    "delay_primary": 0.0,
+    "delay_primary_n": 1103,
+    "breaking_channels": "floor",
+    "informative_fraction": "floor=1.0000",
+    "dprime": "floor=0.507",
+    "time_to_0p9": 72.0,
+    "n_reached": 381,
+    "ablation": "floor:0.4282;hd:0.0000;vision:0.3656",
+    "half_turn_bound": 0.7988129549432682
+   }
+  },
+  "cl_B_floor_n2_r2_nat1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "scene_seed": 1,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.3,
+     "floor_rate": 0.5,
+     "floor_target": true
+    },
+    "spec_hash": "bb79d7cc8ed735ed5eef546e3055494d64a31f10ae64bb9b1a554fc4ce443f9b",
+    "tag": "cl_B_floor_n2_r2_nat1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "cl_S1_floor_n2_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.3,
+     "floor_rate": 0.5,
+     "floor_target": true
+    },
+    "spec_hash": "ba2dbcd48cac253387e39991d56ea7211eb3ed9f6e6aae7de8f4bb9c13ce3d5a",
+    "tag": "cl_S1_floor_n2_r2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "y3_wall_n1_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "wall_pattern": "segment",
+     "wall_confusion": 0.1,
+     "wall_rate": 0.9,
+     "wall_target": true
+    },
+    "spec_hash": "aa89c85de7e3654ef42502bb7aa7d4f47820f976bb2197a0bb04592eec9d4227"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "wall",
+    "latent": "quarter_turn",
+    "N": 1296,
+    "n": 500,
+    "T": 200,
+    "bound": 0.5189638616993573,
+    "bound_n": 100500,
+    "V1": 0.00013977685657719498,
+    "V5": 0.0001139458898382172,
+    "delay_secondary": 12.0,
+    "delay_secondary_mean": 21.330499468650373,
+    "delay_secondary_p90": 57.0,
+    "n_onsets": 1882,
+    "delay_primary": 35.0,
+    "delay_primary_n": 1882,
+    "breaking_channels": "wall",
+    "informative_fraction": "wall=0.2442",
+    "dprime": "wall=2.161",
+    "time_to_0p9": 89.5,
+    "n_reached": 240,
+    "ablation": "hd:0.0000;vision:0.1600;wall:0.2690",
+    "half_turn_bound": 0.6902513174641087
+   }
+  },
+  "cl_B_wall_n1_r1_nat1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "scene_seed": 1,
+     "wall_pattern": "segment",
+     "wall_confusion": 0.1,
+     "wall_rate": 0.9,
+     "wall_target": true
+    },
+    "spec_hash": "12417cda6a03f5331d3b51c809a45f2c12dfee85d70653dbc9fe1233ddff12f9",
+    "tag": "cl_B_wall_n1_r1_nat1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "cl_S1_wall_n1_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "wall_pattern": "segment",
+     "wall_confusion": 0.1,
+     "wall_rate": 0.9,
+     "wall_target": true
+    },
+    "spec_hash": "d10be39088358ad7fb63311408e38a3ef41fbd00292435505aefbe1c6f8b7e17",
+    "tag": "cl_S1_wall_n1_r1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "y3_odour_n1_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "odour_pattern": "patch",
+     "odour_confusion": 0.1,
+     "odour_p_sniff": 0.6,
+     "odour_target": true
+    },
+    "spec_hash": "90db13564e368139bf4ff54531b1c895b3cdfe2306e5e2818ff517d27f875a73"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "odour",
+    "latent": "quarter_turn",
+    "N": 1570,
+    "n": 500,
+    "T": 200,
+    "bound": 0.4462005406375728,
+    "bound_n": 100500,
+    "V1": 7.192688924075048e-05,
+    "V5": 7.450863197004953e-05,
+    "delay_secondary": 0.0,
+    "delay_secondary_mean": 12.637777777777778,
+    "delay_secondary_p90": 47.100000000000136,
+    "n_onsets": 2651,
+    "delay_primary": 28.0,
+    "delay_primary_n": 2250,
+    "breaking_channels": "odour",
+    "informative_fraction": "odour=0.1901",
+    "dprime": "odour=1.478",
+    "time_to_0p9": 87.0,
+    "n_reached": 173,
+    "ablation": "hd:0.0000;odour:0.1962;vision:0.1602",
+    "half_turn_bound": 0.6275863428192143
+   }
+  },
+  "cl_B_odour_n1_r1_nat1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "scene_seed": 1,
+     "odour_pattern": "patch",
+     "odour_confusion": 0.1,
+     "odour_p_sniff": 0.6,
+     "odour_target": true
+    },
+    "spec_hash": "b94ab84375658b0a46bc20aebadcab193680019064d3d623ac2288132a3c75ab",
+    "tag": "cl_B_odour_n1_r1_nat1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "cl_S1_odour_n1_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "odour_pattern": "patch",
+     "odour_confusion": 0.1,
+     "odour_p_sniff": 0.6,
+     "odour_target": true
+    },
+    "spec_hash": "a323c834090441caf855729a74ca785f2ca42c66f75720ceddeedf511c2f20c6",
+    "tag": "cl_S1_odour_n1_r1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "y3_vision_C1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "odour_pattern": "C4",
+     "odour_confusion": 0.1,
+     "odour_target": true,
+     "tint_pattern": "C1",
+     "tint_amount": 0.5,
+     "floor_pattern": "C4",
+     "floor_target": true,
+     "wall_pattern": "C4",
+     "wall_target": true
+    },
+    "spec_hash": "6aadc197500216f9fa5699e72c6e02d57dd1718c95e249eb4ea6a032e85a2681"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "vision",
+    "latent": "quarter_turn",
+    "N": 2392,
+    "n": 500,
+    "T": 200,
+    "bound": 0.9999071310116087,
+    "bound_n": 100500,
+    "V1": 0.0,
+    "V5": 0.0,
+    "delay_secondary": NaN,
+    "delay_secondary_mean": NaN,
+    "delay_secondary_p90": NaN,
+    "n_onsets": 0,
+    "delay_primary": NaN,
+    "delay_primary_n": 0,
+    "breaking_channels": "vision",
+    "informative_fraction": "vision=1.0000",
+    "dprime": "vision=inf",
+    "time_to_0p9": 0.0,
+    "n_reached": 500,
+    "ablation": "floor:0.0000;hd:0.0000;odour:0.0000;vision:0.7499;wall:0.0004",
+    "half_turn_bound": 1.0
+   }
+  },
+  "cl_B_vision_C1_nat1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "scene_seed": 1,
+     "odour_pattern": "C4",
+     "odour_confusion": 0.1,
+     "odour_target": true,
+     "tint_pattern": "C1",
+     "tint_amount": 0.5,
+     "floor_pattern": "C4",
+     "floor_target": true,
+     "wall_pattern": "C4",
+     "wall_target": true
+    },
+    "spec_hash": "80326a4ac1192c53d9ddb73750c7d5dc1d3eeb684eb0f6b383a5bfab0fd82a9c",
+    "tag": "cl_B_vision_C1_nat1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "cl_S1_vision_C1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "odour_pattern": "C4",
+     "odour_confusion": 0.1,
+     "odour_target": true,
+     "tint_pattern": "C1",
+     "tint_amount": 0.5,
+     "floor_pattern": "C4",
+     "floor_target": true,
+     "wall_pattern": "C4",
+     "wall_target": true
+    },
+    "spec_hash": "9225dd81378bf197ae86ae31ae69011ca383c2036b43f0836d7d5009a2abe395",
+    "tag": "cl_S1_vision_C1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "content_sha256": "c88432fb0a8b50f62ce58a0afcfc37cdc3e09d1b0c7c101f8305bb73a058a902"
+}

@@ -1,0 +1,1340 @@
+{
+ "experiment": "N3a",
+ "status": "light rule (brief of 20 November 2026); written before training. Part a of N3: Y1 (square arenas), Y2, G1 and the cue-lag sweep. Part b (Y3) follows in N3b.json when Y3.json exists.",
+ "written_utc": "2026-11-20T14:51:27Z",
+ "prediction": {
+  "direction": "each source experiment keeps the direction of its own registered main effect on the naturalistic rung (natural scenes, rodent movement): Y1 quotient by 360/n intersected with the arena group; Y2 equivariance for the mirror and invariance for the half turn; G1 field elongation with box stretch; cue-lag retention falling with lag",
+  "primary_measure": "the primary measure of each source file, unchanged, computed on the N3 networks next to the source networks (Y1.json, Y2.json, G1.json; for the cue-lag rows the L4 delay statistic, read only as a comparison, not as an L4 outcome)",
+  "seeds": 5
+ },
+ "design": {
+  "scene": {
+   "walls": "natural",
+   "colour": "green_uv",
+   "note": "scenes.SCENE_DEFAULTS otherwise; textures invariant under each layout group (tested)"
+  },
+  "policy": "rodent (rodent.policy_paths, Part 4 workstream) for every row; the brief manipulates natural scenes and rodent movement together, so there is no random-walk N3 arm",
+  "training": "each row copies its source training block with policy = rodent (Y1, Y2, G1: 80,000 updates, 20 checkpoints; cue-lag rows from L4.json: 320,000 updates, 40 checkpoints, kept so the rows compare with L4)",
+  "not_covered": [
+   "Y1 hexagonal rows (17): hex_arena is not a MiniGrid layout; no hex texture",
+   "Y3: N3b, after Y3.json"
+  ],
+  "world_change_notes": {
+   "n3_Y2_mirror_const": "textures keep the reflection exactly (twin view = lateral flip, 648 of 648 pairs) but make 90 of 738 mirror twin classes distinguishable that are identical on bare floor (layouts.make mirror, size 18, seed 0)",
+   "n3_Y1_s4_full": "same world (spec hash) as N1 n1_arena_s4_natural; with the rodent policy it duplicates n1_arena_s4_natural_rodent except for the checkpoint count (20 against 40)"
+  },
+  "gpu_estimate": "18800000 network-updates; at 800 per second 23500 s = 6.53 GPU hours (27 rows x 5 seeds x 80,000 + 5 cue-lag rows x 5 seeds x 320,000)",
+  "source_files": [
+   "G1.json",
+   "L4.json",
+   "Y1.json",
+   "Y2.json"
+  ]
+ },
+ "entries": {
+  "n3_Y1_s1_absent": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "absent",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "68417e843bdf6282fd4bac469f3c7e524ec4d185402ef2b57d5607c1847c9625",
+    "tag": "n3_Y1_s1_absent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s1_absent",
+    "spec_hash": "a3bd1dbd1922c0e0d774be3ad5e40e801d076b15f996be606dec5d5dbe71b555"
+   },
+   "graph_key": "(147, 1, (('u8', 147),), None)"
+  },
+  "n3_Y1_s1_full": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "4d9f0f9dbf0c1488ff3ab009012735123259f19b112a2eedd877b0d771f3dea3",
+    "tag": "n3_Y1_s1_full"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s1_full",
+    "spec_hash": "d8cd246bdfeed14a558804a1bf7167c47697cf16fcd008c44db91e6b8781bf32"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_Y1_s1_harmonic1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "db2d4390e08cbfaf04c796b6fef7dbc3c2e620eb5cb3d0a1ee656030799b9362",
+    "tag": "n3_Y1_s1_harmonic1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s1_harmonic1",
+    "spec_hash": "6dbb9e2b0b8cca715a6b29e1817d9a120104bce453c34c81b3f6c45fade6cb84"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y1_s1_harmonic1_noisy": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "hd_sigma": 2.0
+    },
+    "spec_hash": "1100631ce39ef3fc148ccd93cea0ba20e2762d06106eac79378677497c0980d7",
+    "tag": "n3_Y1_s1_harmonic1_noisy"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s1_harmonic1_noisy",
+    "spec_hash": "f0a5396a81f7944aee5f310ddecd22010005d7d207e618fde99b628722701fb4"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y1_s1_harmonic2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "harmonic2",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "c088cac82fb9af7f1a660a720d00a99b422773c076055bec0487aaead348e836",
+    "tag": "n3_Y1_s1_harmonic2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s1_harmonic2",
+    "spec_hash": "6207a69067d515c79ad4b391fc0b3af5ceb7132e20f0246a673a98d4a8e5bb99"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y1_s1_harmonic4": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s1",
+     "hd": "harmonic4",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "6f465410c71a0d0476a0e1b96e8bb1ebee53e107be2b1ce394f298e12e6369db",
+    "tag": "n3_Y1_s1_harmonic4"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s1_harmonic4",
+    "spec_hash": "22eeaeb21dd395a0ae002233d2cc4f8d897de588b515e1e259cb9eaf68639251"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y1_s2_absent": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s2",
+     "hd": "absent",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "180329f62eba09e45da81ee8a0da81f39450026ab98ca639d33a3f2709009ac8",
+    "tag": "n3_Y1_s2_absent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s2_absent",
+    "spec_hash": "b498f4ed6686ffca69319435386036d5b8446d9b9fa79c5f9df0c27f21231e0b"
+   },
+   "graph_key": "(147, 1, (('u8', 147),), None)"
+  },
+  "n3_Y1_s2_full": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s2",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "d677b65189c3fbd948a208dd72cb187b64e2d31ccc87a0891b14dfab1e702c31",
+    "tag": "n3_Y1_s2_full"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s2_full",
+    "spec_hash": "bd41003c5e8ebe5b28e9cfd6059d993329d61490bb16e31768fb649ac393a5db"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_Y1_s2_harmonic1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s2",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "9e1016496160cb8de2e5d9d563f87830983a195703d74a1d51513e93f6832e53",
+    "tag": "n3_Y1_s2_harmonic1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s2_harmonic1",
+    "spec_hash": "a5eb38b194b9a11bbe23bce84c357a4986c8eb303c7a3f4bd0f832a767dc5041"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y1_s2_harmonic1_noisy": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s2",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "hd_sigma": 2.0
+    },
+    "spec_hash": "b656496b73b65e3c88ae9bb6581464a3c06aed9d591bb8b2b6df6cad6c186f1b",
+    "tag": "n3_Y1_s2_harmonic1_noisy"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s2_harmonic1_noisy",
+    "spec_hash": "94999f1ab64eea4b2609f9ca6d8cb61d61f8247b6760a6b02c97b2c1d6ed9cf5"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y1_s2_harmonic2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s2",
+     "hd": "harmonic2",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "2ffacaa74876eb7eef7bbccac4353d47a7249969b284f771385637440b673c78",
+    "tag": "n3_Y1_s2_harmonic2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s2_harmonic2",
+    "spec_hash": "004956be9559d8bf49fbee2125d09cb8bbd5b8eeba2387ea0376f6ab5b7c9da5"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y1_s2_harmonic4": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s2",
+     "hd": "harmonic4",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "39bf27e93b8489fd0cd89e37444fc7ffc824f73d7d413dc0578c8d2178fd1a26",
+    "tag": "n3_Y1_s2_harmonic4"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s2_harmonic4",
+    "spec_hash": "a7591d79e8faed0fe1d19e5fbecb4cc90e14b9194357183ad5d22280ff20d111"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y1_s4_absent": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "absent",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "5f79b44de417f0fe3e10f3b45a590138ee2d83bf0bc862f8d676e863509fe31d",
+    "tag": "n3_Y1_s4_absent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s4_absent",
+    "spec_hash": "5e6b1bb29f32c75266b47d4e72761d72a51f81e33ebf601e3474567ffd71848e"
+   },
+   "graph_key": "(147, 1, (('u8', 147),), None)"
+  },
+  "n3_Y1_s4_full": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "2c743358b7f261bf1a2117d8c70a767ea4ec8ec622997cd9dcd852c8f9c6d528",
+    "tag": "n3_Y1_s4_full"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s4_full",
+    "spec_hash": "69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_Y1_s4_harmonic1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "a986d5263cf716ee30c677c344e06bbf8f10b132e721d12e3f20bb9ed0200bb4",
+    "tag": "n3_Y1_s4_harmonic1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s4_harmonic1",
+    "spec_hash": "8c8469817de7993b0a2c7c0b92ecb5db32f43e1995c267b5f8bb67e0b28a7f55"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y1_s4_harmonic1_noisy": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "hd_sigma": 2.0
+    },
+    "spec_hash": "843377d792a69ae0f8e62bdf01c3402f686b1611c47c80e2b52d265b057f3e2e",
+    "tag": "n3_Y1_s4_harmonic1_noisy"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s4_harmonic1_noisy",
+    "spec_hash": "b83418f08dc8a8d46beb56d8faf735e375a625a65176c22e453c0b720c54d15a"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y1_s4_harmonic2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "harmonic2",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "7f9014f6bd009e361a6f81ed045b61956cc77328511afb697543c942c74fa114",
+    "tag": "n3_Y1_s4_harmonic2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s4_harmonic2",
+    "spec_hash": "d39939a9c535d3a6c017cc94ea05df4e9250588e68456f5cd86a402eb846a9db"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y1_s4_harmonic4": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "harmonic4",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "311b38220c758a057987520fbf940898a8f5d5712710fc31a51336c56ca309bd",
+    "tag": "n3_Y1_s4_harmonic4"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y1.json",
+    "tag": "Y1_s4_harmonic4",
+    "spec_hash": "c21edc0c1a72b7b40959495bf680ce608d9f6304d19ad8f7b9713ce8630ea570"
+   },
+   "graph_key": "(147, 3, (('u8', 147),), None)"
+  },
+  "n3_Y2_arena_s2_const": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s2",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "51c588307d6462c86ce8677fec024d6503126cc5840a1294ce6e8b3aacc4474a",
+    "tag": "n3_Y2_arena_s2_const"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y2.json",
+    "tag": "Y2_arena_s2_const",
+    "spec_hash": "561341627e2bf3e3424e9a9382eb1f553f449c87ff71ea1072ba08df416e32fa"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_Y2_mirror_const": {
+   "document": {
+    "params": {
+     "family": "mirror",
+     "size": 18,
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "16594317c43925ec5dfbca8d93edbf1ac7b5efdccef3557860d820565c498a23",
+    "tag": "n3_Y2_mirror_const"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y2.json",
+    "tag": "Y2_mirror_const",
+    "spec_hash": "07d8342cb077425582e6c4b9297d66ef9863032084ca937207a8a6a7c5e9c79c"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_Y2_rectangle_const": {
+   "document": {
+    "params": {
+     "family": "rectangle",
+     "width": 18,
+     "height": 12,
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "49cfb0385c30aa49666660d61db7d93872ebe55b2c9f43d2e9d0a56e17b24f75",
+    "tag": "n3_Y2_rectangle_const"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y2.json",
+    "tag": "Y2_rectangle_const",
+    "spec_hash": "850453e45be0ee78b6450c001691de908076498fc0a4efd4001d770ec571d963"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_g1_barrier_18": {
+   "document": {
+    "params": {
+     "family": "box",
+     "width": 18,
+     "height": 18,
+     "barrier": 8,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "b349e54a7d81aea0b1b331427a3110112ca0cd5c6432bc7569991a5da32a4fa5",
+    "tag": "n3_g1_barrier_18"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "G1.json",
+    "tag": "g1_barrier_18",
+    "spec_hash": "9eb71e1e6660ecb61b8d5108b9c208c78ec1ab7cb92389e4d1f5b2fb01c83dec"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_g1_box_18": {
+   "document": {
+    "params": {
+     "family": "box",
+     "width": 18,
+     "height": 18,
+     "barrier": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "fb05b86177fafad3d810059f738e34b5319873710fccbb6d1410f11abd6a2cdc",
+    "tag": "n3_g1_box_18"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "G1.json",
+    "tag": "g1_box_18",
+    "spec_hash": "eef9a4f03af3e09f3c9ca7a17031201d1c9b78e79386fbc3a30c7ab85d862c7d"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_g1_box_a1": {
+   "document": {
+    "params": {
+     "family": "box",
+     "width": 12,
+     "height": 12,
+     "barrier": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "8bd47e53500cc8b54650f9d1fdc866a1419ed57614b8a7ba1f7d5518a4274397",
+    "tag": "n3_g1_box_a1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "G1.json",
+    "tag": "g1_box_a1",
+    "spec_hash": "7b4dccc8cb1333d750e522618cc4ab00908d295bcf7500d0766662ff3534a402"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_g1_box_a2": {
+   "document": {
+    "params": {
+     "family": "box",
+     "width": 12,
+     "height": 24,
+     "barrier": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "2d5585f7d895af336423304633199a1b448ad2476c2e744c50ad1a8397f1c7a1",
+    "tag": "n3_g1_box_a2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "G1.json",
+    "tag": "g1_box_a2",
+    "spec_hash": "fb2c7a26f104f50d23f74c7a939e5a1348400e3fa2dd2727e61b43671fec87a1"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_g1_box_a4": {
+   "document": {
+    "params": {
+     "family": "box",
+     "width": 12,
+     "height": 48,
+     "barrier": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "18b42c62828e87dd9c91d857dd2df2380e2850cbb05b330dd7930634bdd40341",
+    "tag": "n3_g1_box_a4"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "G1.json",
+    "tag": "g1_box_a4",
+    "spec_hash": "ab70444e5587239c0d3094e95a4b15d1517f9228db3d87769c8717562f3f6038"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_g1_box_b2": {
+   "document": {
+    "params": {
+     "family": "box",
+     "width": 24,
+     "height": 24,
+     "barrier": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "55e79220360ff2c7f95991d0007f14a43200253600d15a700a913877c0ec0adc",
+    "tag": "n3_g1_box_b2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "G1.json",
+    "tag": "g1_box_b2",
+    "spec_hash": "fcfe5f1b500edaae807f77fadc140226d5fb1e1537fcc9a1c9021d9b33688dad"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_l4_cue_lag_refractory_L16": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "lagged": {
+      "L": 16,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "scene": {
+       "walls": "natural",
+       "colour": "green_uv"
+      }
+     }
+    },
+    "spec_hash": "ee1ff5e7ce479af3fddbc7f439dec4cd32d454d285be38b525cc49b6c978fff1",
+    "tag": "n3_l4_cue_lag_refractory_L16"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "L4.json",
+    "tag": "l4_cue_lag_refractory_L16",
+    "spec_hash": "e5fd7caf5d888dc2b5b49129a51eb7db3dc64cdd7678e7aa67325655b13d9fef"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('float', 1), ('float', 1)), (True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, False, True))"
+  },
+  "n3_l4_cue_lag_refractory_L2": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "lagged": {
+      "L": 2,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "scene": {
+       "walls": "natural",
+       "colour": "green_uv"
+      }
+     }
+    },
+    "spec_hash": "659a889ae8b6d251145d097e9b9d5a537b2c2b9ffb52cfc1353d638e958fe397",
+    "tag": "n3_l4_cue_lag_refractory_L2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "L4.json",
+    "tag": "l4_cue_lag_refractory_L2",
+    "spec_hash": "31ce82d310013e65dec779d02a04870d7371d96ab25406390166d81c8b7fc325"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('float', 1), ('float', 1)), (True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, False, True))"
+  },
+  "n3_l4_cue_lag_refractory_L32": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "lagged": {
+      "L": 32,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "scene": {
+       "walls": "natural",
+       "colour": "green_uv"
+      }
+     }
+    },
+    "spec_hash": "f578051a39a19600b9b1293751e99b4a2c39c45db3351528a64c7ba3b740e408",
+    "tag": "n3_l4_cue_lag_refractory_L32"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "L4.json",
+    "tag": "l4_cue_lag_refractory_L32",
+    "spec_hash": "eacd62f7595c4eaaf374023c46f5e9afa97309d39a1d44401920a7b3dd458f85"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('float', 1), ('float', 1)), (True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, False, True))"
+  },
+  "n3_l4_cue_lag_refractory_L4": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "lagged": {
+      "L": 4,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "scene": {
+       "walls": "natural",
+       "colour": "green_uv"
+      }
+     }
+    },
+    "spec_hash": "f1379e9f7669e59b7e1c73eab3df0e1bc6e2a87067e67f118ad46b9bdf157b62",
+    "tag": "n3_l4_cue_lag_refractory_L4"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "L4.json",
+    "tag": "l4_cue_lag_refractory_L4",
+    "spec_hash": "a3efff1493e1d31aebed2e2ef79b77640b882788380c07dcddb4ebbe479a19af"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('float', 1), ('float', 1)), (True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, False, True))"
+  },
+  "n3_l4_cue_lag_refractory_L8": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "scene": {
+       "walls": "natural",
+       "colour": "green_uv"
+      }
+     }
+    },
+    "spec_hash": "3979681572db7bd183e0fc3980d645599f739db1fee5c606f720f9aecad2c953",
+    "tag": "n3_l4_cue_lag_refractory_L8"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "L4.json",
+    "tag": "l4_cue_lag_refractory_L8",
+    "spec_hash": "e1e34676ff5efa505f5146fe336b05e90bee948923cd5afb8a375e26e607761c"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('float', 1), ('float', 1)), (True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, False, True))"
+  }
+ },
+ "generator": "cpu-angad:~/symm/scratch/p7_scenes/n3_entries.py on ~/symm/repo (layouts.py 418ec56e, scenes.py f0dc24a4, lagged.py 3e89a24d)",
+ "content_sha256": "a9b6c800d793ea20739d36ed9efaea6fa05ed366d70b8048df0cfe7d5e738f41"
+}

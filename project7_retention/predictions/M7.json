@@ -1,0 +1,181 @@
+{
+ "experiment": "M7",
+ "written_utc": "2026-11-20T13:09:26Z",
+ "brief": "docs/brief_full_paper_20261120.md, part 3, M7 (replaces L6)",
+ "entries": {
+  "rooms_translation": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "mode": "translation",
+     "seed": 0,
+     "side": 6,
+     "tint_b": 0.0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "81a60bcce7d02714413e705aa11b33837eedafe00d16ce5f240c55bdef701eaf",
+    "tag": "rooms_translation"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "j3_comp",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "contrast_corrected_c5": {
+   "document": {
+    "params": {
+     "contrast": 5,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "d7f9398a28ac949b6dbf17c670f21f101140c63356a6a1e00cfc41d9691f8e90",
+    "tag": "contrast_corrected_c5"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "contrast_corrected_c40": {
+   "document": {
+    "params": {
+     "contrast": 40,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "d580fe1ad1309eb2d45797e2c8ba644875d0f7812ac25a4fdf2a4b7c0c1a8681",
+    "tag": "contrast_corrected_c40"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "contrast_corrected_c144": {
+   "document": {
+    "params": {
+     "contrast": 144,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "0a5ec5ee0946ee3c6c9854ca1c1b2100102115a887e5b70e27725cdc6586d377",
+    "tag": "contrast_corrected_c144"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "prediction": {
+  "direction": "report training keeps the distinction at every size, prediction-only networks fold it at every size: the gap is not closed by capacity",
+  "primary_measure": "retention of the A6 target (derived_m4 side labels of L4d) at lag 4, final checkpoint, report-trained minus prediction-only, per size",
+  "seeds": "20-24 (5) per size, arm and world",
+  "arms": "250, 500, 1,000 units x report weight 0 and 1 (the L4d report labels, cpu-angad:~/symm/results/project7/L4d_labels_20261120/L4d_report_labels.npz)",
+  "launch": "python -m project7_retention.training.launch --experiment M7 --predictions project7_retention/predictions/M7.json --run --runs /workspace/runs --report-labels <L4d_report_labels.npz>"
+ },
+ "shared_networks": {
+  "decided": "2026-11-20, parent session (throughput workstream finding): train each identically configured network once",
+  "networks": [
+   {
+    "tags": [
+     "l4_cue_lag_refractory_L8",
+     "l4_cue_lag_refractory_L32"
+    ],
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "M1_arm": "full BPTT control (no tbptt, path_len 200, batch 8)",
+    "M3_arm": "report weight 0",
+    "trained_in": "M3",
+    "M1_ensemble_not_trained": "a801806e7924"
+   },
+   {
+    "tags": [
+     "rooms_translation"
+    ],
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "M1_arm": "full BPTT control",
+    "M7_arm": "500 units, report weight 0",
+    "trained_in": "M7",
+    "M1_ensemble_not_trained": "653493eeb3d6"
+   }
+  ],
+  "difference": "The trained copies carry a report head (nn.Linear(hidden, n_classes of the label file)) and 'report' in their config, so their config hash differs from the M1 plan. At report weight 0 the head gets zero gradient and never feeds the core; the core initialisation (drawn before the head) and the data are the same. Training noise and anchors are drawn per ensemble, so the realisation differs from the one the M1 ensemble would have drawn; this holds for any ensemble packing.",
+  "lookup": "M1 analyses read these 15 networks by (tag, seed) from the M3 and M7 runs folders."
+ }
+}

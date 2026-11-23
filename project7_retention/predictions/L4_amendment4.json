@@ -1,0 +1,22 @@
+{
+ "amendment": {
+  "amends": [
+   "predictions/L4.json",
+   "predictions/L4_amendment1.json",
+   "predictions/L4_amendment2.json",
+   "predictions/L4_amendment3.json"
+  ],
+  "amends_hashes": {
+   "L4_amendment3.content_sha256": "c9ed4e1893c6884bf64e0ec3bcb97b92f2697fd5dfbc7c1cd85d9e7ba46bec30"
+  },
+  "count_rule_kept": "the lag-4 count rule (200 scored states in the lag-4 bin) still applies to rho at lag 4; a scorable world whose lag-4 bin is short has no rho at lag 4 and is reported as missing",
+  "owner_decision": "owner instruction of 20 November 2026, frozen before the amendment-3 state recount was reported to the owner or to the parent session, and before any L4 network was scored; EXPERIMENT_LEDGER.md section 25",
+  "remedy": "if a world is not scorable, the only remedy is more held-out evaluation trajectories: 10,000 (amendment 1) raised in steps of 10,000 until the world is scorable or 100,000 (10 times the original) is reached; the held-out stream, its seed rule and every other setting stay fixed. A world still not scorable at 100,000 is reported as not scorable for that lag definition and enters no test under it.",
+  "scorable_world": "separately for each lag definition (amendment-3 primary and secondary lags): a world is scorable if, for every seed, the target distinction (amendment 1) has at least 200 balanced aliased-state samples (held-out states of the target eligible for scoring, the count of side_retention.MIN_SPLIT) in each of at least 4 lag bins whose lags lie between 1 and 32 steps, at the final checkpoint",
+  "target_frozen": "the target distinction is not changed again",
+  "unchanged": "every other registered rule of L4.json and amendments 1 to 3"
+ },
+ "content_sha256": "77836ef4228d207bbff3cdee1e122aaad367d5350bdabc45e8823934b390e946",
+ "experiment": "L4_amendment4",
+ "written_utc": "2026-11-19T21:23:00+00:00"
+}

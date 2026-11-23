@@ -1,0 +1,270 @@
+{
+ "content_sha256": "752574fcebb8766b380f8d742fcc64b4732ed24872365cde2ffda4fe90f646fc",
+ "defaults": {
+  "hidden": 500,
+  "init": "seed",
+  "k": 5,
+  "log_ckpts": 20,
+  "n_steps": 80000,
+  "seeds": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "source": "online"
+ },
+ "direction": "The mirror equivariance degrades as the turning bias grows: the fitted partner-map R^2 of mirror twins falls monotonically over bias 0 to 1 (Spearman < 0 in at least 4 of 5 seeds). Control: the half-turn fold of arena s2 (a rotation keeps left and right) does not change with bias 1.",
+ "entries": {
+  "Y5_arena_s2_bias0": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s2",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "561341627e2bf3e3424e9a9382eb1f553f449c87ff71ea1072ba08df416e32fa",
+    "tag": "Y5_arena_s2_bias0"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": {
+     "bias": 0.0,
+     "name": "turning_bias"
+    },
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y5_arena_s2_bias1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s2",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "561341627e2bf3e3424e9a9382eb1f553f449c87ff71ea1072ba08df416e32fa",
+    "tag": "Y5_arena_s2_bias1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": {
+     "bias": 1.0,
+     "name": "turning_bias"
+    },
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y5_mirror_bias0": {
+   "document": {
+    "params": {
+     "family": "mirror",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "size": 18,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "07d8342cb077425582e6c4b9297d66ef9863032084ca937207a8a6a7c5e9c79c",
+    "tag": "Y5_mirror_bias0"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": {
+     "bias": 0.0,
+     "name": "turning_bias"
+    },
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y5_mirror_bias0.25": {
+   "document": {
+    "params": {
+     "family": "mirror",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "size": 18,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "07d8342cb077425582e6c4b9297d66ef9863032084ca937207a8a6a7c5e9c79c",
+    "tag": "Y5_mirror_bias0.25"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": {
+     "bias": 0.25,
+     "name": "turning_bias"
+    },
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y5_mirror_bias0.5": {
+   "document": {
+    "params": {
+     "family": "mirror",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "size": 18,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "07d8342cb077425582e6c4b9297d66ef9863032084ca937207a8a6a7c5e9c79c",
+    "tag": "Y5_mirror_bias0.5"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": {
+     "bias": 0.5,
+     "name": "turning_bias"
+    },
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y5_mirror_bias0.75": {
+   "document": {
+    "params": {
+     "family": "mirror",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "size": 18,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "07d8342cb077425582e6c4b9297d66ef9863032084ca937207a8a6a7c5e9c79c",
+    "tag": "Y5_mirror_bias0.75"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": {
+     "bias": 0.75,
+     "name": "turning_bias"
+    },
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y5_mirror_bias1": {
+   "document": {
+    "params": {
+     "family": "mirror",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "size": 18,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "07d8342cb077425582e6c4b9297d66ef9863032084ca937207a8a6a7c5e9c79c",
+    "tag": "Y5_mirror_bias1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": {
+     "bias": 1.0,
+     "name": "turning_bias"
+    },
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "experiment": "Y5",
+ "needs": [
+  "trainer policy hook: training.policy = {name: turning_bias, bias} (project7_retention.pomdp.symmetry_worlds.TurningBias; Markov, probs(world))"
+ ],
+ "notes": [
+  "the C4 arena with the rodent home base waits for policies/rodent.py (another workstream)"
+ ],
+ "primary_measure": "partner_map fitted R^2 of mirror twins against bias; control: fold_profile F_q of arena s2.",
+ "rule": "light (brief 20 Nov 2026)",
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "title": "Symmetry broken by movement alone",
+ "written_utc": "2026-11-20T13:35:55Z"
+}

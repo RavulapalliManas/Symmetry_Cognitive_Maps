@@ -1,0 +1,326 @@
+{
+ "experiment": "N5",
+ "status": "light prediction (brief 20 Nov 2026), written before training",
+ "question": "Can internal state reach the map through the movement it drives, without an interoceptive input?",
+ "arms": {
+  "base_state": "thirst-driven forager; network receives intero",
+  "base_no_state": "thirst-driven; no intero (yoked: the same windows)",
+  "not_driven_state": "water visits on a Poisson schedule of the same mean rate (thirst still drifts and drinking lowers it); intero",
+  "not_driven_no_state": "the same, no intero"
+ },
+ "primary_measure": "path-held-out ridge R^2 of thirst (noise-free) from the hidden state (forage_part4.decode_r2), networks without the intero input, one value per network",
+ "direction": "base_no_state > not_driven_no_state. With the input, R^2 is high in both stores and above the no-input arms.",
+ "falsified_if": "base_no_state does not exceed not_driven_no_state by more than the spread between seeds",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "training": {
+  "hidden": 500,
+  "k": 5,
+  "n_steps": 80000,
+  "log_ckpts": 20,
+  "init": "seed",
+  "source": "forage_store",
+  "burn_in": 500
+ },
+ "world": "project7_retention/forage.py (compact foraging world; not a ForageWorld fork)",
+ "stores": {
+  "root": "/home/manasvenkatasairavulapalli/symm/results/project7/part4_20261120/stores",
+  "episodes": 2000,
+  "steps_per_episode": 5000,
+  "note": "each store is 10 million steps; a network draws 8 x 201 x 80,000 = 128.6 million step-windows, so each step is reused about 13 times"
+ },
+ "entries": {
+  "N5_base_state": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "fixed",
+     "water_mean": 1500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 600.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour",
+      "intero"
+     ],
+     "invisible": false,
+     "store": "base"
+    },
+    "spec_hash": "1f38a457a76e7a300274ba3cdf45f3be9b8efb6750af51c450683f9f6e788c72",
+    "tag": "N5_base_state"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "N5_base_no_state": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "fixed",
+     "water_mean": 1500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 600.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour"
+     ],
+     "invisible": false,
+     "store": "base"
+    },
+    "spec_hash": "3f7fc00d7037aea6efe54c9b58c6582c23ad893e5ee4d7801bc8993f785e3589",
+    "tag": "N5_base_no_state"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "N5_not_driven_state": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "fixed",
+     "water_mean": 1500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 600.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": false,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour",
+      "intero"
+     ],
+     "invisible": false,
+     "store": "not_driven"
+    },
+    "spec_hash": "6cf89e2b55b16fcd643e6e6efe748a22742500c90c1f655efaed21ca4167ae23",
+    "tag": "N5_not_driven_state"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "N5_not_driven_no_state": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "fixed",
+     "water_mean": 1500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 600.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": false,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour"
+     ],
+     "invisible": false,
+     "store": "not_driven"
+    },
+    "spec_hash": "9aedc6c7ff6a61fa6aced869f59296fbce8bb372c2849a93bbd3585e2ecda4c8",
+    "tag": "N5_not_driven_no_state"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  }
+ },
+ "written_utc": "2026-11-20T14:18:13Z"
+}

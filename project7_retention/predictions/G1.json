@@ -1,0 +1,209 @@
+{
+ "brief": "docs/brief_full_paper_20261120.md, part 2, G1",
+ "entries": {
+  "g1_barrier_18": {
+   "document": {
+    "N": 1264,
+    "params": {
+     "barrier": 8,
+     "family": "box",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "height": 18,
+     "seed": 0,
+     "vision_sigma": 0.0,
+     "width": 18
+    },
+    "spec_hash": "9eb71e1e6660ecb61b8d5108b9c208c78ec1ab7cb92389e4d1f5b2fb01c83dec",
+    "tag": "g1_barrier_18"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g1_box_18": {
+   "document": {
+    "N": 1296,
+    "params": {
+     "barrier": 0,
+     "family": "box",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "height": 18,
+     "seed": 0,
+     "vision_sigma": 0.0,
+     "width": 18
+    },
+    "spec_hash": "eef9a4f03af3e09f3c9ca7a17031201d1c9b78e79386fbc3a30c7ab85d862c7d",
+    "tag": "g1_box_18"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g1_box_a1": {
+   "document": {
+    "N": 576,
+    "params": {
+     "barrier": 0,
+     "family": "box",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "height": 12,
+     "seed": 0,
+     "vision_sigma": 0.0,
+     "width": 12
+    },
+    "spec_hash": "7b4dccc8cb1333d750e522618cc4ab00908d295bcf7500d0766662ff3534a402",
+    "tag": "g1_box_a1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g1_box_a2": {
+   "document": {
+    "N": 1152,
+    "params": {
+     "barrier": 0,
+     "family": "box",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "height": 24,
+     "seed": 0,
+     "vision_sigma": 0.0,
+     "width": 12
+    },
+    "spec_hash": "fb2c7a26f104f50d23f74c7a939e5a1348400e3fa2dd2727e61b43671fec87a1",
+    "tag": "g1_box_a2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g1_box_a4": {
+   "document": {
+    "N": 2304,
+    "params": {
+     "barrier": 0,
+     "family": "box",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "height": 48,
+     "seed": 0,
+     "vision_sigma": 0.0,
+     "width": 12
+    },
+    "spec_hash": "ab70444e5587239c0d3094e95a4b15d1517f9228db3d87769c8717562f3f6038",
+    "tag": "g1_box_a4"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g1_box_b2": {
+   "document": {
+    "N": 2304,
+    "params": {
+     "barrier": 0,
+     "family": "box",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "height": 24,
+     "seed": 0,
+     "vision_sigma": 0.0,
+     "width": 24
+    },
+    "spec_hash": "fcfe5f1b500edaae807f77fadc140226d5fb1e1537fcc9a1c9021d9b33688dad",
+    "tag": "g1_box_b2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "experiment": "G1",
+ "prediction": {
+  "built_on": "cpu-angad:~/symm/repo, layouts.py md5 418ec56e90948f6afd8807586c668385; spec hashes rebuilt there",
+  "comparison": "O'Keefe and Burgess 1996; Lever et al. 2009; the same measure on the predictive-distance code and on a boundary-vector-cell code of each box (analysis/geometry_g3.py)",
+  "direction": "the main field of a unit elongates along the stretched axis as the box stretches (aspect 1 < 2 < 4); inserting a barrier raises the fraction of units with a second field above the open 18 x 18 box",
+  "launch": "python -m project7_retention.training.launch --experiment G1 --predictions project7_retention/predictions/G1.json --run --runs /workspace/runs (needs EXPERIMENTS['G1'] = [{{}}] in launch.py: trainer workstream)",
+  "policy": "random walk now; the rodent-like arm is added as G1_rodent.json when policies/rodent.py exists",
+  "primary_measure": "per network, the median elongation (extent along the long axis / extent across) of the largest field of each spatially tuned unit (fields: field_stats.count_fields, half peak, at least 3 cells); compared across aspect 1, 2, 4 at matched seed index; barrier: fraction of units with fields on both sides of the barrier, barrier box minus open box",
+  "seeds": "20-24 (5) per world",
+  "worlds": "g1_box_a1 12 x 12 (base), g1_box_a2 12 x 24 and g1_box_a4 12 x 48 (one axis), g1_box_b2 24 x 24 (both axes), g1_box_18 18 x 18 and g1_barrier_18 (8-cell barrier on the middle row)"
+ },
+ "written_utc": "2026-11-20T13:57:44Z"
+}

@@ -1,0 +1,24 @@
+{
+ "experiment": "P1",
+ "prediction": {
+  "question": "Does offline replay jump between places the map has merged, more often the smaller their aliasing gap?",
+  "direction": "the excess partner-jump rate (offline rollout minus the same decoder on wake activity) falls as the aliasing gap rises; it is above the random-target null in folded networks and at the null where partners are as different as random places",
+  "primary_measure": "Spearman rank correlation, across networks, between the aliasing gap and the excess partner-jump rate; predicted negative",
+  "definitions": {
+   "offline_rollout": "project5_symmetry/analysis/run_replay.offline_rollout from wake states, random SpeedHD actions (run_replay.random_actions), 20 rollouts of 200 steps per network",
+   "decoder": "k-nearest-neighbour classifier over cells (k = 15) fitted on wake hidden states; decoded cell = argmax",
+   "jump": "a decoded step longer than 2 cells (run_replay threshold)",
+   "partner_jump": "a jump landing within one cell (Chebyshev) of the image of its source under a non-identity element of the arena symmetry group (C4: quarter turns about the centre; translated rooms: the room shift)",
+   "nulls": [
+    "random targets: landing cells permuted across the jumps of the same network",
+    "wake decoder: the same decoder applied to held-out wake trajectories (decoder ambiguity at merged places)"
+   ],
+   "aliasing_gap": "mean distance between wake population vectors at partner cells divided by the mean distance between random cell pairs (0 = merged, about 1 = unrelated)"
+  },
+  "networks": "existing: fold-paper hd_invariance s4 (C4 arena; full, parity, axis, const; 8 seeds each) and the j3_comp translated rooms (seeds 20-27); the four-room world and parallel compartments when their networks arrive",
+  "seeds": "all available: 8 per condition",
+  "training": "none (existing networks)"
+ },
+ "content_sha256": "c12d5a1c4d1237b87ff5243a4abbca5581ff76a765564f593328882ba8e653d4",
+ "written_utc": "2026-11-20T13:08:46+00:00"
+}

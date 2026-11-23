@@ -1,0 +1,54 @@
+{
+ "experiment": "T_timing_endstate_cohort_amendment5",
+ "amendment": {
+  "written_utc": "2026-11-22T14:40:04Z",
+  "amends": {
+   "file": "project7_retention/predictions/T_timing_endstate_cohort_amendment4.json",
+   "content_sha256": "58568934396ac62cbdabb37ec99262d05b010118e7f7c3c563ced8ffa188093b",
+   "file_sha256": "829ec80e13fd8395ad8eb3d3656ff671a3ea011735f7eae447fe87f9326aa731",
+   "chain": "T_timing_endstate_cohort and amendments 1-4 unchanged"
+  },
+  "decided_by": "parent agent under the owner's delegation (ledger \"Test 3 scored\", 22 Nov 2026)",
+  "written_before": "any cohort analysis; after the exploratory original-seed run (review/value_link_original_exploratory.json and _v2.json), which informed the outcome choice below",
+  "question": "Does a predictive map keep a distinction in proportion to how often the distinction changes its predicted observations?",
+  "predictor": {
+   "frac5": "fraction of held-out steps (t < T - 5) at which the oracle value V_5(t) > 1e-12 (value_frac.py; pomdp/oracle.py value[5]; random-walk oracle policy; registered latent)",
+   "relation_to_value": "the registered timing \"value\" predictor is mean V_1; mean V_5 = frac5 x mag5 (conditional magnitude); frac5 is the frequency part, not the same quantity (Spearman of frac5 with V1 over the 40 original worlds: -0.36)",
+   "per_world_files": "~/symm/results/project7/audit_20261121/review/vfrac_*.jsonl (40 worlds, computed once; the cohort worlds are a subset)",
+   "check": "mean V_1 reproduces the stored oracle V1 within 0.83-1.03 in Y3, Y3b2, A2 and A3; in S2 it is 0.001 of the stored value (an unexplained normalisation or channel-set difference); frac5 does not depend on the channel normalisation, but the S2 channel set was not checked"
+  },
+  "primary": {
+   "outcome": "per world, the fraction of networks in the calibrated range (amendment-1 indicator, floor from all cohort rows)",
+   "test": "world-level Spearman rho of log10 frac5 against the in-range fraction; one-sided permutation p over worlds (20,000, seed 0); predicted rho > 0; confirmed if p < 0.05",
+   "changed_from_the_request": "the requested world median log10 S* is kept as a secondary: S* = max(S, L) assigns below-limit networks their detection limit, high in S2 (the lowest-frequency worlds), which on the original seeds alone turned the family-adjusted slope negative (all S*: -0.31 [-0.45, -0.18]; above-limit only: 0.46 [0.19, 0.72])"
+  },
+  "secondary": {
+   "S_median": "world-level Spearman of log10 frac5 against the world median log10 S*, as requested",
+   "network_ols": "log10 S* ~ log10 frac5, world-clustered SE, all networks and above-limit networks only",
+   "family": {
+    "codings": [
+     "sense (floor, odour, wall, vision, touch; A1, A2 each)",
+     "experiment x sense (S2 separate from Y3 and Y3b2)"
+    ],
+    "model": "log10 S* ~ log10 frac5 + family, world-clustered SE, all networks and above-limit only, each coding",
+    "against": "the 95% interval of the frac5 coefficient includes 0 once family is in",
+    "not_informative": "family explains more than 90% of the world-level variance of log10 frac5 (on the original seeds: sense 0.62, experiment x sense 0.997)"
+   },
+   "matched_check": "descriptive: cross-family world pairs with frac5 within 0.05 and their in-range fractions; on the original seeds every A2 world (frac5 0.52-0.54, 40 of 40 in range) matches every Y3 wall world (0.51-0.56, 0 of 25), a direct counterexample to frequency alone"
+  },
+  "cohort_note": "the cohort has no A3 worlds; the A2 cohort worlds and S2 odour may be missing at the analysis time; the world set is whatever T_timing_endstate_cohort analyses",
+  "code": {
+   "sha256": {
+    "project7_retention/analysis/audit/value_link.py": "e4f83ce94f2c5c57ac71e12b3b3198dbd9926b8b0282de36cbba9b0d30fba7be",
+    "project7_retention/analysis/audit/value_frac.py": "8d6480f09c0b4ffe804937434e9286b876b13ab51701c114612d49dfdeb09275",
+    "project7_retention/analysis/audit/timing_cohort.py": "06c8811e91c6df2d9ef16af83756d8d4828af24070428b44e351e411a6f851ab",
+    "project7_retention/analysis/audit/timing_inherit.py": "331117c14ec1857f55bd8b61d3380ba9caa82bfeeec5c45045f2d5b4af2bb07a",
+    "tests/project7_retention/test_audit_value_link.py": "5c64c134e902322c50e9f4f5aa8e2b64bfc161c32e48ba030f3931850451067e"
+   },
+   "command": "value_link.py cohort --vfrac <R>/review/vfrac_*.jsonl --rows <R>/timing_cohort/rows --out <R>/timing_cohort/value_link_cohort.json, once, with the analyze stage",
+   "tests": "tests/project7_retention/test_audit_value_link.py: 3 passed (22 Nov 2026, cpu-angad)"
+  }
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "0ad25a803dbe4759dacc8135607d6ea77973fd01f28e24ede785aa7155f5633b"
+}

@@ -1,0 +1,600 @@
+{
+ "experiment": "N1",
+ "status": "light rule (brief of 20 November 2026): direction, one primary measure, seeds; written before training",
+ "written_utc": "2026-11-20T13:22:19Z",
+ "prediction": {
+  "direction": "held-out position decoding: natural > white > random_cells, in both worlds (the hypothesis of docs/what_a_predictive_map_keeps.md section 5.2: per-cell random colours leave nothing to predict, frozen uncorrelated textures leave a predictable part that is small next to the unpredictable variance)",
+  "primary_measure": "held-out linear position decoding (accuracy of the cell, cross-validated, the existing position decoder) at the last checkpoint (80,000 updates), mean over 5 seeds per arm",
+  "seeds": 5,
+  "seeds_list": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "secondary": [
+   "learning speed: first checkpoint at which position decoding reaches 90% of its final value",
+   "prediction loss against the oracle predictable fraction of the arm (scene descriptors)",
+   "plain arm: comparison with the fold-paper input"
+  ]
+ },
+ "design": {
+  "worlds": [
+   "translated rooms, side 6",
+   "C4 arena (s4), hd full"
+  ],
+  "arms": {
+   "plain": "legacy view (reference)",
+   "random_cells": "every colour channel of every wall and floor pixel redrawn each step",
+   "white": "frozen, the natural values shuffled over the symmetry orbits",
+   "natural": "frozen 1/f^2 textures, Qiu et al. 2021 colour statistics"
+  },
+  "matched": "random_cells, white, natural matched per surface in mean (wall 160, floor 96 raw) and per-channel SD (20 raw; UV x1.45 walls, x0.45 floor)",
+  "colour": "green_uv",
+  "policies": {
+   "random_walk": "tags n1_<world>_<walls>",
+   "rodent": "tags n1_<world>_<walls>_rodent: training.policy = rodent, read by train.py through rodent.policy_paths (Part 4 workstream; the version the trainer runs is the version used)"
+  },
+  "updates": 80000,
+  "hidden": 500,
+  "k": 5,
+  "gpu_estimate": "16 conditions (2 worlds x 4 arms x 2 policies) x 5 seeds x 80,000 updates = 6,400,000 network-updates; at 800 per second 8,000 s = 2.22 GPU hours",
+  "ensembles": "random_cells has a float vision column, the other arms the uint8 path: two graph keys. Suggested: ensemble A = 30 networks (plain, white, natural; both worlds; one policy), ensemble B = 10 networks (random_cells, both worlds, one policy); four ensembles over the two policies"
+ },
+ "entries": {
+  "n1_rooms_plain": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "mode": "translation",
+     "side": 6,
+     "tint_b": 0.0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "81a60bcce7d02714413e705aa11b33837eedafe00d16ce5f240c55bdef701eaf",
+    "tag": "n1_rooms_plain"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  },
+  "n1_rooms_plain_rodent": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "mode": "translation",
+     "side": 6,
+     "tint_b": 0.0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "81a60bcce7d02714413e705aa11b33837eedafe00d16ce5f240c55bdef701eaf",
+    "tag": "n1_rooms_plain_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  },
+  "n1_rooms_random_cells": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "mode": "translation",
+     "side": 6,
+     "tint_b": 0.0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "random_cells",
+     "colour": "green_uv"
+    },
+    "spec_hash": "914f7d139b34dd65f115537f94552b4ffedc8117487a2aa6066f43f31a4f45b4",
+    "tag": "n1_rooms_random_cells"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   },
+   "graph_key": "(147, 5, (('float', 147),), None)",
+   "vision_kind": "float"
+  },
+  "n1_rooms_random_cells_rodent": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "mode": "translation",
+     "side": 6,
+     "tint_b": 0.0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "random_cells",
+     "colour": "green_uv"
+    },
+    "spec_hash": "914f7d139b34dd65f115537f94552b4ffedc8117487a2aa6066f43f31a4f45b4",
+    "tag": "n1_rooms_random_cells_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "graph_key": "(147, 5, (('float', 147),), None)",
+   "vision_kind": "float"
+  },
+  "n1_rooms_white": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "mode": "translation",
+     "side": 6,
+     "tint_b": 0.0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "white",
+     "colour": "green_uv"
+    },
+    "spec_hash": "270276730e5427dad966a4ba60f5f0d07c7dfbffa0184bee5173e3d78ea69a35",
+    "tag": "n1_rooms_white"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  },
+  "n1_rooms_white_rodent": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "mode": "translation",
+     "side": 6,
+     "tint_b": 0.0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "white",
+     "colour": "green_uv"
+    },
+    "spec_hash": "270276730e5427dad966a4ba60f5f0d07c7dfbffa0184bee5173e3d78ea69a35",
+    "tag": "n1_rooms_white_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  },
+  "n1_rooms_natural": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "mode": "translation",
+     "side": 6,
+     "tint_b": 0.0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "158c0c0aeb95f185484517c54d66f8bdbd4706db6303512807a21b1f78e3f0f2",
+    "tag": "n1_rooms_natural"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  },
+  "n1_rooms_natural_rodent": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "mode": "translation",
+     "side": 6,
+     "tint_b": 0.0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "158c0c0aeb95f185484517c54d66f8bdbd4706db6303512807a21b1f78e3f0f2",
+    "tag": "n1_rooms_natural_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  },
+  "n1_arena_s4_plain": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21",
+    "tag": "n1_arena_s4_plain"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  },
+  "n1_arena_s4_plain_rodent": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21",
+    "tag": "n1_arena_s4_plain_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  },
+  "n1_arena_s4_random_cells": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "random_cells",
+     "colour": "green_uv"
+    },
+    "spec_hash": "82aa0ceaa345f02d52201c3274c7dc3df2d4772d277901f25495bea89b892c1e",
+    "tag": "n1_arena_s4_random_cells"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   },
+   "graph_key": "(147, 5, (('float', 147),), None)",
+   "vision_kind": "float"
+  },
+  "n1_arena_s4_random_cells_rodent": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "random_cells",
+     "colour": "green_uv"
+    },
+    "spec_hash": "82aa0ceaa345f02d52201c3274c7dc3df2d4772d277901f25495bea89b892c1e",
+    "tag": "n1_arena_s4_random_cells_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "graph_key": "(147, 5, (('float', 147),), None)",
+   "vision_kind": "float"
+  },
+  "n1_arena_s4_white": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "white",
+     "colour": "green_uv"
+    },
+    "spec_hash": "c3c4a438a34b84652b3d2d80abacf22f93827c63e1a30bf33d4cf78af15ecd08",
+    "tag": "n1_arena_s4_white"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  },
+  "n1_arena_s4_white_rodent": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "white",
+     "colour": "green_uv"
+    },
+    "spec_hash": "c3c4a438a34b84652b3d2d80abacf22f93827c63e1a30bf33d4cf78af15ecd08",
+    "tag": "n1_arena_s4_white_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  },
+  "n1_arena_s4_natural": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "2c743358b7f261bf1a2117d8c70a767ea4ec8ec622997cd9dcd852c8f9c6d528",
+    "tag": "n1_arena_s4_natural"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  },
+  "n1_arena_s4_natural_rodent": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv"
+    },
+    "spec_hash": "2c743358b7f261bf1a2117d8c70a767ea4ec8ec622997cd9dcd852c8f9c6d528",
+    "tag": "n1_arena_s4_natural_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)",
+   "vision_kind": "u8"
+  }
+ },
+ "content_sha256": "2f551e64631a9d5b55bf930487c56e3347c23464eb70734c939ecb11a58536bb"
+}

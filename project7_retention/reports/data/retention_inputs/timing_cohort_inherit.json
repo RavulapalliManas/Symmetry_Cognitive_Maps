@@ -1,0 +1,111 @@
+{
+ "label": "T_timing_endstate_cohort_amendment4 (secondary)",
+ "result": {
+  "n": 180,
+  "n_not_measurable_or_no_step0": 0,
+  "n_worlds": 36,
+  "families": [
+   "A1",
+   "A2",
+   "floor",
+   "odour",
+   "touch",
+   "vision",
+   "wall"
+  ],
+  "family_counts": {
+   "A1": {
+    "n": 10,
+    "below": 0
+   },
+   "A2": {
+    "n": 40,
+    "below": 0
+   },
+   "floor": {
+    "n": 25,
+    "below": 0
+   },
+   "odour": {
+    "n": 40,
+    "below": 39
+   },
+   "touch": {
+    "n": 15,
+    "below": 15
+   },
+   "vision": {
+    "n": 25,
+    "below": 25
+   },
+   "wall": {
+    "n": 25,
+    "below": 25
+   }
+  },
+  "table_step0_vs_final": {
+   "step0_above_limit": {
+    "final_in_range": 71,
+    "final_below": 9
+   },
+   "step0_below_limit": {
+    "final_in_range": 5,
+    "final_below": 95
+   }
+  },
+  "models": {
+   "M1_s0": {
+    "s0_firth": -3.0519844215269947,
+    "s0_profile_ci95": [
+     -4.039101430151997,
+     -2.1925029918283148
+    ],
+    "s0_wald_cluster": {
+     "coef": -3.12220287989948,
+     "ci95": [
+      -4.993177018953292,
+      -1.2512287408456682
+     ]
+    }
+   },
+   "M2_s0_delay": {
+    "s0_firth": -0.12730750225611775,
+    "s0_profile_ci95": [
+     -6.286450044667049,
+     4.978658627966095
+    ],
+    "s0_wald_cluster": {
+     "coef": -0.2437473821516986,
+     "ci95": [
+      -4.1950877942763,
+      3.7075930299729025
+     ]
+    },
+    "delay_firth": 5.955386914090104,
+    "delay_profile_ci95": [
+     2.430611634976827,
+     10.348118982732794
+    ]
+   },
+   "M3_s0_family": {
+    "s0_firth": 0.05635157610109128,
+    "s0_profile_ci95": [
+     -4.230240031223884,
+     5.109210256327199
+    ],
+    "s0_wald_cluster": {
+     "coef": 0.25574759489166715,
+     "ci95": [
+      -1.6076709639098457,
+      2.11916615369318
+     ]
+    }
+   }
+  },
+  "penalised_lr_s0_given_family": {
+   "lr": -0.7432046606646381,
+   "p": 1.0
+  },
+  "outcome": "against inheritance: s0 adds nothing once family is in the model (interval includes 0)"
+ }
+}

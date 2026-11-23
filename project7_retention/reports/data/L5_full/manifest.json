@@ -1,0 +1,26 @@
+{
+ "args": {
+  "runs": "/home/manasvenkatasairavulapalli/symm/results/project7/L5_20261119",
+  "out": "/home/manasvenkatasairavulapalli/symm/results/project7/L5_20261119/analysis_full"
+ },
+ "files": {
+  "analysis.py": "3bbf544953251ea518b8c82e0c4744f270146f3a81bf1acd1f7a16a241ecfc45",
+  "analysis_full.py": "57a48dc5cf5f0b134328993177aa3aaf33e6c87d724e9a276d3c27940fb9c2ac",
+  "modes.py": "438c3222ea3cb132a90d29bb1ee716e68fee2b1bc07a3f7d239bd56adfb2af3d",
+  "process.py": "a11a8743b9e3a611d0cab6dbe45b5bb4862a10afa7905cb376a592b7765df8cb",
+  "rnn.py": "10effc805dd2d7752d6d7a7b3e012736cea6f45ff704bb8ae5c218d230e9c56c",
+  "sweep.py": "27254b0bc658606ce65b5fa6fa9f46d968c6518d292a9b5f9befbc259b37e174"
+ },
+ "host": "cpu-angad-us-central1-a",
+ "python": "3.10.12",
+ "numpy": "2.2.6",
+ "torch": "2.14.1+cpu",
+ "argv": [
+  "/mnt/data/manasvenkatasairavulapalli/symm/repo/theory/minimal/analysis_full.py",
+  "--runs",
+  "/home/manasvenkatasairavulapalli/symm/results/project7/L5_20261119",
+  "--out",
+  "/home/manasvenkatasairavulapalli/symm/results/project7/L5_20261119/analysis_full"
+ ],
+ "utc": "2026-11-20T10:36:39+00:00"
+}

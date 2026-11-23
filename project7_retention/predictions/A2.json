@@ -1,0 +1,429 @@
+{
+ "experiment": "A2",
+ "written_utc": "2026-11-20T13:49:26Z",
+ "prediction": {
+  "policies": [
+   "random_walk",
+   "rodent"
+  ],
+  "direction": "Repetition is higher in parallel than in radial compartments with full head direction; uninformative head direction raises repetition in the radial compartments and leaves the parallel ones unchanged; an identity odour that the network predicts lowers repetition in the parallel compartments against the shared-odour control.",
+  "primary_measure": "floored repetition index (twins.repetition_index, threshold 0.1) over all hidden units, held-out paths; paired by seed: parallel_full > radial_full, radial_const > radial_full, odour_shared > odour_identity; each a one-sided sign test over 5 seeds per policy",
+  "oracle": "~/symm/results/project7/twins_20261120/results_v2/compartments_full.json, compartments_const.json, radial_full.json, radial_const.json, odour_identity.json, odour_shared.json",
+  "note": "Radial: 90 degrees around a hub (Grieves et al. used 60 degrees). Degraded head direction = the uninformative signal (Harland et al.: LMN lesions abolish the ADN signal). The odour world is the proposed animal experiment.",
+  "seeds": "5 per world per policy",
+  "networks": 60,
+  "gpu_hours_at_800_per_s": 1.667,
+  "trainer_note": "training.policy 'rodent' needs the trainer to draw paths with project7_retention.rodent.paths; entries rebuild through training.bridge.world_from_entry (layouts.make dispatches the twins)"
+ },
+ "entries": {
+  "compartments_full": {
+   "document": {
+    "params": {
+     "family": "compartments",
+     "n": 4,
+     "width": 3,
+     "depth": 4,
+     "corridor": 2,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "f8f8771a4261390bebfe9dd76a7ac01133fd760f6656c8ac2755130807a7ba95",
+    "tag": "compartments_full"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "compartments_full_rodent": {
+   "document": {
+    "params": {
+     "family": "compartments",
+     "n": 4,
+     "width": 3,
+     "depth": 4,
+     "corridor": 2,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "f8f8771a4261390bebfe9dd76a7ac01133fd760f6656c8ac2755130807a7ba95",
+    "tag": "compartments_full_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "rodent"
+   }
+  },
+  "compartments_const": {
+   "document": {
+    "params": {
+     "family": "compartments",
+     "n": 4,
+     "width": 3,
+     "depth": 4,
+     "corridor": 2,
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "e6ed2b6b55ae4fa22a26cfcd5d70ea1a4255e3cd863049f1b19df2d890efe721",
+    "tag": "compartments_const"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "compartments_const_rodent": {
+   "document": {
+    "params": {
+     "family": "compartments",
+     "n": 4,
+     "width": 3,
+     "depth": 4,
+     "corridor": 2,
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "e6ed2b6b55ae4fa22a26cfcd5d70ea1a4255e3cd863049f1b19df2d890efe721",
+    "tag": "compartments_const_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "rodent"
+   }
+  },
+  "radial_full": {
+   "document": {
+    "params": {
+     "family": "radial_compartments",
+     "width": 3,
+     "depth": 4,
+     "arm": 2,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "02aa0ad39b84d8f3847ba65b28cbd9cf39db3ad51bd645f2f3170bec506c9da9",
+    "tag": "radial_full"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "radial_full_rodent": {
+   "document": {
+    "params": {
+     "family": "radial_compartments",
+     "width": 3,
+     "depth": 4,
+     "arm": 2,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "02aa0ad39b84d8f3847ba65b28cbd9cf39db3ad51bd645f2f3170bec506c9da9",
+    "tag": "radial_full_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "rodent"
+   }
+  },
+  "radial_const": {
+   "document": {
+    "params": {
+     "family": "radial_compartments",
+     "width": 3,
+     "depth": 4,
+     "arm": 2,
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "fd8009f0853b16b829b702bc2cb4315ba7d58e3d6a90ae77aab8c1169c3d9530",
+    "tag": "radial_const"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "radial_const_rodent": {
+   "document": {
+    "params": {
+     "family": "radial_compartments",
+     "width": 3,
+     "depth": 4,
+     "arm": 2,
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "fd8009f0853b16b829b702bc2cb4315ba7d58e3d6a90ae77aab8c1169c3d9530",
+    "tag": "radial_const_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "rodent"
+   }
+  },
+  "odour_identity": {
+   "document": {
+    "params": {
+     "family": "compartments_odour",
+     "n": 4,
+     "width": 3,
+     "depth": 4,
+     "corridor": 2,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "odour": "identity",
+     "p_sniff": 0.3,
+     "confusion": 0.1,
+     "trace_steps": 5
+    },
+    "spec_hash": "178ac0165ca763349713621d55213cea9603769c6ae602135d2edbbc67ea4734",
+    "tag": "odour_identity"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "odour_identity_rodent": {
+   "document": {
+    "params": {
+     "family": "compartments_odour",
+     "n": 4,
+     "width": 3,
+     "depth": 4,
+     "corridor": 2,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "odour": "identity",
+     "p_sniff": 0.3,
+     "confusion": 0.1,
+     "trace_steps": 5
+    },
+    "spec_hash": "178ac0165ca763349713621d55213cea9603769c6ae602135d2edbbc67ea4734",
+    "tag": "odour_identity_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "rodent"
+   }
+  },
+  "odour_shared": {
+   "document": {
+    "params": {
+     "family": "compartments_odour",
+     "n": 4,
+     "width": 3,
+     "depth": 4,
+     "corridor": 2,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "odour": "shared",
+     "p_sniff": 0.3,
+     "confusion": 0.1,
+     "trace_steps": 5
+    },
+    "spec_hash": "7140bd0023ac4792a588ce969c783424bbfb736068a3aec0c6877d95f096d65c",
+    "tag": "odour_shared"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "odour_shared_rodent": {
+   "document": {
+    "params": {
+     "family": "compartments_odour",
+     "n": 4,
+     "width": 3,
+     "depth": 4,
+     "corridor": 2,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "odour": "shared",
+     "p_sniff": 0.3,
+     "confusion": 0.1,
+     "trace_steps": 5
+    },
+    "spec_hash": "7140bd0023ac4792a588ce969c783424bbfb736068a3aec0c6877d95f096d65c",
+    "tag": "odour_shared_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "rodent"
+   }
+  }
+ },
+ "content_sha256": "a9284a09a1fdca508f74fd93b54f925a5dcba746b5255837c947cd3e65ac77a6"
+}

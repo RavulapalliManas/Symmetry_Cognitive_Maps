@@ -1,0 +1,34 @@
+% The fold result as the zero point, from the fold paper and the X0.1 reproduction (x01_table.csv), with the corrected isotypic numbers once recomputed.
+% Status: not drafted. Prose is drafted with the owner, then moved here; every number through macros.
+%
+% DRAFT note for owner review (L3/analysis stream, 20 Nov 2026): the fold at initialisation. Numbers:
+% project7_retention/analysis/fold_init_numbers.py -> reports/data/fold_init_numbers.csv (macros \FoldInit...).
+% Y1 step-0 values are the Part 1 workstream's (part1_20261120/networks/Y1_0.jsonl, copied); the trained Y1
+% values that show the split are theirs to add. X0.1 has no step-0 checkpoint; its first checkpoint is used.
+% The partial merge of heading-distinguished places at step 0 is the Part 1 result in EXPERIMENT_LEDGER.md section 33
+% (required index 0.97-1.04, heading-distinguished 0.02-0.62); not yet a macro here.
+% FLAG (21 Nov 2026, audit task 6): the Y1 forbidden-merge index reads 0.981 on a shuffled code with no position
+% information. The step-0 Y1 sentence below (\FoldInitYMin--\FoldInitYMax) cannot be read as merging until it is
+% compared with a shuffle or sham baseline. EXPERIMENT_LEDGER.md section 38.
+% UPDATE (22 Nov 2026, audit R/followup/y1_step0_baseline.csv, 15 conditions x 5 seeds): at step 0 the index is above
+% the sham in 15 of 15 conditions (by 0.006 to 0.546) and below the shuffled-code value in 14 of 15 (exception
+% Y1_s4_harmonic2, near-chance decoding). The sentence may stand only if it states both baselines, through macros.
+\paragraph{Look-alike places start merged before any training.}
+We measure folding with a fold index, one minus the aliasing gap: the mean distance between the population
+vectors of look-alike places, divided by the mean distance between random pairs of places (one when look-alike
+places share a code, near zero when they are as different as random places). Before any training, the
+translated-room networks already fold the two rooms: the fold index is \FoldInitRoomsStart{} (median over
+\FoldInitRoomsN{} networks, range \FoldInitRoomsStartMin{}--\FoldInitRoomsStartMax{}). This is what a network
+that maps identical views to similar states would show; we have not tested that this is why. Untrained networks in the harmonic head-direction
+worlds (Y1) do the same: in \FoldInitYAbove{} of the \FoldInitYCond{} conditions whose arena has more rotations
+than the quotient, the decoder already confuses places related by rotations that the head-direction input
+could separate (off-quotient mass \FoldInitYMin{} to \FoldInitYMax{}, condition medians).
+Training then moves the fold in the direction the inputs allow. In the half-turn arena, after
+\FoldInitXFirstStep{} updates, the fold index is \FoldInitFullStart{} with the full compass and
+\FoldInitParityStart{} with the parity compass, and it falls to \FoldInitFullEnd{} and \FoldInitParityEnd{} by
+the end of training (median over \FoldInitXN{} networks each): learning splits the places that the head-direction
+input can tell apart. Without a compass it stays at \FoldInitConstStart{} to \FoldInitConstEnd{}. In the
+translated rooms, where only the corridor tells the rooms apart, it rises to \FoldInitRoomsEnd{}. Learning
+therefore does not start from an unfolded map: places with identical views start merged, and places that the
+head-direction input could separate start partly merged; training splits look-alike places
+where the inputs separate them and deepens the fold where they do not.

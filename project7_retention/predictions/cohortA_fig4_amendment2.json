@@ -1,0 +1,40 @@
+{
+ "amendment": {
+  "amends": {
+   "files": [
+    {
+     "content_sha256": "c02053f52d2bb39fc9bc8c100c520427025caa306328aec940d56dc5180b3f0a",
+     "file": "project7_retention/predictions/cohortA_fig4.json",
+     "file_sha256": "72d2dc27ceb28906f7f4b79c3ad3e757d47a26e8d630a84e5030531efa7b1493"
+    },
+    {
+     "content_sha256": "96ed7016d38387eacf00f0ff72fbe75e67fd23074bc3f82c61eef7e6ce1a34c8",
+     "file": "project7_retention/predictions/cohortA_fig4_amendment1.json",
+     "file_sha256": "ef56a917cfdd3d7302274e6715a61da987ebc4eb5b422e9eba41a43d55e5543a"
+    }
+   ]
+  },
+  "change1_code_tree": {
+   "command_change": "every command, including aggregate and figure: the prefix `cd ~/symm/repo && export ... PYTHONPATH=. && nice -n 19 ~/symm/venv/bin/python` becomes `cd ~/symm/scratch/cohort_fig246/fig4 && export ... PYTHONPATH=. && nice -n 19 ~/symm/venv/bin/python`; nothing else changes except the roots below.",
+   "tree": "~/symm/scratch/cohort_fig246/fig4 (read-only copy of ~/symm/repo with retention_l4.py 5dcc50ad restored from ~/symm/scratch/trees/V3y; manifest FROZEN_TREE_MANIFEST.json sha256 b85e3b9c33e2d1bf60a4f86e58c3e9b89f31d57011cd398a5399271742ed418b)",
+   "verified_files": "62 of 62 registered code and test files equal their registered sha256, checked file by file; the 5 registered prediction files (Y3, Y3b2, S2, Y3_analysis_1, Y3_analysis_2) equal their registered file sha256.",
+   "why": "~/symm/repo no longer holds the registered code: project7_retention/analysis/retention_l4.py is 01388a70 (registered 5dcc50ad), changed 21 November 2026 16:49 UTC after the registration (10:05 UTC). senses_retention.py imports it. Parent decision 23 November 2026: score from the registered code."
+  },
+  "change2_roots": {
+   "outputs": "unchanged: ~/symm/results/project7/senses_fig4_cohortA_20261121 (must not exist before).",
+   "selects": "Y3: `ls -d ~/symm/results/project7/gpu_mirror_*/runs/cohortA/Y3` gives 3 roots (61781406, 61781418, 61781421); they hold 95 networks (65 + 30 + 0): 19 worlds x seeds 25-29. S2: `.../runs/cohortA/S2` gives 3 roots holding 45 networks: 9 worlds x 5 seeds. Y3b2: `.../runs/Y3b2` gives 1 root (61781421) holding 40 networks of seeds 20-29; --seeds 25 26 27 28 29 selects 20: 4 worlds x 5 seeds. In all, 160 networks (95 + 20 + 45), no duplicate (spec hash, seed) pair, each with ckpt_final.pt, ckpt_80000.pt and ckpt_0.pt.",
+   "why": "Search roots are as amendment1 for Y3 and S2. The score command finds checkpoints by a recursive search for config.json under each root, so the extra folder level (runs/cohortA/<exp>/<exp>/<hash>/seed_*) does not matter. The Y3b2 root is unchanged."
+  },
+  "change3_wrapper": "Each registered command runs through ~/symm/private_helpers/tracked_fig246.py (sha256 873ba0d67c21ba5d768e08d88efffaad4b2e8e8ce4c895524abccb2392ba48f7) from the frozen tree: it puts the tree and the script folder on sys.path as `PYTHONPATH=.` does, sets torch threads to 4, stops the job above 1,900 MiB RSS, and writes the list of imported tree files that are not in the registered hash table (two entries, `_classes.py` and `_ops.py`, are torch modules with relative file names, not tree files). Environment otherwise as registered: OMP/OPENBLAS/MKL threads 4, nice 19, at most 2 jobs of this workstream at once, load governor pausing this task's jobs above load 40, `python -I` for helpers, results under ~/symm/results/project7.",
+  "dry_run": {
+   "comparison_script": "~/symm/private_helpers/compare_fig246.py (sha256 28a8f32884009fdcea75f61341fc844a3cd3cc30a087b7b9ac787649af4d405a)",
+   "result": "From the frozen tree: 10 of 10 score files (6 trained, 4 untrained) equal the stored senses_fig4_20261120/scores files: largest absolute difference 0.0 over 103 to 108 numeric leaves per file. The only differing field is the metadata key seeds_requested (added by the --seeds filter, as the registration states). Peak RSS of a dry job: 1,759 MiB (S2 s2_vision_L32), under the 1,900 MiB cap. The cohort commands keep their registered output folder. Resource line: the registration's 'at most 2 jobs of this workstream at once' becomes at most 4 jobs at once (task limit; each job is still one registered score command, run longest first).",
+   "what": "From the frozen tree, original seeds 20-24: trained scores for Y3 y3_floor_n1_r1, y3_odour_n1_r1, y3_wall_n2_r2, y3_vision_patch and S2 s2_touch_L8, s2_vision_L32, and untrained scores for Y3 y3_floor_n1_r1, y3_vision_patch, S2 s2_odour_L16, Y3b2 y3b2_vision, compared with senses_fig4_20261120/scores. Output ~/symm/results/project7/cohort_fig246_dryrun/fig4/. Y3b2 has no stored trained original score."
+  },
+  "kind": "path-only amendment. No rule, statistic, threshold, outcome, pass rule, falsifying sentence, seed set, decision rule or fixed input changes. Only the paths and the code tree named here change. Amendment1 stays in force for the Y3 and S2 roots.",
+  "scored_before_this_file": "no cohort A figure 4 network has been scored; the original-seed dry run read only checkpoints of seeds 20-24."
+ },
+ "content_sha256": "5a42950f9db67cb1b0d805bc1426cf4b1b20dafef12e2f16098ace5dcdb86972",
+ "experiment": "cohortA_fig4_amendment2",
+ "written_utc": "2026-11-23T15:07:49Z"
+}

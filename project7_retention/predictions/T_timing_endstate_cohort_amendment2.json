@@ -1,0 +1,84 @@
+{
+ "experiment": "T_timing_endstate_cohort_amendment2",
+ "amendment": {
+  "written_utc": "2026-11-22T10:39:48Z",
+  "amends": {
+   "project7_retention/predictions/T_timing_endstate_cohort.json": {
+    "content_sha256": "5809d894510aa48d651bd429cb26d2096f9467079c15f8b4aa5a2ded296934d6",
+    "file_sha256": "f4ee80846fa5a3449d9d6fea53b38fc4766652488713a6664a4017c2e96902fa"
+   },
+   "project7_retention/predictions/T_timing_endstate_cohort_amendment1.json": {
+    "content_sha256": "fdf98098d483fe5c2dd65479318df8d707314b70bb67fe4144784bd8b2fa30a0",
+    "file_sha256": "bc2326138cf5e1d70ce6cf222a2aa514e371dc3a902ed75cb12a3440cfebbf5d"
+   }
+  },
+  "decided_by": "parent agent under the owner's delegation (22 Nov 2026, after the original-seed exploratory co-primary)",
+  "written_before": "any cohort analysis and before the original-seed exploratory runs of tests 1 and 2; the original-seed co-primary (amendment 1) had been computed: by delay band 0 of 25 (0), 0 of 50 (0-5), 45 of 55 (5-16), 58 of 70 (> 16) below the calibrated range",
+  "question": "Does the below-range fraction separate worlds that must hold the cue from worlds that need not (a step), or does it grow with how long the cue must be held (graded)?",
+  "long_hold_indicator": {
+   "definition": "delay > 5.0 (timing.predictors delay)",
+   "why_not_an_oracle_flag": "no oracle field marks \"cue absent from the current input\" for every experiment: Y3 has informative_fraction per sense (floor 1.0, odour 0.19), but Y3b2, S2 and A2 oracles do not; the indicator is therefore operational",
+   "selection_note": "the cut was read from the original seeds; in the cohort every cut between 5.0 and 7.0 gives the same split (cohort delays at or below the cut: [0.0, 0.48957388939256574, 0.48973143759873616, 1.0, 5.0]; above: from 7.00 to 35.69). The A2 delay-5 worlds (compartments, odour_shared) hold the cue for about 5 steps and fall on the short side."
+  },
+  "test1_long_hold_equivalence": {
+   "set": "cohort networks of worlds with delay > 5.0 (21 worlds planned: S2 9, Y3 9, Y3b2 3)",
+   "quantity": "the amendment-1 below-range indicator (floor from all cohort networks)",
+   "model": "logistic regression of the indicator on log2(1 + delay)",
+   "bound": {
+    "value": 0.5,
+    "unit": "logit slope per doubling of (1 + delay)",
+    "justification": [
+     "the cohort long-hold delays span 2.20 doublings of (1 + delay) (7.00 to 35.69); a slope of 0.5 changes the odds by at most 3.00x over that span (centred on an 82% base rate, about 72% to 89%)",
+     "one third of the pooled original-seed slope (1.51 per doubling, exploratory, which mixes the step and any grading)",
+     "set before any test-1 number was computed on any seeds"
+    ],
+    "limitation": "a wide bound: equivalence rules out only a steep graded cost, not a shallow one"
+   },
+   "intervals": "world-clustered Wald (GLM binomial) 90% and 95%, and Firth profile penalised-likelihood 90% and 95% (not clustered)",
+   "rule": {
+    "equivalent": "both 90% intervals inside (-0.5, 0.5) (two one-sided tests at 0.05)",
+    "graded": "both 95% intervals above 0 and not equivalent",
+    "equivalent_with_small_effect": "both 95% intervals above 0 and both 90% intervals inside the bound",
+    "negative": "both 95% intervals below 0",
+    "inconclusive": "otherwise"
+   },
+   "predictions": {
+    "graded_holding_cost": "a positive slope outside the bound",
+    "must_hold": "equivalence"
+   }
+  },
+  "test2_model_comparison": {
+   "set": "all measurable cohort networks of the co-primary",
+   "models": [
+    "below ~ 1 + I(delay > 5)",
+    "below ~ 1 + log2(1 + delay)"
+   ],
+   "fit": "unpenalised maximum likelihood; when a group of the indicator is constant (for example no below-range network at delay <= 5) its contribution is the supremum 0 and the indicator coefficient is unbounded",
+   "rule": "delta AIC = AIC(continuous) - AIC(indicator), 2 parameters each: > 2 favours the long-hold indicator; < -2 favours continuous delay; otherwise no preference",
+   "reported": "the likelihood-ratio tests of adding each predictor to the other (1 df; not clustered by world, anticonservative; descriptive)",
+   "readings": {
+    "must_hold": "indicator favoured and test 1 equivalent",
+    "graded": "continuous favoured or test 1 graded",
+    "other": "reported as observed"
+   }
+  },
+  "separation": {
+   "interval": "the Firth estimate and 95% profile penalised-likelihood interval (Heinze and Schemper 2002) are the reported intervals for the amendment-1 co-primary and the family secondary",
+   "claim_rule": "a co-primary or family claim requires both the world-clustered Wald interval (amendment 1) and the Firth profile interval to exclude 0 on the same side (the stricter of the two; neither is relaxed)",
+   "limitation": "the Firth profile interval is not clustered by world"
+  },
+  "unchanged": "everything else in the base file and amendment 1, including the single analysis at completion or 2026-11-23T12:00Z",
+  "exploratory_original_seeds": "tests 1 and 2 (and the Firth intervals) on the 200 original-seed networks, computed after this file is frozen; labelled exploratory",
+  "code": {
+   "sha256": {
+    "project7_retention/analysis/audit/timing_cohort.py": "73712cc92594e10a4d4f761aa2b624f3308731113e308d771bb3644585276f8a",
+    "tests/project7_retention/test_audit_timing_cohort.py": "1dfde93e37d992468f0ab93c610c2a6c6ec6f6d3686cb267bb96667bc2550acc"
+   },
+   "functions": "timing_cohort.long_hold_equivalence, hold_model_comparison, firth_interval, firth_fit, firth_profile_ci; called by analyze and explore (key amendment2)",
+   "unchanged_check": "removing the amendment-2 block reproduces the amendment-1 hash of timing_cohort.py",
+   "tests": "tests/project7_retention/test_audit_timing_cohort.py: 14 passed (22 Nov 2026, cpu-angad)"
+  }
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "149956c8de06d4b053280d9ee110e2d2b30f75234354f0d59715976bc8e356e3"
+}

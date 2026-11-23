@@ -1,0 +1,115 @@
+{
+ "experiment": "L4pilot_value",
+ "amendment": {
+  "status": "PILOT, EXPLORATORY AND DESCRIPTIVE (owner approval of the pilot; parent decision 21 November 2026 after 17:20 UTC); not a registered L4 test; 2 seeds",
+  "amends": "predictions/L4pilot_value.json",
+  "amends_hashes": {
+   "content_sha256": "4d1a5138c32822d1b7230521438c04c4685fb5d7f83c3c06a5c64e9824cd079f",
+   "file_sha256": "017780a826f6b1d4d786169a11a8fc41066c71f68afab96c5e4cadf4b02e6835"
+  },
+  "why": "the trainer cannot fit the registered worlds: bridge._offset (training/bridge.py) refuses a predicted channel whose means span more than 1, and the payoff means are +-a, so a <= 0.5 (1.59x the registered 80/255); the levels a = 4x, 8x, 16x (spans 2.51 to 10.04) are refused, and a = 0.5 gives V5 below the target. No world of L4pilot_value.json was trained or handed to the trainer",
+  "replaces": {
+   "worlds": "cue lag L = 6 at the registered amplitude a = 80/255 with payoff_views 64 and 128 (lagged.make_lagged(**pomdp_derived._T, L=6, payoff_views=v)); the same knob as the L4 payoff sweep (l4_payoff_views_v2 to v16)",
+   "V5_last_room": {
+    "v64": 1.4402797461744382e-05,
+    "v128": 2.2101747377658653e-05,
+    "source": "cpu-angad:~/symm/results/project7/L4_scoring_seeds20-24/diagnostics/pilot_v5_L6_v64.json and pilot_v5_L6_v128.json (lean V5; it reproduces all 9 stored sheet V5 values exactly, v5_recomputed.json)"
+   },
+   "level_rule": "corrected: rooms_translation has no split time in the record (L4_v2/analysis.json), so it is not a world that already split. The worlds that split are cue-lag L8, L32 and payoff v2, v4, v8, v16; the highest V5 among them is payoff v16, 4.661e-6 (recomputed), so the top level needs V5 >= 3 x 4.661e-6 = 1.398e-5. v64 gives 1.440e-5 (3.09x); v128 gives 2.210e-5 (4.74x)",
+   "success_criterion": "both networks (2 of 2, seeds 20 and 21) split at v128, on each oracle lag. Split as in L4 A5: retention_l4.split_time on drho4 >= 0.1 (SEI) from a checkpoint on, over the checkpoints scored. Exploratory and descriptive; the L4 wording '4 of 5' cannot be met with 2 seeds and is withdrawn",
+   "confound": "more payoff views also raise the payoff's share of the prediction loss (v64: 64 of 211 loss columns; v128: 128 of 275) and of the input (obs_dim 212 and 276 against 164 at v16). A split here shows that the split-rate floor can be crossed in these networks. It does not show that value alone crossed it. The value-zero control l4x_value_zero_L6 has one payoff column, so the world and its control also differ in input width",
+   "reused_networks": "the 1x level and the value-zero control at L = 6 are L4x's l4x_cue_lag_refractory_L6 and l4x_value_zero_L6, seeds 20 and 21, already scored in L4_scoring_seeds20-24/L4x (20,000 paths); at that level 0 of 5 networks split (L4x section 10)",
+   "scoring": "retention_l4.py drive --runs <pilot runs> --predictions predictions/L4pilot_value_amendment1.json --pilot-paths 20000 --chunk 100 --bin-quota 3000 --window --max-ckpts 10 --jobs 4 --threads 4, into its own folder; drho4 = rho4(pilot world) - rho4(l4x_value_zero_L6), same seed and checkpoint step, from the score files of the two folders (retention_l4.value_zero_of does not map the pilot tags, so this difference is computed by a separate script written before any pilot score exists and recorded beside the result). A world whose lag-4 bin has fewer than 200 states in a seed (amendment 7) is reported as not scorable",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21
+    ],
+    "source": "online"
+   },
+   "budget": "launch.plan + gpu_queue.price: 1.069 GPU h per level, 2.14 GPU h in total (approved ceiling 3)",
+   "trainer_instruction": "append to the cohort A instance whose queue ends first; launch no new instance"
+  },
+  "unchanged": "question and seeds of L4pilot_value.json"
+ },
+ "entries": {
+  "l4p_cue_lag_refractory_L6_v64": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 6,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "refractory": true,
+      "payoff_views": 64
+     }
+    },
+    "spec_hash": "c498f244df11fa7100620c525cb931b03016ad9512b919c38126a6713ef3baa9",
+    "tag": "l4p_cue_lag_refractory_L6_v64",
+    "obs_dim": 212
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21
+    ],
+    "source": "online"
+   }
+  },
+  "l4p_cue_lag_refractory_L6_v128": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 6,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "refractory": true,
+      "payoff_views": 128
+     }
+    },
+    "spec_hash": "c5fa0a1dee7d2abde79d1016036b0ccbf814710cd34b756f20d56bc0b8cf3580",
+    "tag": "l4p_cue_lag_refractory_L6_v128",
+    "obs_dim": 276
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "content_sha256": "f5cd701bcecf6550fa7fa1ee25e9a9daa860c618568dd4af0b8bfec64f689a6f",
+ "entries_sha256": "dc440a114f8ef9b3c96429440bbdc0233179802912224b28f7fcb9fc029663c6",
+ "written_utc": "2026-11-21T17:24:55+00:00"
+}

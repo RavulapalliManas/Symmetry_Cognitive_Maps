@@ -1,0 +1,370 @@
+% DRAFT for owner review (23 November 2026). Interventions on what the network keeps. Replaces the earlier stub.
+% Numbers: project7_retention/analysis/retention_paper_numbers.py -> reports/data/retention_paper_numbers.csv and
+% retention_paper_text.json (macros \Rt...); inputs are copies of cpu-angad result files in
+% reports/data/retention_inputs/, each with its source path and sha256 in MANIFEST.json.
+% Ledger: EXPERIMENT_LEDGER.md from line 4099 to the end (a later correction overrides an earlier entry).
+% Every result carries its label in the text: registered, exploratory or post hoc. A registered verdict is given by its
+% letter, together with the result that sits beside it.
+% Readings that were withdrawn are not results here: learning splits by value and delay; delay slows learning; retention
+% rather than acquisition in S2; inheritance of the step-0 code; a latch at acquisition or one latch or attractor mechanism;
+% tracking failure; latent dwell time; readout alignment as a signature; rate remapping; "networks merge where animals
+% separate" as a blanket claim. S*, the decoder classes and in-range status measure codes visible in the current input,
+% not retention, and are not used as retention measures.
+% The earlier stub of this section (value and delay as the contribution) is replaced: the value and delay sweeps of
+% Figure 3 are not reported in this draft.
+\section{What moves the causal ratio}
+\label{sec:hold}
+
+Section~\ref{sec:retention} measured how much of the ideal observer's prediction switch a network keeps, within each
+world. Here we intervene on the networks and ask which change moves the ratio inside a world. The interventions change the weight that the training loss
+gives to a cue (arms L and E), the cell of the network, the number of updates, the prediction horizon, and whether the
+room is supplied as input. We call the squared-error effect of a distinction on the next \MeHorizon{} predictions its
+value $V$ (Section~\ref{sec:worlds}). The loss-weight and training-time interventions bear on an account in which value
+sets how much of a distinction a network has learned to keep within a fixed budget of updates. We formed that account
+after seeing the ratios, so we report each intervention for what it changes, in two worlds of one geometry with
+$n=\RtArmN{}$ networks per cell, and we claim neither a threshold nor that value sets retention in general. The registered
+value claim of the Figure 3 sweeps is not supported (below).
+
+\paragraph{Supplying the room as input does not stop the maps from repeating.}
+The purpose of this test is to ask whether two rooms with identical interiors merge because holding the room costs the
+network too much, or because of the prediction objective. A fixed integrator of self-motion enters the predictive network
+as two input-only columns. It reads absolute position: the start cell plus the displacement that self-motion has
+accumulated, without drift. A yoked network receives the integrator computed from another path. We chose the absolute
+reading after a gate. The displacement from the start alone decodes the room at $\RtGateRelJunction$ against chance
+$\RtGateRelJunctionChance$ in the junction world, because the start is spread over the link, so a network would still have
+to hold the start and a negative result could not count. The absolute reading alone decodes the room at
+$\RtGateJunction$ in the junction world, where the room is identifiable, and at $\RtGateNone$ against chance
+$\RtGateNoneChance$ in the control world, where room entry is not self-motion. The integrator therefore separates the
+rooms at step 0 in the junction world without any learning.
+
+The registered primary is a positive paired drop in the between-room correlation $r$ from step 0 to the end of training,
+integrator minus yoked, in the junction world after \MeUpdatesDefault{} updates. It passes by its letter: the difference
+is positive in \RtThreePos{} of \RtThreeN{} pairs (one-sided sign test $p=\RtThreeP$; median $\RtThreeMed$, bootstrap
+\RtThreeCi\% interval $\RtThreeMedLo$ to $\RtThreeMedHi$). The registration attaches the reading ``the hold cost, removed by the integrator, explains the M6 merge'' to a pass of
+this primary. We do not draw it, because the input carries the pass. The difference at step 0 has median
+$\RtThreeStart$ (\RtThreeCi\% interval $\RtThreeStartLo$ to $\RtThreeStartHi$), and the paired differences follow it pair
+by pair (Pearson $r=\RtThreeTrack$, $n=\RtThreeN$, post hoc). The median $r$ is $\RtThreeStepZeroInt$ at step 0 with the integrator and
+$\RtThreeStepZeroYok$ with the yoked integrator, and $\RtThreeFinalInt$ and $\RtThreeFinalYok$ at the end ($n=\RtThreeN$ networks each; the
+registered descriptives). The maps still repeat, at the yoked level. The hidden state reads the room only partly. Room decoding with the
+integrator is $\RtThreeRoomStartInt$ at step 0 and $\RtThreeRoomEndInt$ at the end, against $\RtGateJunction$ from the input alone. With
+the yoked integrator it is $\RtThreeRoomStartYok$ at step 0 and $\RtThreeRoomEndYok$ at the end. In the control world the difference is
+positive in \RtThreeNonePos{} of \RtThreeN{} pairs ($p=\RtThreeNoneP$) and room decoding ends at $\RtThreeNoneRoomEnd$.
+The registration lists a second outcome, decode-but-repeat, for a network that carries the room and does not use it to separate its maps. The
+ledger records that this outcome was read after scoring, so the reading was not fixed in advance. It rests on the final $r$ of the
+integrator arm equalling the yoked arm's. We therefore do not conclude that the merge comes from the prediction objective. We state the
+observations for this architecture (\MeHidden{} units) and this training length (\MeUpdatesDefault{} updates), and no further. In the \RtValNMsix{} scored M6 worlds the room is worth
+little to prediction (mean $V$ from $\RtValMsixLowMant\times10^{\RtValMsixLowExp}$ to
+$\RtValMsixHighMant\times10^{\RtValMsixHighExp}$). The junction world, where this test runs, has no mean $V$ in the value table,
+because the registration did not score it, so we do not state its value. The networks read the room only partly, so the test does not say whether a network would
+separate the rooms where the room is worth more. We did not test which part of the prediction objective produces the merge.
+
+\paragraph{Raising the loss weight of a cue raises its causal ratio in two worlds, and lowering the weight lowers it.}
+Arm L divides the loss of each sense column by that column's variance. It raises the effective value of the cue, the
+oracle's squared prediction change under the arm's weights, from $\RtArmEffWallOrig$ to $\RtArmEffWallL$ in the wall world
+($\RtArmEffFoldWall$-fold, 90th percentile over anchors) and from $\RtArmEffOdourOrig$ to $\RtArmEffOdourL$ in the odour
+world ($\RtArmEffFoldOdour$-fold). Arm E scales the wall input and its prediction target together; this lowers the wall
+column's effective value to $\RtArmEEffWall$. The registered rule predicted a rise in $\rho_\Phi$ of at least
+\RtArmRise{} under arm L only where the effective value reaches \RtArmThreshold{}, and a change of less than \RtArmRise{}
+under arm E. Both predictions failed by their letter. Arm L stayed below the threshold in both worlds and $\rho_\Phi$
+rose from $\RtArmOrigWall$ to $\RtArmLWall$ in the wall world (network range $\RtArmOrigWallMin$ to $\RtArmOrigWallMax$
+against $\RtArmLWallMin$ to $\RtArmLWallMax$) and from $\RtArmOrigOdour$ to $\RtArmLOdour$ in the odour world
+($\RtArmOrigOdourMin$ to $\RtArmOrigOdourMax$ against $\RtArmLOdourMin$ to $\RtArmLOdourMax$). Arm E fell from
+$\RtArmOrigWall$ to $\RtArmEWall$ ($\RtArmEWallMin$ to $\RtArmEWallMax$). In both worlds the network ranges of the arms do
+not overlap; $n=\RtArmN$ networks per cell. These seeds, 20 to 22, chose the direction, so the direction is exploratory
+until the fresh seeds below. The registered decoder-based test does not agree with this result. The wall-minus-odour difference in decoder-based
+retention is $\RtLaDO$ in the original networks (\RtLaCi\% $t$-interval $\RtLaDOLo$ to $\RtLaDOHi$, $n=\RtLaSeeds$ seeds) and
+$\RtLaDL$ under arm L ($\RtLaDLLo$ to $\RtLaDLHi$), and its registered verdict is ``\RtLaVerdict''. The decoder difference falls
+under arm L and changes sign, while the causal ratio rises in both worlds. A decoder reads codes that are visible in the input, and
+the two measures compare different things: the decoder difference compares the two worlds, and we read the causal ratio only within a
+world. We do not compare causal ratios across worlds, and we do not reconcile the two results. Arm E has no registered verdict, and its decoder difference shows no change
+($\RtLaDOE$, $\RtLaDOELo$ to $\RtLaDOEHi$ for the original minus arm E difference). The interventions change the loss
+weight of the cue. They do not isolate its value: arm E scales input and target together, arm L reweights the optimisation
+of every sense column, and either may change the optimisation path in other ways.
+
+Seeds 23 to 31 confirm the direction. Seeds 20 to 22 chose the direction, so they are excluded from three paired tests
+registered before any ratio was computed for an arm L or arm E network of the new seeds (registration \RtHashConf{}, written
+\RtWhenConf{}; $n=\RtConfN$ pairs per test, exact one-sided sign-flip, Holm over \RtConfFamily{} tests). All three pass. Arm L
+exceeds the original networks in the wall world by a median of $\RtConfLWallMed$ (\RtConfCi\% bootstrap interval
+$\RtConfLWallLo$ to $\RtConfLWallHi$; \RtConfLWallPos{} of \RtConfN{} pairs; $p=\RtConfLWallP$, Holm $p=\RtConfLWallHolm$) and in
+the odour world by $\RtConfLOdourMed$ ($\RtConfLOdourLo$ to $\RtConfLOdourHi$; \RtConfLOdourPos{} of \RtConfN; $p=\RtConfLOdourP$,
+Holm $p=\RtConfLOdourHolm$). Arm E lies below the original networks in the wall world by $\RtConfEWallMed$ ($\RtConfEWallLo$ to
+$\RtConfEWallHi$; \RtConfEWallPos{} of \RtConfN; $p=\RtConfEWallP$, Holm $p=\RtConfEWallHolm$). The ratios are, wall: original
+$\RtConfRhoOrigWall$ ($\RtConfRhoOrigWallMin$ to $\RtConfRhoOrigWallMax$), arm L $\RtConfRhoLWall$ ($\RtConfRhoLWallMin$ to
+$\RtConfRhoLWallMax$), arm E $\RtConfRhoEWall$ ($\RtConfRhoEWallMin$ to $\RtConfRhoEWallMax$); odour: original
+$\RtConfRhoOrigOdour$ ($\RtConfRhoOrigOdourMin$ to $\RtConfRhoOrigOdourMax$), arm L $\RtConfRhoLOdour$ ($\RtConfRhoLOdourMin$ to
+$\RtConfRhoLOdourMax$). The same three tests on seeds 25 to 31 ($n=\RtConfSensN$; no earlier ratio exists for these networks)
+give the same direction in \RtConfSensPos{} of \RtConfSensN{} pairs each, $p\le\RtConfSensP$. These limits apply. It is not an
+independent replication: the code, the instrument, the worlds and the trainer are the same, and the world instance is
+one per world. The original odour networks are bimodal across seeds (\RtConfOdourLowN{} networks at most $\RtConfOdourLowMax$,
+\RtConfOdourHighN{} at least $\RtConfOdourHighMin$), and the training block cannot be separated from the seed, because the
+originals come from three training ensembles and the arms from one. In the odour world the difference for seed 28 is
+$\RtConfOdourWeakest$. Some earlier switch values existed for original
+networks of seeds 23 and 24, and the registration discloses them.
+
+\paragraph{The three contrasts also pass on matched anchors, which is a robustness check on the same networks and not a replication.}
+The numerator of the ratio sums the network's switch over all \RtQuota{} anchors per bin, and the denominator sums the ideal's
+over the anchors that the planted ideal keeps, about half of them (\RtMaKeptMin{} to \RtMaKeptMax{}). The ideal chooses that
+subset. We rescored the \RtMaNets{} confirmation networks on the ideal's anchors (registration \RtHashMa{}, written \RtWhenMa{},
+with the consequence of a failure stated in advance; every gate passes). All three contrasts pass, with Holm $p=\RtMaLWallHolm$
+each. Arm L exceeds the original networks in the wall world by a median of $\RtMaLWallMed$ ($\RtMaLWallLo$ to $\RtMaLWallHi$;
+\RtMaLWallPos{} of \RtConfN{} pairs) and in the odour world by $\RtMaLOdourMed$ ($\RtMaLOdourLo$ to $\RtMaLOdourHi$;
+\RtMaLOdourPos{} of \RtConfN{} pairs, $p=\RtMaLOdourP$), where seed 28 reverses ($\RtMaOdourReverse$). Arm E lies below the original
+networks in the wall world by $\RtMaEWallMed$ ($\RtMaEWallLo$ to $\RtMaEWallHi$; \RtMaEWallPos{} of \RtConfN{}). Table~\ref{tab:matched}
+gives the published and matched medians of each cell. All \RtMaRiseOdour{} of \RtMaOdourN{} odour networks rise on matched anchors,
+and the wall networks move both ways, so the odour ratios in the published tables are low. The ratios of the horizon and
+vision networks, of the arms on seeds 20 to 22, and of the per-world tables use the mismatched denominator. The extended-training
+and gated-cell networks were rescored on matched anchors (below).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Ratio $\rho_\Phi$ on all anchors (published) and on the anchors that the ideal keeps (matched), median over the
+fresh-seed confirmation networks ($n=\RtConfN$ per cell). Same networks, same code and worlds: a robustness check.}
+\label{tab:matched}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+World & Arm & Published & Matched \\
+\midrule
+Wall & original & \RtMaPubOrigWall & \RtMaMatOrigWall \\
+Wall & arm L & \RtMaPubLWall & \RtMaMatLWall \\
+Wall & arm E & \RtMaPubEWall & \RtMaMatEWall \\
+Odour & original & \RtMaPubOrigOdour & \RtMaMatOrigOdour \\
+Odour & arm L & \RtMaPubLOdour & \RtMaMatLOdour \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The registered value claim of the Figure 3 sweeps is not supported, and the contrast result rests on one level.}
+The registered analysis ran once on the cohort A seeds (\RtFScoreFiles{} score files). Table~\ref{tab:fig3} (Methods) lists
+every verdict beside the original-seed verdict where one exists. The value claim needs a rise in both value sweeps, with Holm
+correction, and it is \RtFValueClaim{}. The contrast sweep rises: the effect over the value range is $\RtFConEffect$
+(interval $\RtFConEffectLo$ to $\RtFConEffectHi$; slope positive in \RtFConPos{} of \RtFConSeeds{} seeds; $p=\RtFConPMant\times10^{\RtFConPExp}$; $n=\RtFConN$ networks).
+Two cautions apply. The contrast sweep raises input salience together with value, because the junction view is both the cue
+and the payoff, and this is the registered confound. The mixed-model fit also warns that its Hessian is not positive definite,
+so its interval is unreliable. The payoff sweep is inconclusive: $\RtFPayEffect$ ($\RtFPayEffectLo$ to $\RtFPayEffectHi$; \RtFPayPos{}
+of \RtFConSeeds{} seeds positive; $p=\RtFPayP$; $n=\RtFPayN$ networks). On the original seeds the same test reads $\RtFOPayEffect$
+($\RtFOPayEffectLo$ to $\RtFOPayEffectHi$; \RtFOPayPos{} of \RtFConSeeds{} seeds positive), after a code correction, because the
+registered test did not compute there. In the split-order tests, the cue-lag test, the payoff test, the pooled test and the
+six-lag test (L4x) all read ``no match'', and the contrast test reads ``\RtFConTauVerdict{}'' ($\tau=\RtFConTau$,
+$p=\RtFConTauP$, positive in \RtFConTauPos{} of \RtFConSeeds{} seeds). The contrast match rests on one level. The highest contrast
+splits in \RtFTopSplit{} of \RtFTopN{} networks, and the \RtFLowLevels{} lower levels split in \RtFLowSplit{} of \RtFLowN{}. In
+the cue-lag test only \RtFCueSplit{} of \RtFCueNets{} networks split within training (original seeds: \RtFOCueSplit{} of
+\RtFOCueNets{}), and in the six-lag test \RtFLxSplit{} of \RtFLxNets{} (original: \RtFOLxSplit{}). The split instrument limits
+all of these. Planted in real states at strength zero, it reports a split in \RtFFalseEight{} of \RtFFalseNEight{} draws at lag 8
+and \RtFFalseThirtyTwo{} of \RtFFalseNThirtyTwo{} at lag 32, above its registered bar. Its recovery of a planted strength of
+\RtFRecPlanted{} is $\RtFRecEight$ at lag 8 and $\RtFRecThirtyTwo$ at lag 32, so its floor depends on lag, and the cue-lag
+order test is confounded by construction. The six-lag splits (\RtFLxSplit{} of \RtFLxNets{}) are about as many as the instrument
+reports at zero signal.
+
+The original seeds give the same contrast result. The contrast sweep rises ($\RtFOConEffect$, interval $\RtFOConEffectLo$ to
+$\RtFOConEffectHi$; \RtFOConPos{} of \RtFOConSeeds{} seeds positive; $p=\RtFOConPMant\times10^{\RtFOConPExp}$; $n=\RtFOConN$ networks), with
+the same Hessian warning. The payoff sweep gives $p=\RtFOHolmP$ in the Holm correction, so the value claim is \RtFOValueClaim{} on
+the original seeds as well. The contrast A5 test reads ``\RtFOConTauVerdict{}'' ($\tau=\RtFOConTau$, $p=\RtFOConTauP$, \RtFOConTauPos{} of
+\RtFOConSeeds{} seeds), and again the highest level splits in \RtFOTopSplit{} of \RtFOTopN{} networks and the lower levels in
+\RtFOLowSplit{} of \RtFOLowN{}. The pooled test of section 8 reads ``\RtFOPoolAVerdict{}'' on the original seeds ($\tau=\RtFOPoolATau$,
+$p=\RtFOPoolAP$, \RtFOPoolAPos{} of \RtFOPoolASeeds{} seeds, against a registered bar of \RtPsBarK{} of \RtPsBarN{}; \RtFOPoolPairs{} pairs)
+and ``\RtPsPoolVerdict{}'' on the cohort ($\tau=\RtPsPoolTau$, $p=\RtPsPoolP$, \RtPsPoolPos{} of \RtPsPoolSeeds{} seeds against a registered
+bar of \MePooledBarK{} of \MePooledBarN{}, fixed in an amendment before scoring). The pooled test fails to replicate. The
+``untestable'' row applies to it on both sets: its strongest condition, payoff with the most views, dominates the other
+\RtPsDominated{} of \RtPsConditions{} conditions by $V$, and it splits in \RtPsOStrong{} of \RtPsOStrongOf{} networks on the original seeds and
+\RtPsStrong{} of \RtPsStrongOf{} on the cohort, against the bar of \RtUtBar{} of \RtUtOf{}. Without every contrast world the pooled test
+reads ``\RtPsOPoolNoConVerdict{}'' on the original seeds ($\tau=\RtPsOPoolNoConTau$, $p=\RtPsOPoolNoConP$) and ``\RtPsPoolNoConVerdict{}'' on the
+cohort ($\tau=\RtPsPoolNoConTau$, $p=\RtPsPoolNoConP$).
+
+Post hoc, the contrast result is one level. The contrast ratio at lag 4 on the original seeds ($n=\RtPsLevelN$ networks per
+level) is $\RtPsLevelCFive$, $\RtPsLevelCTen$, $\RtPsLevelCTwenty$, $\RtPsLevelCForty$ and $\RtPsLevelCEighty$ at the five lower levels and
+$\RtPsLevelCOneFortyFour$ at the highest. Without the highest level the contrast A1 test reads ``\RtPsONoTopAOneVerdict{}'' on the original
+seeds ($\RtPsONoTopEffect$, interval $\RtPsONoTopEffectLo$ to $\RtPsONoTopEffectHi$, $p=\RtPsONoTopP$) and ``\RtPsNoTopAOneVerdict{}'' on the
+cohort ($\RtPsNoTopEffect$, $\RtPsNoTopEffectLo$ to $\RtPsNoTopEffectHi$), and the A5 test reads ``\RtPsONoTopAFiveVerdict{}'' on both
+sets (\RtPsONoTopSplit{} of \RtPsONoTopNets{} networks split). Dropping any one of the five lower levels leaves the rise and the match in
+place on both sets (\RtPsOOthersKept{} of \RtPsOthersLevels{} levels on the original seeds and \RtPsOthersKept{} of \RtPsOthersLevels{} on the cohort). The Figure 3 contrast result is therefore one level,
+confounded with input salience, and it is not evidence for a graded effect of value. We offer no explanation of why that level
+differs.
+
+The outcome table of Figure 3 was bound to tests on 21 November, after the original-seed verdicts and before any cohort verdict.
+Under that binding, a value verdict other than ``rise'' in both sweeps meets its row for a failed L4, and the value claim above is
+that verdict. A further row, added after the original-seed scores, calls a split-order test untestable when fewer than \RtUtBar{}
+of \RtUtOf{} networks split in the sweep's strongest condition. By that row the cue-lag test is \RtUtCueVerdict{} (\RtUtCueStrong{} of
+\RtUtOf{} networks split at the shortest lag; original seeds \RtUtOCueStrong{}) and the payoff test is \RtUtPayVerdict{} (\RtUtPayStrong{}
+of \RtUtOf{} at the largest view count; original seeds \RtUtOPayStrong{}), and the contrast test is \RtUtConVerdict{} (\RtUtConStrong{} of
+\RtUtOf{} at the highest contrast). We report each registered verdict, ``no match'' for cue-lag and payoff, together with this row.
+The row does not cover the value claim, which is an A1 test.
+
+The value pilot is exploratory and descriptive, with \RtPvSeeds{} seeds per level. The registered worlds could not be trained,
+because the trainer refuses a predicted channel whose means span more than \RtPvSpan{}. The pilot raised the value instead by
+the number of payoff views, at the shortest scorable cue lag, to $V_5=\RtPvLowVMant\times10^{\RtPvLowVExp}$ with \RtPvLowViews{} views and
+$\RtPvHighVMant\times10^{\RtPvHighVExp}$ with \RtPvHighViews{}. Its success criterion, \RtPvCriterion, is \RtPvMet: \RtPvLowSplit{} of
+\RtPvLowN{} networks split at the lower level and \RtPvHighSplit{} of \RtPvHighN{} at the higher, as did \RtPvCtlSplit{} of 2 at the
+registered amplitude.
+
+\paragraph{A contrast world with lower value splits more often than a payoff world, which runs against a general value account.}
+The mean five-step value $V_5$ is $\RtFVconMant\times10^{\RtFVconExp}$ in the highest-contrast world and
+$\RtFVpayMant\times10^{\RtFVpayExp}$ in the payoff world with the most views, \RtFVfold{} times larger. The highest-contrast world
+splits in \RtFTopSplit{} of \RtFTopN{} networks and the payoff world in \RtFVsixSplit{} of \RtFVsixN{}. A general account in which
+the value of a distinction sets how soon it is kept predicts the opposite order. This comparison is post hoc, and it compares one pair of worlds. The two scores
+differ in kind: the contrast scores read a derived distinction and the payoff scores read the room that was last left. The
+comparison does not isolate value either, since contrast raises salience with value. It stands beside the loss-weight results
+above: within one world, the loss weight of a cue moves the ratio, and across the Figure 3 worlds $V_5$ does not order the splits.
+
+\paragraph{Under a gated cell, the causal ratio and the registered decoder strength disagree in two worlds.}
+We replaced the cell by a gated cell in \RtGruNWorlds{} Y3 worlds with \RtGruSeeds{} seeds each. The registered primary, an
+interaction of cell and delay on above-limit decoder strength $S^{*}$, did not show the predicted effect. The registration predicted a slope above zero, with the interval above zero, and says that an interval that contains zero or lies below it counts against H-hold's gating account. The slope is
+$\RtGruSlope$ (95\% interval $\RtGruSlopeLo$ to $\RtGruSlopeHi$, $\RtGruDf$ degrees of freedom), from \RtGruNUsed{} of
+\RtGruNWorlds{} worlds, with \RtGruAboveGru{} of \RtGruNNets{} gated and \RtGruAboveTanh{} of \RtGruNTanh{} tanh networks above
+the detection limit. The test is weak at that many degrees of freedom. The causal ratio rises in the same cell. It goes from
+$\RtArmOrigWall$ to $\RtGruRhoWall$ in the wall world (network range $\RtGruRhoWallMin$ to $\RtGruRhoWallMax$) and from
+$\RtArmOrigOdour$ to $\RtGruRhoOdour$ in the odour world ($\RtGruRhoOdourMin$ to $\RtGruRhoOdourMax$), at unchanged effective
+value (exploratory, $n=\RtGruNCell$ networks each). In the same two worlds the mean above-limit decoder strength differs
+between the cells by only $\RtGruDWall$ and $\RtGruDOdour$ log$_{10}$ units. The two measures therefore disagree in two worlds,
+and we do not conclude from them that gating raises the use of the cue. The ratio is exploratory with $n=\RtGruNCell$, and
+$S^{*}$ reads codes that are visible in the current input. In the vision world the ratio goes from $\RtGruVisionOrig$ to
+$\RtGruRhoVision$ ($\RtGruRhoVisionMin$ to $\RtGruRhoVisionMax$), and the three networks differ widely (ratio at lag 1
+$\RtGruVisionLagOneA$, $\RtGruVisionLagOneB$ and $\RtGruVisionLagOneC$), so we report it without a reading. On matched anchors the gated cell is above the original in \RtMbGruAboveMat{} of \RtMbGruPairs{}
+pairs by seed, as it is on all anchors (\RtMbGruAbovePub{} of \RtMbGruPairs{}), with \RtMbGruWallN{}, \RtMbGruOdourN{} and
+\RtMbGruVisionN{} seeds in the wall, odour and vision worlds (Table~\ref{tab:matchedb}). These are values only, with no registered
+ratio test and no claim of significance. The parameter counts of the two cells are not matched.
+
+\paragraph{More updates raise the causal ratio in the wall world, and the odour curve is not monotone.}
+We continued the wall and odour networks from \MeUpdatesDefault{} updates to \MeUpdatesLfour{} at the same settings.
+Two readings were registered. The finite-training plateau reading is \RtExtPlateau{}. Its rule asks for a mean ratio above
+\RtExtBar{}, the registered partial-class bar that the planted holds led us to withdraw, in a world at \MeUpdatesLfour{} updates, or for a positive rise with monotone world means. The wall world meets
+the first condition ($\RtExtWallC$). The monotone condition is \RtExtOdourMonotone{} in the odour world, so the odour world
+does not meet the second. The equilibrium-floor reading is \RtExtFloor{}. The ratio in the wall world is $\RtExtWallA$, $\RtExtWallB$ and $\RtExtWallC$ at \MeUpdatesDefault{},
+\RtExtMid{} and \MeUpdatesLfour{} updates, and every one of its \RtExtNPerWall{} networks rises at both steps. In the odour
+world it is $\RtExtOdourA$, $\RtExtOdourB$ and $\RtExtOdourC$, and \RtExtOdourFall{} of \RtExtNPerOdour{} networks fall
+from \RtExtMid{} to \MeUpdatesLfour{} updates. The rise from \MeUpdatesDefault{} to \MeUpdatesLfour{} updates is
+$\RtExtAll$ over all \RtExtN{} networks (\RtExtCi\% $t$-interval $\RtExtAllLo$ to $\RtExtAllHi$), $\RtExtWallDelta$ in the
+wall world ($\RtExtWallDeltaLo$ to $\RtExtWallDeltaHi$) and $\RtExtOdourDelta$ in the odour world ($\RtExtOdourDeltaLo$ to
+$\RtExtOdourDeltaHi$). The short hold at \MeUpdatesDefault{} updates is therefore not a floor in the wall world. The odour
+curve is not explained by a speed alone, and we have not tested why it falls. On matched anchors the registered readings are
+unchanged (plateau \RtMbReadMatchedFiniteTrainingPlateau{}, floor \RtMbReadMatchedEquilibriumFloor{}), and the rise over all
+\RtExtN{} networks is $\RtMbExtMat$ ($\RtMbExtMatLo$ to $\RtMbExtMatHi$) against $\RtMbExtPub$ published. The wall ratio is
+$\RtMbExtMatWallA$, $\RtMbExtMatWallB$ and $\RtMbExtMatWallC$ at the three step counts, and its change from \RtExtMid{} to
+\MeUpdatesLfour{} updates is $\RtMbExtMatWallLate$ matched against $\RtMbExtPubWallLate$ published, so the wall ratio changes little in that interval, by $\RtMbExtMatWallLateA$, $\RtMbExtMatWallLateB$ and
+$\RtMbExtMatWallLateC$ in the three networks ($n=3$, no interval). The odour ratio is $\RtMbExtMatOdourA$, $\RtMbExtMatOdourB$ and $\RtMbExtMatOdourC$, and it
+falls from \RtExtMid{} to \MeUpdatesLfour{} updates in \RtMbOdourFallMat{} of \RtExtNPerOdour{} networks (Table~\ref{tab:matchedb}).
+The continued runs draw a new
+noise stream after \MeUpdatesDefault{} updates, and we did not run the registered extrapolation to larger training times.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Ratio $\rho_\Phi$ on all anchors (published) and on the anchors that the ideal keeps (matched): extended training
+($n=3$ networks per world; mean) and the gated cell against the original (range over seeds; $n=\RtMbGruWallN$, \RtMbGruOdourN{} and
+\RtMbGruVisionN{} in the wall, odour and vision worlds). Same networks: a robustness check, values only for the gated cell.}
+\label{tab:matchedb}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Group & Quantity & Published & Matched \\
+\midrule
+Extended, wall & ratio at \MeUpdatesDefault, \RtExtMid, \MeUpdatesLfour{} updates & \RtMbExtPubWallA, \RtMbExtPubWallB, \RtMbExtPubWallC & \RtMbExtMatWallA, \RtMbExtMatWallB, \RtMbExtMatWallC \\
+Extended, odour & same & \RtMbExtPubOdourA, \RtMbExtPubOdourB, \RtMbExtPubOdourC & \RtMbExtMatOdourA, \RtMbExtMatOdourB, \RtMbExtMatOdourC \\
+Extended, all six & rise from \MeUpdatesDefault{} to \MeUpdatesLfour{} updates & $\RtMbExtPub$ ($\RtMbExtPubLo$ to $\RtMbExtPubHi$) & $\RtMbExtMat$ ($\RtMbExtMatLo$ to $\RtMbExtMatHi$) \\
+Extended, wall & change, \RtExtMid{} to \MeUpdatesLfour{} updates & $\RtMbExtPubWallLate$ & $\RtMbExtMatWallLate$ \\
+Gated cell, wall & original, range & \RtMbOrigWallPubMin{} to \RtMbOrigWallPubMax & \RtMbOrigWallMatMin{} to \RtMbOrigWallMatMax \\
+ & gated cell, range & \RtMbGruWallPubMin{} to \RtMbGruWallPubMax & \RtMbGruWallMatMin{} to \RtMbGruWallMatMax \\
+Gated cell, odour & original, range & \RtMbOrigOdourPubMin{} to \RtMbOrigOdourPubMax & \RtMbOrigOdourMatMin{} to \RtMbOrigOdourMatMax \\
+ & gated cell, range & \RtMbGruOdourPubMin{} to \RtMbGruOdourPubMax & \RtMbGruOdourMatMin{} to \RtMbGruOdourMatMax \\
+Gated cell, vision & original, range & \RtMbOrigVisionPubMin{} to \RtMbOrigVisionPubMax & \RtMbOrigVisionMatMin{} to \RtMbOrigVisionMatMax \\
+ & gated cell, range & \RtMbGruVisionPubMin{} to \RtMbGruVisionPubMax & \RtMbGruVisionMatMin{} to \RtMbGruVisionMatMax \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The prediction horizon is not a clear lever.}
+We trained the wall and odour worlds from scratch with horizons $k=1$, $k=\MeHorizon$ (a fresh arm) and $k=20$
+($n=\RtHorNCell$ networks per horizon and world, \RtHorN{} in all). The registered primary reads the ratio at each arm's
+own required median lag, and it failed: stratified Jonckheere-Terpstra $p=\RtHorPFresh$ with the fresh $k=\MeHorizon$ arm
+and $p=\RtHorPOrig$ with the original $k=\MeHorizon$ networks. The test compares different lags, because the wall world's
+required lag falls to \RtHorLagOne{} step at $k=1$, where the ratio reads $\RtHorFirstWall$. A secondary read every arm at the lag of
+the $k=\MeHorizon$ world (\RtHorFixedLagWall{} steps in the wall world, \RtHorFixedLagOdour{} in the odour world). The
+amendment that fixed these lags was written after the $k=1$ networks were scored and before the $k=20$ networks were
+scored, so we call this test post hoc. Its registered outcome reads ``\RtHorFixedOutcome'' ($p=\RtHorPFixed$, $n=\RtHorN$; the rule needs the
+stratified $p$ below 0.05 and the ordering $k=1<k=\MeHorizon<k=20$ in every world mean, which \RtHorFixedOrdering). The result is marginal: $p$ is just below the bar, with
+$n=\RtHorNCell$ networks per cell. In the wall world the means are
+$\RtHorFixWallOne$, $\RtHorFixWallFive$ and $\RtHorFixWallTwenty$ for $k=1$, $\MeHorizon$ and 20, and in the odour world
+$\RtHorFixOdourOne$, $\RtHorFixOdourFive$ and $\RtHorFixOdourTwenty$. Neither world alone reaches $p<0.05$ (wall
+$p=\RtHorPFixedWall$, odour $p=\RtHorPFixedOdour$), and the odour means stay at or below $\RtHorFixOdourTwenty$. We do not report the horizon as
+a lever, because the registered primary failed and the fixed-lag test is marginal and post hoc in its lags.
+
+\paragraph{A comparison of mean value with the ratio across worlds is not supported.}
+We computed a rank correlation of the mean value $V$ of each world with its ratio, chosen after other world statistics failed
+to separate the worlds. It is post hoc, and we do not report it as evidence. The planted holds show that the ratio is not
+comparable across worlds (Section~\ref{sec:ratio}), so no comparison of it across worlds can support a value account. The
+loss-weight and training-time interventions above are the evidence within a world.
+
+\paragraph{Learning a second world erodes the first, and relearning is fast.}
+A network trained on world A, then on world B, then again on A, is compared with a network that continues on A. We report
+the registered verdicts by their letters. H1, that B erodes A beyond drift, is supported: the contrast is $\RtClOne$
+(interval $\RtClOneLo$ to $\RtClOneHi$, $n=\RtClOneN$ networks, Holm $p=\RtClOneHolm$). The vision world
+alone gives $\RtClVision$ and the other worlds $\RtClRestMin$ to $\RtClRestMax$. H2, that interleaving protects A, is
+contradicted on the registered measure ($\RtClTwo$, interval $\RtClTwoLo$ to $\RtClTwoHi$, $n=\RtClTwoN$ sources), which does not fit the
+interleaved networks, and the refit-decoder secondary goes the other way ($\RtClTwoRefit$, $\RtClTwoRefitLo$ to $\RtClTwoRefitHi$). H3, that worlds
+which supply the input survive better, is contradicted ($\RtClThree$, interval $\RtClThreeLo$ to $\RtClThreeHi$, $n=\RtClThreeNA$ and
+$\RtClThreeNB$ networks), driven by the vision world. H4, a freeze crossover, is not supported ($\RtClFour$, interval $\RtClFourLo$ to
+$\RtClFourHi$, $n=\RtClFourNA$ and $\RtClFourNB$ networks), and no content predictor of H5 is supported. H6, savings on return, is supported at
+$\RtClSix$ ($\RtClSixLo$ to $\RtClSixHi$) and saturated, because recovery is within the first logged points. H7, that
+learning A speeds learning of B, is supported (ln AUC ratio $\RtClSeven$, $\RtClSevenLo$ to $\RtClSevenHi$, $n=\RtClSevenN$).
+The write-versus-hold contrast is not separated by its registered verdict ($\RtClHold$, $\RtClHoldLo$ to $\RtClHoldHi$,
+$n=\RtClHoldN$). Its two parts differ in what the data show. The write component $E_{\mathrm{write}}$ is $\RtClEwrite$
+($\RtClEwriteLo$ to $\RtClEwriteHi$, excluding zero) and the hold component $E_{\mathrm{hold}}$ is $\RtClEhold$
+($\RtClEholdLo$ to $\RtClEholdHi$, including zero). In the exploratory secondaries, $E_{\mathrm{hold}}$ with the recurrent
+weights frozen is $\RtClFrzHold$ ($\RtClFrzHoldLo$ to $\RtClFrzHoldHi$) and $E_{\mathrm{write}}$ with the input weights frozen
+is $\RtClFrzIn$ ($\RtClFrzInLo$ to $\RtClFrzInHi$). In an
+exploratory secondary, survival is lower when world B makes the cue redundant than under the natural second world, by
+$\RtClSone$ ($\RtClSoneLo$ to $\RtClSoneHi$, $n=\RtClSoneN$). The registered interference curve was not run, so this draft
+does not separate erosion by new views from erosion by lost value.
+
+\paragraph{The cohort timing analyses read input visibility, and none of them supports a claim that delay slows learning.}
+The registered cohort analysis (\texttt{T\_timing\_endstate\_cohort} and its six amendments) ran once, when all \RtTcN{}
+networks in \RtTcWorlds{} worlds (\RtTcPerWorld{} per world) had been measured. It uses decoder strength $S^{*}$, in-range
+status and split time. These are input-visibility measures: they read codes visible in the current input, not retention, and
+the registered check of the timing decoder's floor failed. Table~\ref{tab:timing} (Methods) gives every registered verdict
+with its numbers. Validation passes. The end-state difference $D$ supports no claim. Its registered reason (amendment 1) is that $D$ alone measures strength conditional on reaching
+the calibrated range and cannot see an effect that keeps networks below it. In addition, \RtTcDLowDelay{} of its
+\RtTcDN{} networks lie in worlds with delay of at most 5. The co-primary, networks below the calibrated range against delay,
+is not claimed: the Wald interval holds zero, the Firth interval excludes it, and the rule needs both. The Y3 and Y3b2
+secondary meets its rule, but delay is confounded with cue type there, because every Y3 world with delay of at most 5 is a
+floor-cue world. The long-hold test is inconclusive. The Cox secondary meets its rule but conditions on $S^{*}$, which partly
+defines acquisition, so the cohort supports no claim that delay slows learning. The inheritance test is not informative by
+its guard. A5 (prediction frequency) and A6 (input-only readout strength) are confirmed by rule on new seeds of the same
+worlds, with Spearman $\rho=\RtTcFiveRho$ and $\RtTcSixRho$ over \RtTcWorlds{} worlds. Their predictors are constants of each
+world, so they replicate over seeds and not over worlds, and \RtTcFiveDiffer{} of \RtTcFivePairs{} frequency-matched world pairs
+in A5 differ by at least one half in in-range fraction.
+
+% DRAFT for owner review (24 November 2026). Figure 4 on the cohort networks (seeds 25 to 29), scored once. Numbers: macros \RtHFour...
+% (inputs fig4_cohort_stats.json and fig4_cohort_stats_untrained.json). Label: registered (cohortA_fig4.json and its amendments).
+\paragraph{On the cohort, the registered falsifying outcome of Figure 4 is met at matched bound, and the claim of a delay effect on the decoder score there fails.}
+The quantity is the change $\Delta q$ of the decoder score $q$ from the untrained to the trained network of one seed, in each
+world. $q$ is the held-out accuracy of a linear decoder of the break's class, rescaled between chance and the accuracy of the ideal
+observer's own guess. It reads codes that are visible in the current input, so it measures input-visible codes and not retention.
+The registered falsifying outcome has three parts, and two of them are met. At matched scored bound (Y3b2), the slope of $\Delta q$ on
+$\log_{2}(1+\text{delay})$ is $\RtHFourMatched$ ($\RtHFourMatchedLo$ to $\RtHFourMatchedHi$, $n=\RtHFourSeeds$ seeds), and it is negative in
+\RtHFourMatchedNeg{} of \RtHFourSeeds{}. The interval includes zero, and the registered falsifier names that case. The concordance on the
+determined pairs of Y3b2 is positive in \RtHFourTauPos{} of \RtHFourSeeds{} seeds (mean $\tau=\RtHFourTau$), and the registered bar is \RtHFourTauBar{}.
+The third part, that sense terms improve the pooled fit, is not met on the cohort: $p=\RtHFourSenseP$ over \RtHFourWorlds{} worlds. On the
+original seeds 20 to 24 that part was met, with $p=\RtHFourOrigSenseP$ (read from the ledger, not recomputed).
+The pooled slope over all value-carrying worlds is $\RtHFourPooled$ ($\RtHFourPooledLo$ to $\RtHFourPooledHi$), negative in
+\RtHFourPooledNeg{} of \RtHFourSeeds{} seeds, and its registered rule (interval below zero) is \RtHFourPooledVerdict{}. The pooled slope does not
+separate delay from the bound of the scored states. The matched arm holds the bound fixed, and there the interval includes zero.
+We do not read the pooled slope as an effect of delay.
+Y3b2 contrasts a floor world at delay $\RtHFourYbDelayFloor$ with wall, odour and vision worlds at delays of $\RtHFourYbDelayMin$ to $\RtHFourYbDelayMax$ steps.
+Its $V_5$ varies \RtHFourYbVFold-fold, and every vision pair is confounded by value ($V_5=\RtHFourYbVisionV$ in the vision world).
+The registered main information control is S2, which holds the bound and the value fixed while the delay varies within each sense. The
+stats file gives no S2 statistic of its own. The S2 networks are among the \RtHFourTableRows{} networks of the pooled slope. Post hoc, from the same
+table (it reproduces the stored pooled and matched slopes), the slope over the \RtHFourSTwoWorlds{} S2 worlds alone is $\RtHFourSTwoSlope$ ($\RtHFourSTwoSlopeLo$ to
+$\RtHFourSTwoSlopeHi$), negative in \RtHFourSTwoNeg{} of \RtHFourSTwoSeeds{} seeds. The registered direction of a delay effect is negative.
+The positive slope comes from the untrained networks. Beside it, post hoc, the slope of untrained $q$ is $\RtHFourSTwoQZeroSlope$
+($\RtHFourSTwoQZeroSlopeLo$ to $\RtHFourSTwoQZeroSlopeHi$), negative in \RtHFourSTwoQZeroNeg{} of \RtHFourSTwoSeeds{} seeds, and the slope of trained $q$ is
+$\RtHFourSTwoQSlope$ ($\RtHFourSTwoQSlopeLo$ to $\RtHFourSTwoQSlopeHi$), which includes zero. Trained $q$ lies between $\RtHFourSTwoQMin$ and
+$\RtHFourSTwoQMax$ in all \RtHFourSTwoWorlds{} worlds (world means; delays $\RtHFourSTwoDelayMin$ to $\RtHFourSTwoDelayMax$ steps, bound about
+$\RtHFourSTwoBoundMean$), near chance. A positive $\Delta q$ slope here is the loss of step-0 decodability with delay, not retention, and $q$ reads codes that are
+visible in the current input.
+The sense and information test (E3) has two parts. The first, that sense terms do not improve the fit, is met on the cohort and failed on the original seeds,
+as above. The second, that the residual variance of $\Delta q$ on delay is smaller than on the bound, is \RtHFourResVerdict{} on the cohort ($\RtHFourResDelay$ against
+$\RtHFourResBound$, $n=\RtHFourWorlds$ world means) and failed on the original seeds ($\RtHFourOrigResDelay$ against $\RtHFourOrigResBound$, read from the ledger).
+The file of untrained networks gives slopes of $q$ itself for untrained networks, $\RtHFourUntrPooled$ ($\RtHFourUntrPooledLo$ to
+$\RtHFourUntrPooledHi$) pooled and $\RtHFourUntrMatched$ ($\RtHFourUntrMatchedLo$ to $\RtHFourUntrMatchedHi$) at matched bound. They are not $\Delta q$,
+and we do not compare them with the slopes above.
+
+\medskip

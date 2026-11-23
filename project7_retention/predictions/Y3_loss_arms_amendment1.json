@@ -1,0 +1,67 @@
+{
+ "experiment": "Y3_loss_arms_amendment1",
+ "amendment": {
+  "written_utc": "2026-11-21T19:22:54Z",
+  "statement": "written after Y3_loss_arms.json was frozen (2026-11-21T19:05:15Z) and before any arm network was trained or scored; adds the trainer's facts and one registered scoring requirement; every rule of Y3_loss_arms.json stays as registered",
+  "amends": {
+   "file": "Y3_loss_arms.json",
+   "content_sha256": "0827d243b00260f207df806851b29a8b1a3d36b5257149e164510e30f8c1a05b",
+   "file_sha256": "44477408c01b7d62898ce25ed0b448c92bcf67e62892e07e02d394decf564010"
+  },
+  "tree": {
+   "name": "V3y",
+   "path": "cpu-angad ~/symm/scratch/trees/V3y",
+   "record": "TREE_RECORD.json",
+   "record_sha256": "245f51de26bb61441a7f3dd2c2ab9bf027d3d8d86df4c2baede075ff5226a838",
+   "base": "V3 (record matches the original Y3 run folders; train.py 0251635d51fe, launch.py eaab26b5caf1)",
+   "changes": [
+    "bridge.py: Column.gain (default 1.0, recorded in the layout only when not 1.0); layout(world, gains); encode applies (sample + offset) * gain",
+    "sampler.py: OnlineSource(gains=...) passes the gains of each world to its layout",
+    "train.py: training-block keys column_gain and loss_norm; --loss-norm none|column_variance|column_variance_sense; loss_norm_weights; weighted prediction loss",
+    "launch.py: BLOCK_KEYS accept column_gain and loss_norm"
+   ],
+   "sha256_checked_against_record": {
+    "project7_retention/training/train.py": "227a72f4d7cb809162201a5bb88282c472100f55bccd4a172129be4f56867fd0",
+    "project7_retention/training/bridge.py": "e9593cf85263fd6e8e3eebfae502304ed235b893c1da334e26c428c0a3c31b55",
+    "project7_retention/training/sampler.py": "fecb0778dfc0cbef58346e33e54be5bfd40bcca1d1ffadd9d33eda6c78c69dc3",
+    "project7_retention/training/launch.py": "17535b2257befdc344c34d97841bb8381848cbaf08f0430bc67e85441a00713f"
+   },
+   "defaults": "with default arguments (no column_gain, loss_norm none) V3y reproduces V3 bit for bit (trainer's statement; record in TREE_RECORD.json)"
+  },
+  "arm_L": {
+   "flag": "--loss-norm column_variance_sense",
+   "weights": "every non-vision predicted column weighted by 1 / its variance; the 147 vision columns at weight 1; variances from 2,000 random-walk paths x 200 steps, stream key 0x1A55, floored at 1e-4 (train.loss_norm_weights; LOSS_NORM_PATHS, LOSS_NORM_STREAM, LOSS_NORM_FLOOR)",
+   "recorded": "config.json training block loss_norm"
+  },
+  "arm_E": {
+   "flag": "training-block column_gain on the wall channel",
+   "gain_definition": "sqrt(odour variance / wall variance) of the same level",
+   "gains": {
+    "n1_r1": 0.346585,
+    "n1_r2": 0.309157,
+    "n2_r1": 0.280417,
+    "n2_r2": 0.251851
+   },
+   "odour_worlds": "unchanged (gain 1)",
+   "encoding": "bridge.encode (V3y): encoded value = (sample + offset) * gain; recorded as config.json layout.obs[].gain",
+   "audit_comparison": {
+    "gains_from_input_audit": {
+     "n1_r1": 0.376767,
+     "n1_r2": 0.32334,
+     "n2_r1": 0.301108,
+     "n2_r2": 0.2589
+    },
+    "source": "/home/manasvenkatasairavulapalli/symm/results/project7/audit_20261121/input_audit/wall_vs_odour.csv",
+    "note": "the Y3 input audit (200 x 200 held-out paths, total column variance) gives gains 3-8% above the recorded ones; the cause (path sample or variance estimator) is not checked; the recorded gains are the training facts"
+   }
+  },
+  "arm_E_scoring_requirement": {
+   "rule": "arm E networks are scored with their recorded gains applied when the inputs are rebuilt; a scorer that rebuilds bridge.layout(world) without the gains gives invalid results",
+   "code_path": "senses_retention.collect, run with the V3y bridge (sha256 e9593cf85263...), with two changes: (1) lay = bridge.layout(train_world, gains=g), g = {c[\"name\"]: c[\"gain\"] for c in config[\"layout\"][\"obs\"] if \"gain\" in c} from the network's config.json; (2) the input-oracle consistency check compares the encoded column with (o + col.offset) * col.gain. The changed scorer is written as a separate module, tested and hashed in an amendment before any arm E network is scored; the code of record stays unchanged for the original and arm L",
+   "check": "before scoring each arm E network: (a) every layout.obs[].gain in its config.json equals the gain registered here within 1e-6; (b) the rebuilt layout's columns, widths and gains equal the recorded layout exactly; (c) on 2,000 random-walk paths x 200 steps with stream 0x1A55, the variance of the rebuilt (gain-applied) wall column equals gain^2 times the variance without the gain to relative 1e-9 and equals the recorded training statistic where the run records one; a failed check stops arm E scoring and is reported",
+   "arm_L_scoring": "arm L inputs are unchanged (no gain): the code of record scores arm L; its loss weights do not enter scoring"
+  }
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "e659610f9f57c17a80cf68b555cb6fb241a9bdc5ff17b4164ea9e35aa41f5160"
+}

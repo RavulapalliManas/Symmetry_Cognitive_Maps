@@ -1,0 +1,806 @@
+{
+ "label": "T_timing_endstate_cohort amendment 5",
+ "result": {
+  "n_networks": 180,
+  "n_worlds": 36,
+  "families": [
+   "A1",
+   "A2",
+   "floor",
+   "odour",
+   "touch",
+   "vision",
+   "wall"
+  ],
+  "world_table": {
+   "compartments_const": {
+    "family": "A2",
+    "delay": 5.0,
+    "frac5": 0.5215487179487179,
+    "mag5": 0.00021074516361819256,
+    "V1": 0.00013769136840857492,
+    "median_log10_S": -0.9846338239976612,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "compartments_const_rodent": {
+    "family": "A2",
+    "delay": 5.0,
+    "frac5": 0.5215487179487179,
+    "mag5": 0.00021074516361819256,
+    "V1": 0.00013769136840857492,
+    "median_log10_S": -1.1898704428130396,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "compartments_full": {
+    "family": "A2",
+    "delay": 5.0,
+    "frac5": 0.5214871794871795,
+    "mag5": 0.00021077003276037052,
+    "V1": 0.00013769136840722097,
+    "median_log10_S": -0.8360052096950916,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "compartments_full_rodent": {
+    "family": "A2",
+    "delay": 5.0,
+    "frac5": 0.5214871794871795,
+    "mag5": 0.00021077003276037052,
+    "V1": 0.00013769136840722097,
+    "median_log10_S": -0.7472352419312484,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "morph_frequent": {
+    "family": "A1",
+    "delay": 0.0,
+    "frac5": 0.8476923076923077,
+    "mag5": 0.005089418414727718,
+    "V1": null,
+    "median_log10_S": -1.2287442363967545,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "morph_rare": {
+    "family": "A1",
+    "delay": 0.0,
+    "frac5": 0.8477025641025641,
+    "mag5": 0.010067089862084768,
+    "V1": null,
+    "median_log10_S": -0.893162791016691,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "odour_identity": {
+    "family": "A2",
+    "delay": 1.0,
+    "frac5": 0.5376717948717948,
+    "mag5": 0.0003984732457538514,
+    "V1": 0.00024658010560784976,
+    "median_log10_S": -0.7790222820185209,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "odour_identity_rodent": {
+    "family": "A2",
+    "delay": 1.0,
+    "frac5": 0.5376717948717948,
+    "mag5": 0.0003984732457538514,
+    "V1": 0.00024658010560784976,
+    "median_log10_S": -0.7451425130087693,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "odour_shared": {
+    "family": "A2",
+    "delay": 5.0,
+    "frac5": 0.5179179487179487,
+    "mag5": 0.00021115748952955075,
+    "V1": 0.00013735635767138835,
+    "median_log10_S": -0.8258700917722324,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "odour_shared_rodent": {
+    "family": "A2",
+    "delay": 5.0,
+    "frac5": 0.5179179487179487,
+    "mag5": 0.00021115748952955075,
+    "V1": 0.00013735635767138835,
+    "median_log10_S": -0.7970504722865697,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "s2_odour_L16": {
+    "family": "odour",
+    "delay": 16.0,
+    "frac5": 0.002688442211055276,
+    "mag5": 0.0001254139365791106,
+    "V1": 0.0005494860288614742,
+    "median_log10_S": -2.239194303220291,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "s2_odour_L32": {
+    "family": "odour",
+    "delay": 32.0,
+    "frac5": 0.002462311557788945,
+    "mag5": 0.00012536846125921035,
+    "V1": 0.0005453413729994597,
+    "median_log10_S": -2.100788754498023,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "s2_odour_L8": {
+    "family": "odour",
+    "delay": 8.0,
+    "frac5": 0.0027135678391959797,
+    "mag5": 0.0001254832705957088,
+    "V1": 0.0005443701197105898,
+    "median_log10_S": -2.1687117440043764,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "s2_touch_L16": {
+    "family": "touch",
+    "delay": 15.0,
+    "frac5": 0.0029396984924623115,
+    "mag5": 0.00010423516869829377,
+    "V1": 0.0005228280807580244,
+    "median_log10_S": -2.1329327996058582,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "s2_touch_L32": {
+    "family": "touch",
+    "delay": 31.0,
+    "frac5": 0.002763819095477387,
+    "mag5": 0.00010471601056965293,
+    "V1": 0.0005228433852418942,
+    "median_log10_S": -1.9632164558412737,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "s2_touch_L8": {
+    "family": "touch",
+    "delay": 7.0,
+    "frac5": 0.002964824120603015,
+    "mag5": 0.0001044789806355594,
+    "V1": 0.000521547472477807,
+    "median_log10_S": -1.9779618219511463,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "s2_vision_L16": {
+    "family": "vision",
+    "delay": 15.0,
+    "frac5": 0.003015075376884422,
+    "mag5": 0.000113113258853131,
+    "V1": 0.0005507685990979312,
+    "median_log10_S": -2.1737347818386947,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "s2_vision_L32": {
+    "family": "vision",
+    "delay": 31.0,
+    "frac5": 0.002829145728643216,
+    "mag5": 0.00011339175341161574,
+    "V1": 0.0005561471005950698,
+    "median_log10_S": -2.035160172017613,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "s2_vision_L8": {
+    "family": "vision",
+    "delay": 7.0,
+    "frac5": 0.003015075376884422,
+    "mag5": 0.000113113258853131,
+    "V1": 0.0005443392934559112,
+    "median_log10_S": -2.1269341582545076,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "y3_floor_n1_r1": {
+    "family": "floor",
+    "delay": 0.0,
+    "frac5": 0.9939179487179487,
+    "mag5": 0.0006107235253539746,
+    "V1": 0.0006742825373959465,
+    "median_log10_S": -1.4346507003481785,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "y3_floor_n1_r2": {
+    "family": "floor",
+    "delay": 0.48973143759873616,
+    "frac5": 0.987476923076923,
+    "mag5": 0.00023946094244300305,
+    "V1": 0.00026956544650163264,
+    "median_log10_S": -1.70648487247293,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "y3_floor_n2_r1": {
+    "family": "floor",
+    "delay": 0.0,
+    "frac5": 0.988902564102564,
+    "mag5": 0.0002715208792461137,
+    "V1": 0.00030724635038128237,
+    "median_log10_S": -1.5325971394548819,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "y3_floor_n2_r2": {
+    "family": "floor",
+    "delay": 0.48957388939256574,
+    "frac5": 0.9782051282051282,
+    "mag5": 6.683773057846263e-05,
+    "V1": 7.433289076592759e-05,
+    "median_log10_S": -2.004976675742489,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "y3_odour_n1_r1": {
+    "family": "odour",
+    "delay": 12.637777777777778,
+    "frac5": 0.42823589743589746,
+    "mag5": 0.00017519316427647207,
+    "V1": 7.192688924075048e-05,
+    "median_log10_S": -2.3776735714852544,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "y3_odour_n1_r2": {
+    "family": "odour",
+    "delay": 15.186332087560064,
+    "frac5": 0.44,
+    "mag5": 2.5720512728916864e-05,
+    "V1": 1.098931334951181e-05,
+    "median_log10_S": -2.9274412847073905,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "y3_odour_n2_r1": {
+    "family": "odour",
+    "delay": 12.860696517412935,
+    "frac5": 0.4364,
+    "mag5": 9.477692279847999e-05,
+    "V1": 4.087108112154349e-05,
+    "median_log10_S": -2.582452376116105,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "y3_odour_n2_r2": {
+    "family": "odour",
+    "delay": 16.775353773584907,
+    "frac5": 0.44,
+    "mag5": 1.1065528459961543e-05,
+    "V1": 4.681553199205957e-06,
+    "median_log10_S": -3.176623950282078,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "y3_vision_patch": {
+    "family": "vision",
+    "delay": 35.685857321652065,
+    "frac5": 0.19615384615384615,
+    "mag5": 1.8652600828304207e-05,
+    "V1": 3.1611025311365587e-06,
+    "median_log10_S": -2.8732032010408606,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "y3_wall_n1_r1": {
+    "family": "wall",
+    "delay": 21.330499468650373,
+    "frac5": 0.5620820512820512,
+    "mag5": 0.00019431635942032484,
+    "V1": 0.00013977685657719498,
+    "median_log10_S": -2.301155792421802,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "y3_wall_n1_r2": {
+    "family": "wall",
+    "delay": 24.614910313901344,
+    "frac5": 0.5319794871794872,
+    "mag5": 2.975133189558823e-05,
+    "V1": 2.232751494026748e-05,
+    "median_log10_S": -3.111384700853147,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "y3_wall_n2_r1": {
+    "family": "wall",
+    "delay": 17.317781690140844,
+    "frac5": 0.5502153846153847,
+    "mag5": 6.288718315600631e-05,
+    "V1": 4.868170168011592e-05,
+    "median_log10_S": -2.9026340865623323,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "y3_wall_n2_r2": {
+    "family": "wall",
+    "delay": 20.941807044410414,
+    "frac5": 0.5065435897435897,
+    "mag5": 5.144600328656868e-06,
+    "V1": 4.003889132807586e-06,
+    "median_log10_S": -3.103383229347555,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "y3b2_floor": {
+    "family": "floor",
+    "delay": 0.0,
+    "frac5": 0.9948,
+    "mag5": 0.00013909491309595102,
+    "V1": 0.00012688401298166087,
+    "median_log10_S": -1.4275205600630771,
+    "in_range_fraction": 1.0,
+    "n": 5
+   },
+   "y3b2_odour": {
+    "family": "odour",
+    "delay": 20.052891396332864,
+    "frac5": 0.4105948717948718,
+    "mag5": 0.00013294245474995488,
+    "V1": 4.790585832137802e-05,
+    "median_log10_S": -2.229488180510331,
+    "in_range_fraction": 0.2,
+    "n": 5
+   },
+   "y3b2_vision": {
+    "family": "vision",
+    "delay": 20.873352855051245,
+    "frac5": 0.3795282051282051,
+    "mag5": 1.7068544616685826e-06,
+    "V1": 8.680134999312597e-07,
+    "median_log10_S": -3.310331794830188,
+    "in_range_fraction": 0.0,
+    "n": 5
+   },
+   "y3b2_wall": {
+    "family": "wall",
+    "delay": 19.352085354025217,
+    "frac5": 0.5560102564102564,
+    "mag5": 0.0001225965792780389,
+    "V1": 9.247472587593863e-05,
+    "median_log10_S": -2.557148640975011,
+    "in_range_fraction": 0.0,
+    "n": 5
+   }
+  },
+  "primary": {
+   "spearman_rho": 0.3360371050201187,
+   "p_one_sided_perm": 0.021548922553872307,
+   "n_worlds": 36
+  },
+  "ols_network": {
+   "coef": 0.14536817852099332,
+   "ci95": [
+    0.007331704068048617,
+    0.283404652973938
+   ],
+   "n": 180,
+   "clusters": 36
+  },
+  "spearman_in_range_fraction": 0.6779987066061921,
+  "secondary_family": {
+   "coef": -0.31404305066188964,
+   "ci95": [
+    -0.4493570435242586,
+    -0.1787290577995207
+   ],
+   "n": 180,
+   "clusters": 36,
+   "family_r2_of_x": 0.6190059787049796,
+   "verdict": "frac5 relates to final strength within family (negative)"
+  },
+  "frequency_vs_magnitude": {
+   "coef": 0.08111893204024047,
+   "ci95": [
+    -0.012698804215174234,
+    0.17493666829565518
+   ],
+   "n": 180,
+   "clusters": 36,
+   "mag_coef_note": "coef and ci95 are of log10 frac5 with log10 mag5 in the model"
+  },
+  "spearman_log10_V1": 0.28569247883174975,
+  "spearman_frac5_vs_V1": -0.23058104245084401,
+  "primary_inrange": {
+   "spearman_rho": 0.6779987066061921,
+   "p_one_sided_perm": 4.999750012499375e-05,
+   "n_worlds": 36,
+   "confirmed": true
+  },
+  "above_limit": {
+   "no_family": {
+    "coef": 1.9089052873907133,
+    "ci95": [
+     0.7779894071798832,
+     3.039821167601543
+    ],
+    "n": 120,
+    "clusters": 24
+   },
+   "family_sense": {
+    "coef": -8.147752366962393,
+    "ci95": [
+     -24.616124375012557,
+     8.32061964108777
+    ],
+    "n": 120,
+    "clusters": 24,
+    "verdict": "against the candidate: no relation once family is in the model"
+   },
+   "family_experiment_sense": {
+    "coef": 4.643668434492873,
+    "ci95": [
+     -16.042084314643375,
+     25.329421183629123
+    ],
+    "n": 120,
+    "clusters": 24,
+    "family_r2_of_x": 0.9998972796079805,
+    "verdict": "not informative: family explains 1.000 of the world-level variance of log10 frac5"
+   }
+  },
+  "secondary_family_experiment_sense": {
+   "coef": 3.142067058688843,
+   "ci95": [
+    -3.8707093353070077,
+    10.154843452684695
+   ],
+   "n": 180,
+   "clusters": 36,
+   "family_r2_of_x": 0.9998972796079805,
+   "families": [
+    "A1",
+    "A2",
+    "S2:odour",
+    "S2:touch",
+    "S2:vision",
+    "Y3:floor",
+    "Y3:odour",
+    "Y3:vision",
+    "Y3:wall",
+    "Y3b2:floor",
+    "Y3b2:odour",
+    "Y3b2:vision",
+    "Y3b2:wall"
+   ],
+   "verdict": "not informative: family explains 1.000 of the world-level variance of log10 frac5"
+  },
+  "matched_check": {
+   "n_pairs": 81,
+   "max_in_range_gap": 1.0,
+   "pairs_with_gap_ge_0_5": [
+    [
+     "compartments_const",
+     "y3_wall_n1_r1",
+     0.522,
+     0.562,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_const",
+     "y3_wall_n1_r2",
+     0.522,
+     0.532,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_const",
+     "y3_wall_n2_r1",
+     0.522,
+     0.55,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_const",
+     "y3_wall_n2_r2",
+     0.522,
+     0.507,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_const",
+     "y3b2_wall",
+     0.522,
+     0.556,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_const_rodent",
+     "y3_wall_n1_r1",
+     0.522,
+     0.562,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_const_rodent",
+     "y3_wall_n1_r2",
+     0.522,
+     0.532,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_const_rodent",
+     "y3_wall_n2_r1",
+     0.522,
+     0.55,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_const_rodent",
+     "y3_wall_n2_r2",
+     0.522,
+     0.507,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_const_rodent",
+     "y3b2_wall",
+     0.522,
+     0.556,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_full",
+     "y3_wall_n1_r1",
+     0.521,
+     0.562,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_full",
+     "y3_wall_n1_r2",
+     0.521,
+     0.532,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_full",
+     "y3_wall_n2_r1",
+     0.521,
+     0.55,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_full",
+     "y3_wall_n2_r2",
+     0.521,
+     0.507,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_full",
+     "y3b2_wall",
+     0.521,
+     0.556,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_full_rodent",
+     "y3_wall_n1_r1",
+     0.521,
+     0.562,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_full_rodent",
+     "y3_wall_n1_r2",
+     0.521,
+     0.532,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_full_rodent",
+     "y3_wall_n2_r1",
+     0.521,
+     0.55,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_full_rodent",
+     "y3_wall_n2_r2",
+     0.521,
+     0.507,
+     1.0,
+     0.0
+    ],
+    [
+     "compartments_full_rodent",
+     "y3b2_wall",
+     0.521,
+     0.556,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_identity",
+     "y3_wall_n1_r1",
+     0.538,
+     0.562,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_identity",
+     "y3_wall_n1_r2",
+     0.538,
+     0.532,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_identity",
+     "y3_wall_n2_r1",
+     0.538,
+     0.55,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_identity",
+     "y3_wall_n2_r2",
+     0.538,
+     0.507,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_identity",
+     "y3b2_wall",
+     0.538,
+     0.556,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_identity_rodent",
+     "y3_wall_n1_r1",
+     0.538,
+     0.562,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_identity_rodent",
+     "y3_wall_n1_r2",
+     0.538,
+     0.532,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_identity_rodent",
+     "y3_wall_n2_r1",
+     0.538,
+     0.55,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_identity_rodent",
+     "y3_wall_n2_r2",
+     0.538,
+     0.507,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_identity_rodent",
+     "y3b2_wall",
+     0.538,
+     0.556,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_shared",
+     "y3_wall_n1_r1",
+     0.518,
+     0.562,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_shared",
+     "y3_wall_n1_r2",
+     0.518,
+     0.532,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_shared",
+     "y3_wall_n2_r1",
+     0.518,
+     0.55,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_shared",
+     "y3_wall_n2_r2",
+     0.518,
+     0.507,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_shared",
+     "y3b2_wall",
+     0.518,
+     0.556,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_shared_rodent",
+     "y3_wall_n1_r1",
+     0.518,
+     0.562,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_shared_rodent",
+     "y3_wall_n1_r2",
+     0.518,
+     0.532,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_shared_rodent",
+     "y3_wall_n2_r1",
+     0.518,
+     0.55,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_shared_rodent",
+     "y3_wall_n2_r2",
+     0.518,
+     0.507,
+     1.0,
+     0.0
+    ],
+    [
+     "odour_shared_rodent",
+     "y3b2_wall",
+     0.518,
+     0.556,
+     1.0,
+     0.0
+    ]
+   ]
+  }
+ }
+}

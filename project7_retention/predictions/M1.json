@@ -1,0 +1,197 @@
+{
+ "experiment": "M1",
+ "written_utc": "2026-11-20T13:09:26Z",
+ "brief": "docs/brief_full_paper_20261120.md, part 3, M1",
+ "entries": {
+  "rooms_translation": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "mode": "translation",
+     "seed": 0,
+     "side": 6,
+     "tint_b": 0.0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "81a60bcce7d02714413e705aa11b33837eedafe00d16ce5f240c55bdef701eaf",
+    "tag": "rooms_translation"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "j3_comp",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_cue_lag_refractory_L8": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "e1e34676ff5efa505f5146fe336b05e90bee948923cd5afb8a375e26e607761c",
+    "tag": "l4_cue_lag_refractory_L8"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_cue_lag_refractory_L32": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 32,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "eacd62f7595c4eaaf374023c46f5e9afa97309d39a1d44401920a7b3dd458f85",
+    "tag": "l4_cue_lag_refractory_L32"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "prediction": {
+  "direction": "retention of the delayed distinction (last_room in the cue-lag worlds; side in the translated rooms) rises with the backpropagation window; distinctions that pay at once do not change",
+  "primary_measure": "last_room (cue lag) and side (rooms) retention: rho at lag 4 and the half-life on both oracle lags, final checkpoint",
+  "seeds": "20-24 (5) per window and world",
+  "windows": "the original window is the full 200-step training path (train.build_net trunc = T = 200, pRNN_th detaches the state every trunc steps): 50, 100, 200 on 200-step paths; 400 and 800 on 400- and 800-step paths with 4 and 2 paths per update (--paths-per-update; the learning rate stays that of the 200-step arm, review fix) and 64 and 128 anchors (1,600 steps and 256 anchors per update as at 200); control: 400- and 800-step paths at the 200-step window",
+  "launch": "python -m project7_retention.training.launch --experiment M1 --predictions project7_retention/predictions/M1.json --run --runs /workspace/runs",
+  "reach": {
+   "rule": "pRNN_th detaches the state at every multiple of the window W, so the gradient from an anchor at step t reaches back t mod W steps (t for a full-path window), not W; anchors are uniform over the first T - k steps. M1 arms are labelled by their mean reach (decided 20 November 2026, review: a sliding window with reach exactly W would recompute up to W steps per anchor, 32 anchors per path, about 33 times the work at W = 200, judged too costly)",
+   "mean_and_max_reach_steps": {
+    "W=50, path 200": {
+     "mean": 23.9,
+     "max": 49,
+     "ratio_to_original": 0.25
+    },
+    "W=100, path 200": {
+     "mean": 48.3,
+     "max": 99,
+     "ratio_to_original": 0.5
+    },
+    "full, path 200 (original)": {
+     "mean": 97.0,
+     "max": 194,
+     "ratio_to_original": 1.0
+    },
+    "full, path 400": {
+     "mean": 197.0,
+     "max": 394,
+     "ratio_to_original": 2.03
+    },
+    "full, path 800": {
+     "mean": 397.0,
+     "max": 794,
+     "ratio_to_original": 4.09
+    },
+    "W=200, path 400 (control)": {
+     "mean": 98.3,
+     "max": 199,
+     "ratio_to_original": 1.01
+    },
+    "W=200, path 800 (control)": {
+     "mean": 98.9,
+     "max": 199,
+     "ratio_to_original": 1.02
+    }
+   }
+  }
+ },
+ "shared_networks": {
+  "decided": "2026-11-20, parent session (throughput workstream finding): train each identically configured network once",
+  "networks": [
+   {
+    "tags": [
+     "l4_cue_lag_refractory_L8",
+     "l4_cue_lag_refractory_L32"
+    ],
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "M1_arm": "full BPTT control (no tbptt, path_len 200, batch 8)",
+    "M3_arm": "report weight 0",
+    "trained_in": "M3",
+    "M1_ensemble_not_trained": "a801806e7924"
+   },
+   {
+    "tags": [
+     "rooms_translation"
+    ],
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "M1_arm": "full BPTT control",
+    "M7_arm": "500 units, report weight 0",
+    "trained_in": "M7",
+    "M1_ensemble_not_trained": "653493eeb3d6"
+   }
+  ],
+  "difference": "The trained copies carry a report head (nn.Linear(hidden, n_classes of the label file)) and 'report' in their config, so their config hash differs from the M1 plan. At report weight 0 the head gets zero gradient and never feeds the core; the core initialisation (drawn before the head) and the data are the same. Training noise and anchors are drawn per ensemble, so the realisation differs from the one the M1 ensemble would have drawn; this holds for any ensemble packing.",
+  "lookup": "M1 analyses read these 15 networks by (tag, seed) from the M3 and M7 runs folders."
+ }
+}

@@ -1,0 +1,794 @@
+{
+ "experiment": "T_timing_fig456_amendment1",
+ "amendment": {
+  "written_utc": "2026-11-21T18:50:40Z",
+  "statement": "written after T_timing_fig456.json was frozen (2026-11-21T17:59:57Z) and after the pre-freeze endpoint classes and G0 were known (timing/prefreeze.json), and before any timing quantity was computed; E_total and E_dist were computed from step-0 inputs only (no network) before this file",
+  "requested_by": "owner, through the parent agent, 21 November 2026 (four additions)",
+  "amends": {
+   "file": "T_timing_fig456.json",
+   "content_sha256": "56cd10927722a35419c711e8a637fae2d1084d15b02a22648ad4edec06d58146",
+   "file_sha256": "53113ee1d347f625783fcc3e299dac70941d14d4f6b5f9c46e96cf1418015b6f"
+  },
+  "unchanged": "every rule of T_timing_fig456.json not named here; its tests run as registered",
+  "addition_1_input_predictors": {
+   "definition": "per world of figures 4 and 6: held-out paths as timing.PATHS (Y3, Y3b2 400 x 200; S2 80 x 1,000; others 200 x 200) under the training policy of the world's networks, encoded as the network receives them; per input column the total variance and the cross-fitted cue energy of the world's distinction latent (input_audit.column_stats); cue channel = the column with the largest cue energy; E_total = its total variance; E_dist = its cue energy",
+   "scales": "log10 E_total; log10 max(E_dist, 1e-3) (the Y3 input audit put the noise of the estimate at about 5e-4 on a cue-free column)",
+   "file": "/home/manasvenkatasairavulapalli/symm/results/project7/audit_20261121/timing/amend/inputs.json",
+   "file_sha256": "ca74ed71e8edbada461e7d2ee0880549ec7f9ac54c00e35144435e82ed19a729",
+   "per_world": [
+    {
+     "experiment": "A1",
+     "world": "morph_frequent",
+     "latent": "morph",
+     "policy": "random_walk",
+     "cue_channel": "wall",
+     "E_total": 13.431381810271313,
+     "E_dist": 0.24504871132592754
+    },
+    {
+     "experiment": "A1",
+     "world": "morph_rare",
+     "latent": "morph",
+     "policy": "random_walk",
+     "cue_channel": "wall",
+     "E_total": 13.637746173512177,
+     "E_dist": 0.47086314309813304
+    },
+    {
+     "experiment": "A2",
+     "world": "compartments_const",
+     "latent": "compartment",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 7.2180634858538335,
+     "E_dist": 0.7269002072273969
+    },
+    {
+     "experiment": "A2",
+     "world": "compartments_const_rodent",
+     "latent": "compartment",
+     "policy": "rodent",
+     "cue_channel": "vision",
+     "E_total": 7.588959228993316,
+     "E_dist": 0.7260593138807688
+    },
+    {
+     "experiment": "A2",
+     "world": "compartments_full",
+     "latent": "compartment",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 7.2180634858538335,
+     "E_dist": 0.7269002072273969
+    },
+    {
+     "experiment": "A2",
+     "world": "compartments_full_rodent",
+     "latent": "compartment",
+     "policy": "rodent",
+     "cue_channel": "vision",
+     "E_total": 7.588959228993316,
+     "E_dist": 0.7260593138807688
+    },
+    {
+     "experiment": "A2",
+     "world": "odour_identity",
+     "latent": "compartment",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 7.14228865776575,
+     "E_dist": 0.6245515080848119
+    },
+    {
+     "experiment": "A2",
+     "world": "odour_identity_rodent",
+     "latent": "compartment",
+     "policy": "rodent",
+     "cue_channel": "vision",
+     "E_total": 7.564623142865714,
+     "E_dist": 0.7307130107263308
+    },
+    {
+     "experiment": "A2",
+     "world": "odour_shared",
+     "latent": "compartment",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 7.14228865776575,
+     "E_dist": 0.6245515080848119
+    },
+    {
+     "experiment": "A2",
+     "world": "odour_shared_rodent",
+     "latent": "compartment",
+     "policy": "rodent",
+     "cue_channel": "vision",
+     "E_total": 7.564623142865714,
+     "E_dist": 0.7307130107263308
+    },
+    {
+     "experiment": "A2",
+     "world": "radial_const",
+     "latent": "compartment",
+     "policy": "random_walk",
+     "cue_channel": "act:speed",
+     "E_total": 0.240134544375,
+     "E_dist": 7.2012563534162e-05
+    },
+    {
+     "experiment": "A2",
+     "world": "radial_const_rodent",
+     "latent": "compartment",
+     "policy": "rodent",
+     "cue_channel": "vision",
+     "E_total": 7.215205895827728,
+     "E_dist": 0.0
+    },
+    {
+     "experiment": "A2",
+     "world": "radial_full",
+     "latent": "compartment",
+     "policy": "random_walk",
+     "cue_channel": "act:hd",
+     "E_total": 0.7499802137500511,
+     "E_dist": 0.75
+    },
+    {
+     "experiment": "A2",
+     "world": "radial_full_rodent",
+     "latent": "compartment",
+     "policy": "rodent",
+     "cue_channel": "act:hd",
+     "E_total": 0.7496943987504403,
+     "E_dist": 0.75
+    },
+    {
+     "experiment": "A3",
+     "world": "cue_delay_0",
+     "latent": "trial_type",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 0.5903093887499257,
+     "E_dist": 0.13043478260869565
+    },
+    {
+     "experiment": "A3",
+     "world": "cue_delay_10",
+     "latent": "trial_type",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 0.35315932125012706,
+     "E_dist": 0.06976744186046512
+    },
+    {
+     "experiment": "A3",
+     "world": "cue_delay_20",
+     "latent": "trial_type",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 0.2488807087500571,
+     "E_dist": 0.047619047619047616
+    },
+    {
+     "experiment": "A3",
+     "world": "cue_delay_5",
+     "latent": "trial_type",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 0.44883600625004105,
+     "E_dist": 0.09090909090909091
+    },
+    {
+     "experiment": "A4",
+     "world": "four_rooms_const",
+     "latent": "box",
+     "policy": "random_walk",
+     "cue_channel": "act:speed",
+     "E_total": 0.240134544375,
+     "E_dist": 0.0009397191453637252
+    },
+    {
+     "experiment": "A4",
+     "world": "four_rooms_const_rodent",
+     "latent": "box",
+     "policy": "rodent",
+     "cue_channel": "act:speed",
+     "E_total": 0.16614631937500002,
+     "E_dist": 0.0009576467348566503
+    },
+    {
+     "experiment": "A4",
+     "world": "four_rooms_full",
+     "latent": "box",
+     "policy": "random_walk",
+     "cue_channel": "act:speed",
+     "E_total": 0.240134544375,
+     "E_dist": 0.0009397191453637252
+    },
+    {
+     "experiment": "A4",
+     "world": "four_rooms_full_rodent",
+     "latent": "box",
+     "policy": "rodent",
+     "cue_channel": "act:speed",
+     "E_total": 0.16614631937500002,
+     "E_dist": 0.0009576467348566503
+    },
+    {
+     "experiment": "S2",
+     "world": "s2_odour_L16",
+     "latent": "last_room:global",
+     "policy": "random_walk",
+     "cue_channel": "act:hd",
+     "E_total": 0.74993551781256,
+     "E_dist": 0.006249569424839533
+    },
+    {
+     "experiment": "S2",
+     "world": "s2_odour_L32",
+     "latent": "last_room:global",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 6.527086925700424,
+     "E_dist": 0.01099988115028805
+    },
+    {
+     "experiment": "S2",
+     "world": "s2_odour_L8",
+     "latent": "last_room:global",
+     "policy": "random_walk",
+     "cue_channel": "odour",
+     "E_total": 0.003370728437498365,
+     "E_dist": 0.012077680412173972
+    },
+    {
+     "experiment": "S2",
+     "world": "s2_touch_L16",
+     "latent": "last_room:global",
+     "policy": "random_walk",
+     "cue_channel": "touch",
+     "E_total": 0.7641647473174544,
+     "E_dist": 0.03834455295312799
+    },
+    {
+     "experiment": "S2",
+     "world": "s2_touch_L32",
+     "latent": "last_room:global",
+     "policy": "random_walk",
+     "cue_channel": "touch",
+     "E_total": 0.7639302832051278,
+     "E_dist": 0.008205327469837579
+    },
+    {
+     "experiment": "S2",
+     "world": "s2_touch_L8",
+     "latent": "last_room:global",
+     "policy": "random_walk",
+     "cue_channel": "touch",
+     "E_total": 0.7641647473174544,
+     "E_dist": 0.09074216803448822
+    },
+    {
+     "experiment": "S2",
+     "world": "s2_vision_L16",
+     "latent": "last_room:global",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 6.527086925700424,
+     "E_dist": 0.011799029201834241
+    },
+    {
+     "experiment": "S2",
+     "world": "s2_vision_L32",
+     "latent": "last_room:global",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 6.527086925700424,
+     "E_dist": 0.008710054852825569
+    },
+    {
+     "experiment": "S2",
+     "world": "s2_vision_L8",
+     "latent": "last_room:global",
+     "policy": "random_walk",
+     "cue_channel": "cue",
+     "E_total": 0.43218278255656367,
+     "E_dist": 0.010708986266291687
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_floor_n1_r1",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "floor",
+     "E_total": 0.4021964121876325,
+     "E_dist": 0.23875455862990172
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_floor_n1_r1_input",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "floor",
+     "E_total": 0.4021964121876325,
+     "E_dist": 0.23875455862990172
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_floor_n1_r2",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "floor",
+     "E_total": 0.6007394709371789,
+     "E_dist": 0.060740166596832325
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_floor_n2_r1",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "floor",
+     "E_total": 0.4747493371873945,
+     "E_dist": 0.05874129093058936
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_floor_n2_r2",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "floor",
+     "E_total": 0.6186997559372556,
+     "E_dist": 0.015204856678613515
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_odour_n1_r1",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "odour",
+     "E_total": 0.06668932218752444,
+     "E_dist": 0.012281868958922752
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_odour_n1_r1_input",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "odour",
+     "E_total": 0.06668932218752444,
+     "E_dist": 0.012281868958922752
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_odour_n1_r2",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "odour",
+     "E_total": 0.022906459687449872,
+     "E_dist": 0.0012640856760427106
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_odour_n2_r1",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "odour",
+     "E_total": 0.04479888875003129,
+     "E_dist": 0.004947268915199778
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_odour_n2_r2",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "odour",
+     "E_total": 0.01491212468750216,
+     "E_dist": 0.0005938678351432687
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_selfmotion_n1",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "act:hd",
+     "E_total": 0.749928558437906,
+     "E_dist": 0.7055346587855992
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_selfmotion_n2",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "act:hd",
+     "E_total": 0.7499674984373298,
+     "E_dist": 0.6510615133369625
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_symmetric",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "odour",
+     "E_total": 0.12761549999991895,
+     "E_dist": 0.00015523464214825284
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_vision_C1",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 4.24870603567263,
+     "E_dist": 0.8674195938737422
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_vision_patch",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 6.188811428302886,
+     "E_dist": 0.011145191215708181
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_wall_n1_r1",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "wall",
+     "E_total": 0.5241869637498872,
+     "E_dist": 0.016253988505624543
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_wall_n1_r2",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "wall",
+     "E_total": 0.23319773624994872,
+     "E_dist": 0.001930646624052702
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_wall_n2_r1",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "wall",
+     "E_total": 0.5444397228121728,
+     "E_dist": 0.004129026956024837
+    },
+    {
+     "experiment": "Y3",
+     "world": "y3_wall_n2_r2",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "wall",
+     "E_total": 0.23546463374986532,
+     "E_dist": 0.0005086962537196714
+    },
+    {
+     "experiment": "Y3b2",
+     "world": "y3b2_floor",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "floor",
+     "E_total": 0.350012355000258,
+     "E_dist": 0.36419201619414476
+    },
+    {
+     "experiment": "Y3b2",
+     "world": "y3b2_odour",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "odour",
+     "E_total": 0.1113686796877683,
+     "E_dist": 0.03555155286828741
+    },
+    {
+     "experiment": "Y3b2",
+     "world": "y3b2_vision",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "vision",
+     "E_total": 6.592056789478963,
+     "E_dist": 0.00026974513473583425
+    },
+    {
+     "experiment": "Y3b2",
+     "world": "y3b2_wall",
+     "latent": "quarter_turn",
+     "policy": "random_walk",
+     "cue_channel": "wall",
+     "E_total": 0.5384961412500605,
+     "E_dist": 0.007717141769989772
+    }
+   ],
+   "note": "S2: last_room is a memory variable; the current input carries it only at the cue step, so S2 cue energies (0.006-0.09) are near the noise level and the chosen channel varies (act:hd, vision, odour, touch, cue)"
+  },
+  "addition_2_vif6": {
+   "file": "/home/manasvenkatasairavulapalli/symm/results/project7/audit_20261121/timing/amend/vif6.json",
+   "file_sha256": "35608d5afd2c445a218634d0572aa4312e6dfce37a34fb3973b6d46e903329ec",
+   "result": {
+    "fig4": {
+     "n_worlds": 26,
+     "order": [
+      "value",
+      "delay",
+      "bound",
+      "G0",
+      "E_total",
+      "E_dist"
+     ],
+     "vif": [
+      7.4249867158585765,
+      2.342695840403472,
+      4.7058561864886155,
+      1.6646483319602077,
+      1.5584456783952612,
+      4.107671918354496
+     ],
+     "any_above_5": true,
+     "corr": [
+      [
+       1.0,
+       -0.303,
+       0.836,
+       0.564,
+       0.113,
+       0.633
+      ],
+      [
+       -0.303,
+       1.0,
+       -0.159,
+       -0.135,
+       0.137,
+       -0.677
+      ],
+      [
+       0.836,
+       -0.159,
+       1.0,
+       0.524,
+       0.321,
+       0.412
+      ],
+      [
+       0.564,
+       -0.135,
+       0.524,
+       1.0,
+       0.166,
+       0.208
+      ],
+      [
+       0.113,
+       0.137,
+       0.321,
+       0.166,
+       1.0,
+       0.141
+      ],
+      [
+       0.633,
+       -0.677,
+       0.412,
+       0.208,
+       0.141,
+       1.0
+      ]
+     ]
+    },
+    "fig6": {
+     "n_worlds": 12,
+     "order": [
+      "value",
+      "delay",
+      "bound",
+      "G0",
+      "E_total",
+      "E_dist"
+     ],
+     "vif": [
+      375.33153665096467,
+      57.693478052500396,
+      53.91177793424289,
+      3.7523989992730833,
+      1670.9834921789657,
+      838.2527120378322
+     ],
+     "any_above_5": true,
+     "corr": [
+      [
+       1.0,
+       0.603,
+       -0.947,
+       0.412,
+       -0.942,
+       -0.919
+      ],
+      [
+       0.603,
+       1.0,
+       -0.543,
+       0.819,
+       -0.821,
+       -0.835
+      ],
+      [
+       -0.947,
+       -0.543,
+       1.0,
+       -0.36,
+       0.849,
+       0.807
+      ],
+      [
+       0.412,
+       0.819,
+       -0.36,
+       1.0,
+       -0.616,
+       -0.624
+      ],
+      [
+       -0.942,
+       -0.821,
+       0.849,
+       -0.616,
+       1.0,
+       0.996
+      ],
+      [
+       -0.919,
+       -0.835,
+       0.807,
+       -0.624,
+       0.996,
+       1.0
+      ]
+     ]
+    },
+    "pooled_fig4_fig6": {
+     "n_worlds": 38,
+     "order": [
+      "value",
+      "delay",
+      "bound",
+      "G0",
+      "E_total",
+      "E_dist"
+     ],
+     "vif": [
+      3.4189175228318365,
+      1.786792629517067,
+      4.323384743242912,
+      1.4872796382387294,
+      2.0631902484057982,
+      3.950159287143754
+     ],
+     "any_above_5": false,
+     "corr": [
+      [
+       1.0,
+       -0.187,
+       0.726,
+       0.446,
+       0.088,
+       0.489
+      ],
+      [
+       -0.187,
+       1.0,
+       -0.244,
+       0.068,
+       -0.126,
+       -0.594
+      ],
+      [
+       0.726,
+       -0.244,
+       1.0,
+       0.245,
+       0.52,
+       0.694
+      ],
+      [
+       0.446,
+       0.068,
+       0.245,
+       1.0,
+       -0.05,
+       -0.068
+      ],
+      [
+       0.088,
+       -0.126,
+       0.52,
+       -0.05,
+       1.0,
+       0.514
+      ],
+      [
+       0.489,
+       -0.594,
+       0.694,
+       -0.068,
+       0.514,
+       1.0
+      ]
+     ]
+    }
+   },
+   "rule": "if a pooled VIF exceeds 5, the pooled LR tests run and the individual coefficient intervals are labelled not separable",
+   "reading": "pooled VIFs at most 4.32 (38 worlds): separable; within figure 6 (12 worlds) VIFs reach 1,671 (E_total), 838 (E_dist), 375 (value): the six predictors are not separable inside figure 6; within figure 4 value reaches 7.42"
+  },
+  "addition_3_nested_lr": {
+   "data": "the pooled-test networks of T_timing_fig456.json (figures 4 and 6, acquired = event, never = censored, clock log10(updates + 1)), restricted to networks whose six predictors are all defined",
+   "blocks": {
+    "base": [
+     "bound",
+     "G0"
+    ],
+    "inputs": [
+     "E_total",
+     "E_dist"
+    ],
+    "economics": [
+     "value",
+     "delay"
+    ]
+   },
+   "forward": "(bound, G0) against the null, + (E_total, E_dist), + (value, delay)",
+   "reverse": "(value, delay) against the null, + (E_total, E_dist), + (bound, G0)",
+   "statistic": "likelihood-ratio chi-square of each added block (2 df), Cox partial likelihood, predictors standardised; the first block against the partial likelihood at zero coefficients",
+   "reported": "each block's LR and p in both orders"
+  },
+  "addition_4_heldout_family_test": {
+   "models": [
+    "base",
+    "base+inputs",
+    "base+inputs+economics"
+   ],
+   "procedure": "fit the Cox model on the networks of one family (figure 4 or figure 6); standardise with the training family's means and SDs; for each held-out world with every predictor of the model defined, the linear predictor (world-mean G0) gives the predicted hazard; observed order = world-median split time (censored worlds tied last)",
+   "statistic": "Kendall tau-b between the predicted order (higher hazard earlier) and the observed order, on held-out worlds; one-sided permutation p over held-out worlds (20,000 permutations)",
+   "directions": [
+    "train figure 4, test figure 6",
+    "train figure 6, test figure 4"
+   ],
+   "pass_rule": "tau > 0 and permutation p < 0.05; Holm over the 6 tests reported beside the raw p",
+   "falsifier": "if no block predicts held-out order, there is no transferable acquisition rule in these features",
+   "limit": "a model trained on figure 6 alone fits 12 collinear worlds (VIFs up to 1,671): the 6 -> 4 direction of the larger models is expected to be unstable; reported as computed"
+  },
+  "addition_5_use_outcome": {
+   "applies_to": "worlds whose spec hash equals rooms_translation's (causal_geometry.load_network): g4_rooms_x1 (figure 5, 5 networks, seeds 20-24) only",
+   "not_applicable": "every figure 4 and figure 6 world",
+   "procedure": "causal_geometry.py network on each g4_rooms_x1 final checkpoint with --oracle-dir causal_rooms_20261120, then aggregate; D_sidek = R(side k-subspace) - mean R(random k-subspaces), value anchors, lags 1-30 (M5.json); the side distinction's class from timing.classify on the repchange.py side rows of the same networks",
+   "reported": "per network: side class and D_sidek; mean and 95% t-interval of D_sidek over the 5 networks; descriptive. If causal_geometry's config check rejects these networks, the outcome is not applicable, with the rejection message"
+  },
+  "notes": [
+   "figure 6 value and bound are nearly collinear (r = -0.947, VIF about 10 in the 4-predictor set): the per-figure value and bound taus in figure 6 are not separable",
+   "figure 4 per-figure value and delay tests are underpowered (6 worlds with an acquired median, power 0.31 at tau 0.5): the pooled and held-out tests carry the weight"
+  ],
+  "code": {
+   "sha256": {
+    "project7_retention/analysis/audit/timing_amend.py": "0df886e975ce0dd1f839a983fcae19ca199534f62a9167db02f0c893121370b1",
+    "project7_retention/analysis/audit/timing.py": "2da54a9a91b7a9fc7f35741db14c41bb3d65101f545e0a8d2d789a9b96c66411",
+    "project7_retention/analysis/audit/input_audit.py": "ff8e25ae23a0a84b963f8e5b98630fd4d610383923680313aff775c59f8a01a4",
+    "project7_retention/analysis/causal_geometry.py": "2f60b5f5a8c4a2edaaa68f71e81f30957b82c390c86db3a56bb89656a9570852",
+    "tests/project7_retention/test_audit_timing_amend.py": "90a69775ce82d5235c82a4f158b28a07ecc8f3b0f3d800b08eca2e6f7aed0d84"
+   },
+   "timing_py_unchanged": true,
+   "tests": "15 passed in 6.87s (2026-11-21T18:50:40Z, cpu-angad)",
+   "host": "cpu-angad ~/symm/repo"
+  },
+  "commands": {
+   "inputs": "timing_amend.py inputs --manifest .../manifest_v2/manifest.csv --out .../timing/amend/inputs.json (already run, before this file)",
+   "vif6": "timing_amend.py vif6 --inputs ... --prefreeze .../timing/prefreeze.json --out .../timing/amend/vif6.json (already run, before this file)",
+   "test": "timing_amend.py test --split .../timing/split.csv --inputs ... --prefreeze ... --out .../timing/amend/test.json",
+   "use": "causal_geometry.py network (5 checkpoints) and aggregate into .../timing/amend/use_causal; then timing_amend.py use --repchange .../repchange --causal .../timing/amend/use_causal --out .../timing/amend/use.json"
+  }
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "6fb74f9276694563f17d2c6d708a9d8431047f72ab0f7daf76dec1ae2e3d71ed"
+}

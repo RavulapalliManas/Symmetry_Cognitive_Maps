@@ -1,0 +1,139 @@
+{
+ "experiment": "LM",
+ "status": "draft, not frozen: no content hash; not registered; nothing trained",
+ "written_utc": "2026-11-20T12:42:03Z",
+ "source": "causal-chain plan adopted by the owner, 20 November 2026: link 2, the mechanism of over-folding",
+ "entries": {
+  "l4_cue_lag_refractory_L8": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "e1e34676ff5efa505f5146fe336b05e90bee948923cd5afb8a375e26e607761c",
+    "tag": "l4_cue_lag_refractory_L8"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_cue_lag_refractory_L32": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 32,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "eacd62f7595c4eaaf374023c46f5e9afa97309d39a1d44401920a7b3dd458f85",
+    "tag": "l4_cue_lag_refractory_L32"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "rooms_translation": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "mode": "translation",
+     "seed": 0,
+     "side": 6,
+     "tint_b": 0.0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "81a60bcce7d02714413e705aa11b33837eedafe00d16ce5f240c55bdef701eaf",
+    "tag": "rooms_translation"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "j3_comp",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "design": {
+  "question": "Does over-folding of a delayed distinction come from the credit-assignment horizon of training? Truncating backpropagation below the cue-to-payoff lag removes the gradient path from the payoff to the cue; compressed replay shortens the lag the gradient must cross.",
+  "worlds": {
+   "l4_cue_lag_refractory_L8": "cue lag 8 (delayed distinction last_room)",
+   "l4_cue_lag_refractory_L32": "cue lag 32 (delayed distinction last_room)",
+   "rooms_translation": "control named in the plan as immediate payoff (see open_issues)"
+  },
+  "arms": {
+   "full": "full BPTT over the 200-step path (the L4 setting)",
+   "tbptt_4": "train.py --tbptt 4: gradient cut every 4 steps, forward state carried (below lag 8 and 32)",
+   "tbptt_16": "train.py --tbptt 16: below lag 32, above lag 8",
+   "replay_0.25": "train.py --replay-compress 0.25: each online path replaced with probability 0.25 by a compressed path (cue-to-payoff gaps cut out), the window with the same cue count as the path it replaces (factor c); lagged worlds only, not applicable to rooms_translation"
+  },
+  "held_fixed": "k = 5, 500 units, 320,000 updates, batch 8, T = 200, optimiser, noise, dropout, init rule of each world (rooms_translation j3_comp), compile mode",
+  "seeds": "20-24 per arm and world, paired across arms",
+  "networks": "55: 2 lagged worlds x 4 arms x 5 seeds + rooms_translation x 3 arms x 5 seeds",
+  "launch": "python -m project7_retention.training.launch --experiment LM --predictions project7_retention/predictions/L_mechanism_draft.json --run (arms: launch.EXPERIMENTS[\"LM\"])",
+  "cue_rate_factor": "every run logs the cue events of each logged batch (training_log cues); the replay arm matches the cue count of each replaced path exactly where a window allows it, else the closest window (counted in tests)",
+  "outcome": "last_room retention under the amendment-6 rules (L4_amendment6.json), both lag definitions; final checkpoint and the learning curve over the 40 checkpoints",
+  "prediction": "truncation below the lag raises over-folding of the delayed distinction only: L8 at W = 4, L32 at W = 4 and W = 16, and not L8 at W = 16; rooms_translation unchanged; compressed replay lowers over-folding of the delayed distinction",
+  "open_issues": [
+   "rooms_translation as an immediate-payoff control: its side retention was measured at a horizon of about 14.6 steps (the 14.6-step result), so W = 4 may change it too; a change there would not by itself refute the account but would weaken the control",
+   "truncation removes gradient for every distinction with a horizon above W, not only the delayed one; the per-distinction comparison (last_room against distinctions with shorter horizons in the same network) is what isolates the delay",
+   "a compressed path jumps in pose where a gap is cut: the replay arm changes input continuity as well as the cue-to-payoff distance; the cue count is matched, the number of jumps is not",
+   "the k = 5 rollout runs from anchor states; its gradient returns to the anchor and then back through the main trajectory only to the last truncation boundary"
+  ],
+  "tests_on_cpu": "tests/project7_retention/test_training_bridge.py: W >= 200 bit-identical to full BPTT; W = 1 gives zero gradient from step t to the input at t - 1 and t - 2; W = 4 cuts only across window boundaries; replay p = 0 equals the online stream bit for bit; compression leaves no cue-to-payoff gap; matched cue counts"
+ }
+}

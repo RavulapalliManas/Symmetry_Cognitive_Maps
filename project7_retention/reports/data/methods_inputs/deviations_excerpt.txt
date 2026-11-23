@@ -1,0 +1,39 @@
+### from project7_retention/predictions/AMENDMENT_LOG.md lines 44-76 (file sha256 707d9572c16dedd3af6598708a727080d97ce888a73e948d07c03fd40f042add)
+## Driver code corrections after the original-seed scoring (not analysis amendments)
+
+The original seeds 20-24 were scored with `retention_l4.py` sha256 5dcc50ad... (copy kept read-only in
+`cpu-angad:~/symm/results/project7/L4_scoring_seeds20-24/code_of_record_5dcc50ad/`). The corrected driver is sha256
+01388a70.... No analysis rule changed. Each correction has a regression test in `tests/project7_retention/test_retention_l4.py`.
+
+- A1 duplicate column (21 November 2026). In section 2 (payoff A1) of `stage_analyze`, the rows held both `drho4` and the
+  renamed `y`, so the frame had two `drho4` columns and the fit stopped with "TypeError: only length-1 arrays can be
+  converted to Python scalars". The record (`L4_v2/analysis.json`) reports section 2 as not computable for that reason.
+  The fix drops the old column before the rename. Test: `test_a1_payoff_rows_with_both_drho4_and_y`. Rerun of analyze
+  only, on the record's score files (`L4_v2_A1fix/analysis.json`, sha256 0d70a01e...): every section other than 2 is
+  identical to the record. Section 2, both oracle lags: effect -0.0303 (95% CI -0.1071 to 0.0464), 2 of 5 per-seed
+  slopes positive, one-sided p 0.781, n = 25 rows (5 worlds x 5 seeds), random-slope model, verdict inconclusive.
+  Section 3 (value claim) stays not computable because the contrast sweep is not scored.
+- Run tag from the run's own world name (21 November 2026). `arena_s4_hd_harmonic1` (runs 41f7c5cf...) and
+  `l4_arena_s4_hd_staged` (runs 9fc43209...) share one spec hash. The old driver tagged runs by spec hash, so both got
+  the staged tag. In the record, the 50 staged score jobs failed on existing files, and the A4 row
+  `l4_arena_s4_hd_staged|derived_m4` was computed from harmonic1's networks. The fix (`run_tag`) takes the tag from
+  config['world'] when that is a registered tag and stops if its registered hash differs from the config hash. Test:
+  `test_runs_sharing_a_spec_hash_get_separate_tags`. Rescore of both worlds, seeds 20-24, into `L4_pair_rescore/`
+  (100 score files, 50 per world, each from its own runs; 0 failed; analysis.json sha256 dc78d83d...). A4 rows: harmonic1
+  n = 50, 50 censored (100%), inconclusive (censoring); staged n = 50, 50 censored (100%), inconclusive (censoring). The
+  mislabelled record row read the same (n = 50, 100% censored, inconclusive), so no reported outcome changes. Identity check
+  on an unaffected world (cue-lag L8 seed 20, final checkpoint, both counts): the new score files equal the record except
+  `peak_rss_mb` (`L4_identity2_L8_s20/`).
+
+## Resource change for cohort A scoring (not an analysis amendment)
+
+Parent decision, 21 November 2026, before any cohort A network was scored: cohort A (`cohortA_fig3_amendment2.json`)
+is scored with `retention_l4.py` sha256 01388a70... as registered, with `--jobs 4` in place of `--jobs 2` in commands 2
+and 4 (the cpu-angad limit was raised to 4 concurrent jobs, load guard 40). The number of concurrent score processes
+changes no computed value: each score job is a separate process that writes its own file. No cache code is used for the
+cohort. Score-path caches are for later experiments only, after a cold-cache and warm-cache identity check.
+### from EXPERIMENT_LEDGER.md lines 3490-3493 (file sha256 4d6a3c8a8da8993a088307ddcb84aa92c09ad4b40651d02f0f464419317552fc)
+- "Untestable", ADDED AFTER THE ORIGINAL-SEED SCORES: a split-order test (A5, section 8) is untestable when fewer than
+  4 of 5 networks split in the sweep's strongest condition. Measured: cue lag L8 2 of 5; payoff v16 2 of 5; section 8
+  2 of 5. The parent checked this against analysis.json split times. Every split-order test so far is untestable. The
+  row does not cover A1, which stays evidence under amendment 7.

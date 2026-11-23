@@ -1,0 +1,127 @@
+{
+ "content_sha256": "d207fee689eea6888f76216706bca966066e1c857cc93d0fd7f31cf917424201",
+ "defaults": {
+  "hidden": 500,
+  "init": "seed",
+  "k": 5,
+  "log_ckpts": 20,
+  "n_steps": 80000,
+  "seeds": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "source": "online"
+ },
+ "direction": "Under an uninformative heading the quarter-turn fold is present with the random walk and with the default rodent policy (home = start cell, uniform, so rotated places are treated alike): F_q >= 0.5. With the home fixed in one corner (rodent_home_corner) the fold weakens: F_q at most half its value under the default rodent policy, in at least 4 of 5 seeds.",
+ "entries": {
+  "Y5b_s4_const_home_corner": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "9f878b7f45c3dc1d61cceaa95647ebb930401dd5e6df9b681ad09910f1beffac",
+    "tag": "Y5b_s4_const_home_corner"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": "rodent_home_corner",
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y5b_s4_const_rodent": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "9f878b7f45c3dc1d61cceaa95647ebb930401dd5e6df9b681ad09910f1beffac",
+    "tag": "Y5b_s4_const_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": "rodent",
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y5b_s4_const_walk": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "9f878b7f45c3dc1d61cceaa95647ebb930401dd5e6df9b681ad09910f1beffac",
+    "tag": "Y5b_s4_const_walk"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "experiment": "Y5b",
+ "notes": [
+  "policy strings are passed by the trainer to rodent.policy_paths (Part 4 workstream, 20 November 2026)",
+  "heading const: under the full compass the quarter_turn bound is 1.000 for every policy, so the effect can only show without it"
+ ],
+ "oracle": "no exact bound: the rodent policy is not Markov in the world state (continuous agent, home-base state machine), so the oracle cannot filter under it. The world-level quantity is the twin-pair action leak (rodent.twin_test; Part 4 workstream, leak_v5)",
+ "primary_measure": "fold_profile F_q under C4 (mean over the three non-identity quarter turns of P(decoded = g true) / P(decoded = true)), held-out paths of the same policy, per network.",
+ "rule": "light (brief 20 Nov 2026)",
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "title": "Symmetry broken by movement alone: home base in one corner of the C4 arena",
+ "written_utc": "2026-11-20T15:03:11Z"
+}

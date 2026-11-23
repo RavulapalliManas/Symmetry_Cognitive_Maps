@@ -1,0 +1,21 @@
+{
+ "amendment": {
+  "amends": [
+   "predictions/L4.json",
+   "predictions/L4_amendment1.json",
+   "predictions/L4_amendment2.json"
+  ],
+  "amends_hashes": {
+   "L4_amendment2.content_sha256": "057de2414dd78e88783189f0d0611e796bf9239733e972c5494e0f092a8b9415"
+  },
+  "before_scoring": "recount the balanced states in the lag-4 bin per world under these lags (10,000 held-out paths), separately for twin pairs that differ in last_room (timed worlds) or side (rooms and contrast worlds), and report before any L4 network is scored",
+  "owner_decision": "owner answer of 20 November 2026 (within-group lags), given before any L4 network was scored; EXPERIMENT_LEDGER.md section 24",
+  "primary_lag": "replaces the amendment-2 primary lag for derived targets. Let g be the look-alike (alias) group of the derived latent and c its class within the group. At step t, with P the observation-step belief and Q the prediction-step belief over (g, c): KL(P(g, c) || Q(g, c)) = KL(P(g) || Q(g)) + sum_g P(g) KL(P(c | g) || Q(c | g)). The step is an informative event if the second term (information about the class within the group) exceeds epsilon = 0.01 nats (0.001 and 0.1 as sensitivity). Transitions never count. Position information (the first term) never counts.",
+  "reason": "Under amendment 2 the class belief of derived_m4 (392 global classes for 400 states in rooms_translation) tracks position: the primary lag fires on 40.6% of steps (side lag_discriminating 9.1%), median lag 1. The registered secondary lag (oracle lag_discriminating) is -1 at all 40,200 steps for derived targets. In the timed worlds every derived_m4 state eligible at lag 4 came from twin pairs that do not differ in last_room.",
+  "secondary_lag": "for derived targets: the retrospective secondary lag of project7_retention/pomdp/derived.py (lag_secondary of the derived latent, the last observation that separates twin states), which agreed with the oracle lag_discriminating of side on 26,694 of 26,694 steps",
+  "unchanged": "targets (amendment 1), contrast decisions (amendment 2), every other registered rule"
+ },
+ "content_sha256": "c9ed4e1893c6884bf64e0ec3bcb97b92f2697fd5dfbc7c1cd85d9e7ba46bec30",
+ "experiment": "L4_amendment3",
+ "written_utc": "2026-11-19T20:13:02+00:00"
+}

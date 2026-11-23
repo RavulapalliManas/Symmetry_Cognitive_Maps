@@ -1,0 +1,19 @@
+{
+ "content_sha256": "7deb90c9bb7369c2529d58564ad0b67a4be92b142e17351c713ae8efce9f2758",
+ "experiment": "M5",
+ "prediction": {
+  "experiment": "M5: is what is kept used (causal intervention on the distinction subspace)",
+  "scope": "translated rooms: registered in L_causal_rooms.json (kept; 8 networks, seeds 20-27). Matched-information route worlds of M6 (senses workstream): this file, written before any of their networks exist",
+  "direction": "in every route world, mean ablation of the k-dimensional distinction subspace (fitted on training paths) at a silent step raises the rollout loss on value steps more than random k-dimensional subspaces; patching the matched state of the other value moves the prediction toward the other world; position decoding falls no more than under random subspaces",
+  "primary_measure": "D_k = R(sidek) - mean R(randk over 20 draws), R = excess rollout loss over the oracle value V on steps with V > 0, pooled over lags 1-30 of the route's secondary clock; per network; effect present if the 95% t-interval over seeds lies above 0",
+  "secondary_measures": [
+   "patch switch rate: share of value anchors whose patched prediction moves more than half of dq (projection on dq / |dq|^2 > 0.5), side subspace minus mean of random subspaces of the same size",
+   "position decoding change: accuracy drop of a fixed logistic decoder of the twin-shared cell, trained on unablated training states, distinction subspace minus random subspaces of the same size",
+   "Z: ablation cost on steps where the distinction has no value, same units"
+  ],
+  "seeds": "5 networks per route world (the brief default), or every network the senses workstream trains for M6",
+  "k_choice": "k-dimensional subspace chosen as primary after the translated-room result, where the 1-dimensional pooled direction removed 0.42 of the value and the k-dimensional one 0.99 (causal_rooms_20261120)",
+  "added_measures_note": "switch rate and position decoding were added on 20 November 2026 after the translated-room registered outcomes were computed; for the translated rooms they are reported as added measures"
+ },
+ "written_utc": "2026-11-20T13:11:35+00:00"
+}

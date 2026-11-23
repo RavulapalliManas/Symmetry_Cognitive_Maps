@@ -1,0 +1,2020 @@
+{
+ "contrast_sweep": [
+  "contrast_corrected_c5",
+  "contrast_corrected_c10",
+  "contrast_corrected_c20",
+  "contrast_corrected_c40",
+  "contrast_corrected_c80",
+  "contrast_corrected_c144"
+ ],
+ "1_comparison_with_record": {
+  "order": "identical",
+  "amendments": "identical",
+  "salience_confound": "identical",
+  "exploratory_amendment5": "identical",
+  "n_score_files": "differs",
+  "count_table": "identical",
+  "outcome_gates": "differs",
+  "1_contrast_A1": "differs",
+  "2_payoff_A1": "identical",
+  "3_value_claim": "differs",
+  "4_cue_lag_A5": "identical",
+  "5_contrast_raw": "differs",
+  "payoff_step_retention": "differs",
+  "6_plateau": "differs",
+  "7_split_order": "differs",
+  "8_pooled_split_order": "differs",
+  "9_EXPLORATORY_h_fit": "differs",
+  "2_payoff_A1 vs L4_v2 (before the A1 code fix)": "differs",
+  "7_split_order/payoff:lag_moved": "identical",
+  "7_split_order/payoff:lag_discriminating": "identical",
+  "payoff_step_retention rows": {
+   "record": 215,
+   "full": 255,
+   "common_equal": 215,
+   "absent_in_full": 0,
+   "new_worlds": [
+    "arena_s4_hd_harmonic1",
+    "contrast_corrected_c0",
+    "contrast_corrected_c10",
+    "contrast_corrected_c144",
+    "contrast_corrected_c20",
+    "contrast_corrected_c40",
+    "contrast_corrected_c5",
+    "contrast_corrected_c80"
+   ]
+  },
+  "outcome_gates rows": {
+   "record": 43,
+   "full": 51,
+   "common_equal": 43,
+   "absent_in_full": 0,
+   "new_worlds": [
+    "arena_s4_hd_harmonic1",
+    "contrast_corrected_c0",
+    "contrast_corrected_c10",
+    "contrast_corrected_c144",
+    "contrast_corrected_c20",
+    "contrast_corrected_c40",
+    "contrast_corrected_c5",
+    "contrast_corrected_c80"
+   ]
+  },
+  "6_plateau rows": {
+   "record": 43,
+   "full": 51,
+   "common_equal": 43,
+   "differing": [],
+   "new": [
+    "arena_s4_hd_harmonic1|derived_m4",
+    "contrast_corrected_c0|derived_m4",
+    "contrast_corrected_c10|derived_m4",
+    "contrast_corrected_c144|derived_m4",
+    "contrast_corrected_c20|derived_m4",
+    "contrast_corrected_c40|derived_m4",
+    "contrast_corrected_c5|derived_m4",
+    "contrast_corrected_c80|derived_m4"
+   ],
+   "pair_rescore_equal": {
+    "arena_s4_hd_harmonic1|derived_m4": true,
+    "l4_arena_s4_hd_staged|derived_m4": true
+   }
+  }
+ },
+ "2_strongest": {
+  "original": {
+   "lag_moved": {
+    "by_V": "l4_payoff_views_v16",
+    "not_dominated_under_determined_pairs": [
+     "l4_payoff_views_v16"
+    ],
+    "n_dominated_by_top": 12,
+    "n_conditions": 13,
+    "n_seeds": 5,
+    "splits": {
+     "contrast_corrected_c10": 0,
+     "contrast_corrected_c144": "5",
+     "contrast_corrected_c20": 0,
+     "contrast_corrected_c40": 0,
+     "contrast_corrected_c5": 0,
+     "contrast_corrected_c80": 0,
+     "l4_cue_lag_refractory_L16": 0,
+     "l4_cue_lag_refractory_L32": "1",
+     "l4_cue_lag_refractory_L8": "2",
+     "l4_payoff_views_v16": "2",
+     "l4_payoff_views_v2": "3",
+     "l4_payoff_views_v4": "3",
+     "l4_payoff_views_v8": "2"
+    },
+    "total_splits": "18",
+    "V": {
+     "contrast_corrected_c10": 1.1923132707317623e-09,
+     "contrast_corrected_c144": 2.4723807981893867e-07,
+     "contrast_corrected_c20": 4.76925308292705e-09,
+     "contrast_corrected_c40": 1.9077012331708223e-08,
+     "contrast_corrected_c5": 2.9807831768294213e-10,
+     "contrast_corrected_c80": 7.630804932683288e-08,
+     "l4_cue_lag_refractory_L16": 3.1561745658654713e-07,
+     "l4_cue_lag_refractory_L32": 3.0557532999729136e-07,
+     "l4_cue_lag_refractory_L8": 3.208393437951927e-07,
+     "l4_payoff_views_v16": 4.661028012926479e-06,
+     "l4_payoff_views_v2": 6.373721192172955e-07,
+     "l4_payoff_views_v4": 1.2578602087864507e-06,
+     "l4_payoff_views_v8": 2.450798600345214e-06
+    },
+    "lag": {
+     "l4_cue_lag_refractory_L16": 16,
+     "l4_cue_lag_refractory_L32": 32,
+     "l4_cue_lag_refractory_L8": 8,
+     "l4_payoff_views_v16": 8,
+     "l4_payoff_views_v2": 8,
+     "l4_payoff_views_v4": 8,
+     "l4_payoff_views_v8": 8,
+     "contrast_corrected_c10": 14.5,
+     "contrast_corrected_c144": 14.5,
+     "contrast_corrected_c20": 14.5,
+     "contrast_corrected_c40": 14.5,
+     "contrast_corrected_c5": 14.5,
+     "contrast_corrected_c80": 14.5
+    }
+   },
+   "lag_discriminating": {
+    "by_V": "l4_payoff_views_v16",
+    "not_dominated_under_determined_pairs": [
+     "l4_payoff_views_v16"
+    ],
+    "n_dominated_by_top": 12,
+    "n_conditions": 13,
+    "n_seeds": 5,
+    "splits": {
+     "contrast_corrected_c10": 0,
+     "contrast_corrected_c144": "5",
+     "contrast_corrected_c20": 0,
+     "contrast_corrected_c40": 0,
+     "contrast_corrected_c5": 0,
+     "contrast_corrected_c80": 0,
+     "l4_cue_lag_refractory_L16": 0,
+     "l4_cue_lag_refractory_L32": "1",
+     "l4_cue_lag_refractory_L8": "2",
+     "l4_payoff_views_v16": "2",
+     "l4_payoff_views_v2": "3",
+     "l4_payoff_views_v4": "3",
+     "l4_payoff_views_v8": "2"
+    },
+    "total_splits": "18",
+    "V": {
+     "contrast_corrected_c10": 1.1923132707317623e-09,
+     "contrast_corrected_c144": 2.4723807981893867e-07,
+     "contrast_corrected_c20": 4.76925308292705e-09,
+     "contrast_corrected_c40": 1.9077012331708223e-08,
+     "contrast_corrected_c5": 2.9807831768294213e-10,
+     "contrast_corrected_c80": 7.630804932683288e-08,
+     "l4_cue_lag_refractory_L16": 3.1561745658654713e-07,
+     "l4_cue_lag_refractory_L32": 3.0557532999729136e-07,
+     "l4_cue_lag_refractory_L8": 3.208393437951927e-07,
+     "l4_payoff_views_v16": 4.661028012926479e-06,
+     "l4_payoff_views_v2": 6.373721192172955e-07,
+     "l4_payoff_views_v4": 1.2578602087864507e-06,
+     "l4_payoff_views_v8": 2.450798600345214e-06
+    },
+    "lag": {
+     "l4_cue_lag_refractory_L16": 16,
+     "l4_cue_lag_refractory_L32": 32,
+     "l4_cue_lag_refractory_L8": 8,
+     "l4_payoff_views_v16": 8,
+     "l4_payoff_views_v2": 8,
+     "l4_payoff_views_v4": 8,
+     "l4_payoff_views_v8": 8,
+     "contrast_corrected_c10": 14.5,
+     "contrast_corrected_c144": 14.5,
+     "contrast_corrected_c20": 14.5,
+     "contrast_corrected_c40": 14.5,
+     "contrast_corrected_c5": 14.5,
+     "contrast_corrected_c80": 14.5
+    }
+   }
+  },
+  "cohort": {
+   "lag_moved": {
+    "by_V": "l4_payoff_views_v16",
+    "not_dominated_under_determined_pairs": [
+     "l4_payoff_views_v16"
+    ],
+    "n_dominated_by_top": 12,
+    "n_conditions": 13,
+    "n_seeds": 4,
+    "splits": {
+     "contrast_corrected_c10": 0,
+     "contrast_corrected_c144": "4",
+     "contrast_corrected_c20": 0,
+     "contrast_corrected_c40": 0,
+     "contrast_corrected_c5": 0,
+     "contrast_corrected_c80": 0,
+     "l4_cue_lag_refractory_L16": 0,
+     "l4_cue_lag_refractory_L32": 0,
+     "l4_cue_lag_refractory_L8": "2",
+     "l4_payoff_views_v16": "1",
+     "l4_payoff_views_v2": "1",
+     "l4_payoff_views_v4": "2",
+     "l4_payoff_views_v8": "2"
+    },
+    "total_splits": "12",
+    "V": {
+     "contrast_corrected_c10": 1.1923132707317623e-09,
+     "contrast_corrected_c144": 2.4723807981893867e-07,
+     "contrast_corrected_c20": 4.76925308292705e-09,
+     "contrast_corrected_c40": 1.9077012331708223e-08,
+     "contrast_corrected_c5": 2.9807831768294213e-10,
+     "contrast_corrected_c80": 7.630804932683288e-08,
+     "l4_cue_lag_refractory_L16": 3.1561745658654713e-07,
+     "l4_cue_lag_refractory_L32": 3.0557532999729136e-07,
+     "l4_cue_lag_refractory_L8": 3.208393437951927e-07,
+     "l4_payoff_views_v16": 4.661028012926479e-06,
+     "l4_payoff_views_v2": 6.373721192172955e-07,
+     "l4_payoff_views_v4": 1.2578602087864507e-06,
+     "l4_payoff_views_v8": 2.450798600345214e-06
+    },
+    "lag": {
+     "l4_cue_lag_refractory_L16": 16,
+     "l4_cue_lag_refractory_L32": 32,
+     "l4_cue_lag_refractory_L8": 8,
+     "l4_payoff_views_v16": 8,
+     "l4_payoff_views_v2": 8,
+     "l4_payoff_views_v4": 8,
+     "l4_payoff_views_v8": 8,
+     "contrast_corrected_c10": 14.5,
+     "contrast_corrected_c144": 14.5,
+     "contrast_corrected_c20": 14.5,
+     "contrast_corrected_c40": 14.5,
+     "contrast_corrected_c5": 14.5,
+     "contrast_corrected_c80": 14.5
+    }
+   },
+   "lag_discriminating": {
+    "by_V": "l4_payoff_views_v16",
+    "not_dominated_under_determined_pairs": [
+     "l4_payoff_views_v16"
+    ],
+    "n_dominated_by_top": 12,
+    "n_conditions": 13,
+    "n_seeds": 4,
+    "splits": {
+     "contrast_corrected_c10": 0,
+     "contrast_corrected_c144": "4",
+     "contrast_corrected_c20": 0,
+     "contrast_corrected_c40": 0,
+     "contrast_corrected_c5": 0,
+     "contrast_corrected_c80": 0,
+     "l4_cue_lag_refractory_L16": 0,
+     "l4_cue_lag_refractory_L32": 0,
+     "l4_cue_lag_refractory_L8": "2",
+     "l4_payoff_views_v16": "1",
+     "l4_payoff_views_v2": "1",
+     "l4_payoff_views_v4": "2",
+     "l4_payoff_views_v8": "2"
+    },
+    "total_splits": "12",
+    "V": {
+     "contrast_corrected_c10": 1.1923132707317623e-09,
+     "contrast_corrected_c144": 2.4723807981893867e-07,
+     "contrast_corrected_c20": 4.76925308292705e-09,
+     "contrast_corrected_c40": 1.9077012331708223e-08,
+     "contrast_corrected_c5": 2.9807831768294213e-10,
+     "contrast_corrected_c80": 7.630804932683288e-08,
+     "l4_cue_lag_refractory_L16": 3.1561745658654713e-07,
+     "l4_cue_lag_refractory_L32": 3.0557532999729136e-07,
+     "l4_cue_lag_refractory_L8": 3.208393437951927e-07,
+     "l4_payoff_views_v16": 4.661028012926479e-06,
+     "l4_payoff_views_v2": 6.373721192172955e-07,
+     "l4_payoff_views_v4": 1.2578602087864507e-06,
+     "l4_payoff_views_v8": 2.450798600345214e-06
+    },
+    "lag": {
+     "l4_cue_lag_refractory_L16": 16,
+     "l4_cue_lag_refractory_L32": 32,
+     "l4_cue_lag_refractory_L8": 8,
+     "l4_payoff_views_v16": 8,
+     "l4_payoff_views_v2": 8,
+     "l4_payoff_views_v4": 8,
+     "l4_payoff_views_v8": 8,
+     "contrast_corrected_c10": 14.5,
+     "contrast_corrected_c144": 14.5,
+     "contrast_corrected_c20": 14.5,
+     "contrast_corrected_c40": 14.5,
+     "contrast_corrected_c5": 14.5,
+     "contrast_corrected_c80": 14.5
+    }
+   }
+  }
+ },
+ "3_leave_one_level_out_POST_HOC": {
+  "original/none": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.7668329981857421,
+    "effect_lo": 0.42925788855940084,
+    "effect_hi": 1.1044081078120835,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 4.248975708769068e-06,
+    "model_used": "random_slope",
+    "fallback": false,
+    "x_range": 6.720750774283799,
+    "verdict": "rise",
+    "n_rows": 30,
+    "fits": {
+     "random_slope": {
+      "slope": 0.11409930585730732,
+      "lo": 0.06387052622184833,
+      "hi": 0.1643280854927663,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.11409930585730438,
+      "lo": 0.06568543487597098,
+      "hi": 0.16251317683863778,
+      "converged": false,
+      "warnings": [
+       "Gradient optimization failed, |grad| = 2.265505",
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "MixedLM optimization failed, trying a different optimizer may help.",
+       "Retrying MixedLM optimization with cg",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.10825442065252286,
+     0.1143674417555331,
+     0.1184843864999919,
+     0.11842939948230387,
+     0.11096088089617998
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 56.32801922024041,
+     "p_one_sided": 2.9737973076766597e-07,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.5773502691896257,
+    "p": 9.999000099990002e-05,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 30
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.31461899686166517,
+     "p": 0.0022997700229977,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 66,
+     "verdict": "match",
+     "n_conditions": 13,
+     "tau": {
+      "20": 0.26967994498529685,
+      "21": 0.0,
+      "22": 0.39086797998528583,
+      "23": 0.41871789467931186,
+      "24": 0.49382916465843113
+     },
+     "n_split": "18"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.31461899686166517,
+     "p": 0.0022997700229977,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 66,
+     "verdict": "match",
+     "n_conditions": 13,
+     "tau": {
+      "20": 0.26967994498529685,
+      "21": 0.0,
+      "22": 0.39086797998528583,
+      "23": 0.41871789467931186,
+      "24": 0.49382916465843113
+     },
+     "n_split": "18"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 4.248975708769068e-06,
+    "p_payoff_max_over_lags": 0.7807481745417254,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   },
+   "reproduces_registered_file": {
+    "order": true,
+    "amendments": true,
+    "salience_confound": true,
+    "exploratory_amendment5": true,
+    "n_score_files": true,
+    "count_table": true,
+    "outcome_gates": true,
+    "1_contrast_A1": true,
+    "2_payoff_A1": true,
+    "3_value_claim": true,
+    "4_cue_lag_A5": true,
+    "5_contrast_raw": true,
+    "payoff_step_retention": true,
+    "6_plateau": true,
+    "7_split_order": true,
+    "8_pooled_split_order": true,
+    "9_EXPLORATORY_h_fit": true
+   }
+  },
+  "original/drop_c5": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.8541318125367261,
+    "effect_lo": 0.49734396015726057,
+    "effect_hi": 1.2109196649161917,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 1.3523837212185958e-06,
+    "model_used": "random_slope",
+    "fallback": false,
+    "x_range": 5.334456413163911,
+    "verdict": "rise",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.1601159980291475,
+      "lo": 0.0932323598951822,
+      "hi": 0.2269996361631128,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Random effects covariance is singular",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.16011599802914894,
+      "lo": 0.09483014090737063,
+      "hi": 0.22540185515092725,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.15206688381104635,
+     0.15580553751027348,
+     0.17454466978820943,
+     0.15950737750836988,
+     0.1586555215278422
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 41.757357881728,
+     "p_one_sided": 9.829480731976413e-07,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.6324555320336759,
+    "p": 0.00029997000299970003,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.27911619968782814,
+     "p": 0.008999100089991,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.23145502494313785,
+      "21": -0.0445435403187374,
+      "22": 0.34643413702416953,
+      "23": 0.40089186286863654,
+      "24": 0.4613435139219341
+     },
+     "n_split": "18"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.27911619968782814,
+     "p": 0.008999100089991,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.23145502494313785,
+      "21": -0.0445435403187374,
+      "22": 0.34643413702416953,
+      "23": 0.40089186286863654,
+      "24": 0.4613435139219341
+     },
+     "n_split": "18"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 1.3523837212185958e-06,
+    "p_payoff_max_over_lags": 0.7807481745417254,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "original/drop_c10": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.7927929068294461,
+    "effect_lo": 0.3913071558162213,
+    "effect_hi": 1.194278657842671,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 5.43645018956567e-05,
+    "model_used": "random_slope",
+    "fallback": false,
+    "x_range": 6.720750774283799,
+    "verdict": "rise",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.1179619559563166,
+      "lo": 0.05822372662791103,
+      "hi": 0.17770018528472217,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.11796195595631956,
+      "lo": 0.06016662118168281,
+      "hi": 0.1757572907309563,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.11292887795314994,
+     0.11734283326938053,
+     0.1142112255542821,
+     0.12850634225300894,
+     0.1168205007517619
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 42.75132204997667,
+     "p_one_sided": 8.948300793021065e-07,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.6324555320336759,
+    "p": 0.0007999200079992001,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.27911619968782814,
+     "p": 0.010698930106989302,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.23145502494313785,
+      "21": -0.0445435403187374,
+      "22": 0.34643413702416953,
+      "23": 0.40089186286863654,
+      "24": 0.4613435139219341
+     },
+     "n_split": "18"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.27911619968782814,
+     "p": 0.010698930106989302,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.23145502494313785,
+      "21": -0.0445435403187374,
+      "22": 0.34643413702416953,
+      "23": 0.40089186286863654,
+      "24": 0.4613435139219341
+     },
+     "n_split": "18"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 5.43645018956567e-05,
+    "p_payoff_max_over_lags": 0.7807481745417254,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "original/drop_c20": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.7496177556030761,
+    "effect_lo": 0.3795364024268338,
+    "effect_hi": 1.1196991087793184,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 3.5935977215450094e-05,
+    "model_used": "random_slope",
+    "fallback": false,
+    "x_range": 6.720750774283799,
+    "verdict": "rise",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.11153779998380607,
+      "lo": 0.05647232209221139,
+      "hi": 0.16660327787540075,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.11153779998380356,
+      "lo": 0.05843932834396689,
+      "hi": 0.16463627162364022,
+      "converged": true,
+      "warnings": [
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.10744845874189156,
+     0.11147495020704658,
+     0.11666560234737117,
+     0.11450623883033753,
+     0.10759374979237918
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 60.76383951608024,
+     "p_one_sided": 2.1966287983050496e-07,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.6324555320336759,
+    "p": 0.00029997000299970003,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.27911619968782814,
+     "p": 0.008899110088991101,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.23145502494313785,
+      "21": -0.0445435403187374,
+      "22": 0.34643413702416953,
+      "23": 0.40089186286863654,
+      "24": 0.4613435139219341
+     },
+     "n_split": "18"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.27911619968782814,
+     "p": 0.008899110088991101,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.23145502494313785,
+      "21": -0.0445435403187374,
+      "22": 0.34643413702416953,
+      "23": 0.40089186286863654,
+      "24": 0.4613435139219341
+     },
+     "n_split": "18"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 3.5935977215450094e-05,
+    "p_payoff_max_over_lags": 0.7807481745417254,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "original/drop_c40": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.8220007936551589,
+    "effect_lo": 0.4857323335723288,
+    "effect_hi": 1.158269253737989,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 8.293946884095897e-07,
+    "model_used": "random_slope",
+    "fallback": false,
+    "x_range": 6.720750774283799,
+    "verdict": "rise",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.12230788214918682,
+      "lo": 0.07227352268900214,
+      "hi": 0.1723422416093715,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.12230788214918784,
+      "lo": 0.07401594140752804,
+      "hi": 0.17059982289084763,
+      "converged": true,
+      "warnings": [
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.1187773589456027,
+     0.12144395562285723,
+     0.12530723958620923,
+     0.12653955836967765,
+     0.11947129822158728
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 78.81781669454463,
+     "p_one_sided": 7.76529097726602e-08,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.6324555320336759,
+    "p": 0.00029997000299970003,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.27911619968782814,
+     "p": 0.008899110088991101,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.23145502494313785,
+      "21": -0.0445435403187374,
+      "22": 0.34643413702416953,
+      "23": 0.40089186286863654,
+      "24": 0.4613435139219341
+     },
+     "n_split": "18"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.27911619968782814,
+     "p": 0.008899110088991101,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.23145502494313785,
+      "21": -0.0445435403187374,
+      "22": 0.34643413702416953,
+      "23": 0.40089186286863654,
+      "24": 0.4613435139219341
+     },
+     "n_split": "18"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 8.293946884095897e-07,
+    "p_payoff_max_over_lags": 0.7807481745417254,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "original/drop_c80": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.9946128819591605,
+    "effect_lo": 0.6750905273860033,
+    "effect_hi": 1.3141352365323178,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 5.270392690496737e-10,
+    "model_used": "random_intercept",
+    "fallback": true,
+    "x_range": 6.720750774283799,
+    "verdict": "rise",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.14799133539737283,
+      "lo": 0.09897396318758572,
+      "hi": 0.19700870760715994,
+      "converged": false,
+      "warnings": [
+       "Gradient optimization failed, |grad| = 20.335362",
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "MixedLM optimization failed, trying a different optimizer may help.",
+       "Retrying MixedLM optimization with cg",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.14799133539736892,
+      "lo": 0.10044867754494954,
+      "hi": 0.1955339932497883,
+      "converged": true,
+      "warnings": [
+       "Random effects covariance is singular",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.14591621245069086,
+     0.13737828230153293,
+     0.15731247125017414,
+     0.15352835394107003,
+     0.14582135704337457
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 42.79333755899973,
+     "p_one_sided": 8.913273580669345e-07,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.6324555320336759,
+    "p": 0.00029997000299970003,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.27911619968782814,
+     "p": 0.007499250074992501,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.23145502494313785,
+      "21": -0.0445435403187374,
+      "22": 0.34643413702416953,
+      "23": 0.40089186286863654,
+      "24": 0.4613435139219341
+     },
+     "n_split": "18"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.27911619968782814,
+     "p": 0.007499250074992501,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.23145502494313785,
+      "21": -0.0445435403187374,
+      "22": 0.34643413702416953,
+      "23": 0.40089186286863654,
+      "24": 0.4613435139219341
+     },
+     "n_split": "18"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 5.270392690496737e-10,
+    "p_payoff_max_over_lags": 0.7807481745417254,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "original/drop_c144": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.04841235614949514,
+    "effect_lo": -0.018056067654602742,
+    "effect_hi": 0.11488077995359303,
+    "n_positive": 4,
+    "n_seeds": 5,
+    "p_one_sided": 0.07671184710109624,
+    "model_used": "random_slope",
+    "fallback": false,
+    "x_range": 5.54517744447956,
+    "verdict": "inconclusive",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.008730533266828374,
+      "lo": -0.0032561749079063756,
+      "hi": 0.020717241441563124,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.008730533266828518,
+      "lo": -0.0030150323044110337,
+      "hi": 0.02047609883806807,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     -0.008150819440050638,
+     0.03216635053215429,
+     0.009333516900390694,
+     0.009636321837998806,
+     0.0006672965036489212
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 1.3011693446409067,
+     "p_one_sided": 0.13154422449526595,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.0,
+    "p": 1.0,
+    "n_positive": 0,
+    "n_seeds": 5,
+    "verdict": "no match",
+    "n_split": 0,
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.3666175107885722,
+     "p": 0.00039996000399960006,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.35856858280031806,
+      "21": null,
+      "22": 0.47691048323826596,
+      "23": 0.47809144373375745,
+      "24": 0.5195170441705195
+     },
+     "n_split": "13"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.3666175107885722,
+     "p": 0.00039996000399960006,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 56,
+     "verdict": "match",
+     "n_conditions": 12,
+     "tau": {
+      "20": 0.35856858280031806,
+      "21": null,
+      "22": 0.47691048323826596,
+      "23": 0.47809144373375745,
+      "24": 0.5195170441705195
+     },
+     "n_split": "13"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 0.07671184710109624,
+    "p_payoff_max_over_lags": 0.7807481745417254,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "original/drop_all_contrast": {
+   "A1": {
+    "status": "not computable",
+    "reason": "no rows with a rho at lag 4",
+    "effect": null,
+    "effect_lo": null,
+    "effect_hi": null,
+    "n_positive": null,
+    "n_seeds": null,
+    "p_one_sided": null,
+    "model_used": null,
+    "fallback": null,
+    "x_range": null,
+    "verdict": null,
+    "n_rows": 0
+   },
+   "A5_contrast": {
+    "status": "not computable",
+    "reason": "no rows",
+    "mean_tau": null,
+    "p": null,
+    "n_positive": null,
+    "n_seeds": null,
+    "verdict": null
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.16479043967886292,
+     "p": 0.1217878212178782,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 21,
+     "verdict": "no match",
+     "n_conditions": 7,
+     "tau": {
+      "20": 0.13801311186847084,
+      "21": null,
+      "22": 0.10286889997472794,
+      "23": 0.41403933560541256,
+      "24": 0.1690308509457033
+     },
+     "n_split": "13"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.16479043967886292,
+     "p": 0.1217878212178782,
+     "n_positive": 4,
+     "n_seeds": 5,
+     "n_determined_pairs": 21,
+     "verdict": "no match",
+     "n_conditions": 7,
+     "tau": {
+      "20": 0.13801311186847084,
+      "21": null,
+      "22": 0.10286889997472794,
+      "23": 0.41403933560541256,
+      "24": 0.1690308509457033
+     },
+     "n_split": "13"
+    }
+   },
+   "value_claim": {
+    "status": "not computable",
+    "reason": "a sweep test is not computable"
+   },
+   "section8_equals_record_without_contrast": true
+  },
+  "cohort/none": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.7369620354288565,
+    "effect_lo": 0.40226556938517116,
+    "effect_hi": 1.0716585014725417,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 7.958178114162742e-06,
+    "model_used": "random_slope",
+    "fallback": false,
+    "x_range": 6.720750774283799,
+    "verdict": "rise",
+    "n_rows": 30,
+    "fits": {
+     "random_slope": {
+      "slope": 0.10965471867350882,
+      "lo": 0.05985426076568638,
+      "hi": 0.15945517658133124,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.10965471867350982,
+      "lo": 0.06170722873293309,
+      "hi": 0.15760220861408653,
+      "converged": false,
+      "warnings": [
+       "Gradient optimization failed, |grad| = 1.373525",
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "MixedLM optimization failed, trying a different optimizer may help.",
+       "Retrying MixedLM optimization with cg",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.08980942988720479,
+     0.12702935508235053,
+     0.1242485618648707,
+     0.10577750280282161,
+     0.10140874373029644
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 15.572100878067364,
+     "p_one_sided": 4.964619228339155e-05,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.5773502691896257,
+    "p": 9.999000099990002e-05,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 30
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.30267113702041576,
+     "p": 0.006099390060993901,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 66,
+     "verdict": "no match",
+     "n_conditions": 13,
+     "tau": {
+      "26": 0.7705289916987292,
+      "27": 0.08058229640253803,
+      "28": 0.3595732599803958,
+      "29": 0.0
+     },
+     "n_split": "12"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.30267113702041576,
+     "p": 0.006099390060993901,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 66,
+     "verdict": "no match",
+     "n_conditions": 13,
+     "tau": {
+      "26": 0.7705289916987292,
+      "27": 0.08058229640253803,
+      "28": 0.3595732599803958,
+      "29": 0.0
+     },
+     "n_split": "12"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 7.958178114162742e-06,
+    "p_payoff_max_over_lags": 0.18363349034348708,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   },
+   "reproduces_registered_file": {
+    "order": true,
+    "amendments": true,
+    "salience_confound": true,
+    "exploratory_amendment5": true,
+    "n_score_files": true,
+    "count_table": true,
+    "outcome_gates": true,
+    "1_contrast_A1": true,
+    "2_payoff_A1": true,
+    "3_value_claim": true,
+    "4_cue_lag_A5": true,
+    "5_contrast_raw": true,
+    "payoff_step_retention": true,
+    "6_plateau": true,
+    "7_split_order": true,
+    "8_pooled_split_order": true,
+    "9_EXPLORATORY_h_fit": true
+   }
+  },
+  "cohort/drop_c5": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.7982953819177774,
+    "effect_lo": 0.43890935206447934,
+    "effect_hi": 1.1576814117710754,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 6.695387892159156e-06,
+    "model_used": "random_slope",
+    "fallback": false,
+    "x_range": 5.334456413163911,
+    "verdict": "rise",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.14964887142911373,
+      "lo": 0.08227817758176385,
+      "hi": 0.2170195652764636,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.14964887142911432,
+      "lo": 0.08390709386580675,
+      "hi": 0.21539064899242188,
+      "converged": false,
+      "warnings": [
+       "Gradient optimization failed, |grad| = 0.014382",
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "MixedLM optimization failed, trying a different optimizer may help.",
+       "Retrying MixedLM optimization with cg",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.1243230348496131,
+     0.16495184493875426,
+     0.17362020076927662,
+     0.1430604551393546,
+     0.1422888214485706
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 17.011149499683953,
+     "p_one_sided": 3.5014431991358606e-05,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.6324555320336759,
+    "p": 0.00029997000299970003,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.2729885253459591,
+     "p": 0.020497950204979503,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.7715167498104595,
+      "27": 0.03065696697424829,
+      "28": 0.3343239249178658,
+      "29": -0.0445435403187374
+     },
+     "n_split": "12"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.2729885253459591,
+     "p": 0.020497950204979503,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.7715167498104595,
+      "27": 0.03065696697424829,
+      "28": 0.3343239249178658,
+      "29": -0.0445435403187374
+     },
+     "n_split": "12"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 6.695387892159156e-06,
+    "p_payoff_max_over_lags": 0.18363349034348708,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "cohort/drop_c10": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.7766190231561296,
+    "effect_lo": 0.3957631634093961,
+    "effect_hi": 1.157474882902863,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 3.212339323805944e-05,
+    "model_used": "random_intercept",
+    "fallback": true,
+    "x_range": 6.720750774283799,
+    "verdict": "rise",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.11555539689520636,
+      "lo": 0.05694335768351548,
+      "hi": 0.17416743610689722,
+      "converged": false,
+      "warnings": [
+       "Gradient optimization failed, |grad| = 21.795223",
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "MixedLM optimization failed, trying a different optimizer may help.",
+       "Retrying MixedLM optimization with cg",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.11555539689520633,
+      "lo": 0.0588867489215252,
+      "hi": 0.17222404486888745,
+      "converged": true,
+      "warnings": [
+       "Random effects covariance is singular",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.09864838752479908,
+     0.13156863963802554,
+     0.12473519716697787,
+     0.11467224036443344,
+     0.10815251978179562
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 19.78673513252906,
+     "p_one_sided": 1.924267939284194e-05,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.6324555320336759,
+    "p": 0.0007999200079992001,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.2729885253459591,
+     "p": 0.018998100189981004,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.7715167498104595,
+      "27": 0.03065696697424829,
+      "28": 0.3343239249178658,
+      "29": -0.0445435403187374
+     },
+     "n_split": "12"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.2729885253459591,
+     "p": 0.018998100189981004,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.7715167498104595,
+      "27": 0.03065696697424829,
+      "28": 0.3343239249178658,
+      "29": -0.0445435403187374
+     },
+     "n_split": "12"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 3.212339323805944e-05,
+    "p_payoff_max_over_lags": 0.18363349034348708,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "cohort/drop_c20": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.7187280649494028,
+    "effect_lo": 0.35210867061811707,
+    "effect_hi": 1.0853474592806884,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 6.0930205566919153e-05,
+    "model_used": "random_slope",
+    "fallback": false,
+    "x_range": 6.720750774283799,
+    "verdict": "rise",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.10694163332161272,
+      "lo": 0.05239127032733032,
+      "hi": 0.16149199631589511,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.10694163332161244,
+      "lo": 0.05439052615536034,
+      "hi": 0.15949274048786455,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.08738276869657619,
+     0.12563410159829777,
+     0.1220471928324469,
+     0.10232527505322862,
+     0.09731882842750994
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 14.59320382366414,
+     "p_one_sided": 6.412747580007771e-05,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.6324555320336759,
+    "p": 0.00029997000299970003,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.2729885253459591,
+     "p": 0.019698030196980302,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.7715167498104595,
+      "27": 0.03065696697424829,
+      "28": 0.3343239249178658,
+      "29": -0.0445435403187374
+     },
+     "n_split": "12"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.2729885253459591,
+     "p": 0.019698030196980302,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.7715167498104595,
+      "27": 0.03065696697424829,
+      "28": 0.3343239249178658,
+      "29": -0.0445435403187374
+     },
+     "n_split": "12"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 6.0930205566919153e-05,
+    "p_payoff_max_over_lags": 0.18363349034348708,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "cohort/drop_c40": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.7839166753073069,
+    "effect_lo": 0.45259630112362736,
+    "effect_hi": 1.1152370494909867,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 1.7645249497873408e-06,
+    "model_used": "random_intercept",
+    "fallback": true,
+    "x_range": 6.720750774283799,
+    "verdict": "rise",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.11664123572427129,
+      "lo": 0.06551723655647951,
+      "hi": 0.16776523489206308,
+      "converged": false,
+      "warnings": [
+       "Gradient optimization failed, |grad| = 21.771957",
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "MixedLM optimization failed, trying a different optimizer may help.",
+       "Retrying MixedLM optimization with cg",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.11664123572427004,
+      "lo": 0.06734311631602774,
+      "hi": 0.16593935513251235,
+      "converged": false,
+      "warnings": [
+       "Gradient optimization failed, |grad| = 0.019575",
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "MixedLM optimization failed, trying a different optimizer may help.",
+       "Retrying MixedLM optimization with cg",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.09791277484029194,
+     0.13483369288638744,
+     0.13091848037166254,
+     0.1124189030676031,
+     0.10712232745540022
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 16.545287498490413,
+     "p_one_sided": 3.907696048692393e-05,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.6324555320336759,
+    "p": 0.00029997000299970003,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.2729885253459591,
+     "p": 0.019698030196980302,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.7715167498104595,
+      "27": 0.03065696697424829,
+      "28": 0.3343239249178658,
+      "29": -0.0445435403187374
+     },
+     "n_split": "12"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.2729885253459591,
+     "p": 0.019698030196980302,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.7715167498104595,
+      "27": 0.03065696697424829,
+      "28": 0.3343239249178658,
+      "29": -0.0445435403187374
+     },
+     "n_split": "12"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 1.7645249497873408e-06,
+    "p_payoff_max_over_lags": 0.18363349034348708,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "cohort/drop_c80": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.981918901644196,
+    "effect_lo": 0.670906753181569,
+    "effect_hi": 1.292931050106823,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "p_one_sided": 3.047703307547581e-10,
+    "model_used": "random_slope",
+    "fallback": false,
+    "x_range": 6.720750774283799,
+    "verdict": "rise",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.14610256124976378,
+      "lo": 0.09982616164680867,
+      "hi": 0.19237896085271888,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Random effects covariance is singular",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.1461025612497703,
+      "lo": 0.10125261525374588,
+      "hi": 0.19095250724579474,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The Hessian matrix at the estimated parameter values is not positive definite.",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     0.12255423551230683,
+     0.16278918188498362,
+     0.166092833714079,
+     0.1431761721093096,
+     0.1359003830281573
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 17.814563201764777,
+     "p_one_sided": 2.917105153311567e-05,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.6324555320336759,
+    "p": 0.00029997000299970003,
+    "n_positive": 5,
+    "n_seeds": 5,
+    "verdict": "match",
+    "n_split": "5",
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.2729885253459591,
+     "p": 0.019198080191980802,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.7715167498104595,
+      "27": 0.03065696697424829,
+      "28": 0.3343239249178658,
+      "29": -0.0445435403187374
+     },
+     "n_split": "12"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.2729885253459591,
+     "p": 0.019198080191980802,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.7715167498104595,
+      "27": 0.03065696697424829,
+      "28": 0.3343239249178658,
+      "29": -0.0445435403187374
+     },
+     "n_split": "12"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 3.047703307547581e-10,
+    "p_payoff_max_over_lags": 0.18363349034348708,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "cohort/drop_c144": {
+   "A1": {
+    "status": "computed",
+    "reason": null,
+    "effect": 0.031926189982572725,
+    "effect_lo": -0.022623817414829828,
+    "effect_hi": 0.08647619737997529,
+    "n_positive": 4,
+    "n_seeds": 5,
+    "p_one_sided": 0.1256706429750517,
+    "model_used": "random_slope",
+    "fallback": false,
+    "x_range": 5.54517744447956,
+    "verdict": "no useful effect",
+    "n_rows": 25,
+    "fits": {
+     "random_slope": {
+      "slope": 0.005757469495292075,
+      "lo": -0.004079908648794047,
+      "hi": 0.015594847639378198,
+      "converged": true,
+      "warnings": [
+       "Maximum Likelihood optimization failed to converge. Check mle_retvals",
+       "Retrying MixedLM optimization with lbfgs",
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     },
+     "random_intercept": {
+      "slope": 0.005757469495292082,
+      "lo": -0.003400701689346165,
+      "hi": 0.014915640679930328,
+      "converged": true,
+      "warnings": [
+       "The MLE may be on the boundary of the parameter space."
+      ]
+     }
+    },
+    "per_seed_slopes": [
+     -0.010222816941640123,
+     0.0244524583201519,
+     0.011326359496674876,
+     0.000652803185922593,
+     0.0025785434153511298
+    ],
+    "POSTHOC_t_test_on_seed_slopes": {
+     "t": 0.9932224639954138,
+     "p_one_sided": 0.18841030083218752,
+     "n": 5
+    }
+   },
+   "A5_contrast": {
+    "status": null,
+    "reason": null,
+    "mean_tau": 0.0,
+    "p": 1.0,
+    "n_positive": 0,
+    "n_seeds": 5,
+    "verdict": "no match",
+    "n_split": 0,
+    "n_networks": 25
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.37134253719137067,
+     "p": 0.00019998000199980003,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.8864052604279183,
+      "27": 0.12087344460380704,
+      "28": 0.47809144373375745,
+      "29": null
+     },
+     "n_split": "8"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.37134253719137067,
+     "p": 0.00019998000199980003,
+     "n_positive": 3,
+     "n_seeds": 4,
+     "n_determined_pairs": 56,
+     "verdict": "no match",
+     "n_conditions": 12,
+     "tau": {
+      "26": 0.8864052604279183,
+      "27": 0.12087344460380704,
+      "28": 0.47809144373375745,
+      "29": null
+     },
+     "n_split": "8"
+    }
+   },
+   "value_claim": {
+    "p_contrast": 0.1256706429750517,
+    "p_payoff_max_over_lags": 0.18363349034348708,
+    "holm_pass": false,
+    "rise_in_both": false,
+    "value_claim": false,
+    "below_detectable_range": false
+   }
+  },
+  "cohort/drop_all_contrast": {
+   "A1": {
+    "status": "not computable",
+    "reason": "no rows with a rho at lag 4",
+    "effect": null,
+    "effect_lo": null,
+    "effect_hi": null,
+    "n_positive": null,
+    "n_seeds": null,
+    "p_one_sided": null,
+    "model_used": null,
+    "fallback": null,
+    "x_range": null,
+    "verdict": null,
+    "n_rows": 0
+   },
+   "A5_contrast": {
+    "status": "not computable",
+    "reason": "no rows",
+    "mean_tau": null,
+    "p": null,
+    "n_positive": null,
+    "n_seeds": null,
+    "verdict": null
+   },
+   "section8": {
+    "lag_moved": {
+     "mean_tau": 0.29676372638545123,
+     "p": 0.022797720227977204,
+     "n_positive": 2,
+     "n_seeds": 4,
+     "n_determined_pairs": 21,
+     "verdict": "no match",
+     "n_conditions": 7,
+     "tau": {
+      "26": 0.9511897312113419,
+      "27": -0.1781741612749496,
+      "28": 0.41403933560541256,
+      "29": null
+     },
+     "n_split": "8"
+    },
+    "lag_discriminating": {
+     "mean_tau": 0.29676372638545123,
+     "p": 0.022797720227977204,
+     "n_positive": 2,
+     "n_seeds": 4,
+     "n_determined_pairs": 21,
+     "verdict": "no match",
+     "n_conditions": 7,
+     "tau": {
+      "26": 0.9511897312113419,
+      "27": -0.1781741612749496,
+      "28": 0.41403933560541256,
+      "29": null
+     },
+     "n_split": "8"
+    }
+   },
+   "value_claim": {
+    "status": "not computable",
+    "reason": "a sweep test is not computable"
+   }
+  }
+ }
+}

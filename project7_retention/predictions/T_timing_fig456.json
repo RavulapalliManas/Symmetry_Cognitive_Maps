@@ -1,0 +1,1356 @@
+{
+ "experiment": "T_timing_fig456",
+ "title": "Split time of the figure 4-6 distinctions against value, delay, the ideal-observer bound and the gradient signal at initialisation",
+ "registered_after": "registered on 21 Nov 2026 after the end-state results of figures 4-6 were known (EXPERIMENT_LEDGER sections 35-38) and before any timing quantity was computed",
+ "decided_by": "owner, through the parent agent: decisions on registration draft v2, 21 November 2026",
+ "question": "Does the training step at which a figure's distinction appears follow value, delay, the ideal-observer bound, or the gradient signal at initialisation?",
+ "networks": {
+  "manifest": "/home/manasvenkatasairavulapalli/symm/results/project7/audit_20261121/manifest_v2/manifest.csv",
+  "manifest_sha256": "2f8092fe900f728b1a0d0978362812e3ce21df613a3ba242661f983ece949a85",
+  "filter": "complete == True and registered_seed == True (seeds 20-24 for figures 4 and 5, 0-4 for figure 6); the cohort-A Y3b2 networks (seeds 25-29) in gpu_mirror_61781421/runs/Y3b2/Y3b/ are excluded",
+  "n_networks": 380
+ },
+ "measure": {
+  "primary": "acc_{T->t}: the final checkpoint's within-group decoder of the distinction latent (nearest class mean, units z-scored at T, fitted on even held-out paths) read on the odd held-out paths at checkpoint t (timing.read_decoder)",
+  "secondary": [
+   "acc_refit(t): the decoder refitted at checkpoint t (repchange.decode)",
+   "E(t): cross-fitted residual class-mean energy per class at checkpoint t"
+  ],
+  "reported_together": "the secondaries are always reported next to the primary",
+  "latent": "repchange.EXP_LATENTS[experiment][0] (Y3, Y3b2: quarter_turn; S2: last_room with the registered global grouping; G: position; A1 morph; A2 compartment; A3 trial_type; A4 box)",
+  "held_out_paths": "Y3 and Y3b2 400 x 200 steps, S2 80 x 1,000 steps, all other 200 x 200; the network's training policy; torch seed 0 for every checkpoint",
+  "checkpoints": "every ckpt_<step>.pt on disk (25 for figures 4-5, 45 for figure 6)"
+ },
+ "classes": {
+  "rule_order": [
+   "never: detect_T fails (the cross-fitted final distinction energy does not exceed 1.96 jackknife SE)",
+   "present_at_start: detect_0 and (acc_TT - acc_T0 <= 0.05 or acc_00 - chance >= acc_TT - acc_T0)",
+   "acquired: acc_TT - acc_T0 >= 0.05",
+   "never: otherwise"
+  ],
+  "reading": "detect_0 in present_at_start is this file's reading of \"the code is present at start\": without it a network with no code at either step (gain below 0.05) would count as present",
+  "gain_bar": 0.05,
+  "timing_use": "acquired = event, never = right-censored; present_at_start excluded from the timing tests and reported as a count per world with a binomial GLM against each predictor (descriptive)"
+ },
+ "split_time": {
+  "definition": "first crossing of acc_T0 + 0.5 (acc_TT - acc_T0) by acc_{T->t}, linear in log10(step + 1) between checkpoints; later falls below the level are counted and reported",
+  "clock": "updates; for G4 worlds trained beyond 80,000 updates log10(step + 1) / log10(n_steps + 1)",
+  "world_median": "median over acquired and never networks of the world, never at +infinity; a world with more than half its networks censored is censored, tied last"
+ },
+ "predictors": {
+  "value": "oracle V1 (Y3, Y3b2, S2: prediction-file entries oracle.V1; A2-A4: twins_20261120/results_v3 oracle.value[1].mean); scale log10; value <= 1e-12 is value-zero",
+  "delay": "Y3 and Y3b2: oracle delay_secondary_mean; S2: oracle delay_secondary (the registered median secondary lag); A2-A4: oracle.delay.discriminating.median; A1: figure6_stats.json a5_axis delay; scale log2(1 + delay)",
+  "bound": "Y3, Y3b2, S2: oracle bound at the scored steps (prediction-file entries); A2-A4: oracle.bound.mean over all steps",
+  "G0": "primary: at ckpt_0 on the first 50 held-out paths, sqrt(mean <g_t, u_c>^2) / sqrt(mean |g_t|^2), g_t = dL/dh_t of the prediction loss (the network's k-step rollout over every anchor, trained columns, eval mode, full BPTT), u_c the unit step-0 residual class mean of the sample's class (the step-0 class-mean-difference direction of the distinction); always defined, reported however small; scale log10. Initial-state sampling noise about 0.6% (pilot)",
+  "G0_end": "secondary: the same with the final residual class means; uses end-state information",
+  "undefined": [
+   "A1: value and bound not in the oracle files (delay 0 from the A5 axis): A1 enters only the delay and G0 tests",
+   "A2 radial and A4 four_rooms: delay undefined",
+   "A2 *_rodent worlds: the random-walk oracle of the same world (no rodent-policy oracle)",
+   "value-zero worlds (Y3 *_input, selfmotion, symmetric, vision_C1; A2 radial_*): out of the value test, in the timing data as censoring controls"
+  ],
+  "vif": {
+   "fig4": {
+    "n_worlds": 26,
+    "order": [
+     "value",
+     "delay",
+     "bound",
+     "G0"
+    ],
+    "vif": [
+     3.9517101591064567,
+     1.1387269918427454,
+     3.468108664683202,
+     1.4873974180415248
+    ],
+    "any_above_5": false,
+    "corr": [
+     [
+      1.0,
+      -0.303,
+      0.836,
+      0.564
+     ],
+     [
+      -0.303,
+      1.0,
+      -0.159,
+      -0.135
+     ],
+     [
+      0.836,
+      -0.159,
+      1.0,
+      0.524
+     ],
+     [
+      0.564,
+      -0.135,
+      0.524,
+      1.0
+     ]
+    ]
+   },
+   "fig6": {
+    "n_worlds": 12,
+    "order": [
+     "value",
+     "delay",
+     "bound",
+     "G0"
+    ],
+    "vif": [
+     10.822048462209048,
+     4.10447916168115,
+     9.7564737195555,
+     3.1391490297105453
+    ],
+    "any_above_5": true,
+    "corr": [
+     [
+      1.0,
+      0.603,
+      -0.947,
+      0.412
+     ],
+     [
+      0.603,
+      1.0,
+      -0.543,
+      0.819
+     ],
+     [
+      -0.947,
+      -0.543,
+      1.0,
+      -0.36
+     ],
+     [
+      0.412,
+      0.819,
+      -0.36,
+      1.0
+     ]
+    ]
+   },
+   "pooled_fig4_fig6": {
+    "n_worlds": 38,
+    "order": [
+     "value",
+     "delay",
+     "bound",
+     "G0"
+    ],
+    "vif": [
+     2.5375854432706273,
+     1.0898638143637596,
+     2.192798536429841,
+     1.3014112929401915
+    ],
+    "any_above_5": false,
+    "corr": [
+     [
+      1.0,
+      -0.187,
+      0.726,
+      0.446
+     ],
+     [
+      -0.187,
+      1.0,
+      -0.244,
+      0.068
+     ],
+     [
+      0.726,
+      -0.244,
+      1.0,
+      0.245
+     ],
+     [
+      0.446,
+      0.068,
+      0.245,
+      1.0
+     ]
+    ]
+   }
+  },
+  "vif_rule": "VIFs among value, delay, bound and G0 over the worlds of the pooled test; if any exceeds 5, the pooled LR test still runs and the individual coefficient intervals are labelled not separable"
+ },
+ "tests": {
+  "per_figure": "figures 4 and 6 separately: Kendall tau-b between the world-median split time and each predictor; one-sided permutation p (20,000 permutations) in the direction value -, delay +, bound -, G0 -; Holm over the 4 predictors",
+  "pooled": "figures 4 and 6, networks of worlds with every predictor defined and non-zero value: Cox proportional hazards on standardised log10 value, log2(1 + delay), bound and log10 G0 (network G0), clock log10(updates + 1), acquired = event, never = censored, robust covariance clustered by world; likelihood-ratio test (2 df) of adding value and delay to bound and G0",
+  "figure5": "descriptive only: split times per world, no test",
+  "falsifier": "the timing claim for value or delay fails if the LR test gives p >= 0.05, or if the 95% intervals of the value and delay coefficients include 0 while the interval of G0 or of the bound excludes 0"
+ },
+ "n": {
+  "per_figure": {
+   "fig4": {
+    "worlds": 32,
+    "worlds_with_acquired_median": 9,
+    "underpowered": false,
+    "power": {
+     "n": 9,
+     "critical_tau": {
+      "0.05": 0.4444444444444444,
+      "0.0125": 0.5555555555555556
+     },
+     "power": {
+      "0.3": {
+       "0.05": 0.2668,
+       "0.0125": 0.123
+      },
+      "0.5": {
+       "0.05": 0.5832,
+       "0.0125": 0.375
+      },
+      "0.7": {
+       "0.05": 0.9172,
+       "0.0125": 0.796
+      }
+     }
+    }
+   },
+   "fig5": {
+    "worlds": 22,
+    "worlds_with_acquired_median": 22,
+    "underpowered": false,
+    "power": {
+     "n": 22,
+     "critical_tau": {
+      "0.05": 0.25541125541125537,
+      "0.0125": 0.341991341991342
+     },
+     "power": {
+      "0.3": {
+       "0.05": 0.6242,
+       "0.0125": 0.3902
+      },
+      "0.5": {
+       "0.05": 0.9716,
+       "0.0125": 0.8984
+      },
+      "0.7": {
+       "0.05": 0.9998,
+       "0.0125": 0.9996
+      }
+     }
+    }
+   },
+   "fig6": {
+    "worlds": 22,
+    "worlds_with_acquired_median": 14,
+    "underpowered": false,
+    "power": {
+     "n": 14,
+     "critical_tau": {
+      "0.05": 0.3186813186813187,
+      "0.0125": 0.45054945054945056
+     },
+     "power": {
+      "0.3": {
+       "0.05": 0.4518,
+       "0.0125": 0.202
+      },
+      "0.5": {
+       "0.05": 0.861,
+       "0.0125": 0.6256
+      },
+      "0.7": {
+       "0.05": 0.9968,
+       "0.0125": 0.9718
+      }
+     }
+    }
+   }
+  },
+  "per_figure_and_predictor": {
+   "fig4": {
+    "value": {
+     "worlds_in_test": 26,
+     "worlds_with_acquired_median": 6,
+     "underpowered": true,
+     "power": {
+      "n": 6,
+      "critical_tau": {
+       "0.05": 0.6,
+       "0.0125": 0.7333333333333333
+      },
+      "power": {
+       "0.3": {
+        "0.05": 0.1314,
+        "0.0125": 0.0428
+       },
+       "0.5": {
+        "0.05": 0.312,
+        "0.0125": 0.1372
+       },
+       "0.7": {
+        "0.05": 0.6308,
+        "0.0125": 0.3768
+       }
+      }
+     }
+    },
+    "delay": {
+     "worlds_in_test": 26,
+     "worlds_with_acquired_median": 6,
+     "underpowered": true,
+     "power": {
+      "n": 6,
+      "critical_tau": {
+       "0.05": 0.6,
+       "0.0125": 0.7333333333333333
+      },
+      "power": {
+       "0.3": {
+        "0.05": 0.1314,
+        "0.0125": 0.0428
+       },
+       "0.5": {
+        "0.05": 0.312,
+        "0.0125": 0.1372
+       },
+       "0.7": {
+        "0.05": 0.6308,
+        "0.0125": 0.3768
+       }
+      }
+     }
+    },
+    "bound": {
+     "worlds_in_test": 32,
+     "worlds_with_acquired_median": 9,
+     "underpowered": false,
+     "power": {
+      "n": 9,
+      "critical_tau": {
+       "0.05": 0.4444444444444444,
+       "0.0125": 0.5555555555555556
+      },
+      "power": {
+       "0.3": {
+        "0.05": 0.2668,
+        "0.0125": 0.123
+       },
+       "0.5": {
+        "0.05": 0.5832,
+        "0.0125": 0.375
+       },
+       "0.7": {
+        "0.05": 0.9172,
+        "0.0125": 0.796
+       }
+      }
+     }
+    },
+    "G0": {
+     "worlds_in_test": 32,
+     "worlds_with_acquired_median": 9,
+     "underpowered": false,
+     "power": {
+      "n": 9,
+      "critical_tau": {
+       "0.05": 0.4444444444444444,
+       "0.0125": 0.5555555555555556
+      },
+      "power": {
+       "0.3": {
+        "0.05": 0.2668,
+        "0.0125": 0.123
+       },
+       "0.5": {
+        "0.05": 0.5832,
+        "0.0125": 0.375
+       },
+       "0.7": {
+        "0.05": 0.9172,
+        "0.0125": 0.796
+       }
+      }
+     }
+    }
+   },
+   "fig6": {
+    "value": {
+     "worlds_in_test": 16,
+     "worlds_with_acquired_median": 10,
+     "underpowered": false,
+     "power": {
+      "n": 10,
+      "critical_tau": {
+       "0.05": 0.4222222222222222,
+       "0.0125": 0.5555555555555555
+      },
+      "power": {
+       "0.3": {
+        "0.05": 0.282,
+        "0.0125": 0.114
+       },
+       "0.5": {
+        "0.05": 0.6424,
+        "0.0125": 0.3704
+       },
+       "0.7": {
+        "0.05": 0.9462,
+        "0.0125": 0.8232
+       }
+      }
+     }
+    },
+    "delay": {
+     "worlds_in_test": 14,
+     "worlds_with_acquired_median": 12,
+     "underpowered": false,
+     "power": {
+      "n": 12,
+      "critical_tau": {
+       "0.05": 0.3636363636363636,
+       "0.0125": 0.4848484848484848
+      },
+      "power": {
+       "0.3": {
+        "0.05": 0.357,
+        "0.0125": 0.1636
+       },
+       "0.5": {
+        "0.05": 0.7744,
+        "0.0125": 0.5436
+       },
+       "0.7": {
+        "0.05": 0.9812,
+        "0.0125": 0.932
+       }
+      }
+     }
+    },
+    "bound": {
+     "worlds_in_test": 20,
+     "worlds_with_acquired_median": 12,
+     "underpowered": false,
+     "power": {
+      "n": 12,
+      "critical_tau": {
+       "0.05": 0.3636363636363636,
+       "0.0125": 0.4848484848484848
+      },
+      "power": {
+       "0.3": {
+        "0.05": 0.357,
+        "0.0125": 0.1636
+       },
+       "0.5": {
+        "0.05": 0.7744,
+        "0.0125": 0.5436
+       },
+       "0.7": {
+        "0.05": 0.9812,
+        "0.0125": 0.932
+       }
+      }
+     }
+    },
+    "G0": {
+     "worlds_in_test": 22,
+     "worlds_with_acquired_median": 14,
+     "underpowered": false,
+     "power": {
+      "n": 14,
+      "critical_tau": {
+       "0.05": 0.3186813186813187,
+       "0.0125": 0.45054945054945056
+      },
+      "power": {
+       "0.3": {
+        "0.05": 0.4518,
+        "0.0125": 0.202
+       },
+       "0.5": {
+        "0.05": 0.861,
+        "0.0125": 0.6256
+       },
+       "0.7": {
+        "0.05": 0.9968,
+        "0.0125": 0.9718
+       }
+      }
+     }
+    }
+   }
+  },
+  "class_counts_per_world": [
+   {
+    "figure": "fig4",
+    "experiment": "S2",
+    "world": "s2_odour_L16",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.07953145887622251
+   },
+   {
+    "figure": "fig4",
+    "experiment": "S2",
+    "world": "s2_odour_L32",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.08008488643327658
+   },
+   {
+    "figure": "fig4",
+    "experiment": "S2",
+    "world": "s2_odour_L8",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.08905286617139514
+   },
+   {
+    "figure": "fig4",
+    "experiment": "S2",
+    "world": "s2_touch_L16",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.09770671864936285
+   },
+   {
+    "figure": "fig4",
+    "experiment": "S2",
+    "world": "s2_touch_L32",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.10249577723651489
+   },
+   {
+    "figure": "fig4",
+    "experiment": "S2",
+    "world": "s2_touch_L8",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.09048797380907082
+   },
+   {
+    "figure": "fig4",
+    "experiment": "S2",
+    "world": "s2_vision_L16",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.11893322751428795
+   },
+   {
+    "figure": "fig4",
+    "experiment": "S2",
+    "world": "s2_vision_L32",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.10784301591978185
+   },
+   {
+    "figure": "fig4",
+    "experiment": "S2",
+    "world": "s2_vision_L8",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.10036958705838528
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_floor_n1_r1",
+    "n": 5,
+    "acquired": 3,
+    "present_at_start": 2,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.08985341541103015
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_floor_n1_r1_input",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.0876954563318849
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_floor_n1_r2",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09308345490521616
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_floor_n2_r1",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.0918953601037757
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_floor_n2_r2",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09126135517130576
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_odour_n1_r1",
+    "n": 5,
+    "acquired": 3,
+    "present_at_start": 1,
+    "never": 1,
+    "acquired_median": true,
+    "G0_mean": 0.08469993044148487
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_odour_n1_r1_input",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 4,
+    "never": 1,
+    "acquired_median": false,
+    "G0_mean": 0.08343574761982675
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_odour_n1_r2",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.08624375719156659
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_odour_n2_r1",
+    "n": 5,
+    "acquired": 1,
+    "present_at_start": 1,
+    "never": 3,
+    "acquired_median": false,
+    "G0_mean": 0.08561818039136984
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_odour_n2_r2",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.08642536270824082
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_selfmotion_n1",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.08400002016196997
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_selfmotion_n2",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.08475487193419226
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_symmetric",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.07650874046518809
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_vision_C1",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.06880886985032561
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_vision_patch",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.07562389311866566
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_wall_n1_r1",
+    "n": 5,
+    "acquired": 3,
+    "present_at_start": 1,
+    "never": 1,
+    "acquired_median": true,
+    "G0_mean": 0.08795711312802172
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_wall_n1_r2",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.08820046906150784
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_wall_n2_r1",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.08865493795334187
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3",
+    "world": "y3_wall_n2_r2",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.08751879528407128
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3b2",
+    "world": "y3b2_floor",
+    "n": 5,
+    "acquired": 1,
+    "present_at_start": 4,
+    "never": 0,
+    "acquired_median": false,
+    "G0_mean": 0.09025043489231813
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3b2",
+    "world": "y3b2_odour",
+    "n": 5,
+    "acquired": 1,
+    "present_at_start": 4,
+    "never": 0,
+    "acquired_median": false,
+    "G0_mean": 0.08242515760404205
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3b2",
+    "world": "y3b2_vision",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.07731168396852181
+   },
+   {
+    "figure": "fig4",
+    "experiment": "Y3b2",
+    "world": "y3b2_wall",
+    "n": 5,
+    "acquired": 1,
+    "present_at_start": 0,
+    "never": 4,
+    "acquired_median": false,
+    "G0_mean": 0.08902646788198824
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G1",
+    "world": "g1_barrier_18",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09595942821388039
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G1",
+    "world": "g1_box_18",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09599116011821562
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G1",
+    "world": "g1_box_a1",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09680001379191447
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G1",
+    "world": "g1_box_a2",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.0945771154501851
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G1",
+    "world": "g1_box_a4",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09396966838815647
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G1",
+    "world": "g1_box_b2",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09585123197536333
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G3",
+    "world": "g3_annulus_s1",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09263154607097047
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G3",
+    "world": "g3_irregular_n8",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09573041921930336
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G3",
+    "world": "g3_loops_l8",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.08873850050585466
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G3",
+    "world": "g3_mirror",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09642651992776777
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G3",
+    "world": "g3_rectangle",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09746596514689684
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G3",
+    "world": "g3_tree_c8",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.0849049179094888
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G4",
+    "world": "g4_arena_x1",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09379515076705132
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G4",
+    "world": "g4_arena_x2",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09146342435735078
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G4",
+    "world": "g4_arena_x2_timescaled",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09146342435735078
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G4",
+    "world": "g4_arena_x4",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09374860149177526
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G4",
+    "world": "g4_arena_x4_timescaled",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09374860149177526
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G4",
+    "world": "g4_rooms_x1",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.08747541689806368
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G4",
+    "world": "g4_rooms_x2",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09684469578695307
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G4",
+    "world": "g4_rooms_x2_timescaled",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09684469578695307
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G4",
+    "world": "g4_rooms_x4",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09165292309496682
+   },
+   {
+    "figure": "fig5",
+    "experiment": "G4",
+    "world": "g4_rooms_x4_timescaled",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09165292309496682
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A1",
+    "world": "morph_frequent",
+    "n": 5,
+    "acquired": 3,
+    "present_at_start": 2,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.05933464112468584
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A1",
+    "world": "morph_rare",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.05860055987546673
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "compartments_const",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.0868639348727138
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "compartments_const_rodent",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.0846324772292671
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "compartments_full",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.0950442510554949
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "compartments_full_rodent",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.08562744674611926
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "odour_identity",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.0775796779664814
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "odour_identity_rodent",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.08226710731977988
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "odour_shared",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.0857307673414933
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "odour_shared_rodent",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.08199615835279636
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "radial_const",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.08681586474288644
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "radial_const_rodent",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.09061085710446651
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "radial_full",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.08626092139250266
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A2",
+    "world": "radial_full_rodent",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.08566179216313442
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A3",
+    "world": "cue_delay_0",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 5,
+    "never": 0,
+    "acquired_median": false,
+    "G0_mean": 0.08446863533015722
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A3",
+    "world": "cue_delay_10",
+    "n": 5,
+    "acquired": 3,
+    "present_at_start": 2,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09061104905163737
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A3",
+    "world": "cue_delay_20",
+    "n": 5,
+    "acquired": 5,
+    "present_at_start": 0,
+    "never": 0,
+    "acquired_median": true,
+    "G0_mean": 0.09859710207148016
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A3",
+    "world": "cue_delay_5",
+    "n": 5,
+    "acquired": 1,
+    "present_at_start": 4,
+    "never": 0,
+    "acquired_median": false,
+    "G0_mean": 0.09484976335595825
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A4",
+    "world": "four_rooms_const",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.0903149753378965
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A4",
+    "world": "four_rooms_const_rodent",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.08477625990046413
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A4",
+    "world": "four_rooms_full",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 1,
+    "never": 4,
+    "acquired_median": false,
+    "G0_mean": 0.08770726186127571
+   },
+   {
+    "figure": "fig6",
+    "experiment": "A4",
+    "world": "four_rooms_full_rodent",
+    "n": 5,
+    "acquired": 0,
+    "present_at_start": 0,
+    "never": 5,
+    "acquired_median": false,
+    "G0_mean": 0.08524047056299415
+   }
+  ]
+ },
+ "figure6_collinearity": "within figure 6 the VIFs of value (10.8) and bound (9.8) exceed 5 (r = -0.947 over 12 worlds): the per-figure taus of value and bound in figure 6 cannot be separated; the pooled VIFs are at most 2.54",
+ "power_note": "power of the one-sided Kendall test at the number of worlds with an acquired median, by simulation (Greiner relation, no ties); a figure with fewer than 8 such worlds is underpowered for its per-figure test and stays in the analysis",
+ "prefreeze": {
+  "file": "/home/manasvenkatasairavulapalli/symm/results/project7/audit_20261121/timing/prefreeze.json",
+  "sha256": "d658167970ef8c67f5d55c5de0ed0c26df11e68895d52d21d820874c572330f5",
+  "content": "per-network classes, G0 and endpoint accuracies from ckpt_0 and the final checkpoint only; no intermediate checkpoint was read"
+ },
+ "deviations_from_draft_v2": [
+  "held-out paths: Y3/Y3b2 400 x 200 (draft 1,000 x 200) and S2 80 x 1,000 (draft 200 x 1,000): pilots at 500 x 200 and 100 x 1,000 peaked at 1.96-2.02 GB, over the 1,900 MiB guard cap",
+  "S2: in the pilot network the all-step last_room code was not detectable at the end (acc_TT 0.531, detect_T false); S2 is expected to be censored throughout and stays in as registered",
+  "class sums in chunks of 20,000 rows (memory); identical endpoint rows on the pilot networks",
+  "the endpoint jobs (17:30-17:57 UTC) ran on a timing.py that differs from the hashed file only in the two usage lines of its docstring (split and test arguments); no computed line changed"
+ ],
+ "code": {
+  "sha256": {
+   "project7_retention/analysis/audit/timing.py": "2da54a9a91b7a9fc7f35741db14c41bb3d65101f545e0a8d2d789a9b96c66411",
+   "project7_retention/analysis/audit/repchange.py": "2afc20e52110612623e69a07d38e1ec7a41cb0e1a534398e55efbc2ffa08a67b",
+   "project7_retention/analysis/audit/run_timing.sh": "559d01b1fe2678158382735b72f3f1a8a0f7058e50fa2d364896d0dc7f6576ab",
+   "project7_retention/analysis/guarded_run.sh": "d8a143ec110530e7a01dad67582f8abd50531e7ee84c799b09aebdb1edaf07ef",
+   "tests/project7_retention/test_audit_timing.py": "63dd4997f0790e90ed8b488581f84268a4283303e488acb52986e7eab18d4e20",
+   "tests/project7_retention/test_audit_repchange.py": "964f4b8d815865a41a6184f19785d310720133beb1f2f6555ce8f0aaee454436"
+  },
+  "tests": "13 passed in 6.10s (2026-11-21T17:58:36Z, cpu-angad)",
+  "host": "cpu-angad ~/symm/repo (the copies that run)"
+ },
+ "commands": {
+  "endpoints": "bash project7_retention/analysis/audit/run_timing.sh endpoints <figure> [experiments] (already run, before this file)",
+  "trajectory": "bash project7_retention/analysis/audit/run_timing.sh trajectory fig4 Y3 Y3b2; ... fig4 S2; ... fig5; ... fig6 (refuses to run unless this file is read-only)",
+  "split": "timing.py split --endpoints ~/symm/results/project7/audit_20261121/timing/endpoints --traj ~/symm/results/project7/audit_20261121/timing/trajectory --out .../timing/split.csv",
+  "test": "timing.py test --split .../timing/split.csv --out .../timing/test.json"
+ },
+ "content_sha256_rule": "sha256 of json.dumps(document without content_sha256, sort_keys=True)",
+ "written_utc": "2026-11-21T17:59:57Z",
+ "content_sha256": "56cd10927722a35419c711e8a637fae2d1084d15b02a22648ad4edec06d58146"
+}

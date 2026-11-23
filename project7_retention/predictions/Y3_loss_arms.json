@@ -1,0 +1,135 @@
+{
+ "experiment": "Y3_loss_arms",
+ "registration": {
+  "written_utc": "2026-11-21T19:05:15Z",
+  "approved_by": "owner (training approved), through the parent agent, 21 November 2026",
+  "question": "Does the wall-over-odour retention gain of the original Y3 come from the squared-error loss weighting each channel by its variance? (Y3 input audit: wall total input variance 7.0-14.9 times odour at matched levels; the twin-distinguishing component only 0.88-1.91 times.)",
+  "arms": {
+   "L": "squared error of each sense column divided by that column's training variance; vision at weight 1; worlds, inputs and initialisation as the original Y3",
+   "E": "the wall input scaled down to the odour total variance of the same level, dimension unchanged; loss as the original",
+   "common": "the 8 Y3 worlds y3_wall_{n1,n2}_{r1,r2} and y3_odour_{n1,n2}_{r1,r2}; seeds 20-24; 80,000 updates; the trainer's new code tree (its hash recorded in every run config; any difference from the original Y3 config other than the arm's change is listed by the trainer before scoring)"
+  },
+  "outcome": {
+   "per_world": "the registered Y3 dq: q(trained) - q(untrained, same seed, same world, same scored steps), at the payoff onsets (senses_retention.py score, code of record unchanged, sha256 03239de673f6cfb572161f00fe92b04f4da8d4ec66804be9e662901fda35d998)",
+   "untrained": "arm L: the original untrained scores of record, provided arm L ckpt_0 equals the original ckpt_0 of the same world and seed (checked, max abs difference 0); otherwise scored with --init-seeds on arm L. Arm E: scored with --init-seeds on the arm E world (its inputs differ)",
+   "per_level": "D = dq_wall - dq_odour, same level and seed",
+   "primary_statistic": "per seed, the mean of D over the 4 levels (the seed is the replication unit); arm L D_L against the original D_O; Delta = D_O - D_L per seed (paired by seed, levels matched inside the mean)",
+   "interval": "t-interval over the 5 seeds (df 4): two-sided 90% interval, whose bounds are the one-sided 95% bounds used below"
+  },
+  "decision": {
+   "margin": 0.025,
+   "margin_reason": "half the original pooled D (0.050); below every original per-level mean D (smallest 0.028), so no original level would itself count as vanished; a gain halved or more counts as gone",
+   "vanishes": "90% interval of D_L inside [-0.025, 0.025] and lower bound of Delta > 0",
+   "shrinks": "lower bound of Delta > 0 and not vanishes",
+   "salience_or_information": "lower bound of D_L > 0 and lower bound of Delta <= 0",
+   "inconclusive": "every other outcome"
+  },
+  "predictions": {
+   "loss_account": "D_L is not above 0 (lower bound of D_L <= 0) and is below the original (lower bound of Delta > 0); its strongest form is \"vanishes\"",
+   "salience_or_information_account": "D_L stays above 0 (lower bound of D_L > 0)",
+   "falsifiers": [
+    "the loss account is falsified if the lower bound of D_L is above 0 or the lower bound of Delta is at or below 0",
+    "the salience or information account is falsified if the lower bound of D_L is at or below 0 and the lower bound of Delta is above 0"
+   ]
+  },
+  "arm_E": "secondary and descriptive: scaling the wall input changes its salience (input magnitude) and its loss weight (the wall column is a prediction target) together, so arm E alone cannot separate the two accounts; D_E and D_O - D_E are reported with the same intervals, no verdict",
+  "n": {
+   "networks_per_arm": 40,
+   "total": 80,
+   "worlds": 8,
+   "seeds": [
+    20,
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  "original_end_states_known": {
+   "note": "the original Y3 end states are known (EXPERIMENT_LEDGER sections 35-38; this audit); the original D per level and seed is recorded here from the scores of record",
+   "source": "/home/manasvenkatasairavulapalli/symm/results/project7/senses_fig4_20261120/scores",
+   "D_per_level_and_seed": {
+    "n1_r1": {
+     "20": 0.01722311775761652,
+     "21": 0.09817395983646374,
+     "22": 0.05857313146088053,
+     "23": 0.0938162463300534,
+     "24": -0.013747015695370735
+    },
+    "n1_r2": {
+     "20": -0.11460253139738996,
+     "21": -0.0009399948931614055,
+     "22": 0.17338836284025874,
+     "23": 0.02630108072306353,
+     "24": 0.05650251841942486
+    },
+    "n2_r1": {
+     "20": 0.029234852320625768,
+     "21": 0.11776946227585419,
+     "22": -0.05706123659108184,
+     "23": 0.03667816782922109,
+     "24": 0.033429712065752695
+    },
+    "n2_r2": {
+     "20": -0.10056739806282132,
+     "21": 0.16716762786405304,
+     "22": 0.028033776811285147,
+     "23": 0.15717414195952362,
+     "24": 0.1890737916685944
+    }
+   },
+   "D_pooled_per_seed": {
+    "20": -0.042177989845492245,
+    "21": 0.0955427637708024,
+    "22": 0.05073350863033564,
+    "23": 0.07849240921046541,
+    "24": 0.0663147516146003
+   },
+   "D_pooled": {
+    "mean": 0.0497810886761423,
+    "lo90": -0.0016693719314401154,
+    "hi90": 0.10123154928372471,
+    "sd": 0.05396575782561964,
+    "n": 5
+   },
+   "D_per_level": {
+    "n1_r1": {
+     "mean": 0.050807887937928696,
+     "lo90": 0.004470651930065496,
+     "hi90": 0.09714512394579189,
+     "sd": 0.048602559183705395,
+     "n": 5
+    },
+    "n1_r2": {
+     "mean": 0.028129887138439152,
+     "lo90": -0.07086447554186527,
+     "hi90": 0.12712424981874357,
+     "sd": 0.10383397426221591,
+     "n": 5
+    },
+    "n2_r1": {
+     "mean": 0.03201019158007438,
+     "lo90": -0.026992070759996156,
+     "hi90": 0.09101245392014491,
+     "sd": 0.06188675014774644,
+     "n": 5
+    },
+    "n2_r2": {
+     "mean": 0.08817638804812697,
+     "lo90": -0.028999521459108127,
+     "hi90": 0.20535229755536205,
+     "sd": 0.12290437599177215,
+     "n": 5
+    }
+   }
+  },
+  "limits": [
+   "the original pooled D is not above 0 at the seed level: mean 0.050, 90% interval [-0.002, 0.101] (n = 5); the loss-account bar (\"not above 0\") is already met by the original itself, so the comparison with the original (Delta) carries the test",
+   "at the original seed SD (0.054) the 90% half-width at n = 5 is 0.052, larger than the margin 0.025: \"vanishes\" is reachable only if arm L is far less variable; the vanishes-against-shrinks distinction is underpowered at 5 seeds",
+   "about 11-12 seeds per arm (paired with the same original seeds) give a half-width at or below 0.03; adding seeds requires a separate amendment before any arm network is scored"
+  ],
+  "scoring": "senses_retention.py score --exp Y3 --tag <world> --runs <the arm's run folder only> (arm L shares spec hashes with the original, so the run folder, not the spec hash, separates the arms); arm E worlds by the documents the trainer registers before scoring, with --predictions <that file>"
+ },
+ "content_sha256_rule": "sha256 of json.dumps(registration, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "0827d243b00260f207df806851b29a8b1a3d36b5257149e164510e30f8c1a05b"
+}

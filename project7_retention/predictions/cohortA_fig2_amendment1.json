@@ -1,0 +1,46 @@
+{
+ "content_sha256": "3956c674edf8b6df4f5cbb04f1b933fa5be6246cc5c045f94a8789b2aa3b5634",
+ "experiment": "cohortA_fig2_amendment1",
+ "prediction": {
+  "experiment": "cohortA_fig2_amendment1: which network set decides figure 2; the online cohort as a secondary test; the clock correction",
+  "amends": {
+   "file": "project7_retention/predictions/cohortA_fig2.json",
+   "content_sha256": "5d65df37f6f86925a995542305ee252fb82b3e4b17d8b9250bcb54ec99b1a467",
+   "file_sha256": "b6aab66955d78bdd0403a82f645aeb201e893a9e2229b7cb3e4e18bb7bcdc5b9",
+   "written_utc": "2026-11-21T09:13:25+00:00",
+   "unchanged": "every outcome, definition, pass rule, falsifying sentence, decision rule and fixed input of the base file, except as stated here"
+  },
+  "scored_before_this_file": "no cohort network of either arm has been scored; no cohort checkpoint has been read by any analysis",
+  "change1_confirmatory_set": {
+   "statement": "The confirmatory replication of figure 2 is the store-matched arm. The figure-2 claim and the late-lag prediction are decided on it alone, with the rules of the base file unchanged, needing at least 4 of its 5 networks.",
+   "networks": "trainer config c3fa756a035019b6 with source = store (the paper store compartment/translation, 10,000 paths), seeds 28-32, ckpt_80000.pt; every other configuration key as c3fa756a035019b6. Its config hash differs from c3fa756a035019b6 because the source enters the hash; it is read from config.json at scoring.",
+   "independence": "seeds 28-32 have never been used by an exploratory network (seeds 20-27), so no store-arm network shares initial weights with the exploratory set.",
+   "commands": {
+    "variables": "OUT_S=~/symm/results/project7/causal_cohortA_store_<YYYYMMDD of the run>; M5=~/symm/results/project7/causal_rooms_20261120; STORE=<store-arm runs folder on cpu-angad>/<its config hash>; REF=~/symm/results/project7/gpu_mirror_61647709/runs/M7/c3fa756a035019b6/seed_20/config.json; environment as the base file",
+    "step1a_check": "project7_retention/analysis/causal_geometry.py cfgcheck --out $OUT_S --reference-config $STORE/seed_28/config.json --checkpoints $STORE/seed_28/ckpt_80000.pt $STORE/seed_29/ckpt_80000.pt $STORE/seed_30/ckpt_80000.pt $STORE/seed_31/ckpt_80000.pt $STORE/seed_32/ckpt_80000.pt   (must exit 0: the five differ only in the seed)",
+    "step1b_check": "project7_retention/analysis/causal_geometry.py cfgcheck --out $OUT_S --reference-config $REF --checkpoints <the same five> --allow source config_hash '*store*'   (must exit 0. Any other key that differs from the online reference stops the run; it is reported before any scoring)",
+    "step2_decoding": "for s in 28 29 30 31 32: project7_retention/analysis/retention_l4.py heldout3 --world-tag rooms_translation --checkpoint $STORE/seed_$s/ckpt_80000.pt --out $OUT_S/decode --pilot-paths 10000 --bin-quota 3000 --chunk 500 --threads 4",
+    "step3_network": "for s in 28 29 30 31 32: project7_retention/analysis/causal_geometry.py network --out $OUT_S --oracle-dir $M5 --checkpoint $STORE/seed_$s/ckpt_80000.pt --chunk 100",
+    "step4_extras": "for s in 28 29 30 31 32: project7_retention/analysis/causal_geometry.py extras --out $OUT_S --oracle-dir $M5 --checkpoint $STORE/seed_$s/ckpt_80000.pt --chunk 100",
+    "step5_score": "project7_retention/analysis/causal_geometry.py confirm --out $OUT_S --decode-dir $OUT_S/decode --seeds 28,29,30,31,32 --min-nets 4 --verdict-file $OUT_S/cohortA_fig2_store_verdicts.json"
+   }
+  },
+  "change2_online_cohort": {
+   "statement": "The online cohort (ensemble bd93bf407f0d, config c3fa756a035019b6, seeds 25-29) is a secondary test of generality across the data regime (online fresh paths against the 10,000-path store). It is scored with the base file's commands and rules, reported separately, and does not decide the figure-2 claim or the late-lag prediction.",
+   "independence": "if the trainer confirms that init j3_comp reproduces the exploratory initial weights of the same seed, online seeds 25-27 share starting weights with exploratory networks 25-27, and only online seeds 28-29 are fully independent of the exploratory set. Online seeds 28-29 also share starting weights with store-arm seeds 28-29 (same init rule), so the two arms are not independent of each other at those seeds."
+  },
+  "change3_clock_correction": {
+   "statement": "The clock check uses L3's held-out decoder (retention_l4 heldout3, lag_def amendment3_secondary), as the base file's log_half_causal_over_decode already defines. On the 8 exploratory networks it gives a log ratio of 0.308 [0.217, 0.398] (causal half-life 21.71 [19.62, 23.81] steps, decoding 15.87 [15.40, 16.33] steps; causal_rooms_20261120/confirm_rules_exploratory.json), not the 0.253 [0.156, 0.349] of M5.md, which used the store-path decoder of L3 run2.",
+   "band": "0.308 [0.217, 0.398] lies inside the factor-1.5 band (ln 1.5 = 0.405) and above 0",
+   "record": "M5.md keeps the 0.253 sentence and carries a dated note that it is superseded (21 November 2026)"
+  },
+  "code": {
+   "changed": "project7_retention/analysis/causal_geometry.py: cfgcheck gains --allow (key patterns, fnmatch, that may differ from the reference); nothing else changed. Every other imported file has the hash registered in the base file (65 files rechecked on cpu-angad).",
+   "causal_geometry_sha256": "2f60b5f5a8c4a2edaaa68f71e81f30957b82c390c86db3a56bb89656a9570852",
+   "test_causal_geometry_sha256": "38b8cee4d6436ecac6023328dabd32d4c6c09f839e52899753da14c8b898c955",
+   "tests_run": "pytest tests/project7_retention/test_causal_geometry.py on cpu-angad, 21 November 2026: 15 passed, exit 0"
+  },
+  "order": "either arm may be scored first; scoring the online arm cannot change any rule of the store arm"
+ },
+ "written_utc": "2026-11-21T09:16:13+00:00"
+}

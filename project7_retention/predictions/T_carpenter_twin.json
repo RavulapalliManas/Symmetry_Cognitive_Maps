@@ -1,0 +1,115 @@
+{
+ "experiment": "T_carpenter_twin",
+ "written_utc": "2026-11-21T17:32:47Z",
+ "prediction": {
+  "question": "Does the between-compartment rate-map correlation of a predictive recurrent network fall over training when the compartment is identifiable, and only then? Twin of Carpenter et al. 2015 (Curr Biol 25:1176-1182), whose grid maps in two identical connected compartments went from repeated to one global map over about 20 sessions (CITATION_PROVENANCE.md, entry 'History-dependent remapping and acquired distinctions: source check (added 2026-11-21)', Carpenter subsection).",
+  "status": "registered before any network was measured with this code; CPU analysis of existing networks approved by the parent on 2026-11-21. The planted-effect tests (tests/project7_retention/test_carpenter_twin.py, 10 tests) ran once during development before this file was written (10 passed, synthetic data only); they run again after the freeze as the registered planted step.",
+  "known_at_writing": {
+   "audit_M6": "The cross-figure audit (cpu-angad:~/symm/results/project7/audit_20261121/repchange/summary.csv, rows fig2 M6, sha256 6c2d7860da8ac334...; code project7_retention/analysis/audit/repchange.py) found the M6 distinction absent at the final checkpoint in 35 of 35 networks (7 M6 worlds x 5 seeds; n_absent = 5 in every row; also absent at step 0, n_detect_0 = 0). The distinction it scored is the latent `side` (A or B on the room, door, arm and junction cell), as the cross-fitted energy of the residual class means of twin states (mean hidden state of each (twin class, label) minus the mean over the labels of its class), detected when the energy exceeds 1.96 jackknife SE; its within-class decoding accuracy at the end was 0.531 (CI 0.495-0.566) in matched_junction and 0.510 (0.491-0.529) in matched_none, chance 0.5.",
+   "audit_relation_to_this_measure": "Not the same measure, largely the same distinction. This analysis uses the `room` latent (room cells only; door, arm, junction excluded, as Carpenter excluded the corridor) and a per-unit Pearson r over the 36 equivalent bins, which ignores per-unit gain and offset between rooms. An absent residual class-mean difference means equal class means at twin states within noise, so the audit predicts repeated maps (high r) in both worlds at the end, and hence a failure of the primary prediction below. A rate-only remapping (gain or offset per unit) would leave r at 1 and would show in the audit's energy; the audit found no energy, so it found no rate remapping either.",
+   "fold_index_postdiction": "In the 8 uniform-start translated-room networks (j3_comp, seeds 20-27), the fold index (1 - aliasing gap, population distance) rises from a median of 0.633 at step 0 to 0.909 at step 80,000 (project7_retention/reports/data/fold_init/p2_rooms.csv). The expectation that r rises or stays high in L4 rooms_translation is therefore a postdiction, reported as descriptive only.",
+   "oracle": "Room identifiability: matched_junction exit bound 1.000, matched_none 0.500 (cpu-angad:~/symm/results/project7/oracle_tables_20261118/matched_routes_n400/matched_routes.csv, 400 paths x 1,000 steps; spec hashes eee46932c9796f6b... and 28f8feb61190b181..., equal to the trained networks' configs). rooms_translation room bound inside the rooms 0.596 (A, n = 37,181 steps) and 0.590 (B, n = 41,784), 500 paths x 200 steps, uniform start (oracle_tables_20261118/rooms_translation.json)."
+  },
+  "networks": {
+   "primary": {
+    "matched_junction": {
+     "config_hash": "1c20dac3c54c692c",
+     "runs": [
+      "~/symm/results/project7/gpu_mirror_61665755/runs/M6/1c20dac3c54c692c/seed_20",
+      "~/symm/results/project7/gpu_mirror_61665755/runs/M6/1c20dac3c54c692c/seed_21",
+      "~/symm/results/project7/gpu_mirror_61665755/runs/M6/1c20dac3c54c692c/seed_22",
+      "~/symm/results/project7/gpu_mirror_61665755/runs/M6/1c20dac3c54c692c/seed_23",
+      "~/symm/results/project7/gpu_mirror_61665755/runs/M6/1c20dac3c54c692c/seed_24"
+     ]
+    },
+    "matched_none": {
+     "config_hash": "527f534627175b58",
+     "runs": [
+      "~/symm/results/project7/gpu_mirror_61665755/runs/M6/527f534627175b58/seed_20",
+      "~/symm/results/project7/gpu_mirror_61665755/runs/M6/527f534627175b58/seed_21",
+      "~/symm/results/project7/gpu_mirror_61665755/runs/M6/527f534627175b58/seed_22",
+      "~/symm/results/project7/gpu_mirror_61665755/runs/M6/527f534627175b58/seed_23",
+      "~/symm/results/project7/gpu_mirror_61665755/runs/M6/527f534627175b58/seed_24"
+     ]
+    },
+    "pairing": "by seed (20-24); init 'seed' gives both worlds of a pair the same initial weights",
+    "checkpoints": "every ckpt_<step>.pt (25: 0 to 80,000) and ckpt_final.pt; 'final' is the tested checkpoint"
+   },
+   "descriptive": {
+    "rooms_translation_L4": {
+     "config_hash": "ab6797274e6da3a7",
+     "runs": [
+      "~/symm/results/project7/gpu_mirror_61130084/runs/L4/ab6797274e6da3a7/seed_20",
+      "~/symm/results/project7/gpu_mirror_61130084/runs/L4/ab6797274e6da3a7/seed_21",
+      "~/symm/results/project7/gpu_mirror_61130084/runs/L4/ab6797274e6da3a7/seed_22",
+      "~/symm/results/project7/gpu_mirror_61130084/runs/L4/ab6797274e6da3a7/seed_23",
+      "~/symm/results/project7/gpu_mirror_61130084/runs/L4/ab6797274e6da3a7/seed_24"
+     ],
+     "checkpoints": "every ckpt_<step>.pt (45: 0 to 320,000) and ckpt_final.pt",
+     "status": "postdiction (fold index); no test"
+    }
+   }
+  },
+  "paths": "repchange.run_paths: random walk, key (bridge.HELDOUT_STREAM,), 400 paths x 200 steps from each world's own start (link start in M6, uniform in rooms_translation); hidden states from repchange.hidden_many, torch seed 0; never a training stream",
+  "measure": "Carpenter et al. 2015 between-compartment correlation: per unit, Pearson r between the heading-balanced rate maps of room A and room B over the equivalent bins (twins.aligned_bins(world, 'room'), 36 per room) visited in both rooms. Network value: median r over the primary units. Code: project7_retention/analysis/carpenter_twin.py (population_value).",
+  "units": {
+   "primary": "active: peak over both rooms' maps >= 0.1 x the 95th percentile of unit peaks (twins.repetition_index rule v2) and a map that varies in both rooms",
+   "secondary": "place: active units whose Skaggs information on the room bins beats the 95th percentile pooled over all units and 100 circular shifts (each >= 200 steps), the unit_battery convention"
+  },
+  "prediction": "Identifiability: at the final checkpoint the median r of matched_junction (room identifiable, bound 1.0) is below that of matched_none (bound 0.5) in all 5 seed pairs; and r falls over training in matched_junction (Spearman rho of r against checkpoint step < 0 in at least 4 of 5 networks).",
+  "competing_predictions": [
+   "Lazy learning (the trained map keeps its input structure): no junction-none difference; the final r is at or above the step-0 r in both worlds.",
+   "View-driven merging (as the fold index in uniform-start rooms): r rises over training in both worlds.",
+   "Audit-consistent: the room code is absent at the end in both worlds (35 of 35 networks, audit above), so r stays high in both and the primary prediction fails."
+  ],
+  "falsifying_sentence": "If r_junction at the final checkpoint is not below r_none in all 5 seed pairs, the networks do not acquire the compartment distinction that the information allows, and the Carpenter-like transition does not follow identifiability in this architecture.",
+  "test": "exact one-sided sign test on the 5 paired final-checkpoint differences (junction minus none); pass only at 5 of 5 (p = 1/32 = 0.031); 4 of 5 is reported as directional and not a pass",
+  "effect_size": "mean paired difference with a t-based 95% CI (df = 4) and the Hodges-Lehmann estimate (median of the Walsh averages); with n = 5 an exact 95% Wilcoxon interval is not attainable",
+  "controls": [
+   "step-0 r of the same networks (same initial weights within a pair)",
+   "shuffled-unit null (unit a in room A against unit a + 1 in room B)",
+   "oracle-posterior population of each M6 world (one posterior unit per room-A cell; carpenter_twin.oracle_population): known answer, low r when the room is identifiable, high r when it is not"
+  ],
+  "secondary_measures": [
+   "median r over place units",
+   "mean r over active units",
+   "floored repetition index (Spiers rule, twins.repetition_index threshold 0.1)",
+   "per-network Spearman rho of r against checkpoint step",
+   "L4 rooms_translation trajectory, descriptive"
+  ],
+  "planted_tests": {
+   "file": "tests/project7_retention/test_carpenter_twin.py",
+   "cases": [
+    "identical maps plus noise read as repeated (median r >= 0.9)",
+    "independent maps read as distinct (|median r| <= 0.15)",
+    "gain and offset per unit leave r >= 0.95",
+    "shuffled units at chance (|r| <= 0.15)",
+    "a drift from identical to independent over 20 steps gives Spearman rho <= -0.8",
+    "a flat trend gives mean |rho| <= 0.2",
+    "the 5-of-5 rule fires in <= 8% of 100 replicates when both worlds carry the same generative maps on their own paths (expected 1/32)",
+    "silent and constant units are excluded",
+    "place units: 30 tuned units pass, untuned noise units do not (25 to 31 pass)"
+   ],
+   "order": "planted tests and the oracle-posterior stage run before any network is measured; a failure stops the network stage"
+  },
+  "commands": {
+   "planted": "python -m pytest tests/project7_retention/test_carpenter_twin.py -q; python -m project7_retention.analysis.carpenter_twin planted --out ~/symm/results/project7/twins_design_20261121/carpenter",
+   "measure": "python -m project7_retention.analysis.carpenter_twin measure --experiment M6 --runs <the 5 runs> --tag <world> --out ~/symm/results/project7/twins_design_20261121/carpenter (one job per world; L4 with --experiment L4)",
+   "summary": "python -m project7_retention.analysis.carpenter_twin summary --out ~/symm/results/project7/twins_design_20261121/carpenter",
+   "limits": "cpu-angad, at most 4 jobs, 4 threads each, nice 19, under 2 GB per job, a new job waits while the 1-minute load is above 40"
+  },
+  "code_sha256": {
+   "project7_retention/analysis/carpenter_twin.py": "a676248f145e1453f08b259cd3de3bbb0830cf0220312d5be094217d1bde1f9a",
+   "tests/project7_retention/test_carpenter_twin.py": "ae74602e07d8b8da5958301ccbf9880a5124d2d1db0d02f450b068fe1bfd4f92",
+   "project7_retention/analysis/audit/repchange.py": "2afc20e52110612623e69a07d38e1ec7a41cb0e1a534398e55efbc2ffa08a67b",
+   "project7_retention/analysis/twins.py": "d56ed8b726970d15d28cbda666c03518337d398d97b75e13525d4281f0a22f77",
+   "project7_retention/analysis/unit_battery.py": "9409785d5b39714650ad961e72b7e1d72adb06eaded5a1e52d16daf3a603ac9b",
+   "project7_retention/analysis/symmetry_part1.py": "5b8b511596f849571740c0d7ec17b25f80fd330f694f0a2a80d94f3a1f626e9a",
+   "project7_retention/training/bridge.py": "094fd40785c6aa649fc86ed7a0ed0fdabdc0003dc8fba673bfc4eda0fecff338",
+   "project7_retention/predictions/M6.json": "700b7b415d9413dc2827060614e0394dc969ecc3578c30d6f98c76b57a32dc6e",
+   "project7_retention/predictions/L4.json": "d5a6088b15521874f0163ae43b856ec709ae2e7bc32a0b668fcd5de40e34aee7"
+  },
+  "scope": "exploratory artificial-agent twin; no claim about animals. Differences from Carpenter: no grid cells in these networks (112 arena networks: median gridness -0.34, at most 2.6% of units pass the shuffle; battery_20261120/seeded/battery_hd_invariance.csv), so the ideal-grid local/global/independent fits have no analogue; 6 x 6 rooms; the M6 worlds add a junction mark (contrast 80) seen only in the corridor; no floor rotation or compartment swap is needed because every channel is enumerated and twin views are identical by construction."
+ },
+ "content_sha256": "06106ac3b02094edddca73f88057d2afb193ded1d7850defdc0838584515c537"
+}

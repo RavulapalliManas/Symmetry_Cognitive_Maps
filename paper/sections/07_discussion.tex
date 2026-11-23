@@ -1,0 +1,92 @@
+% DRAFT for owner review (23 November 2026). Discussion, animal comparisons, limitations and what was not done.
+% Numbers: macros \Rt... from project7_retention/analysis/retention_paper_numbers.py. Animal comparisons use only what
+% project5_symmetry/Report/CITATION_PROVENANCE.md supports: rows 62 (Sun 2025), 63 (Carpenter 2015, with the parent's
+% correction of 22 Nov 2026), 64 (Skaggs and McNaughton 1998, abstract only), 65 (Spiers 2015). Row 61 (Bengio 1994) is theory
+% of trainability and is not used. Row 66 and rows 59 and 60 (Leutgeb 2005) are not used: the methods are unverified. The
+% Colgin value of 0.03 is unverified and is not used.
+% Citations: none of the keys below is in references.bib yet; each is marked "% CITE NEEDED: key".
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the interventions show, and what they leave open.}
+In \RtUntSeparated{} of \RtNWorldsTen{} worlds, every trained network reads a higher ratio than every untrained network. In three worlds
+(the Y3 odour world, the Y3b2 odour world and the vision patch) the ranges overlap, and there the ratio does not show a change from
+training (Section~\ref{sec:ratio}). Inside the wall and odour worlds, the loss weight of the cue and the number of updates
+each move the ratio (Section~\ref{sec:hold}). The gated cell changes ratio values only, in an exploratory comparison, and its registered
+decoder-strength primary failed. Supplying the room as input moves what a decoder reads and leaves the maps
+repeated. We make no comparison of the ratio across worlds, because the planted holds show that it is not comparable there. The registered tests that bore on a mechanism failed or did not separate it: the
+registered value claim of the Figure 3 sweeps, the registered threshold rule, the registered S$^{*}$ interaction, the registered horizon primary, the registered
+write-versus-hold contrast, the position control of Figure 2 and the matched-bound slope of Figure 4. We have no evidence for a single mechanism shared across worlds, and we make no claim about a latch,
+an attractor or a sequence code.
+
+\paragraph{Animal comparisons are specific to a region and to a demand.}
+The animal evidence on identical compartments does not point one way. In mouse CA1, the population-vector correlation
+between two trial types falls over learning on a track where the distinction pays. % CITE NEEDED: sun2025 (provenance row 62; verified in PMC XML)
+In rat entorhinal cortex, grid patterns first repeat across two identical compartments and, with prolonged experience,
+form one continuous representation that spans both. % CITE NEEDED: carpenter2015 (provenance row 63, with the correction of 22 Nov 2026; abstract re-read)
+In rat CA1, place fields repeat across four parallel identical compartments. % CITE NEEDED: spiers2015 (provenance row 65; verified in Europe PMC full text)
+In CA1 between two near-identical boxes joined by a corridor, a subset of cells repeats and the rest differ. % CITE NEEDED: skaggs1998 (provenance row 64; abstract only, full text not reached)
+Our networks keep the rooms merged when the room is supplied as input and read, partly, above the yoked level
+(Section~\ref{sec:hold}), although the exact filter can use the room to predict. This resembles the CA1 repetition and not
+the grid or the demand-driven CA1 result; it is a descriptive comparison, not a test that could have failed. The registered Carpenter-like twin (\texttt{T\_carpenter\_twin}) was run on the
+M6 worlds, and its registered primary \RtCarVerdict{}. It predicted that, at the final checkpoint, the between-compartment correlation $r$ in the identifiable world is below that
+of the world whose compartment cannot be identified in all \RtCarPairs{} seed pairs, and that $r$ falls over training. The identifiable world is below the other in
+\RtCarBelow{} of \RtCarPairs{} pairs (one-sided sign test $p=\RtCarP$; mean difference $\RtCarDiff$, 95\% interval $\RtCarDiffLo$ to $\RtCarDiffHi$),
+and $r$ falls over training in \RtCarFall{} of \RtCarPairs{} identifiable-world networks. It rises in \RtCarRise{} of \RtCarNets{} networks (Spearman $\rho$ from $\RtCarRhoMin$
+to $\RtCarRhoMax$). The faithful version of the grid experiment was not run, so we make no claim that networks
+merge where animals separate. In the twin of a two-location remapping design, the registered primary of the setting we ran
+failed: the double-location network is more abrupt than the single-location network in \RtColPos{} of \RtColN{} pairs
+(one-sided Wilcoxon $p=\RtColP$, Hodges-Lehmann shift $\RtColHL$, interval $\RtColHLLo$ to $\RtColHLHi$). The other setting
+was not run, so the twin does not test its design.
+
+\subsection*{Limitations}
+\begin{itemize}
+\item The ratio $\rho_\Phi$ is ordinal. Its registered calibration in the wall world failed. Planted holds, in five worlds,
+  make it monotone in the planted half-life within each world (Q1 passes) and not comparable across worlds (Q2a fails). We do
+  not read it as a hold length, we use no class bars or labels, and we make no comparison of it across worlds.
+\item Each intervention changes one thing in one or two worlds of one geometry with $n=\RtArmN{}$ networks per cell. Arm E
+  scales input and target together, and arm L reweights the optimisation of every sense column. None of them isolates the
+  value of a distinction, and none of them gives a threshold.
+\item The comparison of mean value with the ratio across worlds is post hoc and not supported, because the ratio is not
+  comparable across worlds. The Figure 3 contrast test gives the same verdict on both seed sets (``\RtFConVerdict'' on the cohort and ``\RtFOConVerdict'' on the original seeds). It rests on one
+  level, it is confounded with input salience, and it is not evidence for a graded effect of value. The pooled split-order test is a separate test, and it fails to
+  replicate: it reads ``\RtFOPoolAVerdict'' on the original seeds and ``\RtFPoolAVerdict'' on the cohort. The Figure 3 sweeps run against a general value account: the registered value
+  claim is not supported, and the highest-contrast world has a \RtFVfold{}-fold lower $V_5$ than the payoff world with the most views
+  and splits in \RtFTopSplit{} of \RtFTopN{} networks against \RtFVsixSplit{} of \RtFVsixN{} (post hoc; the two scores differ in kind, and
+  contrast raises salience with value).
+\item The numerator and the denominator of the ratio use different anchors, and the matched subset is chosen by the ideal and
+  keeps about half of them pooled, and as few as \RtAnKeptBinWall{} of the anchors of one wall bin. The three loss-arm contrasts pass on matched anchors, which is robustness on the same networks and
+  not replication, and the odour ratios of the published tables are low (original median $\RtMaPubOrigOdour$ published, $\RtMaMatOrigOdour$
+  matched). The horizon and vision results and the per-world tables use the mismatched denominator. The registered readings of
+  the extended-training experiment are unchanged on matched anchors, and the gated-cell comparison is values only.
+\item The split instrument has a lag-dependent floor and reports a split in \RtFFalseEight{} of \RtFFalseNEight{} draws at zero
+  planted signal. The Figure 3 split-order tests are weak for that reason, and the one match, contrast, rests on one level.
+\item Decoder strength $S^{*}$, the acquired and never classes, and in-range status read codes that are visible in the
+  current input. They are not retention measures, and the registered check of the timing decoder's floor failed. We make no
+  claim about when a distinction is acquired from that instrument.
+\item On the cohort, the causal side test of Figure 2 is confirmed and its position control fails in both arms, so the design did not
+  show that removing a non-side direction costs more on no-value steps. The same-clock reading is not supported, and the registered
+  rule for it cannot be computed with \RtHTwoStoreNets{} networks. Figure 4 fails at matched bound, so we claim no delay effect on the decoder score. In Figure 2 the exploratory networks passed the position control and the band for the same clock, and the cohort reverses both.
+  Figure 6 has one failed registered outcome (E5) and one not confirmed (E6), and its E7 passes through a bootstrap over seeds only
+  (permutation over worlds $p=\RtHSixCESevenPerm$), with task family confounded with delay (Table~\ref{tab:cohort246}).
+\item The registered O1 of Figure 5, that network distance tracks predictive distance beyond view similarity in the room worlds, failed on the original seeds and on the
+  cohort (\RtGOOneAll{} and \RtGCOneAll{}). It passes in the smallest room only (\RtGCOnePassRoomsOne{} on the cohort), and in the two larger rooms the view control interval lies below zero. The L4d analysis of
+  Figure 3 is unscored. Neither figure is reported in this draft.
+\item Intervention 8, the loss change from patching the ideal belief into the network state, is closed: its positive
+  reference failed in three designs, so it does not say whether holding would pay under the network's own objective.
+\item Test 3 passes by its letter, and the input at step 0 carries the pass. The hidden state reads the room only partly, the
+  room has low value in the M6 worlds, and the mechanism of the merge is not tested. The registration attaches the reading that the hold cost explains the merge to a pass, and we do not draw it. The
+  decode-but-repeat reading was made after scoring (ledger), and the observations hold for this architecture and training length only.
+\item The untrained map is not the exact quotient of the world: places that the head-direction input could separate start
+  only partly merged, and the step-0 code that decoders detect is decodability of the current input. We make no claim of
+  inheritance from initialisation.
+\end{itemize}
+
+\subsection*{Not done}
+\begin{itemize}
+\item Setting A of the Colgin twin (door 1, the longer exposure) and its learning-order secondary.
+\item The faithful version of the Carpenter twin (the registered \texttt{T\_carpenter\_twin} on M6 was run and failed).
+\item The registered interference curve of the continual-learning experiment.
+\item The registered extrapolation of the extended-training result to larger training times.
+\item Intervention 8 (closed, not measurable with the three designs tried).
+\end{itemize}

@@ -1,0 +1,24 @@
+{
+ "amendment": {
+  "amends": [
+   "predictions/L4.json",
+   "predictions/L4_amendment1.json to L4_amendment6.json"
+  ],
+  "amends_hashes": {
+   "L4_amendment6.content_sha256": "bc739c617a0890afb47b6df380f8cfd4439dedac9fbdf3d295e71b268ce22be6"
+  },
+  "below_detectable_range": "if the payoff-sweep retention does not exceed its value-zero control (drho4 with a 95% interval over seeds not above 0, at the top payoff level), and the largest last_room V5 of the payoff sweep is below the last_room V5 of the weakest cue-lag world whose retention does exceed its own value-zero control, the payoff result is reported as below the detectable range, not as evidence against the value claim",
+  "owner_decision": "owner instruction of 20 November 2026, before any L4 network was scored (EXPERIMENT_LEDGER.md section 28); 0 L4 networks scored",
+  "scorability_per_outcome": {
+   "apply_to": "cue lag L = 2 and L = 4 (and every other world): counts are recomputed per outcome; whether all five lag levels can enter the delay test (A5) is reported before scoring",
+   "half_life_outcomes": "a half-life (and any outcome fitted across lags, including the plateau test A4) needs, for every seed, at least 4 lag bins within 1 to 32 steps with at least 200 balanced samples each",
+   "remedy": "unchanged: more held-out paths in steps of 10,000 up to 100,000 (amendment 4)",
+   "rule": "scorability (amendment 4) is decided per outcome, not per world",
+   "single_lag_outcomes": "an outcome measured at one lag (rho at lag 4, drho4, the split time built from drho4, retention at the payoff step) needs, for every seed, at least 200 balanced samples in that lag bin"
+  },
+  "unchanged": "targets, lags and every other registered rule"
+ },
+ "content_sha256": "4a06d99484fb242889a4346825d3117798fda30dc5c9d78dcbbc2836b8cf325f",
+ "experiment": "L4_amendment7",
+ "written_utc": "2026-11-20T12:09:33+00:00"
+}

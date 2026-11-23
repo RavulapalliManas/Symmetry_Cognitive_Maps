@@ -1,0 +1,63 @@
+quantity,value,description
+set_T,16.0,episode length T (process.py)
+set_t0,2.0,cue step t0 (process.py)
+set_hidden,16.0,hidden units (sweep.py default)
+set_seeds,3.0,seeds per cell (sweep.py default)
+set_D_max,8.0,largest delay D in the grid (sweep.py D_ALL)
+set_agree_pct,10.0,"agreement tolerance, percent (analysis.py TOL)"
+set_split_frac,0.5,"split threshold, fraction of the asymptote (analysis.py THETA_REL)"
+set_energy_episodes,400000.0,Monte Carlo episodes in the energy test
+set_energy_pct,1.0,"energy test tolerance, percent"
+set_wiener_pct,5.0,"Wiener asymptote tolerance, percent (this script)"
+set_mode_pct,10.0,"one-mode excess threshold, percent (this script)"
+set_collapse_bar,0.04,"collapse acceptance bar, log10 units (NOTES.md section 4)"
+n_networks_aligned,2016.0,"networks per initial weight (aligned), full grid"
+n_cells_aligned,560.0,cells with v > 0 (aligned)
+n_theory_finite_aligned,257.0,cells where the per-mode theory splits (aligned)
+n_pass_finite_aligned,227.0,"of those, simulated split time within 10% of theory, seed median (aligned)"
+n_sim_split_theory_none_aligned,3.0,cells where the simulation splits and the theory does not (aligned)
+n_theory_split_sim_none_aligned,3.0,cells where the theory splits and the simulation does not (aligned)
+n_networks_random,2016.0,"networks per initial weight (random), full grid"
+n_cells_random,560.0,cells with v > 0 (random)
+n_theory_finite_random,257.0,cells where the per-mode theory splits (random)
+n_pass_finite_random,34.0,"of those, simulated split time within 10% of theory, seed median (random)"
+n_sim_split_theory_none_random,43.0,cells where the simulation splits and the theory does not (random)
+n_theory_split_sim_none_random,0.0,cells where the theory splits and the simulation does not (random)
+n_collapse_fits,32.0,collapse fits on simulated split times (slices x delay floors)
+n_collapse_shift_best,31.0,fits where the shift form has lowest RMS
+collapse_shift_rms_min,0.002507328155998102,"shift form RMS, log10 units, minimum over fits"
+collapse_shift_rms_max,0.0766508836664575,"shift form RMS, log10 units, maximum over fits"
+collapse_value_rms_min,0.4143234310502739,"value-only RMS, minimum over fits"
+collapse_value_rms_max,0.8920695399346331,"value-only RMS, maximum over fits"
+collapse_n_Dmin1,16.0,fits with D >= 1
+collapse_shift_pass_Dmin1,14.0,D >= 1: fits where the shift form passes (RMS <= 0.04)
+collapse_separable_pass_Dmin1,1.0,D >= 1: fits where the separable form passes
+collapse_n_Dmin0,16.0,fits with D >= 0
+collapse_shift_pass_Dmin0,8.0,D >= 0: fits where the shift form passes (RMS <= 0.04)
+collapse_separable_pass_Dmin0,0.0,D >= 0: fits where the separable form passes
+collapse_exception_dprime,0.5,exception slice: dprime
+collapse_exception_sigma,0.4,exception slice: sigma
+collapse_exception_separable_rms,0.021340705926482635,exception collapse_sim_aligned_dprime0.5_sigma0.4_Dmin1: separable RMS
+collapse_exception_shift_rms,0.049563891381497235,exception collapse_sim_aligned_dprime0.5_sigma0.4_Dmin1: shift RMS
+collapse_exception_n,8.0,exception collapse_sim_aligned_dprime0.5_sigma0.4_Dmin1: finite cells
+theory_n_cells,74.0,"theory phase grid, eps 0.1, D >= 1: finite cells"
+theory_shift_rms,0.027755959766222103,theory phase grid: shift RMS
+theory_separable_rms,0.1882733009086039,theory phase grid: separable RMS
+theory_geometric_rms,0.12143394923582695,theory phase grid: geometric (constant discount) RMS
+theory_h_step_first,0.58539399670564,"theory: h(D) step from D = 1 to 2, decades"
+theory_h_step_last,0.8641113747281972,"theory: h(D) step from D = 4 to 5, decades"
+asym_n_aligned,257.0,cells with v > 0 whose simulation splits (aligned)
+asym_wiener_aligned,253.0,final memory within 5% of the Wiener asymptote (aligned)
+asym_above_mode_aligned,176.0,final memory above the one-mode asymptote by > 10% (aligned)
+asym_n_random,300.0,cells with v > 0 whose simulation splits (random)
+asym_wiener_random,296.0,final memory within 5% of the Wiener asymptote (random)
+asym_above_mode_random,220.0,final memory above the one-mode asymptote by > 10% (random)
+v0_n_aligned,112.0,cells with v = 0 (aligned)
+v0_max_mem_end_aligned,0.0001222313876496,v = 0: largest final |E[y_pay z]| (aligned)
+v0_max_mem_init_aligned,0.0200000014156103,v = 0: largest initial |E[y_pay z]| (aligned)
+v0_n_random,112.0,cells with v = 0 (random)
+v0_max_mem_end_random,0.0003438249405007,v = 0: largest final |E[y_pay z]| (random)
+v0_max_mem_init_random,0.0057652606628835,v = 0: largest initial |E[y_pay z]| (random)
+D0_freeze_ratio_min,0.9999838718670452,"D = 0: split time with W_h frozen over trained, minimum (both inits)"
+D0_freeze_ratio_max,1.00120538409104,"D = 0: split time with W_h frozen over trained, maximum (both inits)"
+D0_freeze_n,12.0,D = 0: cells compared (both inits)

@@ -1,0 +1,49 @@
+{
+ "experiment": "T_timing_strength",
+ "registration": {
+  "decided_by": "parent agent under the owner's delegation (ledger \"Timing floor test FAILED\", 22 Nov 2026)",
+  "statement": "written after T_timing_floor FAILED, after the registered timing results, the exploratory sensitivity, unit and peak-event refits were known, and after per-condition end-state energies (repchange vfrac_T, 200 x 200 paths) were seen in the audit; the slope of final strength on delay was not computed before this file; no strength run exists",
+  "question": "Is the delay effect on timing an end-state effect (delay lowers the final code strength) or a speed effect that survives conditioning on final strength and on the detection floor?",
+  "networks": "every network of T_timing_floor (40 timed worlds of figures 4 and 6 with a registered delay, registered seeds, 200 networks), final checkpoint",
+  "measure": {
+   "final_strength": "S = E_T / k / tr Cov(X_T): the cross-fitted residual class-mean energy of the registered latent per class over the total hidden variance at the final checkpoint (repchange.distinction_measures, the jackknife-fixed version), registered held-out paths (timing.PATHS, torch seed 0)",
+   "detection_limit": "L = 1.96 SE_jackknife(E_T) / k / tr Cov(X_T); S* = max(S, L), left-censored at L and flagged below_limit; the regression uses log10 S*",
+   "planted": "the same measure on the T_timing_floor plant (step-0 states, strengths 0.001, 0.003, 0.01, 0.03, same unit vectors), X0 as step 0 and the planted states as the end"
+  },
+  "validation": {
+   "rule": "at each planted strength, world-clustered OLS of log10 S* on log2(1 + delay) over the 200 networks: the 95% interval of the slope lies inside [-0.1, 0.1]",
+   "verdict": "PASS only if it holds at all four strengths; FAIL makes the primary uninterpretable as a floor-free measure, and it is reported as such"
+  },
+  "primary": {
+   "test": "world-clustered OLS of log10 S* (real final checkpoints) on log2(1 + delay), 200 networks, 40 clusters; slope and 95% interval",
+   "sensitivity": "the same on networks above the detection limit only; the below-limit fraction reported",
+   "meaning": [
+    "slope interval below 0: delay lowers the final code strength (the end-state reading of H-hold)",
+    "interval containing 0: no end-state delay effect is shown",
+    "interval above 0: longer delay goes with stronger final codes, against H-hold's end-state reading"
+   ]
+  },
+  "secondary": {
+   "cox_plus_strength": "the registered pooled Cox (timing.stage_test data, predictors, clock, robust covariance) with log10 S* added; the delay coefficient and interval",
+   "cox_plus_strength_and_floor": "the same with a per-network floor covariate: logit of the planted detection probability of its world at its own final strength (linear interpolation of the world's planted acquired rate against the world-median log10 planted S* at the four strengths, clamped to the end values, clipped to [0.02, 0.98])",
+   "meaning": [
+    "delay coefficient interval below 0 in the conditional Cox: a speed effect beyond final strength and the floor",
+    "interval containing 0: the timing effect is accounted for by final strength and the floor"
+   ]
+  },
+  "code": {
+   "sha256": {
+    "project7_retention/analysis/audit/timing_strength.py": "d7c006852325818b9cf4a5f27c448dfa8a36dd8ffe812dfc5487eba629512278",
+    "project7_retention/analysis/audit/timing_floor.py": "d0f86f4cb9f051eb3f37335b673c4229abd7711a29a114db89beadb74654e9a0",
+    "project7_retention/analysis/audit/repchange.py": "2afc20e52110612623e69a07d38e1ec7a41cb0e1a534398e55efbc2ffa08a67b",
+    "project7_retention/analysis/audit/timing.py": "2da54a9a91b7a9fc7f35741db14c41bb3d65101f545e0a8d2d789a9b96c66411",
+    "tests/project7_retention/test_audit_timing_strength.py": "06b19164fde498834bc0eb67a038f0513f2919fe886f0fdd3f581ce4d74e096c"
+   },
+   "tests": "test_audit_timing_strength.py: 3 passed in 1.09s"
+  },
+  "commands": "timing_strength.py run --manifest manifest_v2/manifest.csv --figure fig4 [--experiment ...] and fig6 --out ~/symm/results/project7/audit_20261121/timing_floor/strength; timing_strength.py analyze --rows .../strength --floor .../timing_floor --split .../timing/split.csv",
+  "written_utc": "2026-11-22T08:56:35Z"
+ },
+ "content_sha256_rule": "sha256 of json.dumps(registration, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "6b21e8bd7a010f7fb78ed836bb471cac1d9856d6751a65ef97ab562ed441088c"
+}

@@ -1,0 +1,41 @@
+{
+ "amendment": {
+  "amends": {
+   "files": [
+    {
+     "content_sha256": "88b2ecee653414db9edc6b50ba8fb1f8b9b2502309db0e499a9678669e1d33a3",
+     "file": "project7_retention/predictions/cohortA_fig6.json",
+     "file_sha256": "ef9b918f8b4c91dfa2fe48ea9779b4bd9930f72a8b016060f7ebf655961d60e8"
+    },
+    {
+     "content_sha256": "09510dd6c70166cabca921eb99c48cb2d4ce8ac1b5c6a573753624b2ace55c25",
+     "file": "project7_retention/predictions/cohortA_fig6_amendment1.json",
+     "file_sha256": "92f75cb945a98da01e968007704ec1dc897f4c18cede3f9dddfb5888d8c13f21"
+    }
+   ]
+  },
+  "change1_code_tree": {
+   "command_change": "every command, including the E5 equivalence command of amendment1: `cd ~/symm/repo` becomes `cd ~/symm/scratch/cohort_fig246/fig6`; nothing else changes except the paths below.",
+   "tree": "~/symm/scratch/cohort_fig246/fig6 (read-only copy of ~/symm/repo with twin_worlds.py d2f8b734 and symmetry_part1.py 6ff77ddf restored from ~/symm/scratch/trees/V3y; manifest FROZEN_TREE_MANIFEST.json sha256 e264167f0fd84589042e98c29799b1bb5d362f1d011db41aa78a5354424ff6ec)",
+   "verified_files": "58 of 58 registered code and test files (56 modules and 2 test files) equal their registered sha256, checked file by file. The 18 hashed input files (fig6_20261120/models, twins_20261120/results_v3) and the 5 registered prediction files (A1, A2, A3, A5, A_analysis_1) equal their registered sha256. Observation: the import audit of the dry run shows that `collect` also imports project7_retention/pomdp/lagged.py and project7_retention/pomdp/matched.py, which the registration does not hash. Their sha256 in the tree (e5dbfc6f3a0711df and 57725c663722b643) equal the values registered for the same files in cohortA_fig2.json and cohortA_fig4.json.",
+   "why": "~/symm/repo no longer holds the registered code: project7_retention/pomdp/twin_worlds.py is b1fea529 (registered d2f8b734, changed 21 November 2026 20:53 UTC; the registration lists it in its abort check) and project7_retention/analysis/symmetry_part1.py is 5b8b5115 (registered 6ff77ddf, changed 21 November 09:18 UTC). Parent decision 23 November 2026: score from the registered code."
+  },
+  "change2_roots": {
+   "COHORT_ROOTS": "~/symm/results/project7/cohort_fig246_roots/fig6/m61781406 and ~/symm/results/project7/cohort_fig246_roots/fig6/m61781418: each holds runs/A1 and runs/A2 as symbolic links to <mirror>/runs/cohortA/<A1|A2>/<A1|A2> of gpu_mirror_61781406 (A2 only) and gpu_mirror_61781418 (A1 and A2).",
+   "outputs": "unchanged: ~/symm/results/project7/fig6_cohortA_20261121 (must not exist before), models and twins inputs as registered.",
+   "selects": "10 A1 networks (all on 61781418) and 60 A2 networks (10 on 61781406, 50 on 61781418), 70 in all, seeds 25-29 only, each with ckpt_final.pt and ckpt_0.pt (0 failures). A2 is 6 worlds x 2 policies (random walk, rodent) x 5 seeds. The list is selected_networks.json in cohort_fig246_roots/fig6, sha256 affe90a4e18f815457ebebc26cf5806817e8ec82489f2e8676350fcb1d7a5317.",
+   "why": "figure6.py collect reads <root>/runs/<A1|A2>/*/seed_*. The cohort networks are at <mirror>/runs/cohortA/<A1|A2>/<A1|A2>/<hash>/seed_*, so every candidate root gave 0 networks (checked 23 November 2026). The registered check `none may contain an original run` is kept."
+  },
+  "change3_wrapper": "Each registered command runs through ~/symm/private_helpers/tracked_fig246.py (sha256 873ba0d67c21ba5d768e08d88efffaad4b2e8e8ce4c895524abccb2392ba48f7) from the frozen tree: it puts the tree and the script folder on sys.path as `PYTHONPATH=.` does, sets torch threads to 4, stops the job above 1,900 MiB RSS, and writes the list of imported tree files that are not in the registered hash table (two entries, `_classes.py` and `_ops.py`, are torch modules with relative file names, not tree files). Environment otherwise as registered: OMP/OPENBLAS/MKL threads 4, nice 19, at most 2 jobs of this workstream at once, load governor pausing this task's jobs above load 40, `python -I` for helpers, results under ~/symm/results/project7.",
+  "dry_run": {
+   "comparison_script": "~/symm/private_helpers/compare_fig246.py (sha256 28a8f32884009fdcea75f61341fc844a3cd3cc30a087b7b9ac787649af4d405a)",
+   "result": "From the frozen tree: 140 of 140 measurement files (70 original networks, seeds 0-4, trained and initial checkpoint) have the same names as fig6_20261120/networks_trained, and 3,480 numeric leaves differ by at most 0.0. figure6_stats.json (483 leaves) differs from figure_original_A_analysis_1/figure6_stats.json by at most 0.0 (only the stored source path differs); figure6_legend.txt is byte-identical. Peak RSS: collect 1,696 MiB, figure 379 MiB.",
+   "what": "From the frozen tree, collect and figure on the original A1 and A2 networks (seeds 0-4, 140 measurements), compared with fig6_20261120/networks_trained and figure_original_A_analysis_1/figure6_stats.json. Output ~/symm/results/project7/cohort_fig246_dryrun/fig6/."
+  },
+  "kind": "path-only amendment. No rule, statistic, threshold, outcome, pass rule, falsifying sentence, seed set, decision rule or fixed input changes. Only the paths and the code tree named here change.",
+  "scored_before_this_file": "no cohort A figure 6 network has been scored; no cohort A1 or A2 checkpoint has been read by any analysis."
+ },
+ "content_sha256": "2daa439897f204589cd22db5a76bd83df9ed5bdf8a4d186215260a16f19a1a16",
+ "experiment": "cohortA_fig6_amendment2",
+ "written_utc": "2026-11-23T13:45:56Z"
+}

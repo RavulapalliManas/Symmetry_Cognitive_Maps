@@ -1,0 +1,13 @@
+{
+ "experiment": "A5",
+ "written_utc": "2026-11-20T13:49:26Z",
+ "prediction": {
+  "direction": "Across A1-A4 and the A2 odour arms, the network's discrimination of the distinction at stake (SF contrast, 1 - repetition, decoding) falls with the ideal observer's delay for that distinction (median delay under the secondary, discriminating lag: steps since the last view that tells the look-alike states apart), not with its bound.",
+  "primary_measure": "Spearman rho between the per-world network discrimination (seed mean) and the oracle median discriminating-lag delay across the trained Part 5 worlds where it is defined; one-sided rho < 0. Worlds with no defined lag (four rooms; radial, whose compartment has no memory value) are reported on the axis by payoff_since_entry, outside the test",
+  "seeds": "the A1-A4 networks; no new training",
+  "oracle": "~/symm/results/project7/twins_20261120/results_v2/*.json: oracle.delay.discriminating (the lag that times retention, ledger L3), oracle.delay.moved, and oracle.payoff_since_entry where both lags are undefined (four rooms)",
+  "experiment": "A5"
+ },
+ "entries": {},
+ "content_sha256": "4d161ccd1d2a9fc1a8336d4c170668df21d4404b225f4314d9cc4f9cd07c3548"
+}

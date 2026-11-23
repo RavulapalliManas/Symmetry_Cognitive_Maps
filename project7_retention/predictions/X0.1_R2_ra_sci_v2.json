@@ -1,0 +1,243 @@
+{
+ "content_sha256": "1825c77552071ca55ec723829e181511992d4f19a309d28aee16fa0bd41948cb",
+ "entries": {
+  "acceptance": {
+   "document": {
+    "A": "PASS when the mean of the 3 reproduced seeds lies inside [published min, published max]",
+    "B": "PASS when the published scalar lies inside [min, max] of the 3 reproduced seeds",
+    "C": "PASS when the reproduced value equals the published value within relative 1e-3 (no network involved)",
+    "schedule": "the original schedule of each result: 80,000 updates (training configs in configs/train/)",
+    "seeds": [
+     20,
+     21,
+     22
+    ]
+   },
+   "source": "/home/manasvenkatasairavulapalli/symm/results/project7/X0_20261119/prediction_sources_v2/R2_ra_sci_v2/acceptance.json",
+   "source_sha256": "56c27e181a55fc3b6b2827251da44c5507db6ff986401efb5140f33aca6c1107"
+  },
+  "published": {
+   "document": {
+    "analysis": "project5_symmetry/analysis/run_spectrum.py (isotypic RA) and evaluation/metrics.py::sci on the full-encoding networks; archive RA used a deleted Pearson implementation",
+    "entries": {
+     "archive_C2_contrast_s1": {
+      "n_published": 3,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": -0.0700009062934796,
+      "where": "metric == C2_contrast, group S1"
+     },
+     "archive_C2_contrast_s2": {
+      "n_published": 3,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": 0.0451664169402883,
+      "where": "metric == C2_contrast, group S2"
+     },
+     "archive_C2_contrast_s4": {
+      "n_published": 5,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": -0.1298404909911016,
+      "where": "metric == C2_contrast, group S4"
+     },
+     "archive_PAA_gain_s1": {
+      "n_published": 3,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": 0.007576320830463,
+      "where": "metric == PAA_gain, group S1"
+     },
+     "archive_PAA_gain_s2": {
+      "n_published": 3,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": 0.0076332391284388,
+      "where": "metric == PAA_gain, group S2"
+     },
+     "archive_PAA_gain_s4": {
+      "n_published": 5,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": 0.0097996770402122,
+      "where": "metric == PAA_gain, group S4"
+     },
+     "archive_RA_s1": {
+      "n_published": 3,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": 0.0981328429186563,
+      "where": "metric == RA, group S1"
+     },
+     "archive_RA_s2": {
+      "n_published": 3,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": 0.1160988446490582,
+      "where": "metric == RA, group S2"
+     },
+     "archive_RA_s4": {
+      "n_published": 5,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": 0.2231634408861519,
+      "where": "metric == RA, group S4"
+     },
+     "archive_SCI_s1": {
+      "n_published": 3,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": 0.9837083612464677,
+      "where": "metric == SCI, group S1"
+     },
+     "archive_SCI_s2": {
+      "n_published": 3,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": 0.8921736384591566,
+      "where": "metric == SCI, group S2"
+     },
+     "archive_SCI_s4": {
+      "n_published": 5,
+      "note": "code that produced it was deleted (runpod_runner.py, git 411b7a58)",
+      "rule": "B",
+      "source": "project5_symmetry/Report/archive/stats_results_srsa.csv",
+      "value": 0.8885185192818318,
+      "where": "metric == SCI, group S4"
+     },
+     "ra_isotypic_s1_full": {
+      "column": "RA",
+      "filter": "condition == s1, hd_mode == full",
+      "max": 0.1028542633396209,
+      "mean": 0.09047279316857618,
+      "min": 0.0657691050476047,
+      "n": 5,
+      "rule": "A",
+      "source": "project5_symmetry/Report/data/isotypic_symmetry.csv (rate_maps fix, commit c9190071)",
+      "supersedes": 0.023683586021531738,
+      "values": [
+       0.1028542633396209,
+       0.097485359474458,
+       0.095092088174633,
+       0.0657691050476047,
+       0.0911631498065643
+      ]
+     },
+     "ra_isotypic_s2_full": {
+      "column": "RA",
+      "filter": "condition == s2, hd_mode == full",
+      "max": 0.1192605811613657,
+      "mean": 0.1070510784304581,
+      "min": 0.0916604675106117,
+      "n": 5,
+      "rule": "A",
+      "source": "project5_symmetry/Report/data/isotypic_symmetry.csv (rate_maps fix, commit c9190071)",
+      "supersedes": 0.03804916603236056,
+      "values": [
+       0.1192605811613657,
+       0.0916604675106117,
+       0.0992248655250816,
+       0.1062630870387035,
+       0.1188463909165279
+      ]
+     },
+     "ra_isotypic_s4_full": {
+      "column": "RA",
+      "filter": "condition == s4, hd_mode == full",
+      "max": 0.2549169111852092,
+      "mean": 0.23454696890134566,
+      "min": 0.2240328416973575,
+      "n": 7,
+      "rule": "A",
+      "source": "project5_symmetry/Report/data/isotypic_symmetry.csv (rate_maps fix, commit c9190071)",
+      "supersedes": 0.11224096895877636,
+      "values": [
+       0.2549169111852092,
+       0.2298829127706351,
+       0.2240328416973575,
+       0.2349055357297705,
+       0.2381913580719259,
+       0.2355148999025664,
+       0.2243843229519549
+      ]
+     }
+    },
+    "result": "R2_ra_sci_v2",
+    "supersedes": {
+     "file": "project7_retention/predictions/X0.1_R2_ra_sci.json",
+     "why": "Its ra_isotypic_* targets came from isotypic_symmetry.csv computed before commit c9190071, when isotypic.rate_maps kept the last visit per cell instead of the mean (run_spectrum.py passes raw states). The three ra_isotypic_* entries are recomputed with the fixed rate_maps on the same 17 networks (~/symm/results/project7/rate_maps_fix_20261120/). Every other entry is copied unchanged. The old file is not edited."
+    }
+   },
+   "source": "/home/manasvenkatasairavulapalli/symm/results/project7/X0_20261119/prediction_sources_v2/R2_ra_sci_v2/published.json",
+   "source_sha256": "5a6e2eca8bbf10b0a374f1916ef9fa00ac14f98099d2f4385a1759046fa8620a"
+  },
+  "training": {
+   "document": {
+    "T_k5": {
+     "argv": [
+      "{PY}",
+      "project5_symmetry/experiments/run_hd_invariance.py",
+      "--k",
+      "5",
+      "--seeds",
+      "s1=1",
+      "s2=1",
+      "s4=1",
+      "--seed-offset",
+      "{SEED}",
+      "--hd-modes",
+      "full",
+      "axis",
+      "parity",
+      "const",
+      "--n-steps",
+      "80000",
+      "--data-root",
+      "{DATA}/symmetry",
+      "--out",
+      "{OUT}"
+     ],
+     "data": [
+      "symmetry/s1",
+      "symmetry/s2",
+      "symmetry/s4"
+     ],
+     "gpu_hours_estimate": {
+      "all_seeds_high": 7.77,
+      "all_seeds_low": 5.31,
+      "per_process_high": 2.59,
+      "per_process_low": 1.77,
+      "rule": "one process alone: 533 s compile + n_updates x 73.2 ms (measured, run_round3_train S = 8, RTX 4090); upper bound scales the per-update time by max(1, networks_per_seed / 8)"
+     },
+     "id": "T_k5",
+     "n_updates": 80000,
+     "networks_per_seed": 12,
+     "original": "runs_l40s/j1_main (112 networks, seeds 20-29, s4 20-27)",
+     "original_schedule": "80,000 updates, T = 200, B = 8, k = 5",
+     "purpose": "symmetry x heading-encoding sweep at k = 5 (replicate lineage j1_main, seeds from 20)",
+     "runner": "project5_symmetry/experiments/run_hd_invariance.py",
+     "seeds": [
+      20,
+      21,
+      22
+     ]
+    }
+   },
+   "source": "/home/manasvenkatasairavulapalli/symm/results/project7/X0_20261119/prediction_sources_v2/R2_ra_sci_v2/training.json",
+   "source_sha256": "4109237625d1ad07514c7fd27136ed76f6bb8dd89f975a48cf0fa1c8670612db"
+  }
+ },
+ "experiment": "X0.1_R2_ra_sci_v2",
+ "written_utc": "2026-11-20T12:34:20+00:00"
+}

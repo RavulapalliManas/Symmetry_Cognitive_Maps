@@ -1,0 +1,128 @@
+% L5 minimal linear model. DRAFT for owner review (21 November 2026).
+% Numbers: project7_retention/analysis/l5_paper_numbers.py -> reports/data/L5_paper_numbers.csv (macros \Lfive...),
+% from copies of cpu-angad:~/symm/results/project7/L5_20261119/{analysis_full,analysis}/summary.json and
+% analysis_full/agreement_*.csv. Derivations: theory/minimal/NOTES.md. Frozen: predictions/L5_combination.json
+% (form only: log T = f(log V - h(lag)), h rising with lag).
+% Contract. Readers: predictive-map and NeuroAI readers, who assume a predictive map keeps what helps it predict.
+% Denial: what is kept is not set by predictive value alone; delay discounts it, and value sets when, not how much.
+% Ping: in the simplest predictive network, the time to keep a distinction depends on value and delay through one
+% combination, and the amount finally kept does not depend on value.
+% NOTE (23 Nov 2026, paper agent, at the parent's request; the text of this section is unchanged): "the amount finally kept does not
+% depend on value" is a property of the linear model at its asymptote (the Wiener solution). It is not a result about the trained
+% networks. In the trained Y3 networks the ratio rises with the loss weight of the cue and with the number of updates (Section 3).
+% Open for the owner: (1) the map from the model's delay D to the L4 lags is not fixed; (2) the figure-3 overlay.
+\section{Why value and delay should combine}
+\label{sec:theory}
+
+A predictive network that keeps a cue until it pays off pays a price at every step in between. Its
+recurrence carries the cue forward, and the same recurrence leaks the cue, with the noise that came with it,
+into every prediction the cue cannot improve. The cue earns its keep at one step only, the payoff. So how
+long a network waits before it keeps a distinction should depend on how much the distinction is worth and
+on how far away its payoff lies. We derive this dependence in the simplest network where it can be computed
+exactly, a linear recurrent network trained to predict its next observation, and test the derivation
+against simulation.
+
+\paragraph{A process with one distinction.}
+Each episode has $T=\LfiveT{}$ steps. A hidden sign $z=\pm1$ is drawn once. At step $t_0=\LfiveTzero{}$ a cue channel reports
+$u_{t_0}=\mu z+\xi$ with $\xi\sim\mathcal N(0,1)$, so $\mu=d'/2$ sets the cue's precision $d'$. At every other
+step the cue channel carries noise of standard deviation $\sigma$. After a delay of $D$ steps a payoff channel
+reports $w=vz+\sigma\eta$, and $v$ sets the payoff's effect size. A position channel, independent of $z$, gives
+the network something to predict at every step. The network receives all channels and predicts all of them
+one step ahead, with the squared error. The ideal linear observer uses the cue to cut its payoff error by
+$v^2\mu^2/(1+\mu^2)$; this is the cue's value, and it grows as $v^2$. We measure the network's memory of $z$
+at payoff time as $M=g_D/\beta^\ast$, its own lag-$D$ gain from cue to payoff divided by the ideal
+observer's gain $\beta^\ast=v\mu/(1+\mu^2)$. The split time is the first training time at which $M$
+reaches \LfiveSplitFrac{} of its asymptote and stays there.
+
+\paragraph{One mode, three numbers.}
+\citet{proca2025} showed that, when inputs are whitened, the input--output correlations keep fixed singular
+vectors and the network starts aligned to them, gradient flow on a linear recurrent network separates into
+independent modes, each described by an input weight $a$, a recurrent weight $b$ and an output weight $c$.
+\citet{fokam2026} extended the per-mode energy to inputs with a temporal covariance $C$, under a stationary
+$C$. Our cue step has variance $1+\mu^2$ and every other step $\sigma^2$, so $C$ is diagonal but not
+stationary. With the output summed over every step \citep[Appendix~M]{proca2025}, the mode that carries the
+cue has energy
+\begin{equation}
+E(a,b,c)=-s\,ca\,b^{D}+\tfrac12\,(ca)^2\,G(b),\qquad
+G(b)=\sum_{k=0}^{T-1}w_k\,b^{2k},
+\label{eq:energy}
+\end{equation}
+where $s=v\mu$ is the cue--payoff correlation and $w_k$ is the summed variance of the cue-channel inputs
+that some output reads at lag $k$. The first term is the gain: it pays only through $b^D$, the cue's
+survival to the payoff. The second is the price: any recurrence leaks the cue and its noise into the
+prediction at every lag, where the target is noise of mean zero. Equation~\eqref{eq:energy} uses the
+expansion of \citet{fokam2026} with a non-stationary $C$; we did not take it from their lemma, which assumes
+stationarity, and we check it against the Monte Carlo population loss of an aligned network (within \LfiveEnergyPct\%,
+\LfiveEnergyEpisodes{} episodes). Gradient flow gives
+\begin{equation}
+\dot a=c\,\bigl(s\,b^D-ca\,G(b)\bigr),\qquad
+\dot c=a\,\bigl(s\,b^D-ca\,G(b)\bigr),\qquad
+\dot b=s\,ca\,D\,b^{D-1}-\tfrac12\,(ca)^2\,G'(b).
+\label{eq:flow}
+\end{equation}
+
+\paragraph{What the equations predict.}
+Four predictions follow, and each could fail.
+(i) With no payoff ($v=0$) the gain vanishes and only the price remains, so the network builds no memory.
+(ii) With no delay ($D=0$) the payoff is read without the recurrence, so freezing $W_h$ leaves the split
+time unchanged.
+(iii) At fixed $b$ the energy is lowest at $ca=s\,b^D/G(b)$, and the memory this reaches does not depend on
+$s$. Value sets how fast a distinction is learned, not how much of it is kept.
+(iv) Value enters the flow twice, as the clock $s$ and in the ratio $r=s/w_0$ of drive to price; delay enters
+through the powers of $b$. Rescaling time by $s$ gives $s\,T_{\text{split}}=\Phi_D(r,\epsilon)$, where
+$\epsilon$ is the initial weight scale and the function $\Phi_D$ differs between delays. Nothing in this form
+makes value and delay act separately. It does not give a single combination in closed form either; that is
+a numerical question, which we test by fitting $\log T$ as a smooth function of $\log v-h(D)$, with one offset
+$h$ per delay.
+
+\paragraph{The equations describe the aligned start.}
+We trained \LfiveNetworks{} networks of \LfiveHidden{} units from each of two initial weights, over a grid of $v$, $D$,
+$d'$ and $\sigma$ with \LfiveSeeds{} seeds per cell. From the aligned start that the derivation assumes, the
+simulated split time is within \LfiveAgreePct\% of the predicted one in \LfivePassAligned{} of the \LfiveTheoryFinite{}
+cells where the theory predicts a split (seed median). In \LfiveSimOnlyAligned{} cells the simulation splits
+and the theory does not, and in \LfiveTheoryOnlyAligned{} the reverse. From random initial weights the
+agreement fails: \LfivePassRandom{} of \LfiveTheoryFinite{} cells agree within \LfiveAgreePct\%, and in
+\LfiveSimOnlyRandom{} cells the network splits where the theory predicts no split within the horizon. The
+derivation is therefore a description of the aligned start, not of the trained networks in general.
+The two limits hold. With $v=0$, where $M$ is undefined because $\beta^\ast=0$, the largest final covariance
+of the payoff prediction with $z$ over \LfiveVzeroN{} cells is \LfiveVzeroEndAligned{} (aligned) and
+\LfiveVzeroEndRandom{} (random), against initial values up to \LfiveVzeroInitAligned{}. With $D=0$, a
+separate run with $W_h$ frozen changes the split time by a factor between \LfiveFreezeMin{} and
+\LfiveFreezeMax{} (\LfiveFreezeN{} cells).
+
+\paragraph{The endpoint is the unconstrained optimum, not the mode's.}
+Prediction (iii) holds, but not through the one-mode solution. A single mode forces the kernel $g_k=ca\,b^k$,
+so a cue held to lag $D$ also leaks at every other lag. A linear network with at least $D+1$ units can avoid
+this; with a free kernel the optimum keeps the cue at lag $D$ only and reaches $M_W=(1+\mu^2)/w_D$, the
+Wiener solution. Among the cells whose simulation splits, the final memory lies within \LfiveWienerPct\% of $M_W$ in
+\LfiveWienerAligned{} of \LfiveAsymNAligned{} (aligned) and \LfiveWienerRandom{} of \LfiveAsymNRandom{}
+(random), and it exceeds the one-mode asymptote by more than \LfiveModePct\% in \LfiveAboveModeAligned{} of
+\LfiveAsymNAligned{} aligned cells. $M_W$ does not depend on $v$, so the amount finally kept does not either.
+% NOTE: this sentence is a property of the linear model at its asymptote, not a result about the networks (see the note at the top of this file).
+The one-mode equations predict when the split happens; they do not predict where the network ends.
+
+\paragraph{Value and delay act through one combination.}
+For each $(d',\sigma)$ slice we fit the simulated split times four ways: separately in $v$ and $D$
+($\log T=f(v)+g(D)$), through one combination ($\log T=F(\log v-h(D))$), through a constant discount per step
+of delay ($h(D)=D\log\kappa$), and through value alone. A form holds if its residual is at most \LfiveBar{}
+$\log_{10}$ units, a bar set before the runs. With $D\ge1$, the combination holds in \LfiveShiftPassDone{} of
+\LfiveFitsDone{} slices and the separable form in \LfiveSepPassDone{}. The one exception
+($d'=\LfiveExcDprime{}$, $\sigma=\LfiveExcSigma{}$, \LfiveExcN{} cells) favours the separable form (\LfiveExcSep{} against
+\LfiveExcShift{}). With the undelayed cells included, the combination holds in only \LfiveShiftPassDzero{} of
+\LfiveFitsDzero{} slices and the separable form in \LfiveSepPassDzero{}. Across all \LfiveFits{} fits the
+combination has the lowest residual in \LfiveShiftBest{}, and value alone the highest
+(\LfiveValueMin{}--\LfiveValueMax{}). On the theory's own finer grid (\LfiveTheoryCells{} cells, $D\ge1$) the
+residuals are \LfiveTheoryShift{} for the combination, \LfiveTheorySep{} for the separable form and
+\LfiveTheoryGeo{} for a constant discount. The discount is not constant: the offset grows by
+\LfiveStepFirst{} decades for the first added step of delay and by \LfiveStepLast{} for the last step on the grid. Each extra step of
+delay costs more value than the one before.
+
+\paragraph{What carries over to the trained networks.}
+Only the form carries over. Before any L4 network was scored we registered that split order in the payoff and
+cue-lag sweeps follows $\log V-h(\text{lag})$, with $h$ rising in lag, and nothing about the size of $h$.
+The prediction fails if the split order of the trained networks, compared by Kendall's $\tau$ on the pairs
+whose order the data determine, does not follow this combination. Two gaps separate the model from those
+networks. The model's delay counts recurrent steps of a linear network, up to \LfiveDmax{}, while the L4 lags count steps
+of a nonlinear network over a wider range, and we have not fixed a map between them; $h$ fitted on L4 is compared with the
+model's only as an exploratory result. And the derivation describes the aligned start, which the trained
+networks do not have.

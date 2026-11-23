@@ -1,0 +1,44 @@
+{
+ "experiment": "L4d",
+ "amendment": {
+  "amends": [
+   "predictions/L4d.json"
+  ],
+  "amends_hashes": {
+   "L4d.content_sha256": "ca895a76107da1cb6f2ea6d68d65e53ee7ffcc57aca2da8cbfd0ac683e1a4ea3",
+   "L4d.protocol_sha256": "06722bb5f818ff128317ed778b4a3df0c8a167e8598e05e996b6e00a4575a0e5"
+  },
+  "scope": "the analysis code, the exact commands and four readings of L4d.json; tests T1-T3, the claim and the failure rule are unchanged",
+  "code": {
+   "project7_retention/analysis/l4d_analysis.py": "f2a9df90c8ec2d8b19297b883e0b7b0ddf207b377c465d6b285a98dfb9170838",
+   "project7_retention/analysis/retention_l4.py": "5dcc50ad8de17ffb90f5e79fe2a06f65e8bce48282458e83c7fe5ea4e1b717bc",
+   "tests/project7_retention/test_l4d_analysis.py": "4e93f098d0b2657febec897527060ab6ee24ad981e855e99ad586b3cabecf57a",
+   "tests_result": "7 of 7 pass on cpu-angad (with test_retention_l4.py: 48 of 48), synthetic data with known answers: a positive world passes T1-T3, a flat world fails all three and fires the failure rule, three claim cases, too few seeds, the registered random-slope model and its fallback, arm selection and collection"
+  },
+  "commands": {
+   "where": "cpu-angad; 4 threads, nice 19, at most 2 score processes",
+   "original_seeds_20_24": {
+    "1_stage": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/l4d_analysis.py stage --seeds 20-24 --mirror-root ~/symm/results/project7 --out ~/symm/results/project7/L4d_scoring_seeds20-24",
+    "2_score": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/l4d_analysis.py score --root ~/symm/results/project7/L4d_scoring_seeds20-24 --count-table ~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv --cache-root ~/symm/results/project7/L4_scoring_counts_20261120 --jobs 2 --threads 4",
+    "3_analyze": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/l4d_analysis.py analyze --root ~/symm/results/project7/L4d_scoring_seeds20-24 --count-table ~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv"
+   },
+   "cohort_A_seeds_25_29": {
+    "1_stage": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/l4d_analysis.py stage --seeds 25-29 --mirror-root ~/symm/results/project7 --out ~/symm/results/project7/cohortA_fig3/L4d",
+    "2_score": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/l4d_analysis.py score --root ~/symm/results/project7/cohortA_fig3/L4d --count-table ~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv --cache-root ~/symm/results/project7/L4_scoring_counts_20261120 --jobs 2 --threads 4",
+    "3_analyze": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/l4d_analysis.py analyze --root ~/symm/results/project7/cohortA_fig3/L4d --count-table ~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv"
+   }
+  },
+  "readings": {
+   "arms": "from each run's config.json: source fixed with store.paths 1,000 / 10,000 / 100,000, or online; report weight room_weight 0 (folded) or 1 (forced); the online folded arm is the L4 network of the same world and seed (source online, weight 0); runs/L4_pilot is never used",
+   "over_folding": "1 - raw rho at lag 4 of the L4 estimator for the world's L4 target (derived_m4), at the final checkpoint, scored by retention_l4.py drive at the single-lag count of L4_amendment8 (count_table.csv sha256 7a7b445b...): 30,000 paths for the three contrast worlds, 20,000 for rooms_translation; rho below the count rule is missing",
+   "lag_definitions": "derived_m4 has no primary lag (identically 0 within alias groups; L4_amendments 5 and 6), so T1 runs on the secondary lag alone and the claim's 'T1 under both lag definitions' is read as 'T1 under every defined lag'",
+   "heldout_loss": "training_log.json heldout_loss at heldout_steps = 320,000 (train.py: the predictive loss on 1,000 held-out paths of a fixed key); a run without it has no Delta (the L4 networks of the online folded arm log none, so the online Delta is reported only where both runs logged it)",
+   "T1_model": "the registered random-slope model; when it does not converge, or its slope variance is at most 1e-10, the random-intercept model is used and reported (the A1 fallback of L4.json); a model that still fails is 'not computable', which fails T1",
+   "optimizer": "REML fits by statsmodels mixedlm with optimizers tried in the order BFGS, L-BFGS, Powell, Nelder-Mead; the first that converges with a finite standard error is used (BFGS alone did not converge on synthetic random-slope data at 15 observations; L-BFGS alone failed on random-intercept data)",
+   "intervals": "T1 and T3: 95% Wald intervals of the fixed slope; T2 and the failure rule: 95% t intervals over seeds (n - 1 degrees of freedom)"
+  },
+  "no_l4d_network_scored_before": "checked on cpu-angad at 2026-11-21T09:19:16Z: 39 score files exist, none references an L4d run, no l4d_analysis.json exists"
+ },
+ "content_sha256": "aaf524d3788e9b0cc49861638f1f52b606c9753e71ce070838bd520c26a7608a",
+ "written_utc": "2026-11-21T09:19:38+00:00"
+}

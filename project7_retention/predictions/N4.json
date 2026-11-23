@@ -1,0 +1,178 @@
+{
+ "experiment": "N4",
+ "status": "light prediction (brief 20 Nov 2026), written before training",
+ "question": "Are home and resources over-represented beyond occupancy, and does the excess come from what the resources make predictable (their changing content) rather than from where the forager spends time?",
+ "arms": {
+  "full": "views show the patch levels (water fixed in alcove 0, no predator); touch",
+  "yoked_invisible": "the same store windows (byte-identical poses and actions), views show the static layout only; touch"
+ },
+ "primary_measure": "occupancy-matched field density of the resource region (the 3 patch cells, the 2 spout cells and their passable 4-neighbours): fields centred there divided by fields expected from occupancy (forage_part4.field_density, region_density; z = 2), one value per network",
+ "direction": "full > yoked_invisible, and full > 1. Home (static in both arms): no difference between arms beyond the seed spread.",
+ "falsified_if": "the resource-region density of the full arm is not above the yoked arm, or both are about 1",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "training": {
+  "hidden": 500,
+  "k": 5,
+  "n_steps": 80000,
+  "log_ckpts": 20,
+  "init": "seed",
+  "source": "forage_store",
+  "burn_in": 500
+ },
+ "world": "project7_retention/forage.py (compact foraging world; not a ForageWorld fork)",
+ "stores": {
+  "root": "/home/manasvenkatasairavulapalli/symm/results/project7/part4_20261120/stores",
+  "episodes": 2000,
+  "steps_per_episode": 5000,
+  "note": "each store is 10 million steps; a network draws 8 x 201 x 80,000 = 128.6 million step-windows, so each step is reused about 13 times"
+ },
+ "entries": {
+  "N4_full": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "fixed",
+     "water_mean": 1500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 600.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch"
+     ],
+     "invisible": false,
+     "store": "base"
+    },
+    "spec_hash": "b3dc502edbcfe54fb98cda78fb21709b7833b28ff82633d75b0fe153a6a43dbd",
+    "tag": "N4_full"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "N4_yoked_invisible": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "fixed",
+     "water_mean": 1500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 600.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch"
+     ],
+     "invisible": true,
+     "store": "base"
+    },
+    "spec_hash": "f9ee021f073b231fd0800847e30f2fa921f3d01765904cf2fe9ef2529416d893",
+    "tag": "N4_yoked_invisible"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  }
+ },
+ "written_utc": "2026-11-20T14:18:13Z"
+}

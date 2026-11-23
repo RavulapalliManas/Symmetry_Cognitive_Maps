@@ -1,0 +1,55 @@
+{
+ "purpose": "A7 contrast pilot (owner decision 19 Nov 2026): one seed (25, outside the L4 seeds 20-24) at contrast 0, 5 and 144 before the full L4 run. Training input only; not a prediction file.",
+ "entries": {
+  "contrast_corrected_c0": {
+   "document": {
+    "tag": "contrast_corrected_c0",
+    "params": {
+     "contrast": 0,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "8664826586823235f814b612f7c234c02e6acbc31508523c9727c4ee1c7f8035"
+   }
+  },
+  "contrast_corrected_c5": {
+   "document": {
+    "tag": "contrast_corrected_c5",
+    "params": {
+     "contrast": 5,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "d7f9398a28ac949b6dbf17c670f21f101140c63356a6a1e00cfc41d9691f8e90"
+   }
+  },
+  "contrast_corrected_c144": {
+   "document": {
+    "tag": "contrast_corrected_c144",
+    "params": {
+     "contrast": 144,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    }
+   }
+  }
+ }
+}

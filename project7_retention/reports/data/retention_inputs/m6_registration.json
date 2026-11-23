@@ -1,0 +1,95 @@
+{
+ "written_utc": "2026-11-22T16:23:56Z",
+ "status": "exploratory (parent task, 22 Nov 2026); written before any M6 oracle, network or ideal measurement",
+ "question": "Do M6 networks hold the side causally (prediction switch under a twin swap, relative to the perfect Bayes filter) although their maps merge (r about 0.98)?",
+ "worlds": [
+  "matched_texture",
+  "matched_odour",
+  "matched_path_integration",
+  "matched_doorway_cue",
+  "matched_none"
+ ],
+ "latent": "side",
+ "source_of_worlds": "project7_retention/predictions/M6.json entries via bridge.world_from_entry",
+ "networks": {
+  "matched_texture": {
+   "dir": "~/symm/results/project7/gpu_mirror_61665756/runs/M6/5733665889bd5926",
+   "seeds": [
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "checkpoint": "ckpt_80000.pt"
+  },
+  "matched_odour": {
+   "dir": "~/symm/results/project7/gpu_mirror_61665755/runs/M6/8d68fad92b9baec7",
+   "seeds": [
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "checkpoint": "ckpt_80000.pt"
+  },
+  "matched_path_integration": {
+   "dir": "~/symm/results/project7/gpu_mirror_61665755/runs/M6/1aca88011d9dd345",
+   "seeds": [
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "checkpoint": "ckpt_80000.pt"
+  },
+  "matched_doorway_cue": {
+   "dir": "~/symm/results/project7/gpu_mirror_61665759/runs/M6/cef996d2ccc57802",
+   "seeds": [
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "checkpoint": "ckpt_80000.pt"
+  },
+  "matched_none": {
+   "dir": "~/symm/results/project7/gpu_mirror_61665755/runs/M6/527f534627175b58",
+   "seeds": [
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "checkpoint": "ckpt_80000.pt"
+  }
+ },
+ "not_scored": "matched_junction and the *_predict_cues variants (not named by the parent)",
+ "measure": {
+  "oracle": "latch.py oracle --anchors all (via m6_ideal.py, world_of patch only)",
+  "network": "latch.py network --anchors all on each network (via m6_ideal.py), all-steps F per causal lag bin",
+  "ideal": "planted perfect Bayes filter (eps = 0), latch_planted.py network --anchors all --skip-dyn --planted-T inf, NoisyOracleCore for sigma > 0 float channels",
+  "gate": "planted_hold.py validate --per-world: max posterior difference against oracle.run <= 1e-6; a world that fails is dropped and named",
+  "ratio": "ideal_ratio.py (sha256 of the run recorded in its output): rho(bin) = F_net / F_ideal on bins with F_ideal >= 0.1, bins paired by causal bin index; rho at the oracle's required median and p90 lag by interpolation; L_half = first lag where rho < 0.5"
+ },
+ "bars": {
+  "holds_like_the_ideal": "median rho at the required median >= 0.8 and median L_half > required p90 (or infinite)",
+  "partial": "0.3 <= median rho at the required median < 0.8",
+  "does_not_hold": "median rho at the required median < 0.3"
+ },
+ "reading": "A world whose class is 'holds like the ideal' or 'partial' answers yes for that world: its networks hold side causally at the required lag. No directional prediction over bits per event is registered.",
+ "drop_rules": [
+  "an oracle, network or ideal job killed at the 1,900 MB cap is dropped and named, not rerun with a larger cap",
+  "a world failing the validity gate is dropped and named",
+  "a network whose class subspace cannot be fitted (as S2 L8) is reported as not measurable"
+ ],
+ "known_limits": [
+  "F_ideal and F_net use different matched-anchor subsets (ideal bins about 650-850 anchors, network bins 1,500 in the earlier worlds)",
+  "NoisyOracleCore reads float32-encoded inputs; oracle.run reads float64 observations; the 1e-6 gate is not relaxed"
+ ],
+ "box_rules": "4 threads, nice 19, guarded_run.sh 1,900 MB cap, at most 4 concurrent jobs, load guard 40"
+}

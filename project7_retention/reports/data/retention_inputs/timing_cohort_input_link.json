@@ -1,0 +1,480 @@
+{
+ "label": "T_timing_endstate_cohort amendment 6",
+ "result": {
+  "n_worlds": 36,
+  "n_networks": 180,
+  "world_table": {
+   "compartments_const": {
+    "family": "A2",
+    "experiment": "A2",
+    "delay": 5.0,
+    "input_log10_S_star": -0.9971877625262522,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 200
+   },
+   "compartments_const_rodent": {
+    "family": "A2",
+    "experiment": "A2",
+    "delay": 5.0,
+    "input_log10_S_star": -1.019054168038927,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 200
+   },
+   "compartments_full": {
+    "family": "A2",
+    "experiment": "A2",
+    "delay": 5.0,
+    "input_log10_S_star": -0.9971877625262522,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 200
+   },
+   "compartments_full_rodent": {
+    "family": "A2",
+    "experiment": "A2",
+    "delay": 5.0,
+    "input_log10_S_star": -1.019054168038927,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 200
+   },
+   "morph_frequent": {
+    "family": "A1",
+    "experiment": "A1",
+    "delay": 0.0,
+    "input_log10_S_star": -1.8608565726329753,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 200
+   },
+   "morph_rare": {
+    "family": "A1",
+    "experiment": "A1",
+    "delay": 0.0,
+    "input_log10_S_star": -1.533752293308945,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 200
+   },
+   "odour_identity": {
+    "family": "A2",
+    "experiment": "A2",
+    "delay": 1.0,
+    "input_log10_S_star": -1.0461166109245486,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 200
+   },
+   "odour_identity_rodent": {
+    "family": "A2",
+    "experiment": "A2",
+    "delay": 1.0,
+    "input_log10_S_star": -1.0055726039964137,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 200
+   },
+   "odour_shared": {
+    "family": "A2",
+    "experiment": "A2",
+    "delay": 5.0,
+    "input_log10_S_star": -1.0746293445539763,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 200
+   },
+   "odour_shared_rodent": {
+    "family": "A2",
+    "experiment": "A2",
+    "delay": 5.0,
+    "input_log10_S_star": -1.0300074597648,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 200
+   },
+   "s2_odour_L16": {
+    "family": "odour",
+    "experiment": "S2",
+    "delay": 16.0,
+    "input_log10_S_star": -2.1009570306062875,
+    "input_detected": false,
+    "in_range_fraction": 0.0,
+    "n_paths": 80
+   },
+   "s2_odour_L32": {
+    "family": "odour",
+    "experiment": "S2",
+    "delay": 32.0,
+    "input_log10_S_star": -2.1677162911178,
+    "input_detected": false,
+    "in_range_fraction": 0.0,
+    "n_paths": 80
+   },
+   "s2_odour_L8": {
+    "family": "odour",
+    "experiment": "S2",
+    "delay": 8.0,
+    "input_log10_S_star": -1.9116847968764785,
+    "input_detected": false,
+    "in_range_fraction": 0.0,
+    "n_paths": 80
+   },
+   "s2_touch_L16": {
+    "family": "touch",
+    "experiment": "S2",
+    "delay": 15.0,
+    "input_log10_S_star": -2.0507741265445656,
+    "input_detected": false,
+    "in_range_fraction": 0.0,
+    "n_paths": 80
+   },
+   "s2_touch_L32": {
+    "family": "touch",
+    "experiment": "S2",
+    "delay": 31.0,
+    "input_log10_S_star": -2.17064753737694,
+    "input_detected": false,
+    "in_range_fraction": 0.0,
+    "n_paths": 80
+   },
+   "s2_touch_L8": {
+    "family": "touch",
+    "experiment": "S2",
+    "delay": 7.0,
+    "input_log10_S_star": -2.126135125175806,
+    "input_detected": true,
+    "in_range_fraction": 0.0,
+    "n_paths": 80
+   },
+   "s2_vision_L16": {
+    "family": "vision",
+    "experiment": "S2",
+    "delay": 15.0,
+    "input_log10_S_star": -1.9350586249848567,
+    "input_detected": false,
+    "in_range_fraction": 0.0,
+    "n_paths": 80
+   },
+   "s2_vision_L32": {
+    "family": "vision",
+    "experiment": "S2",
+    "delay": 31.0,
+    "input_log10_S_star": -2.118006529652169,
+    "input_detected": false,
+    "in_range_fraction": 0.0,
+    "n_paths": 80
+   },
+   "s2_vision_L8": {
+    "family": "vision",
+    "experiment": "S2",
+    "delay": 7.0,
+    "input_log10_S_star": -1.855478100844655,
+    "input_detected": false,
+    "in_range_fraction": 0.0,
+    "n_paths": 80
+   },
+   "y3_floor_n1_r1": {
+    "family": "floor",
+    "experiment": "Y3",
+    "delay": 0.0,
+    "input_log10_S_star": -1.4440769542091465,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 400
+   },
+   "y3_floor_n1_r2": {
+    "family": "floor",
+    "experiment": "Y3",
+    "delay": 0.48973143759873616,
+    "input_log10_S_star": -2.058097322513584,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 400
+   },
+   "y3_floor_n2_r1": {
+    "family": "floor",
+    "experiment": "Y3",
+    "delay": 0.0,
+    "input_log10_S_star": -2.0450169328953702,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 400
+   },
+   "y3_floor_n2_r2": {
+    "family": "floor",
+    "experiment": "Y3",
+    "delay": 0.48957388939256574,
+    "input_log10_S_star": -2.6513148055519062,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 400
+   },
+   "y3_odour_n1_r1": {
+    "family": "odour",
+    "experiment": "Y3",
+    "delay": 12.637777777777778,
+    "input_log10_S_star": -2.6871772467967827,
+    "input_detected": true,
+    "in_range_fraction": 0.0,
+    "n_paths": 400
+   },
+   "y3_odour_n1_r2": {
+    "family": "odour",
+    "experiment": "Y3",
+    "delay": 15.186332087560064,
+    "input_log10_S_star": -3.6435204208471417,
+    "input_detected": true,
+    "in_range_fraction": 0.0,
+    "n_paths": 400
+   },
+   "y3_odour_n2_r1": {
+    "family": "odour",
+    "experiment": "Y3",
+    "delay": 12.860696517412935,
+    "input_log10_S_star": -3.0742391048955247,
+    "input_detected": true,
+    "in_range_fraction": 0.0,
+    "n_paths": 400
+   },
+   "y3_odour_n2_r2": {
+    "family": "odour",
+    "experiment": "Y3",
+    "delay": 16.775353773584907,
+    "input_log10_S_star": -3.978777273489722,
+    "input_detected": true,
+    "in_range_fraction": 0.0,
+    "n_paths": 400
+   },
+   "y3_vision_patch": {
+    "family": "vision",
+    "experiment": "Y3",
+    "delay": 35.685857321652065,
+    "input_log10_S_star": -2.8037400439106945,
+    "input_detected": true,
+    "in_range_fraction": 0.0,
+    "n_paths": 400
+   },
+   "y3_wall_n1_r1": {
+    "family": "wall",
+    "experiment": "Y3",
+    "delay": 21.330499468650373,
+    "input_log10_S_star": -2.6277698339663123,
+    "input_detected": true,
+    "in_range_fraction": 0.0,
+    "n_paths": 400
+   },
+   "y3_wall_n1_r2": {
+    "family": "wall",
+    "experiment": "Y3",
+    "delay": 24.614910313901344,
+    "input_log10_S_star": -3.595091803340651,
+    "input_detected": true,
+    "in_range_fraction": 0.0,
+    "n_paths": 400
+   },
+   "y3_wall_n2_r1": {
+    "family": "wall",
+    "experiment": "Y3",
+    "delay": 17.317781690140844,
+    "input_log10_S_star": -3.2216106090494003,
+    "input_detected": true,
+    "in_range_fraction": 0.0,
+    "n_paths": 400
+   },
+   "y3_wall_n2_r2": {
+    "family": "wall",
+    "experiment": "Y3",
+    "delay": 20.941807044410414,
+    "input_log10_S_star": -4.186481887959644,
+    "input_detected": true,
+    "in_range_fraction": 0.0,
+    "n_paths": 400
+   },
+   "y3b2_floor": {
+    "family": "floor",
+    "experiment": "Y3b2",
+    "delay": 0.0,
+    "input_log10_S_star": -1.258041546753762,
+    "input_detected": true,
+    "in_range_fraction": 1.0,
+    "n_paths": 400
+   },
+   "y3b2_odour": {
+    "family": "odour",
+    "experiment": "Y3b2",
+    "delay": 20.052891396332864,
+    "input_log10_S_star": -2.244525256819478,
+    "input_detected": true,
+    "in_range_fraction": 0.2,
+    "n_paths": 400
+   },
+   "y3b2_vision": {
+    "family": "vision",
+    "experiment": "Y3b2",
+    "delay": 20.873352855051245,
+    "input_log10_S_star": -4.042332282953457,
+    "input_detected": false,
+    "in_range_fraction": 0.0,
+    "n_paths": 400
+   },
+   "y3b2_wall": {
+    "family": "wall",
+    "experiment": "Y3b2",
+    "delay": 19.352085354025217,
+    "input_log10_S_star": -2.9450793189633044,
+    "input_detected": true,
+    "in_range_fraction": 0.0,
+    "n_paths": 400
+   }
+  },
+  "family_table": {
+   "A1": {
+    "n_worlds": 2,
+    "input_detected": 2,
+    "input_log10_S_star_range": [
+     -1.86,
+     -1.53
+    ],
+    "in_range_networks": 10,
+    "networks": 10
+   },
+   "A2": {
+    "n_worlds": 8,
+    "input_detected": 8,
+    "input_log10_S_star_range": [
+     -1.07,
+     -1.0
+    ],
+    "in_range_networks": 40,
+    "networks": 40
+   },
+   "floor": {
+    "n_worlds": 5,
+    "input_detected": 5,
+    "input_log10_S_star_range": [
+     -2.65,
+     -1.26
+    ],
+    "in_range_networks": 25,
+    "networks": 25
+   },
+   "odour": {
+    "n_worlds": 8,
+    "input_detected": 5,
+    "input_log10_S_star_range": [
+     -3.98,
+     -1.91
+    ],
+    "in_range_networks": 1,
+    "networks": 40
+   },
+   "touch": {
+    "n_worlds": 3,
+    "input_detected": 1,
+    "input_log10_S_star_range": [
+     -2.17,
+     -2.05
+    ],
+    "in_range_networks": 0,
+    "networks": 15
+   },
+   "vision": {
+    "n_worlds": 5,
+    "input_detected": 1,
+    "input_log10_S_star_range": [
+     -4.04,
+     -1.86
+    ],
+    "in_range_networks": 0,
+    "networks": 25
+   },
+   "wall": {
+    "n_worlds": 5,
+    "input_detected": 5,
+    "input_log10_S_star_range": [
+     -4.19,
+     -2.63
+    ],
+    "in_range_networks": 0,
+    "networks": 25
+   }
+  },
+  "spearman": {
+   "rho": 0.741152811148718,
+   "p_one_sided_perm": 4.999750012499375e-05,
+   "n_worlds": 36
+  },
+  "detected_vs_not": {
+   "n_detected": 27,
+   "n_undetected": 9,
+   "mean_diff": 0.5629629629629629,
+   "p_one_sided_perm": 0.0015999200039998
+  },
+  "pair_A2_vs_wall": {
+   "A2": {
+    "n_worlds": 8,
+    "input_log10_S_star": [
+     -0.997,
+     -1.019,
+     -0.997,
+     -1.019,
+     -1.046,
+     -1.006,
+     -1.075,
+     -1.03
+    ],
+    "detected": 8,
+    "in_range_fraction": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "wall": {
+    "n_worlds": 5,
+    "input_log10_S_star": [
+     -2.628,
+     -3.595,
+     -3.222,
+     -4.186,
+     -2.945
+    ],
+    "detected": 5,
+    "in_range_fraction": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "overlap": false,
+   "gap_log10": 1.553140489412336,
+   "separates": true
+  },
+  "counterexamples": {
+   "undetected_but_in_range": [],
+   "detected_but_none_in_range": [
+    "s2_touch_L8",
+    "y3_odour_n1_r1",
+    "y3_odour_n1_r2",
+    "y3_odour_n2_r1",
+    "y3_odour_n2_r2",
+    "y3_vision_patch",
+    "y3_wall_n1_r1",
+    "y3_wall_n1_r2",
+    "y3_wall_n2_r1",
+    "y3_wall_n2_r2",
+    "y3b2_wall"
+   ]
+  },
+  "verdict": "not against on criteria 1 and 2"
+ }
+}

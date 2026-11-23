@@ -1,0 +1,80 @@
+{
+ "content_sha256": "3df05c1b08e5d17668458f1f0c9909574902f788fc7a28deff07234ba7c51189",
+ "experiment": "G5_analysis_v1",
+ "prediction": {
+  "code": {
+   "new_file": "project7_retention/analysis/g5_auc.py",
+   "sha256": "4b56a6659222e0cdb4e894462962afba3ed671e8661027d73ab102b9a671f7bf",
+   "tests": "tests/project7_retention/test_g5_auc.py",
+   "tests_run": "cpu-angad ~/symm/repo, 23 November 2026: 11 passed, exit 0, 0.15 GB. Known answers: AUC equals sklearn without and with ties; the 1% rule and tie inclusion; a planted network that follows d_5 (AUC 1.0000 against 0.9979 for geodesic); one that follows geodesic (1.0000 against 0.9994 for d_5); a shuffle (0.5046, 0.5044, 0.4995 over 20 shuffles); a one-dimensional code that fixes the pair order; duplicated states (ties, same-cell fraction 1.0); the summary against scipy t-intervals",
+   "tests_sha256": "d83d13cdfba95cd8aaba5cf3d56258fb1c0caf475a0d3aaa56dbc82f0644c2ef"
+  },
+  "commands": [
+   "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4",
+   "for S in trained step0: OUT=~/symm/results/project7/g5_auc_20261123/$S (step0 adds --step 0 to both commands)",
+   "bash project7_retention/analysis/guarded_run.sh worlds_$S $OUT/worlds.log $OUT/status.txt $OUT/DONE_fig5_worlds -- ~/symm/venv/bin/python project7_retention/analysis/geometry_g3.py fig5_worlds --runs \"$HOME/symm/results/project7/gpu_mirror_*/runs/*\" --predictions project7_retention/predictions/G5.json --seeds 20-24 --out $OUT",
+   "bash project7_retention/analysis/guarded_run.sh score_$S $OUT/score.log $OUT/status.txt $OUT/DONE_g5_score -- ~/symm/venv/bin/python project7_retention/analysis/g5_auc.py score --runs \"$HOME/symm/results/project7/gpu_mirror_*/runs/*\" --predictions project7_retention/predictions/G5.json --seeds 20-24 --expect 105 --out $OUT",
+   "bash project7_retention/analysis/guarded_run.sh summary ~/symm/results/project7/g5_auc_20261123/summary.log ~/symm/results/project7/g5_auc_20261123/status.txt ~/symm/results/project7/g5_auc_20261123/g5_auc_summary.json -- ~/symm/venv/bin/python project7_retention/analysis/g5_auc.py summary --trained ~/symm/results/project7/g5_auc_20261123/trained --step0 ~/symm/results/project7/g5_auc_20261123/step0 --out ~/symm/results/project7/g5_auc_20261123/g5_auc_summary.json"
+  ],
+  "limits": [
+   "the geodesic distance is integer-valued with many ties and is 0 for same-cell pairs; d_5 is continuous. A larger AUC(-d_5) than AUC(-geodesic) can arise from d_5 ordering pairs that geodesic cannot order, whatever the network encodes. The diagnostic pos_same_cell_frac and the view extra bound this, they do not remove it",
+   "d_5 and view similarity are correlated (rho 0.27 to 0.75 in the G3 worlds); in G3 and figure 5 view similarity beat predictive distance. The view extra is reported because of that",
+   "the closest 1% of about 500,000 pairs per network is about 5,000 pairs; they are not independent draws",
+   "networks are random-walk trained only; the rodent arm is not scored here",
+   "step 0 is the network at ckpt_0 with the same seed and initial weights; the held-out paths and the mean-state estimate are the same"
+  ],
+  "measure": {
+   "auc": "ROC AUC of the score -d for positives against negatives, Mann-Whitney with average ranks; checked against sklearn.roc_auc_score with and without ties",
+   "diagnostic_not_registered": "pos_same_cell_frac: the share of positives with geodesic distance 0 (same cell, other heading); geodesic is integer-valued and 0 for all same-cell pairs, so it ties heavily there",
+   "labelled_extra_not_registered": [
+    "AUC(-view) with view = predv_k0 (current-view similarity, vision only)",
+    "AUC(-view) minus AUC(-geodesic)",
+    "AUC(-d_5) minus AUC(-view)"
+   ],
+   "network_distance": "Euclidean distance between per-state mean hidden states (pdist), as G3 and figure 5",
+   "one_percent_rule": "k = ceil(0.01 * n_pairs); the positives are the pairs whose network distance is at most the k-th smallest; every other pair is a negative",
+   "pair_set": "every pair of kept states with a finite value of pred_k5, geodesic, predv_k0 and network distance; all pairs, no subsampling (G5 worlds have N <= 1,032 states, so the world cache holds all states)",
+   "places": "Markov states of the world (cell and heading); a state is kept when it has at least MIN_VISITS = 10 visits on held-out paths of the network's own policy (n_paths_for(world), T = 200)",
+   "registered_quantities": [
+    "AUC(-d_5) with d_5 = pred_k5 (the oracle predictive distance at k = 5, the v3 cache key)",
+    "AUC(-geodesic)",
+    "their difference, AUC(-d_5) minus AUC(-geodesic)"
+   ],
+   "tie_rule": "pairs tied with the k-th network distance are positives (the set can exceed k). In the AUC, tied oracle values count 0.5 (average ranks). A positive set with no negative gives NaN"
+  },
+  "networks": {
+   "guard": "the score job refuses to run unless exactly 105 networks match per step (--expect 105)",
+   "layouts": 21,
+   "n": 105,
+   "per_layout": 5,
+   "policy": "random_walk (read from each config.json)",
+   "seeds": "20-24",
+   "trained_step": "final (ckpt_80000)",
+   "untrained_step": "0 (ckpt_0), same 105 networks"
+  },
+  "registration": {
+   "file": "project7_retention/predictions/G5.json",
+   "file_sha256": "f109ddd6aa54fda1bbe1915b946d0d8019585c19f03ff7e182e33616efa1dc5e",
+   "not_registered": "network distance, pair set, tie rule, uncertainty over layouts: all fixed by this file before any G5 network is scored",
+   "registered_text": "primary_measure: per network, area under the ROC curve of -d_5 for the network's closest 1% of place pairs, minus the same with -geodesic distance. direction: which places a network merges is predicted by predictive distance with no geometric term: place pairs at small d_5 are the pairs the network places close, beyond what geodesic distance predicts. seeds 20-24 (5) per layout; 21 generated layouts.",
+   "states": "a direction (AUC(-d_5) minus AUC(-geodesic) above 0) and NO pass rule, NO threshold and NO interval rule"
+  },
+  "reporting": "per layout and over layouts, trained, step 0 and trained minus step 0; the registered difference first; the extras labelled; counts and denominators from the files",
+  "requested": "parent thread, 23 November 2026 (G5 only; trained and step 0, once each)",
+  "resources": "BLAS and OMP threads 4, nice 19, 1,900 MiB cgroup cap, one job at a time, pause above load 40, stop if /mnt/data free space is under 20 GB; expected peak about 0.9 GB (G3 lane on N <= 1,296: 0.90 GB)",
+  "reuse": {
+   "guard": "project7_retention/analysis/guarded_run.sh sha256 d8a143ec110530e7a01dad67582f8abd50531e7ee84c799b09aebdb1edaf07ef",
+   "scorer_unchanged": "project7_retention/analysis/geometry_g3.py sha256 2673bb33ff394da728d7532e28e542d2430df32c7a6298d4c9dc20bf74fd6d2d (the v3 scorer, not edited): fig5_worlds writes the world caches; match_runs, load_world_cache, collect_trained, n_paths_for, MIN_VISITS are imported"
+  },
+  "run_rule": "a step counts only when guarded_run.sh records ok (shell exit 0, no signal line, marker present); a failed step is reported, not repaired by relaxing a cap",
+  "unit_and_uncertainty": {
+   "multiplicity": "none applied; one registered difference; extras are labelled",
+   "no_pass_rule": "no verdict \"passes\" or \"fails\" is issued; the report states the direction, the interval and the count of layouts. Layouts within a family come from one generator and are not independent draws of \"geometries\"; the 3 families are not a sample of layouts in general",
+   "over_layouts": "mean of the 21 layout means with a two-sided 95% t-interval (20 degrees of freedom); also by family (irregular 7, tree 7, loops 7; 6 degrees of freedom) and the count of layouts with a positive mean difference",
+   "per_layout": "mean over the 5 seeds with a two-sided 95% t-interval (4 degrees of freedom)",
+   "trained_minus_step0": "per network, seed-matched (same layout, same seed, same initial weights); then layout means and the same intervals; post hoc paired reading, not registered",
+   "unit": "the network gives one AUC per measure. The 5 seeds of a layout are replicates of that layout; the 21 layouts are the clusters, and the layout mean is the unit over layouts"
+  }
+ },
+ "written_utc": "2026-11-23T12:51:23Z"
+}

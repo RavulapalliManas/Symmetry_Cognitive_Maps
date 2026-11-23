@@ -1,0 +1,148 @@
+{
+ "experiment": "T_integrator_carpenter",
+ "written_utc": "2026-11-22T08:31:15Z",
+ "prediction": {
+  "question": "Does a predictive recurrent network separate the two Carpenter-like compartments of M6 matched_junction when an integrator supplies the self-motion position as input, so that the room evidence need not be held by learned recurrence? Test 3 of the 22 November decisions (EXPERIMENT_LEDGER.md, \"Owner decisions delegated to the parent (22 Nov 08:20 UTC)\"), a test of the working hypothesis H-hold.",
+  "status": "registered before any network of this design was trained; parent decisions of 22 November 2026 (test 3, cap $2 including margin; reading absolute). Exploratory artificial-agent test; no claim about rats.",
+  "manipulation": "The integrator is the manipulation, imposed on purpose. It is a control for H-hold (a distinction is kept when its predictive return beats the cost of holding it across the lag), not a model claim about entorhinal cortex or grid cells.",
+  "known_at_writing": {
+   "T_carpenter_twin": "registered (content 06106ac3) and failed: at the final checkpoint r_junction < r_none in 1 of 5 pairs (sign test p = 0.969); r 0.978-0.981 in both worlds; r rises over training in 10 of 10 networks (cpu-angad:~/symm/results/project7/twins_design_20261121/carpenter/summary_m6/).",
+   "audit": "the cross-figure audit found the M6 side distinction absent at the final checkpoint in 35 of 35 networks; within-class decoding 0.531 (matched_junction) and 0.510 (matched_none), chance 0.5 (audit_20261121/repchange/summary.csv).",
+   "H_hold": "working hypothesis, exploratory (ledger 22 Nov 08:20 UTC): under H-hold the corridor evidence is too costly to hold by learned recurrence, and a path integrator supplies it as state at no hold cost.",
+   "gate": {
+    "file": "cpu-angad:~/symm/results/project7/T_integrator_dev_20261122/gate_v2/gate.json",
+    "sha256": "107df4ddf0e1f46a5426397b31f1b4dcf6d8820cbcd0fd27e8a3a0daf17c9cc5",
+    "code": "project7_retention/twomodule/integrator.py gate (random walk; oracle n = 400, T = 1,000, seed 0; memoryless information 4,000 paths x 200 steps, key (HELDOUT_STREAM, 0), cross-fitted halves, in-room steps)",
+    "speed_bit_equals_forward": true,
+    "forward_outcome_fixed_by_view_and_heading": {
+     "matched_junction": "256 of 256 groups",
+     "matched_none": "256 of 256 groups"
+    },
+    "exit_bound_without_integrator": {
+     "matched_junction": {
+      "mean": 1.0,
+      "n_events": 137,
+      "n_paths": 96,
+      "target": 1.0
+     },
+     "matched_none": {
+      "mean": 0.5,
+      "n_events": 137,
+      "n_paths": 96,
+      "target": 0.5
+     }
+    },
+    "exit_bound_yoked_arm": "equal to the bound without the integrator in both worlds (1.0, 0.5): the yoked reading comes from an independent path",
+    "memoryless_room_accuracy_from_the_reading_alone": {
+     "matched_junction": {
+      "relative": {
+       "integrator": 0.522,
+       "yoked": 0.4992,
+       "chance": 0.5117,
+       "n_test_steps": 12515
+      },
+      "absolute": {
+       "integrator": 1.0,
+       "yoked": 0.4811,
+       "chance": 0.5117,
+       "n_test_steps": 12515
+      }
+     },
+     "matched_none": {
+      "relative": {
+       "integrator": 0.5229,
+       "yoked": 0.5305,
+       "chance": 0.5524,
+       "n_test_steps": 12515
+      },
+      "absolute": {
+       "integrator": 0.5549,
+       "yoked": 0.5255,
+       "chance": 0.5524,
+       "n_test_steps": 12515
+      }
+     }
+    },
+    "verdict": "pass: yoked bounds 1.0 and 0.5; the integrator bound in matched_none does not reach 1.0 (argument below)"
+   },
+   "bound_argument_matched_none_absolute": "Argued, not computed. The absolute reading adds the start cell, which no input reveals, so it is not a function of the inputs and its oracle bound was not computed exactly. In matched_none every forward step from a door into a room lands in either room with probability 0.5, independent of everything before it; the rooms are translated twins, so no view tells them apart, and the integrator integrates self-motion only, so the jump is not in the reading. The room after each entry is therefore an unobserved fair coin, and the bound stays 0.5. Consistent with this, the room decodes from the absolute reading alone at 0.5549 against chance 0.5524 (gate, matched_none).",
+   "reading_decision": "The relative reading (displacement from the path start) was declined after the gate: the room decodes from it alone at 0.5220 against chance 0.5117 in matched_junction, because the start is spread over the 68-row link, so it leaves the hold in place and its negative outcome could not count against H-hold. The absolute reading decodes the room alone at 1.0 in matched_junction (the room is identifiable there anyway, bound 1.0) and at chance in matched_none."
+  },
+  "design": {
+   "worlds": {
+    "matched_junction": "eee46932c9796f6b692d8fc9d8c5b0e972fbf5927d403b0f61b8e41875216cd7",
+    "matched_none": "28f8feb61190b181f270780a93b2e7a88395836deba86fa24068f2b14a055e55",
+    "source": "project7_retention/predictions/M6.json",
+    "M6.json_sha256": "700b7b415d9413dc2827060614e0394dc969ecc3578c30d6f98c76b57a32dc6e"
+   },
+   "role_of_worlds": "matched_junction is primary: the room evidence exists (bound 1.0) but must be held. matched_none is reported: the room is not identifiable with or without the integrator, so a difference between arms there is input drive, not identifiability.",
+   "integrator": "reading absolute: start cell + D_t, D_t the self-motion displacement over steps u < t (a step adds the heading unit vector when the action is forward and the cell changed; turns, stops, blocked steps and the matched_none room jump add nothing); two input-only columns reading / 67 (67 = largest extent of the M6 cells), appended to act after speed and heading",
+   "arms": {
+    "integrator": "the path's own reading",
+    "yoked": "the reading of another path of the same batch (path i takes path i + 1, cyclic), in training and at measurement (path i takes path i + 1 of the 400): same statistics, independent of the current path"
+   },
+   "seeds": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "pairing": "by seed within a world: init seed gives both arms the same initial weights, and both arms see the same training paths (key (ONLINE_STREAM, seed, b)); the arms differ only in the integrator columns",
+   "training": "train.py's update for both arms of one world in one vmap ensemble (S = 20; twomodule.hippocampus); M6 settings: hidden 500, k 5, B 8, T 200, 80,000 updates, random walk, report weight 0; checkpoints 0, 2,000, 8,000, 32,000 plus 20 log-spaced from 10 and ckpt_final; --compile default",
+   "commands": [
+    "python -m project7_retention.twomodule.integrator train --world matched_junction --seeds 20-29 --reading absolute --device cuda --compile default --workers 4 --state-every 2000 --resume --max-projected-hours 1.7 --out <RUNS>/T_integrator",
+    "python -m project7_retention.twomodule.integrator train --world matched_none --seeds 20-29 --reading absolute --device cuda --compile default --workers 4 --state-every 2000 --resume --max-projected-hours 1.7 --out <RUNS>/T_integrator"
+   ],
+   "budget": "cap $2 including the 25% margin over both worlds; each process stops at step 1,000 when the rate over steps 200-1,000 projects it above 1.7 h (1.7 h x $0.45 x 1.25 = $0.96 per world)",
+   "code_sha256": {
+    "project7_retention/twomodule/integrator.py": "f98393a57ea657c299b8b6a08475fd2191a2b528e818171bdbc71921acc3e007",
+    "project7_retention/twomodule/hippocampus.py": "26bfe8bf89cc77b2fff56535b8966a19e3feb1ec332a1e06456c375cc71036a9",
+    "tests/project7_retention/test_twomodule_integrator.py": "d87db7e5ba937d6bfcf3cba0d2530003de4b544109be6d1012abc9e94153b254",
+    "project7_retention/training/train.py": "5323df5ede5a00fe8a58cc31397a18acc2aa2664a4b43436f9237c1a54e84ffa",
+    "project7_retention/training/bridge.py": "094fd40785c6aa649fc86ed7a0ed0fdabdc0003dc8fba673bfc4eda0fecff338",
+    "project7_retention/training/sampler.py": "6aa4fc7a379563a1caa1948cdbed83f02119815877557b2a68bb2fd291fb0ad5",
+    "project7_retention/analysis/carpenter_twin.py": "a676248f145e1453f08b259cd3de3bbb0830cf0220312d5be094217d1bde1f9a",
+    "project7_retention/analysis/audit/repchange.py": "2afc20e52110612623e69a07d38e1ec7a41cb0e1a534398e55efbc2ffa08a67b"
+   },
+   "tests": "12 of 12 pass on cpu-angad (T_integrator_dev_20261122/pytest_integrator_run3.log): exact displacement in matched_junction, the jump skipped in matched_none, known-answer increments, yoked columns, batches equal to bridge.online_batch, arm none equals train.py bit for bit, shared initial weights, exact resume, measure and summary run, sign test, the gate premise, the absolute reading, the rate stop"
+  },
+  "measure": {
+   "r": "T_carpenter_twin's measure, unchanged: per unit, Pearson r between the heading-balanced room-A and room-B rate maps over the 36 equivalent bins (twins.aligned_bins(world, \"room\")); network value the median r over active units (carpenter_twin.population_value, median_r_active; place units not computed)",
+   "paths": "repchange.run_paths: random walk, key (bridge.HELDOUT_STREAM,), 400 paths x 200 steps from the world start; hidden states of the main trajectory, torch seed 0, batches of 25 (as repchange.hidden_many), with the arm's integrator columns",
+   "room_decoder": "descriptive, per checkpoint and arm: the audit's within-twin-class room decoder (repchange.distinction_measures on the room latent: nearest residualised class mean on z-scored units, fitted on even paths, read on odd paths; acc_TT), with its chance",
+   "checkpoints": "step 0 and ckpt_final are the tested pair; every checkpoint is measured",
+   "code": "python -m project7_retention.twomodule.integrator measure --runs RUN ... --out DIR --tag T; then summary"
+  },
+  "prediction": "In matched_junction the integrator arm separates the rooms more than the yoked arm: the paired drop (r at step 0 minus r at the final checkpoint; integrator minus yoked) is positive.",
+  "test": "one-sided exact sign test on the 10 paired drop differences in matched_junction; pass at >= 9 of 10 (p = 11/1024 = 0.0107); a zero difference counts as not positive; a pass needs all 10 pairs",
+  "effect_size": "median paired drop difference with a percentile bootstrap 95% CI (10,000 resamples of the pairs, seed 0)",
+  "registered_descriptives": [
+   "step-0 r difference between arms per pair (integrator minus yoked), median and bootstrap 95% CI: the input drive before any learning",
+   "final r per arm: median and range",
+   "step-0 r per arm",
+   "room decoder accuracy per arm at step 0 and at the final checkpoint, with chance",
+   "the same quantities in matched_none"
+  ],
+  "outcomes": {
+   "pass": "the hold cost, removed by the integrator, explains the M6 merge in this architecture: the network keeps the room when it is supplied as state.",
+   "informative_negative": "decode-but-repeat (as A2): the room decodes from the hidden state of the integrator arm while its r stays near the yoked arm. The network carries the room and does not use it to separate its maps: merging then comes from the prediction objective, not from the hold cost, and H-hold does not explain the M6 merge.",
+   "negative_without_decode": "no split and no room decoding beyond the yoked arm: the network ignores an input that identifies the room; path integration does not rescue the split.",
+   "input_drive_only": "a lower final r in the integrator arm that is already present at step 0 and does not grow (paired drop difference near 0) is input drive, not acquisition, and is not a pass.",
+   "matched_none": "a drop difference in matched_none, where the room is not identifiable with the integrator, would show that the arms differ by something other than the room evidence, and would qualify any pass in matched_junction."
+  },
+  "competing_predictions": [
+   "H-hold: drop difference positive in matched_junction, near 0 in matched_none.",
+   "Prediction objective (merge is optimal for next-step prediction regardless of hold cost): r rises in both arms as in M6 (rho 0.90-0.97); room decodable in the integrator arm (decode-but-repeat).",
+   "Lazy learning: final r at or above step-0 r in both arms; drop difference near 0."
+  ],
+  "falsifying_sentence": "If the paired drop difference in matched_junction is positive in fewer than 9 of 10 pairs, supplying the room as state does not make this network separate the compartments, and H-hold does not explain the M6 merge.",
+  "exclusions": "a network with a non-finite loss stops its ensemble (train.py rule) and is reported, not replaced; a world with fewer than 10 complete pairs is reported as not tested"
+ },
+ "content_sha256": "422f33a8a78fc544d17196849e577536ca89a997c37d79b67384a5baf509546d"
+}

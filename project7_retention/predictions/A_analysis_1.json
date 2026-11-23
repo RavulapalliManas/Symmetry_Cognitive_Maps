@@ -1,0 +1,151 @@
+{
+ "experiment": "A_analysis_1",
+ "written_utc": "2026-11-20T18:34:44Z",
+ "prediction": {
+  "amends": {
+   "A1": {
+    "file": "project7_retention/predictions/A1.json",
+    "content_sha256": "9da9da1bdb66d8c84eed337270135e0561628786213d65f0dcfe3b721f7f72e4"
+   },
+   "A2": {
+    "file": "project7_retention/predictions/A2.json",
+    "content_sha256": "a9284a09a1fdca508f74fd93b54f925a5dcba746b5255837c947cd3e65ac77a6"
+   },
+   "A5": {
+    "file": "project7_retention/predictions/A5.json",
+    "content_sha256": "4d161ccd1d2a9fc1a8336d4c170668df21d4404b225f4314d9cc4f9cd07c3548"
+   }
+  },
+  "status": "registered before any A1 or A2 network trained (A1 queued behind G4 and Y3 on instance 61665756)",
+  "code": {
+   "figure6": {
+    "path": "project7_retention/analysis/figure6.py",
+    "sha256": "35c943a8e273eba057aec3650400271e1765f7e778993d36a7c7bbdd19fd883b"
+   },
+   "twins": {
+    "path": "project7_retention/analysis/twins.py",
+    "sha256": "d56ed8b726970d15d28cbda666c03518337d398d97b75e13525d4281f0a22f77"
+   },
+   "commands": [
+    "figure6.py collect --mirrors <gpu mirrors> --models fig6_20261120/models --twins twins_20261120/results_v3 --out <dir>",
+    "figure6.py figure --step final --init-step 0 ..."
+   ]
+  },
+  "a_primary_outcomes": {
+   "rule": "Every primary outcome E1-E7 is the change from initialisation (ckpt_0 of the same run) to the final checkpoint, paired by network seed, with a 95% t-interval over the 5 seeds. Values at initialisation and after training are reported beside it.",
+   "E1": "A1: normalised SF at shared 0.25, frequent minus rare; predicted change > 0.",
+   "E2": "A1, per prior: RMSE to the SR-rows curve minus RMSE to the Bayesian curve of the network's prior; predicted change > 0 (training moves the curve toward Bayes relative to the SR). E2b (bayes_other minus bayes_own) reported, not primary.",
+   "E3": "A2 random walk: repetition, parallel_full minus radial_full; predicted change > 0.",
+   "E4": "A2 random walk: repetition, radial_const minus radial_full; predicted change > 0.",
+   "E5": "A2 random walk: repetition, compartments_const minus compartments_full; the oracle predicts no heading effect (bound 0.9908 in both); predicted change: interval includes 0.",
+   "E6": "A2 random walk: repetition, odour_shared minus odour_identity; predicted change > 0.",
+   "E7": "A5: Spearman rho between the oracle delay (discriminating lag, median at payoff onsets) and the learned split (repetition at ckpt_0 minus at the final checkpoint, per seed); 95% bootstrap interval over seeds (10,000 draws) and the exact one-sided permutation p over worlds; predicted rho < 0.",
+   "rodent_arms": "E3-E6 on the rodent-policy networks reported as secondary, compared with random-walk models (the rodent policy is not Markov, so its SR cannot be computed)."
+  },
+  "b_repetition_rule": {
+   "rule": "v2: twins.repetition_index with MIN_ACTIVE = 0.1 and THRESHOLD = 0.1. A unit is active in a compartment when its peak there is at least 0.1 x the 95th percentile of all unit peaks; a compartment pair enters the unit's mean only when the unit is active in one or both (the 1 Hz rule of Grieves et al. 2016, Harland et al. 2017, Duvelle et al. 2021, made population-relative); then maps are divided by the unit peak and floored at 0.1.",
+   "superseded": "v1 had no activity criterion and counted units silent in both compartments as repeating: the Bayesian model scored 0.405 (rare) and 0.301 (frequent) on the morph extremes under v1, against 0.120 (rare) under v2. v1 outputs: cpu-angad:~/symm/results/project7/fig6_20261120/superseded_rule_v1/ and twins_20261120/results_v2 (model repetition values); not results."
+  },
+  "c_a2_contrasts": "E3-E6 are reported minus their initialisation values (the learning change, part a); the raw trained contrasts are secondary.",
+  "d_e7_worlds": {
+   "primary": [
+    "morph_rare",
+    "morph_frequent",
+    "compartments_full",
+    "compartments_const",
+    "odour_identity",
+    "odour_shared"
+   ],
+   "primary_delays": {
+    "morph_rare": 0.0,
+    "morph_frequent": 0.0,
+    "compartments_full": 5.0,
+    "compartments_const": 5.0,
+    "odour_identity": 1.0,
+    "odour_shared": 5.0
+   },
+   "primary_power_note": "with these tied delays (0, 0, 1, 5, 5, 5) the smallest attainable one-sided permutation p is 0.05 (36 of 720); the bootstrap interval over seeds is the primary interval",
+   "secondary": "E7 with the A3 worlds added (cue_delay_0/5/10/20), computed only if A3 networks exist (A3 is in the last queue tier and may be deferred). The A3 network statistic (repetition between near and far rate maps over the bins whose symbol is the same in both trial types) is not yet implemented in figure6.py; it is implemented and validated on a known answer before any A3 network is scored.",
+   "secondary_delays": {
+    "cue_delay_0": 6.0,
+    "cue_delay_5": 15.0,
+    "cue_delay_10": 23.0,
+    "cue_delay_20": 39.0
+   }
+  },
+  "e_falsifying_outcome": "Falsifying outcome: the claim fails if learning splits the distinction no less where the ideal observer's delay is long than where it is immediate (the E7 interval includes zero or lies above it).",
+  "f_reason_initialisation_values": {
+   "source": "cpu-angad:~/symm/results/project7/fig6_20261120/figure_untrained_v2/figure6_stats.json (Mac copy: project7_retention/reports/figures/early/figure6_dryrun_initialisation_stats.json); 40 untrained networks, 5 seeds per world",
+   "E7_rho_delay_vs_repetition_at_init": {
+    "rho": 0.8140915784106945,
+    "lo": 0.555492059863531,
+    "hi": 0.9258200997725515,
+    "n_worlds": 6,
+    "n_boot": 10000,
+    "perm_p_one_sided_positive": 0.03333333333333333,
+    "perm_p_one_sided_negative": 0.9833333333333333,
+    "note": "bootstrap: seeds resampled within worlds (seed noise, worlds fixed); permutation: world labels permuted (generalisation over worlds). Null size measured: 0.065 and 0.05 for delays (0, 0, 1, 5, 5, 5), 200 draws."
+   },
+   "effects_at_init": {
+    "E1_A1_prior_sf025_frequent_minus_rare": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 5
+    },
+    "E2_A1_rare_D_sr_minus_D_bayes": {
+     "mean": 0.07709667389807298,
+     "lo": 0.07520116120653951,
+     "hi": 0.07899218658960645,
+     "n": 5
+    },
+    "E2b_A1_rare_D_bayes_other_minus_D_bayes_own": {
+     "mean": -0.02216961898190922,
+     "lo": -0.022251607216810534,
+     "hi": -0.022087630747007904,
+     "n": 5
+    },
+    "E2_A1_frequent_D_sr_minus_D_bayes": {
+     "mean": 0.09926629287998219,
+     "lo": 0.0973886589846025,
+     "hi": 0.10114392677536188,
+     "n": 5
+    },
+    "E2b_A1_frequent_D_bayes_other_minus_D_bayes_own": {
+     "mean": 0.02216961898190922,
+     "lo": 0.022087630747007904,
+     "hi": 0.022251607216810534,
+     "n": 5
+    },
+    "E3_A2_parallel_minus_radial_random_walk": {
+     "mean": 0.14127104127976373,
+     "lo": 0.08998425277649322,
+     "hi": 0.19255782978303423,
+     "n": 5
+    },
+    "E4_A2_radial_const_minus_full_random_walk": {
+     "mean": 0.2149019687945371,
+     "lo": 0.1668003763848751,
+     "hi": 0.2630035612041991,
+     "n": 5
+    },
+    "E5_A2_parallel_const_minus_full_random_walk": {
+     "mean": -0.02105859837665025,
+     "lo": -0.033114335810071824,
+     "hi": -0.00900286094322868,
+     "n": 5
+    },
+    "E6_A2_odour_shared_minus_identity_random_walk": {
+     "mean": 0.01789593157506113,
+     "lo": -0.03390419857543829,
+     "hi": 0.06969606172556056,
+     "n": 5
+    }
+   },
+   "a1_bayes_rmse_rare_vs_frequent": 0.022533946131547793,
+   "reading": "At initialisation repetition already follows what the inputs tell apart (rho > 0 against delay), the A2 contrasts are non-zero, and the untrained SF curve lies closer to the Bayesian curve than to the SR (E2 > 0). Outcomes measured on the final checkpoint alone would therefore confirm the predictions without learning; the change from initialisation is the test."
+  }
+ },
+ "entries": {},
+ "content_sha256": "aba40d7965fed2f582bafa1da1f81b6c31eaf16d5902c8f8de50f1644af62668"
+}

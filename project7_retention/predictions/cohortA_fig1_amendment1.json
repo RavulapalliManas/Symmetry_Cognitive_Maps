@@ -1,0 +1,26 @@
+{
+ "added_command": {
+  "check": "dry run on seeds 20-24 (networks_y2) reproduces part1_20261120/fig1_panel_d.csv byte for byte",
+  "command": "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo MPLBACKEND=Agg && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA_amendment1/fig1_panel_d.py --net /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --png /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/figures/fig1_panel_d_cohortA.png --csv /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/fig1_panel_d_cohortA.csv",
+  "imports": "the frozen snapshot of cohortA_fig1.json (PYTHONPATH), unchanged",
+  "name": "figure1_panel_d",
+  "repo_copy": "project7_retention/analysis/fig1_panel_d.py",
+  "repo_copy_sha256": "4e38e9fe04d131a0e98e3dc2310176fcf91b9033d45ea71893506adba8e831f5",
+  "script": "/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA_amendment1/fig1_panel_d.py",
+  "script_sha256": "4e38e9fe04d131a0e98e3dc2310176fcf91b9033d45ea71893506adba8e831f5"
+ },
+ "amendment": 1,
+ "amends": {
+  "content_sha256": "2d1a2ef6518bbbb837a12aef3d720de6b6013e70cd113754cc2f1d42b99dd42d",
+  "file": "project7_retention/predictions/cohortA_fig1.json",
+  "file_sha256": "1981b3a4eded1d0f68f3640d593a81f30b347d0227a4f6bc6069e438748b6ed2",
+  "written_utc": "2026-11-21T09:23:36Z"
+ },
+ "change": "Adds one command, figure 1 panel d (Y2: invariance against equivariance), run after measure_Y2. Plotting and tables only: no outcome, rule, measure or selection changes.",
+ "cohort_scored_before_this_amendment": "none (the cohort output folder did not exist when this file was written)",
+ "content_sha256": "c29acbc0204a5e876d0c0759f6240da993d291ed1807d7aab2f29957a987a8f3",
+ "experiment": "cohortA_fig1",
+ "reason": "Panel d is part of figure 1; its command was not in the frozen file.",
+ "written_utc": "2026-11-21T09:29:33Z",
+ "y2_limitation": "O8 passes at step 0 as well as after training, so it establishes each symmetry's kind (invariance for half-turn twins, equivariance for mirror twins), not that learning creates it. Only the sharpening, the rise in R^2 from step 0 to trained, is a learning effect, and in the mirror arena the change in the equivariance gap has a 95% interval that includes 0."
+}

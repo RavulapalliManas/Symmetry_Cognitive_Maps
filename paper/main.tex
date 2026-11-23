@@ -1,0 +1,32 @@
+% Economics of cognitive maps: preprint source (branch economics-maps).
+% Build: make (regenerates numbers/macros.tex from result files, then runs latexmk).
+% Rule: every number in the text is a macro from numbers/macros.tex. No number is typed by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\input{numbers/macros.tex}
+
+\title{What a predictive map can afford to keep}
+\author{Manas Ravulapalli \and Bittu Rajaraman \and Debayan Gupta}
+\date{}
+
+\begin{document}
+\maketitle
+
+% Relation to the earlier work (the contract for this paper; see sections/00_contract.tex).
+\input{sections/00_contract}
+\input{sections/01_introduction}
+\input{sections/02_fold_zero_point}
+\input{sections/03_worlds_oracle}
+\input{sections/04_L3_retention_clock}
+\input{sections/05_value_delay}
+\input{sections/06_theory}
+\input{sections/07_discussion}
+\input{sections/08_methods}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

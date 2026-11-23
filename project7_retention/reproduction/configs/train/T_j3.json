@@ -1,0 +1,50 @@
+{
+ "id": "T_j3",
+ "seeds": [
+  20,
+  21,
+  22
+ ],
+ "purpose": "j3_comp configuration (two-room translation and rotation, k = 5) plus the round-3 roomaux arm",
+ "runner": "project5_symmetry/experiments/run_round3_train.py",
+ "argv": [
+  "{PY}",
+  "-m",
+  "project5_symmetry.experiments.run_round3_train",
+  "--device",
+  "cuda",
+  "--compile",
+  "default",
+  "--data-root",
+  "{DATA}",
+  "--n-steps",
+  "80000",
+  "--keep-ckpts",
+  "0",
+  "2000",
+  "8000",
+  "32000",
+  "80000",
+  "--ensemble",
+  "base_tr:{SEED}-{SEED}",
+  "roomaux:{SEED}-{SEED}",
+  "base_rot:{SEED}-{SEED}",
+  "--out",
+  "{OUT}"
+ ],
+ "data": [
+  "compartment/translation",
+  "compartment/rotation"
+ ],
+ "networks_per_seed": 3,
+ "n_updates": 80000,
+ "original": "runs_l40s/j3_comp (run_multi.py compartment group, S=16, L40S) and runs_round3/gpu roomaux (S=24)",
+ "original_schedule": "80,000 updates, T = 200, B = 8, 32 anchors, RMSprop, clip 1.0",
+ "gpu_hours_estimate": {
+  "rule": "one process alone: 533 s compile + n_updates x 73.2 ms (measured, run_round3_train S = 8, RTX 4090); upper bound scales the per-update time by max(1, networks_per_seed / 8)",
+  "per_process_low": 1.77,
+  "per_process_high": 1.77,
+  "all_seeds_low": 5.31,
+  "all_seeds_high": 5.31
+ }
+}

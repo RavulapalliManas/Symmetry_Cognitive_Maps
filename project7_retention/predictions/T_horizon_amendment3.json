@@ -1,0 +1,38 @@
+{
+ "experiment": "T_horizon_amendment3",
+ "amendment": {
+  "written_utc": "2026-11-22T21:41:15Z",
+  "amends": {
+   "project7_retention/predictions/T_horizon.json": {
+    "content_sha256": "146fc117612c14ad95fa3f9bd8819972da0c7008c6dd275126a387e900c980f3",
+    "file_sha256": "8df4c187e589261eb43e0da7e77d396d040b78769d001637d810b6ace4a10310"
+   },
+   "project7_retention/predictions/T_horizon_amendment1.json": {
+    "content_sha256": "aa578339069e41db88fcef32a0677f3089c086a8a02c9b6084394cdcebe1c055",
+    "file_sha256": "7714abefcfc3d8649ec1fefe06ee99f7d48ff47560993775aff2bd1a122e6192"
+   },
+   "project7_retention/predictions/T_horizon_amendment2.json": {
+    "content_sha256": "35a6f4c1122fb7bd958a906898e1c08a8468eb0ef81304ebafdf921f7ac4bc5d",
+    "file_sha256": "8ef876e58f0bd29f85eb3947f79524eb862ed6a75ef08b9906e23215a1ad107d"
+   }
+  },
+  "decided_by": "parent agent (approval, 22 Nov 2026)",
+  "written_before": "any k = 20 network is scored; after the k = 1, fresh k = 5 and original k = 5 arms were scored",
+  "reason": "the registered primary reads rho at each arm's own required median lag, and that lag depends on k (wall: 1 at k = 1, 14 at k = 5, about 20 at k = 20 from the oracle; odour: 26, 23, about 30), so the primary compares different lags across k (wall k = 1: rho 0.90 at lag 1 against 0.26 at lag 14 for k = 5)",
+  "secondary_fixed_lag": {
+   "quantity": "rho at the k = 5 required median lag for every arm: wall lag 14, odour lag 23; each arm's rho curve uses its own k's planted ideal",
+   "coverage": "a lag is covered for a network only when its causal bin is a bin of the network's rho curve (>= 200 anchors in the network's F curve there and F_ideal >= 0.1); an uncovered lag gives NaN and no other lag is substituted; the anchor count and F_ideal of the bin are reported per network",
+   "test": "the same exact world-stratified Jonckheere-Terpstra test (horizon_analysis.py), ordered rho(k=1) < rho(k=5, fresh) < rho(k=20); the original k = 5 networks in place of the fresh arm reported beside it",
+   "timing": "the lags were chosen after the k = 1 results were seen and before any k = 20 network was scored"
+  },
+  "primary": "unchanged: reported as registered (rho at each arm's own required median lag), with the lag confound stated",
+  "code": {
+   "sha256": {
+    "project7_retention/analysis/audit/horizon_rows.py": "67ce19fc49f115529b83023ed81fa0eb32fd7f2b7df10f94984333ce07d4fa03",
+    "project7_retention/analysis/audit/horizon_analysis.py": "ba8b495cbb887f17d12eb9aa1a338395d6fa3195dd0526aa8505f74fcba1ce75"
+   }
+  }
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "c30f9dba893c19650d80e36e020bec61c3c1b02a5364d774854fd06952d5d81e"
+}

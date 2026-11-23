@@ -1,0 +1,38 @@
+{
+ "experiment": "cohortA_fig3",
+ "amendment": {
+  "amends": [
+   "predictions/cohortA_fig3.json",
+   "predictions/cohortA_fig3_amendment1.json"
+  ],
+  "amends_hashes": {
+   "cohortA_fig3.content_sha256": "d92ecf02050864cabe059de23e474a0877681f817e5179f14958e23a50b981d5",
+   "cohortA_fig3.file_sha256": "4e01e5448c3b075f4b693bcc13ea726ca8fc8d60d3adbc4d4813ed238758f672",
+   "cohortA_fig3_amendment1.content_sha256": "153e0be2e1f0918f7a41f73ff0edef9db499ec99b05c3f9cb7e9e40dde67ddf7",
+   "cohortA_fig3_amendment1.file_sha256": "d7daee077b2664ea156f626bc329cbecae0a9963ba297eb075126a977fb2d313"
+  },
+  "source": "decisions recorded in EXPERIMENT_LEDGER.md sections 35 and 36 on 21 November 2026 (layout, about 09:30 UTC; seed rule and section 8, about 10:15 UTC), before any cohort A network was scored; no cohort A verdict exists when this file is written",
+  "changes": {
+   "1_layout": "the cohort writes runs/cohortA/<experiment>/<config_hash>/seed_NN, one level deeper than the originals; cohort_stage.py searches gpu_mirror_*/runs/**/seed_*/config.json at any depth (runs/L4_pilot still excluded)",
+   "2_seed_rule": "the seven L4 contrast_corrected worlds (contrast_corrected_c0, c5, c10, c20, c40, c80, c144) use seeds 26-30, because seed 25 would duplicate the L4 pilot networks (identical configs for c0, c5 and c144; the pilot contrast result was already seen); every other L4 and L4x world uses seeds 25-29. cohort_stage.py --seeds cohortA (the default) applies this rule",
+   "3_section_8": "section 8 (pooled split order, L5_combination) uses seeds 26-29 only, the four seeds that hold both contrast and timed worlds (networks of one seed share starting weights, so one replicate holds one seed). The registered bar 'tau > 0 in at least 4 seeds' becomes 4 of 4, stricter than the original 4 of 5. The single-sweep taus of seed 25 (timed worlds only) and seed 30 (contrast only) are reported as descriptive. retention_l4.py --pooled-seeds 26 27 28 29 applies this rule; the output names seeds_used, the rule and DESCRIPTIVE_other_seeds",
+   "4_commands": {
+    "1_stage_L4": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/cohort_stage.py --set fig3_L4 --seeds cohortA --mirror-root ~/symm/results/project7 --out ~/symm/results/project7/cohortA_fig3/runs_L4",
+    "2_score_L4_sections_1_to_9": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/retention_l4.py drive --runs ~/symm/results/project7/cohortA_fig3/runs_L4 --count-table ~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv --cache-root ~/symm/results/project7/L4_scoring_counts_20261120 --window --max-ckpts 10 --jobs 2 --threads 4 --pooled-seeds 26 27 28 29 --out ~/symm/results/project7/cohortA_fig3/L4",
+    "3_stage_L4x": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/cohort_stage.py --set fig3_L4x --seeds cohortA --mirror-root ~/symm/results/project7 --out ~/symm/results/project7/cohortA_fig3/runs_L4x",
+    "4_score_L4x_section_10": "unchanged from cohortA_fig3.json",
+    "analyze_L4_alone": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/retention_l4.py analyze --out ~/symm/results/project7/cohortA_fig3/L4 --count-table ~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv --n-perm 10000 --n-boot 10000 --pooled-seeds 26 27 28 29"
+   },
+   "5_code": {
+    "retention_l4.py": "sha256 01388a70d53fa889ba31073819173f7d5f4e69c17e23add88b0a31e39c9bcfdb; the original seeds 20-24 were scored with sha256 5dcc50ad8de17ffb90f5e79fe2a06f65e8bce48282458e83c7fe5ea4e1b717bc (copy at cpu-angad:~/symm/results/project7/L4_scoring_seeds20-24/code_of_record_5dcc50ad/). Differences: --pooled-seeds (item 3), and two code corrections logged in AMENDMENT_LOG.md (A1 duplicate column; a run's tag from its own config world name, so arena_s4_hd_harmonic1 and l4_arena_s4_hd_staged no longer share score files). On cue-lag L8 seed 20 the score files of the two versions are identical except peak_rss_mb",
+    "cohort_stage.py": "sha256 10826fba094aae404100b4150ccc3e98acad8f16f440fef0583ee41043d95da7 (was 08f13c45... in amendment 1): items 1 and 2",
+    "tests": "tests/project7_retention/test_retention_l4.py sha256 36c23fc4214402b57df453b09eb5546f3e02ac4bac62ad6a1a976dd98cd1eec9 and test_l4d_analysis.py sha256 2cb35436990e5fa94548c212677316b641d8dd7b79be2e6bf5af3c6e2ad8e60b: 57 of 57 pass on cpu-angad (21 November 2026)"
+   },
+   "6_same_worlds": "cohort A trains the same worlds as the originals, so it is subject to the same split-rate floor: in the original seeds at most 3 of 5 networks split in any scored world (L4_v2/analysis.json, L4x/analysis.json). A cohort result is a replication of the original design, not a test at higher value"
+  },
+  "unchanged": "every other part of cohortA_fig3.json and cohortA_fig3_amendment1.json: tests, pass rules, count table, section 10, separate reporting (never pooled with seeds 20-24)",
+  "not_in_this_file": "L4d: its cohort command and seed rule go to L4d_amendment2.json, on hold"
+ },
+ "content_sha256": "77154d8a742bd9a8694bcd1171737a415bdc2d8fe0152446b0c4c29ac4d83ef5",
+ "written_utc": "2026-11-21T17:14:45+00:00"
+}

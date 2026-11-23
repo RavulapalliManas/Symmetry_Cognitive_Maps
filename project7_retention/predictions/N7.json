@@ -1,0 +1,275 @@
+{
+ "experiment": "N7",
+ "status": "light prediction (brief 20 Nov 2026), written before training",
+ "question": "Does the map keep which identical-looking alcove has the water for as long as the delay between the evidence and its payoff allows, as the law predicts?",
+ "design": "water shifts between the two alcoves with probability 1 / water_mean per step, water_mean = 2.5 x tau_thirst, so the ceiling stays the same across arms while the delay changes with the thirst time constant",
+ "design_sources": {
+  "tau200": {
+   "ceiling_mean": 0.948,
+   "visit_delay_median": 44.0,
+   "visit_delay_mean": 52.2,
+   "visit_delay_p90": 99.0,
+   "n_visit_delays": 845
+  },
+  "tau600": {
+   "ceiling_mean": 0.938,
+   "visit_delay_median": 60.0,
+   "visit_delay_mean": 89.7,
+   "visit_delay_p90": 210.4,
+   "n_visit_delays": 777
+  },
+  "tau1800": {
+   "ceiling_mean": 0.952,
+   "visit_delay_median": 64.0,
+   "visit_delay_mean": 111.4,
+   "visit_delay_p90": 262.2,
+   "n_visit_delays": 715
+  }
+ },
+ "design_source_file": "/home/manasvenkatasairavulapalli/symm/results/project7/part4_20261120/forage_design_n7/forage_delays_n7.json (20 episodes of 5,500 steps per arm)",
+ "primary_measure": "retention of the water alcove: path-held-out probe probability of the true alcove (forage_part4.probe_true_prob) at the first spout view of each visit (the payoff), one mean per network",
+ "direction": "retention at payoff falls with the arm's delay: tau200 > tau600 > tau1800, while the ceiling stays at 0.94-0.95; pooled across arms, retention against steps since the last visit follows one curve",
+ "falsified_if": "retention at payoff does not fall with delay, or the arms separate at matched steps since the last visit",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "training": {
+  "hidden": 500,
+  "k": 5,
+  "n_steps": 80000,
+  "log_ckpts": 20,
+  "init": "seed",
+  "source": "forage_store",
+  "burn_in": 500
+ },
+ "world": "project7_retention/forage.py (compact foraging world; not a ForageWorld fork)",
+ "stores": {
+  "root": "/home/manasvenkatasairavulapalli/symm/results/project7/part4_20261120/stores",
+  "episodes": 2000,
+  "steps_per_episode": 5000,
+  "note": "each store is 10 million steps; a network draws 8 x 201 x 80,000 = 128.6 million step-windows, so each step is reused about 13 times"
+ },
+ "entries": {
+  "N7_tau200": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "shift",
+     "water_mean": 500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 200.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour",
+      "intero"
+     ],
+     "invisible": false,
+     "store": "shift_tau200"
+    },
+    "spec_hash": "bc09d5fabd81f7269e63f8f8ade225b47935f4076e3c46b0d464170307676faf",
+    "tag": "N7_tau200"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "N7_tau600": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "shift",
+     "water_mean": 1500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 600.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour",
+      "intero"
+     ],
+     "invisible": false,
+     "store": "shift_tau600"
+    },
+    "spec_hash": "8152e729b86ab25619b1c82781c439ee946642cd63479bcbfe3297ecbd798a9b",
+    "tag": "N7_tau600"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "N7_tau1800": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "shift",
+     "water_mean": 4500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 1800.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour",
+      "intero"
+     ],
+     "invisible": false,
+     "store": "shift_tau1800"
+    },
+    "spec_hash": "39f2b5a79fde462bc260232b6011136e5066574be6f192b49c37ba7bfa1a573e",
+    "tag": "N7_tau1800"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  }
+ },
+ "written_utc": "2026-11-20T14:18:13Z"
+}

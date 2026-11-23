@@ -1,0 +1,626 @@
+{
+ "experiment": "S2",
+ "written_utc": "2026-11-20T14:41:34Z",
+ "rule": "light rule of docs/brief_full_paper_20261120.md",
+ "question": "Within each sense, does retention fall with the cue-to-payoff lag, and do the senses share one curve once the oracle delay is equated?",
+ "direction": "Within vision, touch and odour, retention of last_room at the prediction step falls from L = 8 to 32; the three senses lie on the Y3 pooled curve at their oracle delays.",
+ "primary_measure": "rho of last_room at the prediction step (timer j = payoff_lag - 1, the step before the first payoff observation), final checkpoint, mean over seeds; the delay axis is the oracle median secondary lag.",
+ "test": "Within each sense, Kendall tau between L and rho per seed, negative in at least 4 of 5 seeds; pooled with Y3 as above.",
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "n_seeds": 5,
+ "lags": [
+  8,
+  16,
+  32
+ ],
+ "lag_choice": "L = 2 and 4 are left out: their silent lags cannot be scored (EXPERIMENT_LEDGER.md section 28).",
+ "calibration": "touch and odour knobs calibrated at L = 8 to a prediction-step bound of 0.9 (tol 0.005) on 200 paths of 1,000 steps, seed 0, and used unchanged at L = 16 and 32; vision uses the L4 knob sigma 0.65625.",
+ "reuse": "the vision entries have the spec hashes of L4's l4_cue_lag_refractory_L8/16/32 worlds; they are trained afresh here at 80,000 updates (L4 trains 320,000 and its networks are not analysed outside L4).",
+ "missing_worlds": [],
+ "gpu_estimate": {
+  "networks": 45,
+  "updates": 80000,
+  "network_updates_per_s": 800,
+  "gpu_hours": 1.25
+ },
+ "entries": {
+  "s2_vision_L8": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true
+     }
+    },
+    "spec_hash": "e1e34676ff5efa505f5146fe336b05e90bee948923cd5afb8a375e26e607761c"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "vision",
+    "L": 8,
+    "latent": "last_room",
+    "N": 1440,
+    "knob": "sigma",
+    "knob_value": 0.65625,
+    "payoff_lag": 8,
+    "n": 200,
+    "T": 1000,
+    "bound": 0.8978300829430566,
+    "bound_se": 0.020212569313064865,
+    "n_prediction": 118,
+    "at_onset": 0.8978300829430566,
+    "V1": 0.0005443392934559112,
+    "V5": 0.00010886785869118222,
+    "delay_secondary": 7.0,
+    "delay_secondary_min": 7,
+    "delay_secondary_mean": 7.0,
+    "delay_secondary_max": 7,
+    "n_onsets": 118,
+    "delay_primary": 7.0,
+    "delay_primary_n": 118,
+    "cue_steps_median": 1.0,
+    "cue_steps_n": 118
+   }
+  },
+  "s2_vision_L16": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 16,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true
+     }
+    },
+    "spec_hash": "e5fd7caf5d888dc2b5b49129a51eb7db3dc64cdd7678e7aa67325655b13d9fef"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "vision",
+    "L": 16,
+    "latent": "last_room",
+    "N": 7492,
+    "knob": "sigma",
+    "knob_value": 0.65625,
+    "payoff_lag": 16,
+    "n": 200,
+    "T": 1000,
+    "bound": 0.9015505605419861,
+    "bound_se": 0.02007832527752722,
+    "n_prediction": 114,
+    "at_onset": 0.9015505605419861,
+    "V1": 0.0005507685990979312,
+    "V5": 0.00011015371981958626,
+    "delay_secondary": 15.0,
+    "delay_secondary_min": 15,
+    "delay_secondary_mean": 15.0,
+    "delay_secondary_max": 15,
+    "n_onsets": 114,
+    "delay_primary": 15.0,
+    "delay_primary_n": 114,
+    "cue_steps_median": 1.0,
+    "cue_steps_n": 114
+   }
+  },
+  "s2_vision_L32": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 32,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true
+     }
+    },
+    "spec_hash": "eacd62f7595c4eaaf374023c46f5e9afa97309d39a1d44401920a7b3dd458f85"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "vision",
+    "L": 32,
+    "latent": "last_room",
+    "N": 22340,
+    "knob": "sigma",
+    "knob_value": 0.65625,
+    "payoff_lag": 32,
+    "n": 200,
+    "T": 1000,
+    "bound": 0.9051744654252084,
+    "bound_se": 0.02165256603824423,
+    "n_prediction": 110,
+    "at_onset": 0.9051744654252082,
+    "V1": 0.0005561471005950698,
+    "V5": 0.00011122942011901396,
+    "delay_secondary": 31.0,
+    "delay_secondary_min": 31,
+    "delay_secondary_mean": 31.0,
+    "delay_secondary_max": 31,
+    "n_onsets": 110,
+    "delay_primary": 31.0,
+    "delay_primary_n": 110,
+    "cue_steps_median": 1.0,
+    "cue_steps_n": 110
+   }
+  },
+  "s2_touch_L8": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "sigma": 0.875,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "cue_sense": "touch"
+     }
+    },
+    "spec_hash": "a7d8d42f7d8c16310e3ebaa62544098bd3e83c860974c156cfb7ae319548e4d0"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "touch",
+    "L": 8,
+    "latent": "last_room",
+    "N": 2068,
+    "knob": "sigma",
+    "knob_value": 0.875,
+    "payoff_lag": 8,
+    "n": 200,
+    "T": 1000,
+    "bound": 0.8954879375962234,
+    "bound_se": 0.018717777217785947,
+    "n_prediction": 117,
+    "at_onset": 0.8613747523382483,
+    "V1": 0.000521547472477807,
+    "V5": 0.00010430949449556138,
+    "delay_secondary": 7.0,
+    "delay_secondary_min": 7,
+    "delay_secondary_mean": 7.0,
+    "delay_secondary_max": 7,
+    "n_onsets": 117,
+    "delay_primary": 7.0,
+    "delay_primary_n": 113,
+    "cue_steps_median": 1.0,
+    "cue_steps_n": 117
+   }
+  },
+  "s2_touch_L16": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 16,
+      "payoff_len": 1,
+      "sigma": 0.875,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "cue_sense": "touch"
+     }
+    },
+    "spec_hash": "f0721d6d319d2d90db01e7ab5d86b09a47f38ba55c28238e64c2de5cc8098bdb"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "touch",
+    "L": 16,
+    "latent": "last_room",
+    "N": 8668,
+    "knob": "sigma",
+    "knob_value": 0.875,
+    "payoff_lag": 16,
+    "n": 200,
+    "T": 1000,
+    "bound": 0.8950518384949988,
+    "bound_se": 0.019094412691083966,
+    "n_prediction": 114,
+    "at_onset": 0.860040937835498,
+    "V1": 0.0005228280807580244,
+    "V5": 0.00010456561615160488,
+    "delay_secondary": 15.0,
+    "delay_secondary_min": 15,
+    "delay_secondary_mean": 15.0,
+    "delay_secondary_max": 15,
+    "n_onsets": 114,
+    "delay_primary": 15.0,
+    "delay_primary_n": 110,
+    "cue_steps_median": 1.0,
+    "cue_steps_n": 114
+   }
+  },
+  "s2_touch_L32": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 32,
+      "payoff_len": 1,
+      "sigma": 0.875,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "cue_sense": "touch"
+     }
+    },
+    "spec_hash": "ed9ca03dabd09fca0b8e2e5d324bf33ca3e2aca6557014819361fa400f2a89dc"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "touch",
+    "L": 32,
+    "latent": "last_room",
+    "N": 23516,
+    "knob": "sigma",
+    "knob_value": 0.875,
+    "payoff_lag": 32,
+    "n": 200,
+    "T": 1000,
+    "bound": 0.8952088948665043,
+    "bound_se": 0.019538875301217947,
+    "n_prediction": 109,
+    "at_onset": 0.8663316727581273,
+    "V1": 0.0005228433852418942,
+    "V5": 0.00010456867704837883,
+    "delay_secondary": 31.0,
+    "delay_secondary_min": 31,
+    "delay_secondary_mean": 31.0,
+    "delay_secondary_max": 31,
+    "n_onsets": 109,
+    "delay_primary": 31.0,
+    "delay_primary_n": 105,
+    "cue_steps_median": 1.0,
+    "cue_steps_n": 109
+   }
+  },
+  "s2_odour_L8": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "sigma": 0.0,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "cue_sense": "odour",
+      "confusion": 0.0546875,
+      "p_sniff": 0.5,
+      "trace_steps": 5
+     }
+    },
+    "spec_hash": "be5ba70b3b3159053ccfb0dbd420c1199be8e473056e58024e47ddd44ef3c56b"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "odour",
+    "L": 8,
+    "latent": "last_room",
+    "N": 3876,
+    "knob": "confusion",
+    "knob_value": 0.0546875,
+    "payoff_lag": 12,
+    "n": 200,
+    "T": 1000,
+    "bound": 0.8985824797553363,
+    "bound_se": 0.02023545660365495,
+    "n_prediction": 116,
+    "at_onset": 0.6881061422413793,
+    "V1": 0.0005443701197105898,
+    "V5": 0.00010887402394211796,
+    "delay_secondary": 8.0,
+    "delay_secondary_min": 7,
+    "delay_secondary_mean": 8.099009900990099,
+    "delay_secondary_max": 11,
+    "n_onsets": 101,
+    "delay_primary": 9.0,
+    "delay_primary_n": 101,
+    "cue_steps_median": 2.0,
+    "cue_steps_n": 116
+   }
+  },
+  "s2_odour_L16": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 16,
+      "payoff_len": 1,
+      "sigma": 0.0,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "cue_sense": "odour",
+      "confusion": 0.0546875,
+      "p_sniff": 0.5,
+      "trace_steps": 5
+     }
+    },
+    "spec_hash": "fee5584570585534c6799470d4fed321d4cd3815d7e1777018efb6f6c19ae77d"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "odour",
+    "L": 16,
+    "latent": "last_room",
+    "N": 11204,
+    "knob": "confusion",
+    "knob_value": 0.0546875,
+    "payoff_lag": 20,
+    "n": 200,
+    "T": 1000,
+    "bound": 0.9012826783329115,
+    "bound_se": 0.019911840201218074,
+    "n_prediction": 113,
+    "at_onset": 0.6931001106194691,
+    "V1": 0.0005494860288614742,
+    "V5": 0.00010989720577229484,
+    "delay_secondary": 16.0,
+    "delay_secondary_min": 15,
+    "delay_secondary_mean": 16.1010101010101,
+    "delay_secondary_max": 19,
+    "n_onsets": 99,
+    "delay_primary": 17.0,
+    "delay_primary_n": 99,
+    "cue_steps_median": 2.0,
+    "cue_steps_n": 113
+   }
+  },
+  "s2_odour_L32": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 32,
+      "payoff_len": 1,
+      "sigma": 0.0,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "cue_sense": "odour",
+      "confusion": 0.0546875,
+      "p_sniff": 0.5,
+      "trace_steps": 5
+     }
+    },
+    "spec_hash": "6ce63ffe47aaddb02058045cff8805f25a49de934a17a5bdba403ba7943aea9a"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "odour",
+    "L": 32,
+    "latent": "last_room",
+    "N": 26052,
+    "knob": "confusion",
+    "knob_value": 0.0546875,
+    "payoff_lag": 36,
+    "n": 200,
+    "T": 1000,
+    "bound": 0.89769595399363,
+    "bound_se": 0.020098939287538222,
+    "n_prediction": 109,
+    "at_onset": 0.6879300458715596,
+    "V1": 0.0005453413729994597,
+    "V5": 0.00010906827459989196,
+    "delay_secondary": 32.0,
+    "delay_secondary_min": 31,
+    "delay_secondary_mean": 32.11578947368421,
+    "delay_secondary_max": 35,
+    "n_onsets": 95,
+    "delay_primary": 33.0,
+    "delay_primary_n": 95,
+    "cue_steps_median": 2.0,
+    "cue_steps_n": 109
+   }
+  }
+ },
+ "content_sha256": "a51d7fd2af512bfbf8454fc089d7aecc2fd8e9f39b2775046563985c8fa81a04"
+}

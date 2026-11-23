@@ -1,0 +1,393 @@
+{
+ "written_utc": "2026-11-23T11:18:06Z",
+ "experiment": "Confirmation of the loss-arm rho on seeds 23-31 (parent task, 23 Nov 2026 11:20 UTC, part A)",
+ "status": "written before any F of arm L or arm E on these seeds is computed",
+ "selection": "The directions (L > original in wall and odour, E < original in wall) were chosen from seeds 20-22, so seeds 20-22 are excluded from every test.",
+ "prior_exposure": [
+  "original wall seeds 23 and 24 and original odour seed 24 have certain-anchor F, and original odour seed 24 has all-steps F (latch/parts, latch/parts_all, latch-onset test, 22 Nov); not read by the writer in this session. No rho was computed on any of them.",
+  "No arm L or arm E network of seeds 23-31 has any F.",
+  "The registered strength statistics of the loss arms on these seeds (Y3_loss_arms_scoring_20261122) are known to the parent; rho is a different measure on the same networks, so this is a confirmation of rho, not an independent replication of the strength result."
+ ],
+ "networks": [
+  {
+   "arm": "orig",
+   "world": "y3_wall_n1_r1",
+   "seed": 23,
+   "path": "gpu_mirror_61665755/runs/Y3/054a9afd6f04de86/seed_23",
+   "ckpt_80000_sha256": "1a1e88d078bdd6dab1aa60d7bbb86cfea8bdbdb350dd81f16430a842d9dd2a4d"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_wall_n1_r1",
+   "seed": 24,
+   "path": "gpu_mirror_61665755/runs/Y3/054a9afd6f04de86/seed_24",
+   "ckpt_80000_sha256": "e578a557152507b67a5a78b49692b2b10635eccdd52f53ac86ac6bba59675f86"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_wall_n1_r1",
+   "seed": 25,
+   "path": "gpu_mirror_61781406/runs/cohortA/Y3/Y3/054a9afd6f04de86/seed_25",
+   "ckpt_80000_sha256": "62a6a891d4fd84e5ad2fc9a5af3cbbe6cda8e649da155c687dd723bb36881a2f"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_wall_n1_r1",
+   "seed": 26,
+   "path": "gpu_mirror_61781406/runs/cohortA/Y3/Y3/054a9afd6f04de86/seed_26",
+   "ckpt_80000_sha256": "daef447d641052b9f680c0420896345f16b325dcfbfc85650bc3e3168edd12d9"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_wall_n1_r1",
+   "seed": 27,
+   "path": "gpu_mirror_61781406/runs/cohortA/Y3/Y3/054a9afd6f04de86/seed_27",
+   "ckpt_80000_sha256": "8e914c428cdfcb41413fade68906d0a1454ef96c645bc99b3bd748d843bbd0c1"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_wall_n1_r1",
+   "seed": 28,
+   "path": "gpu_mirror_61781406/runs/cohortA/Y3/Y3/054a9afd6f04de86/seed_28",
+   "ckpt_80000_sha256": "927f346d17a81c4aaca5c395bc49dfc2df74d2b0173818d0056e60629b51f4a1"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_wall_n1_r1",
+   "seed": 29,
+   "path": "gpu_mirror_61781406/runs/cohortA/Y3/Y3/054a9afd6f04de86/seed_29",
+   "ckpt_80000_sha256": "2f4733b01901fccd39e860418eaccbadfca9da8852046a73eee5f3e5191ec9c9"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_wall_n1_r1",
+   "seed": 30,
+   "path": "gpu_mirror_61781421/runs/Y3_s30_31/Y3/054a9afd6f04de86/seed_30",
+   "ckpt_80000_sha256": "0807e24ead90fb284ebecb3b9aa534781f1a06e3324d4bd1671819ff13d82959"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_wall_n1_r1",
+   "seed": 31,
+   "path": "gpu_mirror_61781421/runs/Y3_s30_31/Y3/054a9afd6f04de86/seed_31",
+   "ckpt_80000_sha256": "bf4130e2dfa03148e1e217feba27a3594787ddb1e47bfaa201e339602919c84b"
+  },
+  {
+   "arm": "L",
+   "world": "y3_wall_n1_r1",
+   "seed": 23,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/9f90e9a1e091ccb0/seed_23",
+   "ckpt_80000_sha256": "ba6fc9c970a1d30da38aa19fec0bcd06f3ee9373145e8cded92ef0ad8e036c9e"
+  },
+  {
+   "arm": "L",
+   "world": "y3_wall_n1_r1",
+   "seed": 24,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/9f90e9a1e091ccb0/seed_24",
+   "ckpt_80000_sha256": "3b02415a8c3e68dbf29ca2541b7c8267eb50b9324c84f974e3a922774616408f"
+  },
+  {
+   "arm": "L",
+   "world": "y3_wall_n1_r1",
+   "seed": 25,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/9f90e9a1e091ccb0/seed_25",
+   "ckpt_80000_sha256": "ac0591140b0d290572634d35017f7e795f7349372724ab7772466c51fdea9739"
+  },
+  {
+   "arm": "L",
+   "world": "y3_wall_n1_r1",
+   "seed": 26,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/9f90e9a1e091ccb0/seed_26",
+   "ckpt_80000_sha256": "567672fa7ef6e7e9f66e42bd413f2d63de5d0cb8714aef6102b193aa2ebba18e"
+  },
+  {
+   "arm": "L",
+   "world": "y3_wall_n1_r1",
+   "seed": 27,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/9f90e9a1e091ccb0/seed_27",
+   "ckpt_80000_sha256": "2d9555dd1be95583945c2b354b86036d3ab878a59140c34718b3671860b05bd0"
+  },
+  {
+   "arm": "L",
+   "world": "y3_wall_n1_r1",
+   "seed": 28,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/9f90e9a1e091ccb0/seed_28",
+   "ckpt_80000_sha256": "f8bda5e79731ba246a8e1bbc79d1295c324a2c9c1ce46ae36338091e3ea942d0"
+  },
+  {
+   "arm": "L",
+   "world": "y3_wall_n1_r1",
+   "seed": 29,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/9f90e9a1e091ccb0/seed_29",
+   "ckpt_80000_sha256": "6b04fdf807d3fb3352119fa4632531d73c990088c0dc246ff5f97196b325e3b9"
+  },
+  {
+   "arm": "L",
+   "world": "y3_wall_n1_r1",
+   "seed": 30,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/9f90e9a1e091ccb0/seed_30",
+   "ckpt_80000_sha256": "f7500df0932de71191766d4441d32d6edcf2de45faefb476ca9ba03f27233a93"
+  },
+  {
+   "arm": "L",
+   "world": "y3_wall_n1_r1",
+   "seed": 31,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/9f90e9a1e091ccb0/seed_31",
+   "ckpt_80000_sha256": "a18783b843345ec9ee77a1aadafbed9d18f43a9f19f8e1d8c0ba212cb8013897"
+  },
+  {
+   "arm": "E",
+   "world": "y3_wall_n1_r1",
+   "seed": 23,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_E/Y3/7ebe1f8cd18019c2/seed_23",
+   "ckpt_80000_sha256": "e022104cf9b98da0ce597921152b2bb7993908226c6c26fb8ec9d77cec1e3e98"
+  },
+  {
+   "arm": "E",
+   "world": "y3_wall_n1_r1",
+   "seed": 24,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_E/Y3/7ebe1f8cd18019c2/seed_24",
+   "ckpt_80000_sha256": "fc0510d848ade48d3eb05fd5f122d6ffe33c7ecb26b23e08cb167b4124beb3f7"
+  },
+  {
+   "arm": "E",
+   "world": "y3_wall_n1_r1",
+   "seed": 25,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_E/Y3/7ebe1f8cd18019c2/seed_25",
+   "ckpt_80000_sha256": "f8ab12fb523a780e373446b0932f025167a047811ff4d8c2f7e7eb5163212e14"
+  },
+  {
+   "arm": "E",
+   "world": "y3_wall_n1_r1",
+   "seed": 26,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_E/Y3/7ebe1f8cd18019c2/seed_26",
+   "ckpt_80000_sha256": "2c397b7e6c753dcef18cfe6dec1ba8c6acadddcb38a5091f5805349833403522"
+  },
+  {
+   "arm": "E",
+   "world": "y3_wall_n1_r1",
+   "seed": 27,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_E/Y3/7ebe1f8cd18019c2/seed_27",
+   "ckpt_80000_sha256": "13975399f731311979a75054ea0584575dcc0dbdbe1725457239c583ed4cd2a1"
+  },
+  {
+   "arm": "E",
+   "world": "y3_wall_n1_r1",
+   "seed": 28,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_E/Y3/7ebe1f8cd18019c2/seed_28",
+   "ckpt_80000_sha256": "d56160374fd4e4e050ce30ce8c1ff339b12a74f785c9e325c39c69d4c3219685"
+  },
+  {
+   "arm": "E",
+   "world": "y3_wall_n1_r1",
+   "seed": 29,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_E/Y3/7ebe1f8cd18019c2/seed_29",
+   "ckpt_80000_sha256": "8da8d1757ebec65e9b1b117639aea3470ac808b9dc4dad8b7eaed57db449bd0b"
+  },
+  {
+   "arm": "E",
+   "world": "y3_wall_n1_r1",
+   "seed": 30,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_E/Y3/7ebe1f8cd18019c2/seed_30",
+   "ckpt_80000_sha256": "80bb8141d9671741bd20cff2348a300af701d49c3557652557b4fa5783671374"
+  },
+  {
+   "arm": "E",
+   "world": "y3_wall_n1_r1",
+   "seed": 31,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_E/Y3/7ebe1f8cd18019c2/seed_31",
+   "ckpt_80000_sha256": "b05ab64b11d8d3742b654d9812baa4454d9df2d5b9cb6784605c1f8dc44a9de4"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_odour_n1_r1",
+   "seed": 23,
+   "path": "gpu_mirror_61665759/runs/Y3/992ea876563cbcb0/seed_23",
+   "ckpt_80000_sha256": "01c1b78b0d2470ea6fa834d8fd34559542ceb49afa42890d6578d40b8444e381"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_odour_n1_r1",
+   "seed": 24,
+   "path": "gpu_mirror_61665759/runs/Y3/992ea876563cbcb0/seed_24",
+   "ckpt_80000_sha256": "82066f5e81fa9063d438d35730c3d842724ab1492d41ca1722effbc9ca72440b"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_odour_n1_r1",
+   "seed": 25,
+   "path": "gpu_mirror_61781406/runs/cohortA/Y3/Y3/992ea876563cbcb0/seed_25",
+   "ckpt_80000_sha256": "905dd476497b78805d0d5bf6f035c3c10ebcd23e83959be6fc7fd040db73aa0a"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_odour_n1_r1",
+   "seed": 26,
+   "path": "gpu_mirror_61781406/runs/cohortA/Y3/Y3/992ea876563cbcb0/seed_26",
+   "ckpt_80000_sha256": "44d290eaceeca99f00b0c9007017ddcee2d92ea15cc4ddeadaca4507a35b67cb"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_odour_n1_r1",
+   "seed": 27,
+   "path": "gpu_mirror_61781406/runs/cohortA/Y3/Y3/992ea876563cbcb0/seed_27",
+   "ckpt_80000_sha256": "9e73087a4f38521b0c224443ce85e1be6bae40eda27d13964d60977584cec630"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_odour_n1_r1",
+   "seed": 28,
+   "path": "gpu_mirror_61781406/runs/cohortA/Y3/Y3/992ea876563cbcb0/seed_28",
+   "ckpt_80000_sha256": "c48d3281270478a77ee116a01d49cb3fc948f423d13b2fd401662b1c33924b67"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_odour_n1_r1",
+   "seed": 29,
+   "path": "gpu_mirror_61781406/runs/cohortA/Y3/Y3/992ea876563cbcb0/seed_29",
+   "ckpt_80000_sha256": "571b12954bc9b82b2c312ae92e5190488ab99048b9024abb213fdda1faf216e4"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_odour_n1_r1",
+   "seed": 30,
+   "path": "gpu_mirror_61781421/runs/Y3_s30_31/Y3/992ea876563cbcb0/seed_30",
+   "ckpt_80000_sha256": "d0908d937e740b7a539744c7ceb5cf378f44d0cd05f65eb7bf8af9ecca648d2b"
+  },
+  {
+   "arm": "orig",
+   "world": "y3_odour_n1_r1",
+   "seed": 31,
+   "path": "gpu_mirror_61781421/runs/Y3_s30_31/Y3/992ea876563cbcb0/seed_31",
+   "ckpt_80000_sha256": "8480da420dd9e14577492b148066cf0d6d2fd6ce68032bd116b15427f001c010"
+  },
+  {
+   "arm": "L",
+   "world": "y3_odour_n1_r1",
+   "seed": 23,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/bf6c7abc387718c2/seed_23",
+   "ckpt_80000_sha256": "47cf9b6944861fc29ab1029af89b49536a68c63a524b8ff0947f53873f52d6b0"
+  },
+  {
+   "arm": "L",
+   "world": "y3_odour_n1_r1",
+   "seed": 24,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/bf6c7abc387718c2/seed_24",
+   "ckpt_80000_sha256": "ec05c2c7a52774e873b58871bcdd899cd266930e16bf397dc2fce09dd604fb00"
+  },
+  {
+   "arm": "L",
+   "world": "y3_odour_n1_r1",
+   "seed": 25,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/bf6c7abc387718c2/seed_25",
+   "ckpt_80000_sha256": "5b7d2a25ddfb5aa45feeef00c5dfe1fd6e64450d0ce5f6484e30e067d21ac628"
+  },
+  {
+   "arm": "L",
+   "world": "y3_odour_n1_r1",
+   "seed": 26,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/bf6c7abc387718c2/seed_26",
+   "ckpt_80000_sha256": "a2571833cc8a2e86a903e68c17bdbbeb9aa10e45b4b71edb3a995707e48b0f01"
+  },
+  {
+   "arm": "L",
+   "world": "y3_odour_n1_r1",
+   "seed": 27,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/bf6c7abc387718c2/seed_27",
+   "ckpt_80000_sha256": "8b0e496a949211f510c30d77633653cedd89daa78019758ee9c4101532f1695f"
+  },
+  {
+   "arm": "L",
+   "world": "y3_odour_n1_r1",
+   "seed": 28,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/bf6c7abc387718c2/seed_28",
+   "ckpt_80000_sha256": "a3b38fbfe90736dd6b0f65410c089f6be09f8872dd2ad0b537b8226b1a53ac72"
+  },
+  {
+   "arm": "L",
+   "world": "y3_odour_n1_r1",
+   "seed": 29,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/bf6c7abc387718c2/seed_29",
+   "ckpt_80000_sha256": "b0995f4cf0b2f45624044b9b0db5a42175590292bf1a2331052eaf37324ba369"
+  },
+  {
+   "arm": "L",
+   "world": "y3_odour_n1_r1",
+   "seed": 30,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/bf6c7abc387718c2/seed_30",
+   "ckpt_80000_sha256": "44977ef16dfd82166f2184a3193422827c7866dd842ba0efb020f3aa265230ad"
+  },
+  {
+   "arm": "L",
+   "world": "y3_odour_n1_r1",
+   "seed": 31,
+   "path": "gpu_mirror_61781421/runs/Y3_loss_arms_L/Y3/bf6c7abc387718c2/seed_31",
+   "ckpt_80000_sha256": "f99bf7b37a73b74829d591894cc37e5ab5267b99a4b8e95339a64334b0390cc9"
+  },
+  {
+   "arm": "gru",
+   "world": "y3_wall_n1_r1",
+   "seed": 23,
+   "path": "gpu_mirror_61781410/runs/T_gru_control/Y3/867d6c22f894676c/seed_23",
+   "ckpt_80000_sha256": "592f7988a9492aef2a80a3e231e79fdbd9e3bb7127e099beace564586407a301"
+  },
+  {
+   "arm": "gru",
+   "world": "y3_wall_n1_r1",
+   "seed": 24,
+   "path": "gpu_mirror_61781410/runs/T_gru_control/Y3/867d6c22f894676c/seed_24",
+   "ckpt_80000_sha256": "011d9a0f26474218507beefd5d7095d50ffd78fc2120ac050e0751e57858dfa4"
+  },
+  {
+   "arm": "gru",
+   "world": "y3_odour_n1_r1",
+   "seed": 23,
+   "path": "gpu_mirror_61781418/runs/T_gru_control/Y3/055f0147431aa5ce/seed_23",
+   "ckpt_80000_sha256": "99dd6caf48321e8e34e94ebb5f33f95640dece4cbbdb08f4bf962fbb748730ea"
+  },
+  {
+   "arm": "gru",
+   "world": "y3_odour_n1_r1",
+   "seed": 24,
+   "path": "gpu_mirror_61781418/runs/T_gru_control/Y3/055f0147431aa5ce/seed_24",
+   "ckpt_80000_sha256": "85d3f17031f5667efac53acf705447dedca3a740d258974fdb7f1c6495f6d03c"
+  }
+ ],
+ "n_networks": 45,
+ "secondary_networks": 4,
+ "identity": "paths selected by path rule and checked by config (seed, spec hash, n_steps 80000, loss_norm, wall gain, cell) and inventory/networks.json; 49 of 49 pass; no duplicate checkpoint hash",
+ "instrument": {
+  "latch_sha256": "3a0e2186",
+  "ideal_ratio_sha256": "fb98aac1",
+  "original_L": "latch.py network --anchors all",
+  "E": "arm_latch.py (sha256 9ddbfbf0) --arm-e latch network --anchors all",
+  "gru": "arm_latch.py latch network --anchors all",
+  "references": "oracles and ideals of latch/arms/orig (original, L, gru) and latch/arms/E (E), unchanged",
+  "lag": "required median lag 14 (wall), 23 (odour)",
+  "scorer": "confirm_score.py sha256 418f0226"
+ },
+ "primary": {
+  "test": "per test, 9 paired-by-seed differences signed in the predicted direction; one-sided exact sign-flip test on the mean (512 assignments); Holm over the three tests; alpha 0.05",
+  "tests": [
+   "L > original, wall",
+   "L > original, odour",
+   "E < original, wall"
+  ],
+  "estimate": "median paired difference, 10,000-resample percentile bootstrap over seeds (seed 20261123)",
+  "null_readings": [
+   "wall L: no evidence that arm L raises rho in wall",
+   "odour L: no evidence that arm L raises rho in odour",
+   "wall E: no evidence that arm E lowers rho in wall"
+  ],
+  "missing": "a pair with no finite rho, or a job killed at the cap, counts as difference 0 in the test and is listed; every network is reported"
+ },
+ "sensitivity": "the same three tests on seeds 25-31 (n = 7, no prior F on any network); not part of the Holm family",
+ "secondary": "GRU seeds 23-24 against the originals, wall and odour; n = 2 cannot reach significance; values only",
+ "gates": "per network rollout_check (bar 1e-5) and match_rate are reported; latch stops a network that fails the rollout bar",
+ "known_limits": [
+  "originals come from three training ensembles (23-24, 25-29, 30-31); the arms from one; block means are reported, the test does not adjust",
+  "rho has not been shown to be a hold length or comparable across worlds (ledger, Scheduled check 2); these tests compare arms inside one world",
+  "the ideal's F uses about half of the anchors (non-finite projections are dropped); a network's F uses all of them",
+  "one world instance per world: the result generalises over training seeds, not over worlds"
+ ]
+}

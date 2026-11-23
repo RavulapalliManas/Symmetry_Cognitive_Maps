@@ -1,0 +1,288 @@
+{
+ "content_sha256": "3db8ff57d7a1aa37dbdf6ec089d75200c5bc86b05c6f99c65ee6f53834268a63",
+ "defaults": {
+  "hidden": 500,
+  "init": "seed",
+  "k": 5,
+  "log_ckpts": 20,
+  "n_steps": 80000,
+  "seeds": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "source": "online"
+ },
+ "direction": "Linear track, uninformative heading: outbound at x and inbound at length + 1 - x share a code (r_reflected >= 0.8, direction decoding near chance at reflected positions); with full heading the codes split (r_reflected < 0.5). Loop track: mirror-equivariant direction codes (direction decoding >= 0.9 under both headings; partner map with eigenvalues near -1).",
+ "entries": {
+  "Y6_track_linear_const_shuttle": {
+   "document": {
+    "params": {
+     "family": "track_linear",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "length": 18,
+     "seed": 0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "2f5b6ba7df7890d412c271d6b629ee4700666e1f5a8d836b1d314a81f29f1094",
+    "tag": "Y6_track_linear_const_shuttle"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": {
+     "eps": 0.05,
+     "name": "shuttle"
+    },
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y6_track_linear_const_walk": {
+   "document": {
+    "params": {
+     "family": "track_linear",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "length": 18,
+     "seed": 0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "2f5b6ba7df7890d412c271d6b629ee4700666e1f5a8d836b1d314a81f29f1094",
+    "tag": "Y6_track_linear_const_walk"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y6_track_linear_full_shuttle": {
+   "document": {
+    "params": {
+     "family": "track_linear",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "length": 18,
+     "seed": 0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "010741ec47f5d2ecdb5a88cf0398450ff71ebea72140a51118805ed2232ab410",
+    "tag": "Y6_track_linear_full_shuttle"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": {
+     "eps": 0.05,
+     "name": "shuttle"
+    },
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y6_track_linear_full_walk": {
+   "document": {
+    "params": {
+     "family": "track_linear",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "length": 18,
+     "seed": 0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "010741ec47f5d2ecdb5a88cf0398450ff71ebea72140a51118805ed2232ab410",
+    "tag": "Y6_track_linear_full_walk"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y6_track_loop_const_shuttle": {
+   "document": {
+    "params": {
+     "family": "track_loop",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "height": 6,
+     "seed": 0,
+     "vision_sigma": 0.0,
+     "width": 12
+    },
+    "spec_hash": "798eb24805036708bce74c16d966dd35f868a53f644d12590588075283df637c",
+    "tag": "Y6_track_loop_const_shuttle"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": {
+     "eps": 0.05,
+     "name": "shuttle"
+    },
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y6_track_loop_const_walk": {
+   "document": {
+    "params": {
+     "family": "track_loop",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "height": 6,
+     "seed": 0,
+     "vision_sigma": 0.0,
+     "width": 12
+    },
+    "spec_hash": "798eb24805036708bce74c16d966dd35f868a53f644d12590588075283df637c",
+    "tag": "Y6_track_loop_const_walk"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y6_track_loop_full_shuttle": {
+   "document": {
+    "params": {
+     "family": "track_loop",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "height": 6,
+     "seed": 0,
+     "vision_sigma": 0.0,
+     "width": 12
+    },
+    "spec_hash": "8764aecbb014c7c93c33444b4b076cedb60e3ae1da1f29a784746e10c576a246",
+    "tag": "Y6_track_loop_full_shuttle"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "policy": {
+     "eps": 0.05,
+     "name": "shuttle"
+    },
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y6_track_loop_full_walk": {
+   "document": {
+    "params": {
+     "family": "track_loop",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "height": 6,
+     "seed": 0,
+     "vision_sigma": 0.0,
+     "width": 12
+    },
+    "spec_hash": "8764aecbb014c7c93c33444b4b076cedb60e3ae1da1f29a784746e10c576a246",
+    "tag": "Y6_track_loop_full_walk"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "experiment": "Y6",
+ "needs": [
+  "trainer policy hook for the *_shuttle entries: training.policy = {name: shuttle, eps} (symmetry_worlds.Shuttle(world, eps))"
+ ],
+ "primary_measure": "direction_stats: r_reflected (outbound-inbound rate-map correlation through the reflection) and direction decoding accuracy.",
+ "rule": "light (brief 20 Nov 2026)",
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "title": "Symmetry in time: linear track and loop track",
+ "written_utc": "2026-11-20T13:35:55Z"
+}

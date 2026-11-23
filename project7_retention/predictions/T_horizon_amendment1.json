@@ -1,0 +1,27 @@
+{
+ "experiment": "T_horizon_amendment1",
+ "amendment": {
+  "written_utc": "2026-11-22T18:30:33Z",
+  "amends": {
+   "file": "project7_retention/predictions/T_horizon.json",
+   "content_sha256": "146fc117612c14ad95fa3f9bd8819972da0c7008c6dd275126a387e900c980f3",
+   "file_sha256": "8df4c187e589261eb43e0da7e77d396d040b78769d001637d810b6ace4a10310",
+   "written_utc": "2026-11-22T18:28:18Z"
+  },
+  "decided_by": "parent agent under the owner's delegation (launch approval with this amendment, 22 Nov 2026)",
+  "written_before": "any training of the intervention",
+  "changes": {
+   "fresh_k5_arm": "add y3_wall_n1_r1 and y3_odour_n1_r1, seeds 20-22, trained from scratch at k = 5 (S 3 ensembles, one per world, the same tree and settings as the k = 1 and k = 20 arms): 6 networks, 18 in total",
+   "primary_comparison": "the ordering test (exact world-stratified Jonckheere-Terpstra, rho(k=1) < rho(k=5) < rho(k=20)) uses the fresh k = 5 arm in place of the original k = 5 networks; every arm is then trained in S 3 ensembles of one world, so the ensemble composition no longer differs by arm",
+   "secondary": "the same test with the original k = 5 networks (trained in 20-network ensembles) in place of the fresh arm, reported beside the primary",
+   "value_statement": "in wall the per-horizon mean V is flat across k (6.2e-5, 6.8e-5, 5.5e-5 at k 1, 5, 20), so a wall rise of rho with k would follow the frequency of steps where the latent changes predictions (0.07, 0.30, 0.98) and the tail of the stake (p90 dqq about 0, 0.11, 0.76), not its mean; in odour the mean V rises about 3x (7.5e-6 to 2.4e-5) along with the frequency and the tail",
+   "cap_usd": 3.0
+  },
+  "unchanged": "every other part of T_horizon.json, including the measurement at each network's own k and the instrument requirement (a horizon-parameterised latch.py, by amendment, before scoring)",
+  "code": {
+   "analysis": "ba8b495cbb887f17d12eb9aa1a338395d6fa3195dd0526aa8505f74fcba1ce75"
+  }
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "aa578339069e41db88fcef32a0677f3089c086a8a02c9b6084394cdcebe1c055"
+}

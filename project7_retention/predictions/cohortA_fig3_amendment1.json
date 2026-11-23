@@ -1,0 +1,26 @@
+{
+ "experiment": "cohortA_fig3",
+ "amendment": {
+  "amends": [
+   "predictions/cohortA_fig3.json"
+  ],
+  "amends_hashes": {
+   "cohortA_fig3.content_sha256": "d92ecf02050864cabe059de23e474a0877681f817e5179f14958e23a50b981d5",
+   "cohortA_fig3.file_sha256": "4e01e5448c3b075f4b693bcc13ea726ca8fc8d60d3adbc4d4813ed238758f672"
+  },
+  "changes": {
+   "cohort_stage.py": "sha256 08f13c456f9a6ee3736e5459fe93c4e9abfd547a7e976dad5ff8f2c493a2b50f (was 9c57ee45...): (1) a run's world is its own config 'world' name when that is a registered L4 or L4x tag, else the tag of its spec hash, because arena_s4_hd_harmonic1 and l4_arena_s4_hd_staged share one spec hash and the old key would stop staging; (2) --seeds (default 25-29) so the original seeds 20-24 are staged by the same rule. Selection otherwise unchanged. retention_l4.py drive still maps both arena worlds to one tag, so their score files share a name and the second is skipped; both worlds are structural (no eligible state for derived_m4), so no outcome of sections 1-10 changes",
+   "tests/project7_retention/test_retention_l4.py": "sha256 88337494c482615d9f6bb04d74a23931a960d62ef4f4e1b6e4485176f494122e (adds the shared-hash and --seeds test); with tests/project7_retention/test_l4d_analysis.py (4e93f098...): 48 of 48 pass on cpu-angad",
+   "commands.L4d": {
+    "source": "predictions/L4d_amendment1.json (content_sha256 aaf524d3788e9b0cc49861638f1f52b606c9753e71ce070838bd520c26a7608a)",
+    "1_stage": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/l4d_analysis.py stage --seeds 25-29 --mirror-root ~/symm/results/project7 --out ~/symm/results/project7/cohortA_fig3/L4d",
+    "2_score": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/l4d_analysis.py score --root ~/symm/results/project7/cohortA_fig3/L4d --count-table ~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv --cache-root ~/symm/results/project7/L4_scoring_counts_20261120 --jobs 2 --threads 4",
+    "3_analyze": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/l4d_analysis.py analyze --root ~/symm/results/project7/cohortA_fig3/L4d --count-table ~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv"
+   },
+   "contrast_stage": "the parent added L4's contrast stage (contrast_corrected_c0, c5, c10, c20, c40, c80, c144; seeds 25-29) to cohort A. cohort_stage.py --set fig3_L4 selects them: their spec hashes are L4.json entries (checked: the staging map holds all seven contrast tags; the pilot c5 hash maps to contrast_corrected_c5), and L4's contrast runs are source online with report weight 0. The 'not computable' fallback of cohortA_fig3.json for sections 1, 3, 5 and 7 then does not apply; it stays only for a contrast world whose cohort networks are missing from the staging manifest"
+  },
+  "unchanged": "every other part of cohortA_fig3.json: commands 1-4, --window --max-ckpts 10, the count table, the prediction and amendment hashes, the tests and pass rules, the separate reporting"
+ },
+ "content_sha256": "153e0be2e1f0918f7a41f73ff0edef9db499ec99b05c3f9cb7e9e40dde67ddf7",
+ "written_utc": "2026-11-21T09:20:00+00:00"
+}

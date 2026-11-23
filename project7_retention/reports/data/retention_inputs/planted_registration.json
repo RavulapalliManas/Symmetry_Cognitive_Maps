@@ -1,0 +1,47 @@
+{
+ "written_utc": "2026-11-23T11:22:30Z",
+ "experiment": "Planted finite holds in five worlds (parent task, 23 Nov 2026 11:20 UTC, part B)",
+ "status": "written before any planted finite-T run outside y3_wall_n1_r1. The wall T = 0, 3, 10, 30 curves exist and were seen by the writer (latch/review/calib).",
+ "design": {
+  "worlds": [
+   "rooms_translation",
+   "compartments_full",
+   "y3_wall_n1_r1",
+   "y3_odour_n1_r1",
+   "cue_delay_20"
+  ],
+  "T": [
+   0,
+   3,
+   10,
+   30,
+   100
+  ],
+  "new_runs": "T = 0, 3, 10, 30, 100 in the four other worlds; T = 100 in wall; wall T = 10 rerun as a reproduction gate",
+  "reference": "T = inf: the existing ideals latch/ideal/parts_all (validity gates passed at 1e-6)",
+  "instrument": "latch_planted.py (5640551c) network --anchors all --skip-dyn --planted-T T --chunk 40; planted_hold.py 0dfbd591; ideal_ratio.py fb98aac1; scorer planted_score.py 09f709bd"
+ },
+ "rho": "F(T) / F(inf) per causal lag bin with F(inf) >= 0.1; the planted filter drops the same anchors at every T, so this ratio is on matched anchors",
+ "gate": "wall T = 10 rerun: F curve equals the stored calib curve within 1e-9 per bin; else stop and report",
+ "Q1": {
+  "question": "is rho monotone in T at the required median lag in every world",
+  "bar": "rho(T_i+1) >= rho(T_i) - 0.01 over T = 0, 3, 10, 30, 100 and rho(100) - rho(3) >= 0.1, in 5 of 5 worlds"
+ },
+ "Q2a": {
+  "question": "does the same T give the same rho across worlds at each world's own required median lag",
+  "bar": "max - min across the five worlds <= 0.1 for each T in 3, 10, 30, 100",
+  "note": "the required lags differ (4, 6, 14, 23, 37), so an exponential hold fails this bar even with a perfect instrument (T = 10: 0.76 at lag 4, 0.08 at lag 37); failing Q2a means rho at the required lag is not a world-free unit, whatever the cause"
+ },
+ "Q2b": {
+  "question": "the same at matched lag bins (instrument only)",
+  "bar": "per bin and T with at least 3 worlds: spread <= 0.1; the fraction of cells within the bar is reported, no pass threshold"
+ },
+ "consequence": "if Q2a fails, the paper does not compare rho across worlds; Q2b says whether matched-lag comparison would be defensible",
+ "class_bars": "the T (log-interpolated between planted T) at which rho at the required median lag reads 0.8 and 0.3, per world; bounds outside [3, 100]",
+ "exploratory_anchor_subset": "latch_split.py (646855e8) --save-anchors with T = inf in wall and odour gives the anchors the ideal keeps; rho of the 6 stored networks (seeds 20-22, review/split anchors) recomputed on those anchors only, beside the published rho. Reading: a change above 0.1 in a network's rho at the required lag means the network rho is affected by the ideal's anchor selection",
+ "limits": [
+  "one planted network per condition: no seed variance, only anchor counts",
+  "the planted leak mixes the belief inside alias groups each step; evidence arriving after the cue still updates the belief, so the measured curve need not equal 2^(-lag/T)"
+ ],
+ "deadline": "23 Nov 15:30 UTC; unfinished work is named"
+}

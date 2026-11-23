@@ -1,0 +1,14 @@
+{
+ "content_sha256": "a3d36b4752728df65d38bf3a9aa955f5bbfcacd7ed1267a460f17b7d12bf3a31",
+ "experiment": "L5_combination",
+ "prediction": {
+  "experiment": "L5_combination (prediction for the pooled split-order test, L4 A5)",
+  "exploratory": "fit the offset h(lag) on the L4 split times and compare it with the L5 offset over lags 2 to 8; labelled exploratory",
+  "owner_decision": "owner instruction of 20 November 2026: freeze the form only; written before any L4 network was scored",
+  "pooled_test": "Kendall tau between split time and the predicted order, on determined pairs only: pairs of L4 worlds (all registered sweeps pooled) where one world has V (last_room V5 for timed worlds, derived_m4 V5 for contrast) at least as high and a lag no longer than the other, with at least one of the two strictly better. Censored split times are tied last. Per seed; mean tau against 10,000 within-seed permutations; match = mean tau > 0, p < 0.05, tau > 0 in at least 4 of 5 seeds.",
+  "prediction": "split time T follows log T = f(log V - h(lag)) with f decreasing and h rising with lag: a world with higher value and no longer lag splits no later. No numerical value of h is frozen; the model covers delays of 0 to 8 steps only.",
+  "reporting": "the theory figure states that the theory describes the aligned start; one sentence reports the 43 random-weight cells that split where the theory predicts no split",
+  "source": "theory/minimal (per-mode linear model) and the L5 full grid, cpu-angad:~/symm/results/project7/L5_20261119/analysis_full/summary.json: the shift form has the lowest RMS in 31 of 32 simulated slices (0.003 to 0.077 log10 units); the theory covers the aligned initial weights only (227 of 257 finite cells agree within 10%; random weights 34 of 257)"
+ },
+ "written_utc": "2026-11-20T12:09:33+00:00"
+}

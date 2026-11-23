@@ -1,0 +1,14 @@
+{
+ "brief": "docs/brief_full_paper_20261120.md, priority update (figure 5: geometry where views and predictive distance diverge)",
+ "experiment": "G3_rooms",
+ "prediction": {
+  "applicability": "open boxes and arenas are reported with the collinearity diagnostic (g3_collinearity.csv): where rho(pred_k, view) > 0.9 the comparison is reported as cannot distinguish",
+  "basis": "set after the existing-network analysis (geometry_20261120/g3_rooms_effect.json: 41 room networks, primary 0.326 [0.317, 0.334]); the G4 networks are new training runs, not yet scored",
+  "control": "view similarity: rho(net, pred_k5) minus rho(net, predv_k0) > 0, with its 95% t-interval over networks",
+  "direction": "in worlds where predictive distance and view similarity diverge (the translated rooms at room side 6, 12 and 24, G4), network representational distance follows predictive distance (k = 5) beyond view similarity, Euclidean and geodesic distance and the SR",
+  "falsified_if": "the 95% interval of the primary measure includes 0, or the interval of the view control lies at or below 0, in any of the three G4 room worlds trained at 80,000 updates",
+  "primary_measure": "per network, partial Spearman of Euclidean network distance with pred_k5 given vision-only view similarity (predv_k0), Euclidean distance, geodesic distance and the SR (gamma 0.8) (geometry_g3.network_partials, key pred_k5|controls,sr); 95% t-interval over networks per world",
+  "seeds": "20-24 (5) per world (the G4 entries g4_rooms_x1, g4_rooms_x2, g4_rooms_x4)"
+ },
+ "written_utc": "2026-11-20T17:58:56Z"
+}

@@ -1,0 +1,63 @@
+% DRAFT for owner review (23 November 2026). NOT input by main.tex: the owner has not chosen the paper's structure.
+% Figure 1 (symmetry) of the confirmation cohort, scored once. Numbers: project7_retention/analysis/retention_paper_numbers.py
+% (macros \RtS...), inputs in project7_retention/reports/data/retention_inputs/ (y1_outcomes_cohortA.json, y1_shuffle_0.jsonl,
+% y1_shuffle_final.jsonl; part1_fig1_y2.csv for Y2 before training).
+% Source of the verdicts: EXPERIMENT_LEDGER.md, entries "Figure 1 cohort (seeds 25-29) scored once" and its correction.
+% Plain words. Registered verdicts are given by letter; the sham and shuffle comparisons are labelled post hoc.
+% Open for the owner: the definition of the sham index is not restated here (it is the registered comparison for the forbidden
+% index, field forbidden_sham in the per-network files). Geometry (Figure 5, G3, G5) is not in this file.
+\section{Symmetry: the registered Figure 1 does not show that training removes the merges the heading forbids}
+\label{sec:symmetry}
+
+A learner that predicts from what it senses should treat two places alike when no view or movement tells them apart. We test
+this in arenas whose rotations or reflections leave the views unchanged, with a head-direction input that can tell some of the
+rotations apart (Y1) and with mirror and half-turn twins (Y2). The forbidden index is the rate at which a decoder names the
+rotated cell instead of the true one, for rotations that the head-direction input can tell apart. An index of 1 means the code
+cannot tell the rotated cell from the true one, and 0 means it always can. The required index is the same quantity for the
+rotations that no input can tell apart. The confirmation cohort has \RtSCohortNets{} Y1 networks (seeds 25 to 29) and
+$\RtSEightNets$ networks in each of \RtSEightCells{} Y2 cells, and it was scored once.
+
+\paragraph{Figure 1 fails its registered overall falsifier.}
+We give each registered outcome by its letter. O1, that the forbidden index falls with training, reads ``\RtSOOne{}'' (\RtSOOnePass{} of \RtSOOneN{}
+conditions pass). O2, a within-network contrast of the fall of the forbidden index against the required index, reads
+``\RtSOTwo{}'': the pooled contrast is $\RtSTwoContrast$ (95\% interval $\RtSTwoContrastLo$ to $\RtSTwoContrastHi$, $n=\RtSTwoN$
+networks). O3, that the required index stays near 1 after training, reads ``\RtSOThree{}'': the condition means run from
+$\RtSThreeMin$ to $\RtSThreeMax$ in \RtSThreeN{} conditions. O4, that the required index is near 1 at step 0, reads ``\RtSOFour{}'':
+the pooled index is $\RtSFour$ ($\RtSFourLo$ to $\RtSFourHi$, $n=\RtSFourN$). O8, the Y2 rule, reads ``\RtSOEight{}'', and
+\RtSOSevenPass{} of \RtSCohortNets{} Y1 networks pass the registered off-quotient rule. O5, that the forbidden index is partly merged
+at step 0 beyond the sham, reads ``\RtSOFive{}'': it passes in \RtSOFivePass{} of \RtSOFiveN{} conditions. The failing condition is the
+hexagonal arena with twofold symmetry and a first-harmonic head-direction input, where the excess over the sham is $\RtSFiveExcess$
+($\RtSFiveExcessLo$ to $\RtSFiveExcessHi$) and the forbidden index is $\RtSFiveForbidden$ at step 0. O6, that the forbidden index
+first rises before it falls, reads ``\RtSOSix{}'': it is confirmed in \RtSOSixPass{} of \RtSOSixN{} conditions, and one condition fails
+in both seed sets and another passed on the original seeds and fails on the cohort. The registered overall falsifier names O5, and
+the falsifier of O5 says ``in any condition''. By the letter, Figure 1 fails its overall falsifier. That the index of the failing
+condition is near its floor is an explanation found after scoring, and it does not change the verdict.
+
+\paragraph{O2 cannot exclude a general gain in position decoding, and an index near 1 is not merging.}
+The required index is 1 by construction in O3 and O4, so the contrast of O2 is the fall of the forbidden index, up to sampling noise. A general
+gain in position decoding would also pass O2, so the pass could not have failed under that alternative. A code with no place
+information reads about 1 as well: in a shuffled code, post hoc, the forbidden index runs from $\RtSShufFStepMin$ to
+$\RtSShufFStepMax$ at step 0 and from $\RtSShufFFinalMin$ to $\RtSShufFFinalMax$ at the end (\RtSPhN{} conditions), and the required
+index from $\RtSShufRMin$ to $\RtSShufRMax$ (\RtSShufRN{} conditions). An index near 1 alone does not show that two places are
+merged, and this applies to O3 and O4 as well.
+
+\paragraph{Post hoc, the sham falls too, and whether the fall is specific depends on the scale.}
+All of this paragraph is post hoc, from the per-network files of the cohort ($n=\RtSPhSeeds$ networks per condition, \RtSPhN{}
+conditions with a forbidden index). Forbidden minus sham falls from step 0 to the end in \RtSPhExFall{} of \RtSPhN{} conditions
+(upper end of the 95\% interval below zero); in the first-harmonic hexagonal condition it changes by $\RtSPhExHexTwoOne$ ($\RtSPhExHexTwoOneLo$ to
+$\RtSPhExHexTwoOneHi$). Both indices fall. The forbidden index ends at between $\RtSPhForbMin$ and $\RtSPhForbMax$ of its step-0 value,
+and the sham at between $\RtSPhShamMin$ and $\RtSPhShamMax$. On the ratio of seed means, the sham falls further in \RtSPhShamFurther{}
+of \RtSPhN{} conditions and the forbidden index in \RtSPhForbFurther{}. Both registered decisive conditions are among the first group
+(\RtSPhDecisiveInSham{} of 2). On the scale of the difference, the fall has an upper bound below zero in \RtSPhExFall{} of \RtSPhN{}.
+The two scales disagree, so we do not establish that training removes the forbidden merges specifically. The final excess over the
+sham is above zero in \RtSPhFinalExPos{} conditions and at or below zero in \RtSPhFinalExNeg{}.
+
+\paragraph{Y2 shows the kind of symmetry, not learning.}
+Every cohort network passes the Y2 rule in \RtSEightAll{} of \RtSEightCells{} cells: the mirror arena and the rectangle, which are
+equivariant, and the half-turn arena and the rectangle, which are invariant. The rule also holds before training in
+\RtSEightStepZero{} of \RtSEightStepZeroCells{} cells on the original seeds; on the cohort it fails before training in the half-turn
+arena. Y2 identifies the kind of symmetry, and it does not show that training produces it.
+
+\paragraph{Y4, Y5b and Y6 are measures without verdicts.}
+Y4, Y5b and Y6 have no frozen verdict code. They are reported as measures on the original seeds and are not scored as tests here.
+The Y6 shuttle networks were not trained.

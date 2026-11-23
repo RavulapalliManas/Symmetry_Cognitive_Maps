@@ -1,0 +1,266 @@
+{
+ "experiment": "Y3b",
+ "written_utc": "2026-11-20T15:00:10Z",
+ "rule": "light rule of docs/brief_full_paper_20261120.md",
+ "parent": "Y3 (predictions/Y3.json); this file adds the matched-bound arm",
+ "why": "Across the Y3 senses the bound and the delay are confounded (floor: highest bound 0.68 to 0.80 and shortest delay). Here one world per breaking sense is set to a common bound, so the delay differs at fixed information.",
+ "matching": {
+  "statistic": "mean oracle bound on quarter_turn over all steps (500 random-walk paths of 200 steps, seed 0)",
+  "target": 0.44,
+  "accept": 0.01,
+  "knob": "noise (confusion) at the high sampling rate, bisection on [0, 0.5], tolerance 0.005; the vision patch is deterministic, cannot be raised, and is used unchanged (it fixes the target near 0.44)"
+ },
+ "direction": "At matched bound, retention of the break orders by each sense's oracle delay: highest for the shortest delay. Predicted order, shortest delay first: floor > odour > wall > vision.",
+ "primary_measure": "rho of quarter_turn at the V1 payoff onsets (as in Y3.json), final checkpoint (80,000 updates), mean over seeds; delay axis: the mean secondary lag at the payoff onsets (tables/y3b_matched.csv).",
+ "test": "Kendall tau between the four senses' rho and their predicted delay order, per seed: negative in at least 4 of 5 seeds.",
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "n_seeds": 5,
+ "policies": {
+  "random_walk": "these entries",
+  "rodent": "same worlds once the rodent policy is oracle-ready; not in this file"
+ },
+ "note": "y3b_vision_patch has the spec hash of Y3's y3_vision_patch: one set of networks serves both files.",
+ "gpu_estimate": {
+  "new_networks": 15,
+  "updates": 80000,
+  "network_updates_per_s": 800,
+  "gpu_hours": 0.42
+ },
+ "entries": {
+  "y3b_floor": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.44140625,
+     "floor_target": true
+    },
+    "spec_hash": "a8b87772cfdfe780091208f3e358f41482dd68af5dba09aa493611819e34dbe7"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "knob": "floor_confusion",
+    "value": 0.44140625,
+    "N": 1296,
+    "n": 500,
+    "T": 200,
+    "bound": 0.4353620035106704,
+    "bound_n": 100500,
+    "V1": 1.2467306683080113e-05,
+    "V5": 1.1280922252698826e-05,
+    "delay_secondary_mean": 0.0,
+    "delay_secondary_median": 0.0,
+    "delay_secondary_p90": 0.0,
+    "n_onsets": 2090,
+    "delay_primary_median": NaN,
+    "delay_primary_mean": NaN,
+    "dprime": "floor=0.295",
+    "informative": "floor=1.0000",
+    "sense": "floor",
+    "within_accept": true,
+    "calibration_calls": 9,
+    "converged": true
+   },
+   "oracle_source": "y3b/y3b_floor.json"
+  },
+  "y3b_wall": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "wall_pattern": "segment",
+     "wall_confusion": 0.328125,
+     "wall_rate": 0.9,
+     "wall_target": true
+    },
+    "spec_hash": "6b987c9a4506e8ceb20f8fe21bcdc63e384fa16330f8beaddad51fd33c0fd6be"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "knob": "wall_confusion",
+    "value": 0.328125,
+    "N": 1296,
+    "n": 500,
+    "T": 200,
+    "bound": 0.4394595045252193,
+    "bound_n": 100500,
+    "V1": 3.361811691666891e-05,
+    "V5": 2.653823732763829e-05,
+    "delay_secondary_mean": 16.441733277240218,
+    "delay_secondary_median": 6.0,
+    "delay_secondary_p90": 50.0,
+    "n_onsets": 2377,
+    "delay_primary_median": 9.0,
+    "delay_primary_mean": 27.46823727387463,
+    "dprime": "wall=0.796",
+    "informative": "wall=0.2442",
+    "sense": "wall",
+    "within_accept": true,
+    "calibration_calls": 7,
+    "converged": true
+   },
+   "oracle_source": "y3b/y3b_wall.json"
+  },
+  "y3b_odour": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "odour_pattern": "patch",
+     "odour_confusion": 0.5,
+     "odour_p_sniff": 0.6,
+     "odour_target": true
+    },
+    "spec_hash": "8aa5ec16719468b8d41193756729c1e81cd1c62a0ee59bed0989c986644be6e6"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "knob": "odour_confusion",
+    "value": 0.5,
+    "N": 1570,
+    "n": 500,
+    "T": 200,
+    "bound": 0.43973889018288703,
+    "bound_n": 100500,
+    "V1": 2.9679334407100116e-05,
+    "V5": 3.0469293364087084e-05,
+    "delay_secondary_mean": 13.49549121974371,
+    "delay_secondary_median": 0.0,
+    "delay_secondary_p90": 50.0,
+    "n_onsets": 2508,
+    "delay_primary_median": 28.0,
+    "delay_primary_mean": 44.540104413858565,
+    "dprime": "odour=0.771",
+    "informative": "odour=0.1901",
+    "sense": "odour",
+    "within_accept": true,
+    "calibration_calls": 2,
+    "converged": true
+   },
+   "oracle_source": "y3b/y3b_odour.json"
+  },
+  "y3b_vision_patch": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "odour_pattern": "C4",
+     "odour_confusion": 0.1,
+     "odour_target": true,
+     "tint_pattern": "patch",
+     "tint_amount": 0.5,
+     "floor_pattern": "C4",
+     "floor_target": true,
+     "wall_pattern": "C4",
+     "wall_target": true
+    },
+    "spec_hash": "03f65e447a5179977a1678983adc9808b90a5223e6fa443890f956f528e83e80"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "knob": "none (deterministic tint)",
+    "value": null,
+    "N": 2392,
+    "n": 500,
+    "T": 200,
+    "bound": 0.44804643449419573,
+    "bound_n": 100500,
+    "V1": 3.1611025311365587e-06,
+    "V5": 3.598590377075171e-06,
+    "delay_secondary_mean": 35.685857321652065,
+    "delay_secondary_median": 24.0,
+    "delay_secondary_p90": 83.0,
+    "n_onsets": 799,
+    "delay_primary_median": 66.0,
+    "delay_primary_mean": 73.53566958698373,
+    "dprime": "vision=inf",
+    "informative": "vision=0.1901",
+    "sense": "vision",
+    "within_accept": true,
+    "calibration_calls": 0,
+    "converged": null
+   },
+   "oracle_source": "y3/y3_vision_patch.json"
+  }
+ },
+ "content_sha256": "a5652ec98460d68649623f3048e001d071ac1e64260f1d229a677583ce0f9eba"
+}

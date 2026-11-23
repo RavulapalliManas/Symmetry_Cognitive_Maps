@@ -1,0 +1,199 @@
+{
+ "brief": "docs/brief_full_paper_20261120.md, part 2, G3",
+ "entries": {
+  "g3_annulus_s1": {
+   "document": {
+    "N": 1152,
+    "params": {
+     "family": "annulus",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "landmarks": "s1",
+     "seed": 0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "c4bea2675e35e9bb05b958b772434449d4348e6be818c429464b83b6f81338d2",
+    "tag": "g3_annulus_s1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g3_irregular_n8": {
+   "document": {
+    "N": 968,
+    "params": {
+     "family": "irregular",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "notches": 8,
+     "seed": 0,
+     "size": 18,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "9a9bd7c3fbda038eef32762ee725b4dd87a07cf1a6b7727fbb30d900b8102dc7",
+    "tag": "g3_irregular_n8"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g3_loops_l8": {
+   "document": {
+    "N": 540,
+    "params": {
+     "cells": 8,
+     "family": "maze_loops",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "loops": 8,
+     "seed": 0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "66fc7da61cc430ae6c98a38eec663374411f344be0ad5c1becd216e90c034270",
+    "tag": "g3_loops_l8"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g3_mirror": {
+   "document": {
+    "N": 1296,
+    "params": {
+     "family": "mirror",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "size": 18,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "6f6ae159d2372b74006e3cdd51e30aa9d1cd9d8b509b3e0e61c393bbd4edd642",
+    "tag": "g3_mirror"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g3_rectangle": {
+   "document": {
+    "N": 864,
+    "params": {
+     "family": "rectangle",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "height": 12,
+     "seed": 0,
+     "vision_sigma": 0.0,
+     "width": 18
+    },
+    "spec_hash": "850453e45be0ee78b6450c001691de908076498fc0a4efd4001d770ec571d963",
+    "tag": "g3_rectangle"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g3_tree_c8": {
+   "document": {
+    "N": 508,
+    "params": {
+     "cells": 8,
+     "family": "maze_tree",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "64fbd75dfae76f3d8f98f7e7b77408e8c56ac000e4f86d6132dffcfdff9a577a",
+    "tag": "g3_tree_c8"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "experiment": "G3",
+ "prediction": {
+  "built_on": "cpu-angad:~/symm/repo, layouts.py md5 418ec56e90948f6afd8807586c668385; spec hashes rebuilt there",
+  "direction": "network representational distance follows the predictive distance d_5 after Euclidean distance, geodesic distance and plain visual similarity are partialled out (partial Spearman > 0), and a regression with d_5 predicts held-out layout families better than one without it",
+  "launch": "python -m project7_retention.training.launch --experiment G3 --predictions project7_retention/predictions/G3.json --run --runs /workspace/runs (needs EXPERIMENTS['G3'] = [{{}}] in launch.py: trainer workstream)",
+  "policy": "random walk now; rodent-like arm when policies/rodent.py exists",
+  "primary_measure": "per network, partial Spearman of Euclidean network distance with d_5 given Euclidean, geodesic and visual similarity (vision-only d_0), over place pairs; secondary: leave-one-family-out gain in Spearman (full minus spatial-and-visual)",
+  "seeds": "20-24 (5) per world",
+  "worlds": "new layout families for G3: annulus s1, rectangle (compass uninformative), mirror, irregular (8 notches), perfect maze (8 x 8), maze with 8 loops. The analysis also uses the G1, G2, G4, G5 networks and the 230 existing networks (predictions/G3_predictive_distance.json)"
+ },
+ "written_utc": "2026-11-20T13:57:44Z"
+}

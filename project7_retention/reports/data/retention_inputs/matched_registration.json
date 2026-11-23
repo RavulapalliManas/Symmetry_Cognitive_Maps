@@ -1,0 +1,22 @@
+{
+ "written_utc": "2026-11-23T12:09:54Z",
+ "experiment": "Matched-anchor robustness check of the part A confirmation (parent, 23 Nov 2026)",
+ "status": "written before any matched-anchor value on the 45 confirmation networks. Known when written: part A's results (three tests passed, Holm p 0.0059 each) and the subset check on 6 original networks of seeds 20-22, where all six rho values rose (largest +0.072). No matched value exists for arm L or arm E.",
+ "networks": "the 45 networks of confirm_registration.json (sha256 5604b78b): seeds 23-31; wall original, L, E; odour original, L",
+ "measure": "rho on only the anchors the arm's own planted ideal keeps (finite ideal projection): network F and ideal F on the same anchors per causal lag bin (at least 200 anchors), ideal_ratio.rho_curve, value at the required median lag (14 wall, 23 odour). Ideals: the original and L share the wall or odour mask (latch/planted/mask); E has its own (gain-patched T = inf run)",
+ "instrument": {
+  "per_anchor": "latch_split.py 646855e8 network --anchors all --skip-dyn --save-anchors through matched_latch.py 0dec8432 (--arm-e for E)",
+  "scorer": "matched_score.py 782db721, anchor_subset.py 1fd0efdc, confirm_score.py 418f0226, ideal_ratio.py fb98aac1"
+ },
+ "gates": [
+  "per network: the F curve over all anchors from the saved per-anchor file equals part A's stored F curve within 1e-9 in every bin, and the anchors equal the ideal's; a network that fails counts as missing (difference 0 in the test) and is listed",
+  "per arm: the ideal's kept-anchor curve equals its stored ideal curve within 1e-9"
+ ],
+ "tests": "the same three paired-by-seed one-sided exact sign-flip tests (L > original wall, L > original odour, E < original wall), Holm over the three, alpha 0.05; sensitivity on seeds 25-31, outside the family",
+ "consequence_stated_in_advance": "Any test that fails on matched anchors (Holm p > 0.05) is reported beside its registered pass, and the paper then calls that contrast not robust. A test that passes is reported as robust to the anchor subset only; it is not a new confirmation.",
+ "reported": "per network published and matched rho; the three tests; per arm the share of anchors kept, the share of the dqq weight kept, and the share kept in the required-lag bin",
+ "limits": [
+  "kept anchors are those whose donor belief survives the later evidence, so the subset is selected by the ideal and the result holds on that subset only",
+  "the same networks as part A, so this is a robustness check and not an independent replication"
+ ]
+}

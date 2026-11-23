@@ -1,0 +1,23 @@
+{
+ "written_utc": "2026-11-22T15:45:07Z",
+ "experiment": "ideal-referenced hold table (parent, ledger 'Review checks final', 22 Nov 2026), replacing the suspended T_abs/T_rel reading of hold_table.json",
+ "status": "registered before any planted-ideal run in any hold-table world and before any ratio was computed",
+ "reference": "the planted perfect Bayes filter of each world (planted_hold.OracleCore, eps = 0: no leak), measured with the same instrument as the networks: latch_planted.py network --anchors all --skip-dyn --planted-T inf on the world's latch/table/oracle_all_<tag> file (same anchors and donor keys; the random pick among the <= 4 donors per key uses seed 9000, so it differs from the networks' picks)",
+ "worlds": {
+  "built": ["rooms_translation (N 400)", "y3_floor_n1_r2 (1,296)", "y3_odour_n1_r1 (1,570)", "y3_wall_n1_r1 (1,296)", "y3_vision_patch (2,392; float vision, sigma 0, offset 0: exact match valid)", "y3b2_wall (1,296)", "y3b2_odour (1,570)", "compartments_full (328)", "cue_delay_10 (86)", "cue_delay_20 (126)"],
+  "adapters": "A3 worlds have no hd input column: the planted filter skips the heading likelihood when the layout has none (the oracle uses no hd channel there either); float channels compare the encoded value minus the column offset with the table (S2's payoff column has offset 0.5).",
+  "not_built": {"s2_odour_L8": "memory: N = 3,876 gives dense transitions 4 x 3,877^2 x 8 B = 481 MB and a donor pool of up to 4 x 4 x N x (N + 1) x 8 B = 1.9 GB, above the 1,900 MB cap together; a sparse-transition, float32-pool variant would need its own validation. Its oracle is also still running. Reported as not built."}
+ },
+ "validity_gate_per_world": "before its ideal run, every built world passes planted_hold validate: the planted filter's posterior on the world's latent equals oracle.run's within 1e-6 on 40 held-out paths; a world that fails is excluded and reported",
+ "ratio": "rho(bin) = F_network(bin) / F_ideal(bin) per causal lag bin, for each of the 3 networks at 80,000 and the 3 at step 0 (latch/table/parts_all), only bins where F_ideal >= 0.1 (a near-zero ideal makes the ratio meaningless; such bins are counted and listed); rho at a lag by linear interpolation between bins as latch.f_at; L_half = the first lag at which rho falls below 0.5 (interpolated; censored at the last bin with F_ideal >= 0.1).",
+ "bars": {
+  "by_construction": "rho of the ideal itself is 1 in every bin",
+  "holds like the ideal": "median over the 3 networks of rho at the world's required median lag >= 0.8, and L_half beyond the required p90 lag or censored",
+  "partial": "0.3 <= median rho at the required median lag < 0.8",
+  "does not hold": "median rho at the required median lag < 0.3",
+  "not covered": "no bin with F_ideal >= 0.1 brackets the required median lag (reported, no class)",
+  "why these values": "0.8 tolerates a 20% shortfall against the ideal switch; 0.3 is under a third of it, too little to carry the distinction in the network's predictions; the band between is partial"
+ },
+ "also_reported": "rho per bin with n per bin, the untrained networks' rho, F_ideal per bin, and the ideal's T_abs/T_rel (the instrument ceiling per world)",
+ "rules": "4 threads, nice 19, guarded_run 1,900 MB cap, shared slot lock, load guard 40; outputs latch/ideal/"
+}

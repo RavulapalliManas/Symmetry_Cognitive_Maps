@@ -1,0 +1,94 @@
+{
+ "experiment": "T_extended_training",
+ "registration": {
+  "written_utc": "2026-11-22T17:33:24Z",
+  "decided_by": "parent agent under the owner's delegation (intervention 13, ledger \"Parent synthesis, 22 Nov ~18:00 UTC\")",
+  "question": "Is the short hold in Y3 wall and odour a finite-training plateau (value sets the speed) or an equilibrium floor? Continue the same networks with their optimiser state for 4x the original budget.",
+  "networks": {
+   "worlds": [
+    "y3_wall_n1_r1",
+    "y3_odour_n1_r1"
+   ],
+   "seeds": [
+    20,
+    21,
+    22
+   ],
+   "parents": {
+    "y3_wall_n1_r1|20": "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61665755/runs/Y3/054a9afd6f04de86/seed_20",
+    "y3_wall_n1_r1|21": "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61665755/runs/Y3/054a9afd6f04de86/seed_21",
+    "y3_wall_n1_r1|22": "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61665755/runs/Y3/054a9afd6f04de86/seed_22",
+    "y3_odour_n1_r1|20": "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61665759/runs/Y3/992ea876563cbcb0/seed_20",
+    "y3_odour_n1_r1|21": "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61665759/runs/Y3/992ea876563cbcb0/seed_21",
+    "y3_odour_n1_r1|22": "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61665759/runs/Y3/992ea876563cbcb0/seed_22"
+   },
+   "parent_ckpt80000_sha256": {
+    "y3_wall_n1_r1|20": "f806088c8b49c25a8ffe614b982f905bcbfa992d8f8135621dbcae45728084d3",
+    "y3_wall_n1_r1|21": "b14ffcb085737fb060185d58be65fb456a632fdb6c949f92331dfd4c3bf87258",
+    "y3_wall_n1_r1|22": "a6942e63065e63766cfcb470b3062c4c1cbec2f613fbdbbc90faf4436344081c",
+    "y3_odour_n1_r1|20": "c16938f7ce8b5b8b2ffd943548ad217d45e50700037765fbd4802d0137170e14",
+    "y3_odour_n1_r1|21": "7832b45f79ee1dd3b6a534bc3ecaa06b3c1b22f3de896613dc996b490370779d",
+    "y3_odour_n1_r1|22": "ea59867723133ae9cacc3812e904fd13ae2410b932531b21b3e523cfd1c62814"
+   },
+   "resume_files": {
+    "y3_wall_n1_r1": {
+     "path": "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61665755/runs/Y3/resume_e9620372acda7dfc.pt",
+     "sha256": "8f9dc0b201d26e728a0ab249972323ccc7437d1ac423b48d7a69bb09dcfca2df",
+     "step": 80000,
+     "ensemble": "20 networks: the four wall (or odour) worlds x seeds 20-24"
+    },
+    "y3_odour_n1_r1": {
+     "path": "/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_61665759/runs/Y3/resume_6b3057e62af13ca7.pt",
+     "sha256": "d245a7ac191766e2f2832f8a08c885f84cd8c3b1d2345ab97333fc603381b3b7",
+     "step": 80000,
+     "ensemble": "20 networks: the four wall (or odour) worlds x seeds 20-24"
+    }
+   }
+  },
+  "continuation": {
+   "from_step": 80000,
+   "to_step": 320000,
+   "added_updates": 240000,
+   "settings": "the original Y3 settings (Y3.json entries, hidden 500, k 5, batch, RMSprop groups and their constant learning rates, clip, noise, random-walk policy); no learning-rate schedule exists, so the rate is unchanged by the longer run",
+   "state": "the 6 networks' stacked parameters and RMSprop state taken from the step-80,000 resume files (the ensemble dimension sliced to the 6 networks, one ensemble per world, S = 3), or the full 20-network ensembles if slicing is not implemented; the training noise after the slice is drawn for the new ensemble (the original ensemble's stream is not continued); recorded",
+   "checks_before_launch": [
+    "the sliced parameters at step 80,000 equal each parent network's ckpt_80000.pt model tensors bit for bit",
+    "the sliced RMSprop state equals the slice of the saved state",
+    "a new output folder (the parents hold ckpt_final.pt and are never written); config records parent run, resume file and its sha256"
+   ],
+   "checkpoints": "160,000 and 320,000, plus the training schedule's usual intermediate checkpoints"
+  },
+  "primary": {
+   "outcome": "the weights agent's ideal-referenced hold ratio rho at the world's required median lag (latch.py --anchors all, ideal_ratio.py), at 80,000 (the parents' ckpt_80000), 160,000 and 320,000, per network",
+   "instrument": {
+    "latch_py_sha256": "3a0e2186c4a95ff85fc3beb53a4af3577f531bcc4cba951d13a661a1b73ab208",
+    "ideal_ratio_py_sha256": "fb98aac17ae97bc47bf6e3d5e82122ef14673685a9798ed94d1b8f65a1dde5a9",
+    "note": "the hashes of the files on cpu-angad at writing; the parent named latch.py 3a0e2186 and \"ideal_ratio.py fixed version\"; a different ideal_ratio.py at scoring time needs an amendment before any continued network is scored"
+   },
+   "baseline": "the parent's values at 80,000: rho 0.262 (wall), 0.034 (odour), recomputed on these 6 networks",
+   "test": "per network, delta = rho(320k) - rho(80k); the mean over the 6 networks with a 95% t-interval (df 5); per world the mean over 3 networks reported (df 2, wide)",
+   "readings": {
+    "finite_training_plateau": "rho rises: the mean rho at 320,000 above 0.3 in a world, or the 6-network delta interval above 0 with rho(80k) <= rho(160k) <= rho(320k) in the world means (value sets the speed of learning, the endpoint is not reached at 80,000)",
+    "equilibrium_floor": "rho flat: the delta interval contains 0 and neither world mean exceeds 0.3 at 320,000",
+    "falling": "the delta interval below 0: reported as observed (continued training erodes the hold)"
+   }
+  },
+  "theory": {
+   "source": "theory/minimal/NOTES.md 3.5-3.8",
+   "closed_form": "with b frozen and a = c, u(t) = S e^(2St) / (S/u0 - G + G e^(2St)), S = s b^D: logit(u/u_inf) is linear in training time with slope 2S, and the asymptote S/G does not depend on the value (3.6)",
+   "quantitative_4x": "not derived: S (cue-payoff correlation times b^D) is not mapped onto the Y3 networks, and with b free at D >= 3 the flow has an escape plateau whose approximation failed (3.8, fitted slope 0.09 against the predicted 2)",
+   "secondary_extrapolation": "if the weights agent computes rho at checkpoints 31,063, 49,850 and 80,000 before the 160,000 checkpoint is scored: fit logit(rho) linear in updates over those checkpoints per network and extrapolate to 160,000 and 320,000; reported beside the measured values; a descriptive check of the logistic speed law, not a test"
+  },
+  "compute": {
+   "cap_usd": 2.0,
+   "launch_by_utc": "2026-11-22T22:00:00Z",
+   "estimate": "from the resume files' recorded times (80,000 steps: S 5 840 s, S 10 1,358 s, S 20 2,194 s; about 6.5 + 1.0 S ms per ensemble step): two S = 3 ensembles x 240,000 steps = 1.3 GPU h alone, up to 2.5 h on a shared GPU; the full 20-network ensembles would take 3.6 GPU h alone",
+   "quote": "the trainer's, sent with the hash"
+  },
+  "code": {
+   "writer": "c6f1dd08d5af148a93f19821885aaee6e584ffd6513a0c2fc071fdcd2b78008b"
+  }
+ },
+ "content_sha256_rule": "sha256 of json.dumps(registration, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "2781342cfa9768709e73c5b26bbbee09e0eaeff86ec22e81482ec3e08ce614f9"
+}

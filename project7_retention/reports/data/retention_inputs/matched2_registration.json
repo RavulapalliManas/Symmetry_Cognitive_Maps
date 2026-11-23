@@ -1,0 +1,26 @@
+{
+ "written_utc": "2026-11-23T12:26:34Z",
+ "experiment": "Matched-anchor values for the GRU control and extended training (parent, 23 Nov 2026, last job)",
+ "status": "written before any matched-anchor value on a GRU or continued network. Known when written: all-anchor results of both; the matched-anchor confirmation (wall small shifts both ways, odour rises in 18 of 18 networks); the 6 original networks of seeds 20-22 on matched anchors. The original values at 80k are therefore known.",
+ "networks": {
+  "gru": "y3_wall_n1_r1 and y3_odour_n1_r1 seeds 20-24, y3_vision_patch seeds 20-22, ckpt_80000 (runs of arms_registration.json and confirm_registration.json)",
+  "originals": "the same worlds and seeds, on the same mask: wall and odour seeds 20-22 from latch/review/split, seeds 23-24 from latch/matched/orig, vision seeds 20-22 run now",
+  "extended": "T_extended_training runs (run folders selected by path as in latch/extended/run_ext.sh) at 160,000 and 320,000; 80,000 is the parents' ckpt_80000 (the registered baseline)"
+ },
+ "measure": "rho at the required median lag (14 wall, 23 odour, 21 vision) on only the anchors the planted ideal keeps, network and ideal F on the same anchors; wall and odour masks from latch/planted/mask, the vision mask from a T = inf latch_split run at chunk 20 (the ideal's chunk)",
+ "gates": [
+  "per network the all-anchor curve equals the stored part within 1e-9 and the anchors equal the ideal's; failures listed, values reported as missing",
+  "each ideal's kept-anchor curve equals its stored curve within 1e-9",
+  "the all-anchor extended test reproduces extended_score.json (delta within 1e-9 and identical readings), else no matched reading is reported"
+ ],
+ "extended_test": "as T_extended_training.json: per network Delta = rho(320k) - rho(80k), 6-network mean with a 95% t-interval (df 5), per-world means (df 2); readings finite_training_plateau, equilibrium_floor, falling by the registered rules. The registered all-anchor verdict stays; matched readings are reported beside it and any changed reading is named. The 0.3 bar inside the plateau rule is the registered one and was never calibrated.",
+ "gru": "values only, per network; no test (there is no registered rho test for GRU)",
+ "instrument": {
+  "per_anchor": "latch_split.py 646855e8 network --anchors all --skip-dyn --save-anchors through matched_latch.py 0dec8432",
+  "scorer": "matched2_score.py 71a04689, anchor_subset.py 1fd0efdc, ideal_ratio.py fb98aac1, ext_score.py 5bb53174"
+ },
+ "limits": [
+  "the kept anchors are chosen by the ideal",
+  "n = 3 per world for extended training and vision; descriptive for GRU"
+ ]
+}

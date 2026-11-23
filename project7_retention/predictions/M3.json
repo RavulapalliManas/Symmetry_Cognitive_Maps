@@ -1,0 +1,127 @@
+{
+ "experiment": "M3",
+ "written_utc": "2026-11-20T13:09:26Z",
+ "brief": "docs/brief_full_paper_20261120.md, part 3, M3",
+ "entries": {
+  "l4_cue_lag_refractory_L8": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "e1e34676ff5efa505f5146fe336b05e90bee948923cd5afb8a375e26e607761c",
+    "tag": "l4_cue_lag_refractory_L8"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_cue_lag_refractory_L32": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 32,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "eacd62f7595c4eaaf374023c46f5e9afa97309d39a1d44401920a7b3dd458f85",
+    "tag": "l4_cue_lag_refractory_L32"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "prediction": {
+  "direction": "retention of last_room rises with the auxiliary weight: the delay is a learning problem, not a capacity limit",
+  "primary_measure": "last_room retention: rho at lag 4 and the half-life on both oracle lags, final checkpoint, against weight",
+  "seeds": "20-24 (5) per weight and world",
+  "auxiliary": "a readout from the hidden state predicts the sign of the pending payoff (bridge.payoff_labels: last_room at timer j = 0 .. L - 1, -1 elsewhere) with cross-entropy at weights 0, 0.01, 0.1, 1 (train.py tag:seed@w), one ensemble per world graph",
+  "labels": "cpu-angad:~/symm/results/project7/M3_labels_20261120/M3_payoff_labels.npz (keys = tags)",
+  "launch": "python -m project7_retention.training.launch --experiment M3 --predictions project7_retention/predictions/M3.json --run --runs /workspace/runs --report-labels <M3_payoff_labels.npz>"
+ },
+ "shared_networks": {
+  "decided": "2026-11-20, parent session (throughput workstream finding): train each identically configured network once",
+  "networks": [
+   {
+    "tags": [
+     "l4_cue_lag_refractory_L8",
+     "l4_cue_lag_refractory_L32"
+    ],
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "M1_arm": "full BPTT control (no tbptt, path_len 200, batch 8)",
+    "M3_arm": "report weight 0",
+    "trained_in": "M3",
+    "M1_ensemble_not_trained": "a801806e7924"
+   },
+   {
+    "tags": [
+     "rooms_translation"
+    ],
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "M1_arm": "full BPTT control",
+    "M7_arm": "500 units, report weight 0",
+    "trained_in": "M7",
+    "M1_ensemble_not_trained": "653493eeb3d6"
+   }
+  ],
+  "difference": "The trained copies carry a report head (nn.Linear(hidden, n_classes of the label file)) and 'report' in their config, so their config hash differs from the M1 plan. At report weight 0 the head gets zero gradient and never feeds the core; the core initialisation (drawn before the head) and the data are the same. Training noise and anchors are drawn per ensemble, so the realisation differs from the one the M1 ensemble would have drawn; this holds for any ensemble packing.",
+  "lookup": "M1 analyses read these 15 networks by (tag, seed) from the M3 and M7 runs folders."
+ }
+}

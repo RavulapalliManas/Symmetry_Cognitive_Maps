@@ -1,0 +1,48 @@
+{
+ "purpose": "inputs of project7_retention/analysis/methods_paper_numbers.py (paper section 08)",
+ "files": [
+  {
+   "file": "cohortA_checks_SUMMARY.json",
+   "sha256": "530865515f58d4d720567c4bdfe3b3d0f30d75d689be380f40b24dd6d004ccf1",
+   "source": "cpu-angad:~/symm/results/project7/cohortA_20261121/checks/SUMMARY.json",
+   "copied_utc": "2026-11-21T17:05:56+00:00"
+  },
+  {
+   "file": "L4_config_cue_lag_L32_seed20.json",
+   "sha256": "dd5cd2b46a5d4f02614274b10f915d62635b0326dfbbe2afbfd39fa0fbe166d3",
+   "source": "cpu-angad:~/symm/results/project7/gpu_mirror_61130084/runs/L4/09a82b4a34abdd44/seed_20/config.json",
+   "copied_utc": "2026-11-21T17:05:56+00:00"
+  },
+  {
+   "file": "L4_config_rooms_translation_seed20.json",
+   "sha256": "f86d65047f52135626c488b655089279da5813b461429921438bd1e4bd10f8bc",
+   "source": "cpu-angad:~/symm/results/project7/gpu_mirror_61130084/runs/L4/ab6797274e6da3a7/seed_20/config.json",
+   "copied_utc": "2026-11-21T17:05:56+00:00"
+  },
+  {
+   "file": "deviations_excerpt.txt",
+   "sha256": "dd112c850500baa7ada5626bb571523d96c9ce2383301a7f89c9461f78bdd6c1",
+   "source": "verbatim lines: project7_retention/predictions/AMENDMENT_LOG.md 44-76 (sha256 707d9572c16dedd3af6598708a727080d97ce888a73e948d07c03fd40f042add); EXPERIMENT_LEDGER.md 3490-3493 (sha256 4d6a3c8a8da8993a088307ddcb84aa92c09ad4b40651d02f0f464419317552fc)",
+   "copied_utc": "2026-11-21T17:27:05+00:00"
+  },
+  {
+   "file": "init_check_output.txt",
+   "sha256": "f4dc6f8c426de789a4a2df899b2fff9acd35f8b05ed00951a13da055a3dafd3e",
+   "source": "cpu-angad:~/symm/results/project7/init_check_20261121/init_check_output.txt",
+   "copied_utc": "2026-11-21T17:31:14+00:00"
+  },
+  {
+   "file": "init_check_MANIFEST.sha256",
+   "sha256": "581183fe2f8ce4eaae7291f99a07e2514bcb0ab9c71a55ace868e92e912d38d7",
+   "source": "cpu-angad:~/symm/results/project7/init_check_20261121/MANIFEST.sha256",
+   "copied_utc": "2026-11-21T17:31:14+00:00"
+  },
+  {
+   "file": "gpu_hours_ensembles.csv",
+   "sha256": "c1e90ae559c483714f9fe780ee44434af33b2b53f88085d85f7ea14a05a5b21a",
+   "source": "cpu-angad:~/symm/scratch/paper_numbers_20261121/gpu_hours_ensembles.csv",
+   "made_by": "methods_paper_numbers.py gpu-extract --root ~/symm/results/project7, run on cpu-angad 2026-11-21, nice 19, 4 threads, 1,900 MB cap, maxrss 38 MB, exit 0; reads gpu_mirror_*/runs/**/training_log.json (logs not copied); console listing in gpu_extract.log (sha256 a47a850d1b8b8088...) beside the table",
+   "copied_utc": "2026-11-21T17:35:52+00:00"
+  }
+ ]
+}

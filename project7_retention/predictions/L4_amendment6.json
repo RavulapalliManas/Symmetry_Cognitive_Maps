@@ -1,0 +1,44 @@
+{
+ "amendment": {
+  "amends": [
+   "predictions/L4.json",
+   "predictions/L4_amendment1.json",
+   "predictions/L4_amendment2.json",
+   "predictions/L4_amendment3.json",
+   "predictions/L4_amendment4.json",
+   "predictions/L4_amendment5.json"
+  ],
+  "amends_hashes": {
+   "L4_amendment5.content_sha256": "f12120f9683e1bcbdf3cff4a2f02bda869cbd3d1daccf5bd3670cc1b7c0dcaab"
+  },
+  "fallback": "if last_room is not scorable (amendment 4) in the payoff worlds, a payoff-amplitude sweep in the cue-lag family (cue and lag fixed at L = 8, a = 0 and three levels whose last_room value spans at least 10-fold) is registered in its own prediction file and trained only if an oracle-only recount shows its last_room scorable under amendment 4",
+  "lags": "last_room is a named latent: both oracle lags (lag_moved, lag_discriminating) as registered, and A2 (a claim must hold under both) applies. derived_m4 (contrast) keeps amendment 5 (secondary lag only).",
+  "owner_decision": "owner instruction of 20 November 2026, given before any L4 network was scored (EXPERIMENT_LEDGER.md section 27); 0 L4 networks scored",
+  "reason": "Under amendment 5 the confirmatory value test rested on the contrast sweep alone, where the junction view is both the cue and the payoff: raising contrast raises value and input salience together, so a rise in retention could be salience. The payoff sweep was built to avoid this (fixed cue). It failed scorability only because derived_m4 in the timed worlds is the joint class side x last_room, while the sweep changes last_room only.",
+  "rule": "each sweep's confirmatory target is the variable the sweep was built to change, confirmed from the information sheets alone by the manipulation criterion (decision D4): the manipulated quantity changes as designed (value at least 10-fold for a value sweep) while the bound and the delay (or, for the cue-lag sweep, the value) stay within tolerance. The check uses no network output.",
+  "scoring": "eligibility (within-twin bound >= 0.99), balance, the lag-4 count rule and the amendment-4 scorable rule and path remedy apply unchanged to every target",
+  "supersedes": "the amendment-5 exploratory last_room analysis (derived_m4 marginal) is superseded by the confirmatory named last_room target; amendment-5 statements that the payoff-sweep A1 is not computable are withdrawn, pending the amendment-4 recount on last_room",
+  "targets": {
+   "contrast_sweep": {
+    "check": "V5 2.98e-10 (c5) to 2.47e-7 (c144), 829-fold; side bound 0.7953 fixed",
+    "status": "confirmatory (A1), with the salience confound stated in every report",
+    "target": "derived_m4 (equal to side on every alias group in these worlds)"
+   },
+   "cue_lag_sweep": {
+    "check": "delay L = 2, 4, 8, 16, 32; value at the prediction step 1.0887e-4 to 1.1123e-4 and cue bound 0.8974 to 0.9016 (sweeps_20261119, EXPERIMENT_LEDGER.md section 20). The sheet V5 is lower at L = 2 (6.417e-8) and L = 4 (1.925e-7) than at L = 8 to 32 (3.06e-7 to 3.21e-7), because the 5-step horizon then reaches past the payoff; recorded, not a failure of the registered held quantity.",
+    "status": "confirmatory (A5 delay split order)",
+    "target": "last_room (named latent; cue identity)"
+   },
+   "payoff_sweep": {
+    "check": "V5 of last_room 3.208e-7 (v1 = l4_cue_lag_refractory_L8) to 4.661e-6 (v16), 14.53-fold; bound 0.9995 in all five worlds; lag L = 8 fixed (information sheets, derived_20261119)",
+    "status": "confirmatory (A1)",
+    "target": "last_room (named latent; cue identity)"
+   }
+  },
+  "unchanged": "every other registered rule",
+  "value_claim": "a value claim requires the A1 rise in both the payoff sweep and the contrast sweep. Each sweep gives a one-sided Wald p for a positive fixed slope; Holm correction across the two at family alpha 0.05 (smaller p <= 0.025, larger p <= 0.05), plus the registered per-seed condition (positive slope in at least 4 of 5 seeds) in each sweep"
+ },
+ "content_sha256": "bc739c617a0890afb47b6df380f8cfd4439dedac9fbdf3d295e71b268ce22be6",
+ "experiment": "L4_amendment6",
+ "written_utc": "2026-11-20T10:34:48+00:00"
+}

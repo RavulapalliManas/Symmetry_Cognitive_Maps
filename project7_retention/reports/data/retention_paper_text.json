@@ -1,0 +1,1147 @@
+{
+ "RtCarVerdict": {
+  "description": "registered primary of T_carpenter_twin (pass only at 5 of 5 pairs)",
+  "text": "fails"
+ },
+ "RtClVerdFour": {
+  "description": "registered verdict of H4",
+  "text": "not supported"
+ },
+ "RtClVerdHold": {
+  "description": "registered verdict of H_hold",
+  "text": "not separated"
+ },
+ "RtClVerdOne": {
+  "description": "registered verdict of H1",
+  "text": "supported"
+ },
+ "RtClVerdSeven": {
+  "description": "registered verdict of H7",
+  "text": "supported"
+ },
+ "RtClVerdSix": {
+  "description": "registered verdict of H6",
+  "text": "supported"
+ },
+ "RtClVerdThree": {
+  "description": "registered verdict of H3",
+  "text": "contradicted"
+ },
+ "RtClVerdTwo": {
+  "description": "registered verdict of H2",
+  "text": "contradicted"
+ },
+ "RtExtFloor": {
+  "description": "registered reading: equilibrium floor",
+  "text": "false"
+ },
+ "RtExtOdourMonotone": {
+  "description": "registered monotone clause, odour",
+  "text": "false"
+ },
+ "RtExtPlateau": {
+  "description": "registered reading: finite-training plateau",
+  "text": "true"
+ },
+ "RtFConTarget": {
+  "description": "target of the contrast scores",
+  "text": "derived_m4, secondary lag, raw rho at lag 4"
+ },
+ "RtFConTauVerdict": {
+  "description": "A5 contrast, registered verdict",
+  "text": "match"
+ },
+ "RtFConVerdict": {
+  "description": "registered verdict of the contrast A1 test",
+  "text": "rise"
+ },
+ "RtFCueAVerdict": {
+  "description": "A5 cue-lag, registered verdict",
+  "text": "no match"
+ },
+ "RtFLxVerdict": {
+  "description": "six-lag A5, registered verdict",
+  "text": "no match"
+ },
+ "RtFOConTauVerdict": {
+  "description": "A5 contrast, original seeds, registered verdict",
+  "text": "match"
+ },
+ "RtFOConVerdict": {
+  "description": "registered verdict of the contrast A1 test, original seeds",
+  "text": "rise"
+ },
+ "RtFOCueAVerdict": {
+  "description": "A5 cue-lag, registered verdict",
+  "text": "no match"
+ },
+ "RtFOLxVerdict": {
+  "description": "six-lag A5, registered verdict",
+  "text": "no match"
+ },
+ "RtFOPayAVerdict": {
+  "description": "A5 payoff, registered verdict",
+  "text": "no match"
+ },
+ "RtFOPayRecorded": {
+  "description": "status of the payoff test in the record of the original seeds (code defect)",
+  "text": "not computable"
+ },
+ "RtFOPayVerdict": {
+  "description": "verdict of the corrected payoff test on the original seeds",
+  "text": "inconclusive"
+ },
+ "RtFOPoolAVerdict": {
+  "description": "pooled split order, registered verdict",
+  "text": "match"
+ },
+ "RtFOValueClaim": {
+  "description": "registered value claim on the original seeds",
+  "text": "not supported"
+ },
+ "RtFPayAVerdict": {
+  "description": "A5 payoff, registered verdict",
+  "text": "no match"
+ },
+ "RtFPayTarget": {
+  "description": "target of the payoff scores",
+  "text": "last_room:lag_moved"
+ },
+ "RtFPayVerdict": {
+  "description": "registered verdict of the payoff A1 test",
+  "text": "inconclusive"
+ },
+ "RtFPoolAVerdict": {
+  "description": "pooled split order, registered verdict",
+  "text": "no match"
+ },
+ "RtFValueClaim": {
+  "description": "registered value claim (Holm over contrast and payoff)",
+  "text": "not supported"
+ },
+ "RtGCOneAll": {
+  "description": "O1, all three room sizes, cohort A seeds",
+  "text": "fail"
+ },
+ "RtGCOnePassRoomsFour": {
+  "description": "O1 rule for g4_rooms_x4, cohort A seeds",
+  "text": "fail"
+ },
+ "RtGCOnePassRoomsOne": {
+  "description": "O1 rule for g4_rooms_x1, cohort A seeds",
+  "text": "pass"
+ },
+ "RtGCOnePassRoomsTwo": {
+  "description": "O1 rule for g4_rooms_x2, cohort A seeds",
+  "text": "fail"
+ },
+ "RtGCRegistration": {
+  "description": "registration file named in the summary, cohort A seeds",
+  "text": "predictions/cohortA_fig5.json"
+ },
+ "RtGCThreePass": {
+  "description": "O3_second_field_barrier_minus_open rule, cohort A seeds",
+  "text": "pass"
+ },
+ "RtGCTwoPass": {
+  "description": "O2_elongation_a4_minus_a1 rule, cohort A seeds",
+  "text": "pass"
+ },
+ "RtGFFreezeFile": {
+  "description": "G5_analysis_v1.json file sha256, first 8 hex (frozen before scoring)",
+  "text": "1f848c23"
+ },
+ "RtGFFreezeWritten": {
+  "description": "G5_analysis_v1.json written_utc",
+  "text": "2026-11-23T12:51:23Z"
+ },
+ "RtGFRule": {
+  "description": "status of the G5 registration",
+  "text": "direction registered, no pass rule"
+ },
+ "RtGFViewLabel": {
+  "description": "label of the G5 view rows",
+  "text": "not registered"
+ },
+ "RtGOOneAll": {
+  "description": "O1, all three room sizes, original seeds 20-24",
+  "text": "fail"
+ },
+ "RtGOOnePassRoomsFour": {
+  "description": "O1 rule for g4_rooms_x4, original seeds 20-24",
+  "text": "fail"
+ },
+ "RtGOOnePassRoomsOne": {
+  "description": "O1 rule for g4_rooms_x1, original seeds 20-24",
+  "text": "pass"
+ },
+ "RtGOOnePassRoomsTwo": {
+  "description": "O1 rule for g4_rooms_x2, original seeds 20-24",
+  "text": "fail"
+ },
+ "RtGORegistration": {
+  "description": "registration file named in the summary, original seeds 20-24",
+  "text": "predictions/cohortA_fig5.json"
+ },
+ "RtGOThreePass": {
+  "description": "O3_second_field_barrier_minus_open rule, original seeds 20-24",
+  "text": "pass"
+ },
+ "RtGOTwoPass": {
+  "description": "O2_elongation_a4_minus_a1 rule, original seeds 20-24",
+  "text": "pass"
+ },
+ "RtGSOneAll": {
+  "description": "O1, all three room sizes, untrained networks (step 0), original seeds",
+  "text": "fail"
+ },
+ "RtGSOnePassRoomsFour": {
+  "description": "O1 rule for g4_rooms_x4, untrained networks (step 0), original seeds",
+  "text": "fail"
+ },
+ "RtGSOnePassRoomsOne": {
+  "description": "O1 rule for g4_rooms_x1, untrained networks (step 0), original seeds",
+  "text": "fail"
+ },
+ "RtGSOnePassRoomsTwo": {
+  "description": "O1 rule for g4_rooms_x2, untrained networks (step 0), original seeds",
+  "text": "fail"
+ },
+ "RtGSRegistration": {
+  "description": "registration file named in the summary, untrained networks (step 0), original seeds",
+  "text": "predictions/cohortA_fig5.json"
+ },
+ "RtGSThreePass": {
+  "description": "O3_second_field_barrier_minus_open rule, untrained networks (step 0), original seeds",
+  "text": "pass"
+ },
+ "RtGSTwoPass": {
+  "description": "O2_elongation_a4_minus_a1 rule, untrained networks (step 0), original seeds",
+  "text": "pass"
+ },
+ "RtGruVerdict": {
+  "description": "registered verdict text of the S* primary",
+  "text": "counts against H-hold's gating account: the slope interval contains 0"
+ },
+ "RtHFourFalsConcord": {
+  "description": "falsifier part 2: concordance positive in fewer than 4 of 5 seeds",
+  "text": "met"
+ },
+ "RtHFourFalsMatched": {
+  "description": "falsifier part 1: matched (Y3b2) slope interval includes 0 or lies above it",
+  "text": "met"
+ },
+ "RtHFourFalsSense": {
+  "description": "falsifier part 3: sense terms improve the pooled fit (p < 0.05)",
+  "text": "not met"
+ },
+ "RtHFourFalsifier": {
+  "description": "registered falsifying outcome: matched slope interval includes 0 or lies above it, or concordance positive in fewer than 4 of 5 seeds, or sense F p < 0.05",
+  "text": "met"
+ },
+ "RtHFourPooledVerdict": {
+  "description": "E1 pooled: interval below 0 (cohortA_fig4.json E1_pooled)",
+  "text": "confirmed"
+ },
+ "RtHFourResVerdict": {
+  "description": "E3 second half: predicted residual variance with delay smaller than with the bound",
+  "text": "met"
+ },
+ "RtHSixCEFiveVerdict": {
+  "description": "cohort, seeds 25-29: E5 outcome by amendment 1 (90% interval inside the margin, else excludes 0, else inconclusive)",
+  "text": "heading effect present, prediction failed"
+ },
+ "RtHSixCEFourVerdict": {
+  "description": "cohort, seeds 25-29: EFour (rule: 95% interval of the change above 0)",
+  "text": "confirmed"
+ },
+ "RtHSixCEOneVerdict": {
+  "description": "cohort, seeds 25-29: E1 (rule: 95% interval of the change above 0)",
+  "text": "confirmed"
+ },
+ "RtHSixCESevenVerdict": {
+  "description": "cohort, seeds 25-29: E7 (rule: bootstrap interval below 0)",
+  "text": "confirmed"
+ },
+ "RtHSixCESixVerdict": {
+  "description": "cohort, seeds 25-29: ESix (rule: 95% interval of the change above 0)",
+  "text": "not confirmed"
+ },
+ "RtHSixCEThreeVerdict": {
+  "description": "cohort, seeds 25-29: EThree (rule: 95% interval of the change above 0)",
+  "text": "confirmed"
+ },
+ "RtHSixCETwoVerdict": {
+  "description": "cohort, seeds 25-29: E2 (amendment 1: confirmed only when both priors lie above 0)",
+  "text": "confirmed"
+ },
+ "RtHSixCRodEFiveVerdict": {
+  "description": "cohort, seeds 25-29: E5, rodent policy, by the amendment 1 rule (secondary)",
+  "text": "equivalent"
+ },
+ "RtHSixCRodEFourVerdict": {
+  "description": "cohort, seeds 25-29: E4_A2_radial_const_minus_full_rodent, same rule as the primary (rodent-policy secondary)",
+  "text": "confirmed"
+ },
+ "RtHSixCRodESixVerdict": {
+  "description": "cohort, seeds 25-29: E6_A2_odour_shared_minus_identity_rodent, same rule as the primary (rodent-policy secondary)",
+  "text": "not confirmed"
+ },
+ "RtHSixCRodEThreeVerdict": {
+  "description": "cohort, seeds 25-29: E3_A2_parallel_minus_radial_rodent, same rule as the primary (rodent-policy secondary)",
+  "text": "confirmed"
+ },
+ "RtHSixOEFiveVerdict": {
+  "description": "original, seeds 0-4: E5 outcome by amendment 1 (90% interval inside the margin, else excludes 0, else inconclusive)",
+  "text": "heading effect present, prediction failed"
+ },
+ "RtHSixOEFourVerdict": {
+  "description": "original, seeds 0-4: EFour (rule: 95% interval of the change above 0)",
+  "text": "confirmed"
+ },
+ "RtHSixOEOneVerdict": {
+  "description": "original, seeds 0-4: E1 (rule: 95% interval of the change above 0)",
+  "text": "confirmed"
+ },
+ "RtHSixOESevenVerdict": {
+  "description": "original, seeds 0-4: E7 (rule: bootstrap interval below 0)",
+  "text": "confirmed"
+ },
+ "RtHSixOESixVerdict": {
+  "description": "original, seeds 0-4: ESix (rule: 95% interval of the change above 0)",
+  "text": "not confirmed"
+ },
+ "RtHSixOEThreeVerdict": {
+  "description": "original, seeds 0-4: EThree (rule: 95% interval of the change above 0)",
+  "text": "confirmed"
+ },
+ "RtHSixOETwoVerdict": {
+  "description": "original, seeds 0-4: E2 (amendment 1: confirmed only when both priors lie above 0)",
+  "text": "confirmed"
+ },
+ "RtHSixORodEFiveVerdict": {
+  "description": "original, seeds 0-4: E5, rodent policy, by the amendment 1 rule (secondary)",
+  "text": "equivalent"
+ },
+ "RtHSixORodEFourVerdict": {
+  "description": "original, seeds 0-4: E4_A2_radial_const_minus_full_rodent, same rule as the primary (rodent-policy secondary)",
+  "text": "confirmed"
+ },
+ "RtHSixORodESixVerdict": {
+  "description": "original, seeds 0-4: E6_A2_odour_shared_minus_identity_rodent, same rule as the primary (rodent-policy secondary)",
+  "text": "not confirmed"
+ },
+ "RtHSixORodEThreeVerdict": {
+  "description": "original, seeds 0-4: E3_A2_parallel_minus_radial_rodent, same rule as the primary (rodent-policy secondary)",
+  "text": "confirmed"
+ },
+ "RtHSixUnhashedOne": {
+  "description": "cohortA_fig6_amendment2.json: module that collect imports and the registration does not hash",
+  "text": "project7_retention/pomdp/lagged.py"
+ },
+ "RtHSixUnhashedOneHash": {
+  "description": "sha256 prefix (8 hex) of the first module in the frozen tree",
+  "text": "e5dbfc6f"
+ },
+ "RtHSixUnhashedTwo": {
+  "description": "cohortA_fig6_amendment2.json: module that collect imports and the registration does not hash",
+  "text": "project7_retention/pomdp/matched.py"
+ },
+ "RtHSixUnhashedTwoHash": {
+  "description": "sha256 prefix (8 hex) of the second module in the frozen tree",
+  "text": "57725c66"
+ },
+ "RtHTwoExpAblKVerdict": {
+  "description": "abl_sidek_minus_randk: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoExpAblOneVerdict": {
+  "description": "abl_side1_minus_rand1: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoExpClock": {
+  "description": "exploratory: upper end of the log(causal/decoding) interval against ln 1.5",
+  "text": "inside the band"
+ },
+ "RtHTwoExpLatePatchDecVerdict": {
+  "description": "late_patch_minus_decode: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoExpLatePatchKVerdict": {
+  "description": "late_patch_sidek_minus_randk: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoExpLogHalfVerdict": {
+  "description": "log_half_causal_over_decode: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoExpNovOneVerdict": {
+  "description": "nov_side1_minus_rand1: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoExpPatchKVerdict": {
+  "description": "patch_sidek_minus_randk: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoExpPatchOneVerdict": {
+  "description": "patch_side1_minus_rand1: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoExpPatchSameVerdict": {
+  "description": "patch_side1_minus_same: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoExpPosCtlVerdict": {
+  "description": "nov_pos1_minus_side1: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoExpSwitchKVerdict": {
+  "description": "switch_sidek_minus_randk: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoExpValSpecVerdict": {
+  "description": "value_specificity_side1: registered rule applied to the exploratory networks",
+  "text": "pass"
+ },
+ "RtHTwoMissingTestHash": {
+  "description": "cohortA_fig2_amendment2.json change1_code_tree.deviation: registered sha256 prefix of the test file that was not found",
+  "text": "892fd762"
+ },
+ "RtHTwoOnlineAblKVerdict": {
+  "description": "abl_sidek_minus_randk: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (secondary arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoOnlineAblOneVerdict": {
+  "description": "abl_side1_minus_rand1: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (secondary arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoOnlineClaim": {
+  "description": "fig2_cohort_online_verdicts.json figure_claim_confirmed (secondary arm (amendment 1))",
+  "text": "confirmed"
+ },
+ "RtHTwoOnlineClock": {
+  "description": "Online: upper end of the interval of log(causal/decoding) against ln 1.5",
+  "text": "upper end above the band"
+ },
+ "RtHTwoOnlineLate": {
+  "description": "fig2_cohort_online_verdicts.json late_lag_confirmed (secondary arm (amendment 1))",
+  "text": "confirmed"
+ },
+ "RtHTwoOnlineLatePatchDecVerdict": {
+  "description": "late_patch_minus_decode: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (secondary arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoOnlineLatePatchKVerdict": {
+  "description": "late_patch_sidek_minus_randk: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (secondary arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoOnlineLogHalfVerdict": {
+  "description": "log_half_causal_over_decode: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (secondary arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoOnlineNovOneVerdict": {
+  "description": "nov_side1_minus_rand1: registered rule \"95% t-interval over the cohort networks lies inside (-0.1, 0.1) (whether or not it also excludes 0)\" applied to the interval (secondary arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoOnlinePatchKVerdict": {
+  "description": "patch_sidek_minus_randk: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (secondary arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoOnlinePatchOneVerdict": {
+  "description": "patch_side1_minus_rand1: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (secondary arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoOnlinePatchSameVerdict": {
+  "description": "patch_side1_minus_same: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (secondary arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoOnlinePosCtlVerdict": {
+  "description": "nov_pos1_minus_side1: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (secondary arm (amendment 1))",
+  "text": "fail"
+ },
+ "RtHTwoOnlineSwitchKVerdict": {
+  "description": "switch_sidek_minus_randk: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (secondary arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoOnlineValSpecVerdict": {
+  "description": "value_specificity_side1: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (secondary arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoStoreAblKVerdict": {
+  "description": "abl_sidek_minus_randk: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (deciding arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoStoreAblOneVerdict": {
+  "description": "abl_side1_minus_rand1: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (deciding arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoStoreClaim": {
+  "description": "fig2_cohort_store_verdicts.json figure_claim_confirmed (deciding arm (amendment 1))",
+  "text": "confirmed"
+ },
+ "RtHTwoStoreClock": {
+  "description": "Store: upper end of the interval of log(causal/decoding) against ln 1.5",
+  "text": "upper end above the band"
+ },
+ "RtHTwoStoreLate": {
+  "description": "fig2_cohort_store_verdicts.json late_lag_confirmed (deciding arm (amendment 1))",
+  "text": "confirmed"
+ },
+ "RtHTwoStoreLatePatchDecVerdict": {
+  "description": "late_patch_minus_decode: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (deciding arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoStoreLatePatchKVerdict": {
+  "description": "late_patch_sidek_minus_randk: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (deciding arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoStoreLogHalfVerdict": {
+  "description": "log_half_causal_over_decode: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (deciding arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoStoreNovOneVerdict": {
+  "description": "nov_side1_minus_rand1: registered rule \"95% t-interval over the cohort networks lies inside (-0.1, 0.1) (whether or not it also excludes 0)\" applied to the interval (deciding arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoStorePatchKVerdict": {
+  "description": "patch_sidek_minus_randk: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (deciding arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoStorePatchOneVerdict": {
+  "description": "patch_side1_minus_rand1: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (deciding arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoStorePatchSameVerdict": {
+  "description": "patch_side1_minus_same: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (deciding arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoStorePosCtlVerdict": {
+  "description": "nov_pos1_minus_side1: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (deciding arm (amendment 1))",
+  "text": "fail"
+ },
+ "RtHTwoStoreSwitchKVerdict": {
+  "description": "switch_sidek_minus_randk: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (deciding arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHTwoStoreValSpecVerdict": {
+  "description": "value_specificity_side1: registered rule \"95% t-interval over the cohort networks lies above 0\" applied to the interval (deciding arm (amendment 1))",
+  "text": "pass"
+ },
+ "RtHashArms": {
+  "description": "arms_registration.json file sha256, first 8 hex (these files carry no content hash)",
+  "text": "c04058f8"
+ },
+ "RtHashArmsOne": {
+  "description": "arms_registration_amendment1.json file sha256, first 8 hex (these files carry no content hash)",
+  "text": "bee3656c"
+ },
+ "RtHashCaFour": {
+  "description": "cohortA_fig4.json content_sha256, first 8 hex; recomputed under rule document minus hash and written_utc, sorted keys, default separators (cohortA_fig4)",
+  "text": "c02053f5"
+ },
+ "RtHashCaFourOne": {
+  "description": "cohortA_fig4_amendment1.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "96ed7016"
+ },
+ "RtHashCaFourTwo": {
+  "description": "cohortA_fig4_amendment2.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "5a42950f"
+ },
+ "RtHashCaSix": {
+  "description": "cohortA_fig6.json content_sha256, first 8 hex; recomputed under rule prediction and entries together, sorted keys, compact (cohortA_fig6 and amendment1)",
+  "text": "88b2ecee"
+ },
+ "RtHashCaSixOne": {
+  "description": "cohortA_fig6_amendment1.json content_sha256, first 8 hex; recomputed under rule prediction and entries together, sorted keys, compact (cohortA_fig6 and amendment1)",
+  "text": "09510dd6"
+ },
+ "RtHashCaSixTwo": {
+  "description": "cohortA_fig6_amendment2.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "2daa4398"
+ },
+ "RtHashCaTwo": {
+  "description": "cohortA_fig2.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "5d65df37"
+ },
+ "RtHashCaTwoOne": {
+  "description": "cohortA_fig2_amendment1.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "3956c674"
+ },
+ "RtHashCaTwoTwo": {
+  "description": "cohortA_fig2_amendment2.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "0c55dba6"
+ },
+ "RtHashConf": {
+  "description": "confirm_registration.json file sha256, first 8 hex (these files carry no content hash)",
+  "text": "5604b78b"
+ },
+ "RtHashIdeal": {
+  "description": "ideal_registration.json file sha256, first 8 hex (these files carry no content hash)",
+  "text": "7cab2be0"
+ },
+ "RtHashMa": {
+  "description": "matched_registration.json file sha256, first 8 hex (these files carry no content hash)",
+  "text": "7b7d6b5c"
+ },
+ "RtHashMaTwo": {
+  "description": "matched2_registration.json file sha256, first 8 hex (these files carry no content hash)",
+  "text": "305e895c"
+ },
+ "RtHashPl": {
+  "description": "planted_registration.json file sha256, first 8 hex (these files carry no content hash)",
+  "text": "aac418e4"
+ },
+ "RtHashTcl": {
+  "description": "T_CL_core.json content_sha256, first 8 hex; recomputed under rule document minus hash, compact, ensure_ascii False",
+  "text": "c88432fb"
+ },
+ "RtHashTclOne": {
+  "description": "T_CL_core_amendment1.json content_sha256, first 8 hex; recomputed under rule document minus hash, compact, ensure_ascii False",
+  "text": "65154356"
+ },
+ "RtHashTclTwo": {
+  "description": "T_CL_core_amendment2.json content_sha256, first 8 hex; recomputed under rule document minus hash, compact, ensure_ascii False",
+  "text": "4d44445b"
+ },
+ "RtHashTcol": {
+  "description": "T_colgin_twin.json content_sha256, first 8 hex; recomputed under rule indent1",
+  "text": "d03d3686"
+ },
+ "RtHashTct": {
+  "description": "T_carpenter_twin.json content_sha256, first 8 hex; recomputed under rule indent1",
+  "text": "06106ac3"
+ },
+ "RtHashText": {
+  "description": "T_extended_training.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "2781342c"
+ },
+ "RtHashTgru": {
+  "description": "T_gru_control.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "1413a444"
+ },
+ "RtHashTgruOne": {
+  "description": "T_gru_control_amendment1.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "400f912e"
+ },
+ "RtHashTgruTwo": {
+  "description": "T_gru_control_amendment2.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "0a32bcb4"
+ },
+ "RtHashThor": {
+  "description": "T_horizon.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "146fc117"
+ },
+ "RtHashThorOne": {
+  "description": "T_horizon_amendment1.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "aa578339"
+ },
+ "RtHashThorThree": {
+  "description": "T_horizon_amendment3.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "c30f9dba"
+ },
+ "RtHashThorTwo": {
+  "description": "T_horizon_amendment2.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "35a6f4c1"
+ },
+ "RtHashTint": {
+  "description": "T_integrator_carpenter.json content_sha256, first 8 hex; recomputed under rule indent1",
+  "text": "422f33a8"
+ },
+ "RtHashTla": {
+  "description": "Y3_loss_arms.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "0827d243"
+ },
+ "RtHashTlaSix": {
+  "description": "Y3_loss_arms_amendment6.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "a756be83"
+ },
+ "RtHashTpv": {
+  "description": "L4pilot_value.json content_sha256, first 8 hex; recomputed under rule indent1",
+  "text": "4d1a5138"
+ },
+ "RtHashTpvOne": {
+  "description": "L4pilot_value_amendment1.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "f5cd701b"
+ },
+ "RtHashTtc": {
+  "description": "T_timing_endstate_cohort.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "5809d894"
+ },
+ "RtHashTtcFive": {
+  "description": "T_timing_endstate_cohort_amendment5.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "0ad25a80"
+ },
+ "RtHashTtcFour": {
+  "description": "T_timing_endstate_cohort_amendment4.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "58568934"
+ },
+ "RtHashTtcOne": {
+  "description": "T_timing_endstate_cohort_amendment1.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "fdf98098"
+ },
+ "RtHashTtcSix": {
+  "description": "T_timing_endstate_cohort_amendment6.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "3f4a1c2c"
+ },
+ "RtHashTtcThree": {
+  "description": "T_timing_endstate_cohort_amendment3.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "c4907d76"
+ },
+ "RtHashTtcTwo": {
+  "description": "T_timing_endstate_cohort_amendment2.json content_sha256, first 8 hex; recomputed under rule compact",
+  "text": "149956c8"
+ },
+ "RtHorFixedOrdering": {
+  "description": "ordering k=1 < k=5 < k=20 in every world mean, fixed-lag secondary",
+  "text": "holds"
+ },
+ "RtHorFixedOutcome": {
+  "description": "registered outcome word of the fixed-lag secondary (horizon_tests.json fixed_lag|k5.outcome, text before the colon)",
+  "text": "value account supported"
+ },
+ "RtHorOrdering": {
+  "description": "ordering k1 < k5 < k20 holds in every world mean, fixed lag",
+  "text": "true"
+ },
+ "RtLaVerdict": {
+  "description": "registered verdict word of the loss-arm test",
+  "text": "shrinks"
+ },
+ "RtMbReadAllEquilibriumFloor": {
+  "description": "registered reading equilibrium_floor, all anchors",
+  "text": "false"
+ },
+ "RtMbReadAllFalling": {
+  "description": "registered reading falling, all anchors",
+  "text": "false"
+ },
+ "RtMbReadAllFiniteTrainingPlateau": {
+  "description": "registered reading finite_training_plateau, all anchors",
+  "text": "true"
+ },
+ "RtMbReadMatchedEquilibriumFloor": {
+  "description": "registered reading equilibrium_floor, matched anchors",
+  "text": "false"
+ },
+ "RtMbReadMatchedFalling": {
+  "description": "registered reading falling, matched anchors",
+  "text": "false"
+ },
+ "RtMbReadMatchedFiniteTrainingPlateau": {
+  "description": "registered reading finite_training_plateau, matched anchors",
+  "text": "true"
+ },
+ "RtMsixNotScored": {
+  "description": "m6_registration.json not_scored names matched_junction; the M6 ideal table and value_all.csv have no row for it",
+  "text": "matched_junction"
+ },
+ "RtPlQOneVerdict": {
+  "description": "registered Q1 verdict",
+  "text": "pass"
+ },
+ "RtPlQTwoAVerdict": {
+  "description": "registered Q2a verdict (spread within the bound at every T)",
+  "text": "fail"
+ },
+ "RtPsNoTopAFiveVerdict": {
+  "description": "A5 contrast verdict without c144, cohort",
+  "text": "no match"
+ },
+ "RtPsNoTopAOneVerdict": {
+  "description": "contrast A1 verdict without c144, cohort",
+  "text": "no useful effect"
+ },
+ "RtPsONoTopAFiveVerdict": {
+  "description": "A5 contrast verdict without c144, original",
+  "text": "no match"
+ },
+ "RtPsONoTopAOneVerdict": {
+  "description": "contrast A1 verdict without c144, original",
+  "text": "inconclusive"
+ },
+ "RtPsOPoolNoConVerdict": {
+  "description": "pooled split order without all contrast worlds, original, verdict",
+  "text": "no match"
+ },
+ "RtPsOPoolVerdict": {
+  "description": "pooled split order, original, registered verdict",
+  "text": "match"
+ },
+ "RtPsPoolNoConVerdict": {
+  "description": "pooled split order without all contrast worlds, cohort, verdict",
+  "text": "no match"
+ },
+ "RtPsPoolVerdict": {
+  "description": "pooled split order, cohort, registered verdict",
+  "text": "no match"
+ },
+ "RtPvCriterion": {
+  "description": "success criterion of the pilot after its amendment",
+  "text": "2 of 2 networks split at v128 (exploratory, descriptive)"
+ },
+ "RtPvMet": {
+  "description": "success criterion of the pilot",
+  "text": "not met"
+ },
+ "RtRecompCaFour": {
+  "description": "cohortA_fig4.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompCaFourOne": {
+  "description": "cohortA_fig4_amendment1.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompCaFourTwo": {
+  "description": "cohortA_fig4_amendment2.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompCaSix": {
+  "description": "cohortA_fig6.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompCaSixOne": {
+  "description": "cohortA_fig6_amendment1.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompCaSixTwo": {
+  "description": "cohortA_fig6_amendment2.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompCaTwo": {
+  "description": "cohortA_fig2.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompCaTwoOne": {
+  "description": "cohortA_fig2_amendment1.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompCaTwoTwo": {
+  "description": "cohortA_fig2_amendment2.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTcl": {
+  "description": "T_CL_core.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTclOne": {
+  "description": "T_CL_core_amendment1.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTclTwo": {
+  "description": "T_CL_core_amendment2.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTcol": {
+  "description": "T_colgin_twin.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTct": {
+  "description": "T_carpenter_twin.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompText": {
+  "description": "T_extended_training.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTgru": {
+  "description": "T_gru_control.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTgruOne": {
+  "description": "T_gru_control_amendment1.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTgruTwo": {
+  "description": "T_gru_control_amendment2.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompThor": {
+  "description": "T_horizon.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompThorOne": {
+  "description": "T_horizon_amendment1.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompThorThree": {
+  "description": "T_horizon_amendment3.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompThorTwo": {
+  "description": "T_horizon_amendment2.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTint": {
+  "description": "T_integrator_carpenter.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTla": {
+  "description": "Y3_loss_arms.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTlaSix": {
+  "description": "Y3_loss_arms_amendment6.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTpv": {
+  "description": "L4pilot_value.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTpvOne": {
+  "description": "L4pilot_value_amendment1.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTtc": {
+  "description": "T_timing_endstate_cohort.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTtcFive": {
+  "description": "T_timing_endstate_cohort_amendment5.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTtcFour": {
+  "description": "T_timing_endstate_cohort_amendment4.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTtcOne": {
+  "description": "T_timing_endstate_cohort_amendment1.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTtcSix": {
+  "description": "T_timing_endstate_cohort_amendment6.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTtcThree": {
+  "description": "T_timing_endstate_cohort_amendment3.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtRecompTtcTwo": {
+  "description": "T_timing_endstate_cohort_amendment2.json: did the content hash recompute from the file",
+  "text": "recomputed"
+ },
+ "RtSOEight": {
+  "description": "registered outcome O8_registered_Y2, Figure 1 cohort",
+  "text": "pass"
+ },
+ "RtSOFive": {
+  "description": "registered outcome O5_partial_merge_at_step0, Figure 1 cohort",
+  "text": "fail"
+ },
+ "RtSOFour": {
+  "description": "registered outcome O4_full_merge_at_step0, Figure 1 cohort",
+  "text": "pass"
+ },
+ "RtSOOne": {
+  "description": "registered outcome O1_forbidden_split, Figure 1 cohort",
+  "text": "pass"
+ },
+ "RtSOSix": {
+  "description": "registered outcome O6_transient_rise, Figure 1 cohort",
+  "text": "fail"
+ },
+ "RtSOThree": {
+  "description": "registered outcome O3_required_kept_trained, Figure 1 cohort",
+  "text": "pass"
+ },
+ "RtSOTwo": {
+  "description": "registered outcome O2_within_network_control, Figure 1 cohort",
+  "text": "pass"
+ },
+ "RtTcLongOutcome": {
+  "description": "registered outcome of the long-hold equivalence test",
+  "text": "inconclusive"
+ },
+ "RtTcValVerdict": {
+  "description": "registered validation verdict",
+  "text": "PASS"
+ },
+ "RtThreeVerdict": {
+  "description": "registered primary by its letter, matched_junction",
+  "text": "passes"
+ },
+ "RtUtConVerdict": {
+  "description": "row applied to the cohort contrast A5",
+  "text": "testable"
+ },
+ "RtUtCueVerdict": {
+  "description": "row applied to 4_cue_lag_A5, cohort",
+  "text": "untestable"
+ },
+ "RtUtOCueVerdict": {
+  "description": "row applied to 4_cue_lag_A5, O",
+  "text": "untestable"
+ },
+ "RtUtOPayVerdict": {
+  "description": "row applied to 7_split_order, O",
+  "text": "untestable"
+ },
+ "RtUtPayVerdict": {
+  "description": "row applied to 7_split_order, cohort",
+  "text": "untestable"
+ },
+ "RtWhenArms": {
+  "description": "arms_registration.json written_utc",
+  "text": "2026-11-22T17:27:15Z"
+ },
+ "RtWhenArmsOne": {
+  "description": "arms_registration_amendment1.json written_utc",
+  "text": "2026-11-22T17:32:05Z"
+ },
+ "RtWhenCaFour": {
+  "description": "cohortA_fig4.json written_utc",
+  "text": "2026-11-21T10:05:38Z"
+ },
+ "RtWhenCaFourOne": {
+  "description": "cohortA_fig4_amendment1.json written_utc",
+  "text": "2026-11-21T18:02:52Z"
+ },
+ "RtWhenCaFourTwo": {
+  "description": "cohortA_fig4_amendment2.json written_utc",
+  "text": "2026-11-23T15:07:49Z"
+ },
+ "RtWhenCaSix": {
+  "description": "cohortA_fig6.json written_utc",
+  "text": "2026-11-21T09:04:36Z"
+ },
+ "RtWhenCaSixOne": {
+  "description": "cohortA_fig6_amendment1.json written_utc",
+  "text": "2026-11-21T09:07:41Z"
+ },
+ "RtWhenCaSixTwo": {
+  "description": "cohortA_fig6_amendment2.json written_utc",
+  "text": "2026-11-23T13:45:56Z"
+ },
+ "RtWhenCaTwo": {
+  "description": "cohortA_fig2.json written_utc",
+  "text": "2026-11-21T09:13:25+00:00"
+ },
+ "RtWhenCaTwoOne": {
+  "description": "cohortA_fig2_amendment1.json written_utc",
+  "text": "2026-11-21T09:16:13+00:00"
+ },
+ "RtWhenCaTwoTwo": {
+  "description": "cohortA_fig2_amendment2.json written_utc",
+  "text": "2026-11-23T12:54:48Z"
+ },
+ "RtWhenConf": {
+  "description": "confirm_registration.json written_utc",
+  "text": "2026-11-23T11:18:06Z"
+ },
+ "RtWhenIdeal": {
+  "description": "ideal_registration.json written_utc",
+  "text": "2026-11-22T15:45:07Z"
+ },
+ "RtWhenMa": {
+  "description": "matched_registration.json written_utc",
+  "text": "2026-11-23T12:09:54Z"
+ },
+ "RtWhenMaTwo": {
+  "description": "matched2_registration.json written_utc",
+  "text": "2026-11-23T12:26:34Z"
+ },
+ "RtWhenPl": {
+  "description": "planted_registration.json written_utc",
+  "text": "2026-11-23T11:22:30Z"
+ },
+ "RtWhenTcl": {
+  "description": "T_CL_core.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T08:14:49Z"
+ },
+ "RtWhenTclOne": {
+  "description": "T_CL_core_amendment1.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T12:39:25Z"
+ },
+ "RtWhenTclTwo": {
+  "description": "T_CL_core_amendment2.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T21:41:47Z"
+ },
+ "RtWhenTcol": {
+  "description": "T_colgin_twin.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-21T20:25:01Z"
+ },
+ "RtWhenTct": {
+  "description": "T_carpenter_twin.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-21T17:32:47Z"
+ },
+ "RtWhenText": {
+  "description": "T_extended_training.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T17:33:24Z"
+ },
+ "RtWhenTgru": {
+  "description": "T_gru_control.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T08:56:35Z"
+ },
+ "RtWhenTgruOne": {
+  "description": "T_gru_control_amendment1.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T09:29:56Z"
+ },
+ "RtWhenTgruTwo": {
+  "description": "T_gru_control_amendment2.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T23:35:56Z"
+ },
+ "RtWhenThor": {
+  "description": "T_horizon.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T18:28:18Z"
+ },
+ "RtWhenThorOne": {
+  "description": "T_horizon_amendment1.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T18:30:33Z"
+ },
+ "RtWhenThorThree": {
+  "description": "T_horizon_amendment3.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T21:41:15Z"
+ },
+ "RtWhenThorTwo": {
+  "description": "T_horizon_amendment2.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T19:50:16Z"
+ },
+ "RtWhenTint": {
+  "description": "T_integrator_carpenter.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T08:31:15Z"
+ },
+ "RtWhenTla": {
+  "description": "Y3_loss_arms.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-21T19:05:15Z"
+ },
+ "RtWhenTlaSix": {
+  "description": "Y3_loss_arms_amendment6.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-21T23:33:20Z"
+ },
+ "RtWhenTpv": {
+  "description": "L4pilot_value.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-21T16:57:22+00:00"
+ },
+ "RtWhenTpvOne": {
+  "description": "L4pilot_value_amendment1.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-21T17:24:55+00:00"
+ },
+ "RtWhenTtc": {
+  "description": "T_timing_endstate_cohort.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T10:27:24Z"
+ },
+ "RtWhenTtcFive": {
+  "description": "T_timing_endstate_cohort_amendment5.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T14:40:04Z"
+ },
+ "RtWhenTtcFour": {
+  "description": "T_timing_endstate_cohort_amendment4.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T10:47:11Z"
+ },
+ "RtWhenTtcOne": {
+  "description": "T_timing_endstate_cohort_amendment1.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T10:33:29Z"
+ },
+ "RtWhenTtcSix": {
+  "description": "T_timing_endstate_cohort_amendment6.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T14:51:08Z"
+ },
+ "RtWhenTtcThree": {
+  "description": "T_timing_endstate_cohort_amendment3.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T10:42:54Z"
+ },
+ "RtWhenTtcTwo": {
+  "description": "T_timing_endstate_cohort_amendment2.json written_utc (top level or inside the registered content)",
+  "text": "2026-11-22T10:39:48Z"
+ },
+ "_note": "text macros of retention_paper_numbers.py; sources and hashes are in the descriptions"
+}

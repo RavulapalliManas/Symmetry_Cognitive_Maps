@@ -1,0 +1,212 @@
+{
+ "content_sha256": "5d65df37f6f86925a995542305ee252fb82b3e4b17d8b9250bcb54ec99b1a467",
+ "experiment": "cohortA_fig2",
+ "prediction": {
+  "experiment": "cohortA_fig2: confirmation of figure 2 (M5, causal use of the retained side code) on fresh networks",
+  "networks": {
+   "cohort": "trainer config c3fa756a035019b6 (rooms_translation, 500 units, k 5, report weight 0, 80,000 updates, online data, init j3_comp, random walk), seeds 25-29, ensemble bd93bf407f0d (M7 rooms_translation controls of M1), ckpt_80000.pt",
+   "reference_config": "cpu-angad:~/symm/results/project7/gpu_mirror_61647709/runs/M7/c3fa756a035019b6/seed_20/config.json",
+   "n": 5,
+   "unit": "network (independent training run)",
+   "not_used": "any L4 network; the 8 exploratory networks (seeds 20-27 of j3_comp) are not rescored"
+  },
+  "differences_from_exploratory": [
+   "training data: the 8 exploratory networks trained on a fixed store of 10,000 paths (each path seen about 64 times); the cohort trains online on fresh paths (640,000 paths). The confirmation therefore also tests whether the result survives this change.",
+   "initial weights: init j3_comp reproduces the j3_comp initial weights of the same seed (train.py docstring; not checked here), so cohort seeds 25, 26 and 27 start from the initial weights of exploratory networks 25, 26 and 27; seeds 28 and 29 are new. Training data and noise differ.",
+   "the cohort networks carry a report head at weight 0 (zero gradient; never feeds the core); the core, loss, optimiser, noise, dropout, batch, path length, k and updates are the same",
+   "world, view table and held-out paths are identical (spec hash 81a60bcc...)"
+  ],
+  "matched_store_set": "recommended to the trainer, scored with the same rules if trained: config c3fa756a035019b6 with source store (the paper store compartment/translation) and seeds 28-32. Seeds 25-27 with store data and init j3_comp would repeat the exploratory networks; seeds 28-32 have unused initial weights. Commands as below with that folder and --seeds 28,29,30,31,32",
+  "fixed_inputs": {
+   "oracle_anchors": "cpu-angad:~/symm/results/project7/causal_rooms_20261120/oracle_anchors.npz (10,000 held-out paths; the same value, no-value and donor steps as the exploratory run)",
+   "subspace_fit": "first 2,000 paths of the paper store in the network seed's randperm order, L3 eligible rule with the r2 oracle record (random-walk paths of the same world, disjoint from the held-out stream)",
+   "decoding": "retention_l4.py heldout3 on 10,000 held-out paths, bin quota 3,000, chunk 500 (the settings of L3 heldout_a3)"
+  },
+  "commands": {
+   "environment": "ssh cpu-angad; cd ~/symm/repo; export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=.; every python call as: nice -n 19 ~/symm/venv/bin/python; at most 2 jobs at once; a heartbeat file per job (start and end)",
+   "variables": "OUT=~/symm/results/project7/causal_cohortA_<YYYYMMDD of the run>; M5=~/symm/results/project7/causal_rooms_20261120; COHORT=<cohort runs folder on cpu-angad>/c3fa756a035019b6; REF=~/symm/results/project7/gpu_mirror_61647709/runs/M7/c3fa756a035019b6/seed_20/config.json",
+   "step1_check": "project7_retention/analysis/causal_geometry.py cfgcheck --out $OUT --reference-config $REF --checkpoints $COHORT/seed_25/ckpt_80000.pt $COHORT/seed_26/ckpt_80000.pt $COHORT/seed_27/ckpt_80000.pt $COHORT/seed_28/ckpt_80000.pt $COHORT/seed_29/ckpt_80000.pt   (must exit 0: no config key differs except the seed)",
+   "step2_decoding": "for s in 25 26 27 28 29: project7_retention/analysis/retention_l4.py heldout3 --world-tag rooms_translation --checkpoint $COHORT/seed_$s/ckpt_80000.pt --out $OUT/decode --pilot-paths 10000 --bin-quota 3000 --chunk 500 --threads 4",
+   "step3_network": "for s in 25 26 27 28 29: project7_retention/analysis/causal_geometry.py network --out $OUT --oracle-dir $M5 --checkpoint $COHORT/seed_$s/ckpt_80000.pt --chunk 100",
+   "step4_extras": "for s in 25 26 27 28 29: project7_retention/analysis/causal_geometry.py extras --out $OUT --oracle-dir $M5 --checkpoint $COHORT/seed_$s/ckpt_80000.pt --chunk 100",
+   "step5_score": "project7_retention/analysis/causal_geometry.py confirm --out $OUT --decode-dir $OUT/decode --seeds 25,26,27,28,29 --min-nets 4 --verdict-file $OUT/cohortA_fig2_verdicts.json",
+   "exploratory_reference": "the same confirm stage on the exploratory run: --out $M5 --decode-dir ~/symm/results/project7/L3_20261119/heldout_a3 --seeds 20,21,22,23,24,25,26,27 --min-nets 6 --verdict-file $M5/confirm_rules_exploratory.json (already run; every outcome passed)"
+  },
+  "code_sha256": {
+   "project5_symmetry/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project5_symmetry/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project5_symmetry/analysis/ceiling_exact.py": "2c46da7e0d8abd62550b30518fe56191878233d20dfab1b5e375bb7c8c146217",
+   "project5_symmetry/analysis/isotypic.py": "8b78999290e3d929ae66ec32591b5bde3e7f49aee5a0452606c88219d4d33bf2",
+   "project5_symmetry/analysis/room_decoding_block.py": "79ca76dcb8070b16fcca5a887cde94eadd2c1b8f221bb125020e51ae11978cd1",
+   "project5_symmetry/analysis/room_decoding_block4.py": "383b810326ef92da51d63118b8babef96b6a04739fd90172f40273cdb38af017",
+   "project5_symmetry/analysis/room_dwell_control.py": "20271f331d0e723d0e6357b97340616a62befbc699da846c1dbe4381e3b4ded4",
+   "project5_symmetry/analysis/run_compartments.py": "0233c76f220c510e704b0da515311c9aba3fef1193b55b492cb3726df515b539",
+   "project5_symmetry/analysis/run_compartments4.py": "471baa685ff61f1714a721665fe3f91ae80e6a890120d692042e4770f260dcff",
+   "project5_symmetry/analysis/run_phase_decoding.py": "2567f2db9516bca3b07ca0779aabbb36cc28c6aaa72f22b4dc23865f85bc4859",
+   "project5_symmetry/analysis/run_spectrum.py": "b93eb2620b4ae9e5ee4eaf8cb3138da464425121ed43446b90192a9b0a6d1a4e",
+   "project5_symmetry/analysis/stage2_retention.py": "338f408b2d4e0b1cc784d35aafb180122c5970e8ad2d46be6feeb5da51eb581a",
+   "project5_symmetry/environments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project5_symmetry/environments/arena.py": "5cbe43c5629e50e13d18efecb1f8d0c9280e3146f92594fd986e69e17a4297fd",
+   "project5_symmetry/environments/cityblock.py": "b00aa003c51990c282c1e1d3a4fca65e8775c17cd2745c58bb0d02ba517ddc2b",
+   "project5_symmetry/environments/compartment4.py": "aa603e781e4cf29eac9ea17c9addd34939c0299ad7c054a6578e30c9062bb5fe",
+   "project5_symmetry/environments/compartment_arenas.py": "5f6ede8da2971be43fd8609fdf3800d66819135e768a14ea085ce9aee63b3c58",
+   "project5_symmetry/environments/generate_trajectories.py": "b7166ab5a20ec1902c33183e3aec32d84e0c70d8afcff95e8a47017738e7e5b5",
+   "project5_symmetry/environments/hd_encodings.py": "ea550f52106cfe01e785b6a7e458c7f3a455489d8e70b84ba336f51dc8d0a5b6",
+   "project5_symmetry/environments/topology_arenas.py": "1b85be334328c6fad0e1ac2f60efcc41d121d34bcb8255834c39f80fe484a0a4",
+   "project5_symmetry/environments/topology_arenas_c2.py": "e0c2cb51ec2771965ef44f9494af619f9fc859e6767d0b2ea1c01a40c6050f9c",
+   "project5_symmetry/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project5_symmetry/experiments/run_ensemble_sweep.py": "9269661e153bc2056bc2ae9be980013cf6085280c5b5e9edfe30f8767a23bc4e",
+   "project5_symmetry/experiments/run_hd_invariance.py": "dba2cf6ee481ecfd2a8b4e29b37c05e74b8bb3474cb04ddd72f73eb203d7bd55",
+   "project5_symmetry/experiments/run_multi.py": "ff7814bb2edac01f5b65f958fb48257ec63f6caac9eeedbc5971ab92ab72b724",
+   "project5_symmetry/experiments/run_round3_train.py": "9dcd9732d492f4c4d1aae23cf4aedc270aee1b88243d1fb719103d171e38c8c0",
+   "project5_symmetry/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project5_symmetry/training/dataset.py": "e6fa25ac141371192dcccd18a030925f5b11260c22331e64eaa12c1773f6014a",
+   "project5_symmetry/training/ensemble.py": "bab48f636b76970a1916c9c9079af5594f7f2770a9825ecbdc76758f159e8436",
+   "project5_symmetry/training/inits.py": "17a18ea2b2a20fa9b898601c9f0f795aa23cd6a67dd661d246aba3c32a5570f2",
+   "project7_retention/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project7_retention/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project7_retention/analysis/causal_geometry.py": "b5245db60ad7a27247c339be2773229f4448e14f586e6027b12bf2c0803ade1c",
+   "project7_retention/analysis/info_sheet.py": "2445723a0086bb9f133579fa26c6a362e42cded727430652ca6077a4e75ae96a",
+   "project7_retention/analysis/pomdp_derived.py": "a4e10fdc2acee5f340b643ba89aee289ef1d0e8ceaec25d140b88ea159e1740a",
+   "project7_retention/analysis/pomdp_quantities.py": "51a21d109fc7680c1edad313f5dd63333ec45a97523816e5d697836008b7e11d",
+   "project7_retention/analysis/retention.py": "0d0d614224d2e98b031b313cf36287690569522230a7984eafc9382d8eef8820",
+   "project7_retention/analysis/retention_l4.py": "5dcc50ad8de17ffb90f5e79fe2a06f65e8bce48282458e83c7fe5ea4e1b717bc",
+   "project7_retention/analysis/side_retention.py": "9a6b134c8fa6a9cc58b9c7cf84882fbe85ebd99b353e9739d5077255759af1bb",
+   "project7_retention/generate.py": "3c92dbf319ae7e1d4bed4db0a3af88c49bcf20f837d8859284acaa93baff696b",
+   "project7_retention/policies.py": "71ef418f08c62cef1b40ce1e29cc4996c59fa8381da55a5d207966e3aca1cb3d",
+   "project7_retention/pomdp/__init__.py": "226860e997acd6748f886c2bdbd03700543080af3ac269cb3a81158908d4dc8d",
+   "project7_retention/pomdp/calibrate.py": "3ab2c7211db8a94e74b2fde8b1d1783c44362d313070ced000f0f6e36cf49792",
+   "project7_retention/pomdp/channels.py": "c86e9834a16fa38574ab2266132912dd836698fe2849e8f69d23b43d2f0a4584",
+   "project7_retention/pomdp/derived.py": "a8eccbb1c1dba0df819be7245e0abfbe0f8b6e6389cec29da5f797f8efa3428d",
+   "project7_retention/pomdp/lagged.py": "e5dbfc6f3a0711df37ac8fd93e128858785474ec90a3aa33fbd6553533e6c180",
+   "project7_retention/pomdp/layouts.py": "77a28c4eb022e13b57eb586f5b26fb37182581082610e517d240cea41095b040",
+   "project7_retention/pomdp/matched.py": "57725c663722b643f0ae13021181c61d18b798937f887b47b92cb11fdc8a1f1f",
+   "project7_retention/pomdp/model.py": "13ced95aefaeac5cbc9eeb58700dd89cd0b33ddf94240f8c57a3a91e8c695277",
+   "project7_retention/pomdp/oracle.py": "24a0cebbadd80418a1bcf348cf4216616ac0a86952d835b5b042bc6ee01ea0b9",
+   "project7_retention/pomdp/senses.py": "12e1f36bc19f14fc9ec3e54dfdd951d5d56df986d7aa7afcae16d21dc0baeb23",
+   "project7_retention/pomdp/terrain.py": "c3e32f0159784534c36e13a380fa5fba9f4eb4ed998a4529c9ca4a3a9fd9bad1",
+   "project7_retention/provenance.py": "d9705b81f4f8d39455b3cfa0f7ad62f916c36ac3e4cfca8095eb58af83fa3a0e",
+   "project7_retention/scenes.py": "7e492d68fc39f52f785f8d257eb822cb665b94baff035e94487fcc566cf040d6",
+   "project7_retention/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project7_retention/training/bridge.py": "094fd40785c6aa649fc86ed7a0ed0fdabdc0003dc8fba673bfc4eda0fecff338",
+   "project7_retention/training/train.py": "5323df5ede5a00fe8a58cc31397a18acc2aa2664a4b43436f9237c1a54e84ffa",
+   "project7_retention/worlds.py": "bd6b0ec07eaef94335a659d26c5771296d1f3a95fc51693d8a710a38226ca432",
+   "utils/Architectures.py": "2749a8956d8db49ab3612a240b4088279e4d792aec3f89e7c731c668e4711a3b",
+   "utils/CANNtools.py": "34328c5dbba392088cf6a7ece66b305a770b47c6234f4529eae77fa1c075cdfd",
+   "utils/__init__.py": "5e5299ff088bf3e4f373ce92a1945d4c39a56d90b1e5f87fe5ee1010c934355a",
+   "utils/agent.py": "df879dc9beed842b0d891d5dde794a3de7800bc51d348824e71bbdf4a6ab2f89",
+   "utils/data_schema.py": "887ef570ed1df4fce138a3ab82f3b4fdce4dc9a76f593ea4b0bdb19fe6e612a9",
+   "utils/pytorchInits.py": "7177ea3c6f245772a74837a97bc9b3ece91d0b60740ee701122dd2670cc0a54a",
+   "utils/thetaRNN.py": "560ba89618faea72df8180d0db50c0595107302b401dc9ab436374b3e6bc248b"
+  },
+  "code_note": "every repo file the pipeline imports, hashed on cpu-angad (the run host). All equal the Mac copy except project5_symmetry/training/inits.py, which differs in comments and docstring only (no code line differs).",
+  "tests_sha256": {
+   "tests/project7_retention/test_causal_geometry.py": "c17ef0957b28316e89a804d598266943ac9921f1184515caca12282960dbe8d6",
+   "tests/project7_retention/test_retention_l4.py": "892fd762f1efd2573421f12f7245f7dd60783ecdd5ac3dce44041b4fe64d9ffc",
+   "tests/project7_retention/test_side_retention.py": "90a81e7ea2b11cb93dcde023037ceeb597f513a02f8e913c371968336897b92c"
+  },
+  "tests_run": "pytest tests/project7_retention/test_causal_geometry.py test_retention_l4.py test_side_retention.py on cpu-angad, 21 November 2026: 62 passed, exit 0, maxrss 0.91 GB",
+  "outcomes": {
+   "abl_side1_minus_rand1": {
+    "role": "primary",
+    "measure": "R(side 1-D) - mean R(20 random 1-D), value steps, lags 1-30; R = sum(E_ablated - E_none) / sum(V)",
+    "pass_rule": "95% t-interval over the cohort networks lies above 0",
+    "exploratory_estimate": "0.416 [0.351, 0.481], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "Removing the 1-D side direction costs no more prediction loss on value steps than random directions: the network does not use the side code it keeps."
+   },
+   "nov_side1_minus_rand1": {
+    "role": "figure claim",
+    "measure": "Z(side 1-D) - mean Z(20 random 1-D), no-value steps, lags 1-30; Z = mean(E_ablated - E_none) / mean V of the value steps",
+    "pass_rule": "95% t-interval over the cohort networks lies inside (-0.1, 0.1) (whether or not it also excludes 0)",
+    "exploratory_estimate": "0.023 [0.019, 0.027], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "Removing the side direction costs at least 0.1 V more than random directions on steps where side has no value: the side direction carries other information the network uses, so the ablation is not specific to side."
+   },
+   "value_specificity_side1": {
+    "role": "figure claim",
+    "measure": "abl_side1_minus_rand1 - nov_side1_minus_rand1",
+    "pass_rule": "95% t-interval over the cohort networks lies above 0",
+    "exploratory_estimate": "0.393 [0.330, 0.455], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "The side-direction cost (minus random) is no larger on value steps than on no-value steps: the cost does not follow where side has predictive value."
+   },
+   "patch_side1_minus_rand1": {
+    "role": "figure claim",
+    "measure": "F(side 1-D, twin donor) - mean F(20 random 1-D), value steps with donors, lags 1-30; F = sum(dp . dq) / sum(dq . dq)",
+    "pass_rule": "95% t-interval over the cohort networks lies above 0",
+    "exploratory_estimate": "0.646 [0.608, 0.683], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "Copying the other room's side direction moves the prediction toward the other room no more than copying a random direction."
+   },
+   "patch_side1_minus_same": {
+    "role": "figure claim",
+    "measure": "F(side 1-D, twin donor) - F(side 1-D, same-room donor)",
+    "pass_rule": "95% t-interval over the cohort networks lies above 0",
+    "exploratory_estimate": "0.648 [0.610, 0.685], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "Copying the side direction from the other room moves the prediction no more than copying it from another visit to the same room: the effect is disruption, not room identity."
+   },
+   "abl_sidek_minus_randk": {
+    "role": "secondary",
+    "measure": "R(side k-D) - mean R(20 random k-D)",
+    "pass_rule": "95% t-interval over the cohort networks lies above 0",
+    "exploratory_estimate": "0.989 [0.956, 1.022], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "Removing the 2-3-D side subspace costs no more than random subspaces of the same size."
+   },
+   "patch_sidek_minus_randk": {
+    "role": "secondary",
+    "measure": "F(side k-D) - mean F(20 random k-D)",
+    "pass_rule": "95% t-interval over the cohort networks lies above 0",
+    "exploratory_estimate": "0.846 [0.826, 0.866], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "Patching the 2-3-D side subspace moves the prediction no more than random subspaces of the same size."
+   },
+   "switch_sidek_minus_randk": {
+    "role": "secondary",
+    "measure": "share of patched steps with (dp . dq) / (dq . dq) > 0.5, side k-D minus mean of 20 random k-D (extras stage)",
+    "pass_rule": "95% t-interval over the cohort networks lies above 0",
+    "exploratory_estimate": "0.897 [0.878, 0.915], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "Patching the 2-3-D side subspace switches no more steps past halfway than random subspaces."
+   },
+   "log_half_causal_over_decode": {
+    "role": "secondary",
+    "measure": "log(causal half-life / decoding half-life); causal: first lag where (R(side k-D) - R(random k-D)) per bin falls below half its lag-1 value (bins with >= 200 value steps; a curve that never falls uses its last reported lag); decoding: retention_l4 heldout3 half_life, lag_def amendment3_secondary, same network",
+    "pass_rule": "95% t-interval over the cohort networks lies above 0",
+    "exploratory_estimate": "0.308 [0.217, 0.398], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "The causal effect of the side subspace decays no later than its decodability."
+   },
+   "nov_pos1_minus_side1": {
+    "role": "control check",
+    "measure": "Z(position 1-D) - Z(side 1-D)",
+    "pass_rule": "95% t-interval over the cohort networks lies above 0",
+    "exploratory_estimate": "1.867 [0.348, 3.385], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "Removing the top position direction costs no more on no-value steps than removing the side direction: the position control fails to show the damage a non-side direction does."
+   },
+   "late_patch_minus_decode": {
+    "role": "late-lag (confirmatory)",
+    "measure": "F(side k-D) in lag bin 21-30 - heldout3 rho_net_logit in lag bin 21-30 (amendment3_secondary), same network; computed only with >= 200 patched value steps and >= 200 scored decoding states in the bin",
+    "pass_rule": "95% t-interval over the cohort networks lies above 0",
+    "exploratory_estimate": "0.327 [0.284, 0.369], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "At lags 21-30 the 2-3-D side patch reproduces no more of the ideal change than the decoder reads (rho): the network does not use side beyond the point where the decoder stops reading it."
+   },
+   "late_patch_sidek_minus_randk": {
+    "role": "late-lag (confirmatory)",
+    "measure": "F(side k-D) - mean F(20 random k-D), lag bin 21-30",
+    "pass_rule": "95% t-interval over the cohort networks lies above 0",
+    "exploratory_estimate": "0.421 [0.370, 0.472], n = 8 (the 8 networks of causal_rooms_20261120, decoding from L3 heldout_a3)",
+    "falsified_if": "At lags 21-30 the 2-3-D side patch moves the prediction no more than random subspaces: there is no causal side code left at those lags."
+   }
+  },
+  "decision_rules": {
+   "figure_claim": "confirmed if the primary outcome and every figure-claim outcome pass (abl_side1_minus_rand1, nov_side1_minus_rand1, value_specificity_side1, patch_side1_minus_rand1, patch_side1_minus_same); not confirmed if any fails; not computable if any has fewer than 4 networks",
+   "late_lag": "confirmed if both late-lag outcomes pass; the late-lag finding is the direction F(side k-D, lags 21-30) > decodability rho (lags 21-30), fixed before any cohort network is scored",
+   "secondary_and_controls": "reported with their pass or fail; they do not change the two verdicts. A failed control check is reported first, as a failure of the design",
+   "networks": "all 5 networks enter; a network whose job fails is reported as a failure and the verdicts use the rest only with at least 4, labelled",
+   "no_change": "no rerun with changed settings; no change of subspaces, lag bins, anchors, decoder or rules after any cohort network is scored"
+  },
+  "falsifying_outcome_figure": "The figure-2 claim fails if, in the fresh networks, removing the side direction costs no more than random directions, or costs as much where side has no value as where it has, or if patching in the other room's side code moves the prediction no more than a patch from the same room.",
+  "limits": [
+   "5 networks: the t-interval has 4 degrees of freedom",
+   "three of the five cohort networks share initial weights with exploratory networks (seeds 25-27)",
+   "the online training regime differs from the exploratory store regime; a failure could reflect the data regime rather than the exploratory result being wrong. The matched store set would separate the two",
+   "position decoding is not an outcome: it cannot detect damage at 1-3 dimensions (M5 report)"
+  ],
+  "written_before": "no cohort network existed on cpu-angad or had been scored when this file was written"
+ },
+ "written_utc": "2026-11-21T09:13:25+00:00"
+}

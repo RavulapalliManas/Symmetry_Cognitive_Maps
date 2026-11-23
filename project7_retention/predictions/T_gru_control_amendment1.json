@@ -1,0 +1,26 @@
+{
+ "experiment": "T_gru_control_amendment1",
+ "amendment": {
+  "decided_by": "parent agent under the owner's delegation (ledger \"Strength reanalysis\", 22 Nov 2026): option (b)",
+  "statement": "written after T_gru_control was frozen and after the T_timing_strength validation FAILED, before any GRU network is trained; replaces only the rules named here; the strength-validation hold on the launch is replaced by this amendment",
+  "amends": {
+   "file": "T_gru_control.json",
+   "content_sha256": "1413a444a79496cb5422d434ac8d544f6ca2584eff1e3285d4b524742e17a33a",
+   "file_sha256": "c98d35126262f3380315fd5fb5313d11c5c753298484384fd266496d19c513db"
+  },
+  "primary": {
+   "networks": "above the detection limit only (S >= L, S > 0; T_timing_strength measure, same paths and limit rule)",
+   "statistic": "per world with at least 2 above-limit networks in each cell: d_w = mean log10 S* (GRU) - mean log10 S* (tanh) over its above-limit networks; OLS of d_w on log2(1 + delay_w) over those worlds (the cell x delay interaction with world effects); slope and 95% t-interval (df = worlds - 2); not computable with fewer than 4 such worlds",
+   "prediction": "under H-hold, gating lowers the delay penalty: slope > 0 (interval above 0); an interval containing 0 or below 0 counts against it",
+   "reported_beside": "each cell's planted bias at its median final strength: the planted slope of log10 S* on log2(1 + delay) (T_timing_strength validation, linear in log10 strength between the four planted strengths, clamped) at the cell's median planted-matched strength; for the tanh cell from the 200 T_timing_strength rows; for the GRU cell from the same planted measure run on the GRU step-0 networks of the 8 worlds; descriptive, no test",
+   "also": "the number of above-limit networks per world and cell, and the worlds dropped"
+  },
+  "secondary": "unchanged from T_gru_control (joint Cox with the strength covariate), restricted to nothing",
+  "code_rule": "the GRU analysis code is written, tested on planted known answers and hashed in a further amendment before any GRU network is scored",
+  "launch": "the trainer may launch on the parent's approval of this amendment's hash, with the preflight_bridge and dry_config checks of T_gru_control",
+  "tests": "definitions only; analysis code hashed before scoring",
+  "written_utc": "2026-11-22T09:29:56Z"
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "400f912e5fd97b20db429b1f6fe3b2671a271c5e90d2f643f3c18cc601fb539e"
+}

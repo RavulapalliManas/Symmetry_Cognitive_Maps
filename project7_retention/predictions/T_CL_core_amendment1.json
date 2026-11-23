@@ -1,0 +1,385 @@
+{
+ "experiment": "T_CL_core_amendment1",
+ "written_utc": "2026-11-22T12:39:25Z",
+ "amendment": {
+  "amends": "T_CL_core.json (content_sha256 c88432fb0a8b50f62ce58a0afcfc37cdc3e09d1b0c7c101f8305bb73a058a902, file sha256 b067f6b31764224c76069c046d2abc598c6926041f5524bb97361ac9e06b1300)",
+  "changes": "none to rules, measures, tests or arms; records the SEQ_A2 sources that T_CL_core.prediction.trainer.check said would be recorded by amendment when they exist",
+  "written_before": "any SEQ_A2 network was launched; no core network scored; write and hold code not yet written (its own amendment, before any scoring, still required)",
+  "seqA2_sources": {
+   "record": {
+    "file": "~/symm/results/project7/clcore_20261122/seqA2_sources.json",
+    "sha256": "3050437855511b24300d932bad7baabc0847713fdf89b139b05245fdb7922786",
+    "written_utc": "2026-11-22T12:37:02Z",
+    "written_by": "trainer"
+   },
+   "rule": "SEQ_A2 network y3_<w>:<s> starts from cl_B_<w>_nat1:<s> (core SEQ_B for floor_n1_r2, floor_n2_r1, floor_n2_r2, odour_n1_r1, vision_C1; pilot A_to_B for floor_n1_r1 and wall_n1_r1), --init-opt load from the resume file that holds it (step 80,000), --data-offset 2000000; every SEQ_A2 config.json init_ckpt.sha256 must equal the ckpt_final_sha256 below",
+   "sources": {
+    "cl_B_floor_n1_r1_nat1:20": {
+     "config_hash": "e02e7a4fbd552100",
+     "ckpt_final_sha256": "d155e95a13516d71d024544ed3103ad6dc3cde24b724d6e4dd852400b139757a",
+     "arm": "T_CL_pilot A_to_B",
+     "init_ckpt_sha256": "6dec1ec1449304cfcda68e35371290a388aed528e3252e604cb2f9981b39896c",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_pilot/A_to_B/e02e7a4fbd552100/seed_20"
+    },
+    "cl_B_floor_n1_r1_nat1:21": {
+     "config_hash": "773939a61eac3d7e",
+     "ckpt_final_sha256": "a91ed601dd5283197bc7ab89be71691387e34c27f1184a67b231cfb7adfe4234",
+     "arm": "T_CL_pilot A_to_B",
+     "init_ckpt_sha256": "ca3979f0e6d78b9d38b93381f8d302dab6df608beba223e2091ea06a059cc8cb",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_pilot/A_to_B/773939a61eac3d7e/seed_21"
+    },
+    "cl_B_floor_n1_r1_nat1:22": {
+     "config_hash": "16d5b0d6153ec41c",
+     "ckpt_final_sha256": "83617ce418232f11c7e5e2c98fb72a309bd97a475446230b41eb5565b674238a",
+     "arm": "T_CL_pilot A_to_B",
+     "init_ckpt_sha256": "a63da37924e26279f1d475ce9247cdf8c4ae43acd8552bb6f8cfff563a6099c0",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_pilot/A_to_B/16d5b0d6153ec41c/seed_22"
+    },
+    "cl_B_floor_n1_r1_nat1:23": {
+     "config_hash": "9a608600ab472f0e",
+     "ckpt_final_sha256": "5803bd9307b345e887a4c7f88e35eee8a2549755cb82f1c945bd8700ec379bc2",
+     "arm": "T_CL_pilot A_to_B",
+     "init_ckpt_sha256": "854544d670e03812f3ca1b2b0775f20d75a1a15fd779812bfc357fd987bd6bf3",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_pilot/A_to_B/9a608600ab472f0e/seed_23"
+    },
+    "cl_B_floor_n1_r1_nat1:24": {
+     "config_hash": "8d05a777d86d9481",
+     "ckpt_final_sha256": "7cebde2e7a98aece9d4b61baf78e34571a9a356349af37b72f301bc4593b327f",
+     "arm": "T_CL_pilot A_to_B",
+     "init_ckpt_sha256": "068c8432e71fb5f1476ea2156c964f52a44c2c5fa93e26bba44b0713b8375edd",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_pilot/A_to_B/8d05a777d86d9481/seed_24"
+    },
+    "cl_B_floor_n1_r2_nat1:20": {
+     "config_hash": "a500f1ec2268b7df",
+     "ckpt_final_sha256": "4a27e907a6618196905f6cf8bc4a4ec2c8b67f7de788b60b404bf9d84d68ae3e",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "fd55fa10d7c5f7a0cc6eab6afbc1e625496464fbe549f05e27375bd1c2bbd759",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/a500f1ec2268b7df/seed_20"
+    },
+    "cl_B_floor_n1_r2_nat1:21": {
+     "config_hash": "b2486923af458114",
+     "ckpt_final_sha256": "a98104572ced768aa4ddbea7e2a21eed59e4d0ae2b9ce7f1b044b4f2f742e55c",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "93abce12e4f749658fe13d33098d5f633bef75858d87aad8c1393ca08ffa4f61",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/b2486923af458114/seed_21"
+    },
+    "cl_B_floor_n1_r2_nat1:22": {
+     "config_hash": "a1fd3a5f930fe526",
+     "ckpt_final_sha256": "84e4cfe7e9ef5a18d9a270cc6ff5ad780cc2887e2c6e9e2b921411c0f3c5d6e0",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "b7fbc778039819c951c6a86088b58ffaa1cfd377d52d7899f439ae4284269789",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/a1fd3a5f930fe526/seed_22"
+    },
+    "cl_B_floor_n1_r2_nat1:23": {
+     "config_hash": "a6a2a5b2c0670c42",
+     "ckpt_final_sha256": "ef654673b91793a42ce50e5367f0386b6d2d008572230eb44054a0f9c39d44a3",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "07303ab0ccb02b8ada1d71e0e62e10084cc814766132e43a1820e1ffcd6c8239",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/a6a2a5b2c0670c42/seed_23"
+    },
+    "cl_B_floor_n1_r2_nat1:24": {
+     "config_hash": "d647e5157b85deed",
+     "ckpt_final_sha256": "6209ade2f85998fddfd6c8e84ef6dbfcef669a4636a63d64c9a7716c05e8cb9a",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "c47200f8b4c3768b0ca9f2bbc7e46fa0c1839aa4f4a38cdca31e3309d8b81339",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/d647e5157b85deed/seed_24"
+    },
+    "cl_B_floor_n2_r1_nat1:20": {
+     "config_hash": "e1dd11dd8c24ab71",
+     "ckpt_final_sha256": "5fc2f2a69fd91303f8be2911d62aab6bbb823dfe9da8554a5f59414bd0884330",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "f99b5366a028552493907425680765cf61323ee636a327e636a7b75b5e2ee6ff",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/e1dd11dd8c24ab71/seed_20"
+    },
+    "cl_B_floor_n2_r1_nat1:21": {
+     "config_hash": "ba672f6d246cd9da",
+     "ckpt_final_sha256": "084815f8cec49a3575400dc3e6c0f712fe975951e4f993bfe3acf8ec4db1e606",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "1495d9598760cf8231f96b860f5bb4f414f6e5b6016abe0179f26876d9183c7b",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/ba672f6d246cd9da/seed_21"
+    },
+    "cl_B_floor_n2_r1_nat1:22": {
+     "config_hash": "cf2d48a8d7a4599a",
+     "ckpt_final_sha256": "76e81de726cf9daf54c2fe5ec85be9e0fab4f5b324744f763bbed2e10e6f224a",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "ad7baec35b66359a3b0d4b1a2c38eb7ddc507cff8b0c38dcdbde7ce55a2dbf81",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/cf2d48a8d7a4599a/seed_22"
+    },
+    "cl_B_floor_n2_r1_nat1:23": {
+     "config_hash": "2aa6a5bb497b308d",
+     "ckpt_final_sha256": "86aa631d75e63569b9ee0674bcddbd9b4cf8db3c786f193ab50971ff6b763c5f",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "60ba1270f2c27bfb3c3b2e08946de283415b3f2200b30e40fc15a39d921dbb45",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/2aa6a5bb497b308d/seed_23"
+    },
+    "cl_B_floor_n2_r1_nat1:24": {
+     "config_hash": "e3595b292db1a075",
+     "ckpt_final_sha256": "488f839c65dfdf466edaf9bf4d066eed54f48009dc1105bbbb7a2fa06e994a6b",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "3917caf2102bbcb44ff733fce86b5245fa22f7d435b1e3ee06bcdaaa18ba5b86",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/e3595b292db1a075/seed_24"
+    },
+    "cl_B_floor_n2_r2_nat1:20": {
+     "config_hash": "e1a9733bb833fd78",
+     "ckpt_final_sha256": "e332ee6d88706fa163a4311bd4ec2b9e648d7740756e9aab2e3c6a9f771dce8c",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "0db9870a3ff5f050271bbc9942ff616d4bdfeff7d7cb0fa24f4e5ad0b1dd53f9",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/e1a9733bb833fd78/seed_20"
+    },
+    "cl_B_floor_n2_r2_nat1:21": {
+     "config_hash": "04011c63e4e8fbdf",
+     "ckpt_final_sha256": "d120c17802bde3cd7862e7b1756a097325ff544dad840a9d8b9191a7c08fcabc",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "3e2e77953525c7284fffd811eef49f4919b690034140497796b61b2aae4aaeba",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/04011c63e4e8fbdf/seed_21"
+    },
+    "cl_B_floor_n2_r2_nat1:22": {
+     "config_hash": "5e7e1e28a4ab901a",
+     "ckpt_final_sha256": "3a5014b2577b09d26472c0b4419e31e4acdf90e479b4d86f77a37d4cebe35f25",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "d3112d1f7486c85c063c541ce342de0c223a20f7554f6e9cf4fd7cc7491ac378",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/5e7e1e28a4ab901a/seed_22"
+    },
+    "cl_B_floor_n2_r2_nat1:23": {
+     "config_hash": "404a088ce852145c",
+     "ckpt_final_sha256": "b316ccfcd6ebcc97d0f903eeb59281c84323190110c07f554c45f3b3c9e45584",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "bdb7ed6ca1d22b0f1b2370f59c3196c20fadbd460c3dc0eb3757bf2d58e0e68d",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/404a088ce852145c/seed_23"
+    },
+    "cl_B_floor_n2_r2_nat1:24": {
+     "config_hash": "15daa06cc301db19",
+     "ckpt_final_sha256": "d0b500f956dd132088ad4e84f0463aaffa70e584df3c548fda9f4b585de4071c",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "2f7ff06b393c6931193fb4238fa6ec77304d971199c24c76ef60999397c61f50",
+     "instance": "61781418",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/15daa06cc301db19/seed_24"
+    },
+    "cl_B_odour_n1_r1_nat1:20": {
+     "config_hash": "7ab144e462e9ea0c",
+     "ckpt_final_sha256": "36584441f1c65dd5030e6b2dc723fb0724df58b2dd185a3e4a93631f8d588632",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "273f2d09fc60d76919c3254a4cbe9cc15657549fbb5218233ea921053851d494",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/7ab144e462e9ea0c/seed_20"
+    },
+    "cl_B_odour_n1_r1_nat1:21": {
+     "config_hash": "f355010eec729273",
+     "ckpt_final_sha256": "0cbc016d06a705f05ea2a483fbaf1155c333f8425094d53bb0df0d982bbc2e75",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "28b075762741dc3a3d0d207926b5aa3f4f2f3775fb494bd5d94dadac5dda84b9",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/f355010eec729273/seed_21"
+    },
+    "cl_B_odour_n1_r1_nat1:22": {
+     "config_hash": "dae80af032be9cde",
+     "ckpt_final_sha256": "7864c8eff5fe499d81d68e6e47e28a8dc640c88cd4a8806b4c9f680f9a24d563",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "a09515c99b1b72aeb3dd911e453af79323d9f42c01c82b6713f4a46aa0514f77",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/dae80af032be9cde/seed_22"
+    },
+    "cl_B_odour_n1_r1_nat1:23": {
+     "config_hash": "242a6e1d5c673171",
+     "ckpt_final_sha256": "fe200bbc33839c89ec4eea61c210a3c94a7bc3537e4bd3a7b008f4a1f36a5d3b",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "7c5f40b5e800a6a19a534393256a8fa9c20e9d322130b50d7dd81f982eb57d37",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/242a6e1d5c673171/seed_23"
+    },
+    "cl_B_odour_n1_r1_nat1:24": {
+     "config_hash": "638077066958d3a6",
+     "ckpt_final_sha256": "719f2e2bbee4e2338b5d76db64f0b563f47fcb337db483ff7b3bf4c6ccef6b04",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "5e6ead8754b75bf39ce6ad51aaf1b683d0d2f0cba36a92f72b0d2cf632715a02",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/638077066958d3a6/seed_24"
+    },
+    "cl_B_vision_C1_nat1:20": {
+     "config_hash": "383591fcd99b9ed0",
+     "ckpt_final_sha256": "1b674cb4881f0c8ee559de739be6821aef67707e9a0159daab3011a6a25606db",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "b0bc51cf6658d6fe465d6c713d7c3448b4abca4d324bb3647a9fb0b1bdd0afd7",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/383591fcd99b9ed0/seed_20"
+    },
+    "cl_B_vision_C1_nat1:21": {
+     "config_hash": "5a068bab9b89df0d",
+     "ckpt_final_sha256": "0964684328aa401df564de5266162d856555934f513adca3341885df0af6778e",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "e32d666169241f001dafd6e4510c5fb8c5be60e511f282674c8ec637da0e2e4f",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/5a068bab9b89df0d/seed_21"
+    },
+    "cl_B_vision_C1_nat1:22": {
+     "config_hash": "f014228ae82b0464",
+     "ckpt_final_sha256": "c5016964531907a23ffaad83c7c2bdf4e580d55bd5ad2a38f46475005ca6ced9",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "7ff0cf1a5c2afa05d220e385baa4327947d64c938a5001a9ecfec06191a7a637",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/f014228ae82b0464/seed_22"
+    },
+    "cl_B_vision_C1_nat1:23": {
+     "config_hash": "2062bae8b8bd41b8",
+     "ckpt_final_sha256": "ededd51dee06a7418da0cf285400be83535dd760994b36fe859e3677e423eadd",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "91e75d8c5b8109f4dfa7f6afda3668a050c04f01f3bb84024f808e60c00e2a0f",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/2062bae8b8bd41b8/seed_23"
+    },
+    "cl_B_vision_C1_nat1:24": {
+     "config_hash": "e7adca9e512dd60a",
+     "ckpt_final_sha256": "5dc067182b57cff23139df6c4a318545f689c646bce4751ad66ad111e4c3704a",
+     "arm": "SEQ_B",
+     "init_ckpt_sha256": "75db2d50ead18bd9fa2d22e243b989295dc6509b79ab7ae4bc40106f08d16cdf",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/e7adca9e512dd60a/seed_24"
+    },
+    "cl_B_wall_n1_r1_nat1:20": {
+     "config_hash": "73318ac88e7d9b3a",
+     "ckpt_final_sha256": "9cd121bb49aae8fe72202eb4d3cfb603656e7e5eb3193d62ca06909850a4375c",
+     "arm": "T_CL_pilot A_to_B",
+     "init_ckpt_sha256": "ce72d26d8bfd76494853b9d49e296b0e6060be29b8d9a4641e24cf108a9c12d4",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_pilot/A_to_B/73318ac88e7d9b3a/seed_20"
+    },
+    "cl_B_wall_n1_r1_nat1:21": {
+     "config_hash": "fe0974ba2e2c267d",
+     "ckpt_final_sha256": "3a0b435c0f62dc700114d8262d97a2345cfb5140670a0dbe49aca304b4c4b16c",
+     "arm": "T_CL_pilot A_to_B",
+     "init_ckpt_sha256": "700dd63de2195301a3f0ef7815f34163c12a855b5ab3cd3412d139ea192ec689",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_pilot/A_to_B/fe0974ba2e2c267d/seed_21"
+    },
+    "cl_B_wall_n1_r1_nat1:22": {
+     "config_hash": "4551272ab02bf7e9",
+     "ckpt_final_sha256": "b5762a42cda025ab7bd236ba29e748cd5742c0872a12f08282f9cba565a45f1e",
+     "arm": "T_CL_pilot A_to_B",
+     "init_ckpt_sha256": "b9e6c4e3ad7a8f5d29bf9761780841bb0eb31bd8b117da45ffd687b601536beb",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_pilot/A_to_B/4551272ab02bf7e9/seed_22"
+    },
+    "cl_B_wall_n1_r1_nat1:23": {
+     "config_hash": "9da8ed52e75edc43",
+     "ckpt_final_sha256": "94423dd6493631928352d23c61e6c29c8978fe969a3195205f0e848cd1a0fe96",
+     "arm": "T_CL_pilot A_to_B",
+     "init_ckpt_sha256": "662b1d58a879595c7791abbfc81bf0d6325a81410b7971af3181c38228b35a6a",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_pilot/A_to_B/9da8ed52e75edc43/seed_23"
+    },
+    "cl_B_wall_n1_r1_nat1:24": {
+     "config_hash": "204e284be0d41c0c",
+     "ckpt_final_sha256": "5128e2084419a0c15206286f5f2b9184ac284be06542fccd7f037352e038c7b8",
+     "arm": "T_CL_pilot A_to_B",
+     "init_ckpt_sha256": "0478406b33b3aca0edaa6f44438d489f97d1e2d038e23112cd717d635bb868ef",
+     "instance": "61781406",
+     "mirror_run": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_pilot/A_to_B/204e284be0d41c0c/seed_24"
+    }
+   },
+   "resume": {
+    "resume_1a2f872bc9954048.pt": {
+     "sha256": "08cda6d34b3ba02fa3a4fce1ebbdfbf9703f6918bcdffa9aa8c54577077dd16a",
+     "step": 80000,
+     "holds": [
+      "7ab144e462e9ea0c:20",
+      "f355010eec729273:21",
+      "dae80af032be9cde:22",
+      "242a6e1d5c673171:23",
+      "638077066958d3a6:24"
+     ],
+     "instance": "61781406",
+     "mirror": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/resume_1a2f872bc9954048.pt"
+    },
+    "resume_36e6584a9a72b094.pt": {
+     "sha256": "0f05c6e0fcd6c27322c4762263fac73aceabb4e21bdd51d31fd3820de7b8d954",
+     "step": 80000,
+     "holds": [
+      "e02e7a4fbd552100:20",
+      "773939a61eac3d7e:21",
+      "16d5b0d6153ec41c:22",
+      "9a608600ab472f0e:23",
+      "8d05a777d86d9481:24",
+      "73318ac88e7d9b3a:20",
+      "fe0974ba2e2c267d:21",
+      "4551272ab02bf7e9:22",
+      "9da8ed52e75edc43:23",
+      "204e284be0d41c0c:24"
+     ],
+     "instance": "61781406",
+     "mirror": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_pilot/A_to_B/resume_36e6584a9a72b094.pt"
+    },
+    "resume_591ddd9e064248e2.pt": {
+     "sha256": "aace3146c7d50c209964dc1f648ccc6f50ab089d8e6d63a25b04344a39bf0ba6",
+     "step": 80000,
+     "holds": [
+      "a500f1ec2268b7df:20",
+      "b2486923af458114:21",
+      "a1fd3a5f930fe526:22",
+      "a6a2a5b2c0670c42:23",
+      "d647e5157b85deed:24",
+      "e1dd11dd8c24ab71:20",
+      "ba672f6d246cd9da:21",
+      "cf2d48a8d7a4599a:22",
+      "2aa6a5bb497b308d:23",
+      "e3595b292db1a075:24",
+      "e1a9733bb833fd78:20",
+      "04011c63e4e8fbdf:21",
+      "5e7e1e28a4ab901a:22",
+      "404a088ce852145c:23",
+      "15daa06cc301db19:24"
+     ],
+     "instance": "61781418",
+     "mirror": "~/symm/results/project7/gpu_mirror_61781418/runs/T_CL_core/SEQ_B/resume_591ddd9e064248e2.pt"
+    },
+    "resume_9ff797b479351807.pt": {
+     "sha256": "8dd4af61376fb266eda9a9bd615670d4261c0d1686e8b44e4e1d876f81b8ba15",
+     "step": 80000,
+     "holds": [
+      "383591fcd99b9ed0:20",
+      "5a068bab9b89df0d:21",
+      "f014228ae82b0464:22",
+      "2062bae8b8bd41b8:23",
+      "e7adca9e512dd60a:24"
+     ],
+     "instance": "61781406",
+     "mirror": "~/symm/results/project7/gpu_mirror_61781406/runs/T_CL_core/SEQ_B/resume_9ff797b479351807.pt"
+    }
+   }
+  },
+  "check": {
+   "file": "~/symm/results/project7/continual_design_20261121/seqA2_check.json",
+   "sha256": "67dd86d7eec4b7c1fcebee0a48bb5fe94a3546a6fcff7a24a5da7a4732bd48e9",
+   "script": "continual_design_20261121/scripts/check_seqA2.py",
+   "result": "35 of 35: each source's init_ckpt.sha256 equals the T_CL_core registered A source of the same world and seed; 30 of 35 on the mirrors, all 30 matching the recorded ckpt_final_sha256 and the registered config (data_offset 1000000, opt load, no freeze, n_steps 80000); 3 of 4 resume files mirrored, matching, step 80,000",
+   "not_yet_mirrored": [
+    "cl_B_vision_C1_nat1:20",
+    "cl_B_vision_C1_nat1:21",
+    "cl_B_vision_C1_nat1:22",
+    "cl_B_vision_C1_nat1:23",
+    "cl_B_vision_C1_nat1:24",
+    "resume_9ff797b479351807.pt"
+   ],
+   "for_those": "hashes as read by the trainer on 61781406; the trainer checks the mirror copies against them before staging"
+  }
+ },
+ "content_sha256": "6515435684b1311f39b7d02e68795f9435af2a0db5d25972d99c32fb3d159abf"
+}

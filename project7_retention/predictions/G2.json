@@ -1,0 +1,47 @@
+{
+ "brief": "docs/brief_full_paper_20261120.md, part 2, G2",
+ "entries": {
+  "g2_lee_all": {
+   "document": {
+    "N": 9504,
+    "params": {
+     "family": "lee_shapes",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "shape": "all",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "c0dacb33edb1e8c6e92601893a7d0c9063d4466da85906d6d9563f5f43b0bff5",
+    "tag": "g2_lee_all"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "experiment": "G2",
+ "prediction": {
+  "built_on": "cpu-angad:~/symm/repo, layouts.py md5 418ec56e90948f6afd8807586c668385; spec hashes rebuilt there",
+  "direction": "the networks' similarity matrix across the ten Lee et al. 2025 shapes x nine partitions is matched better by predictive-distance similarity than by boundary-vector-cell or successor-representation similarity",
+  "launch": "python -m project7_retention.training.launch --experiment G2 --predictions project7_retention/predictions/G2.json --run --runs /workspace/runs (needs EXPERIMENTS['G2'] = [{{}}] in launch.py: trainer workstream)",
+  "limits": "one world holds all shapes, so a network learns them in parallel, not in the published sequence; the comparison with the CA1 matrices of the paper needs their data (Zenodo 13993254), not yet loaded",
+  "policy": "random walk now; rodent-like arm when policies/rodent.py exists",
+  "primary_measure": "per network, Spearman between its (shape, partition) population-vector correlation matrix and each model's matrix (predictive d_5 features, allocentric BVCs, SR rows on the local 18 x 18 grid); the difference predictive minus the better of BVC and SR",
+  "seeds": "20-24 (5)",
+  "worlds": "g2_lee_all: the ten shapes (Lee, Keinath, Cianfarano and Brandon 2025, Neuron 113: 307-320; matrices from georepca1 get_env_mat, commit 485494f) as separate closed rooms of one world, 6 x 6 cells per partition; a 200-step path stays in one shape, as a session does"
+ },
+ "written_utc": "2026-11-20T13:57:44Z"
+}

@@ -1,0 +1,351 @@
+{
+ "label": "CONFIRMATORY: T_timing_endstate_cohort",
+ "n_networks": 180,
+ "n_worlds": 36,
+ "networks_per_world": {
+  "compartments_const": 5,
+  "compartments_const_rodent": 5,
+  "compartments_full": 5,
+  "compartments_full_rodent": 5,
+  "morph_frequent": 5,
+  "morph_rare": 5,
+  "odour_identity": 5,
+  "odour_identity_rodent": 5,
+  "odour_shared": 5,
+  "odour_shared_rodent": 5,
+  "s2_odour_L16": 5,
+  "s2_odour_L32": 5,
+  "s2_odour_L8": 5,
+  "s2_touch_L16": 5,
+  "s2_touch_L32": 5,
+  "s2_touch_L8": 5,
+  "s2_vision_L16": 5,
+  "s2_vision_L32": 5,
+  "s2_vision_L8": 5,
+  "y3_floor_n1_r1": 5,
+  "y3_floor_n1_r2": 5,
+  "y3_floor_n2_r1": 5,
+  "y3_floor_n2_r2": 5,
+  "y3_odour_n1_r1": 5,
+  "y3_odour_n1_r2": 5,
+  "y3_odour_n2_r1": 5,
+  "y3_odour_n2_r2": 5,
+  "y3_vision_patch": 5,
+  "y3_wall_n1_r1": 5,
+  "y3_wall_n1_r2": 5,
+  "y3_wall_n2_r1": 5,
+  "y3_wall_n2_r2": 5,
+  "y3b2_floor": 5,
+  "y3b2_odour": 5,
+  "y3b2_vision": 5,
+  "y3b2_wall": 5
+ },
+ "validation": {
+  "0.01": {
+   "slope": 0.012018278888295417,
+   "ci95": [
+    -0.016570152233343544,
+    0.04060671000993438
+   ],
+   "n": 180,
+   "clusters": 36,
+   "pass": true,
+   "below_limit_fraction": 0.3388888888888889
+  },
+  "0.03162277660168379": {
+   "slope": -0.02838782360410184,
+   "ci95": [
+    -0.046346246429692664,
+    -0.010429400778511018
+   ],
+   "n": 180,
+   "clusters": 36,
+   "pass": true,
+   "below_limit_fraction": 0.10555555555555556
+  },
+  "0.1": {
+   "slope": -0.020100102327881293,
+   "ci95": [
+    -0.03157424680233925,
+    -0.008625957853423339
+   ],
+   "n": 180,
+   "clusters": 36,
+   "pass": true,
+   "below_limit_fraction": 0.0
+  },
+  "0.31622776601683794": {
+   "slope": -0.011217562182962654,
+   "ci95": [
+    -0.017902135479678602,
+    -0.004532988886246708
+   ],
+   "n": 180,
+   "clusters": 36,
+   "pass": true,
+   "below_limit_fraction": 0.0
+  },
+  "1.0": {
+   "slope": 0.0037708337278760723,
+   "ci95": [
+    -0.0016081344503728334,
+    0.009149801906124978
+   ],
+   "n": 180,
+   "clusters": 36,
+   "pass": true,
+   "below_limit_fraction": 0.0
+  },
+  "verdict": "PASS"
+ },
+ "endstate": {
+  "strengths": [
+   "0.01",
+   "0.03162277660168379",
+   "0.1",
+   "0.31622776601683794",
+   "1.0"
+  ],
+  "pooled_curve": [
+   -2.22325787591719,
+   -1.6839776142408724,
+   -1.171128190928388,
+   -0.7228132821170759,
+   -0.36767979756755664
+  ],
+  "n_networks": 180,
+  "n_above_limit": 120,
+  "n_in_range": 76,
+  "n_below_range": 44,
+  "n_above_range": 0,
+  "n_worlds_in_range": 16,
+  "delays_in_range": [
+   0.0,
+   0.48957388939256574,
+   0.48973143759873616,
+   1.0,
+   5.0,
+   20.052891396332864
+  ],
+  "b_real": 0.1448464959769912,
+  "b_real_ci95": [
+   -0.10032975163826441,
+   0.2760858880413859
+  ],
+  "b_bias": -0.01954827128856791,
+  "b_bias_ci95": [
+   -0.03140062392287057,
+   -0.0022179581723981248
+  ],
+  "D": 0.16439476726555913,
+  "D_ci95": [
+   -0.09585408789662479,
+   0.2957833731998351
+  ],
+  "n_boot": 4976,
+  "outcome": "no end-state delay effect beyond the measurement bias is shown"
+ },
+ "cox_secondary": {
+  "n_networks": 161,
+  "events": 71,
+  "n_worlds": 34,
+  "order": [
+   "bound",
+   "G0",
+   "value",
+   "delay",
+   "log10_S_star"
+  ],
+  "coef": [
+   -4.366061554770867,
+   -0.3460573197960235,
+   1.3293486522924356,
+   -0.7347253721524925,
+   4.621169436646005
+  ],
+  "ci95": [
+   [
+    -6.930553420506815,
+    -1.801569689034919
+   ],
+   [
+    -0.6391132004205744,
+    -0.05300143917147265
+   ],
+   [
+    -0.011921510156751358,
+    2.6706188147416228
+   ],
+   [
+    -1.2338934480471158,
+    -0.23555729625786914
+   ],
+   [
+    2.009566677142585,
+    7.2327721961494245
+   ]
+  ],
+  "delay_coef": -0.7347253721524925,
+  "delay_ci95": [
+   -1.2338934480471158,
+   -0.23555729625786914
+  ],
+  "log_strength_coef": 4.621169436646005,
+  "log_strength_ci95": [
+   2.009566677142585,
+   7.2327721961494245
+  ],
+  "converged": true,
+  "outcome": "delay slows the split beyond the final code strength"
+ },
+ "below_range_coprimary": {
+  "experiments": "all",
+  "floor_log10": -2.22325787591719,
+  "n_rows": 180,
+  "n_not_measurable": 0,
+  "n": 180,
+  "n_below": 104,
+  "n_worlds": 36,
+  "by_delay": {
+   "0": {
+    "n": 25,
+    "below": 0
+   },
+   "0-5": {
+    "n": 50,
+    "below": 0
+   },
+   "5-16": {
+    "n": 45,
+    "below": 45
+   },
+   ">16": {
+    "n": 60,
+    "below": 59
+   }
+  },
+  "slope": 6.949234730428625,
+  "ci95": [
+   -3.194476613978594,
+   17.092946074835844
+  ],
+  "p": 0.17935991955280917,
+  "odds_ratio_per_doubling_of_1_plus_delay": 1042.3517428108432,
+  "converged": true,
+  "outcome": "no delay effect on the fraction below the calibrated range is shown"
+ },
+ "below_range_family_secondary": {
+  "experiments": [
+   "Y3",
+   "Y3b2"
+  ],
+  "floor_log10": -2.22325787591719,
+  "n_rows": 85,
+  "n_not_measurable": 0,
+  "n": 85,
+  "n_below": 59,
+  "n_worlds": 17,
+  "by_delay": {
+   "0": {
+    "n": 15,
+    "below": 0
+   },
+   "0-5": {
+    "n": 10,
+    "below": 0
+   },
+   "5-16": {
+    "n": 15,
+    "below": 15
+   },
+   ">16": {
+    "n": 45,
+    "below": 44
+   }
+  },
+  "slope": 2.484143174602673,
+  "ci95": [
+   1.4538731051994822,
+   3.514413244005864
+  ],
+  "p": 2.292321201741156e-06,
+  "odds_ratio_per_doubling_of_1_plus_delay": 11.990841794252345,
+  "converged": true,
+  "outcome": "longer delay raises the fraction of networks below the calibrated range"
+ },
+ "amendment2": {
+  "coprimary_firth": {
+   "n": 180,
+   "firth_slope": 6.273331816926416,
+   "profile_ci95": [
+    3.6223426059325177,
+    10.060952714498848
+   ],
+   "excludes_0": true
+  },
+  "family_firth": {
+   "n": 85,
+   "firth_slope": 1.8915555705676095,
+   "profile_ci95": [
+    1.2578957950891136,
+    3.311363267276443
+   ],
+   "excludes_0": true
+  },
+  "long_hold_equivalence": {
+   "n": 105,
+   "n_below": 104,
+   "n_worlds": 21,
+   "bound": 0.5,
+   "delay_range": [
+    7.0,
+    35.685857321652065
+   ],
+   "log2_span": 2.197152095168967,
+   "slope": -0.5631172662288857,
+   "wald_cluster_ci90": [
+    -1.2235482479479853,
+    0.09731371549021384
+   ],
+   "wald_cluster_ci95": [
+    -1.3500693191254776,
+    0.22383478666770618
+   ],
+   "firth_slope": -0.15479878370255112,
+   "firth_profile_ci90": [
+    -3.1016641144245534,
+    2.024558482376083
+   ],
+   "firth_profile_ci95": [
+    -3.800988522314024,
+    2.4500405681231796
+   ],
+   "outcome": "inconclusive"
+  },
+  "model_comparison": {
+   "n": 180,
+   "n_worlds": 36,
+   "indicator": "delay > 5.0",
+   "ll_indicator": -5.64918325583718,
+   "ll_continuous": -18.37436794743469,
+   "ll_both": -5.595989403816373,
+   "aic_indicator": 15.29836651167436,
+   "aic_continuous": 40.74873589486938,
+   "delta_aic_continuous_minus_indicator": 25.450369383195017,
+   "lr_add_continuous_to_indicator": 0.10638770404161413,
+   "p_add_continuous": 0.7442947692699757,
+   "lr_add_indicator_to_continuous": 25.556757087236633,
+   "p_add_indicator": 4.2955909910766133e-07,
+   "indicator_group_constant": [
+    false,
+    true
+   ],
+   "outcome": "the long-hold indicator fits better (delta AIC > 2)"
+  }
+ },
+ "class_counts": {
+  "acquired": 80,
+  "never": 90,
+  "present_at_start": 10
+ }
+}

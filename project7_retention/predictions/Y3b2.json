@@ -1,0 +1,281 @@
+{
+ "experiment": "Y3b2",
+ "written_utc": "2026-11-20T19:01:55Z",
+ "rule": "light rule of docs/brief_full_paper_20261120.md",
+ "supersedes": "predictions/Y3b.json and Y3b_erratum_1.json: the Y3b entries were not trained (held and moved to deferred by the trainer workstream, 21 November 2026)",
+ "why": "Y3b matched the mean bound over all steps (0.435 to 0.448). At the payoff onsets, where figure 4 scores retention, its bound was 0.28 (floor), 0.44 (odour, wall) and 0.555 (vision patch) (untrained-network scores, senses_fig4_20261120/scores). Y3b2 matches the scored statistic.",
+ "matching": {
+  "statistic": "onset_B: mean oracle maximum posterior on quarter_turn at the payoff onsets (oracle._onsets of V1), 500 random-walk paths of 200 steps, seed 0",
+  "target": 0.5,
+  "accept": 0.01,
+  "knobs": "floor: confusion; wall: confusion; odour: sniff probability at confusion 0 (for one source the two act as one knob, p_sniff x (1 - confusion)); vision: tint amount at vision noise 0.05"
+ },
+ "determined_pairs": [
+  [
+   "y3b2_floor",
+   "y3b2_wall"
+  ],
+  [
+   "y3b2_floor",
+   "y3b2_odour"
+  ],
+  [
+   "y3b2_floor",
+   "y3b2_vision"
+  ],
+  [
+   "y3b2_wall",
+   "y3b2_odour"
+  ],
+  [
+   "y3b2_wall",
+   "y3b2_vision"
+  ]
+ ],
+ "undetermined_pairs": [
+  [
+   "y3b2_odour",
+   "y3b2_vision"
+  ]
+ ],
+ "pair_rule": "determined when the mean secondary lag and the primary-lag median order the pair the same way; with a missing primary-lag event, only when the mean secondary lags differ by 5 steps or more",
+ "direction": "At matched scored bound, retention orders by oracle delay: q higher for the shorter delay in every determined pair.",
+ "primary_measure": "q of predictions/Y3_analysis_1.json at the payoff onsets, final checkpoint, mean over seeds",
+ "test": "per seed, the concordance on the determined pairs; the claim holds if it is positive in at least 4 of 5 seeds, and the per-seed slope of q on log2(1 + delay) over the 4 worlds has a 95% t-interval below 0",
+ "falsifying_outcome": "the slope interval includes 0 or lies above it, or the concordance is not positive in at least 4 of 5 seeds",
+ "value_confound": {
+  "V5": {
+   "floor": 0.0001438840194208874,
+   "wall": 7.367783978258003e-05,
+   "odour": 5.568891182337857e-05,
+   "vision": 6.498786991775723e-07
+  },
+  "fold": 221.40134705595673
+ },
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "n_seeds": 5,
+ "gpu_estimate": {
+  "networks": 20,
+  "updates": 80000,
+  "network_updates_per_s": 800,
+  "gpu_hours": 0.56
+ },
+ "entries": {
+  "y3b2_floor": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.00625,
+     "floor_target": true
+    },
+    "spec_hash": "88b17aca5d5571acc97950aff4b77f3c37f43897c9737bf7a25952a9f441d37c"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "floor",
+    "knob": "floor_confusion",
+    "value": 0.00625,
+    "fixed": "{}",
+    "onset_B": 0.49631377607006905,
+    "n_onsets_cal": 506,
+    "within_accept": true,
+    "mean_bound": 0.8045283224555689,
+    "V1": 0.00012688401298166087,
+    "V5": 0.0001438840194208874,
+    "delay_secondary_mean": 0.0,
+    "delay_secondary_median": 0.0,
+    "delay_primary_median": 1.0,
+    "n_onsets": 506,
+    "N": 1296,
+    "bound": 0.49631377607006905
+   },
+   "oracle_source": "y3b2/y3b2_floor.json"
+  },
+  "y3b2_wall": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "wall_pattern": "segment",
+     "wall_confusion": 0.225,
+     "wall_rate": 0.9,
+     "wall_target": true
+    },
+    "spec_hash": "b248b6374e7a8e2f339c5a73144ed1b648a777d16e9637d76595e0df4f75bac2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "wall",
+    "knob": "wall_confusion",
+    "value": 0.225,
+    "fixed": "{}",
+    "onset_B": 0.4977096783364926,
+    "n_onsets_cal": 2062,
+    "within_accept": true,
+    "mean_bound": 0.492753751803253,
+    "V1": 9.247472587593863e-05,
+    "V5": 7.367783978258003e-05,
+    "delay_secondary_mean": 19.352085354025217,
+    "delay_secondary_median": 10.0,
+    "delay_primary_median": 23.0,
+    "n_onsets": 2062,
+    "N": 1296,
+    "bound": 0.4977096783364926
+   },
+   "oracle_source": "y3b2/y3b2_wall.json"
+  },
+  "y3b2_odour": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "odour_pattern": "patch",
+     "odour_p_sniff": 0.9375,
+     "odour_target": true
+    },
+    "spec_hash": "bf136d86bfefe1a96488efe8c65969ab1cdaf7a6cf3667ae0e5cef33b83b43a3"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "odour",
+    "knob": "odour_p_sniff",
+    "value": 0.9375,
+    "fixed": "{\"odour_confusion\": 0.0}",
+    "onset_B": 0.5008765182017653,
+    "n_onsets_cal": 1819,
+    "within_accept": true,
+    "mean_bound": 0.44784282847331863,
+    "V1": 4.790585832137802e-05,
+    "V5": 5.568891182337857e-05,
+    "delay_secondary_mean": 20.052891396332864,
+    "delay_secondary_median": 5.0,
+    "delay_primary_median": 33.0,
+    "n_onsets": 1819,
+    "N": 1570,
+    "bound": 0.5008765182017653
+   },
+   "oracle_source": "y3b2/y3b2_odour.json"
+  },
+  "y3b2_vision": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.05,
+     "seed": 0,
+     "odour_pattern": "C4",
+     "odour_confusion": 0.1,
+     "odour_target": true,
+     "tint_pattern": "patch",
+     "tint_amount": 0.078125,
+     "floor_pattern": "C4",
+     "floor_target": true,
+     "wall_pattern": "C4",
+     "wall_target": true
+    },
+    "spec_hash": "938e29fad9b9d7b400ed27ffa2f671efdb7fb106317a164900ff50ee3f6d4955"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "vision",
+    "knob": "tint_amount",
+    "value": 0.078125,
+    "fixed": "{}",
+    "onset_B": 0.5021558219019743,
+    "n_onsets_cal": 1366,
+    "within_accept": true,
+    "mean_bound": 0.44495227659374653,
+    "V1": 8.680134999312597e-07,
+    "V5": 6.498786991775723e-07,
+    "delay_secondary_mean": 20.873352855051245,
+    "delay_secondary_median": 7.0,
+    "delay_primary_median": 30.0,
+    "n_onsets": 1366,
+    "N": 2392,
+    "bound": 0.5021558219019743
+   },
+   "oracle_source": "y3b2/y3b2_vision.json"
+  }
+ },
+ "content_sha256": "d3ba2f27616eaa2170156db1072a1bbc5b692d7fcb3ad1e90fd1226d71696056",
+ "draft_sha256": "ba25758eb6d1707574914d48585f6e5ae2323986b4907ecaddf7e7cace5efc13",
+ "note_added_after_reading_the_calibration": "Added after the calibrated numbers were read; the pair rule and every other field are as the builder wrote them. (1) The mean secondary delays of wall (19.35), odour (20.05) and vision (20.87) lie within 1.5 steps: the arm contrasts delay 0 (floor) with delay about 20, and the wall-odour pair is not expected to separate. (2) Matching the scored bound unmatches the mean bound over all steps (floor 0.8045, the others 0.445 to 0.493). (3) V5 varies 221-fold; vision is 85 to 220 times below the others, so every vision pair is confounded by value. The usable pairs are floor-wall and floor-odour (V5 within 2.6-fold). The cleaner control for information and value is S2 (bound 0.8950 to 0.9051 and V5 1.04e-4 to 1.11e-4 fixed while the delay runs from 7 to 32 within each sense)."
+}

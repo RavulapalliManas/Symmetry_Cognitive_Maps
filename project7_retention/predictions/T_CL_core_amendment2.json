@@ -1,0 +1,138 @@
+{
+ "experiment": "T_CL_core_amendment2",
+ "written_utc": "2026-11-22T21:41:47Z",
+ "amendment": {
+  "amends": "T_CL_core.json (content c88432fb0a8b50f6...) and T_CL_core_amendment1.json (content 6515435684b1311f...)",
+  "purpose": "freezes the code of write, hold, overlap, recovery, transfer and the registered readings, as T_CL_core measures.code_rule requires, before any core network is scored with it",
+  "code": {
+   "core_measures": "project7_retention/analysis/continual/core_measures.py",
+   "core_measures_sha256": "2836eb9df078cbc6da4e83587182abdcd5c60a7bbee11b6295baf223a4c88f2e",
+   "survival_unchanged": "project7_retention/analysis/continual/pilot.py cbc61c1fed2204c43d6bd7c517f0e2efce6f07267faa4c1e5de5fc02d5080241",
+   "reused": {
+    "project7_retention/analysis/weights/erasure.py": "b10aaea733f413546610c5fc33961d7cb4e2000778dba1e00b1ce4514087f720",
+    "project7_retention/analysis/weights/donor_patch.py": "3c33af269da1a8cbabfd99fa5f61c2bbac13af235844d77150bd50ba75ae2938",
+    "project7_retention/analysis/causal_geometry.py": "2f60b5f5a8c4a2edaaa68f71e81f30957b82c390c86db3a56bb89656a9570852",
+    "project7_retention/analysis/audit/repchange.py": "2afc20e52110612623e69a07d38e1ec7a41cb0e1a534398e55efbc2ffa08a67b",
+    "project7_retention/pomdp/layouts.py": "77a28c4eb022e13b57eb586f5b26fb37182581082610e517d240cea41095b040",
+    "project7_retention/training/bridge.py": "094fd40785c6aa649fc86ed7a0ed0fdabdc0003dc8fba673bfc4eda0fecff338"
+   }
+  },
+  "specification_added": [
+   "U = top right singular vectors of the source residual class means reaching 0.90 of the squared norm, at most 16 (causal_geometry sidek constants); the registered \"projection on the residual class means\" spans almost all 500 units and cannot be used",
+   "cue steps, chains and donors as in the core_measures docstring: at most 2,000 cue steps and 500 chains per network; chains 8-40 non-informative steps; a chain whose donor and recipient are equal inside U is excluded and counted",
+   "recovery and transfer: running mean of 10 logged points (400 updates); A-end loss = mean of the source log's last 10 points; criterion 1.05 x",
+   "H1-H4 Holm on the one-sided t (H1, H2) or Welch (H3, H4) p-values in the predicted direction; a test is supported when its Holm-adjusted p <= 0.05; H7 supported when the 95% interval of ln AUC(SEQ_B) - ln AUC(FRESH_B) lies below 0; H6 when the savings interval lies above 0",
+   "H2 survival uses the source decoder on INT_AB networks, as registered; INT_AB trains from ckpt_0 for 160,000 updates, so its code need not lie in the source's unit directions; the refit-accuracy difference is reported beside it as a secondary, not used by the rule"
+  ],
+  "validation": {
+   "file": "~/symm/results/project7/T_CL_core_scoring/dev/validate_v2.json",
+   "sha256": "4178fc69427e15394bd67a8c162c336ff434eb8ada0cbe59a596c2a9635fa62d",
+   "on": "the A sources of wall_n1_r1, odour_n1_r1 and floor_n1_r1, seed 20 only (no arm network)",
+   "synthetic": {
+    "basis_rank3": 3,
+    "overlap_inside": 166.66666666666666,
+    "overlap_random": 1.0237710383808267,
+    "recovery_savings": 0.7460018814675446,
+    "transfer_equal": 0.0,
+    "transfer_faster": -0.4906724067903813,
+    "pass": true
+   },
+   "networks": [
+    {
+     "world": "y3_wall_n1_r1",
+     "k": 16,
+     "n_cues": 2000,
+     "n_chains": 500,
+     "write": 0.9621577858924866,
+     "hold": 1.0218348013623144,
+     "zero_write": 0.0,
+     "zero_W_hold": 0.6321205588285577,
+     "pass_v0": true,
+     "pass_v2": true,
+     "pass_v3": true,
+     "hold_detail": {
+      "twin": {
+       "n": 500,
+       "undefined": 0,
+       "T_median": 1.0218348013623144,
+       "censored": 0.002,
+       "r1_median": 0.37292228587259035,
+       "T_all_floor": false
+      },
+      "same": {
+       "n": 500,
+       "undefined": 0,
+       "T_median": 0.724387597374431,
+       "censored": 0.002,
+       "r1_median": 0.12737229516176726,
+       "T_all_floor": false
+      }
+     }
+    },
+    {
+     "world": "y3_odour_n1_r1",
+     "k": 16,
+     "n_cues": 2000,
+     "n_chains": 500,
+     "write": 0.645722508430481,
+     "hold": 1.1118539628705628,
+     "zero_write": 0.0,
+     "zero_W_hold": 0.6321205588285577,
+     "pass_v0": true,
+     "pass_v2": true,
+     "pass_v3": true,
+     "hold_detail": {
+      "twin": {
+       "n": 500,
+       "undefined": 0,
+       "T_median": 1.1118539628705628,
+       "censored": 0.004,
+       "r1_median": 0.38832349697130963,
+       "T_all_floor": false
+      },
+      "same": {
+       "n": 500,
+       "undefined": 0,
+       "T_median": 0.8209314592541255,
+       "censored": 0.0,
+       "r1_median": 0.2299958459589502,
+       "T_all_floor": false
+      }
+     }
+    },
+    {
+     "world": "y3_floor_n1_r1",
+     "k": 4,
+     "n_cues": 2000,
+     "n_chains": 0,
+     "write": 1.0051301717758179,
+     "hold": NaN,
+     "zero_write": 0.0,
+     "zero_W_hold": NaN,
+     "pass_v0": true,
+     "pass_v2": true,
+     "pass_v3": true,
+     "hold_detail": {
+      "twin": {
+       "n": 0
+      },
+      "same": {
+       "n": 0
+      }
+     }
+    }
+   ],
+   "first_run_bug": "validate_v1.json (kept): chains with U^T Delta = 0 were counted as censored at full length (W = 0 odour same-class T 14.0); fixed before this file"
+  },
+  "known_at_freezing": {
+   "hold_range": "source networks hold the quarter turn for about one step: twin-donor T 1.02 (wall) and 1.11 (odour) against 0.632 with W = 0 and 0.72-0.82 for the same-class control; r(1) 0.37-0.39 against 0.13-0.23. E_hold therefore has little range; a \"not separated\" H_hold verdict is weak evidence either way.",
+   "U_rank": "k = 16 (the cap) in wall and odour, 4 in floor_n1_r1",
+   "survival_progress": "82 of 260 core survival rows computed by pilot.py (registered code); no aggregate or summary of them opened before this file"
+  },
+  "commands": {
+   "measure": "core_measures.py measure --pairs WH_PAIRS.json --out wh_rows.jsonl (SEQ_B, CONT_A, FRZ_W_B, FRZ_Win_B; pilot A_to_B and A_to_A stand for SEQ_B and CONT_A in floor_n1_r1 and wall_n1_r1)",
+   "aggregate": "core_measures.py aggregate --survival survival_rows.jsonl --pilot-survival T_CL_pilot/rows.jsonl --rows wh_rows.jsonl --pairs PAIRS.json --pilot-pairs T_CL_pilot/PAIRS.json --out readings.json"
+  }
+ },
+ "content_sha256": "4d44445ba6ab5d293b6bc20292fcb707fc9702156b7a28688ac8c98915c26b9c"
+}

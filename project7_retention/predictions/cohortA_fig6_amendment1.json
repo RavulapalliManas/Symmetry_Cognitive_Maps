@@ -1,0 +1,64 @@
+{
+ "experiment": "cohortA_fig6_amendment1",
+ "written_utc": "2026-11-21T09:07:41Z",
+ "prediction": {
+  "amends": {
+   "file": "project7_retention/predictions/cohortA_fig6.json",
+   "content_sha256": "88b2ecee653414db9edc6b50ba8fb1f8b9b2502309db0e499a9678669e1d33a3",
+   "file_sha256": "ef9b918f8b4c91dfa2fe48ea9779b4bd9930f72a8b016060f7ebf655961d60e8",
+   "written_utc": "2026-11-21T09:04:36Z"
+  },
+  "written_before": "any cohort network is scored, and before the 140 original A1/A2 measurements (watcher, seed 0-4) were opened",
+  "E5_equivalence": {
+   "replaces": "the E5 pass rule \"confirmed when the 95% interval includes 0\", which cannot fail at n = 5",
+   "quantity": "unchanged: change from ckpt_0 to the final checkpoint of repetition(compartments_const) minus repetition(compartments_full), paired by seed, random walk (rodent arm secondary, same rule)",
+   "margin": 0.0537,
+   "margin_source": {
+    "rule": "0.25 x the E4 contrast at initialisation (radial, constant minus full heading), mean over 5 untrained networks",
+    "E4_init": {
+     "values": [
+      0.21478,
+      0.158176,
+      0.246789,
+      0.200393,
+      0.254371
+     ],
+     "mean": 0.2149019687945371,
+     "sd": 0.03873962076636466,
+     "n": 5
+    },
+    "value": "0.25 x 0.2149 = 0.0537",
+    "why": "E4 at initialisation is the repetition difference produced by an informative heading input alone, on the same index, before any learning: the reference size of a heading effect. A parallel heading effect below a quarter of it is treated as absent. Fixed from the dry run on untrained networks (cpu-angad:~/symm/results/project7/fig6_20261120/networks, 40 rows, step \"untrained\"); no trained network, original or cohort, was used.",
+    "not_chosen": {
+     "noise_based": 0.0291,
+     "reason": "3 x the between-seed SD of the E5 contrast at initialisation (SD 0.0097); not used because the spread of untrained networks understates the spread of trained ones, which is unknown before scoring"
+    }
+   },
+   "test": "two one-sided tests at alpha 0.05 each: the 90% t-interval over the 5 seeds (t = 2.132, df 4) of the E5 change",
+   "outcomes": {
+    "equivalent": "the 90% interval lies inside (-margin, +margin); if it also excludes 0, report \"equivalent, with a small effect inside the margin\"",
+    "heading_effect_present_prediction_failed": "otherwise, the 90% interval excludes 0",
+    "inconclusive": "otherwise (the interval includes 0 and reaches beyond the margin): no conclusion; a low-powered run ends here, not in \"equivalent\""
+   },
+   "power_note": "with 5 seeds the 90% half-width is 0.953 x the between-seed SD of the change, so \"equivalent\" needs |mean| + 0.953 SD < margin; an SD above about 0.056 makes \"equivalent\" unreachable",
+   "command": "nice -n 19 ~/symm/venv/bin/python -c \"from project7_retention.analysis import figure6 as f; rows = f.load_networks('~/symm/results/project7/fig6_cohortA_20261121/networks'); a, b = f.contrasts(rows, 'final'), f.contrasts(rows, '0'); import json; print(json.dumps({k: dict(f.t_ci([a[k][s] - b[k][s] for s in sorted(set(a[k]) & set(b[k]))], conf=0.90), ci95=f.t_ci([a[k][s] - b[k][s] for s in sorted(set(a[k]) & set(b[k]))])) for k in a if k.startswith('E5_')}, indent=1))\""
+  },
+  "other_rules_checked": {
+   "E1_E3_E4_E6": "\"confirmed when the 95% interval lies above 0\": noisy data widen the interval and the result is \"not confirmed\"; no default pass. Added: an interval entirely below 0 is reported as \"contradicted\".",
+   "E2": "ambiguous across the two priors (a pass on one prior could be read as confirmation). Fixed: \"confirmed\" only when both priors' 95% intervals lie above 0; one prior: \"partially confirmed\"; neither: \"not confirmed\"; any interval entirely below 0: \"contradicted\".",
+   "E7": "\"confirmed when the 95% bootstrap interval lies below 0\": noise widens the interval, so no default pass. Added: an interval entirely above 0 is \"contradicted\".",
+   "rodent_secondary": "the same rules."
+  },
+  "originals": {
+   "primary": "the original seeds 0-4 are scored under A_analysis_1.json as registered (its E5 reads \"interval includes 0\")",
+   "secondary": "the E5 equivalence test above is reported beside it, labelled secondary; it is specified here before the original results were opened"
+  },
+  "tests_at_freeze_correction": {
+   "field": "cohortA_fig6.json prediction.code.tests_at_freeze",
+   "frozen_text": "25 passed ..., cpu-angad, 2026-11-21 ~09:10 UTC",
+   "correct": "25 passed; the tests ran between 08:59:27 UTC (the seed scan that preceded them) and 09:04:36 UTC (the file's written_utc), about 09:03 UTC; the exact start time was not logged"
+  }
+ },
+ "entries": {},
+ "content_sha256": "09510dd6c70166cabca921eb99c48cb2d4ce8ac1b5c6a573753624b2ace55c25"
+}

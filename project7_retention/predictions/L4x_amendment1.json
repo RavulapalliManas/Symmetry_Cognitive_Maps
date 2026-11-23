@@ -1,0 +1,17 @@
+{
+ "experiment": "L4x",
+ "amendment": {
+  "amends": [
+   "predictions/L4x.json"
+  ],
+  "amends_hashes": {
+   "L4x.content_sha256": "3ef77bac4b7b18a3d5218fb890df743068968ff6c3388d3f111c7fe912f0ae4a",
+   "L4x.entries_sha256": "ea70e17244b5edf146084b082a4315664323a1e7bb6e94fac6f50d8d73808a4f"
+  },
+  "reason": "L4x.json quotes oracle counts at 20,000 held-out paths but fixes no scoring path count. Written at 18:2x UTC on 20 November 2026, before any L4x network exists (training starts about 19:00 UTC).",
+  "rule": "Section 10 (the six-lag A5) scores all six lags at 20,000 held-out paths per network: the three L4x worlds L6, L12, L24 and L4's l4_cue_lag_refractory_L8, _L16, _L32 networks, each with its value-zero control. Held-out stream: bridge.paths(world, chunk, 200, (bridge.HELDOUT_STREAM,), start=lo) with World.observe(..., bridge.HELDOUT_STREAM, batch=chunk index), chunk 100, per-bin quota 3,000, paths 0 to 19,999 in order; the same set for every network of a world. Section 10 uses its own oracle caches at 20,000 paths, separate from the per-world counts that L4's sections 1-9 use under L4_amendment4.",
+  "unchanged": "everything else in L4x.json: target, clocks, scorability per outcome (L4_amendment7), checkpoint, A5 statistic and test, seeds"
+ },
+ "content_sha256": "2bb69915ee1a18e23dda3b0ac8f4f9764aa1e177e27adeb2515dd5dd27a23168",
+ "written_utc": "2026-11-20T18:20:29+00:00"
+}

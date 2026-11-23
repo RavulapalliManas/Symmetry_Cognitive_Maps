@@ -1,0 +1,13 @@
+{
+ "brief": "docs/brief_full_paper_20261120.md, part 2, G7",
+ "experiment": "G7",
+ "prediction": {
+  "direction": "maps whose geometry follows predictive distance more closely support better linear readout of navigational quantities: across networks, readout quality rises with the G3 partial correlation",
+  "limits": "readout from mean codes per state, not per time step; goals are cells, not rewarded locations",
+  "networks": "Part 1 (Y1, Y2, Y4-Y7) and Part 2 (G1-G6) networks as they finish, plus cpu-angad:~/symm/results/project7/geometry_20261120/networks.json",
+  "primary_measure": "per network: held-out-state R^2 of a ridge readout of geodesic goal distance from the per-state mean hidden state, averaged over 20 goal cells drawn per world (seed 0); across networks: Spearman of that R^2 with the network's partial Spearman of D_5 (pred_agg5) given Euclidean, geodesic and visual similarity (geometry_g3.network_partials)",
+  "secondary": "goal direction (cos and sin of the allocentric angle, R^2) and next shortest-path action (left, right, forward; accuracy); transfer: the readout fitted in one world applied to the same network run in a held-out world of another family, against the within-world fit",
+  "seeds": "no training: every network of parts 1 and 2 (5 seeds per condition) and the 230 existing networks"
+ },
+ "written_utc": "2026-11-20T14:02:44Z"
+}

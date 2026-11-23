@@ -1,0 +1,184 @@
+% DRAFT for owner review (21 November 2026). Worlds, the exact ideal observer, derived distinctions, information
+% sheets, and the world families of the main figures. Figure-3-independent: no network result is stated here.
+% Sources: project7_retention/pomdp/{model,oracle,derived,lagged,layouts}.py; analysis/info_sheet.py;
+% predictions/L4.json and L4x.json; EXPERIMENT_LEDGER.md sections 17-21; docs/what_a_predictive_map_keeps.md
+% section 3.1 and 5.9; tests/project7_retention/test_pomdp_oracle.py and test_pomdp_model.py (46 passed on
+% cpu-angad, ~/symm/repo, 21 November 2026, code sha256 equal to the Mac copy).
+% Numbers: project7_retention/analysis/worlds_paper_numbers.py -> reports/data/worlds_paper_numbers.csv
+% (macros \Wo...). Sheet values come from reports/data/worlds_inputs/L4_sheet_extract.json, a compact copy of the
+% 37 information sheets named in L4.json (cpu-angad:~/symm/results/project7/derived_20261119/info_sheets/; each
+% sheet's sha256 is inside the extract; manifest in worlds_inputs/MANIFEST.json).
+% Citations: none of the needed keys is in references.bib yet. Proposed entries are in the report to the owner;
+% each place is marked "% CITE NEEDED: key".
+% Terms: "primary lag" and "secondary lag" everywhere, as in the L4 registration and the code. Section 04 uses
+% other names; the parent raises its wording with the owner.
+\section{Worlds and their exact ideal observer}
+\label{sec:worlds}
+
+To ask what a network keeps, we first need what it could keep, what keeping it would be worth, and how long it
+would have to be kept. We therefore build every world as a finite partially observable Markov process
+% CITE NEEDED: kaelbling1998
+small enough that the ideal observer can be computed exactly at every step of every path. The ideal observer,
+run before any training and under the movement policy the network is trained on, supplies three quantities for
+each hidden variable: a bound on what any observer of the same inputs can know, the value of that knowledge for
+prediction, and the delay between the last informative observation and the step at which the knowledge pays.
+This section defines these quantities and the worlds used in the main figures. Section~\ref{sec:theory} uses
+them in a model; Section~\ref{sec:methods} describes the networks and the measurements on them.
+
+\paragraph{A world.}
+A world has a finite set of Markov states $s$. A state holds the pose (cell and heading), any hidden variable
+that is not a function of the pose (for example, which room the agent last left), and any finite sensor memory.
+Each action $a$ has a transition matrix $T_a$. Each sense channel has an emission model with a known likelihood:
+the view is $\WoViewSide\times\WoViewSide$ cells with \WoViewColours{} colour values each (\WoViewValues{} values), and an
+efference channel reports the action taken (a speed bit) and a heading signal whose form varies between worlds.
+Hidden variables are declared in a registry, each as a labelling of the Markov states; nothing else counts as a
+hidden variable. For each variable the registry also groups its twin states: states that differ in that
+variable and in nothing else. The policy gives action probabilities in each state. Every world in this paper
+uses the random walk of the earlier work, which turns left or right with probability \WoWalkTurn{} each, steps
+forward with probability \WoWalkForward{} and stops with probability \WoWalkStop{} in every state. A world is
+rebuilt exactly from its parameters, and a hash of its tables names it in every registration file.
+
+\paragraph{The ideal observer.}
+The ideal observer is the exact forward filter of this model. With $L_t(s)$ the likelihood of the observations
+at step $t$ in state $s$, $l_t(a)$ the likelihood of the efference observation of the action taken at step $t$,
+and $\pi(a\mid s)$ the policy,
+\begin{equation}
+b_0(s)\propto p_0(s)\,L_0(s),\qquad
+b_{t+1}(s')\propto L_{t+1}(s')\sum_{s}b_t(s)\sum_a \pi(a\mid s)\,l_t(a)\,T_a(s,s'),
+\label{eq:filter}
+\end{equation}
+where $p_0$ is the start distribution. The posterior on a hidden variable is the sum of $b_t$ over the states
+with each value. We assume that the observer knows the world and the policy exactly, so the filter is the Bayes
+posterior for the data the network receives. Two checks support the implementation. On the rooms and open arenas of
+the earlier work, its posterior equals that work's exact filter to within
+$10^{\WoTestTolExp}$. On \WoBruteWorlds{} small random worlds, in \WoBruteModes{} test modes, its posterior,
+bound, both lags and value equal an independent enumeration of every state and action path to within
+$10^{\WoBruteTolExp}$.
+
+\paragraph{Bound, value and the reset to the prior.}
+For a hidden variable $z$, the bound $B$ is the posterior probability of the true value of $z$, averaged over the
+steps of the observer's paths. The value of $z$ asks how much worse a predictor does when it forgets $z$ and
+keeps everything else. Forgetting is a reset: inside each set of twin states, the reset moves the belief mass
+of the set onto its members in proportion to their prior probability at that step times the likelihood of the
+current observation, and it never moves mass
+between sets, so the belief about everything but $z$ is unchanged. Let $d_1$ be the difference between the
+one-step predicted state distributions from the full belief and from the reset belief, $P$ the state transition
+matrix under the policy, and $O$ the matrix of mean observations of the predicted channels ($D$ columns). The
+predictive value at horizon $k$ is
+\begin{equation}
+V_k(t)=\frac{1}{Dk}\sum_{i=0}^{k-1}\Bigl\lVert \bigl((P^{\top})^{i} d_1\bigr)^{\top} O\Bigr\rVert^2 ,
+\label{eq:value}
+\end{equation}
+the squared difference between the two predictions of the next $k$ observations, averaged over steps ahead and
+over channels. For a squared-error loss, it is the excess loss of the predictor that has forgotten $z$. We use
+the value at the networks' training horizon, $k=\WoHorizon$, and call it $V$. A payoff onset of $z$ is a step at
+which the one-step value exceeds $10^{\WoPayoffEpsExp}$, so that knowing $z$ changes the best next prediction.
+
+\paragraph{Two lags.}
+Retention is measured against the time since $z$ was last informed, and that time has two definitions. Both
+count only information about which twin state is true. An observation that tells the observer where it is, but
+not which twin it is in, is not an event.
+The primary lag counts the steps since the last observation that moved the observer's belief about $z$: the
+divergence between the posterior over twin states after the observation and before it exceeds \WoKlPrimary{}
+nats (we report \WoKlLow{} and \WoKlHigh{} nats as sensitivity values, fixed before any training).
+The secondary lag counts the steps since the last observation that would tell twin states apart for an observer
+that had forgotten $z$: the total variation between that observer's posteriors with and without the observation
+exceeds $10^{\WoTvTolExp}$. An observation can tell twins apart without moving the belief, when the observer
+already knows $z$, so the primary lag is never shorter than the secondary lag. The delay of $z$ is its lag at a
+payoff onset: how long $z$ must be held before it pays. Before the first event of a path, both lags are
+undefined and the step is not scored.
+
+\paragraph{Derived distinctions.}
+A named hidden variable is a choice of the modeller. We also derive distinctions from the world and the policy
+alone. Two reachable states are aliased at window $m$ when the distribution of the last $m$ observations, given
+the state, is the same for both. For an aliased pair, $h$ is the first number of steps ahead, up to
+\WoHMax{}, at which the distributions of the predicted observation differ; a pair with no such step is
+predictively equivalent. The derived partition is the coarsest partition into blocks of probabilistic
+bisimulation of the state chain
+% CITE NEEDED: larsen1991
+whose states share an observation code, restricted to states that belong to at least one aliased pair with a
+finite $h$. We use windows $m=\WoWindowShort$ and $m=\WoWindowLong$ and call the two partitions
+\texttt{derived\_m1} and \texttt{derived\_m4}. Their twin classes are the alias groups, the sets of states
+that look alike over the window. Inside an alias group the current observation has the same likelihood in every
+state, so the forward lags above never fire. The lags of a derived distinction are therefore retrospective: an
+earlier observation is an event for step $t$ when it changes the posterior on the class the agent occupies at
+$t$, within its alias group, computed from the whole history up to $t$ and looking back at most \WoDMax{}
+steps. Two assumptions enter here. The window distribution uses the state marginal averaged over a path, which
+approximates the exact distribution on paths shorter than the mixing time. And equal mean observations are taken
+as equal observation distributions, which holds because every channel in the package has noise that does not
+depend on the state.
+
+\paragraph{Information sheets.}
+Before any network is trained on a world, an information sheet records, for every named variable and both derived
+distinctions, the bound, the bound and chance level within twin classes, the mutual information with the
+history, the value at several horizons, the delays at payoff onsets under both lags, and the sensory precision
+of each channel. Sheets for layout worlds use \WoSheetPathsLayout{} random-walk paths of \WoSheetTLayout{}
+steps, and sheets for the timed worlds below use \WoSheetPathsTimed{} paths of \WoSheetTTimed{} steps. A
+variable is flagged as carrying information when its bound within twin classes exceeds chance by at least
+\WoInfoMin{}, and as carrying no value when its mean $V$ is at most $10^{\WoPayoffEpsExp}$. Each registration
+file names the sheet of every world by its hash, and the sheets are never overwritten.
+
+\paragraph{The worlds of the main figures.}
+Each figure uses one family of worlds. The values below are from the information sheets, before any training.
+\begin{itemize}
+\item \emph{Translated rooms} (Figure~2). Two rooms of side \WoRoomSide{} cells with identical interiors, joined
+  through doors to a corridor whose two arms meet at a junction that looks different from each arm. The views
+  that depend on the room are seen from the corridor, so the variable that pays for prediction is
+  \texttt{side}: which copy of the room, door and corridor arm the agent occupies. Its bound is
+  \WoRoomsSideBound{}. Across \WoRoomsOnsets{} payoff onsets the median delay is \WoRoomsDelaySecondary{} steps
+  under the secondary lag and \WoRoomsDelayPrimary{} under the primary lag.
+\item \emph{Contrast sweep} (Figure~3). A twin-room layout whose dead ends and corridor are long enough that,
+  without a mark, no view gives the side a value beyond one step: at contrast \WoContrastZero{} the value of
+  \texttt{derived\_m4} is $\WoContrastZeroVMant\times10^{\WoContrastZeroVExp}$. A mark at one junction takes
+  \WoContrastLevels{} contrast levels from \WoContrastZero{} to \WoContrastMax{}. From contrast
+  \WoContrastMin{} to \WoContrastMax{} the value of \texttt{derived\_m4} rises \WoContrastFold{}-fold, equal to
+  $(\WoContrastMax/\WoContrastMin)^2$, while the bound on \texttt{side} stays at \WoContrastSideBound{}. At
+  contrast \WoContrastZero{} the bound falls to \WoContrastZeroBound{}, so removing the mark changes the
+  information as well as the value.
+\item \emph{Timed cue worlds} (Figure~3). When the agent leaves a room, a cue channel reports which room it
+  left, with Gaussian noise, and a timer in the Markov state starts. After exactly $L$ steps a payoff channel
+  shows that room again, wherever the agent is; a second exit during the wait starts no new cue. The agent
+  lands on either corridor arm with equal probability, so no view carries the room, and the hidden variable
+  \texttt{last\_room} must be held for $L$ steps. The cue channel is an input only; the payoff channel is
+  predicted. In the payoff sweep, $L=\WoPayoffLag$ and the payoff
+  is shown in \WoPayoffViewsMin{} to \WoPayoffViewsMax{} copies (\WoPayoffViewsN{} levels): the value of
+  \texttt{last\_room} rises \WoPayoffFold{}-fold, from $\WoPayoffVMinMant\times10^{\WoPayoffVMinExp}$ to
+  $\WoPayoffVMaxMant\times10^{\WoPayoffVMaxExp}$, while its bound within twin classes (\WoPayoffBound{}) and its
+  delay (\WoPayoffDelay{} steps) do not change. In the cue-lag sweep, $L$ takes \WoCueLagN{} values from \WoCueLagMin{} to \WoCueLagMax{}. Across
+  these levels the median delay rises from \WoCueDelayMin{} to \WoCueDelayMax{} steps, equal under both lags,
+  and the bound within twin classes stays between \WoCueBoundMin{} and \WoCueBoundMax{}. An extended sweep covers \WoLxLagsN{}
+  lags from \WoLxLagMin{} to \WoLxLagMax{}, \WoLxNewN{} of them new; its worlds are built in the same way and
+  have no information sheet. Each cue lag of the first sweep has a value-zero world, identical except that the
+  payoff amplitude is \WoValueZeroA{}; there the value of \texttt{last\_room} is at most
+  $\WoZeroVMant\times10^{\WoZeroVExp}$, zero up to rounding.
+\item \emph{Fourfold arena} (registered with the Figure~3 worlds). A square arena whose landmarks repeat under
+  quarter turns, under \WoArenaConditions{} head-direction signals. No named hidden variable other than position
+  and heading has value here (largest $V$ $\WoArenaVMant\times10^{\WoArenaVExp}$), so these worlds vary information
+  without value.
+  % OWNER: the L4 count table finds these worlds structural for derived_m4 (no alias group with two classes), so
+  % they enter no Figure 3 test. Keep them here, move them to extended data, or drop them.
+\item Figures~1 and~4 to~6 use arenas with rotational and mirror symmetry under harmonic head-direction
+  signals, worlds in which one sense is symmetric and another is not, rooms and boxes in which views and
+  predictive distance disagree, and twins of two published rodent designs. Each is defined in its section.
+  % OWNER: these families are not yet described with numbers here; their registration files are Y1, Y2, Y3,
+  % G1, G3_rooms, G4, A1, A2 and A3. Say whether they belong in this section or in their own.
+\end{itemize}
+The registration of the timed, contrast, room and arena worlds lists \WoLfourWorlds{} worlds, each trained
+with seeds \WoSeedFirst{} to \WoSeedLast{}.
+
+% DRAFT for owner review (23 November 2026). Worlds of the causal retention measure (Sections~\ref{sec:retention} and
+% \ref{sec:hold}). No network result is stated here. Sources: ledger lines 4099 to 4501; registrations Y3, M6 and the ideal
+% registration; the required-lag columns are in Table~\ref{tab:ratio} (macros \RtLag...). The Y3b2 variant and the A3 track
+% are named, not described, because their construction is in their own registration files and was not re-read for this draft.
+\paragraph{The worlds of the causal measure and the required lag.}
+Section~\ref{sec:ratio} reads retention in five families. The translated rooms are described above. The Y3 worlds are
+fourfold arenas whose views repeat under quarter turns, with the agent's quarter-turn image as the hidden variable and one
+other sense that breaks the symmetry: a floor texture felt at every step (floor), a wall texture felt on contact (wall), a
+single odour source sampled at sniffs with a lingering trace (odour), or, in the reverse world, a patch in vision with touch
+and smell symmetric (vision patch). A variant of the wall and odour worlds (Y3b2) is scored with them. The M6 worlds are
+translated rooms with a binary side variable, in which the side is carried by a texture, an odour, path integration, a
+doorway cue or nothing. The A2 worlds are parallel compartments with identical interiors, and the A3 worlds are cue-delay
+tracks. For the causal measure we need one lag per world at which retention is read. The required lag of a world is the
+median, and the 90th percentile, of the secondary lag over the steps at which the distinction changes the prediction (value
+above zero), computed from the exact filter on held-out paths before any network is scored.
+

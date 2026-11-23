@@ -1,0 +1,66 @@
+{
+ "experiment": "Y3_loss_arms_amendment6",
+ "amendment": {
+  "written_utc": "2026-11-21T23:33:20Z",
+  "statement": "written before any arm E network is scored; names the scorer that amendment 1 requires",
+  "amends": [
+   {
+    "file": "Y3_loss_arms.json",
+    "content_sha256": "0827d243b00260f207df806851b29a8b1a3d36b5257149e164510e30f8c1a05b",
+    "file_sha256": "44477408c01b7d62898ce25ed0b448c92bcf67e62892e07e02d394decf564010"
+   },
+   {
+    "file": "Y3_loss_arms_amendment1.json",
+    "content_sha256": "e659610f9f57c17a80cf68b555cb6fb241a9bdc5ff17b4164ea9e35aa41f5160",
+    "file_sha256": "59e7c52e5cc1ec40e2052626bc983aea4e719f827ac1d9e4b8c8fc43dacbdcab"
+   },
+   {
+    "file": "Y3_loss_arms_amendment2.json",
+    "content_sha256": "f24ec68b1965ac16773726c229ccb5b33c7dc6cf18f66d136dc119cecd78bae8",
+    "file_sha256": "6d625370a80887a14884669f1fb84b1f0b7b14e1c6658da9767c93f0c3766599"
+   },
+   {
+    "file": "Y3_loss_arms_amendment3.json",
+    "content_sha256": "c404259e0ffe81a9f151b668667aabc65493bc5e628df81dd737955d990cbb03",
+    "file_sha256": "96a8c0a6dc5d7d867ddd1c58cec27c323fed7329327f8f7a548ed42f810aab45"
+   },
+   {
+    "file": "Y3_loss_arms_amendment4.json",
+    "content_sha256": "65cea6b7d106f73e2e4300d3431e18f8ce673501f804562850781a5be5b2b13e",
+    "file_sha256": "b3b2b5f95202ce9ec7297cfe331dd6e23d9b6deb5b95965b57f598a8a38f62ee"
+   },
+   {
+    "file": "Y3_loss_arms_amendment5.json",
+    "content_sha256": "324b88ea5b068843ec30009c4b4f25fecef9125a6c44eff2b90a499f5f9f0b3c",
+    "file_sha256": "48d64b820bff31d3243cf77d84fd59149e5f162ff6a53a5d09b54049e8b9eac6"
+   }
+  ],
+  "scorer": {
+   "module": "project7_retention/analysis/senses_retention_gain.py",
+   "module_sha256": "ee8533154f57573f5377a251a0b549bf6f1c4bb363d6d4d567d272da36c1ca05",
+   "code_of_record": "project7_retention/analysis/senses_retention.py (not edited), sha256 03239de673f6cfb572161f00fe92b04f4da8d4ec66804be9e662901fda35d998",
+   "bridge": "V3y r2, sha256 34f8dda5e92d86b4fb8be76d26fc3b4f5b793865e3da0501b81798cd57567663, installed as project7_retention.training.bridge by the module (hash checked at import); differs from the repository bridge only in the column gain; every module it imports is byte-identical in the two trees",
+   "change": "collect_gain = senses_retention.collect with one expression changed (built from its source): the input-oracle check compares the encoded column with (o + col.offset) * col.gain; layout(world) takes the gain from the world document (world_from_entry, r2)",
+   "checks_before_scoring": "(a) recorded gain equals the registered gain within 1e-6; (b) rebuilt layout equals the recorded layout exactly, spec hash equal; (c) on 2,000 x 200 random-walk paths, stream 0x1A55, gained over ungained wall variance equals float32(g)^2 to relative 1e-9 (float64 figure reported beside it); any failure stops the run",
+   "usage": "senses_retention_gain.py score --exp Y3 --tag <arm E wall world> --predictions project7_retention/predictions/Y3_loss_arms_E_entries.json --runs <arm E run folder> --out DIR (and --init-seeds for the untrained baselines)"
+  },
+  "tests": {
+   "file": "tests/project7_retention/test_senses_retention_gain.py",
+   "file_sha256": "3a58de072b8a61f2c95a4510fe053daf26c18bd73a985f3a41bd178d9ee24e4e",
+   "result": [
+    "3 passed, 1 warning in 7.37s"
+   ],
+   "log": "/home/manasvenkatasairavulapalli/symm/results/project7/audit_20261121/armE_scorer/tests.log",
+   "log_sha256": "d51b65a07f06034511aa2ad97671e7e06d88e27bd40e8e017df0deee89d8393e",
+   "cases": [
+    "collect_gain differs from the code of record only in the function name and the check line",
+    "planted case: registered gain on y3_wall_n1_r1; the code-of-record check rejects the gained encoding (SystemExit) and collect_gain accepts it (100 held-out paths, untrained seed-20 network)",
+    "recorded case: checks (a), (b), (c) pass on the trainer's arm E config (y3_wall_n1_r1, seed 20); gained and ungained wall variances equal the trainer's recorded values exactly; every gained value equals float32(x0 x g)"
+   ],
+   "failed_attempt": "a first run failed one test (AttributeError: the repository train.py has no LOSS_NORM_PATHS); the module now sets 2,000 and 0x1A55 itself (the V3y train.py values); log kept as failed_tests_run1_train_constants.log"
+  },
+  "scoring_hold": "no Y3 arm is scored until every arm, original seed 30-31 and cohort seed 25-29 network has landed (parent instruction, 21 November 2026)"
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "a756be8337927a0a5a2c714e38483d1be0b8573a34d4dace79f0bc7ccf2ea049"
+}

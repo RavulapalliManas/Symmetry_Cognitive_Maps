@@ -1,0 +1,10 @@
+{
+ "experiment": "N2",
+ "erratum_of": "predictions/N2.json",
+ "written_utc": "2026-11-20T13:52:10Z",
+ "field": "drawbacks[0]",
+ "wrong": "the rodent policy moves 0.21 to 0.27 cells per step against 0.30 to 0.47 for the random walk",
+ "correct": "the three rodent variants move 0.193 to 0.354 cells per step and the random walk 0.239 to 0.467, over the three N2 worlds (n = 1,000 paths of 200 steps per row)",
+ "source": "/home/manasvenkatasairavulapalli/symm/results/project7/part4_20261120/movement_v3/movement.json",
+ "unchanged": "the direction, the primary measure, the seeds and the entries of N2.json; the home-fraction range 0.422 to 0.483 of drawbacks[1] is correct"
+}

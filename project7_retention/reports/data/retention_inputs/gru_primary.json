@@ -1,0 +1,126 @@
+{
+ "n_gru": 40,
+ "n_tanh": 40,
+ "primary": {
+  "per_world": {
+   "y3_odour_n2_r2": {
+    "n_above_gru": 0,
+    "n_above_tanh": 5,
+    "delay": 16.775353773584907
+   },
+   "y3_wall_n2_r1": {
+    "n_above_gru": 4,
+    "n_above_tanh": 5,
+    "delay": 17.317781690140844,
+    "d": 0.10156193081248688,
+    "mean_gru": -2.855027540471325,
+    "mean_tanh": -2.9565894712838117
+   },
+   "y3_wall_n2_r2": {
+    "n_above_gru": 0,
+    "n_above_tanh": 0,
+    "delay": 20.941807044410414
+   },
+   "y3_wall_n1_r2": {
+    "n_above_gru": 0,
+    "n_above_tanh": 0,
+    "delay": 24.614910313901344
+   },
+   "y3_vision_patch": {
+    "n_above_gru": 5,
+    "n_above_tanh": 5,
+    "delay": 35.685857321652065,
+    "d": 0.10853660347718508,
+    "mean_gru": -2.8179260271238875,
+    "mean_tanh": -2.9264626306010726
+   },
+   "y3_floor_n1_r1": {
+    "n_above_gru": 5,
+    "n_above_tanh": 5,
+    "delay": 0.0,
+    "d": -0.04394816265102741,
+    "mean_gru": -1.4846231590008396,
+    "mean_tanh": -1.4406749963498122
+   },
+   "y3_odour_n1_r1": {
+    "n_above_gru": 5,
+    "n_above_tanh": 5,
+    "delay": 12.637777777777778,
+    "d": -0.126400720567712,
+    "mean_gru": -2.5328784699767217,
+    "mean_tanh": -2.4064777494090097
+   },
+   "y3_wall_n1_r1": {
+    "n_above_gru": 5,
+    "n_above_tanh": 5,
+    "delay": 21.330499468650373,
+    "d": -0.03836466431608265,
+    "mean_gru": -2.3433597635894623,
+    "mean_tanh": -2.3049950992733796
+   }
+  },
+  "worlds_used": [
+   "y3_wall_n2_r1",
+   "y3_vision_patch",
+   "y3_floor_n1_r1",
+   "y3_odour_n1_r1",
+   "y3_wall_n1_r1"
+  ],
+  "worlds_dropped": [
+   "y3_odour_n2_r2",
+   "y3_wall_n2_r2",
+   "y3_wall_n1_r2"
+  ],
+  "n_worlds": 5,
+  "slope": 0.020239947742651327,
+  "intercept": -0.07114089404483014,
+  "se": 0.02634499183896836,
+  "df": 3,
+  "ci95": [
+   -0.0636015741980176,
+   0.10408146968332024
+  ],
+  "verdict": "counts against H-hold's gating account: the slope interval contains 0"
+ },
+ "planted_bias": {
+  "tanh": {
+   "slopes": [
+    -0.09326390958945921,
+    -0.08455694448416737,
+    -0.05903986172897003,
+    -0.034350803601530706
+   ],
+   "planted_medians": [
+    -2.0161511934036263,
+    -1.993272016240937,
+    -1.904552619342088,
+    -1.585181738007511
+   ],
+   "median_above_log10_S": -1.3045448428767628,
+   "u_log10_strength": -1.5228787452803376,
+   "bias": -0.034350803601530706,
+   "n_rows": 200,
+   "n_above": 140
+  },
+  "gru": {
+   "slopes": [
+    -0.2727742349025232,
+    -0.24735277317801652,
+    -0.16101690919443143,
+    -0.08861569068173718
+   ],
+   "planted_medians": [
+    -2.612728106750642,
+    -2.560020676049488,
+    -2.102108350722662,
+    -1.6491772178882504
+   ],
+   "median_above_log10_S": -2.516403255165614,
+   "u_log10_strength": -2.473073092445274,
+   "bias": -0.23912904232723145,
+   "n_rows": 40,
+   "n_above": 24
+  },
+  "note": "tanh from the 200 T_timing_strength rows; GRU from the 40 GRU rows; descriptive"
+ }
+}

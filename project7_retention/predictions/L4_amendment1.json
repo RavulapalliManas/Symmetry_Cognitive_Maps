@@ -1,0 +1,17 @@
+{
+ "amendment": {
+  "A6_target": "per world: a derived latent (derived_m1 or derived_m4) is excluded if |V5(latent) - V5(position)| / V5(position) <= 0.05 (its value is the value of position), or if its partition equals the position or heading partition over all states (the registered rule, kept). Of the latents left, the one with the larger V5 mean is the target; if two are within 10% in V5, both are targets. If none is left, the world has no derived target: it is dropped from A1 and A5 and reported with its named latents. All other latents are reported next to the target, derived_m1 always.",
+  "A7_pilot": "the contrast-pilot verdict is recomputed on the amended target with 10,000 held-out paths; the provisional verdict on derived_m1 (c144 - c0 = 0.478 secondary, 0.308 primary) is kept in the record and does not decide",
+  "amends": "predictions/L4.json",
+  "amends_content_sha256": "d36e19495d3e87044e47aa6417db042a6ce33dbec9ddac34bd9517f5da7cf722",
+  "amends_protocol_sha256": "1e5083ccb30b83d9a5c7eeff68da156342fdc5ec020734f19589337fa1c0c2bc",
+  "budget": "owner answer of 19 November 2026: the 11 ungated L4 ensembles may continue to 28 GPU hours (registered cap 25.6); the contrast ensembles keep their own cap, written in CONTRAST_GO",
+  "heldout_paths": "10,000 held-out paths per network for every rho (the registered count rule, 200 scored states per lag bin, is unchanged). A condition whose lag-4 bin still has fewer than 200 states has no rho at lag 4; it is reported as missing, not filled.",
+  "owner_decision": "owner answer of 19 November 2026 (value-based exclusion), given before any L4 network had trained past its first ensemble and before any L4 outcome was computed; EXPERIMENT_LEDGER.md section 22",
+  "reason": "Under the registered A6 rule (partition identity) exclusion fired in 0 of 29 worlds with a sheet and derived_m1 was the target in all of them. Its V5 equals the V5 of position within 1.4% in every world, and across the payoff sweep it falls 8% (3.704e-4 to 3.407e-4) while derived_m4 rises 14.5-fold (2.567e-7 to 3.729e-6). The registered value test would therefore test a target the sweep does not move.",
+  "unchanged": "every other key of the L4 protocol, the worlds, seeds and training"
+ },
+ "content_sha256": "cb57e08d4bf96188a728e3ea9178d7922431a8f62dc61702b4393a9e96967905",
+ "experiment": "L4_amendment1",
+ "written_utc": "2026-11-19T15:28:09+00:00"
+}

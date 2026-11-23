@@ -1,0 +1,178 @@
+{
+ "experiment": "N3a_erratum_2",
+ "amends": "N3a_erratum_1.json (sha256 3ec9f2c4\u2026) and N3a.json; written before any N3 network trained (parent decision, 20 November 2026)",
+ "written_utc": "2026-11-20T17:59:37Z",
+ "change": {
+  "dropped": [
+   "n3_l4_cue_lag_refractory_L2",
+   "n3_l4_cue_lag_refractory_L4"
+  ],
+  "kept": [
+   "n3_l4_cue_lag_refractory_L8",
+   "n3_l4_cue_lag_refractory_L16",
+   "n3_l4_cue_lag_refractory_L32"
+  ],
+  "reason": "L = 2 and L = 4 cannot be scored on the registered outcome at any path count (their only silent lags are 1 to L - 1, so no lag-4 bin and fewer than 4 bins; EXPERIMENT_LEDGER.md section 28); L = 8, 16 and 32 overlap the main-figure sweep (L = 6, 8, 12, 16, 24, 32). L = 6, 12 and 24 are not added: as a robustness check 3 shared lags are enough",
+  "unchanged": "the kept entries are those of N3a_erratum_1.json, unchanged (80,000 updates, rodent, 40 checkpoints); comparison with L4 at its checkpoint 84,638"
+ },
+ "gpu_estimate": "3 rows x 5 seeds x 80,000 = 1,200,000 network-updates; 0.42 GPU hours at 800 per second (was 5 rows, 0.69)",
+ "entries": {
+  "n3_l4_cue_lag_refractory_L8": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "scene": {
+       "walls": "natural",
+       "colour": "green_uv"
+      }
+     }
+    },
+    "spec_hash": "3979681572db7bd183e0fc3980d645599f739db1fee5c606f720f9aecad2c953",
+    "tag": "n3_l4_cue_lag_refractory_L8"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "L4.json",
+    "tag": "l4_cue_lag_refractory_L8",
+    "spec_hash": "e1e34676ff5efa505f5146fe336b05e90bee948923cd5afb8a375e26e607761c"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('float', 1), ('float', 1)), (True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, False, True))"
+  },
+  "n3_l4_cue_lag_refractory_L16": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "lagged": {
+      "L": 16,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "scene": {
+       "walls": "natural",
+       "colour": "green_uv"
+      }
+     }
+    },
+    "spec_hash": "ee1ff5e7ce479af3fddbc7f439dec4cd32d454d285be38b525cc49b6c978fff1",
+    "tag": "n3_l4_cue_lag_refractory_L16"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "L4.json",
+    "tag": "l4_cue_lag_refractory_L16",
+    "spec_hash": "e5fd7caf5d888dc2b5b49129a51eb7db3dc64cdd7678e7aa67325655b13d9fef"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('float', 1), ('float', 1)), (True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, False, True))"
+  },
+  "n3_l4_cue_lag_refractory_L32": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "lagged": {
+      "L": 32,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "a": 0.3137254901960784,
+      "side": 6,
+      "predict_cues": false,
+      "refractory": true,
+      "scene": {
+       "walls": "natural",
+       "colour": "green_uv"
+      }
+     }
+    },
+    "spec_hash": "f578051a39a19600b9b1293751e99b4a2c39c45db3351528a64c7ba3b740e408",
+    "tag": "n3_l4_cue_lag_refractory_L32"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "L4.json",
+    "tag": "l4_cue_lag_refractory_L32",
+    "spec_hash": "eacd62f7595c4eaaf374023c46f5e9afa97309d39a1d44401920a7b3dd458f85"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('float', 1), ('float', 1)), (True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, False, True))"
+  }
+ },
+ "content_sha256": "0ba4b3dfc32a78bbd9200746377d271b210bd85eb636b56e78fb194bbd468011"
+}

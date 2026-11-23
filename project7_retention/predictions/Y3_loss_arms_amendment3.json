@@ -1,0 +1,73 @@
+{
+ "experiment": "Y3_loss_arms_amendment3",
+ "amendment": {
+  "written_utc": "2026-11-21T19:31:18Z",
+  "statement": "written after Y3_loss_arms.json and amendments 1 and 2 were frozen and before any arm network was trained or scored; changes only the rules named here",
+  "amends": [
+   {
+    "file": "Y3_loss_arms.json",
+    "content_sha256": "0827d243b00260f207df806851b29a8b1a3d36b5257149e164510e30f8c1a05b",
+    "file_sha256": "44477408c01b7d62898ce25ed0b448c92bcf67e62892e07e02d394decf564010"
+   },
+   {
+    "file": "Y3_loss_arms_amendment1.json",
+    "content_sha256": "e659610f9f57c17a80cf68b555cb6fb241a9bdc5ff17b4164ea9e35aa41f5160",
+    "file_sha256": "59e7c52e5cc1ec40e2052626bc983aea4e719f827ac1d9e4b8c8fc43dacbdcab"
+   },
+   {
+    "file": "Y3_loss_arms_amendment2.json",
+    "content_sha256": "f24ec68b1965ac16773726c229ccb5b33c7dc6cf18f66d136dc119cecd78bae8",
+    "file_sha256": "6d625370a80887a14884669f1fb84b1f0b7b14e1c6658da9767c93f0c3766599"
+   }
+  ],
+  "arm_E": {
+   "design": "wall ensemble only: y3_wall_{n1,n2}_{r1,r2} with the registered gains (amendment 1), seeds 20-31; no arm-E odour ensemble (the trainer showed it would duplicate the original configs, since the odour gain is 1)",
+   "pairing": "D_E per level and seed = dq(arm E wall) - dq(original odour, same level and seed); the original odour networks are those of amendment 2 (record 20-24, cohort A 25-29, new 30-31)",
+   "untrained": "arm E wall baselines scored with --init-seeds on the gained wall world through the gain-aware scorer of amendment 1; original odour baselines as for the original",
+   "networks": 48,
+   "role": "secondary and descriptive, as registered"
+  },
+  "seeds": {
+   "arm_L": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "original_Y3": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "cohort_reuse": "cohort A seeds 25-29 enter as original-Y3 data under this registration only (config identical except the seed, checked before scoring); their cohort A figure 4 analysis stays separate and unaffected"
+  },
+  "primary_statistic": "unchanged: per seed, the mean of D over the 4 levels; arm L against the original paired by seed; t-interval over 12 seeds with df = 11 (two-sided 90%, bounds = one-sided 95% bounds); the decision table and the falsifiers of Y3_loss_arms.json unchanged apart from df",
+  "margin": {
+   "in_force": 0.03,
+   "source": "Y3_loss_arms_amendment2.json (owner decision relayed by the parent: \"Margin +-0.03, as you proposed\")",
+   "conflict": "a later parent message asked that the margin stay 0.025; it reached this workstream after amendment 2 was frozen and conflicts with the owner decision recorded there; the margin is not changed here; a change to 0.025 needs an explicit owner confirmation and a further amendment before any arm network is scored",
+   "expected_half_width_n12": 0.027977321677099543,
+   "original_seed_sd": 0.05396575782561964,
+   "reading": "at the original seed SD the expected 90% half-width at n = 12 is 0.028: below 0.03, so \"vanishes\" is reachable at margin 0.03 if arm L is as variable as the original; above 0.025, so at margin 0.025 \"vanishes\" would need arm L to be less variable than the original (seed SD below 0.048)"
+  }
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "c404259e0ffe81a9f151b668667aabc65493bc5e628df81dd737955d990cbb03"
+}

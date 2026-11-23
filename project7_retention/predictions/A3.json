@@ -1,0 +1,132 @@
+{
+ "experiment": "A3",
+ "written_utc": "2026-11-20T13:49:26Z",
+ "prediction": {
+  "policies": [
+   "random_walk"
+  ],
+  "direction": "Trial-type information along the grey segment before the first reward cue falls as the segment lengthens: the population vector correlation between near and far trials there rises with extend.",
+  "primary_measure": "population vector correlation between near and far trials at the last grey bin before R1 (Sun et al.'s measure), against extend 0, 5, 10, 20; Spearman rho over the 20 networks, one-sided rho > 0",
+  "oracle": "~/symm/results/project7/twins_20261120/results_v2/a3_extend0.json ... a3_extend20.json",
+  "note": "Track world: random walk only. The paper interleaved stretched trials in a trained task; here each length is its own world.",
+  "seeds": "5 per world per policy",
+  "networks": 20,
+  "gpu_hours_at_800_per_s": 0.556,
+  "trainer_note": "training.policy 'rodent' needs the trainer to draw paths with project7_retention.rodent.paths; entries rebuild through training.bridge.world_from_entry (layouts.make dispatches the twins)"
+ },
+ "entries": {
+  "cue_delay_0": {
+   "document": {
+    "params": {
+     "family": "cue_delay_track",
+     "extend": 0,
+     "p_near": 0.5,
+     "seed": 0
+    },
+    "spec_hash": "50a87a159fc695dfa5499c138ef0cb59a596b82c36dc165f05dc807ced83c27f",
+    "tag": "cue_delay_0"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "cue_delay_5": {
+   "document": {
+    "params": {
+     "family": "cue_delay_track",
+     "extend": 5,
+     "p_near": 0.5,
+     "seed": 0
+    },
+    "spec_hash": "8fc41f9d86df831587e0c89df2dc5d2d2fa8722461a52ccf2d6acaed0a3cd477",
+    "tag": "cue_delay_5"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "cue_delay_10": {
+   "document": {
+    "params": {
+     "family": "cue_delay_track",
+     "extend": 10,
+     "p_near": 0.5,
+     "seed": 0
+    },
+    "spec_hash": "374c83433728054111365ca7b01495210fd61ca8bf2b38847dce405df066ddf8",
+    "tag": "cue_delay_10"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "cue_delay_20": {
+   "document": {
+    "params": {
+     "family": "cue_delay_track",
+     "extend": 20,
+     "p_near": 0.5,
+     "seed": 0
+    },
+    "spec_hash": "729e08750d96ae8ad4829d8faf395d796d09fc31e2dbe6c4d0bad64fb35b3530",
+    "tag": "cue_delay_20"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  }
+ },
+ "content_sha256": "d7a88adc28e4453b2fe8bc4cecb565ffe72a922725884d21e79d92fc0c1ca5ab"
+}

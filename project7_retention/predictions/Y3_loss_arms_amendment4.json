@@ -1,0 +1,58 @@
+{
+ "experiment": "Y3_loss_arms_amendment4",
+ "amendment": {
+  "written_utc": "2026-11-21T20:06:43Z",
+  "kind": "record of a deviation",
+  "amends": [
+   {
+    "file": "Y3_loss_arms.json",
+    "content_sha256": "0827d243b00260f207df806851b29a8b1a3d36b5257149e164510e30f8c1a05b",
+    "file_sha256": "44477408c01b7d62898ce25ed0b448c92bcf67e62892e07e02d394decf564010"
+   },
+   {
+    "file": "Y3_loss_arms_amendment1.json",
+    "content_sha256": "e659610f9f57c17a80cf68b555cb6fb241a9bdc5ff17b4164ea9e35aa41f5160",
+    "file_sha256": "59e7c52e5cc1ec40e2052626bc983aea4e719f827ac1d9e4b8c8fc43dacbdcab"
+   },
+   {
+    "file": "Y3_loss_arms_amendment2.json",
+    "content_sha256": "f24ec68b1965ac16773726c229ccb5b33c7dc6cf18f66d136dc119cecd78bae8",
+    "file_sha256": "6d625370a80887a14884669f1fb84b1f0b7b14e1c6658da9767c93f0c3766599"
+   },
+   {
+    "file": "Y3_loss_arms_amendment3.json",
+    "content_sha256": "c404259e0ffe81a9f151b668667aabc65493bc5e628df81dd737955d990cbb03",
+    "file_sha256": "96a8c0a6dc5d7d867ddd1c58cec27c323fed7329327f8f7a548ed42f810aab45"
+   }
+  ],
+  "bridge_change": {
+   "facts": "after amendment 1 froze (19:22:54Z), the trainer changed the V3y bridge from e9593cf85263 (r1) to 34f8dda5e92d (r2). The arm E gain now travels in the entry document (document.params.column_gain), not the training block; world_from_entry strips it before the world build, so the spec hash is unchanged; layout(world) falls back to the world's gain; both routes record layout.obs[].gain",
+   "checked_here": "bridge.py r2 sha256 computed from the live tree; the strip (world_from_entry pops column_gain) and the fallback (layout reads world.column_gain) are present in its source",
+   "source": "trainer facts relayed by the parent agent"
+  },
+  "tree_record": {
+   "facts": "TREE_RECORD.json went missing from the live V3y tree, cause unknown; the original was restored as TREE_RECORD_r1.json; a new TREE_RECORD.json (r2) was written; archive tree_V3y_20261121b.tar.xz",
+   "archive_sha256_relayed": "8bffe3883377...",
+   "archive_located_here": false,
+   "archive_note": "not found on cpu-angad (home folder searched to depth 6); its hash is relayed, not checked"
+  },
+  "entry_files": "Y3_loss_arms_L_entries.json and Y3_loss_arms_E_entries.json in predictions/ (hashes below)",
+  "sha256_checked": {
+   "project7_retention/training/bridge.py (V3y, r2)": "34f8dda5e92d86b4fb8be76d26fc3b4f5b793865e3da0501b81798cd57567663",
+   "TREE_RECORD_r1.json (restored original)": "245f51de26bb61441a7f3dd2c2ab9bf027d3d8d86df4c2baede075ff5226a838",
+   "TREE_RECORD.json (r2)": "0bff2d11570c370faea380bd4fa2ae24c8bb116b6b77166f47d3750afd00726c",
+   "predictions/Y3_loss_arms_L_entries.json": "3d490870bb040b68c399393d82e4a34e9d6fd47cc54f2b5837ac043678ae4ca6",
+   "predictions/Y3_loss_arms_E_entries.json": "8fc915cc351a31acfa508e1ff85fa4ceefa737df8d65a482e24387d6fd9fbc4f"
+  },
+  "deviation": {
+   "what": "training of the arms started at 19:42 UTC on bridge r2, before this amendment and before an r2 checkpoint identity check",
+   "pending": "the r2 identity check and the gain round-trip are running; their results go in a later note",
+   "rule": "if the identity check fails, arm L is stopped and re-trained",
+   "scoring": "no arm network is scored before that note"
+  },
+  "arm_E_scoring_requirement": "as in amendment 1, with bridge r2 (34f8dda5e92d) in place of e9593cf85263: arm E networks are scored with their recorded gains applied (layout.obs[].gain), through the gain-aware scorer hashed before any arm E network is scored, with the check of gains, layout and rebuilt variance",
+  "unchanged": "every other rule of Y3_loss_arms.json and amendments 1-3 (12 seeds, margin 0.03, df 11, arm E wall only, secondary)"
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "65cea6b7d106f73e2e4300d3431e18f8ce673501f804562850781a5be5b2b13e"
+}

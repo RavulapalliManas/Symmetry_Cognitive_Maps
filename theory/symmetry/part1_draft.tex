@@ -1,0 +1,107 @@
+% Part 1 draft (symmetry in its kinds): theory paragraph, main figure legend, extended data, methods.
+% DRAFT for the writing workstream, 20 November 2026. Every number is a macro; the macros are proposed in
+% theory/symmetry/part1_sources.json (paper/numbers/sources.json format) and read from
+% project7_retention/reports/data/part1_oracle.csv. Network results (Y1, Y2, Y4-Y7) are pending: the
+% networks are queued (predictions/Y*.json). Paragraphs marked PENDING wait for them; nothing in them is
+% a result yet.
+
+\paragraph{Theory: symmetry in its kinds.}
+A predictive learner can tell two situations apart only if their futures differ, given what it senses and
+how it moves. A rotation of a symmetric arena maps every egocentric view onto an equal view, so places it
+relates are predictively equivalent and must be merged: the map is invariant. A reflection maps every view
+onto its mirror image, so mirrored places are distinguishable, but their futures are related by one fixed
+linear map: the map can be equivariant rather than invariant. A head-direction input $(\cos n\theta,
+\sin n\theta)$ cannot tell apart rotations by $360/n$ degrees, so with $H$ headings it keeps the rotations
+$G_{hd} = \{k : nk \equiv 0 \bmod H\}$, and the predictively equivalent places are the orbits of
+$G_q = G_{\mathrm{arena}} \cap G_{hd}$ under any policy that treats rotated places alike. The exact
+ideal observer confirms this in \PoneQuotientHold{} of \PoneQuotientWorlds{} worlds, including two cells
+where the arena and the head-direction input are each symmetric and their intersection is trivial (a
+twofold arena with a threefold input, and the reverse, on a hexagonal lattice; a square lattice has no
+threefold or sixfold rotation). Movement can break a symmetry that the senses keep: a turning bias breaks a
+reflection, which swaps left and right turns, and leaves a rotation intact. Approximate symmetry is a soft
+quotient. Merging two places costs the oracle's predictive value $V$ of the distinction; in the squared-error
+rate-distortion problem the merged code is stable exactly while $V \le V^* = \tau/2$, where $\tau$ is the
+price of code. Delay enters through learning: the split time depends on value and delay only through
+$V/10^{h(D)}$ (L5), so the boundary rises with delay, $V^*(D) = V^*_0\,10^{h(D)}$.
+
+\paragraph{Figure 1: the quotient as the starting point (draft, 21 November 2026).}
+Measure. On held-out paths a nearest-centroid decoder names the cell from the hidden state. For a rotation
+$g$ of the arena, $c_g$ is the rate at which it names the rotated cell $g(x)$ and $c_e$ the rate at which it
+names the true cell $x$. The required-merge index is the mean of $c_g/c_e$ over the rotations in $G_q$ other
+than the identity; the forbidden-merge index is the same mean over the arena's rotations outside $G_q$, which
+the head-direction input tells apart. An index of 1 means the code cannot tell $g(x)$ from $x$; 0 means it
+always can.
+Result. Before training the networks merge places the heading forbids, and training splits them. In the
+twofold hexagonal arena with a threefold heading input, where the arena and the input are each symmetric but
+$G_q$ is trivial, the forbidden-merge index falls from \PoneFigCtwoNthreeZero{} at step 0 to
+\PoneFigCtwoNthreeFinal{} after training, a change of \PoneFigCtwoNthreeDelta{} (95\% CI
+\PoneFigCtwoNthreeLo{} to \PoneFigCtwoNthreeHi{}, $n = \PoneFigCtwoNthreeN{}$ seeds). In the threefold arena
+with a twofold input it falls from \PoneFigCthreeNtwoZero{} to \PoneFigCthreeNtwoFinal{}
+(\PoneFigCthreeNtwoDelta{}, 95\% CI \PoneFigCthreeNtwoLo{} to \PoneFigCthreeNtwoHi{},
+$n = \PoneFigCthreeNtwoN{}$). The merges the quotient requires stay at 1 before and after training; this
+is guaranteed, because their input streams are identically distributed, and it serves as a check.
+Control. Training also improves position decoding in general, which could lower every confusion. Within the
+same networks and decoder, the forbidden index falls more than the required one: the difference of the two
+changes is \PoneFigContrast{} (95\% CI \PoneFigContrastLo{} to \PoneFigContrastHi{}, $n = \PoneFigContrastN{}$
+networks in 4 conditions with both kinds of rotation). The untrained networks are the second control.
+Falsifier. The claim would have failed if the forbidden-merge index of trained networks had stayed at its
+step-0 level (an interval of the change that includes 0), or if the required merges had split.
+Panels. (a) Forbidden and required merge indices, step 0 against trained, condition means. (b) The change
+in the forbidden index with its 95\% CI, one row per condition. (c) The forbidden index over training
+(log-spaced checkpoints, median over seeds). (d) Invariance against equivariance (Y2): a ridge map predicts
+the code at a place from the code at its twin, fitted on half the twin pairs and scored on the other half,
+against the identity map. Half-turn twins, whose views are equal, end invariant: in the half-turn arena the
+identity map scores \PoneYtwoHalfTurnIdFinal{} against \PoneYtwoHalfTurnFitFinal{} for the fitted map (in the
+rectangle \PoneYtwoRectHalfTurnIdFinal{} and \PoneYtwoRectHalfTurnFitFinal{}). Mirror twins, whose views are
+mirror images, end equivariant: the fitted map scores \PoneYtwoMirrorFitFinal{} against
+\PoneYtwoMirrorIdFinal{} for the identity in the mirror arena (rectangle \PoneYtwoRectMirrorFitFinal{} against
+\PoneYtwoRectMirrorIdFinal{}), with eigenvalues near $-1$. The registered Y2 rule holds in
+\PoneYtwoMirrorPassFinal{} of \PoneYtwoMirrorNFinal{} networks in every cell. Limitation: it holds at step 0
+as well (\PoneYtwoMirrorPassZero{} of \PoneYtwoMirrorNZero{} in the mirror arena, and in every other cell), so
+the kind of each symmetry is already set by the input before training; training sharpens it (mirror arena,
+fitted map \PoneYtwoMirrorFitZero{} at step 0 to \PoneYtwoMirrorFitFinal{}; half turn, identity
+\PoneYtwoHalfTurnIdZero{} to \PoneYtwoHalfTurnIdFinal{}).
+Not predicted, reported. In 6 of the 10 forbidden conditions with a scored time course (seeds 20 to 24),
+the forbidden index rises above its step-0 value before it falls (panel c); in the other 4 it falls from
+the start. The confirmation cohort (seeds 25 to 29) tests the rise in those 6 conditions at peak steps fixed
+in advance (predictions/cohortA\_fig1.json, outcome O6).
+Limitation. The Y1 rule as registered (off-quotient mass at most 0.1) passes in \PoneFigRegPass{} of
+\PoneFigRegN{} networks. All failures are the noisy compass in the fourfold square arena, whose largest
+off-quotient mass is \PoneFigNoisyOffMax{}: the noise slows the split and does not stop it within 80,000
+updates.
+
+\paragraph{Extended-data panels from the earlier main-figure draft.}
+Quotient law at the ideal observer: the late bound on the arena's rotation label against
+$1/|G_q \cap C_m|$, square and hexagonal arenas (\PoneQuotientWorlds{} worlds). Movement breaks the
+reflection: the oracle's equivariance defect rises with the turning bias (\PoneDefectBiasOne{} at bias 1)
+while half-turn twins stay equivalent (\PoneHalfTurnControl{} of pairs); PENDING, partner-map $R^2$ against
+bias (Y5). Approximate symmetry: PENDING, code separation of the twin rooms against cue strength at two
+delays, with the oracle value and the rate-distortion curve (Y4).
+
+\paragraph{Extended data (draft list).}
+ED1, the world families (pictures in project7_retention/reports/figures/worlds/: hex\_arena\_C1 to C6,
+graded\_lag\_L2 and L16, track\_linear, track\_loop, mirror\_turning\_bias). ED2, the 51-world quotient
+table (orders of $G_{\mathrm{arena}}$, $G_{hd}$, $G_q$; blocks against orbits). ED3, the value of the
+graded cue: $\bar V_1$ at the prediction step against $d'$ at $L = 2$ and $16$
+(\PoneVoneLtwo{} and \PoneVoneLsixteen{} at the weakest cue), and the annealing check. ED4, symmetry in time:
+PENDING (Y6). ED5, unfolding after a break: PENDING (Y7). ED6, the fold paper's metrics (PAA, RA with
+per-cell means, SCI, sRSA) on the Y1 square arenas: PENDING.
+
+\paragraph{Methods (draft).}
+Worlds. Square arenas are the fold paper's $18\times18$ arenas with C1, C2 or C4 landmark maps. The
+hexagonal arena has radius 4 (61 cells, 6 headings, 366 states), an egocentric view of the own cell and every
+cell within distance 3 strictly ahead (17 cells; 18 with the own cell, RGB: 54 values), and a landmark map whose rotation group is exactly
+$C_m$, $m \in \{1, 2, 3, 6\}$, with no reflection. Head direction is $(\cos n\theta, \sin n\theta)$,
+$n \in \{1, 2, 4\}$ (square) or $\{1, 2, 3, 6\}$ (hexagonal), the one-hot heading, Gaussian-noisy, or absent.
+The graded-cue world is the cue-lag world (twin rooms, a timed cue at the exit, the payoff $L$ steps later)
+with the cue $\pm\mu$ plus Gaussian noise of SD $\sigma_0 = 0.5$, $d' = 2\mu/\sigma_0 \in \{0, 0.25, \ldots, 8\}$,
+$L \in \{2, 16\}$. Tracks: one row of 18 cells, and the perimeter of a $12\times6$ rectangle, with floor
+tiles symmetric under the left-right reflection only. Ideal observer. The exact Bayesian filter over the
+world's states (project7\_retention/pomdp/oracle.py) gives the bound, the predictive value and the delay;
+predictive equivalence is probabilistic bisimulation with every channel as label. Networks. The fold paper's
+architecture (500 units, $k = 5$), 80,000 updates, seeds 20 to 24, the random walk; PENDING: the turning-bias
+and running policies, and the world switch of Y7. Measures. Position decoding modulo each subgroup (nearest
+class centroid on held-out paths), the trivial isotypic fraction of rate maps under a group, a ridge map
+between codes at twin places fitted on half the pairs (20 principal components) and its eigenvalues,
+shrinkage-LDA separation, direction decoding and outbound-inbound rate-map correlation; each validated on
+planted codes with a known answer (tests/project7\_retention/test\_symmetry\_part1.py).

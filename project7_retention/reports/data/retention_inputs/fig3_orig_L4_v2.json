@@ -1,0 +1,3181 @@
+{
+ "order": [
+  "1 contrast A1",
+  "2 payoff A1",
+  "3 value claim (Holm)",
+  "4 cue-lag A5",
+  "5 contrast raw",
+  "6 plateau A4",
+  "7 split order A5",
+  "8 pooled split order (L5_combination)",
+  "9 EXPLORATORY h(lag)"
+ ],
+ "amendments": "L4_amendment6, L4_amendment7, L5_combination",
+ "salience_confound": "contrast sweep: the junction view is both the cue and the payoff, so contrast raises value and input salience together; a rise in retention may be salience (L4_amendment6)",
+ "exploratory_amendment5": "superseded by L4_amendment6; not run",
+ "n_score_files": 1900,
+ "count_table": {
+  "file": "/home/manasvenkatasairavulapalli/symm/results/project7/L4_scoring_counts_20261120/count_table.csv",
+  "sha256": "7a7b445be7884aa6ff8ce9d41743762571473435b68b238c6363cb120826823d",
+  "rule": "L4_amendment8: each outcome on the first N paths of its table count"
+ },
+ "outcome_gates": [
+  {
+   "world": "arena_s4_hd_axis",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "arena_s4_hd_const",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "arena_s4_hd_full",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "arena_s4_hd_full_noise0.2",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.25",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.5",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma1.0",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma2.0",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "arena_s4_hd_harmonic2",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "arena_s4_hd_harmonic4",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "arena_s4_hd_parity",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_arena_s4_hd_absent",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_arena_s4_hd_landmark_drift0.05",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_arena_s4_hd_staged",
+   "set": "derived_m4",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "set": "last_room:lag_discriminating",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "set": "last_room:lag_moved",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "set": "last_room:lag_discriminating",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "set": "last_room:lag_moved",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "set": "last_room:lag_discriminating",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": true
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "set": "last_room:lag_moved",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": true
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "set": "last_room:lag_discriminating",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "set": "last_room:lag_moved",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "set": "last_room:lag_discriminating",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "set": "last_room:lag_moved",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "set": "last_room:lag_discriminating",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "set": "last_room:lag_moved",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "set": "last_room:lag_discriminating",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "set": "last_room:lag_moved",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "set": "last_room:lag_discriminating",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "set": "last_room:lag_moved",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "set": "last_room:lag_discriminating",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "set": "last_room:lag_moved",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "set": "last_room:lag_discriminating",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": true
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "set": "last_room:lag_moved",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": true
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "set": "last_room:lag_discriminating",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": true
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "set": "last_room:lag_moved",
+   "single_ok": false,
+   "half_ok": false,
+   "payoff_ok": true
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "set": "last_room:lag_discriminating",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": true
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "set": "last_room:lag_moved",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": true
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "set": "last_room:lag_discriminating",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": true
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "set": "last_room:lag_moved",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": true
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "set": "last_room:lag_discriminating",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": true
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "set": "last_room:lag_moved",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": true
+  },
+  {
+   "world": "rooms_translation",
+   "set": "derived_m4",
+   "single_ok": true,
+   "half_ok": true,
+   "payoff_ok": false
+  }
+ ],
+ "1_contrast_A1": {
+  "target": "derived_m4, secondary lag, raw rho at lag 4",
+  "salience_confound": "contrast sweep: the junction view is both the cue and the payoff, so contrast raises value and input salience together; a rise in retention may be salience (L4_amendment6)",
+  "rows": [],
+  "test": {
+   "status": "not computable",
+   "reason": "no rows with a rho at lag 4"
+  }
+ },
+ "2_payoff_A1": {
+  "lag_moved": {
+   "target": "last_room:lag_moved",
+   "rows": [
+    {
+     "world": "l4_cue_lag_refractory_L8",
+     "seed": 20,
+     "rho4": 0.17370058896970333,
+     "drho4": 0.04565584641774251,
+     "n4": 284
+    },
+    {
+     "world": "l4_cue_lag_refractory_L8",
+     "seed": 21,
+     "rho4": 0.12231250286368037,
+     "drho4": 0.022323174874016943,
+     "n4": 284
+    },
+    {
+     "world": "l4_cue_lag_refractory_L8",
+     "seed": 22,
+     "rho4": 0.0887365796339275,
+     "drho4": 0.20044685141433521,
+     "n4": 284
+    },
+    {
+     "world": "l4_cue_lag_refractory_L8",
+     "seed": 23,
+     "rho4": 0.045422067345885685,
+     "drho4": 0.05404910766816406,
+     "n4": 284
+    },
+    {
+     "world": "l4_cue_lag_refractory_L8",
+     "seed": 24,
+     "rho4": 0.2402872325168035,
+     "drho4": 0.28111860252944054,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v16",
+     "seed": 20,
+     "rho4": 0.10631083529379196,
+     "drho4": -0.021733907258168872,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v16",
+     "seed": 21,
+     "rho4": 0.16798651322701685,
+     "drho4": 0.06799718523735343,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v16",
+     "seed": 22,
+     "rho4": 0.010551259707746726,
+     "drho4": 0.12226153148815444,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v16",
+     "seed": 23,
+     "rho4": 0.04512973832850555,
+     "drho4": 0.053756778650783925,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v16",
+     "seed": 24,
+     "rho4": 0.15000157738872377,
+     "drho4": 0.19083294740136078,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v2",
+     "seed": 20,
+     "rho4": 0.25243872628300096,
+     "drho4": 0.12439398373104013,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v2",
+     "seed": 21,
+     "rho4": 0.04484406835962733,
+     "drho4": -0.055145259630036095,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v2",
+     "seed": 22,
+     "rho4": 0.04101566302453075,
+     "drho4": 0.15272593480493846,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v2",
+     "seed": 23,
+     "rho4": 0.0353863227486093,
+     "drho4": 0.04401336307088767,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v2",
+     "seed": 24,
+     "rho4": 0.2196222703288972,
+     "drho4": 0.2604536403415342,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v4",
+     "seed": 20,
+     "rho4": 0.2312853865682179,
+     "drho4": 0.10324064401625707,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v4",
+     "seed": 21,
+     "rho4": 0.029620691117661337,
+     "drho4": -0.0703686368720021,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v4",
+     "seed": 22,
+     "rho4": -0.015817599646686456,
+     "drho4": 0.09589267213372125,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v4",
+     "seed": 23,
+     "rho4": 0.16747023783288176,
+     "drho4": 0.17609727815516013,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v4",
+     "seed": 24,
+     "rho4": 0.24493895855124842,
+     "drho4": 0.2857703285638854,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v8",
+     "seed": 20,
+     "rho4": 0.12238273440380747,
+     "drho4": -0.005662008148153361,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v8",
+     "seed": 21,
+     "rho4": 0.1835449619956277,
+     "drho4": 0.08355563400596427,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v8",
+     "seed": 22,
+     "rho4": 0.10131047934322904,
+     "drho4": 0.21302075112363675,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v8",
+     "seed": 23,
+     "rho4": 0.14088851122196785,
+     "drho4": 0.14951555154424623,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v8",
+     "seed": 24,
+     "rho4": 0.043816703788182504,
+     "drho4": 0.08464807380081951,
+     "n4": 284
+    }
+   ],
+   "test": {
+    "status": "not computable",
+    "reason": "TypeError: only length-1 arrays can be converted to Python scalars"
+   },
+   "below_detectable_range": {
+    "applies": false,
+    "top_level": "l4_payoff_views_v16",
+    "top_drho4_mean": 0.08262290710389675,
+    "top_ci95": [
+     -0.01596658889261461,
+     0.1812124031004081
+    ],
+    "max_payoff_v5": 4.661028012926479e-06,
+    "weakest_detected_cue_lag": [
+     3.0557532999729136e-07,
+     "l4_cue_lag_refractory_L32"
+    ]
+   }
+  },
+  "lag_discriminating": {
+   "target": "last_room:lag_discriminating",
+   "rows": [
+    {
+     "world": "l4_cue_lag_refractory_L8",
+     "seed": 20,
+     "rho4": 0.17370058896970333,
+     "drho4": 0.04565584641774251,
+     "n4": 284
+    },
+    {
+     "world": "l4_cue_lag_refractory_L8",
+     "seed": 21,
+     "rho4": 0.12231250286368037,
+     "drho4": 0.022323174874016943,
+     "n4": 284
+    },
+    {
+     "world": "l4_cue_lag_refractory_L8",
+     "seed": 22,
+     "rho4": 0.0887365796339275,
+     "drho4": 0.20044685141433521,
+     "n4": 284
+    },
+    {
+     "world": "l4_cue_lag_refractory_L8",
+     "seed": 23,
+     "rho4": 0.045422067345885685,
+     "drho4": 0.05404910766816406,
+     "n4": 284
+    },
+    {
+     "world": "l4_cue_lag_refractory_L8",
+     "seed": 24,
+     "rho4": 0.2402872325168035,
+     "drho4": 0.28111860252944054,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v16",
+     "seed": 20,
+     "rho4": 0.10631083529379196,
+     "drho4": -0.021733907258168872,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v16",
+     "seed": 21,
+     "rho4": 0.16798651322701685,
+     "drho4": 0.06799718523735343,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v16",
+     "seed": 22,
+     "rho4": 0.010551259707746726,
+     "drho4": 0.12226153148815444,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v16",
+     "seed": 23,
+     "rho4": 0.04512973832850555,
+     "drho4": 0.053756778650783925,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v16",
+     "seed": 24,
+     "rho4": 0.15000157738872377,
+     "drho4": 0.19083294740136078,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v2",
+     "seed": 20,
+     "rho4": 0.25243872628300096,
+     "drho4": 0.12439398373104013,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v2",
+     "seed": 21,
+     "rho4": 0.04484406835962733,
+     "drho4": -0.055145259630036095,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v2",
+     "seed": 22,
+     "rho4": 0.04101566302453075,
+     "drho4": 0.15272593480493846,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v2",
+     "seed": 23,
+     "rho4": 0.0353863227486093,
+     "drho4": 0.04401336307088767,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v2",
+     "seed": 24,
+     "rho4": 0.2196222703288972,
+     "drho4": 0.2604536403415342,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v4",
+     "seed": 20,
+     "rho4": 0.2312853865682179,
+     "drho4": 0.10324064401625707,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v4",
+     "seed": 21,
+     "rho4": 0.029620691117661337,
+     "drho4": -0.0703686368720021,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v4",
+     "seed": 22,
+     "rho4": -0.015817599646686456,
+     "drho4": 0.09589267213372125,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v4",
+     "seed": 23,
+     "rho4": 0.16747023783288176,
+     "drho4": 0.17609727815516013,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v4",
+     "seed": 24,
+     "rho4": 0.24493895855124842,
+     "drho4": 0.2857703285638854,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v8",
+     "seed": 20,
+     "rho4": 0.12238273440380747,
+     "drho4": -0.005662008148153361,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v8",
+     "seed": 21,
+     "rho4": 0.1835449619956277,
+     "drho4": 0.08355563400596427,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v8",
+     "seed": 22,
+     "rho4": 0.10131047934322904,
+     "drho4": 0.21302075112363675,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v8",
+     "seed": 23,
+     "rho4": 0.14088851122196785,
+     "drho4": 0.14951555154424623,
+     "n4": 284
+    },
+    {
+     "world": "l4_payoff_views_v8",
+     "seed": 24,
+     "rho4": 0.043816703788182504,
+     "drho4": 0.08464807380081951,
+     "n4": 284
+    }
+   ],
+   "test": {
+    "status": "not computable",
+    "reason": "TypeError: only length-1 arrays can be converted to Python scalars"
+   },
+   "below_detectable_range": {
+    "applies": false,
+    "top_level": "l4_payoff_views_v16",
+    "top_drho4_mean": 0.08262290710389675,
+    "top_ci95": [
+     -0.01596658889261461,
+     0.1812124031004081
+    ],
+    "max_payoff_v5": 4.661028012926479e-06,
+    "weakest_detected_cue_lag": [
+     3.0557532999729136e-07,
+     "l4_cue_lag_refractory_L32"
+    ]
+   }
+  }
+ },
+ "3_value_claim": {
+  "status": "not computable",
+  "reason": "a sweep test is not computable"
+ },
+ "4_cue_lag_A5": {
+  "lag_moved": {
+   "per_seed": {
+    "20": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null
+     },
+     "tau": null
+    },
+    "21": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null
+     },
+     "tau": null
+    },
+    "22": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": 320000.0,
+      "l4_cue_lag_refractory_L8": 187982.0
+     },
+     "tau": 0.3333333333333333
+    },
+    "23": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null
+     },
+     "tau": null
+    },
+    "24": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": 32000.0
+     },
+     "tau": 0.8164965809277261
+    }
+   },
+   "mean_tau": 0.2299659828522119,
+   "p": 0.16528347165283472,
+   "n_positive": 2,
+   "n_seeds": 5,
+   "n_perm": 10000,
+   "verdict": "no match",
+   "dropped_short_lag4_bin": [
+    "l4_cue_lag_refractory_L2",
+    "l4_cue_lag_refractory_L4"
+   ]
+  },
+  "lag_discriminating": {
+   "per_seed": {
+    "20": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null
+     },
+     "tau": null
+    },
+    "21": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null
+     },
+     "tau": null
+    },
+    "22": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": 320000.0,
+      "l4_cue_lag_refractory_L8": 187982.0
+     },
+     "tau": 0.3333333333333333
+    },
+    "23": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null
+     },
+     "tau": null
+    },
+    "24": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": 32000.0
+     },
+     "tau": 0.8164965809277261
+    }
+   },
+   "mean_tau": 0.2299659828522119,
+   "p": 0.16528347165283472,
+   "n_positive": 2,
+   "n_seeds": 5,
+   "n_perm": 10000,
+   "verdict": "no match",
+   "dropped_short_lag4_bin": [
+    "l4_cue_lag_refractory_L2",
+    "l4_cue_lag_refractory_L4"
+   ]
+  }
+ },
+ "5_contrast_raw": [],
+ "payoff_step_retention": [
+  {
+   "world": "arena_s4_hd_axis",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_axis",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_axis",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_axis",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_axis",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_const",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_const",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_const",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_const",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_const",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_full",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_full",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_full",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_full",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_full",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_full_noise0.2",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_full_noise0.2",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_full_noise0.2",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_full_noise0.2",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_full_noise0.2",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.25",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.25",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.25",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.25",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.25",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.5",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.5",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.5",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.5",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma0.5",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma1.0",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma1.0",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma1.0",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma1.0",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma1.0",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma2.0",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma2.0",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma2.0",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma2.0",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic1_sigma2.0",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic2",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic2",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic2",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic2",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic2",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic4",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic4",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic4",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic4",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_harmonic4",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_parity",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_parity",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_parity",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_parity",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "arena_s4_hd_parity",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_absent",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_absent",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_absent",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_absent",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_absent",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_landmark_drift0.05",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_landmark_drift0.05",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_landmark_drift0.05",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_landmark_drift0.05",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_landmark_drift0.05",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_staged",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_staged",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_staged",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_staged",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_arena_s4_hd_staged",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L16",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L2",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": -0.040133991507966926,
+   "n_payoff": 222
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": -0.040133991507966926,
+   "n_payoff": 222
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.13927703392451954,
+   "n_payoff": 222
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.13927703392451954,
+   "n_payoff": 222
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": -0.017367714279344786,
+   "n_payoff": 222
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": -0.017367714279344786,
+   "n_payoff": 222
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.1744427324652279,
+   "n_payoff": 222
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.1744427324652279,
+   "n_payoff": 222
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.11772310286729601,
+   "n_payoff": 222
+  },
+  {
+   "world": "l4_cue_lag_refractory_L32",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.11772310286729601,
+   "n_payoff": 222
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L4",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_cue_lag_refractory_L8",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v16",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v2",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v4",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_payoff_views_v8",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": -0.0071562103365274896,
+   "n_payoff": 208
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": -0.0071562103365274896,
+   "n_payoff": 208
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": -0.01540081675213805,
+   "n_payoff": 208
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": -0.01540081675213805,
+   "n_payoff": 208
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.020234210265986124,
+   "n_payoff": 208
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.020234210265986124,
+   "n_payoff": 208
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": -0.19121647299615907,
+   "n_payoff": 208
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": -0.19121647299615907,
+   "n_payoff": 208
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.08736722249968598,
+   "n_payoff": 208
+  },
+  {
+   "world": "l4_value_zero_L16",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.08736722249968598,
+   "n_payoff": 208
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.22535791773836505,
+   "n_payoff": 332
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.22535791773836505,
+   "n_payoff": 332
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.46692643259426375,
+   "n_payoff": 332
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.46692643259426375,
+   "n_payoff": 332
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.46396768899141017,
+   "n_payoff": 332
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.46396768899141017,
+   "n_payoff": 332
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.3859641854783581,
+   "n_payoff": 332
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.3859641854783581,
+   "n_payoff": 332
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.29414350897022756,
+   "n_payoff": 332
+  },
+  {
+   "world": "l4_value_zero_L2",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.29414350897022756,
+   "n_payoff": 332
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.010764508047158282,
+   "n_payoff": 312
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.010764508047158282,
+   "n_payoff": 312
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": -0.08240723927245446,
+   "n_payoff": 312
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": -0.08240723927245446,
+   "n_payoff": 312
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.11112329681415464,
+   "n_payoff": 312
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.11112329681415464,
+   "n_payoff": 312
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.07538405520952525,
+   "n_payoff": 312
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.07538405520952525,
+   "n_payoff": 312
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.015176994666337798,
+   "n_payoff": 312
+  },
+  {
+   "world": "l4_value_zero_L32",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.015176994666337798,
+   "n_payoff": 312
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.08669930982969314,
+   "n_payoff": 284
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.08669930982969314,
+   "n_payoff": 284
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.13181682128800568,
+   "n_payoff": 284
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.13181682128800568,
+   "n_payoff": 284
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.09070532880768019,
+   "n_payoff": 284
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.09070532880768019,
+   "n_payoff": 284
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.1220421225871175,
+   "n_payoff": 284
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.1220421225871175,
+   "n_payoff": 284
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": 0.10667104588690504,
+   "n_payoff": 284
+  },
+  {
+   "world": "l4_value_zero_L4",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": 0.10667104588690504,
+   "n_payoff": 284
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "seed": 20,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": -0.1459640229723064,
+   "n_payoff": 268
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "seed": 20,
+   "set": "last_room:lag_moved",
+   "rho_payoff": -0.1459640229723064,
+   "n_payoff": 268
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "seed": 21,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": -0.04373081830404265,
+   "n_payoff": 268
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "seed": 21,
+   "set": "last_room:lag_moved",
+   "rho_payoff": -0.04373081830404265,
+   "n_payoff": 268
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "seed": 22,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": -0.023156436344823172,
+   "n_payoff": 268
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "seed": 22,
+   "set": "last_room:lag_moved",
+   "rho_payoff": -0.023156436344823172,
+   "n_payoff": 268
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "seed": 23,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": -0.03160167605200322,
+   "n_payoff": 268
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "seed": 23,
+   "set": "last_room:lag_moved",
+   "rho_payoff": -0.03160167605200322,
+   "n_payoff": 268
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "seed": 24,
+   "set": "last_room:lag_discriminating",
+   "rho_payoff": -0.19417674505637442,
+   "n_payoff": 268
+  },
+  {
+   "world": "l4_value_zero_L8",
+   "seed": 24,
+   "set": "last_room:lag_moved",
+   "rho_payoff": -0.19417674505637442,
+   "n_payoff": 268
+  },
+  {
+   "world": "rooms_translation",
+   "seed": 20,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "rooms_translation",
+   "seed": 21,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "rooms_translation",
+   "seed": 22,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "rooms_translation",
+   "seed": 23,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  },
+  {
+   "world": "rooms_translation",
+   "seed": 24,
+   "set": "derived_m4",
+   "rho_payoff": null,
+   "n_payoff": 0
+  }
+ ],
+ "6_plateau": {
+  "arena_s4_hd_axis|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "arena_s4_hd_const|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "arena_s4_hd_full|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "arena_s4_hd_full_noise0.2|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "arena_s4_hd_harmonic1_sigma0.25|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "arena_s4_hd_harmonic1_sigma0.5|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "arena_s4_hd_harmonic1_sigma1.0|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "arena_s4_hd_harmonic1_sigma2.0|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "arena_s4_hd_harmonic2|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "arena_s4_hd_harmonic4|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "arena_s4_hd_parity|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_arena_s4_hd_absent|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_arena_s4_hd_landmark_drift0.05|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_arena_s4_hd_staged|derived_m4": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_cue_lag_refractory_L16|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_cue_lag_refractory_L16|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_cue_lag_refractory_L2|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_cue_lag_refractory_L2|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_cue_lag_refractory_L32|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_cue_lag_refractory_L32|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_cue_lag_refractory_L4|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_cue_lag_refractory_L4|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_cue_lag_refractory_L8|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 5,
+   "frac_censored": 0.1,
+   "slope": 0.09180722675734362,
+   "lo": 0.02857178295075211,
+   "hi": 0.16750636349836712,
+   "n_seeds": 5,
+   "verdict": "plateaued",
+   "n_boot": 10000
+  },
+  "l4_cue_lag_refractory_L8|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 5,
+   "frac_censored": 0.1,
+   "slope": 0.09180722675734362,
+   "lo": 0.02857178295075211,
+   "hi": 0.16750636349836712,
+   "n_seeds": 5,
+   "verdict": "plateaued",
+   "n_boot": 10000
+  },
+  "l4_payoff_views_v16|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 16,
+   "frac_censored": 0.32,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_payoff_views_v16|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 16,
+   "frac_censored": 0.32,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_payoff_views_v2|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 13,
+   "frac_censored": 0.26,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_payoff_views_v2|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 13,
+   "frac_censored": 0.26,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_payoff_views_v4|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 16,
+   "frac_censored": 0.32,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_payoff_views_v4|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 16,
+   "frac_censored": 0.32,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_payoff_views_v8|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 14,
+   "frac_censored": 0.28,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_payoff_views_v8|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 14,
+   "frac_censored": 0.28,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_value_zero_L16|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 47,
+   "frac_censored": 0.94,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_value_zero_L16|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 47,
+   "frac_censored": 0.94,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_value_zero_L2|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_value_zero_L2|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_value_zero_L32|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_value_zero_L32|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 50,
+   "frac_censored": 1.0,
+   "slope": null,
+   "lo": null,
+   "hi": null,
+   "n_seeds": 5,
+   "verdict": "inconclusive",
+   "reason": "censoring"
+  },
+  "l4_value_zero_L4|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 0,
+   "frac_censored": 0.0,
+   "slope": -0.04782710209678396,
+   "lo": -0.12860363399971475,
+   "hi": 0.0893411237158688,
+   "n_seeds": 5,
+   "verdict": "plateaued",
+   "n_boot": 10000
+  },
+  "l4_value_zero_L4|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 0,
+   "frac_censored": 0.0,
+   "slope": -0.04782710209678396,
+   "lo": -0.12860363399971475,
+   "hi": 0.0893411237158688,
+   "n_seeds": 5,
+   "verdict": "plateaued",
+   "n_boot": 10000
+  },
+  "l4_value_zero_L8|last_room:lag_discriminating": {
+   "n": 50,
+   "n_censored": 8,
+   "frac_censored": 0.16,
+   "slope": -0.06763608344423433,
+   "lo": -0.1479353693888065,
+   "hi": 0.06370574776299036,
+   "n_seeds": 5,
+   "verdict": "plateaued",
+   "n_boot": 10000
+  },
+  "l4_value_zero_L8|last_room:lag_moved": {
+   "n": 50,
+   "n_censored": 8,
+   "frac_censored": 0.16,
+   "slope": -0.06763608344423433,
+   "lo": -0.1479353693888065,
+   "hi": 0.06370574776299036,
+   "n_seeds": 5,
+   "verdict": "plateaued",
+   "n_boot": 10000
+  },
+  "rooms_translation|derived_m4": {
+   "n": 50,
+   "n_censored": 0,
+   "frac_censored": 0.0,
+   "slope": 0.07214153139976359,
+   "lo": 0.03536484691542796,
+   "hi": 0.1044423108315521,
+   "n_seeds": 5,
+   "verdict": "plateaued",
+   "n_boot": 10000
+  }
+ },
+ "7_split_order": {
+  "payoff:lag_moved": {
+   "per_seed": {
+    "20": {
+     "split_times": {
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": 320000.0,
+      "l4_payoff_views_v4": 320000.0,
+      "l4_payoff_views_v8": null
+     },
+     "tau": -0.2581988897471611
+    },
+    "21": {
+     "split_times": {
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": null,
+      "l4_payoff_views_v4": null,
+      "l4_payoff_views_v8": null
+     },
+     "tau": null
+    },
+    "22": {
+     "split_times": {
+      "l4_cue_lag_refractory_L8": 187982.0,
+      "l4_payoff_views_v16": 245264.0,
+      "l4_payoff_views_v2": 187982.0,
+      "l4_payoff_views_v4": null,
+      "l4_payoff_views_v8": 245264.0
+     },
+     "tau": -0.4472135954999579
+    },
+    "23": {
+     "split_times": {
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": null,
+      "l4_payoff_views_v4": 110429.0,
+      "l4_payoff_views_v8": 110429.0
+     },
+     "tau": 0.2581988897471611
+    },
+    "24": {
+     "split_times": {
+      "l4_cue_lag_refractory_L8": 32000.0,
+      "l4_payoff_views_v16": 64871.0,
+      "l4_payoff_views_v2": 32000.0,
+      "l4_payoff_views_v4": 32000.0,
+      "l4_payoff_views_v8": null
+     },
+     "tau": -0.5976143046671968
+    }
+   },
+   "mean_tau": -0.20896558003343096,
+   "p": 0.8715128487151285,
+   "n_positive": 1,
+   "n_seeds": 5,
+   "n_perm": 10000,
+   "verdict": "no match",
+   "dropped_short_lag4_bin": []
+  },
+  "payoff:lag_discriminating": {
+   "per_seed": {
+    "20": {
+     "split_times": {
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": 320000.0,
+      "l4_payoff_views_v4": 320000.0,
+      "l4_payoff_views_v8": null
+     },
+     "tau": -0.2581988897471611
+    },
+    "21": {
+     "split_times": {
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": null,
+      "l4_payoff_views_v4": null,
+      "l4_payoff_views_v8": null
+     },
+     "tau": null
+    },
+    "22": {
+     "split_times": {
+      "l4_cue_lag_refractory_L8": 187982.0,
+      "l4_payoff_views_v16": 245264.0,
+      "l4_payoff_views_v2": 187982.0,
+      "l4_payoff_views_v4": null,
+      "l4_payoff_views_v8": 245264.0
+     },
+     "tau": -0.4472135954999579
+    },
+    "23": {
+     "split_times": {
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": null,
+      "l4_payoff_views_v4": 110429.0,
+      "l4_payoff_views_v8": 110429.0
+     },
+     "tau": 0.2581988897471611
+    },
+    "24": {
+     "split_times": {
+      "l4_cue_lag_refractory_L8": 32000.0,
+      "l4_payoff_views_v16": 64871.0,
+      "l4_payoff_views_v2": 32000.0,
+      "l4_payoff_views_v4": 32000.0,
+      "l4_payoff_views_v8": null
+     },
+     "tau": -0.5976143046671968
+    }
+   },
+   "mean_tau": -0.20896558003343096,
+   "p": 0.8715128487151285,
+   "n_positive": 1,
+   "n_seeds": 5,
+   "n_perm": 10000,
+   "verdict": "no match",
+   "dropped_short_lag4_bin": []
+  },
+  "contrast": {
+   "status": "not computable",
+   "reason": "no rows"
+  }
+ },
+ "8_pooled_split_order": {
+  "lag_moved": {
+   "per_seed": {
+    "20": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": 320000.0,
+      "l4_payoff_views_v4": 320000.0,
+      "l4_payoff_views_v8": null
+     },
+     "tau": 0.13801311186847084
+    },
+    "21": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": null,
+      "l4_payoff_views_v4": null,
+      "l4_payoff_views_v8": null
+     },
+     "tau": null
+    },
+    "22": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": 320000.0,
+      "l4_cue_lag_refractory_L8": 187982.0,
+      "l4_payoff_views_v16": 245264.0,
+      "l4_payoff_views_v2": 187982.0,
+      "l4_payoff_views_v4": null,
+      "l4_payoff_views_v8": 245264.0
+     },
+     "tau": 0.10286889997472794
+    },
+    "23": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": null,
+      "l4_payoff_views_v4": 110429.0,
+      "l4_payoff_views_v8": 110429.0
+     },
+     "tau": 0.41403933560541256
+    },
+    "24": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": 32000.0,
+      "l4_payoff_views_v16": 64871.0,
+      "l4_payoff_views_v2": 32000.0,
+      "l4_payoff_views_v4": 32000.0,
+      "l4_payoff_views_v8": null
+     },
+     "tau": 0.1690308509457033
+    }
+   },
+   "n_determined_pairs": 21,
+   "conditions": [
+    "l4_cue_lag_refractory_L16",
+    "l4_cue_lag_refractory_L32",
+    "l4_cue_lag_refractory_L8",
+    "l4_payoff_views_v16",
+    "l4_payoff_views_v2",
+    "l4_payoff_views_v4",
+    "l4_payoff_views_v8"
+   ],
+   "mean_tau": 0.16479043967886292,
+   "p": 0.1217878212178782,
+   "n_positive": 4,
+   "n_seeds": 5,
+   "n_perm": 10000,
+   "verdict": "no match",
+   "V": {
+    "l4_cue_lag_refractory_L16": 3.1561745658654713e-07,
+    "l4_cue_lag_refractory_L32": 3.0557532999729136e-07,
+    "l4_cue_lag_refractory_L8": 3.208393437951927e-07,
+    "l4_payoff_views_v16": 4.661028012926479e-06,
+    "l4_payoff_views_v2": 6.373721192172955e-07,
+    "l4_payoff_views_v4": 1.2578602087864507e-06,
+    "l4_payoff_views_v8": 2.450798600345214e-06
+   },
+   "lag": {
+    "l4_cue_lag_refractory_L16": 16,
+    "l4_cue_lag_refractory_L32": 32,
+    "l4_cue_lag_refractory_L8": 8,
+    "l4_payoff_views_v16": 8,
+    "l4_payoff_views_v2": 8,
+    "l4_payoff_views_v4": 8,
+    "l4_payoff_views_v8": 8
+   },
+   "lag_of_contrast_worlds": "sheet median secondary delay of derived_m4 at k = 1 onsets (choice)"
+  },
+  "lag_discriminating": {
+   "per_seed": {
+    "20": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": 320000.0,
+      "l4_payoff_views_v4": 320000.0,
+      "l4_payoff_views_v8": null
+     },
+     "tau": 0.13801311186847084
+    },
+    "21": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": null,
+      "l4_payoff_views_v4": null,
+      "l4_payoff_views_v8": null
+     },
+     "tau": null
+    },
+    "22": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": 320000.0,
+      "l4_cue_lag_refractory_L8": 187982.0,
+      "l4_payoff_views_v16": 245264.0,
+      "l4_payoff_views_v2": 187982.0,
+      "l4_payoff_views_v4": null,
+      "l4_payoff_views_v8": 245264.0
+     },
+     "tau": 0.10286889997472794
+    },
+    "23": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": null,
+      "l4_payoff_views_v16": null,
+      "l4_payoff_views_v2": null,
+      "l4_payoff_views_v4": 110429.0,
+      "l4_payoff_views_v8": 110429.0
+     },
+     "tau": 0.41403933560541256
+    },
+    "24": {
+     "split_times": {
+      "l4_cue_lag_refractory_L16": null,
+      "l4_cue_lag_refractory_L32": null,
+      "l4_cue_lag_refractory_L8": 32000.0,
+      "l4_payoff_views_v16": 64871.0,
+      "l4_payoff_views_v2": 32000.0,
+      "l4_payoff_views_v4": 32000.0,
+      "l4_payoff_views_v8": null
+     },
+     "tau": 0.1690308509457033
+    }
+   },
+   "n_determined_pairs": 21,
+   "conditions": [
+    "l4_cue_lag_refractory_L16",
+    "l4_cue_lag_refractory_L32",
+    "l4_cue_lag_refractory_L8",
+    "l4_payoff_views_v16",
+    "l4_payoff_views_v2",
+    "l4_payoff_views_v4",
+    "l4_payoff_views_v8"
+   ],
+   "mean_tau": 0.16479043967886292,
+   "p": 0.1217878212178782,
+   "n_positive": 4,
+   "n_seeds": 5,
+   "n_perm": 10000,
+   "verdict": "no match",
+   "V": {
+    "l4_cue_lag_refractory_L16": 3.1561745658654713e-07,
+    "l4_cue_lag_refractory_L32": 3.0557532999729136e-07,
+    "l4_cue_lag_refractory_L8": 3.208393437951927e-07,
+    "l4_payoff_views_v16": 4.661028012926479e-06,
+    "l4_payoff_views_v2": 6.373721192172955e-07,
+    "l4_payoff_views_v4": 1.2578602087864507e-06,
+    "l4_payoff_views_v8": 2.450798600345214e-06
+   },
+   "lag": {
+    "l4_cue_lag_refractory_L16": 16,
+    "l4_cue_lag_refractory_L32": 32,
+    "l4_cue_lag_refractory_L8": 8,
+    "l4_payoff_views_v16": 8,
+    "l4_payoff_views_v2": 8,
+    "l4_payoff_views_v4": 8,
+    "l4_payoff_views_v8": 8
+   },
+   "lag_of_contrast_worlds": "sheet median secondary delay of derived_m4 at k = 1 onsets (choice)"
+  }
+ },
+ "9_EXPLORATORY_h_fit": {
+  "lag_moved": {
+   "status": "EXPLORATORY",
+   "b": -0.1747529264071066,
+   "h": {
+    "8": 0.0,
+    "32": -7.1776321806597405
+   },
+   "n": 13,
+   "r2": 0.1254640149520384,
+   "l5_reference": "~/symm/results/project7/L5_20261119/analysis_full/summary.json, shift/h_D per slice (indexed by D, not converted)"
+  },
+  "lag_discriminating": {
+   "status": "EXPLORATORY",
+   "b": -0.1747529264071066,
+   "h": {
+    "8": 0.0,
+    "32": -7.1776321806597405
+   },
+   "n": 13,
+   "r2": 0.1254640149520384,
+   "l5_reference": "~/symm/results/project7/L5_20261119/analysis_full/summary.json, shift/h_D per slice (indexed by D, not converted)"
+  }
+ }
+}

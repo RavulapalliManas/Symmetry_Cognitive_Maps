@@ -1,0 +1,94 @@
+{
+ "world": "rooms_translation",
+ "spec_hash": "81a60bcce7d02714413e705aa11b33837eedafe00d16ce5f240c55bdef701eaf",
+ "world_params": {
+  "family": "rooms",
+  "mode": "translation",
+  "side": 6,
+  "tint_b": 0.0,
+  "hd": "full",
+  "hd_noise": 0.0,
+  "vision_sigma": 0.0,
+  "seed": 0
+ },
+ "layout": {
+  "obs": [
+   {
+    "name": "vision",
+    "kind": "u8",
+    "width": 147,
+    "predicted": true,
+    "offset": 0.0
+   }
+  ],
+  "act": [
+   {
+    "name": "speed",
+    "kind": "bit",
+    "width": 1,
+    "predicted": false,
+    "offset": 0.0
+   },
+   {
+    "name": "hd",
+    "kind": "hd_block",
+    "width": 4,
+    "predicted": false,
+    "offset": 0.0
+   }
+  ],
+  "obs_dim": 147,
+  "act_dim": 5,
+  "legacy": true,
+  "loss_mask": null,
+  "hd_table": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "loss_mask": false,
+ "k": 5,
+ "hidden": 500,
+ "batch_size": 8,
+ "path_len": 200,
+ "anchors": 32,
+ "n_steps": 320000,
+ "init": "j3_comp",
+ "source": "online",
+ "amp": "fp32",
+ "policy": "random_walk",
+ "noise_std": 0.03,
+ "dropout_p": 0.15,
+ "hidden_init_sigma": 0.1,
+ "pred_offset": 0,
+ "optimizer": "rmsprop (ensemble.stacked_rmsprop + readout group)",
+ "clip": 1.0,
+ "room_weight": 0.0,
+ "train_stream": 50000,
+ "data_stream": 31249,
+ "seed": 20,
+ "config_hash": "ab6797274e6da3a7",
+ "runner": "project7_retention.training.train"
+}

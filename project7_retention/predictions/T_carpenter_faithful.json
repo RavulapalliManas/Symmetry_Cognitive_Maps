@@ -1,0 +1,160 @@
+{
+ "experiment": "T_carpenter_faithful",
+ "written_utc": "2026-11-21T21:01:08Z",
+ "prediction": {
+  "question": "Does a predictive recurrent network with no path-integration module stop repeating its map of two identical connected compartments when the corridor history identifies the compartment? Faithful twin of Carpenter et al. 2015 (Curr Biol 25:1176-1182): grid maps in two identical compartments joined by a corridor went from repeated to one global map over about 20 sessions, the rat placed in the corridor at the start of each trial (CITATION_PROVENANCE.md, entry 'History-dependent remapping and acquired distinctions: source check (added 2026-11-21)', Carpenter subsection).",
+  "status": "registered before any network of this design was trained; owner approval of the faithful twin (2026-11-22) and parent approval of the ring control, the random walk and the twin_worlds.py registration (2026-11-22). Exploratory artificial-agent twin; no claim about rats.",
+  "known_at_writing": {
+   "M6": "T_carpenter_twin.json (registered, failed): at the final checkpoint r_junction < r_none in 1 of 5 pairs (sign test p = 0.969); r 0.978-0.981 in both worlds; r rises over training in all 10 networks (Spearman rho 0.90-0.97); cpu-angad:~/symm/results/project7/twins_design_20261121/carpenter/summary_m6/summary.json.",
+   "audit": "the cross-figure audit found the M6 side distinction absent at the final checkpoint in 35 of 35 networks (audit_20261121/repchange/summary.csv).",
+   "L4_postdiction": "uniform-start translated rooms (L4, seeds 20-24, 45 checkpoints to 320,000 updates): r 0.942-0.948 at step 0 and 0.9993-0.9994 at the end, rho 0.965-0.986 in 5 of 5 (descriptive; predicted by the fold index, 0.633 to 0.909).",
+   "visits": "r depends on visits per bin: step-0 r 0.55-0.69 at about 11 visits per bin (M6) against 0.94 at about 245 (L4); hence the matched room steps.",
+   "design_history": "the first faithful design (side 9, rodent with home base) failed occupancy: under the default rodent policy 181 of 200 corridor-start paths of 800 steps entered no room; rodent_no_home at 4,000 steps reached 110, 101 and 45 of 200, 200 and 100 paths entering both rooms; the uniform-start control then had room bound 0.831 (100 paths x 4,000 steps), not a control (carpenter_control_check.json).",
+   "rodent_dropped": "the rodent policy was dropped because it breaks the ring symmetry: it reads walls from the planar cell grid, so it never steps across the wrap edge and turns back at both column-window ends (forward 0 of 2,547 and 0 of 2,600 times facing out, against 0.27 and 0.29 at the translated poses; ring_check.json). The random walk is symmetric there (0.60 against 0.61; 0.59 against 0.61; 2,449 wrap crossings). Both conditions use the random walk, so the rodent analogy of this twin is weaker than in the first design: no home base, no RatInABox kinematics.",
+   "oracle": "exact room bound inside the rooms (exact efference copy, uniform pi, random walk, 100 paths x 4,000 steps): corridor-start world 0.988; ring 0.5000 by symmetry (tested: views, transitions, heading and start commute with the translation by link rows).",
+   "occupancy": "random walk, 200 paths x 4,000 steps, key (2026, 11, 22, 5): paths entering both rooms, corridor-start world 109 of 200 (54.5%), ring at link 11 114 of 200 (57.0%), 2.5 points apart; steps in rooms 51% and 56% (ring_link_scan.txt). An earlier 100-path draw of the corridor-start world under the random walk: 50 of 100.",
+   "twin_worlds": "the carpenter_ring registration changed twin_worlds.py to sha256 b1fea529...; the Colgin training worlds of T_colgin_twin.json were re-verified to rebuild to their registered hashes through bridge.world_from_entry, and the 29 earlier twin entries rebuild unchanged (verify_carpenter_reg.txt, twin_hashes_after_ringreg.txt). The Colgin runs use the frozen tree that keeps twin_worlds.py be978058.",
+   "no_grid_cells": "112 arena networks: median gridness -0.34, at most 2.6% of units pass the shuffle (battery_20261120/seeded/battery_hd_invariance.csv); the ideal-grid fits of Carpenter et al. have no analogue here."
+  },
+  "worlds": {
+   "corridor": {
+    "builder": "history_twins.make_carpenter",
+    "params": {
+     "family": "carpenter",
+     "side": 6,
+     "start": "link",
+     "stub": 7,
+     "link": 7,
+     "hd": "full",
+     "seed": 0
+    },
+    "spec_hash": "34eb82e49c050d3b8a61f1e6518005b5fd8417c9b7320dab653b0a0046cb0b10",
+    "N": 432
+   },
+   "ring": {
+    "builder": "carpenter_ring.make_carpenter_ring",
+    "params": {
+     "family": "carpenter_ring",
+     "side": 6,
+     "link": 11,
+     "hd": "full",
+     "seed": 0
+    },
+    "spec_hash": "d82579ca7173bb6098af5ce248f2477eec14b4cfcadd185980ad182f041dec52",
+    "N": 432
+   }
+  },
+  "networks": "carpenter_corridor and carpenter_ring11, seeds 0-9 each (n = 10 pairs; init seed gives a pair the same initial weights), 500 units, k = 5, random walk, paths of 4,000 steps, 1 path per update, 32,000 updates (matched experience: 128M training steps, as 80,000 updates x 1,600 steps), 40 logged checkpoints.",
+  "measure": "carpenter_faithful.matched_values: per seed pair and checkpoint, carpenter_twin.population_value (Carpenter per-unit Pearson r between room A and room B over the 36 equivalent bins of heading-balanced maps; median over active units, twins rule v2) on equal numbers of room steps, the larger set subsampled without replacement (generator seed [20261122, pair seed, step]); held-out paths: 50 random-walk paths x 4,000 steps per world, key (bridge.HELDOUT_STREAM,), each world's own start, torch seed 0.",
+  "prediction": "Repetition persists without a path-integration module: the corridor-start networks end with r >= 0.95 in at least 8 of 10 seeds, and the refutation rule below is not met.",
+  "refutation_rule": {
+   "criterion_i": "at the final checkpoint, r_corridor < r_ring in at least 9 of 10 seed pairs (one-sided sign test p = 0.0107)",
+   "criterion_ii": "Spearman rho of r_corridor against checkpoint step, over the checkpoints at step >= 2,000, is <= 0 in at least 8 of 10 corridor-start networks",
+   "refuted_when": "both criteria hold (carpenter_faithful.verdict)"
+  },
+  "falsifying_sentence": "If corridor-start r is below ring r in at least 9 of 10 seed pairs at the final checkpoint and does not rise after step 2,000 in at least 8 of 10 corridor-start networks, repetition does not persist without a path-integration module: the network forms a non-repeating map when the corridor history identifies the compartment.",
+  "competing_predictions": [
+   "identifiability-following: r_corridor falls below r_ring (the refutation)",
+   "lazy learning: r near the step-0 level in both",
+   "view-driven merging: r rises in both, as in M6 and L4"
+  ],
+  "effect_size": "mean paired final difference r_corridor - r_ring with a t-based 95% CI (df = 9) and the Hodges-Lehmann estimate with its exact CI (95.1%)",
+  "controls": [
+   "the ring (room bound 0.5, matched occupancy, the same room views)",
+   "checkpoint 0 of the same networks",
+   "shuffled-unit null (unit a in room A against unit a + 1 in room B)",
+   "matched room steps"
+  ],
+  "planted_tests": {
+   "files": [
+    "tests/project7_retention/test_carpenter_twin.py (10 tests: local, independent, gain, shuffle, drift, flat trend, 5-of-5 rule rate, silent units, place units)",
+    "tests/project7_retention/test_carpenter_faithful.py (matching equalises room steps; planted global map in the corridor condition recovered; verdict thresholds 9 of 10 and 8 of 10, sign test p = 11/1024)",
+    "tests/project7_retention/test_carpenter_ring.py (symmetry of views, transitions, heading and start; room views shared with the corridor-start world)"
+   ],
+   "result_at_writing": "22 passed (cpu-angad, 2026-11-22)",
+   "order": "the planted tests run again before any network is measured; a failure stops the network stage"
+  },
+  "trainer": {
+   "predictions_file": "project7_retention/predictions/T_carpenter_faithful.json",
+   "invocation": {
+    "nets": [
+     "carpenter_corridor:0-9",
+     "carpenter_ring11:0-9"
+    ],
+    "path_len": 4000,
+    "paths_per_update": 1,
+    "n_steps": 32000,
+    "log_ckpts": 40,
+    "out": "runs/T_carpenter_faithful"
+   },
+   "common_flags": "--source online --init seed --hidden 500 --k 5; policy random_walk from the training block; worlds rebuilt by bridge.world_from_entry (twin_worlds.FAMILIES carpenter and carpenter_ring)",
+   "unmeasured": "GPU step time and memory at 4,000-step paths (estimate about 336 ms per update at 10 networks per ensemble)"
+  },
+  "analysis_commands": {
+   "per_pair": "python -m project7_retention.analysis.carpenter_faithful measure --corridor <run carpenter_corridor seed s> --uniform <run carpenter_ring11 seed s> --out ~/symm/results/project7/twins_design_20261121/carpenter_faithful --tag pair_s<s>",
+   "summary": "python -m project7_retention.analysis.carpenter_faithful summary --out ~/symm/results/project7/twins_design_20261121/carpenter_faithful",
+   "limits": "cpu-angad, at most 4 jobs, 4 threads, nice 19, under 2 GB per job (stated peak about 1.3 GB), new jobs wait while the 1-minute load is above 40"
+  },
+  "code_sha256": {
+   "project7_retention/analysis/carpenter_faithful.py": "c683f0ea004cc2eaa3ca6fd30baffa703bd851a295d3fe45a3d243228b04ca34",
+   "project7_retention/analysis/carpenter_twin.py": "a676248f145e1453f08b259cd3de3bbb0830cf0220312d5be094217d1bde1f9a",
+   "project7_retention/pomdp/carpenter_ring.py": "e26a9ebd40296dc671a0f49dd646f16d843622daff34d7ee09994f98cf99517b",
+   "project7_retention/pomdp/history_twins.py": "af66a05a02ee0104a23c2076894f20773779355bc3b3b1159056338d83e3b36f",
+   "project7_retention/pomdp/twin_worlds.py": "b1fea5298f94459fd9b6368e0a81d647a585490ab76dff6865db48c0c3c318c6",
+   "project7_retention/analysis/twins.py": "d56ed8b726970d15d28cbda666c03518337d398d97b75e13525d4281f0a22f77",
+   "project7_retention/analysis/unit_battery.py": "9409785d5b39714650ad961e72b7e1d72adb06eaded5a1e52d16daf3a603ac9b",
+   "project7_retention/analysis/audit/repchange.py": "2afc20e52110612623e69a07d38e1ec7a41cb0e1a534398e55efbc2ffa08a67b",
+   "project7_retention/training/bridge.py": "094fd40785c6aa649fc86ed7a0ed0fdabdc0003dc8fba673bfc4eda0fecff338",
+   "project7_retention/training/train.py": "5323df5ede5a00fe8a58cc31397a18acc2aa2664a4b43436f9237c1a54e84ffa",
+   "tests/project7_retention/test_carpenter_faithful.py": "cb6c8ba844e1040d3efa3467778070c5b86b534c17d2979b85b2352f32c902d3",
+   "tests/project7_retention/test_carpenter_ring.py": "87dd33eb8ffffcba697f10a5bb180d356241942d7813675ef59f4e59ce813ee6",
+   "tests/project7_retention/test_carpenter_world.py": "a38b3dacc59c9fe61e24f54e96883bce4c0468d45a3ffa52191336ac9ef31f83",
+   "tests/project7_retention/test_carpenter_twin.py": "ae74602e07d8b8da5958301ccbf9880a5124d2d1db0d02f450b068fe1bfd4f92"
+  }
+ },
+ "entries": {
+  "carpenter_corridor": {
+   "document": {
+    "params": {
+     "family": "carpenter",
+     "side": 6,
+     "start": "link",
+     "stub": 7,
+     "link": 7,
+     "hd": "full",
+     "seed": 0
+    },
+    "spec_hash": "34eb82e49c050d3b8a61f1e6518005b5fd8417c9b7320dab653b0a0046cb0b10",
+    "tag": "carpenter_corridor"
+   },
+   "training": {
+    "policy": "random_walk",
+    "hidden": 500,
+    "k": 5,
+    "init": "seed",
+    "source": "online"
+   }
+  },
+  "carpenter_ring11": {
+   "document": {
+    "params": {
+     "family": "carpenter_ring",
+     "side": 6,
+     "link": 11,
+     "hd": "full",
+     "seed": 0
+    },
+    "spec_hash": "d82579ca7173bb6098af5ce248f2477eec14b4cfcadd185980ad182f041dec52",
+    "tag": "carpenter_ring11"
+   },
+   "training": {
+    "policy": "random_walk",
+    "hidden": 500,
+    "k": 5,
+    "init": "seed",
+    "source": "online"
+   }
+  }
+ },
+ "content_sha256": "8934f3ab2f5797bc569c055f05cfefc85d3498edf0be8124e152141963aa2e9a"
+}

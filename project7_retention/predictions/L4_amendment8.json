@@ -1,0 +1,24 @@
+{
+ "experiment": "L4",
+ "amendment": {
+  "amends": [
+   "predictions/L4.json",
+   "predictions/L4_amendment1.json to L4_amendment7.json"
+  ],
+  "amends_hashes": {
+   "L4_amendment7.content_sha256": "4a06d99484fb242889a4346825d3117798fda30dc5c9d78dcbbc2836b8cf325f"
+  },
+  "scope": "the reading of L4_amendment4 (as kept by L4_amendment7) for L4 sections 1-9; nothing else changes",
+  "reading": "option A: each outcome of each world is scored on the first N held-out paths of the stream, where N is that outcome's smallest scorable count in the table (single lag: rho at lag 4, drho4, split times; half-life: half-life and A4; payoff: retention at the payoff step). Amendment 1 fixes 10,000 paths; amendments 4 and 7 allow more only as a per-outcome remedy, in steps of 10,000 up to 100,000. An outcome that is structural (no eligible state in its bins), not applicable or not scorable takes 10,000 and is removed by the amendment-7 gate.",
+  "count_table": "cpu-angad:~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv",
+  "count_table_csv_sha256": "7a7b445be7884aa6ff8ce9d41743762571473435b68b238c6363cb120826823d",
+  "count_table_json_sha256": "649d8401fe9eeeb250f6bf633daafbc592f96f151834dee1f9cee88316390381",
+  "count_table_builder": "project7_retention/analysis/l4_count_table.py, sha256 a03f3231c5ce601f180cae6540283bd63826dc5967e3d8a56b870d05148164e9; oracle caches only (retention_l4.py cache), no network",
+  "stream": "bridge.paths(world, 100, 200, (bridge.HELDOUT_STREAM,), start=lo) and World.observe(..., bridge.HELDOUT_STREAM, batch = chunk index); chunk 100; per-bin quota 3,000; paths in index order",
+  "prefix_property": "the first n paths of a larger held-out set are the n-path set. Check: project7_retention/analysis/l4_prefix_check.py (sha256 3cba59f9f345eb8df6695e950c37755ffe6fab2c59bb84c4788e42d6a0abdef7) compares every kept step (path index, step, state, oracle lag, within-twin bound) of the larger cache whose path index is below n with the n-path cache: identical for 20 worlds (10,000 within 20,000) and 7 worlds (20,000 within 30,000). Negative control: the same world counted with chunk 50 against chunk 100 differs in every field, the paths included, so chunk 100 is part of the stream rule. A unit test (test_prefix_check_detects_a_difference) shows one changed lag fails the check.",
+  "implementation": "retention_l4.py drive --count-table <count_table.csv> --cache-root <L4_scoring_counts_20261120>: one score per checkpoint and count (n<N>/), caches read from the registered folder and never rebuilt, the table sha256 checked against this file; analyze takes each outcome from the score file at its count (test_amendment8_each_outcome_reads_its_table_count). retention_l4.py sha256 at writing e69c022499aa6bbdc041862b8af42be2afdbadb3e649e0157af08ca46ed43358.",
+  "no_l4_network_scored_before": "checked on cpu-angad at 2026-11-20T20:28:37Z: 27 score files exist under ~/symm/scratch and ~/symm/results, all driver retests in scratch/p7_L3/e2e* on pilot and synthetic networks; 0 reference an L4 run folder (gpu_mirror_61130084/runs/L4; gpu_mirror_61665755/runs/L4 holds the L4x ensemble, trained as experiment L4)"
+ },
+ "content_sha256": "7fc779a9ba671e0a9f6e9025e4da6a56bfe029c71a02d520af39aa3fb54ad4c7",
+ "written_utc": "2026-11-20T20:28:38+00:00"
+}

@@ -1,0 +1,71 @@
+{
+ "content_sha256": "6a4346af608379ec4dc2ae930e018c71ae23025380dcb06e5d963b927dcad525",
+ "experiment": "G3_predictive_distance",
+ "prediction": {
+  "code": {
+   "file": "project7_retention/analysis/geometry_g3.py",
+   "layouts_sha256": "8dc09346d63c8ed01192c7891e0ea80f105d28a23b7a90948c0e30cb4bef2d5f",
+   "sha256": "9aba7cd7284e886d6975058f8c92b5da1c7291cd9bff6af3e5c7fd91103fb245"
+  },
+  "consequence": "R1 is the geometry rule of the master spec (Part 1.3). A loss here means the geometry of these networks is better described by space or by the transition structure than by what the senses predict.",
+  "data": {
+   "conditions": "the `condition` field of the list: world condition, arm and training horizon k (31 conditions, 3 to 18 networks each)",
+   "inputs": "each network's own training store under ~/symm/scratch/p7_x0/data/data/, paths in torch.randperm order (seed 0), first 1,000 paths; hidden state at step t paired with the state at step t",
+   "n_networks": 230,
+   "network_list": "cpu-angad:~/symm/results/project7/geometry_20261120/networks.json",
+   "network_list_sha256": "490ffe868f814ad9afcc22e130d4b72855a4a2f298a3f9c34e869a39d09fcc71",
+   "sources": {
+    "fold": "cpu-angad:~/symm/data/fold_checkpoints/**/ckpt_final.pt (129)",
+    "j3_comp": "cpu-angad:~/symm/scratch/p7_side_inputs/runs_l40s/j3_comp/compartment/translation/seed_{20..27}/ckpt_80000.pt (8)",
+    "x01": "cpu-angad:~/symm/results/project7/X0.1_20261119/merged/**/ckpt_final.pt (93)"
+   }
+  },
+  "definitions": {
+   "baselines": {
+    "euclid": "Euclidean distance between cells (sRSA)",
+    "geodesic": "4-connected shortest path between cells (geodesic sRSA)",
+    "graph": "shortest path in the state transition graph, mean of both directions",
+    "sr": "Euclidean distance between rows of (I - 0.8 P)^-1"
+   },
+   "network_distance": "Euclidean distance between per-state mean hidden states (primary); cosine (secondary)",
+   "place": "a Markov state of the world (cell and heading); its code is the mean hidden state over all visits; states with fewer than 10 visits are dropped",
+   "policy": "policies.RandomWalk (the paper's random walk), as in the training stores",
+   "pred_k": "predictive distance: || (e_s - e_s') P^k O ||, O = mean() of every state channel (vision and head direction); the linear-kernel maximum mean discrepancy between the k-step-ahead observation distributions",
+   "rho": "Spearman rank correlation over all pairs of kept states with finite oracle distance"
+  },
+  "exploratory": [
+   "cosine network distance",
+   "predv_k (vision only) and tv_k in place of pred_k",
+   "each baseline alone",
+   "fold against x01 networks of one condition",
+   "delta against d' in the weakbreak sweep",
+   "rooms_translation_roomaux (auxiliary room loss) against base_tr"
+  ],
+  "limitations": [
+   "paths are the training stores (in-sample)",
+   "the network is the unit; no within-network interval is computed",
+   "places include heading, while euclid and geodesic ignore it",
+   "the networks trained 80,000 updates; the G worlds draft uses 320,000"
+  ],
+  "not_changed_after_scoring": "this file is read-only; any change goes in a new file with its own name",
+  "primary": {
+   "condition_verdict": "'predictive' when delta > 0 in at least 80% of the condition's networks and, for n >= 5, the one-sided exact sign test gives p < 0.05; 'baseline' when delta < 0 under the same two rules; otherwise 'mixed'. A condition with n < 5 gets the 80% rule only and is labelled 'n < 5, no test'",
+   "expected": "R1 predicts 'supported'. The baseline set is stricter than the brief: geodesic and SR are added to Euclidean and graph distance",
+   "measure": "delta = rho(net, pred_k5) - max(rho(net, euclid), rho(net, geodesic), rho(net, graph), rho(net, sr)), Euclidean network distance, per network",
+   "program_verdict": "over the conditions with training horizon k >= 1 (27 conditions): R1 'supported' when at least 75% of them are 'predictive' and none is 'baseline'; 'not supported' when at least 50% are 'baseline' or the median over conditions of the median delta is <= 0; otherwise 'mixed'. A one-sided Wilcoxon signed-rank test on the condition medians is reported next to it"
+  },
+  "question": "Does the population geometry of existing predictive networks follow the oracle's predictive distance between places (rule R1) better than spatial and transition-structure distances?",
+  "scope": "Exploratory-to-confirmatory test on networks that already exist (230 networks, trained 80,000 updates, not the program's 320,000). No L4 network (runs/L4, gpu_mirror_61130084) is used; geometry_g3.py list refuses one.",
+  "secondary": {
+   "S1_k1": "the primary rules with pred_k1 in place of pred_k5",
+   "S2_beyond_current_view": "delta_obs = rho(net, pred_k5) - rho(net, pred_k0), condition and program rules as the primary; a 'predictive' verdict in at least 75% of the k >= 1 conditions means the geometry carries predicted structure beyond the current observation",
+   "S3_training_horizon": "arena s2 under each of the 4 head-direction modes: the median delta_obs of k = 5 networks exceeds that of k = 0 networks; reported as a count of the 4 modes (n = 3 networks per arm at k = 0, no test)"
+  },
+  "validity_gates": {
+   "per_network": "store-to-world mapping: 0 unmapped steps and maximum view difference <= 1e-6; at least 80% of the world's states kept. A network that fails is reported and left out of every verdict",
+   "synthetic_before_scoring": "met on all 22 world conditions (worlds.json, sha256 5b560b070f81c221...): predictive code rho(pred_k5) = 1.0000 in every world (bar >= 0.95); shuffled code |rho| <= 0.0188 (bar <= 0.05); a place code gives a higher rho with euclid than with pred_k5 in every world (0.567 to 0.777 against 0.085 to 0.225), so the test can return the baseline",
+   "world_discrimination": "a world condition is discriminating when the Spearman between pred_k5 and each baseline over all state pairs is below 0.9. Measured before scoring: maximum 0.542 (sr, s4 arena); all 22 conditions are discriminating"
+  }
+ },
+ "written_utc": "2026-11-20T12:58:31+00:00"
+}

@@ -1,0 +1,832 @@
+{
+ "experiment": "N3b",
+ "status": "light rule (brief of 20 November 2026); written before training. Part b of N3: the 19 Y3 rows (senses across the symmetry). Part a (Y1 square, Y2, G1, cue lag) is N3a.json.",
+ "written_utc": "2026-11-20T14:53:26Z",
+ "prediction": {
+  "direction": "the Y3 main effect keeps its direction on the naturalistic rung (natural scenes, rodent movement): retention of the break lines up on one curve against the ideal observer delay, across senses, not against total information",
+  "primary_measure": "the primary measure of Y3.json, unchanged, computed on the N3b networks next to the Y3 networks",
+  "seeds": 5
+ },
+ "design": {
+  "scene": {
+   "walls": "natural",
+   "colour": "green_uv",
+   "note": "scenes.SCENE_DEFAULTS otherwise; textures invariant under each layout group (tested)"
+  },
+  "policy": "rodent (rodent.policy_paths, Part 4 workstream) for every row; the brief manipulates natural scenes and rodent movement together, so there is no random-walk N3 arm",
+  "training": "each row copies its Y3 training block (80,000 updates) with policy = rodent",
+  "not_covered": [],
+  "world_change_notes": {
+   "tint rows": "y3_vision_C1 and y3_vision_patch: the tint over natural walls equals the natural view times (1 - tint_amount x level), checked exactly (max difference 0.0)",
+   "self-motion rows": "y3_selfmotion_n1, n2 (hd landmark_corrected): the corrected heading snaps to the headings a view allows; natural textures make more views unique, so the correction can act more often than on bare floor; quarter-turn twins keep identical views (tested), so it still cannot tell a quarter turn apart. Not measured."
+  },
+  "gpu_estimate": "7600000 network-updates; at 800 per second 9500 s = 2.64 GPU hours (19 rows x 5 seeds x 80,000)",
+  "source_files": [
+   "Y3.json"
+  ]
+ },
+ "entries": {
+  "n3_y3_odour_n1_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "odour_pattern": "patch",
+     "odour_confusion": 0.1,
+     "odour_p_sniff": 0.6,
+     "odour_target": true
+    },
+    "spec_hash": "b611766ab171d2953c83029ccf0d831ffa4742a579797ba0a49d389aa9d57ad1",
+    "tag": "n3_y3_odour_n1_r1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_odour_n1_r1",
+    "spec_hash": "90db13564e368139bf4ff54531b1c895b3cdfe2306e5e2818ff517d27f875a73"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('onehot', 2)), None)"
+  },
+  "n3_y3_odour_n1_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "odour_pattern": "patch",
+     "odour_confusion": 0.1,
+     "odour_p_sniff": 0.2,
+     "odour_target": true
+    },
+    "spec_hash": "036522ff7cc2144076bc94f5d01f65743a812910661c566d33763f3e097fc32b",
+    "tag": "n3_y3_odour_n1_r2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_odour_n1_r2",
+    "spec_hash": "560976803c6cee711a2cb5e8acc76337b8aeefa8a8727144232cb1dc69ade154"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('onehot', 2)), None)"
+  },
+  "n3_y3_odour_n2_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "odour_pattern": "patch",
+     "odour_confusion": 0.4,
+     "odour_p_sniff": 0.6,
+     "odour_target": true
+    },
+    "spec_hash": "e7993f6d1f562069df351ea618f760161d9159e1abe750f9d2617e931976e7da",
+    "tag": "n3_y3_odour_n2_r1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_odour_n2_r1",
+    "spec_hash": "950d41fd0c9b845a359dd2776d1b3086306ea333427a31ae18987ea68c6808e1"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('onehot', 2)), None)"
+  },
+  "n3_y3_odour_n2_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "odour_pattern": "patch",
+     "odour_confusion": 0.4,
+     "odour_p_sniff": 0.2,
+     "odour_target": true
+    },
+    "spec_hash": "2e461991bc6836a1fa2056061de0edc80f5d41d620eeba67a2b2aedf581f5b11",
+    "tag": "n3_y3_odour_n2_r2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_odour_n2_r2",
+    "spec_hash": "1b11da0bc82c02d21502ee80baf3f536f47935abf0bf83d0125bdad5fa24c2b0"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('onehot', 2)), None)"
+  },
+  "n3_y3_odour_n1_r1_input": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "odour_pattern": "patch",
+     "odour_confusion": 0.1,
+     "odour_p_sniff": 0.6
+    },
+    "spec_hash": "dc40a8db81723434206df37b3a5bda272d26586b450344f3cbdfb45ab1feac2a",
+    "tag": "n3_y3_odour_n1_r1_input"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_odour_n1_r1_input",
+    "spec_hash": "763677643aecb53c53db398f20e9a6f259490616c4ded31f2a35782e37d1d28f"
+   },
+   "graph_key": "(149, 5, (('u8', 147), ('onehot', 2)), (True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, False, False))"
+  },
+  "n3_y3_wall_n1_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "wall_pattern": "segment",
+     "wall_confusion": 0.1,
+     "wall_rate": 0.9,
+     "wall_target": true
+    },
+    "spec_hash": "2f5d096b8583f6c80f28c887ab881f8e305648a7bdac2fa5fd5b9e0fb1c460e1",
+    "tag": "n3_y3_wall_n1_r1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_wall_n1_r1",
+    "spec_hash": "aa89c85de7e3654ef42502bb7aa7d4f47820f976bb2197a0bb04592eec9d4227"
+   },
+   "graph_key": "(150, 5, (('u8', 147), ('onehot', 3)), None)"
+  },
+  "n3_y3_wall_n1_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "wall_pattern": "segment",
+     "wall_confusion": 0.1,
+     "wall_rate": 0.3,
+     "wall_target": true
+    },
+    "spec_hash": "7ec2a6be977d4d47464a96067b05eb2c78bfdb159e77d3ef39b6de8737ef4ef1",
+    "tag": "n3_y3_wall_n1_r2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_wall_n1_r2",
+    "spec_hash": "d8e5d84a7ec838029d6a320d1861606b3bd41db77a7b63d5fd56f482ae542b63"
+   },
+   "graph_key": "(150, 5, (('u8', 147), ('onehot', 3)), None)"
+  },
+  "n3_y3_wall_n2_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "wall_pattern": "segment",
+     "wall_confusion": 0.3,
+     "wall_rate": 0.9,
+     "wall_target": true
+    },
+    "spec_hash": "c97721b4d73f44d81ac601d7bb68611e2848b1701edf56e891347654ea0aee95",
+    "tag": "n3_y3_wall_n2_r1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_wall_n2_r1",
+    "spec_hash": "cf1a16658542df039a1c089fc04a01da40879c8522ff73068e8b00099be8007e"
+   },
+   "graph_key": "(150, 5, (('u8', 147), ('onehot', 3)), None)"
+  },
+  "n3_y3_wall_n2_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "wall_pattern": "segment",
+     "wall_confusion": 0.3,
+     "wall_rate": 0.3,
+     "wall_target": true
+    },
+    "spec_hash": "9ef56bfa20ed48a2eebd770f18b33e050887cae219f240ee38dd29b5f03d3e5d",
+    "tag": "n3_y3_wall_n2_r2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_wall_n2_r2",
+    "spec_hash": "4aa471e4032168cf4df60c08fe03e22e7d82b7fd422156f8a680518d249d12a6"
+   },
+   "graph_key": "(150, 5, (('u8', 147), ('onehot', 3)), None)"
+  },
+  "n3_y3_floor_n1_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.1,
+     "floor_target": true
+    },
+    "spec_hash": "280c6c04035f210bd532b40af31070c62fcd5ca427b493869cba0b962327c637",
+    "tag": "n3_y3_floor_n1_r1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_floor_n1_r1",
+    "spec_hash": "d61f3bfde584018858ec82133883532b75257f2bab8e59481d38f3cdb4d3fdec"
+   },
+   "graph_key": "(150, 5, (('u8', 147), ('onehot', 3)), None)"
+  },
+  "n3_y3_floor_n1_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.1,
+     "floor_rate": 0.5,
+     "floor_target": true
+    },
+    "spec_hash": "f880f3b54b3ec444a7e33f30c3335aa371649897b612dea0b49f4c11f33f5409",
+    "tag": "n3_y3_floor_n1_r2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_floor_n1_r2",
+    "spec_hash": "e02c4f6039176b7bcf163d5fa8de5674f7ed44b78e733c746937ca823b719bdb"
+   },
+   "graph_key": "(150, 5, (('u8', 147), ('onehot', 3)), None)"
+  },
+  "n3_y3_floor_n2_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.3,
+     "floor_target": true
+    },
+    "spec_hash": "846baf8237285d1e26cd43b89d6ac561913cb6c39bc34c3db7d6b167516acd29",
+    "tag": "n3_y3_floor_n2_r1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_floor_n2_r1",
+    "spec_hash": "a7e1ef14cf5f0993fef924c28de4eaed90bfd35994b45078c5c199303e2cb7f3"
+   },
+   "graph_key": "(150, 5, (('u8', 147), ('onehot', 3)), None)"
+  },
+  "n3_y3_floor_n2_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.3,
+     "floor_rate": 0.5,
+     "floor_target": true
+    },
+    "spec_hash": "11445b35b0461741ec10a7090bd976054ac8defc25f0382fce9b3a3ce6375c10",
+    "tag": "n3_y3_floor_n2_r2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_floor_n2_r2",
+    "spec_hash": "751d537cd295b210389a389162ef5856b4fd2109811705e95b4c69e47d8f8b84"
+   },
+   "graph_key": "(150, 5, (('u8', 147), ('onehot', 3)), None)"
+  },
+  "n3_y3_floor_n1_r1_input": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "floor_pattern": "quadrant",
+     "floor_confusion": 0.1
+    },
+    "spec_hash": "f2c5e1afb8ddc4a374fe13a538d73abb0c42d4d5faf87f70d1f27907ce086fad",
+    "tag": "n3_y3_floor_n1_r1_input"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_floor_n1_r1_input",
+    "spec_hash": "67fb66eddb4e55cd7fa52fa2998212438ee35e8a60797cd522feea3315247c00"
+   },
+   "graph_key": "(150, 5, (('u8', 147), ('onehot', 3)), (True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, False, False, False))"
+  },
+  "n3_y3_selfmotion_n1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "landmark_corrected",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "hd_drift": 0.05
+    },
+    "spec_hash": "0960390cdd2e806a4543c076e11c70d61add043a89a97535a7f4dc4b2548233f",
+    "tag": "n3_y3_selfmotion_n1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_selfmotion_n1",
+    "spec_hash": "1f4f8ef65acc1727b3793484c6cd2269ddaf5f1a7f02f945575dac29140c4d4e"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_y3_selfmotion_n2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "landmark_corrected",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "hd_drift": 0.2
+    },
+    "spec_hash": "3de9389f86d1693d38716b9107335e0f6897ef3033121262b1f00710345973ba",
+    "tag": "n3_y3_selfmotion_n2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_selfmotion_n2",
+    "spec_hash": "67cec81b7ec427faf5997837bde9b1f7091c1928a9a7eaa4bbcab9554e7f76a7"
+   },
+   "graph_key": "(147, 5, (('u8', 147),), None)"
+  },
+  "n3_y3_vision_C1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "odour_pattern": "C4",
+     "odour_confusion": 0.1,
+     "odour_target": true,
+     "tint_pattern": "C1",
+     "tint_amount": 0.5,
+     "floor_pattern": "C4",
+     "floor_target": true,
+     "wall_pattern": "C4",
+     "wall_target": true
+    },
+    "spec_hash": "1b26b48fe7170e5f7e3e5ae96934ee33880fa06687145470d0f234fd91d2a20c",
+    "tag": "n3_y3_vision_C1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_vision_C1",
+    "spec_hash": "6aadc197500216f9fa5699e72c6e02d57dd1718c95e249eb4ea6a032e85a2681"
+   },
+   "graph_key": "(155, 5, (('float', 147), ('onehot', 3), ('onehot', 2), ('onehot', 3)), None)"
+  },
+  "n3_y3_vision_patch": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "odour_pattern": "C4",
+     "odour_confusion": 0.1,
+     "odour_target": true,
+     "tint_pattern": "patch",
+     "tint_amount": 0.5,
+     "floor_pattern": "C4",
+     "floor_target": true,
+     "wall_pattern": "C4",
+     "wall_target": true
+    },
+    "spec_hash": "9c2ac33c5c23389dcb014b1c57860c0e8dca9779372a6b9a9b5fdec36641a5a5",
+    "tag": "n3_y3_vision_patch"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_vision_patch",
+    "spec_hash": "03f65e447a5179977a1678983adc9808b90a5223e6fa443890f956f528e83e80"
+   },
+   "graph_key": "(155, 5, (('float', 147), ('onehot', 3), ('onehot', 2), ('onehot', 3)), None)"
+  },
+  "n3_y3_symmetric": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "walls": "natural",
+     "colour": "green_uv",
+     "odour_pattern": "C4",
+     "odour_confusion": 0.1,
+     "odour_target": true,
+     "floor_pattern": "C4",
+     "floor_target": true,
+     "wall_pattern": "C4",
+     "wall_target": true
+    },
+    "spec_hash": "7222c2ea8558a1475d7c6ce36896ad75b91765e814295e74f31ce1cf5adef36c",
+    "tag": "n3_y3_symmetric"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "policy": "rodent"
+   },
+   "source": {
+    "file": "Y3.json",
+    "tag": "y3_symmetric",
+    "spec_hash": "706811f7a7f1aa06dc39fdb98ca741d4645e6a056f5efc2c060034a3f13fa7dd"
+   },
+   "graph_key": "(155, 5, (('u8', 147), ('onehot', 3), ('onehot', 2), ('onehot', 3)), None)"
+  }
+ },
+ "generator": "cpu-angad:~/symm/scratch/p7_scenes/n3_entries.py on ~/symm/repo (layouts.py 418ec56e, scenes.py f0dc24a4, lagged.py 3e89a24d; source Y3.json)",
+ "content_sha256": "ed72d9a3334fbb50b71fe61b2ad1229aad9819371538080078ad1785c8fd5ab0"
+}

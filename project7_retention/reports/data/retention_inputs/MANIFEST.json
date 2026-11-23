@@ -1,0 +1,1129 @@
+{
+ "note": "Copies of result files on cpu-angad (read-only). sha256 of each copy equals the sha256 of its source, checked with sha256sum on cpu-angad on 23 Nov 2026.",
+ "files": {
+  "test3_summary_both.json": {
+   "source": "cpu-angad:~/symm/results/project7/T_integrator_scoring_20261122/summary_both.json",
+   "sha256": "cbbc851624763b728b8ea50d2bc6fdae3171971327088503abb875c76efa6d26"
+  },
+  "gru_primary.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/gru/gru_primary.json",
+   "sha256": "e5e430688beaec2e0c4f4af96dbb70a7ed4c1eeace3e496dae7527e768ddb76a"
+  },
+  "horizon_tests.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/horizon/score/horizon_tests.json",
+   "sha256": "b4feb9c68449f84072ec48f6a4202b191d178a8de0eab0eaaed639d5f6872b29"
+  },
+  "loss_arms_registered_stats.json": {
+   "source": "cpu-angad:~/symm/results/project7/Y3_loss_arms_scoring_20261122/aggregate/registered_stats.json",
+   "sha256": "9faff9fc3f98e6ff9402a4c8a1cd3befdd7a0a80fa58418b12982a09ddf4275a"
+  },
+  "clcore_readings.json": {
+   "source": "cpu-angad:~/symm/results/project7/T_CL_core_scoring/readings.json",
+   "sha256": "e5b39341b0d71efa70ec40f24665027570890785611ca153f45809a07e204999"
+  },
+  "colgin_score.json": {
+   "source": "cpu-angad:~/symm/results/project7/twins_design_20261121/colgin_scores/score.json",
+   "sha256": "372f8af08c3c019e409fec74ab3486c17832ef39d11cb62d77d07b5120ac2288"
+  },
+  "ideal_table_10world.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/ideal/ideal_table.json",
+   "sha256": "a753800656d3984f94c1dda1f5da57270a533184bdb42b1f4f8945144a428679"
+  },
+  "ideal_table_m6.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/m6/ideal_table.json",
+   "sha256": "612139f604c28295105acb324aa74db61de940f0f83ae3b8a1133285da7f6c72"
+  },
+  "ideal_table_arm_orig.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/arms/orig/ideal_table.json",
+   "sha256": "0ffa2b631425fb9d3d2b654f0293b64cd91fd44ac9d2485c83e7662330839233"
+  },
+  "ideal_table_arm_L.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/arms/L/ideal_table.json",
+   "sha256": "501e169062f92cf6454956f3ca08457af6641f9dd053f1c53f2efe9187586ed6"
+  },
+  "ideal_table_arm_E.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/arms/E/ideal_table.json",
+   "sha256": "e0f2cff6d7d487eae96a79bc4b624a14feff424eb21e579b2587a11aaee6f198"
+  },
+  "ideal_table_gru.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/arms/gru/ideal_table.json",
+   "sha256": "c126f211de84d53f4eee876929c7c2e1b705984b9b4d8b545f18c15a9eba4f7f"
+  },
+  "effective_value.csv": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/arms/effective_value.csv",
+   "sha256": "6ef77ab4d40ce4df81bb69be8310a1b28d6afa9d45e1f9d70b6ea4a8a73c17ac"
+  },
+  "extended_score.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/extended/extended_score.json",
+   "sha256": "9ac08093aa625d87f97366b659f5687f369578e8545ec0fef885e586111eefb7"
+  },
+  "calibration_bars.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/review/calib/calibration_bars.json",
+   "sha256": "96b819b3fc8187ef4acd23ec6443df4a07c08e68567b950ab7116bd4605e281a"
+  },
+  "value_all.csv": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/value_all/value_all.csv",
+   "sha256": "43c428ecab9a504f89db9fcd749ed1c50f95e40cb34948f73bca8f30faa7f1e4"
+  },
+  "arms_registration.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/arms/arms_registration.json",
+   "sha256": "c04058f81835f6f2ea1bed363e17913440d691cc9827537b83083822a01538b4"
+  },
+  "arms_registration_amendment1.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/arms/arms_registration_amendment1.json",
+   "sha256": "bee3656cc299e03de69cd010c0c7d651cc78f497875638f232b17e99de533284"
+  },
+  "ideal_registration.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/ideal/ideal_registration.json",
+   "sha256": "7cab2be0ee5d1fd25d69237bd51e77336691284c1faa0bd8f00d0077d2366bf0"
+  },
+  "confirm_score.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/confirm/confirm_score.json",
+   "sha256": "23829a9715a694fc617f42da141b437d40b6191d154dcb827261ebaeaf9ea2dd"
+  },
+  "confirm_registration.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/confirm/confirm_registration.json",
+   "sha256": "5604b78b22b23e8ff5cf101f630938e0ad70c7b01420f4742319c54bcc81b6d8"
+  },
+  "gate_v2.json": {
+   "source": "cpu-angad:~/symm/results/project7/T_integrator_dev_20261122/gate_v2/gate.json",
+   "sha256": "107df4ddf0e1f46a5426397b31f1b4dcf6d8820cbcd0fd27e8a3a0daf17c9cc5"
+  },
+  "timing_cohort_analysis.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/timing_cohort/cohort_analysis.json",
+   "sha256": "9862aa19a53664b83d119a5ff74fe086fbb1fee914121c38e42ad103c30da42b"
+  },
+  "timing_cohort_inherit.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/timing_cohort/inherit_cohort.json",
+   "sha256": "020221a9544fb6b09a6f3956043c92b11f0e0870993e90d3ae65a7f1ba0eabc0"
+  },
+  "timing_cohort_value_link.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/timing_cohort/value_link_cohort.json",
+   "sha256": "3d61042e9b2268733cd1c931a356bfc431838851edf31e7e08432ca39b172227"
+  },
+  "timing_cohort_input_link.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/timing_cohort/input_link_cohort.json",
+   "sha256": "c6fd815baba6302480432d9744db1e054a7fa2c2da3f2cc819992ce9212b796c"
+  },
+  "fig3_cohort_L4.json": {
+   "source": "cpu-angad:~/symm/results/project7/cohortA_fig3/L4/analysis.json",
+   "sha256": "8b3fdba40d02faa8a4eff92d236412ff6362497f08bd2c610e0ba06a3629f19c"
+  },
+  "fig3_cohort_L4x.json": {
+   "source": "cpu-angad:~/symm/results/project7/cohortA_fig3/L4x/analysis.json",
+   "sha256": "b2c4a462646082f0b6c65ce8fa993774cd6132a8c98da1254dfed6954581b89c"
+  },
+  "fig3_orig_L4_v2.json": {
+   "source": "cpu-angad:~/symm/results/project7/L4_scoring_seeds20-24/L4_v2/analysis.json",
+   "sha256": "c7a30129addbcbb60226d8409da6260e40d08d995d7407e3bba37c82673005a7"
+  },
+  "fig3_orig_L4x.json": {
+   "source": "cpu-angad:~/symm/results/project7/L4_scoring_seeds20-24/L4x/analysis.json",
+   "sha256": "06e3db5c02e6142a452dc35977fa71302237cb79aa82f963b7736c1693287a7c"
+  },
+  "l4_diag_summary_real.json": {
+   "source": "cpu-angad:~/symm/results/project7/L4_diagnostics_20261121/real/summary_real.json",
+   "sha256": "a5e383016ef60cb0f3fedc5948f6c3c3e04513d4778aadb2a3c93aa888376a8a"
+  },
+  "planted_score.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/planted/planted_score.json",
+   "sha256": "c3e460d84b6438fe0b4dc34c525f9701b736305c701caa07fa0e8fe858b70341"
+  },
+  "planted_registration.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/planted/planted_registration.json",
+   "sha256": "aac418e4150e025d03ac403fb185bd2f939e640557b6bebc90551f7dc9e86bfc"
+  },
+  "planted_anchor_subset.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/planted/anchor_subset.json",
+   "sha256": "57da8b6318d2bc8042adb39e05cfd8443e2d6bfdde8628221f1891d4c0674d3a"
+  },
+  "matched_score.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/matched/matched_score.json",
+   "sha256": "b0b8bac136f4fddf192301771c39c552d2c1c2d82199822cf628801493c163a7"
+  },
+  "matched_registration.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/matched/matched_registration.json",
+   "sha256": "7b7d6b5c2ce9ea548c8410e4426afd9d38be971328987eb16c6ff33040cada61"
+  },
+  "matched2_score.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/matched2/matched2_score.json",
+   "sha256": "d8aa74757d841866f8ebd9ac7111c035869dbab9632f0ab183b3b1eb40410302"
+  },
+  "matched2_registration.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/matched2/matched2_registration.json",
+   "sha256": "305e895cc859107ee8d3b05636afb9ce652df06695276b834118f9a730f4e837"
+  },
+  "fig5_cohort_summary.json": {
+   "source": "cpu-angad:~/symm/results/project7/cohortA_fig5_20261121/fig5_summary.json",
+   "sha256": "2fbe94b8c367e830631a7cb268f24f8c165edf5025ed33668b51bc7685e71b6d"
+  },
+  "fig5_original_summary.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/fig5_summary.json",
+   "sha256": "847dd2172161ad21cd1e2a147af2a17be425db6fa12983915cd8d45240bb4487"
+  },
+  "fig5_step0_summary.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/fig5_summary.json",
+   "sha256": "0fc20f6b2cee0d7c70f38e21d5f7fe349d5550ccdba71aee3eee274431e515e6"
+  },
+  "untrained_task3_trained_vs_untrained.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/task3_trained_vs_untrained.json",
+   "sha256": "3df8eef1542a2b6c2c565d15813bdc56a7c643b1ba80aa2639c5bc7f0ded93ae"
+  },
+  "geometry_parts/f5_original/G1__g1_barrier_18__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_barrier_18__seed20__80000.json",
+   "sha256": "949ec27d160d807315cd0f8da13778923310e181aab67849fc1810928e758f15"
+  },
+  "geometry_parts/f5_original/G1__g1_barrier_18__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_barrier_18__seed21__80000.json",
+   "sha256": "6b2d36a3d7d9685002b3f8e128ab39af7c4587c541ad71ca789b424bc9c5e018"
+  },
+  "geometry_parts/f5_original/G1__g1_barrier_18__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_barrier_18__seed22__80000.json",
+   "sha256": "76971448577c145547629acbf1cb708235466775adcc730d9c19c52e9b56867b"
+  },
+  "geometry_parts/f5_original/G1__g1_barrier_18__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_barrier_18__seed23__80000.json",
+   "sha256": "83c81503f8448318af6076b31782a88cfb06d40b9a2e1fa7778c134b91b0f024"
+  },
+  "geometry_parts/f5_original/G1__g1_barrier_18__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_barrier_18__seed24__80000.json",
+   "sha256": "ba3c4d19da20b1b6c06e3e31470dcc938b07de12e524b61f4ecbc0b5c45179bc"
+  },
+  "geometry_parts/f5_original/G1__g1_box_18__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_18__seed20__80000.json",
+   "sha256": "868b3974e27238c50ebf4b44fb317fc6db411a2497983e0ecad9a343d21bd4f0"
+  },
+  "geometry_parts/f5_original/G1__g1_box_18__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_18__seed21__80000.json",
+   "sha256": "2434e2960547921ebb10a2f50046fa826d8dcf0bb9609a1aaac543023733c075"
+  },
+  "geometry_parts/f5_original/G1__g1_box_18__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_18__seed22__80000.json",
+   "sha256": "a6522a8ea98f799470a9814c3c959ebe3fe1ab39a9b6b7f8c06b75939c51a2f2"
+  },
+  "geometry_parts/f5_original/G1__g1_box_18__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_18__seed23__80000.json",
+   "sha256": "7d279514c695cc025cd16ee3bcf5b3016aecb1ece3da2c7835edb0823fb30668"
+  },
+  "geometry_parts/f5_original/G1__g1_box_18__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_18__seed24__80000.json",
+   "sha256": "94fdeafe92dcb74bacf524f349fdf6e73c0fabf028d8db4a7b2c0530e694f5b0"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a1__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a1__seed20__80000.json",
+   "sha256": "9c39c8a42991b943e530939fc2b725deae32145d8acdd2fd4428c9da8aae4b7d"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a1__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a1__seed21__80000.json",
+   "sha256": "c7a443db33942fb691da5cb929309f68345abf873d21d81122885409ed7856cd"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a1__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a1__seed22__80000.json",
+   "sha256": "43f006969beefa6553311309dc8f65574b49b643ad6cc8ae74f4875b39d6fb26"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a1__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a1__seed23__80000.json",
+   "sha256": "9a53947975061da98985524db254d1fb661f4457e209cd27bcab77e81d5ff314"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a1__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a1__seed24__80000.json",
+   "sha256": "6c0950ecba1ae6108bb9947c6617aac419a9e01026a97eb497ad35acda2124f4"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a2__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a2__seed20__80000.json",
+   "sha256": "f94ab68f3bb98f3b498570a7939c0b3ea2ae511650ed36d52aa55ba8917e8e12"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a2__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a2__seed21__80000.json",
+   "sha256": "99dbc43dff5a3c2e3d83333bc6225d7fa5240c5dbdcf9f459d50366e9af57190"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a2__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a2__seed22__80000.json",
+   "sha256": "0422478dc7143082f8589eaa3a18ebac7d68fa44287d98afb60a6f03e006b3a0"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a2__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a2__seed23__80000.json",
+   "sha256": "526e48cf43bc0909eba7baa2f8747c46df0149f26bd77add13d02ae58bcf0408"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a2__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a2__seed24__80000.json",
+   "sha256": "bcbc65e3a2fce8ab57edaf5fbfc67e0869dbad2d50048cc65fb12ff7bb6db852"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a4__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a4__seed20__80000.json",
+   "sha256": "2ae88492e877ad6f00bfd7b53126d781d320293fedffb9fbcb82dcfaab160edd"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a4__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a4__seed21__80000.json",
+   "sha256": "b2f73657a11c8a7d4c2d4faa73997146853a6e845e08ad078db927b1b40e974d"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a4__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a4__seed22__80000.json",
+   "sha256": "d9c0d33004f5c214f53758f88a2b8cdaf659b0bcd218f0fb0c31a6fbfbf846f1"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a4__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a4__seed23__80000.json",
+   "sha256": "9b775fc2ad887cad52af59c65c72b81b4b7df6ff013c9179ccf2c06cc904f835"
+  },
+  "geometry_parts/f5_original/G1__g1_box_a4__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_a4__seed24__80000.json",
+   "sha256": "1b3accf5a5e715d4f8a1571f0848520f86cda0f264188be907711ef1b4bea956"
+  },
+  "geometry_parts/f5_original/G1__g1_box_b2__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_b2__seed20__80000.json",
+   "sha256": "18420cbb76e95557cb9f2c0a16b3c2698badd6da2bd6164b1a60f225f1c59360"
+  },
+  "geometry_parts/f5_original/G1__g1_box_b2__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_b2__seed21__80000.json",
+   "sha256": "bc762b761d5b45afcc161407da52392d01008131ea473b81104a3e62fa268caa"
+  },
+  "geometry_parts/f5_original/G1__g1_box_b2__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_b2__seed22__80000.json",
+   "sha256": "d9c66a220c9b50660990c9802c10bb2270784dcaa1a6f6177a9a9c95567ced4c"
+  },
+  "geometry_parts/f5_original/G1__g1_box_b2__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_b2__seed23__80000.json",
+   "sha256": "7148d4dd145c6620be4ae3d3316f3ae208ba54bd1ecddda7d6c4ff05b04439a8"
+  },
+  "geometry_parts/f5_original/G1__g1_box_b2__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G1__g1_box_b2__seed24__80000.json",
+   "sha256": "bbead6c4dda803784ad1fe5a249cdde80a1cc1bc769528af71e826f420c06edc"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x1__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x1__seed20__80000.json",
+   "sha256": "1bfff9241dd4f3e5a70b08586d667ee74bd3c8048f2f946beb8ce523b4e50d77"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x1__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x1__seed21__80000.json",
+   "sha256": "71c446c04c22737325434ac2484838d4600b4e3528c153069827f02a43d1ab5c"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x1__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x1__seed22__80000.json",
+   "sha256": "be368bb0113696783ee1492e7607c596f8324b7706d4658c5f7d10c37edf8fde"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x1__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x1__seed23__80000.json",
+   "sha256": "d26827955d8a75cb8def6cd61b583b67fa113d931d722d7efbd4242124a9216d"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x1__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x1__seed24__80000.json",
+   "sha256": "a2707a01dc4af939048fe4003827bc121960e9f3e44c2daff12e8d4305d8ae70"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x2__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x2__seed20__80000.json",
+   "sha256": "b77a5d50f7f0a853e19e3dc8becbeddff124624895ad49bf4a4351bd9316d75d"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x2__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x2__seed21__80000.json",
+   "sha256": "31c3f8b340dc6430c15aa1b6840a6a612ad5127e3217c8d06cb5d19411446ff1"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x2__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x2__seed22__80000.json",
+   "sha256": "dff96f5fa3ca2d28da99d1120aba13828eceaa77529419913a240d37da90c986"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x2__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x2__seed23__80000.json",
+   "sha256": "8a71f4f9e76639327a2ab878bb4ec7b134a1636aa1fc76528ae169e89216bdfd"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x2__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x2__seed24__80000.json",
+   "sha256": "5d4942fd400e8213951b58db27fcd8e43950cb6c7199ba892fa10191081e104c"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x2_timescaled__seed20__320000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x2_timescaled__seed20__320000.json",
+   "sha256": "4bdbad78db5304b8dca712a8e65983f5929bee186381db987e6738016295ab4c"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x2_timescaled__seed21__320000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x2_timescaled__seed21__320000.json",
+   "sha256": "b2810dd6affc104411cdf12d638775ea250ca25b4313ab805416b8fd99348ea1"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x2_timescaled__seed22__320000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x2_timescaled__seed22__320000.json",
+   "sha256": "a5614b1692e603dc8ee7d5700a41f41476a64f113205cdaa40713d092fd5f5e0"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x2_timescaled__seed23__320000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x2_timescaled__seed23__320000.json",
+   "sha256": "657ada1ddd19f7dd794891aae28e348051cfab24e03ed1598207f94ce753ac8a"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x2_timescaled__seed24__320000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x2_timescaled__seed24__320000.json",
+   "sha256": "5e96ed6db4c732a218c79b7a51d99a49cee587892c885f7a7e9a2412dc6a5faa"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x4__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x4__seed20__80000.json",
+   "sha256": "dcf30db6e89f9233174ace1b4dc39374d8915c795a8c03de341e111092ab2760"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x4__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x4__seed21__80000.json",
+   "sha256": "0452f676335d4303e339183d8f1cb19c4d00cf1a29900056afdf2f575dde5824"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x4__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x4__seed22__80000.json",
+   "sha256": "7be559552d552ba5a2a63a108273e46766628c0556744f18c9887fd9771bc6c4"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x4__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x4__seed23__80000.json",
+   "sha256": "4896886f42afab62d3de904c83a1cb68625a58787027d9f2c07fdca32dc409fc"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x4__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x4__seed24__80000.json",
+   "sha256": "2e5994de88c8279c4d78db089621a771b3e33873a41e6c4f36e81bbc56c1cba5"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x4_timescaled__seed20__1280000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x4_timescaled__seed20__1280000.json",
+   "sha256": "5b7c734dfc6e1831afe35429e80a12f6723e33f13d20553e4de882b96e6ae44a"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x4_timescaled__seed21__1280000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x4_timescaled__seed21__1280000.json",
+   "sha256": "0e676d84289e427d8378c686d17514ec2b88c352deef1905081804c68bfbdef2"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x4_timescaled__seed22__1280000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x4_timescaled__seed22__1280000.json",
+   "sha256": "814b2c79c7b57d645b982d9a2ee123e33040f755682f282f64fffaee0935f164"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x4_timescaled__seed23__1280000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x4_timescaled__seed23__1280000.json",
+   "sha256": "0c5283e3c6bcac4f6e6f666b2938cfa0f91f77cf218215de598722cd141793d8"
+  },
+  "geometry_parts/f5_original/G4__g4_arena_x4_timescaled__seed24__1280000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_arena_x4_timescaled__seed24__1280000.json",
+   "sha256": "0036c9fd05a64c9a8cfff6930f84ae71bd0ffa7ec55db1d72fb2dbe6fceac9e7"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x1__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x1__seed20__80000.json",
+   "sha256": "b33a05c42b39ac999991a87b086a9136b56d602f8d811a000ef304680ecc1c89"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x1__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x1__seed21__80000.json",
+   "sha256": "4fef32142650c424e04522407e9cf76abd64fdd4107bcb648bdf073be3e08db9"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x1__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x1__seed22__80000.json",
+   "sha256": "37de2e237b597ab6d7ad63734f72d2c7854d5704be468e91ce7d1ec9b5ca5ce1"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x1__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x1__seed23__80000.json",
+   "sha256": "4702bf7c5889de6fbdb217d71b2e54fa3f31ed1a14dea6b8461b94895905e9d4"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x1__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x1__seed24__80000.json",
+   "sha256": "5013477f0e64d3e1c50bc513396e5c9a1bd1c9700f63ee9b45ab2cf4a0cc2bfc"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x2__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x2__seed20__80000.json",
+   "sha256": "3a247a28c2b6f653c2bfbb25160e47f5872155caceefae07edc958ec68fc7254"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x2__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x2__seed21__80000.json",
+   "sha256": "7113b5bfec499707d0410e4ed513f6a9d81b1be7b55f975e3f208f8e10637492"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x2__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x2__seed22__80000.json",
+   "sha256": "0b597590ee366978de1185d1179553f505780232b567530d4474e5bcba513e47"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x2__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x2__seed23__80000.json",
+   "sha256": "c350fc590fd93ba3af3e97a9a1c2e7555d989ea6b9e72267e4ce2d6594746ea8"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x2__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x2__seed24__80000.json",
+   "sha256": "58a704aad9fb89af80023107205e8d9989cf957feface6aacb26fd3dcdcde9d3"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x2_timescaled__seed20__258000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x2_timescaled__seed20__258000.json",
+   "sha256": "c3f4b81ebaaf021281efaf5f6969426bde806da93efba201a9b8a2902344d2ab"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x2_timescaled__seed21__258000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x2_timescaled__seed21__258000.json",
+   "sha256": "04eb538044ee686fd80aa701774cd51b3384e28e6ee49876090e4b0b4b8ca215"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x2_timescaled__seed22__258000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x2_timescaled__seed22__258000.json",
+   "sha256": "7f015ad83711a8f4edc375342962adf45165a2e3fc5b68c4e83bc6af9c52cc63"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x2_timescaled__seed23__258000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x2_timescaled__seed23__258000.json",
+   "sha256": "f62480bacc46ce48b8062fa427b12066e38f4c5e4df74c9f234ce8d797e27543"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x2_timescaled__seed24__258000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x2_timescaled__seed24__258000.json",
+   "sha256": "974d0480a3ea0dd57d686f54e93f2414940363e25db489866b53c0487e41181d"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x4__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x4__seed20__80000.json",
+   "sha256": "98f50b0c8e1483120b01b5b21bd3f2c4716ed0683117448deeed893743da17f7"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x4__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x4__seed21__80000.json",
+   "sha256": "d0aa813f7c9b92d7b28030a32a19cd97315171c02ea4a11a027a645efd37a8ee"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x4__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x4__seed22__80000.json",
+   "sha256": "7cea38e104756bfb853eed778ad6438acdb4a824e3abd4a431f97565eba494c6"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x4__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x4__seed23__80000.json",
+   "sha256": "0f634e2d9decacf577845aa44fcceff5fe16c8cd51a2603434050a195115c92f"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x4__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x4__seed24__80000.json",
+   "sha256": "6fda0263813a5e44a7747919ec9e053195d0eb0d2332520af89835e51d32bde0"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x4_timescaled__seed20__959000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x4_timescaled__seed20__959000.json",
+   "sha256": "a511ccd7b2ab948e9c3e260cbbcf95c9c090db7e09bb6fa8595987fab95b5689"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x4_timescaled__seed21__959000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x4_timescaled__seed21__959000.json",
+   "sha256": "3eec06e077401a0577562e2a610b16d9af73aa3c22cf6bf0ad62ad48ea2e4948"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x4_timescaled__seed22__959000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x4_timescaled__seed22__959000.json",
+   "sha256": "3deb9878393fdb9687482c0bdc524478d90d473fb29682681740a480022ee82a"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x4_timescaled__seed23__959000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x4_timescaled__seed23__959000.json",
+   "sha256": "3b9a241327782679777f6107e633edb7a4c5ff22d7aace6c00299c3adce54b0f"
+  },
+  "geometry_parts/f5_original/G4__g4_rooms_x4_timescaled__seed24__959000.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig5_original_20261121b/parts/G4__g4_rooms_x4_timescaled__seed24__959000.json",
+   "sha256": "13ac40285f5e30f4de50d87c8cea8d4baad3857feaa8dd9384c5384d1d25d520"
+  },
+  "geometry_parts/f5_step0/G1__g1_barrier_18__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_barrier_18__seed20__80000.json",
+   "sha256": "f9f1e877d3cf9ec7b3455ad02612a3b76f83ad4a070e171474b6cac389bf0352"
+  },
+  "geometry_parts/f5_step0/G1__g1_barrier_18__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_barrier_18__seed21__80000.json",
+   "sha256": "a6fab70609630cd397210995cb328366c63cbaf1a985bf9e4a03b6863c400a2a"
+  },
+  "geometry_parts/f5_step0/G1__g1_barrier_18__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_barrier_18__seed22__80000.json",
+   "sha256": "8b84d7e7bfaf27397dc8b62759ceb119b9353e93645e3cbed71f12d9d9ec42e9"
+  },
+  "geometry_parts/f5_step0/G1__g1_barrier_18__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_barrier_18__seed23__80000.json",
+   "sha256": "d67011fc9a135e2c1c50cd9890b941fac47bf9b09ff45286163b3fd591090974"
+  },
+  "geometry_parts/f5_step0/G1__g1_barrier_18__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_barrier_18__seed24__80000.json",
+   "sha256": "9a0f9e20b63ffd0f49ea0974a5080f4ec8046a17f50308f37dbe9771c0a48083"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_18__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_18__seed20__80000.json",
+   "sha256": "11b000c7a1b3f2915dce7c6f329f565c54a952ac852aece5a08bf3010d01c4a0"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_18__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_18__seed21__80000.json",
+   "sha256": "fbfd558616a98af963bcaf8b6e688d68b826ffb3aac7f491c4a0cd86d0d6fd86"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_18__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_18__seed22__80000.json",
+   "sha256": "2ff84f27d39bd9d3fa775bd8bf662f8fea566fc3c2ff665c8e79bd63df97b010"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_18__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_18__seed23__80000.json",
+   "sha256": "f14641f44a3be6fc2e424fb696fd52daf764fef4ac783f85df4d1f9ba8f59ab9"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_18__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_18__seed24__80000.json",
+   "sha256": "3bc70e6904b8cdd59ad087e28aa69a73f08e2a1102c0352a8bf0eb43edee7e4d"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a1__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a1__seed20__80000.json",
+   "sha256": "a93d6f878f7e6dd80de72a43892d31a9a7b6ea927bbe139651f5190b8abd66e3"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a1__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a1__seed21__80000.json",
+   "sha256": "6120fa48ee4342aaea07ac916012927be839b43215135e5ba4c0dfbb869570b3"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a1__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a1__seed22__80000.json",
+   "sha256": "f59faed82b8c697db2ae7ebcf0d77ddf7417d5789102429262b4bb1ba2370ed5"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a1__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a1__seed23__80000.json",
+   "sha256": "d4caca8f813f22ccff49b8c1353f39063f80460ee86130f8fc809b6e50347588"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a1__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a1__seed24__80000.json",
+   "sha256": "1a1118c223876773f40491c6907270542ddd58e7950e3afdaab59e12d241eccc"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a2__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a2__seed20__80000.json",
+   "sha256": "36179723bc4d78f9163fb2672130b809127b0f2225df5e9e3a5d775e4ee820cd"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a2__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a2__seed21__80000.json",
+   "sha256": "a0bbe7ef5b6d2ec0b78556f675003b395ff3f20982f456869f67c1c16402f63d"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a2__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a2__seed22__80000.json",
+   "sha256": "9bac02da7f97294d19836c4361af81667cc46b3ab39bc572314727a631860a35"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a2__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a2__seed23__80000.json",
+   "sha256": "b6bb9f3f56cf3dafb00d64da33b49bd8ff049696370ae2b8d2093b381e3f69fb"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a2__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a2__seed24__80000.json",
+   "sha256": "5f5253d96ce247f1b6c693512c8020e53c81ae6331a2bbc5a4b2b405565dc445"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a4__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a4__seed20__80000.json",
+   "sha256": "1acdbb88ae27d4ea37380fa5a31c2d344f037a23c3a08f9f1019f5dcd13e2955"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a4__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a4__seed21__80000.json",
+   "sha256": "1c96e6354bb6a04f151e390bc8ee8d7fb53d4d903ad00481e87e34e199d4cf18"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a4__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a4__seed22__80000.json",
+   "sha256": "09d88b0db993d16cf936ace20ed481f13b034360e17c668eb07a2d3ca82e3be4"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a4__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a4__seed23__80000.json",
+   "sha256": "3948b5fad9028d131286910e6924614e0f9c52d9a73cb5cfec6f25bfb48b2db6"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_a4__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_a4__seed24__80000.json",
+   "sha256": "8afd5ef7dfda5425512701bed22985935f60a1016d01260e61f7ed7c012824d5"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_b2__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_b2__seed20__80000.json",
+   "sha256": "debd6ea324b985ae63df8e71f0b6961e2876b460d4fe8281304fe199ee5bd1a5"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_b2__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_b2__seed21__80000.json",
+   "sha256": "4f8f8182f702a5f878e325851fd373ee5a08af60539020e7c8f58b5f85e9856d"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_b2__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_b2__seed22__80000.json",
+   "sha256": "bb6790ecac725bd4e88882d298b710280820ceb3a8174f14166971ea802a7eae"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_b2__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_b2__seed23__80000.json",
+   "sha256": "e3a46d14c50dc5fd66a2878b50e420ddbcbb03a80e59798d98a74a8db360acb7"
+  },
+  "geometry_parts/f5_step0/G1__g1_box_b2__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G1__g1_box_b2__seed24__80000.json",
+   "sha256": "6c675e080213694472b2cdf7b42c5444dc0e13e3ddce04c382cab5ee7acc38bc"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x1__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x1__seed20__80000.json",
+   "sha256": "7feb5a6e3e6cc2ab286e8889464a4bf3ab9768f1a4a08b3da2ccc72cf6738e27"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x1__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x1__seed21__80000.json",
+   "sha256": "c12031ae2f537f7eb7674957c7b8646b1faf9d128edf7aef22439a89b4fe08b1"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x1__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x1__seed22__80000.json",
+   "sha256": "265bda9617ba32839c3be1b538e8c5e0b620d24286c8729610e26c637d9e3d89"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x1__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x1__seed23__80000.json",
+   "sha256": "7c1fd2dc52aa8b54468ab265a18e8187f51fe6ad4dc0e090117f3ffb7633fd4e"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x1__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x1__seed24__80000.json",
+   "sha256": "f1c06ddbb95469a0f0903ebc4989fa9fe8ed7edcb07157f1f8f68b2af58b1680"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x2__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x2__seed20__80000.json",
+   "sha256": "2d9faec8abeccb191eb08692852abe7a375517f3dcb2fbaf4db836aee69c8e82"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x2__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x2__seed21__80000.json",
+   "sha256": "6dbed01dc8745a1877e5d89d399f0659fe40365de69fd86157bbbd80fff014ee"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x2__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x2__seed22__80000.json",
+   "sha256": "9fd9510deb30beb7b7be6c2c1d601feabb6c267b3a20cdeef05aad3580285b3b"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x2__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x2__seed23__80000.json",
+   "sha256": "e0b5cfc3659d0016de2f1250b92c52a79a796a07ce00cab53691b823563569a5"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x2__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x2__seed24__80000.json",
+   "sha256": "d448a1543eb873d53afc92811a43bf7eb310051c2a236fa6a37d60ea7edb3869"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x2_timescaled__seed20__320000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x2_timescaled__seed20__320000.json",
+   "sha256": "27cf8c511bb38b5fa09a71d7a0cf8a2e0eb3e9e3d1272dcfc653598566b8f6a2"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x2_timescaled__seed21__320000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x2_timescaled__seed21__320000.json",
+   "sha256": "6e3920c144c2108d774f9fc573b70dc6c0d2feb4cdd02fb4486ba5e85f082d49"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x2_timescaled__seed22__320000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x2_timescaled__seed22__320000.json",
+   "sha256": "614de0cd99399f4123ff3af237ceba158bebdf259190cdc5c0166685757f8f2a"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x2_timescaled__seed23__320000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x2_timescaled__seed23__320000.json",
+   "sha256": "3915557233a1c68a26473f555b8c3a7365844dd6b10e646cba06733ae3d1e628"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x2_timescaled__seed24__320000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x2_timescaled__seed24__320000.json",
+   "sha256": "2571faf696cf6e17c044189e7f3efd8cac8917a702981c180efdc5b6632362e1"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x4__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x4__seed20__80000.json",
+   "sha256": "c8cfe99d5bcc4e33a59e24541d184df8e1c6a8d656a9f76d968d1c30bc01b286"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x4__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x4__seed21__80000.json",
+   "sha256": "e88d01e584378a44f3cc950b9c887c24289263cfd39077022b69b22f0338b0ee"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x4__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x4__seed22__80000.json",
+   "sha256": "6182853f252e5a17431506dbfde81863900611a19bcc9a8df6e1364d0ea83068"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x4__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x4__seed23__80000.json",
+   "sha256": "c49472c8b31bc63d98d8eb663cd496dbe97ec8fea552cd0e0ae7548d1bba7321"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x4__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x4__seed24__80000.json",
+   "sha256": "2de665e2327d58e620fe1e146d4ca99d2bc2a2bc0e6f6597c4753b9c7253e6b3"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x4_timescaled__seed20__1280000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x4_timescaled__seed20__1280000.json",
+   "sha256": "8d50670a86fad99ba2be3607190bee8d76cbea3bd85c6c7c30fd251e983bd40d"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x4_timescaled__seed21__1280000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x4_timescaled__seed21__1280000.json",
+   "sha256": "8070c2a57406001314fc1db5d8fe15c446b37cbd9afa6f4b9f501520c82691ec"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x4_timescaled__seed22__1280000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x4_timescaled__seed22__1280000.json",
+   "sha256": "5558d6c42c3c5684ad4a76132909d009dc4ef47b602b01aa9112486d9b213894"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x4_timescaled__seed23__1280000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x4_timescaled__seed23__1280000.json",
+   "sha256": "a9c203dc57e1402525f4a3e5f4f4d46d3e5e66eb1bbadd6a76f513e080441c80"
+  },
+  "geometry_parts/f5_step0/G4__g4_arena_x4_timescaled__seed24__1280000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_arena_x4_timescaled__seed24__1280000.json",
+   "sha256": "c21a3ae1042f61852714525a7e20af92277a9c5e4b793e7ed6a7fe8864e3e651"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x1__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x1__seed20__80000.json",
+   "sha256": "fa4322bb7f0de4608f7e2e68e4a7e9d42487857db34f63df22a9bb3799540b35"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x1__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x1__seed21__80000.json",
+   "sha256": "b8c3918b1ef05312a35ab3d36eb50ce79d164f8820ef80e501721649a50b14d3"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x1__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x1__seed22__80000.json",
+   "sha256": "a936010c8649a6dda12f159ba928db4ebe41b300d2bf39125941b955ef61a381"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x1__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x1__seed23__80000.json",
+   "sha256": "015d685d6f1015fae8c8c7d43a8f1eeffddaf53c9156030ac52b8d35161b90d3"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x1__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x1__seed24__80000.json",
+   "sha256": "bb079d4c06bb1be8af3b5e8334875b2674aa71aaccb18c5e22d6c381f090a178"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x2__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x2__seed20__80000.json",
+   "sha256": "282144ea8ce270b0ebbc79c9b7f4d107ca8bc2223a26ee0c19c28ad5e3829564"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x2__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x2__seed21__80000.json",
+   "sha256": "8cb03a81d77eea9ce421c1974fdf6bee32144448342ffa2b8be2e4c8e92993a4"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x2__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x2__seed22__80000.json",
+   "sha256": "d580bbc8fa9dc2f8256e725aa909b3f325dd9a1ac2b2d5835b3c726d938298de"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x2__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x2__seed23__80000.json",
+   "sha256": "3211f802fad5586651c0ce83d78531d8f90a19513d8462d6d4f7c6044e0db3fd"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x2__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x2__seed24__80000.json",
+   "sha256": "51c70947b75af462de77140471c41eee0545e01b4e201cb5473250ba9b09bc48"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x2_timescaled__seed20__258000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x2_timescaled__seed20__258000.json",
+   "sha256": "c15aa5b678b9527128c77c218a187822f419e2772694cb7b2ba52535ec897536"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x2_timescaled__seed21__258000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x2_timescaled__seed21__258000.json",
+   "sha256": "156ced40e63e867717a7b0060953465456f7277c1e0314b15ce063cbbf19e7c6"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x2_timescaled__seed22__258000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x2_timescaled__seed22__258000.json",
+   "sha256": "6e2ae3f4f5029d13550d63b0f6fed8940d167f2e4e38c08adca2f098e771796a"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x2_timescaled__seed23__258000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x2_timescaled__seed23__258000.json",
+   "sha256": "d4e2cdb30ae80602b4bb701aeca4c36e25a3fae850b773fdaf538587413a7067"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x2_timescaled__seed24__258000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x2_timescaled__seed24__258000.json",
+   "sha256": "a13ba1b8472e7c7053ff2adcd35a5f53c7a285d927c03719bbdcbed0e203d508"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x4__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x4__seed20__80000.json",
+   "sha256": "bb2b32fa437d83ed0f6bba8be0674d3af65c45a8e6f67b7bb6bf9b0d88f9d981"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x4__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x4__seed21__80000.json",
+   "sha256": "124e091ec47927478a7f9508b71b2f95f0f8f5d5fe7992e27f6b92eb3b9f43fe"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x4__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x4__seed22__80000.json",
+   "sha256": "31830a79640df2e155d0f99b7fec10300749994e6968eada4b91fc2db51d0d62"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x4__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x4__seed23__80000.json",
+   "sha256": "25d35e75282bb7af6bd6b43ab6543a0259deb4db04897abc2a6e9f1c9c54a2ee"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x4__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x4__seed24__80000.json",
+   "sha256": "db1e7c9dac214fb6acd8a5203940e696225192aa63387c1bde7fa0ca77edc04b"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x4_timescaled__seed20__959000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x4_timescaled__seed20__959000.json",
+   "sha256": "5061da5bc4cbe823eaa9768f2a94510034da4708bf3a5885a885d825bf54f1c2"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x4_timescaled__seed21__959000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x4_timescaled__seed21__959000.json",
+   "sha256": "13585372ab62bdd5fe2d7a934c6b6bccc778d0830290269f9b55b288d729f75c"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x4_timescaled__seed22__959000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x4_timescaled__seed22__959000.json",
+   "sha256": "fff35bac59c064acca3fe3a9eee68cad1461f60c7dab395250cb4054db113e93"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x4_timescaled__seed23__959000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x4_timescaled__seed23__959000.json",
+   "sha256": "7f035fafae345ce2fa6ef881c003343423473065a1201cc27b9b47c754396cb0"
+  },
+  "geometry_parts/f5_step0/G4__g4_rooms_x4_timescaled__seed24__959000.json": {
+   "source": "cpu-angad:~/symm/results/project7/audit_20261121/untrained/fig5_step0/parts/G4__g4_rooms_x4_timescaled__seed24__959000.json",
+   "sha256": "7d5655298de6d56231aea2d56887c7c5c0097dd26a5c4d3d39a216e8f04c7376"
+  },
+  "geometry_parts/g3_trained/G3__g3_annulus_s1__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_annulus_s1__seed20__80000.json",
+   "sha256": "a3af694674ca13f348435a8d94b61c8e1fff97e92e6a3d3c626f2244a0ec660b"
+  },
+  "geometry_parts/g3_trained/G3__g3_annulus_s1__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_annulus_s1__seed21__80000.json",
+   "sha256": "edff8a2883ecd84aaf6d664b220849224e8f8e0dc21849fadc27a64d80fd9372"
+  },
+  "geometry_parts/g3_trained/G3__g3_annulus_s1__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_annulus_s1__seed22__80000.json",
+   "sha256": "984c5d48e6ae6134176f6faba27f36093c4399f407975ce34585539e55b9bff9"
+  },
+  "geometry_parts/g3_trained/G3__g3_annulus_s1__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_annulus_s1__seed23__80000.json",
+   "sha256": "aa8ddb8238daeeb0e09b3eac841dc9aa8534922c3c862f4c95cff7738cbb2868"
+  },
+  "geometry_parts/g3_trained/G3__g3_annulus_s1__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_annulus_s1__seed24__80000.json",
+   "sha256": "b113c085ea7e8a1c416ce47d0f1c7b70ea1fe84cf1c2e1c33b222fb8dab8b64c"
+  },
+  "geometry_parts/g3_trained/G3__g3_irregular_n8__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_irregular_n8__seed20__80000.json",
+   "sha256": "cbe75708300dfe4f532afd95c9abc21652c0006f6b2d995a85559ce324a257c4"
+  },
+  "geometry_parts/g3_trained/G3__g3_irregular_n8__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_irregular_n8__seed21__80000.json",
+   "sha256": "561d130af8c883197ba32bc465f46fe2227af1592177cd26bb1bd00b8e911d57"
+  },
+  "geometry_parts/g3_trained/G3__g3_irregular_n8__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_irregular_n8__seed22__80000.json",
+   "sha256": "098b34d356ee7c79d2f83f3f44c87ba64f8001b64270e077d917f30b85487176"
+  },
+  "geometry_parts/g3_trained/G3__g3_irregular_n8__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_irregular_n8__seed23__80000.json",
+   "sha256": "46490b2cf97f235e325f8cfe964643ee49d029b01413aa746b2d554636a9f6b5"
+  },
+  "geometry_parts/g3_trained/G3__g3_irregular_n8__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_irregular_n8__seed24__80000.json",
+   "sha256": "8bb57189420a49de160d65b6f156136f92eef6e8690f75b739b635c357309b3f"
+  },
+  "geometry_parts/g3_trained/G3__g3_loops_l8__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_loops_l8__seed20__80000.json",
+   "sha256": "5396122e47551eef105310d6beb0710c519d2e75373eedb6e59031bf2bf42665"
+  },
+  "geometry_parts/g3_trained/G3__g3_loops_l8__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_loops_l8__seed21__80000.json",
+   "sha256": "36a4c15557e7e2116aabc1831d3313a4f66b44c499cc0001b99ed9f09b1eab8c"
+  },
+  "geometry_parts/g3_trained/G3__g3_loops_l8__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_loops_l8__seed22__80000.json",
+   "sha256": "eb5368c0c84399a30179ad1cbbfcd6eb58ae658acaa38486c6490b498eebafa9"
+  },
+  "geometry_parts/g3_trained/G3__g3_loops_l8__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_loops_l8__seed23__80000.json",
+   "sha256": "36fc78f6789bb2a7e2a1544b4d926d53d6e3d6c18b8bc8a69426da50b877caac"
+  },
+  "geometry_parts/g3_trained/G3__g3_loops_l8__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_loops_l8__seed24__80000.json",
+   "sha256": "69f99fe964ab37ec6157aeed867f13d2fcbbb4b9f2d0fc5c4cb5bc94bd672d3c"
+  },
+  "geometry_parts/g3_trained/G3__g3_mirror__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_mirror__seed20__80000.json",
+   "sha256": "552e5979700e31b19f3c7b0e8cb341d1f44ddf9433d886c30cca1e6e16551fb5"
+  },
+  "geometry_parts/g3_trained/G3__g3_mirror__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_mirror__seed21__80000.json",
+   "sha256": "8c156836f444b9bcf1cbf2b622722dcbc0e0238b7f754461af827a1613a67cf6"
+  },
+  "geometry_parts/g3_trained/G3__g3_mirror__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_mirror__seed22__80000.json",
+   "sha256": "22f69be4a31ffc153dcc4c036c28beebebfbf0a2f7cc14e5f98f9f52bc7f6b79"
+  },
+  "geometry_parts/g3_trained/G3__g3_mirror__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_mirror__seed23__80000.json",
+   "sha256": "47107d250af04f69048402d6e9ca0062ad1c435f1f68a6b86ffcf62268f58869"
+  },
+  "geometry_parts/g3_trained/G3__g3_mirror__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_mirror__seed24__80000.json",
+   "sha256": "a65f94d8a048936dad801959b6b96647f26bb409681baf047411e0712f21bc37"
+  },
+  "geometry_parts/g3_trained/G3__g3_rectangle__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_rectangle__seed20__80000.json",
+   "sha256": "c029b07b33c07c4a01bbb1800a84f189473e8be901528ba112ffa3b4045524ff"
+  },
+  "geometry_parts/g3_trained/G3__g3_rectangle__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_rectangle__seed21__80000.json",
+   "sha256": "98bfdcce93c4f251b61873d9adccc47bf15414b5000ca7af55e3095e77f8c92b"
+  },
+  "geometry_parts/g3_trained/G3__g3_rectangle__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_rectangle__seed22__80000.json",
+   "sha256": "66d30b0dac4ea21f8bd4bb662232b2613bbc3015c6e65af27905b9a304384383"
+  },
+  "geometry_parts/g3_trained/G3__g3_rectangle__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_rectangle__seed23__80000.json",
+   "sha256": "de786903ce1773701869eeb89947714ab12f81d392972756708e0bad42d3658c"
+  },
+  "geometry_parts/g3_trained/G3__g3_rectangle__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_rectangle__seed24__80000.json",
+   "sha256": "648e45562cd1d4ab456390dd386f6be48ff18e684dd6233ce89f024046778fd9"
+  },
+  "geometry_parts/g3_trained/G3__g3_tree_c8__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_tree_c8__seed20__80000.json",
+   "sha256": "c5e4fa85642d8400479a1463615e4f5af8bbb7f3be149650d87b4e00c814e85d"
+  },
+  "geometry_parts/g3_trained/G3__g3_tree_c8__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_tree_c8__seed21__80000.json",
+   "sha256": "8371b67c4f422ff19b7c1d697f8782feaf1ade90f586f711a600682dbb546a2e"
+  },
+  "geometry_parts/g3_trained/G3__g3_tree_c8__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_tree_c8__seed22__80000.json",
+   "sha256": "9423113b2190cac8d8539ddff6dfde4edcf380a9a49ab24562f2657f0928ebd1"
+  },
+  "geometry_parts/g3_trained/G3__g3_tree_c8__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_tree_c8__seed23__80000.json",
+   "sha256": "c9d37daecbd5d4d73b216694dd450495ce8909d924b860afa268cc8b2d618e1e"
+  },
+  "geometry_parts/g3_trained/G3__g3_tree_c8__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_20261123/parts/G3__g3_tree_c8__seed24__80000.json",
+   "sha256": "fd33ddc85d2ead27c74e6adb292ac3f725e39fa7cd2a770073767639ab4da274"
+  },
+  "geometry_parts/g3_step0/G3__g3_annulus_s1__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_annulus_s1__seed20__80000.json",
+   "sha256": "0916339a365666d4c07b3cc3e8c78d979d70b3d32c0d6aba51b10113309082a5"
+  },
+  "geometry_parts/g3_step0/G3__g3_annulus_s1__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_annulus_s1__seed21__80000.json",
+   "sha256": "08d1ced93139ed50c4a38a9bc2b2b27701f941c9908d09d3aaae42921c11d5f3"
+  },
+  "geometry_parts/g3_step0/G3__g3_annulus_s1__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_annulus_s1__seed22__80000.json",
+   "sha256": "1d752797814dbcd6be441bff647617390f795328cb881aeb9cb3565fc464e5e4"
+  },
+  "geometry_parts/g3_step0/G3__g3_annulus_s1__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_annulus_s1__seed23__80000.json",
+   "sha256": "cca3e8349d2d76a3994810a6cb0bb8074642e43a930e594d02d0123e04219696"
+  },
+  "geometry_parts/g3_step0/G3__g3_annulus_s1__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_annulus_s1__seed24__80000.json",
+   "sha256": "82caeefccf11ca230c16f26c628785843a2bfe2ee76b3b62f0c1448bffe44656"
+  },
+  "geometry_parts/g3_step0/G3__g3_irregular_n8__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_irregular_n8__seed20__80000.json",
+   "sha256": "9ece9118c31b08805792efe09fe82490fb924301e47b64eb328fc49fa096a408"
+  },
+  "geometry_parts/g3_step0/G3__g3_irregular_n8__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_irregular_n8__seed21__80000.json",
+   "sha256": "0db3848db5da5b59c2d0c009884cb055c45ab7bf23ce79c6419534761e1042bd"
+  },
+  "geometry_parts/g3_step0/G3__g3_irregular_n8__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_irregular_n8__seed22__80000.json",
+   "sha256": "6899ecc224d86756a4bae8e1a58a760e7658426b55ff58c53688893445d587bc"
+  },
+  "geometry_parts/g3_step0/G3__g3_irregular_n8__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_irregular_n8__seed23__80000.json",
+   "sha256": "5720d76af0f70e978d59d2038cfca34fa943f8396105cfd704c759a22cad635e"
+  },
+  "geometry_parts/g3_step0/G3__g3_irregular_n8__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_irregular_n8__seed24__80000.json",
+   "sha256": "21fdc0dc6bc5f38ce5240325b7b66de41e73bac31d98e238b4c133322af4ac2f"
+  },
+  "geometry_parts/g3_step0/G3__g3_loops_l8__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_loops_l8__seed20__80000.json",
+   "sha256": "128850aba842f6c45ea1f8cb3e9c4ffc31931e085ba19bcba6cd6b51d55120da"
+  },
+  "geometry_parts/g3_step0/G3__g3_loops_l8__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_loops_l8__seed21__80000.json",
+   "sha256": "5d64448c7f629c352ad3d954c952fcb9069127d86650abcc2e4f96743ece8ed3"
+  },
+  "geometry_parts/g3_step0/G3__g3_loops_l8__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_loops_l8__seed22__80000.json",
+   "sha256": "a691a420ee69f43f52e98b45cbbc90bd16e16c91c75f2369c8d92ea3a3c46e22"
+  },
+  "geometry_parts/g3_step0/G3__g3_loops_l8__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_loops_l8__seed23__80000.json",
+   "sha256": "b4cf8f7be650d754acb2d8d945fb639da2ffc7992bef4f11ea4be5231573c475"
+  },
+  "geometry_parts/g3_step0/G3__g3_loops_l8__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_loops_l8__seed24__80000.json",
+   "sha256": "6a585d944f1596d896a8a93d328e3799bfe7f3ac198062a508a50feca174e80e"
+  },
+  "geometry_parts/g3_step0/G3__g3_mirror__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_mirror__seed20__80000.json",
+   "sha256": "bae6e3ab6b917fc702ef20518ecc6b70d712843967a0d09b4a81ebdd5be12d3f"
+  },
+  "geometry_parts/g3_step0/G3__g3_mirror__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_mirror__seed21__80000.json",
+   "sha256": "fbdd54cd72ea8508056e611a7c51cbb8979ba5d4c16105a8cd7e6806c8e2b656"
+  },
+  "geometry_parts/g3_step0/G3__g3_mirror__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_mirror__seed22__80000.json",
+   "sha256": "a1a0374bac9dc52d2e2af373d689a7aaf311e836516c50ac23a3268cd0e5ade8"
+  },
+  "geometry_parts/g3_step0/G3__g3_mirror__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_mirror__seed23__80000.json",
+   "sha256": "3b71419aab2e7583f38c76d65c9844938c6f253603dc6edb13709e64cf1a5d5f"
+  },
+  "geometry_parts/g3_step0/G3__g3_mirror__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_mirror__seed24__80000.json",
+   "sha256": "9229e83743cb216e4ff9b48c11c13d4dc7922b983e77b70ac44ceab931cac1a1"
+  },
+  "geometry_parts/g3_step0/G3__g3_rectangle__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_rectangle__seed20__80000.json",
+   "sha256": "50565b75b6004c2a1bafaee5c211eb718ba1367ba574b00064a29557ba9dfb5b"
+  },
+  "geometry_parts/g3_step0/G3__g3_rectangle__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_rectangle__seed21__80000.json",
+   "sha256": "1011f4fdc64a2598d90796643923dae5ac6163f4540f8c825db988c73374a908"
+  },
+  "geometry_parts/g3_step0/G3__g3_rectangle__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_rectangle__seed22__80000.json",
+   "sha256": "84a6722136fe38e92c3aa1940742e4e34b1de619b34bc4e27002b2cad7734db8"
+  },
+  "geometry_parts/g3_step0/G3__g3_rectangle__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_rectangle__seed23__80000.json",
+   "sha256": "0dfc6ca8499b0b3ed1bf406e95c3abfc5b0da8263f27419d5d122b1a2c3501da"
+  },
+  "geometry_parts/g3_step0/G3__g3_rectangle__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_rectangle__seed24__80000.json",
+   "sha256": "a5ea272bb156fca1e55d05069b0a3de3c0ea0513a76444f4593c0febabcbaf6f"
+  },
+  "geometry_parts/g3_step0/G3__g3_tree_c8__seed20__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_tree_c8__seed20__80000.json",
+   "sha256": "0047df852e1a65551c363a93380cc068564c04c39a64d11edadfaaa1af109380"
+  },
+  "geometry_parts/g3_step0/G3__g3_tree_c8__seed21__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_tree_c8__seed21__80000.json",
+   "sha256": "e70fc1cc5ceead49af29fd10fb4aa0eda3f0abf305df0d91560e18749a0473ae"
+  },
+  "geometry_parts/g3_step0/G3__g3_tree_c8__seed22__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_tree_c8__seed22__80000.json",
+   "sha256": "828a8c6b4196bd9992454210ddb1fd5b0447f7d07cb2a6e5aec0d91d9b233738"
+  },
+  "geometry_parts/g3_step0/G3__g3_tree_c8__seed23__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_tree_c8__seed23__80000.json",
+   "sha256": "f0b1dc39d79853e9a1e9b4cf4b0ceb94a73d58d1f116628d46ba8d6a92405a8b"
+  },
+  "geometry_parts/g3_step0/G3__g3_tree_c8__seed24__80000.json": {
+   "source": "cpu-angad:~/symm/results/project7/geometry_G3_originals_step0_20261123/parts/G3__g3_tree_c8__seed24__80000.json",
+   "sha256": "9c4eeae9c560a42f68012c70ffb69fd968a4899c3ad50f8d8e3d16c334401a5b"
+  },
+  "g5_auc_summary.json": {
+   "source": "cpu-angad:~/symm/results/project7/g5_auc_20261123/g5_auc_summary.json",
+   "sha256": "cca2a1c2e1c09eb656c868a388173ae486d43f5d3622179a04a8e149507acb52"
+  },
+  "pilot_value.json": {
+   "source": "cpu-angad:~/symm/results/project7/L4pilot_value/pilot_value.json",
+   "sha256": "cf7491004529ff9ce42e99f009690337f7f19a9f4bc83edef8ae1089a29c8796"
+  },
+  "fig3_orig_L4_full.json": {
+   "source": "cpu-angad:~/symm/results/project7/L4_scoring_seeds20-24/L4_full/analysis.json",
+   "sha256": "2de56919e7413982062221d29f39916204668c8d45014fbd79da7eb4d83cff66"
+  },
+  "fig3_postscore.json": {
+   "source": "cpu-angad:~/symm/results/project7/L4_scoring_seeds20-24/L4_full/postscore_20261123/postscore.json",
+   "sha256": "9a073092b428dc016f420dc03346f53972aeff6fec60b2c389c507560616accf"
+  },
+  "y1_outcomes_cohortA.json": {
+   "source": "cpu-angad:~/symm/results/project7/part1_cohortA_20261121/outcomes_cohortA.json",
+   "sha256": "cdc280f6d43f9023368a0c058287993e40b7fdafa14cea0510b0e1c74dd4f1a9"
+  },
+  "y1_shuffle_0.jsonl": {
+   "source": "cpu-angad:~/symm/results/project7/part1_cohortA_20261121_shuffle_baseline_20261123/y1_shuffle_0.jsonl",
+   "sha256": "74a5711463e451726ef42aba7315d8e9a818fa69f981a53bda49692fd7db4663"
+  },
+  "y1_shuffle_final.jsonl": {
+   "source": "cpu-angad:~/symm/results/project7/part1_cohortA_20261121_shuffle_baseline_20261123/y1_shuffle_final.jsonl",
+   "sha256": "a49388a4beee9bf9ebcc37fe787e0e5be74cc0f65201ba5725224686cca4c144"
+  },
+  "fig2_cohort_online_verdicts.json": {
+   "source": "cpu-angad:~/symm/results/project7/causal_cohortA_online_20261123/cohortA_fig2_verdicts.json",
+   "sha256": "a62a177b9109451fc68959389c6f60726aeaa72962f4e2264dd052a53d056ba3"
+  },
+  "fig2_cohort_store_verdicts.json": {
+   "source": "cpu-angad:~/symm/results/project7/causal_cohortA_store_20261121/cohortA_fig2_store_verdicts.json",
+   "sha256": "2ed3b02fb9d9e9fb0795dd03afb591e2db855afbbbd1bca100754e35a1470b9c"
+  },
+  "fig4_cohort_stats.json": {
+   "source": "cpu-angad:~/symm/results/project7/senses_fig4_cohortA_20261121/figure4_stats.json",
+   "sha256": "20c22da1d03f2ed68977f6ea4b40c5187c85a362affbd8b18f1729f4130c0ee6"
+  },
+  "fig4_cohort_stats_untrained.json": {
+   "source": "cpu-angad:~/symm/results/project7/senses_fig4_cohortA_20261121/figure4_stats_untrained.json",
+   "sha256": "385cc23d46fe2aea6dc4f63ab2f81ca61964f68154b0012fc9b0510f2f7b4a5e"
+  },
+  "fig6_cohort_stats.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig6_cohortA_20261121/figure/figure6_stats.json",
+   "sha256": "0be956e2c182c59ff88ec7ab64024c1e6a044e866bd494d93e4d1ce750aa8c5f"
+  },
+  "fig6_cohort_E5.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig6_cohortA_20261121/E5_equivalence.json",
+   "sha256": "72eacb00a3bffa966cc926911d3ac78240afb6012a7ab9b89b34d028ad6daf33"
+  },
+  "fig6_orig_stats.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig6_20261120/figure_original_A_analysis_1/figure6_stats.json",
+   "sha256": "95733e1e0d49a821e2de26bbae01609b2c40d4a394257f310bd3962ea63b4f09"
+  },
+  "fig6_orig_E5.json": {
+   "source": "cpu-angad:~/symm/results/project7/fig6_20261120/figure_original_A_analysis_1/E5_equivalence_secondary.json",
+   "sha256": "354e5c5b4504eeb6100c1eabb844f68a3d0c3dad0e699523711e07538ae50f0f"
+  },
+  "m6_registration.json": {
+   "source": "cpu-angad:~/symm/results/project7/weights_20261121/latch/m6/m6_registration.json",
+   "sha256": "d4e4a12aa232d99794ab13d51d3c85e8da32cbcc2f772117ddbda55170de980c"
+  },
+  "carpenter_twin_summary_m6.json": {
+   "source": "cpu-angad:~/symm/results/project7/twins_design_20261121/carpenter/summary_m6/summary.json",
+   "sha256": "e467e020c21a70d73d277f87acf3ceaf424c91bedfa7881eb8c3745cdb2f9bdb"
+  },
+  "fig2_exploratory_rules.json": {
+   "source": "cpu-angad:~/symm/results/project7/causal_rooms_20261120/confirm_rules_exploratory.json",
+   "sha256": "8ab1a960aafa9dcaf9153bf043bbe2d16301c013ea7596bc893cead31cae4f1f"
+  },
+  "fig4_cohort_table.csv": {
+   "source": "cpu-angad:~/symm/results/project7/senses_fig4_cohortA_20261121/figure4_table.csv",
+   "sha256": "015593be6c02c13a78cc52f91e93014bf9d84134251153ea42850d5c9c9f57bc"
+  }
+ }
+}

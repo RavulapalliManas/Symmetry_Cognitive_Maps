@@ -1,0 +1,102 @@
+{
+ "experiment": "Y3b_erratum_1",
+ "written_utc": "2026-11-20T15:02:11Z",
+ "amends": {
+  "file": "predictions/Y3b.json",
+  "content_sha256": "a5652ec98460d68649623f3048e001d071ac1e64260f1d229a677583ce0f9eba",
+  "file_sha256": "d3dc9ef740540c94be7c8d9f0e9849eeed0838319d2de8b8f875f7e9e9b4ec48"
+ },
+ "state": "written before any Y3b network was trained or scored",
+ "decision": "parent instruction, 20 November 2026",
+ "change": "The odour-wall pair is scored as undetermined. Its predicted order depends on the lag definition.",
+ "reason": {
+  "mean_secondary_lag": {
+   "odour": 13.49549121974371,
+   "wall": 16.441733277240218,
+   "order": "odour shorter"
+  },
+  "primary_lag_median": {
+   "odour": 28.0,
+   "wall": 9.0,
+   "order": "wall shorter"
+  },
+  "source": "project7_retention/reports/data/y3b_matched.csv (100,500 steps per world)"
+ },
+ "determined_pairs": [
+  {
+   "longer_retention": "floor",
+   "shorter_retention": "odour",
+   "delay_secondary_mean": [
+    0.0,
+    13.49549121974371
+   ],
+   "delay_primary_median": [
+    NaN,
+    28.0
+   ]
+  },
+  {
+   "longer_retention": "floor",
+   "shorter_retention": "wall",
+   "delay_secondary_mean": [
+    0.0,
+    16.441733277240218
+   ],
+   "delay_primary_median": [
+    NaN,
+    9.0
+   ]
+  },
+  {
+   "longer_retention": "floor",
+   "shorter_retention": "vision",
+   "delay_secondary_mean": [
+    0.0,
+    35.685857321652065
+   ],
+   "delay_primary_median": [
+    NaN,
+    66.0
+   ]
+  },
+  {
+   "longer_retention": "odour",
+   "shorter_retention": "vision",
+   "delay_secondary_mean": [
+    13.49549121974371,
+    35.685857321652065
+   ],
+   "delay_primary_median": [
+    28.0,
+    66.0
+   ]
+  },
+  {
+   "longer_retention": "wall",
+   "shorter_retention": "vision",
+   "delay_secondary_mean": [
+    16.441733277240218,
+    35.685857321652065
+   ],
+   "delay_primary_median": [
+    9.0,
+    66.0
+   ]
+  }
+ ],
+ "test": "Replaces the test of Y3b.json. Per seed, Kendall tau-b between rho and the predicted rank, computed on the 5 determined pairs only. Match: tau > 0 in at least 4 of 5 seeds. The odour-wall pair is reported, not scored.",
+ "confound": {
+  "statement": "The vision point is confounded: it has the longest delay and the lowest V5. A pair that involves vision cannot separate delay from value.",
+  "V5": {
+   "floor": 1.1280922252698826e-05,
+   "odour": 3.0469293364087084e-05,
+   "wall": 2.653823732763829e-05,
+   "vision": 3.598590377075171e-06
+  },
+  "V5_range_fold": 8.47,
+  "reporting": "Every Y3b point in the figures carries its V5 label; the vision point is marked confounded."
+ },
+ "unchanged": "worlds, entries, spec hashes, seeds, primary measure and the delay axis (mean secondary lag)",
+ "version_2": "a value-matched arm (patch size), unless time remains after 24 November 2026",
+ "content_sha256": "a6b9bb0212b9858b2d165f8d2666b33aa2189a2a0473d9ca229994f121996d63"
+}

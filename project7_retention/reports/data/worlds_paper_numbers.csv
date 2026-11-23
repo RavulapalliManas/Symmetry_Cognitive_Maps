@@ -1,0 +1,89 @@
+quantity,value,description
+set_view_values,147,view values per step (run_ensemble_sweep OBS = 7 x 7 x 3)
+set_view_side,7,view side in cells (run_ensemble_sweep F)
+set_view_colours,3,values per view cell: OBS / F^2 (run_ensemble_sweep)
+set_kl_primary,0.01,"primary-lag event threshold, nats (oracle.KL_EPS[0])"
+set_kl_low,0.001,"primary-lag sensitivity threshold, low (oracle.KL_EPS)"
+set_kl_high,0.1,"primary-lag sensitivity threshold, high (oracle.KL_EPS)"
+set_tv_tol,1e-09,secondary-lag total-variation tolerance (oracle.run tol)
+set_payoff_eps,1e-12,payoff onset: one-step value above this (oracle.delays eps)
+set_h_max,32,look-ahead of h and bisimulation round cap (derived.H_MAX)
+set_d_max,256,"look-back of the retrospective lags, steps (derived.D_MAX)"
+set_window_short,1,"derived distinction window m, short (retention_l4.CANDIDATES)"
+set_window_long,4,"derived distinction window m, long (retention_l4.CANDIDATES)"
+set_info_min,0.01,"information-present threshold, bound minus chance (info_sheet.INFO_MIN)"
+set_horizon,5,training rollout horizon k (run_round3_train.K)
+set_test_tol,1e-12,"oracle against ceiling_exact.run_filter, test tolerance (test_pomdp_oracle.py)"
+set_brute_worlds,200,"random worlds in the independent enumeration, all modes (test_pomdp_model.py parametrize)"
+set_brute_modes,2,modes of the independent enumeration (test_pomdp_model.py parametrize)
+set_brute_tol,1e-09,independent enumeration tolerance (test_pomdp_model.py assertion)
+l4_worlds,37,worlds registered in L4.json
+arena_conditions,15,fourfold-arena head-direction conditions (L4 sweep arena_heading)
+contrast_levels,7,contrast levels including contrast 0 (L4 contrast sweep + c0)
+contrast_min,5,lowest nonzero contrast
+contrast_max,144,highest contrast
+contrast_zero,0,contrast of the c0 world
+payoff_views_min,1,payoff sweep: fewest payoff views
+payoff_views_max,16,payoff sweep: most payoff views
+payoff_views_n,5,payoff sweep: levels
+payoff_lag,8,payoff sweep: cue lag L
+cue_lag_min,2,cue-lag sweep (L4): shortest lag
+cue_lag_max,32,cue-lag sweep (L4): longest lag
+cue_lag_n,5,cue-lag sweep (L4): levels
+value_zero_n,5,"value-zero worlds (payoff amplitude 0), one per L4 cue lag"
+l4x_lags_n,6,"extended cue-lag sweep (L4x): lags, pooled with three of L4"
+l4x_new_n,3,L4x: lags not in the L4 cue-lag sweep
+value_zero_a,0.0,payoff amplitude of the value-zero worlds (L4.json)
+l4x_lag_min,6,L4x: shortest lag
+l4x_lag_max,32,L4x: longest lag
+room_side,6,"room side in cells, translated rooms and contrast sweep"
+seed_first,20,L4 original seeds: first
+seed_last,24,L4 original seeds: last
+seed_n,5,L4 original seeds: count
+sheet_paths_layout,500,"sheet paths, layout worlds (rooms_translation)"
+sheet_T_layout,200,"sheet path length, layout worlds"
+sheet_paths_timed,200,"sheet paths, timed worlds (cue lag L8)"
+sheet_T_timed,1000,"sheet path length, timed worlds"
+walk_turn,0.15000000000000002,"random walk: probability of a left turn, equal to a right turn (sheet policy)"
+walk_forward,0.6000000000000001,random walk: probability of forward (sheet policy)
+walk_stop,0.10000000000000002,random walk: probability of stop (sheet policy)
+payoff_v5_min,3.208393437951927e-07,"payoff sweep: last_room V5, fewest views (sheet mean over steps)"
+payoff_v5_max,4.661028012926479e-06,"payoff sweep: last_room V5, most views"
+payoff_v5_fold,14.527607361963186,payoff sweep: last_room V5 fold
+payoff_bound_spread,0.0,payoff sweep: largest minus smallest last_room bound within twin classes
+payoff_delay,7.0,"payoff sweep: last_room secondary delay, median (one value)"
+cue_delay_min,1.0,"cue-lag sweep: last_room secondary delay median, shortest L"
+cue_delay_max,31.0,"cue-lag sweep: last_room secondary delay median, longest L"
+cue_delay_primary_equal,1.0,1 if primary and secondary delay medians agree at every L
+cue_bound_min,0.9050789291705394,"cue-lag sweep: last_room bound within twin classes, minimum over L"
+cue_bound_max,0.9318867219620377,"cue-lag sweep: last_room bound within twin classes, maximum over L"
+payoff_within_bound,0.9090966996213435,payoff sweep: last_room bound within twin classes (equal at every level)
+zero_v5_max,8.473611643847323e-36,value-zero worlds: largest last_room V5
+contrast_v5_fold,829.4399999999971,"contrast sweep: derived_m4 V5 fold, c5 to c144"
+contrast_side_bound_min,0.7952595948827291,"contrast sweep: side bound, minimum over c5-c144"
+contrast_side_bound_max,0.7952595948827291,"contrast sweep: side bound, maximum over c5-c144"
+contrast0_side_bound,0.7353577274915746,contrast 0: side bound
+contrast0_v5_m4,4.147383262868327e-36,contrast 0: derived_m4 V5
+rooms_side_bound,0.6758225538971807,rooms_translation: side bound
+rooms_side_delay_secondary,3.0,"rooms_translation: side secondary delay, median"
+rooms_side_delay_primary,29.0,"rooms_translation: side primary delay, median"
+rooms_side_onsets,1131,rooms_translation: side payoff onsets
+arena_latent_v5_max,2.0381060774175604e-33,"arena conditions: largest V5 of the latents ['half_turn', 'hd_error', 'quarter_turn']"
+set_tv_tol_mant,1.0,secondary-lag total-variation tolerance (oracle.run tol): mantissa
+set_tv_tol_exp,-9,secondary-lag total-variation tolerance (oracle.run tol): power of ten
+set_payoff_eps_mant,1.0,payoff onset: one-step value above this (oracle.delays eps): mantissa
+set_payoff_eps_exp,-12,payoff onset: one-step value above this (oracle.delays eps): power of ten
+set_test_tol_mant,1.0,"oracle against ceiling_exact.run_filter, test tolerance (test_pomdp_oracle.py): mantissa"
+set_test_tol_exp,-12,"oracle against ceiling_exact.run_filter, test tolerance (test_pomdp_oracle.py): power of ten"
+set_brute_tol_mant,1.0,independent enumeration tolerance (test_pomdp_model.py assertion): mantissa
+set_brute_tol_exp,-9,independent enumeration tolerance (test_pomdp_model.py assertion): power of ten
+payoff_v5_min_mant,3.21,"payoff sweep: last_room V5, fewest views (sheet mean over steps): mantissa"
+payoff_v5_min_exp,-7,"payoff sweep: last_room V5, fewest views (sheet mean over steps): power of ten"
+payoff_v5_max_mant,4.66,"payoff sweep: last_room V5, most views: mantissa"
+payoff_v5_max_exp,-6,"payoff sweep: last_room V5, most views: power of ten"
+zero_v5_max_mant,8.47,value-zero worlds: largest last_room V5: mantissa
+zero_v5_max_exp,-36,value-zero worlds: largest last_room V5: power of ten
+contrast0_v5_m4_mant,4.15,contrast 0: derived_m4 V5: mantissa
+contrast0_v5_m4_exp,-36,contrast 0: derived_m4 V5: power of ten
+arena_latent_v5_max_mant,2.04,"arena conditions: largest V5 of the latents ['half_turn', 'hd_error', 'quarter_turn']: mantissa"
+arena_latent_v5_max_exp,-33,"arena conditions: largest V5 of the latents ['half_turn', 'hd_error', 'quarter_turn']: power of ten"

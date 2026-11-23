@@ -1,0 +1,201 @@
+{
+ "content_sha256": "87264d646463dbda32a0ca161f419df6c144853ce75912e8e3a8d03cb0dc8a3f",
+ "defaults": {
+  "hidden": 500,
+  "init": "seed",
+  "k": 5,
+  "log_ckpts": 20,
+  "n_steps": 80000,
+  "seeds": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "source": "online"
+ },
+ "direction": "Time to separate after the break grows with the symmetric training before it (10k < 40k < 160k; Spearman > 0 over the 15 networks, and pre0k fastest).",
+ "entries": {
+  "Y7_pre0k": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21",
+    "tag": "Y7_pre0k"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 40000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y7_pre10k": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "9f878b7f45c3dc1d61cceaa95647ebb930401dd5e6df9b681ad09910f1beffac",
+    "tag": "Y7_pre10k"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 50000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "switch": {
+     "at_step": 10000,
+     "to": {
+      "params": {
+       "family": "arena",
+       "hd": "full",
+       "hd_noise": 0.0,
+       "seed": 0,
+       "symmetry": "s4",
+       "vision_sigma": 0.0
+      },
+      "spec_hash": "69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21",
+      "tag": "Y7_break"
+     }
+    }
+   }
+  },
+  "Y7_pre160k": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "9f878b7f45c3dc1d61cceaa95647ebb930401dd5e6df9b681ad09910f1beffac",
+    "tag": "Y7_pre160k"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 200000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "switch": {
+     "at_step": 160000,
+     "to": {
+      "params": {
+       "family": "arena",
+       "hd": "full",
+       "hd_noise": 0.0,
+       "seed": 0,
+       "symmetry": "s4",
+       "vision_sigma": 0.0
+      },
+      "spec_hash": "69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21",
+      "tag": "Y7_break"
+     }
+    }
+   }
+  },
+  "Y7_pre40k": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "9f878b7f45c3dc1d61cceaa95647ebb930401dd5e6df9b681ad09910f1beffac",
+    "tag": "Y7_pre40k"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online",
+    "switch": {
+     "at_step": 40000,
+     "to": {
+      "params": {
+       "family": "arena",
+       "hd": "full",
+       "hd_noise": 0.0,
+       "seed": 0,
+       "symmetry": "s4",
+       "vision_sigma": 0.0
+      },
+      "spec_hash": "69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21",
+      "tag": "Y7_break"
+     }
+    }
+   }
+  }
+ },
+ "experiment": "Y7",
+ "needs": [
+  "trainer world switch: training.switch = {at_step, to: document}; the networks continue from their own weights and optimiser state on the new world"
+ ],
+ "notes": [
+  "the break is the compass switched on (hd const -> full) in the C4 arena: the heading resolves the quarter turn at once and pays at the next views; the input graph is unchanged (hd block of 4 columns)",
+  "a visual alternative (tint C4 -> C1) depends on the Y3 tint option and changes the view encoding"
+ ],
+ "primary_measure": "updates after the break until the held-out quarter-turn fold mass F_q (C4) falls below half its pre-break value (symmetry_part1.time_to_threshold on log-spaced checkpoints).",
+ "rule": "light (brief 20 Nov 2026)",
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "title": "Unfolding after a symmetry breaks",
+ "written_utc": "2026-11-20T13:35:55Z"
+}

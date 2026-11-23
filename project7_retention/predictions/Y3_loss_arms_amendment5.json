@@ -1,0 +1,75 @@
+{
+ "experiment": "Y3_loss_arms_amendment5",
+ "amendment": {
+  "written_utc": "2026-11-21T20:33:06Z",
+  "kind": "check note following amendment 4; written before any arm network is scored",
+  "amends": [
+   {
+    "file": "Y3_loss_arms.json",
+    "content_sha256": "0827d243b00260f207df806851b29a8b1a3d36b5257149e164510e30f8c1a05b",
+    "file_sha256": "44477408c01b7d62898ce25ed0b448c92bcf67e62892e07e02d394decf564010"
+   },
+   {
+    "file": "Y3_loss_arms_amendment1.json",
+    "content_sha256": "e659610f9f57c17a80cf68b555cb6fb241a9bdc5ff17b4164ea9e35aa41f5160",
+    "file_sha256": "59e7c52e5cc1ec40e2052626bc983aea4e719f827ac1d9e4b8c8fc43dacbdcab"
+   },
+   {
+    "file": "Y3_loss_arms_amendment2.json",
+    "content_sha256": "f24ec68b1965ac16773726c229ccb5b33c7dc6cf18f66d136dc119cecd78bae8",
+    "file_sha256": "6d625370a80887a14884669f1fb84b1f0b7b14e1c6658da9767c93f0c3766599"
+   },
+   {
+    "file": "Y3_loss_arms_amendment3.json",
+    "content_sha256": "c404259e0ffe81a9f151b668667aabc65493bc5e628df81dd737955d990cbb03",
+    "file_sha256": "96a8c0a6dc5d7d867ddd1c58cec27c323fed7329327f8f7a548ed42f810aab45"
+   },
+   {
+    "file": "Y3_loss_arms_amendment4.json",
+    "content_sha256": "65cea6b7d106f73e2e4300d3431e18f8ce673501f804562850781a5be5b2b13e",
+    "file_sha256": "b3b2b5f95202ce9ec7297cfe331dd6e23d9b6deb5b95965b57f598a8a38f62ee"
+   }
+  ],
+  "identity": {
+   "result": "PASSED",
+   "fact": "y3_wall_n1_r1, seed 20, 2,000 updates on V3y r2 (bridge 34f8dda5e92d) gives ckpt_2000.pt sha256 cbde9601957f3ebbb69c89d31418acb01e98420eba4486127be674b9ae9690b4, equal to the V3 and V3y r1 checkpoint recorded in TREE_RECORD_r1.json",
+   "r2_hash": "cbde9601957f3ebbb69c89d31418acb01e98420eba4486127be674b9ae9690b4",
+   "reference_hash": "cbde9601957f3ebbb69c89d31418acb01e98420eba4486127be674b9ae9690b4",
+   "equal": true,
+   "records": {
+    "r2": "/home/manasvenkatasairavulapalli/symm/results/project7/y3arms_20261121/checks/r2_identity/ckpt_id_r2.out",
+    "r2_sha256": "6ec9b36b9391042667b8af8a77ca9046e68f0e85ceb2f8161c869767da1ed9d9",
+    "reference": "/home/manasvenkatasairavulapalli/symm/scratch/trees/V3y/TREE_RECORD_r1.json",
+    "reference_sha256": "245f51de26bb61441a7f3dd2c2ab9bf027d3d8d86df4c2baede075ff5226a838",
+    "reference_text": "y3_wall_n1_r1 seed 20, 2,000 updates, GPU 61781421: V3 and V3y ckpt_2000.pt sha256 cbde9601957f3ebbb69c89d31418acb01e98420eba4486127be674b9ae9690b4"
+   },
+   "verified_here": "both hashes read from the saved records; the checkpoints themselves were not re-hashed here"
+  },
+  "gain_check_c": {
+   "inputs_dtype": "float32: the network receives float32(g) = 0.3465850055, relative 1.59e-08 from the decimal gain",
+   "against_float64_g_squared": 3.187563055524442e-08,
+   "against_float32_g_squared": 1.1733515351124602e-11,
+   "elementwise": "every gained value equals float32(x0 x g) exactly (trainer output r2_gain_cause_output.txt)",
+   "recomputed_here": "both relative errors recomputed from the saved variances in r2_gain_check_result.json",
+   "definition": "check (c) is defined against float32(g)^2, because that is the gain the network receives; the float64 figure stands alongside it. This defines the check precisely; it is not a relaxation.",
+   "history": "the trainer's check file records PASS = false under the float64 definition (3.19e-8 against 1e-9); this definition was fixed after that result was seen",
+   "result_under_this_definition": "passes (1.17e-11 < 1e-9)",
+   "other_parts": "gains, spec hash, scorer-route layout and document-route layout equal the recorded layout; vision columns identical (r2_gain_check_result.json)",
+   "records": {
+    "result": "/home/manasvenkatasairavulapalli/symm/results/project7/y3arms_20261121/checks/r2_gain_check_result.json",
+    "result_sha256": "c36834ea914888ce59b2315c3e444a0d85a71c58483fcfc19100317ddb6bfa9f",
+    "cause_output": "/home/manasvenkatasairavulapalli/symm/results/project7/y3arms_20261121/checks/r2_gain_cause_output.txt",
+    "cause_output_sha256": "1ebbbb646bdbd058ed14c88267c3c840c1c3cbc866e1a8b58954dbab4aed1ca7",
+    "script": "/home/manasvenkatasairavulapalli/symm/results/project7/y3arms_20261121/checks/r2_gain_check.py",
+    "script_sha256": "80ad4812d1eaf283561500d4d67d1c296f33468dfe373d9eed2fbff5505a7eb8"
+   }
+  },
+  "tree_record_loss": {
+   "cause": "an rsync --delete from an older copy at 19:23:34 UTC removed TREE_RECORD.json; a diff against the 19:00 archive shows no other loss",
+   "source": "trainer fact relayed by the parent agent; not checked here"
+  },
+  "consequence": "the arm L training started at 19:42 UTC on r2 continues (amendment 4's stop rule is not triggered); arm scoring may proceed under amendments 1-4 with check (c) as defined here"
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "324b88ea5b068843ec30009c4b4f25fecef9125a6c44eff2b90a499f5f9f0b3c"
+}

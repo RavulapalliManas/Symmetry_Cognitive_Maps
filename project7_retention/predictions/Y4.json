@@ -1,0 +1,430 @@
+{
+ "content_sha256": "60c479e29ae678b9ffedd7554fa2fd140ff472b59201a32bd7f30e40c20d7e78",
+ "defaults": {
+  "hidden": 500,
+  "init": "seed",
+  "k": 5,
+  "log_ckpts": 20,
+  "n_steps": 80000,
+  "seeds": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "source": "online"
+ },
+ "direction": "Code separation of last_room at the prediction step rises with cue strength from merged (mu = 0) to separate; the boundary (cue strength at half the maximal separation) is higher at L = 16 than at L = 2 in at least 4 of 5 seeds.",
+ "entries": {
+  "Y4_L16_mu0": {
+   "document": {
+    "params": {
+     "L": 16,
+     "family": "graded_lag",
+     "mu": 0.0,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "1c46322b382a7e5a1399b20b660ee419cd2bd0bc3097640e0751863fdedd9605",
+    "tag": "Y4_L16_mu0"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L16_mu0.0625": {
+   "document": {
+    "params": {
+     "L": 16,
+     "family": "graded_lag",
+     "mu": 0.0625,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "1193440566f102f5967304ba0558230aa11bf21c49b34546a23eff2375397b88",
+    "tag": "Y4_L16_mu0.0625"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L16_mu0.125": {
+   "document": {
+    "params": {
+     "L": 16,
+     "family": "graded_lag",
+     "mu": 0.125,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "e98680830630dc50fbeac9fb38b4a02d632e70541d012841d2fec6e520022aff",
+    "tag": "Y4_L16_mu0.125"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L16_mu0.25": {
+   "document": {
+    "params": {
+     "L": 16,
+     "family": "graded_lag",
+     "mu": 0.25,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "ea308df7108ace00193a5bddd58614b9330949157a99cc2da36a003df5db926c",
+    "tag": "Y4_L16_mu0.25"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L16_mu0.5": {
+   "document": {
+    "params": {
+     "L": 16,
+     "family": "graded_lag",
+     "mu": 0.5,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "1edf52aecb2b6151e58234e0561d85968d32d82faa8f16dd8785d352c9e163c2",
+    "tag": "Y4_L16_mu0.5"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L16_mu1": {
+   "document": {
+    "params": {
+     "L": 16,
+     "family": "graded_lag",
+     "mu": 1.0,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "02c704f4b0acc0374d49c4d53e5bf6f7a65f41fa91c6dee4c312293cdd7d3031",
+    "tag": "Y4_L16_mu1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L16_mu2": {
+   "document": {
+    "params": {
+     "L": 16,
+     "family": "graded_lag",
+     "mu": 2.0,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "dd2362356be91e320f24f793e8df19eae2260d5d37a3a95eaf5658da775cad97",
+    "tag": "Y4_L16_mu2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L2_mu0": {
+   "document": {
+    "params": {
+     "L": 2,
+     "family": "graded_lag",
+     "mu": 0.0,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "2c25c00f9fe50351347d8161e443dad4265cbb7ce4d90d451825c07c59a51ec8",
+    "tag": "Y4_L2_mu0"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L2_mu0.0625": {
+   "document": {
+    "params": {
+     "L": 2,
+     "family": "graded_lag",
+     "mu": 0.0625,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "219d73ad342f0eaea3a83fd7753cff99f3f436d57345065a58889a873798f0ad",
+    "tag": "Y4_L2_mu0.0625"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L2_mu0.125": {
+   "document": {
+    "params": {
+     "L": 2,
+     "family": "graded_lag",
+     "mu": 0.125,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "6fd9a7a7fc24fdd7dddec1ad5d1e3c14a077830f2d71f1aefdb7119f987bd6bd",
+    "tag": "Y4_L2_mu0.125"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L2_mu0.25": {
+   "document": {
+    "params": {
+     "L": 2,
+     "family": "graded_lag",
+     "mu": 0.25,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "5169eac5efda11cd9e59de9c9a18a4464f6985d35e8778e78e6b599e942e2133",
+    "tag": "Y4_L2_mu0.25"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L2_mu0.5": {
+   "document": {
+    "params": {
+     "L": 2,
+     "family": "graded_lag",
+     "mu": 0.5,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "29d51c8b5e243f5515400100998d132344f90de7c3ef9b1fd910c2271aae55ad",
+    "tag": "Y4_L2_mu0.5"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L2_mu1": {
+   "document": {
+    "params": {
+     "L": 2,
+     "family": "graded_lag",
+     "mu": 1.0,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "cb0d0e1807c4373bc3ad0be507d5b8515fb0d112c73d6959725e2fdff7a558fe",
+    "tag": "Y4_L2_mu1"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "Y4_L2_mu2": {
+   "document": {
+    "params": {
+     "L": 2,
+     "family": "graded_lag",
+     "mu": 2.0,
+     "refractory": true,
+     "sigma0": 0.5
+    },
+    "spec_hash": "28ea2f949d2e470ee2e2841e16e6caef342861cdf0660915d134ee43575766f1",
+    "tag": "Y4_L2_mu2"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "experiment": "Y4",
+ "notes": [
+  "d' of one cue observation = 2 mu / sigma0 = 0, 0.25, 0.5, 1, 2, 4, 8",
+  "value at the prediction step does not depend on L (section 20 of the ledger), so L changes the delay only"
+ ],
+ "oracle": "theory/symmetry/run_checks.py rd: V_1 at the prediction step per (L, mu); x^2 = V_1",
+ "primary_measure": "separation d' of last_room at the prediction step (timer j = L - 1) on held-out paths (symmetry_part1.separation), normalised by its value at mu = 2; boundary = interpolated mu at 0.5.",
+ "rule": "light (brief 20 Nov 2026)",
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "title": "Approximate symmetry: graded cue (equal structure on both sides) at two delays",
+ "written_utc": "2026-11-20T13:35:55Z"
+}

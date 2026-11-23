@@ -1,0 +1,29 @@
+{
+ "experiment": "P1c",
+ "prediction": {
+  "question": "Along a real path, without new observations, does the side a network carries drift to a look-alike side faster where the aliasing gap is smaller (stronger merge)?",
+  "name_in_reports": "retention along a path (not replay)",
+  "direction": "drift rate rises with merge strength: across networks that hold side at wake, the drift rate falls as the aliasing gap rises",
+  "primary_measure": "Spearman rank correlation, across networks, between the aliasing gap (P1 definition) and the drift rate lambda; predicted negative",
+  "definitions": {
+   "open_loop": "from a held-out wake path, the network state at a start step s0 after reading the true observations; then T = 60 steps driven by the real actions of the same path (each network's own head-direction encoding) with the network's own predicted observation as input (run_replay.offline_rollout)",
+   "side": "C4 arena: the phase of the true position in its quarter-turn orbit (run_phase_decoding.orbit_and_phase, 4 classes); translated rooms: the room (run_compartments.label_rooms, 2 classes; steps outside the rooms are not scored)",
+   "side_decoder": "logistic regression on standardised wake states of 100 training paths, classes balanced; scored on held-out paths",
+   "retention": "rho(t) = (acc_open(t) - chance) / (acc_wake - chance): acc_open(t) is the side accuracy t steps into the open loop, pooled over starts; acc_wake is the accuracy on the same held-out paths read with true observations, pooled over the same steps",
+   "drift_rate": "lambda >= 0 minimising sum_t (rho(t) - exp(-lambda t))^2 over t = 1..T",
+   "eligible": "a network holds side at wake when acc_wake - chance >= 0.1; other networks are counted and excluded",
+   "starts": "s0 in {50, 120} on 100 held-out paths per network (200 open loops)"
+  },
+  "validation_before_networks": [
+   "a synthetic code that holds side gives lambda below 0.01",
+   "a synthetic code that loses side with probability q per step recovers lambda = -ln(1 - q) within 20% for q in {0.02, 0.05, 0.1}",
+   "a synthetic code that holds side but encodes it weakly (decoder ambiguity, acc_wake - chance about 0.15) gives lambda below 0.02"
+  ],
+  "networks": "the 40 P1 networks: fold-paper hd_invariance s4 (full, parity, axis, const; seeds 0-7) and the j3_comp translated rooms (seeds 20-27, 80,000 updates)",
+  "seeds": "all 40 networks; torch and numpy seeded per network",
+  "relation_to_L3": "L3 times retention from the last view that tells look-alike places apart, under the true input stream; here every step after s0 has no true view, so t is a lower bound on the steps since the last distinguishing view, unless the network's own predicted views carry side",
+  "training": "none (existing networks)"
+ },
+ "content_sha256": "7a99c257c876e2c4a4c10929e80b24f774492a8c4a9d554f900383ee156af152",
+ "written_utc": "2026-11-20T17:09:41+00:00"
+}

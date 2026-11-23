@@ -1,0 +1,221 @@
+{
+ "experiment": "cohortA_fig3",
+ "registration": {
+  "figure": 3,
+  "cohort": "confirmation cohort A: seeds 25-29, trained on code_v2 with the original settings except the seed (owner approval, EXPERIMENT_LEDGER.md section 34 onward, 21 November 2026)",
+  "networks": {
+   "L4": "the ungated part of L4 (predictions/L4.json), seeds 25-29; worlds without cohort networks (for example the contrast stage) are listed as missing by the staging manifest and their tests read 'not computable'",
+   "L4x": "the six worlds of predictions/L4x.json, seeds 25-29, scored with L4's cohort L8, L16, L32 networks and their value-zero controls (section 10)",
+   "L4d": "the arms of predictions/L4d.json, seeds 25-29"
+  },
+  "selection": "project7_retention/analysis/cohort_stage.py selects runs by config.json content (seed 25-29, n_steps 320,000, source online, report weight 0, registered spec_hash, a checkpoint present, not runs/L4_pilot); two runs of one world and seed stop it; seeds 20-24 are never selected",
+  "commands": {
+   "where": "cpu-angad; every process at 4 threads and nice 19; at most 2 score processes at once (--jobs 2)",
+   "1_stage_L4": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/cohort_stage.py --set fig3_L4 --mirror-root ~/symm/results/project7 --out ~/symm/results/project7/cohortA_fig3/runs_L4",
+   "2_score_L4_sections_1_to_9": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/retention_l4.py drive --runs ~/symm/results/project7/cohortA_fig3/runs_L4 --count-table ~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv --cache-root ~/symm/results/project7/L4_scoring_counts_20261120 --window --max-ckpts 10 --jobs 2 --threads 4 --out ~/symm/results/project7/cohortA_fig3/L4",
+   "3_stage_L4x": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/cohort_stage.py --set fig3_L4x --mirror-root ~/symm/results/project7 --out ~/symm/results/project7/cohortA_fig3/runs_L4x",
+   "4_score_L4x_section_10": "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/retention_l4.py drive --runs ~/symm/results/project7/cohortA_fig3/runs_L4x --pilot-paths 20000 --chunk 100 --bin-quota 3000 --window --max-ckpts 10 --jobs 2 --threads 4 --out ~/symm/results/project7/cohortA_fig3/L4x",
+   "analyze": "drive runs it last; to rerun it alone: (L4) cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/retention_l4.py analyze --out ~/symm/results/project7/cohortA_fig3/L4 --count-table ~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv --n-perm 10000 --n-boot 10000 ; (L4x) cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 && nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/retention_l4.py analyze --out ~/symm/results/project7/cohortA_fig3/L4x --n-perm 10000 --n-boot 10000",
+   "L4d": "NO COMMAND: no L4d scoring code exists yet (retention_l4.py builds only the L4d report labels). The L4d tests below are registered unchanged; their exact command will be added by an amendment to this file, before any L4d network of either cohort is scored.",
+   "checkpoints": "the final checkpoint and every checkpoint from 32,000 to 320,000 updates (10 checkpoints: 32,000, 38,108, 49,720, 64,871, 84,638, 110,429, 144,079, 187,982, 245,264, 320,000), the A4 window of L4.json; --max-ckpts 10 keeps all of them (the driver default of 8 would drop two). The original seeds 20-24 must be scored with the same flags"
+  },
+  "code_sha256": {
+   "files": {
+    "project5_symmetry/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/analysis/c2_td_discrimination.py": "85b38c846105601b5f2488566f0ac8799ddc7fc61e94d31820ed1e4e4e469499",
+    "project5_symmetry/analysis/ceiling_exact.py": "2c46da7e0d8abd62550b30518fe56191878233d20dfab1b5e375bb7c8c146217",
+    "project5_symmetry/analysis/isotypic.py": "8b78999290e3d929ae66ec32591b5bde3e7f49aee5a0452606c88219d4d33bf2",
+    "project5_symmetry/analysis/phase_decoding_block.py": "1f9c9aa59b935fe833a826a03ae407b45cc763c296625a4705dd393db84dae86",
+    "project5_symmetry/analysis/room_decoding_block.py": "79ca76dcb8070b16fcca5a887cde94eadd2c1b8f221bb125020e51ae11978cd1",
+    "project5_symmetry/analysis/room_decoding_block4.py": "383b810326ef92da51d63118b8babef96b6a04739fd90172f40273cdb38af017",
+    "project5_symmetry/analysis/room_dwell_control.py": "20271f331d0e723d0e6357b97340616a62befbc699da846c1dbe4381e3b4ded4",
+    "project5_symmetry/analysis/run_compartments.py": "0233c76f220c510e704b0da515311c9aba3fef1193b55b492cb3726df515b539",
+    "project5_symmetry/analysis/run_compartments4.py": "471baa685ff61f1714a721665fe3f91ae80e6a890120d692042e4770f260dcff",
+    "project5_symmetry/analysis/run_phase_decoding.py": "2567f2db9516bca3b07ca0779aabbb36cc28c6aaa72f22b4dc23865f85bc4859",
+    "project5_symmetry/analysis/run_spectrum.py": "b93eb2620b4ae9e5ee4eaf8cb3138da464425121ed43446b90192a9b0a6d1a4e",
+    "project5_symmetry/analysis/spectral_learning.py": "c19ada1ffe9afded3c95ae26310995a4da15e445f0e177f0810430eed459b5fe",
+    "project5_symmetry/analysis/srsa_reference.py": "4011708be73da2133ec5e042932693961d45e992a6d42c0d9fcb20f65921457b",
+    "project5_symmetry/analysis/stage2_retention.py": "338f408b2d4e0b1cc784d35aafb180122c5970e8ad2d46be6feeb5da51eb581a",
+    "project5_symmetry/analysis/training_dynamics.py": "d4e8431616a37705a765d3393dbd23cfbc4fd9680afceb37fb0273cc7cc86f68",
+    "project5_symmetry/environments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/environments/arena.py": "5cbe43c5629e50e13d18efecb1f8d0c9280e3146f92594fd986e69e17a4297fd",
+    "project5_symmetry/environments/cityblock.py": "b00aa003c51990c282c1e1d3a4fca65e8775c17cd2745c58bb0d02ba517ddc2b",
+    "project5_symmetry/environments/compartment4.py": "aa603e781e4cf29eac9ea17c9addd34939c0299ad7c054a6578e30c9062bb5fe",
+    "project5_symmetry/environments/compartment_arenas.py": "5f6ede8da2971be43fd8609fdf3800d66819135e768a14ea085ce9aee63b3c58",
+    "project5_symmetry/environments/generate_trajectories.py": "b7166ab5a20ec1902c33183e3aec32d84e0c70d8afcff95e8a47017738e7e5b5",
+    "project5_symmetry/environments/hd_encodings.py": "ea550f52106cfe01e785b6a7e458c7f3a455489d8e70b84ba336f51dc8d0a5b6",
+    "project5_symmetry/environments/topology_arenas.py": "1b85be334328c6fad0e1ac2f60efcc41d121d34bcb8255834c39f80fe484a0a4",
+    "project5_symmetry/environments/topology_arenas_c2.py": "e0c2cb51ec2771965ef44f9494af619f9fc859e6767d0b2ea1c01a40c6050f9c",
+    "project5_symmetry/evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/evaluation/metrics.py": "7f0f51311a49d011658bf6c25360d49d9182de6a636a6f5984d473fee509fee0",
+    "project5_symmetry/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/experiments/run_ensemble_sweep.py": "9269661e153bc2056bc2ae9be980013cf6085280c5b5e9edfe30f8767a23bc4e",
+    "project5_symmetry/experiments/run_hd_invariance.py": "dba2cf6ee481ecfd2a8b4e29b37c05e74b8bb3474cb04ddd72f73eb203d7bd55",
+    "project5_symmetry/experiments/run_multi.py": "ff7814bb2edac01f5b65f958fb48257ec63f6caac9eeedbc5971ab92ab72b724",
+    "project5_symmetry/experiments/run_round3_train.py": "9dcd9732d492f4c4d1aae23cf4aedc270aee1b88243d1fb719103d171e38c8c0",
+    "project5_symmetry/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/training/dataset.py": "e6fa25ac141371192dcccd18a030925f5b11260c22331e64eaa12c1773f6014a",
+    "project5_symmetry/training/ensemble.py": "bab48f636b76970a1916c9c9079af5594f7f2770a9825ecbdc76758f159e8436",
+    "project5_symmetry/training/inits.py": "17a18ea2b2a20fa9b898601c9f0f795aa23cd6a67dd661d246aba3c32a5570f2",
+    "project7_retention/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project7_retention/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project7_retention/analysis/info_sheet.py": "2445723a0086bb9f133579fa26c6a362e42cded727430652ca6077a4e75ae96a",
+    "project7_retention/analysis/pomdp_derived.py": "a4e10fdc2acee5f340b643ba89aee289ef1d0e8ceaec25d140b88ea159e1740a",
+    "project7_retention/analysis/pomdp_quantities.py": "51a21d109fc7680c1edad313f5dd63333ec45a97523816e5d697836008b7e11d",
+    "project7_retention/analysis/retention.py": "0d0d614224d2e98b031b313cf36287690569522230a7984eafc9382d8eef8820",
+    "project7_retention/analysis/retention_l4.py": "5dcc50ad8de17ffb90f5e79fe2a06f65e8bce48282458e83c7fe5ea4e1b717bc",
+    "project7_retention/analysis/side_retention.py": "9a6b134c8fa6a9cc58b9c7cf84882fbe85ebd99b353e9739d5077255759af1bb",
+    "project7_retention/generate.py": "3c92dbf319ae7e1d4bed4db0a3af88c49bcf20f837d8859284acaa93baff696b",
+    "project7_retention/policies.py": "71ef418f08c62cef1b40ce1e29cc4996c59fa8381da55a5d207966e3aca1cb3d",
+    "project7_retention/pomdp/__init__.py": "226860e997acd6748f886c2bdbd03700543080af3ac269cb3a81158908d4dc8d",
+    "project7_retention/pomdp/calibrate.py": "3ab2c7211db8a94e74b2fde8b1d1783c44362d313070ced000f0f6e36cf49792",
+    "project7_retention/pomdp/channels.py": "c86e9834a16fa38574ab2266132912dd836698fe2849e8f69d23b43d2f0a4584",
+    "project7_retention/pomdp/derived.py": "a8eccbb1c1dba0df819be7245e0abfbe0f8b6e6389cec29da5f797f8efa3428d",
+    "project7_retention/pomdp/lagged.py": "e5dbfc6f3a0711df37ac8fd93e128858785474ec90a3aa33fbd6553533e6c180",
+    "project7_retention/pomdp/layouts.py": "77a28c4eb022e13b57eb586f5b26fb37182581082610e517d240cea41095b040",
+    "project7_retention/pomdp/matched.py": "57725c663722b643f0ae13021181c61d18b798937f887b47b92cb11fdc8a1f1f",
+    "project7_retention/pomdp/model.py": "13ced95aefaeac5cbc9eeb58700dd89cd0b33ddf94240f8c57a3a91e8c695277",
+    "project7_retention/pomdp/oracle.py": "24a0cebbadd80418a1bcf348cf4216616ac0a86952d835b5b042bc6ee01ea0b9",
+    "project7_retention/pomdp/senses.py": "12e1f36bc19f14fc9ec3e54dfdd951d5d56df986d7aa7afcae16d21dc0baeb23",
+    "project7_retention/pomdp/symmetry_worlds.py": "7089564d06433311c0fe6a9c7e6be29a5bf9b68535dbcd61e00c0616d61e7a8d",
+    "project7_retention/pomdp/terrain.py": "c3e32f0159784534c36e13a380fa5fba9f4eb4ed998a4529c9ca4a3a9fd9bad1",
+    "project7_retention/pomdp/twin_worlds.py": "d2f8b734bd9217449b1ebc114c7274bbc99dfe8ce34d6d5bd13dc87e75005e3e",
+    "project7_retention/provenance.py": "d9705b81f4f8d39455b3cfa0f7ad62f916c36ac3e4cfca8095eb58af83fa3a0e",
+    "project7_retention/rodent.py": "327c181b88ca08784fdcfe40ca5836cf56c3ea4d5cd17af25f51de17fbef5ae0",
+    "project7_retention/scenes.py": "7e492d68fc39f52f785f8d257eb822cb665b94baff035e94487fcc566cf040d6",
+    "project7_retention/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project7_retention/training/bridge.py": "094fd40785c6aa649fc86ed7a0ed0fdabdc0003dc8fba673bfc4eda0fecff338",
+    "project7_retention/training/cells.py": "d9cf8144b51a66ccd306ddd796b6bdb1ac294bf907f45ba09c0758659cf6848f",
+    "project7_retention/training/sampler.py": "6aa4fc7a379563a1caa1948cdbed83f02119815877557b2a68bb2fd291fb0ad5",
+    "project7_retention/training/train.py": "5323df5ede5a00fe8a58cc31397a18acc2aa2664a4b43436f9237c1a54e84ffa",
+    "project7_retention/worlds.py": "bd6b0ec07eaef94335a659d26c5771296d1f3a95fc51693d8a710a38226ca432",
+    "utils/Architectures.py": "2749a8956d8db49ab3612a240b4088279e4d792aec3f89e7c731c668e4711a3b",
+    "utils/CANNtools.py": "34328c5dbba392088cf6a7ece66b305a770b47c6234f4529eae77fa1c075cdfd",
+    "utils/__init__.py": "5e5299ff088bf3e4f373ce92a1945d4c39a56d90b1e5f87fe5ee1010c934355a",
+    "utils/data_schema.py": "887ef570ed1df4fce138a3ab82f3b4fdce4dc9a76f593ea4b0bdb19fe6e612a9",
+    "utils/pytorchInits.py": "7177ea3c6f245772a74837a97bc9b3ece91d0b60740ee701122dd2670cc0a54a",
+    "utils/thetaRNN.py": "560ba89618faea72df8180d0db50c0595107302b401dc9ab436374b3e6bc248b",
+    "project7_retention/analysis/cohort_stage.py": "9c57ee45a81bfb89e83cd19652ec9dbde20a1442cd9ea050e273ae50480bf5fd",
+    "tests/project7_retention/test_retention_l4.py": "892fd762f1efd2573421f12f7245f7dd60783ecdd5ac3dce44041b4fe64d9ffc"
+   },
+   "note": "retention_l4.py and every repo file it imports (static closure, imports inside functions included, 75 files), plus cohort_stage.py and tests/project7_retention/test_retention_l4.py, as on cpu-angad ~/symm/repo at writing. project5_symmetry/training/inits.py differs on the Mac only in comments and docstrings (uncommitted edits by another workstream); the cpu-angad file is hashed. Test file at writing: 40 of 40 pass on cpu-angad."
+  },
+  "count_table": {
+   "file": "~/symm/results/project7/L4_scoring_counts_20261120/count_table.csv",
+   "csv_sha256": "7a7b445be7884aa6ff8ce9d41743762571473435b68b238c6363cb120826823d",
+   "json_sha256": "649d8401fe9eeeb250f6bf633daafbc592f96f151834dee1f9cee88316390381",
+   "rule": "L4_amendment8 (each outcome at its own count; chunk 100, quota 3,000; prefix stream)"
+  },
+  "prediction_files": {
+   "L4.json": {
+    "content_sha256": "d36e19495d3e87044e47aa6417db042a6ce33dbec9ddac34bd9517f5da7cf722",
+    "file_sha256": "d5a6088b15521874f0163ae43b856ec709ae2e7bc32a0b668fcd5de40e34aee7",
+    "written_utc": "2026-11-19T12:16:13+00:00"
+   },
+   "L4_amendment1.json": {
+    "content_sha256": "cb57e08d4bf96188a728e3ea9178d7922431a8f62dc61702b4393a9e96967905",
+    "file_sha256": "ed503bd46057263544a94a7412c06d1adefcf0d0fe79172b7a9d18fe252e802a",
+    "written_utc": "2026-11-19T15:28:09+00:00"
+   },
+   "L4_amendment2.json": {
+    "content_sha256": "057de2414dd78e88783189f0d0611e796bf9239733e972c5494e0f092a8b9415",
+    "file_sha256": "11c8fb7492f14204059afa3d9948b390147e1829c5e1bae0f20674a19d612f74",
+    "written_utc": "2026-11-19T18:23:05+00:00"
+   },
+   "L4_amendment3.json": {
+    "content_sha256": "c9ed4e1893c6884bf64e0ec3bcb97b92f2697fd5dfbc7c1cd85d9e7ba46bec30",
+    "file_sha256": "9d580e46bcc05630fa5300e7e49431c9cfa9055568985f0826dec7c55af2bd3a",
+    "written_utc": "2026-11-19T20:13:02+00:00"
+   },
+   "L4_amendment4.json": {
+    "content_sha256": "77836ef4228d207bbff3cdee1e122aaad367d5350bdabc45e8823934b390e946",
+    "file_sha256": "71d53a663c48686af5ad3b66e4ca15bce56ded19ffcef55ffec300cdfb9167b0",
+    "written_utc": "2026-11-19T21:23:00+00:00"
+   },
+   "L4_amendment5.json": {
+    "content_sha256": "f12120f9683e1bcbdf3cff4a2f02bda869cbd3d1daccf5bd3670cc1b7c0dcaab",
+    "file_sha256": "480e20f0542bebfc2e72f4297be1d0ff19f7145b493731f755ef52d9a0ce44e7",
+    "written_utc": "2026-11-20T10:21:38+00:00"
+   },
+   "L4_amendment6.json": {
+    "content_sha256": "bc739c617a0890afb47b6df380f8cfd4439dedac9fbdf3d295e71b268ce22be6",
+    "file_sha256": "ae62b6bf12f805048d5fb0381bba4087d404987502188d000c4781e340b5a83f",
+    "written_utc": "2026-11-20T10:34:48+00:00"
+   },
+   "L4_amendment7.json": {
+    "content_sha256": "4a06d99484fb242889a4346825d3117798fda30dc5c9d78dcbbc2836b8cf325f",
+    "file_sha256": "a0ae66319d75701b53cd46a768c8c1db0330f98d1423c06a05d96f93e9a50a28",
+    "written_utc": "2026-11-20T12:09:33+00:00"
+   },
+   "L4_amendment8.json": {
+    "content_sha256": "7fc779a9ba671e0a9f6e9025e4da6a56bfe029c71a02d520af39aa3fb54ad4c7",
+    "file_sha256": "f18171426c79ba3837072f9123a0d1523128b983a4c360dd425eb382a004fe87",
+    "written_utc": "2026-11-20T20:28:38+00:00"
+   },
+   "L4x.json": {
+    "content_sha256": "3ef77bac4b7b18a3d5218fb890df743068968ff6c3388d3f111c7fe912f0ae4a",
+    "file_sha256": "8f2c4d869252385b2dd5f4a1d7465e7d9998242d0db2e28da4f7c02460b93b7f",
+    "written_utc": "2026-11-20T18:08:52+00:00"
+   },
+   "L4x_amendment1.json": {
+    "content_sha256": "2bb69915ee1a18e23dda3b0ac8f4f9764aa1e177e27adeb2515dd5dd27a23168",
+    "file_sha256": "dce9a3317facb33d18196d5e5857ffdccfb1c0278aca68c407f29a9f30de44b8",
+    "written_utc": "2026-11-20T18:20:29+00:00"
+   },
+   "L4d.json": {
+    "content_sha256": "ca895a76107da1cb6f2ea6d68d65e53ee7ffcc57aca2da8cbfd0ac683e1a4ea3",
+    "file_sha256": "d5d559e193b8c4d8de213bd164f65917bb7957ca544ed63b851295d976dda959",
+    "written_utc": "2026-11-19T12:18:41+00:00"
+   },
+   "L5_combination.json": {
+    "content_sha256": "a3d36b4752728df65d38bf3a9aa955f5bbfcacd7ed1267a460f17b7d12bf3a31",
+    "file_sha256": "01205607708530c7405e35506a4a008e8ceb7d9be6c2251a2c603b8034c71a63",
+    "written_utc": "2026-11-20T12:09:33+00:00"
+   }
+  },
+  "tests": {
+   "rule": "every registered test is applied unchanged to seeds 25-29, as an independent replication; the per-outcome gates of L4_amendment7 apply per cohort",
+   "L4_2_payoff_A1": {
+    "per_lag": "lag_moved and lag_discriminating",
+    "pass": "verdict 'rise': the 95% Wald interval of the slope of drho4 on log V5 lies above 0, the per-seed slope is above 0 in at least 4 of 5 seeds, and the effect over the x range is at least 0.1 (SEI); 'no useful effect' when the effect interval lies inside (-0.1, 0.1); else 'inconclusive'; the below-detectable-range rule of L4_amendment7 applies",
+    "falsified_if": "the payoff value claim fails if the verdict is not 'rise' on both lags (and the below-detectable-range rule does not apply)"
+   },
+   "L4_1_contrast_A1_and_3_value_claim": {
+    "pass": "1: as above on derived_m4 raw rho at lag 4; 3: Holm across the contrast and payoff tests (smaller p <= 0.025 and larger p <= 0.05) and 'rise' in both",
+    "cohort": "not computable if the cohort holds no contrast networks (the contrast stage is gated); reported as not computable, not as a failure"
+   },
+   "L4_4_cue_lag_A5": {
+    "per_lag": "lag_moved and lag_discriminating",
+    "pass": "'match': mean Kendall tau-b (split time against predicted rank, shortest L first) above 0, permutation p below 0.05 (10,000 within-seed permutations), tau above 0 in at least 4 of 5 seeds; split time = first checkpoint from which drho4 >= 0.1 at it and every later one (never: censored, tied last); worlds with a short lag-4 bin enter no split time",
+    "falsified_if": "'no match' on a lag"
+   },
+   "L4_6_plateau_A4": {
+    "pass": "per world and set: 'plateaued' when the 90% cluster-bootstrap interval (10,000 resamples over seeds) of the slope of log half-life per decade of updates lies inside +-log(1.2); 'still growing' when its lower end is above 0; 'inconclusive' otherwise or when more than 20% of the window's values are censored"
+   },
+   "L4_7_split_order_A5": {
+    "pass": "as A5 above, for the payoff sweep (largest V5 first) on each lag and the contrast sweep"
+   },
+   "L4_8_pooled_split_order": {
+    "pass": "L5_combination: 'match' when the mean tau on determined pairs is above 0, p below 0.05 (10,000 permutations) and tau above 0 in at least 4 of 5 seeds"
+   },
+   "L4_9_h_fit": {
+    "status": "EXPLORATORY (L5_combination); reported, never a test"
+   },
+   "L4x_10_six_lag_A5": {
+    "pass": "as A5 above across L = 6, 8, 12, 16, 24, 32 (L4x.json direction: split time rises with L), scored at 20,000 paths (L4x_amendment1); secondary: half-life against L, drho4 against L",
+    "falsified_if": "'no match' on a lag, or mean tau <= 0"
+   },
+   "L4d_T1_T2_T3_claim": {
+    "pass": "T1: slope of over_folding on log10(store) below 0 with its 95% Wald interval below 0 and the per-seed slope below 0 in at least 4 of 5 seeds; T2: at the 1,000-path store Delta above 0 with its 95% t interval (4 df) above 0 and Delta above 0 in at least 4 of 5 seeds; T3: slope of Delta on log10(store) below 0 with its 95% interval below 0; claim: T1, T2 and T3 hold in rooms_translation and in at least 2 of the 3 contrast worlds, T1 under both lag definitions",
+    "falsified_if": "at no store size does the 95% interval of Delta lie above 0 (L4d.json 'failure')",
+    "command": "none yet (see commands.L4d)"
+   }
+  },
+  "combination_with_the_original_seeds": "reported separately, side by side, never pooled. For each test: the original verdict (seeds 20-24) and the cohort verdict (seeds 25-29); the test replicates when the two verdicts are equal; a disagreement is reported as a failure to replicate, with both values. No meta-analysis and no combined p-value.",
+  "exploratory_findings_now_confirmatory": "none for figure 3: no original L4, L4x or L4d result exists at writing, so no exploratory finding has a direction to fix; section 9 (h fit) stays exploratory",
+  "scoring_order": "cohort networks are scored only after the parent confirms this file, into the output folders above, which must not exist before"
+ },
+ "content_sha256": "d92ecf02050864cabe059de23e474a0877681f817e5179f14958e23a50b981d5",
+ "written_utc": "2026-11-21T09:06:14+00:00"
+}

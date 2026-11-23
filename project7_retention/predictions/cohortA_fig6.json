@@ -1,0 +1,211 @@
+{
+ "experiment": "cohortA_fig6",
+ "written_utc": "2026-11-21T09:04:36Z",
+ "prediction": {
+  "purpose": "Confirmation cohort A for figure 6: A1 and A2 retrained with fresh seeds 25-29, identical configuration otherwise (trainer check: config diff against the original run, 0 mismatches). Scored once, after the parent confirms this file. Reported separately from the original seeds 0-4; never pooled.",
+  "seeds": {
+   "cohort": [
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "original": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "check": "2026-11-21 08:59 UTC: 1,805 config.json files under cpu-angad:~/symm/results/project7 scanned; seeds 25-29 appear only in 3 L4_pilot runs; none on an A1 or A2 world and policy (spec_hash, policy)."
+  },
+  "original_results_not_opened": "The 140 measurements of the original A1/A2 networks (fig6_20261120/networks_trained, written by the watcher by 00:29 UTC 21 November) were not opened before this file was written; no exploratory finding from them is added here.",
+  "registered_files": {
+   "A1": {
+    "file": "project7_retention/predictions/A1.json",
+    "content_sha256": "9da9da1bdb66d8c84eed337270135e0561628786213d65f0dcfe3b721f7f72e4",
+    "file_sha256": "1e977f031e4a85ece5eeefe57c6ebe711027296a3967307147fb8fa7f7590d79",
+    "written_utc": "2026-11-20T13:49:25Z"
+   },
+   "A2": {
+    "file": "project7_retention/predictions/A2.json",
+    "content_sha256": "a9284a09a1fdca508f74fd93b54f925a5dcba746b5255837c947cd3e65ac77a6",
+    "file_sha256": "f2013e5eab04b9c808236d4d4d606f90573f9446179218062311e5036c966592",
+    "written_utc": "2026-11-20T13:49:26Z"
+   },
+   "A3": {
+    "file": "project7_retention/predictions/A3.json",
+    "content_sha256": "d7a88adc28e4453b2fe8bc4cecb565ffe72a922725884d21e79d92fc0c1ca5ab",
+    "file_sha256": "f1ba1a66e872a5e4675ad432acdc72b0549aa6edb76e5a35de0d75bc81635c24",
+    "written_utc": "2026-11-20T13:49:26Z"
+   },
+   "A5": {
+    "file": "project7_retention/predictions/A5.json",
+    "content_sha256": "4d161ccd1d2a9fc1a8336d4c170668df21d4404b225f4314d9cc4f9cd07c3548",
+    "file_sha256": "9765ecc5455b208e57f959bb99eb0f9a85efb826fbc7c5c69f422a2a213c6292",
+    "written_utc": "2026-11-20T13:49:26Z"
+   },
+   "A_analysis_1": {
+    "file": "project7_retention/predictions/A_analysis_1.json",
+    "content_sha256": "aba40d7965fed2f582bafa1da1f81b6c31eaf16d5902c8f8de50f1644af62668",
+    "file_sha256": "fa79c8a436ee6f71c63562d9bd7e79ee89c9d624459d1658e7f6ab41e87722b0",
+    "written_utc": "2026-11-20T18:34:44Z"
+   }
+  },
+  "outcomes": {
+   "as_registered": "A_analysis_1.json, part a, unchanged: every outcome is the change from initialisation (ckpt_0 of the same run) to the final checkpoint, paired by seed, 95% t-interval over the 5 cohort seeds.",
+   "definitions": {
+    "rule": "Every primary outcome E1-E7 is the change from initialisation (ckpt_0 of the same run) to the final checkpoint, paired by network seed, with a 95% t-interval over the 5 seeds. Values at initialisation and after training are reported beside it.",
+    "E1": "A1: normalised SF at shared 0.25, frequent minus rare; predicted change > 0.",
+    "E2": "A1, per prior: RMSE to the SR-rows curve minus RMSE to the Bayesian curve of the network's prior; predicted change > 0 (training moves the curve toward Bayes relative to the SR). E2b (bayes_other minus bayes_own) reported, not primary.",
+    "E3": "A2 random walk: repetition, parallel_full minus radial_full; predicted change > 0.",
+    "E4": "A2 random walk: repetition, radial_const minus radial_full; predicted change > 0.",
+    "E5": "A2 random walk: repetition, compartments_const minus compartments_full; the oracle predicts no heading effect (bound 0.9908 in both); predicted change: interval includes 0.",
+    "E6": "A2 random walk: repetition, odour_shared minus odour_identity; predicted change > 0.",
+    "E7": "A5: Spearman rho between the oracle delay (discriminating lag, median at payoff onsets) and the learned split (repetition at ckpt_0 minus at the final checkpoint, per seed); 95% bootstrap interval over seeds (10,000 draws) and the exact one-sided permutation p over worlds; predicted rho < 0.",
+    "rodent_arms": "E3-E6 on the rodent-policy networks reported as secondary, compared with random-walk models (the rodent policy is not Markov, so its SR cannot be computed)."
+   },
+   "pass_rules": {
+    "E1": "confirmed when the 95% interval of the change lies above 0",
+    "E2": "per prior; confirmed when the 95% interval of the change lies above 0",
+    "E3": "random walk; confirmed when the 95% interval lies above 0",
+    "E4": "random walk; confirmed when the 95% interval lies above 0",
+    "E5": "random walk; confirmed when the 95% interval includes 0 (the oracle predicts no heading effect in parallel compartments)",
+    "E6": "random walk; confirmed when the 95% interval lies above 0",
+    "E7": "confirmed when the 95% bootstrap interval over seeds lies below 0; the exact one-sided permutation p over the six worlds is reported (smallest attainable 0.05)",
+    "any_other_result": "reported as not confirmed, with the interval; rodent-policy E3-E6 secondary"
+   },
+   "repetition_rule": "v2: twins.repetition_index with MIN_ACTIVE = 0.1 and THRESHOLD = 0.1. A unit is active in a compartment when its peak there is at least 0.1 x the 95th percentile of all unit peaks; a compartment pair enters the unit's mean only when the unit is active in one or both (the 1 Hz rule of Grieves et al. 2016, Harland et al. 2017, Duvelle et al. 2021, made population-relative); then maps are divided by the unit peak and floored at 0.1.",
+   "a2_contrasts": "E3-E6 are reported minus their initialisation values (the learning change, part a); the raw trained contrasts are secondary.",
+   "e7_worlds": {
+    "primary": [
+     "morph_rare",
+     "morph_frequent",
+     "compartments_full",
+     "compartments_const",
+     "odour_identity",
+     "odour_shared"
+    ],
+    "primary_delays": {
+     "morph_rare": 0.0,
+     "morph_frequent": 0.0,
+     "compartments_full": 5.0,
+     "compartments_const": 5.0,
+     "odour_identity": 1.0,
+     "odour_shared": 5.0
+    },
+    "secondary_A3": "E7 with the A3 worlds added (cue_delay_0/5/10/20), computed only if A3 networks exist (A3 is in the last queue tier and may be deferred). The A3 network statistic (repetition between near and far rate maps over the bins whose symbol is the same in both trial types) is not yet implemented in figure6.py; it is implemented and validated on a known answer before any A3 network is scored.",
+    "secondary_delays": {
+     "cue_delay_0": 6.0,
+     "cue_delay_5": 15.0,
+     "cue_delay_10": 23.0,
+     "cue_delay_20": 39.0
+    },
+    "secondary_A3_cohort": "computed only if cohort A3 networks exist; the A3 network statistic must be added in a new, separately hashed module and frozen in a further amendment before any A3 network (original or cohort) is scored; figure6.py stays frozen"
+   },
+   "falsifying_outcome": "Falsifying outcome: the claim fails if learning splits the distinction no less where the ideal observer's delay is long than where it is immediate (the E7 interval includes zero or lies above it)."
+  },
+  "commands": [
+   "cd ~/symm/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=.",
+   "COHORT_ROOTS = the cohort-A output folders of the trainer (one per instance, each holding runs/A1 and runs/A2); none of them may contain an original run",
+   "mkdir ~/symm/results/project7/fig6_cohortA_20261121  (must not exist before)",
+   "check (abort on failure): every config.json under $COHORT_ROOTS/runs/{A1,A2}/*/seed_* has seed in 25-29, and the counts are 10 A1 and 60 A2 networks with ckpt_final.pt and ckpt_0.pt",
+   "check (abort on failure): sha256 of figure6.py, twins.py, models/successor.py, models/bayes_hmm.py, pomdp/twin_worlds.py and the two test files equal the values below; for every other module a changed hash is listed in the report; worlds are rebuilt by training.bridge.world_from_entry, which refuses a changed spec_hash",
+   "nice -n 19 ~/symm/venv/bin/python -m pytest -q -p no:cacheprovider tests/project7_retention/test_figure6.py tests/project7_retention/test_twins.py   (must pass: 25 passed at freeze)",
+   "nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/figure6.py collect --mirrors $COHORT_ROOTS --models ~/symm/results/project7/fig6_20261120/models --twins ~/symm/results/project7/twins_20261120/results_v3 --out ~/symm/results/project7/fig6_cohortA_20261121/networks",
+   "nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/figure6.py figure --networks ~/symm/results/project7/fig6_cohortA_20261121/networks --models ~/symm/results/project7/fig6_20261120/models --twins ~/symm/results/project7/twins_20261120/results_v3 --step final --init-step 0 --out ~/symm/results/project7/fig6_cohortA_20261121/figure"
+  ],
+  "code": {
+   "host": "cpu-angad:~/symm/repo",
+   "modules_sha256": {
+    "project5_symmetry/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/analysis/ceiling_exact.py": "2c46da7e0d8abd62550b30518fe56191878233d20dfab1b5e375bb7c8c146217",
+    "project5_symmetry/analysis/isotypic.py": "8b78999290e3d929ae66ec32591b5bde3e7f49aee5a0452606c88219d4d33bf2",
+    "project5_symmetry/analysis/run_compartments.py": "0233c76f220c510e704b0da515311c9aba3fef1193b55b492cb3726df515b539",
+    "project5_symmetry/analysis/run_phase_decoding.py": "2567f2db9516bca3b07ca0779aabbb36cc28c6aaa72f22b4dc23865f85bc4859",
+    "project5_symmetry/analysis/run_spectrum.py": "b93eb2620b4ae9e5ee4eaf8cb3138da464425121ed43446b90192a9b0a6d1a4e",
+    "project5_symmetry/environments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/environments/arena.py": "5cbe43c5629e50e13d18efecb1f8d0c9280e3146f92594fd986e69e17a4297fd",
+    "project5_symmetry/environments/cityblock.py": "b00aa003c51990c282c1e1d3a4fca65e8775c17cd2745c58bb0d02ba517ddc2b",
+    "project5_symmetry/environments/compartment4.py": "aa603e781e4cf29eac9ea17c9addd34939c0299ad7c054a6578e30c9062bb5fe",
+    "project5_symmetry/environments/compartment_arenas.py": "5f6ede8da2971be43fd8609fdf3800d66819135e768a14ea085ce9aee63b3c58",
+    "project5_symmetry/environments/generate_trajectories.py": "b7166ab5a20ec1902c33183e3aec32d84e0c70d8afcff95e8a47017738e7e5b5",
+    "project5_symmetry/environments/hd_encodings.py": "ea550f52106cfe01e785b6a7e458c7f3a455489d8e70b84ba336f51dc8d0a5b6",
+    "project5_symmetry/environments/topology_arenas.py": "1b85be334328c6fad0e1ac2f60efcc41d121d34bcb8255834c39f80fe484a0a4",
+    "project5_symmetry/environments/topology_arenas_c2.py": "e0c2cb51ec2771965ef44f9494af619f9fc859e6767d0b2ea1c01a40c6050f9c",
+    "project5_symmetry/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/experiments/run_ensemble_sweep.py": "9269661e153bc2056bc2ae9be980013cf6085280c5b5e9edfe30f8767a23bc4e",
+    "project5_symmetry/experiments/run_hd_invariance.py": "dba2cf6ee481ecfd2a8b4e29b37c05e74b8bb3474cb04ddd72f73eb203d7bd55",
+    "project5_symmetry/experiments/run_multi.py": "ff7814bb2edac01f5b65f958fb48257ec63f6caac9eeedbc5971ab92ab72b724",
+    "project5_symmetry/experiments/run_round3_train.py": "9dcd9732d492f4c4d1aae23cf4aedc270aee1b88243d1fb719103d171e38c8c0",
+    "project5_symmetry/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/training/dataset.py": "e6fa25ac141371192dcccd18a030925f5b11260c22331e64eaa12c1773f6014a",
+    "project5_symmetry/training/ensemble.py": "bab48f636b76970a1916c9c9079af5594f7f2770a9825ecbdc76758f159e8436",
+    "project5_symmetry/training/inits.py": "17a18ea2b2a20fa9b898601c9f0f795aa23cd6a67dd661d246aba3c32a5570f2",
+    "project7_retention/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project7_retention/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project7_retention/analysis/figure6.py": "35c943a8e273eba057aec3650400271e1765f7e778993d36a7c7bbdd19fd883b",
+    "project7_retention/analysis/symmetry_part1.py": "6ff77ddfe615e46eebbc10434d3e085c55c8724ecd1ad9a9dd02f9d6a64c4e0b",
+    "project7_retention/analysis/twins.py": "d56ed8b726970d15d28cbda666c03518337d398d97b75e13525d4281f0a22f77",
+    "project7_retention/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project7_retention/models/bayes_hmm.py": "87ccd98e9cc840054c3d02b1a170efb74522994c099bb0e3d1725a6b712031fc",
+    "project7_retention/models/successor.py": "75eb6d14e24b58bcfd644cf7b549d710073a00d7b6247a864979740119e506d4",
+    "project7_retention/policies.py": "71ef418f08c62cef1b40ce1e29cc4996c59fa8381da55a5d207966e3aca1cb3d",
+    "project7_retention/pomdp/__init__.py": "226860e997acd6748f886c2bdbd03700543080af3ac269cb3a81158908d4dc8d",
+    "project7_retention/pomdp/calibrate.py": "3ab2c7211db8a94e74b2fde8b1d1783c44362d313070ced000f0f6e36cf49792",
+    "project7_retention/pomdp/channels.py": "c86e9834a16fa38574ab2266132912dd836698fe2849e8f69d23b43d2f0a4584",
+    "project7_retention/pomdp/layouts.py": "77a28c4eb022e13b57eb586f5b26fb37182581082610e517d240cea41095b040",
+    "project7_retention/pomdp/model.py": "13ced95aefaeac5cbc9eeb58700dd89cd0b33ddf94240f8c57a3a91e8c695277",
+    "project7_retention/pomdp/oracle.py": "24a0cebbadd80418a1bcf348cf4216616ac0a86952d835b5b042bc6ee01ea0b9",
+    "project7_retention/pomdp/senses.py": "12e1f36bc19f14fc9ec3e54dfdd951d5d56df986d7aa7afcae16d21dc0baeb23",
+    "project7_retention/pomdp/twin_worlds.py": "d2f8b734bd9217449b1ebc114c7274bbc99dfe8ce34d6d5bd13dc87e75005e3e",
+    "project7_retention/provenance.py": "d9705b81f4f8d39455b3cfa0f7ad62f916c36ac3e4cfca8095eb58af83fa3a0e",
+    "project7_retention/rodent.py": "327c181b88ca08784fdcfe40ca5836cf56c3ea4d5cd17af25f51de17fbef5ae0",
+    "project7_retention/scenes.py": "7e492d68fc39f52f785f8d257eb822cb665b94baff035e94487fcc566cf040d6",
+    "project7_retention/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project7_retention/training/bridge.py": "094fd40785c6aa649fc86ed7a0ed0fdabdc0003dc8fba673bfc4eda0fecff338",
+    "project7_retention/training/train.py": "5323df5ede5a00fe8a58cc31397a18acc2aa2664a4b43436f9237c1a54e84ffa",
+    "project7_retention/worlds.py": "bd6b0ec07eaef94335a659d26c5771296d1f3a95fc51693d8a710a38226ca432",
+    "utils/__init__.py": "5e5299ff088bf3e4f373ce92a1945d4c39a56d90b1e5f87fe5ee1010c934355a",
+    "utils/Architectures.py": "2749a8956d8db49ab3612a240b4088279e4d792aec3f89e7c731c668e4711a3b",
+    "utils/CANNtools.py": "34328c5dbba392088cf6a7ece66b305a770b47c6234f4529eae77fa1c075cdfd",
+    "utils/agent.py": "df879dc9beed842b0d891d5dde794a3de7800bc51d348824e71bbdf4a6ab2f89",
+    "utils/data_schema.py": "887ef570ed1df4fce138a3ab82f3b4fdce4dc9a76f593ea4b0bdb19fe6e612a9",
+    "utils/pytorchInits.py": "7177ea3c6f245772a74837a97bc9b3ece91d0b60740ee701122dd2670cc0a54a",
+    "utils/thetaRNN.py": "560ba89618faea72df8180d0db50c0595107302b401dc9ab436374b3e6bc248b"
+   },
+   "tests_sha256": {
+    "tests/project7_retention/test_figure6.py": "faa9dd5e542ed0699833c69d8213f3864ffdd5a2e4a6d30bd1ba68590e877c01",
+    "tests/project7_retention/test_twins.py": "a05f43d651e09d75c50832506bfcd592ed640cc10fe30f3e583616377d492ba7"
+   },
+   "tests_at_freeze": "25 passed (test_figure6.py, test_twins.py), cpu-angad, 2026-11-21 ~09:10 UTC",
+   "mac_difference": "project5_symmetry/training/inits.py differs between the Mac and the host; host hash recorded",
+   "revision": null
+  },
+  "inputs_sha256": {
+   "~/symm/results/project7/fig6_20261120/models/a1_model_repetition.json": "f77af8290b14d7d1a1d55b6833de752075c953abef88ffae96a4a9aca6722bf3",
+   "~/symm/results/project7/fig6_20261120/models/a2_rates_compartments_const.npz": "2f2a627d71f66c5fc7c52ee1475165199053a438c90a23817ccffaf60e7d1173",
+   "~/symm/results/project7/fig6_20261120/models/a2_rates_compartments_full.npz": "44012723f98e1591853beac14d850e1538d347cf71ffa379bb9ff912c4d18e25",
+   "~/symm/results/project7/fig6_20261120/models/a2_rates_odour_identity.npz": "6760dfdd7a1afd05aa8714c8138d9531f74a8261faf78c2c004b80744d33231f",
+   "~/symm/results/project7/fig6_20261120/models/a2_rates_odour_shared.npz": "7e67a416310f3b425c94bf60c2109ff554a7348879d15c07977ca24861ac55c2",
+   "~/symm/results/project7/fig6_20261120/models/a2_rates_radial_const.npz": "a4bfd958dde4a495197951b782ed23f872a87bf98e9ecd48cdffa761c2eed49a",
+   "~/symm/results/project7/fig6_20261120/models/a2_rates_radial_full.npz": "141e7bd97fc83c6273b4d4975271acade1619546be11bf90c3d99fbd26314fea",
+   "~/symm/results/project7/twins_20261120/results_v3/a1.json": "de2c9c611ca87c2c72715c6fb768247f9095fb155dff3f2ac59ec68664456b7c",
+   "~/symm/results/project7/twins_20261120/results_v3/compartments_full.json": "300d0ec887469b10b229e113042549840e12295f9bf1461391a101b5d38f5804",
+   "~/symm/results/project7/twins_20261120/results_v3/compartments_const.json": "1fceb30fbbcc29f705c76f5e05b1d324aa72d1346c903d25ed158c3234654a2b",
+   "~/symm/results/project7/twins_20261120/results_v3/radial_full.json": "2514df9dd874ccdc9407170582fe15e56adf4426dc7a695fb588c242ca7df13f",
+   "~/symm/results/project7/twins_20261120/results_v3/radial_const.json": "de3deee2b20a30a98e6149f32768696124f9d2791626c7b157412ead4ccf386a",
+   "~/symm/results/project7/twins_20261120/results_v3/odour_identity.json": "002940635fbec5bdda8270aa67bccf47c38656060e8279e47d76e44606369d63",
+   "~/symm/results/project7/twins_20261120/results_v3/odour_shared.json": "cb75f46504cffadbef373c840bc319b30f0d38a659fd2f5a81e3849a377a4833",
+   "~/symm/results/project7/twins_20261120/results_v3/a3_extend0.json": "cb9a475307e036d6ddf464acb5fe3b6dbad748ad377265a7b8bda4b2a4cd419e",
+   "~/symm/results/project7/twins_20261120/results_v3/a3_extend10.json": "7f5ec56cc8c81c226271cc29ac90b1029e8084a5d9ff60e85a396776e0dcc337",
+   "~/symm/results/project7/twins_20261120/results_v3/a3_extend20.json": "48a2083ab72ec795de3ac143ff878ef192b0d7f9703c8636b931f0b6d55327ef",
+   "~/symm/results/project7/twins_20261120/results_v3/a3_extend5.json": "6c2c25281f65c8d40da90761f4fca684d49483e513fd5a3aa80f276dadb3cf79"
+  },
+  "animal_comparison": "project5_symmetry/Report/CITATION_PROVENANCE.md, section \"Figure 6 animal comparison values\" (2026-11-21); reported beside the cohort results, not a pass rule"
+ },
+ "entries": {},
+ "content_sha256": "88b2ecee653414db9edc6b50ba8fb1f8b9b2502309db0e499a9678669e1d33a3"
+}

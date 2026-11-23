@@ -1,0 +1,192 @@
+{
+ "content_sha256": "ece7fe6853d12e57cb6c768931369e21f2c4bb0aa9303b032989ae9d6ebd2cb2",
+ "experiment": "L_causal_rooms",
+ "prediction": {
+  "experiment": "L_causal_rooms: causal use of the retained side code in the 8 translated-room networks (ablation and patching)",
+  "question": "When the hidden state is changed along the side subspace only, does the network rollout prediction change as the ideal observer says it should, while predictions that do not depend on side stay put? Decoding (L3) shows that side is retained with a 16-step half-life; it does not show that the network uses it.",
+  "networks": "cpu-angad:~/symm/scratch/p7_side_inputs/runs_l40s/j3_comp/compartment/translation/seed_{20..27}/ckpt_80000.pt; no L4 network",
+  "target": "side (A or B; equal to derived_m4 inside its alias groups in this world)",
+  "data": {
+   "heldout": "rooms_translation, bridge.paths key (HELDOUT_STREAM,), paths 0..9,999 of 200 steps; donor paths 0..1,999; recipient paths 2,000..9,999; quota 1,500 anchors per lag bin per set, filled in path order",
+   "fit": "subspaces fitted on training paths only: the store, first 2,000 paths in side_retention.collect_side order; L3's eligible rule with the r2 oracle record (side cell, silent, bound >= 0.99, lag_discriminating >= 0)",
+   "oracle_record": "cpu-angad:~/symm/results/project7/causal_rooms_20261120/oracle_anchors.npz, sha256 ddecf274aa3e0fcbbaf4655f42c8b3f3fe3aa2c004674c7c784bd4e6e203e8de",
+   "anchors_kept_by_lag_bin": {
+    "value": {
+     "0-0": 0,
+     "1-1": 1500,
+     "2-2": 1500,
+     "3-3": 1500,
+     "4-4": 1500,
+     "5-5": 1500,
+     "6-6": 1500,
+     "7-7": 1498,
+     "8-8": 1309,
+     "9-9": 1131,
+     "10-10": 953,
+     "11-15": 1500,
+     "16-20": 1291,
+     "21-30": 834,
+     "31-50": 455,
+     "51-100": 666,
+     "101-1000000": 472
+    },
+    "zero": {
+     "0-0": 0,
+     "1-1": 1500,
+     "2-2": 1500,
+     "3-3": 1500,
+     "4-4": 1500,
+     "5-5": 1500,
+     "6-6": 1500,
+     "7-7": 1500,
+     "8-8": 1500,
+     "9-9": 1500,
+     "10-10": 1500,
+     "11-15": 1500,
+     "16-20": 1500,
+     "21-30": 1500,
+     "31-50": 1500,
+     "51-100": 1500,
+     "101-1000000": 1500
+    },
+    "donor": {
+     "0-0": 0,
+     "1-1": 72,
+     "2-2": 96,
+     "3-3": 104,
+     "4-4": 117,
+     "5-5": 132,
+     "6-6": 147,
+     "7-7": 172,
+     "8-8": 211,
+     "9-9": 258,
+     "10-10": 302,
+     "11-15": 776,
+     "16-20": 1017,
+     "21-30": 1222,
+     "31-50": 1189,
+     "51-100": 1183,
+     "101-1000000": 1184
+    }
+   },
+   "anchors_before_quota": {
+    "value": [
+     0,
+     7766,
+     4853,
+     3169,
+     2226,
+     1916,
+     1721,
+     1498,
+     1309,
+     1131,
+     953,
+     3100,
+     1291,
+     834,
+     455,
+     666,
+     472
+    ],
+    "zero": [
+     0,
+     5844,
+     5383,
+     4977,
+     4617,
+     4262,
+     3976,
+     3726,
+     3531,
+     3355,
+     3191,
+     14197,
+     12547,
+     22728,
+     40275,
+     74779,
+     53105
+    ],
+    "donor": [
+     0,
+     3537,
+     2655,
+     2160,
+     1804,
+     1654,
+     1503,
+     1378,
+     1270,
+     1177,
+     1095,
+     4577,
+     3600,
+     6139,
+     10510,
+     19259,
+     13695
+    ]
+   }
+  },
+  "code": {
+   "module": "project7_retention/analysis/causal_geometry.py",
+   "sha256": "c75de3189540b73862c9f9693eb4572aa25434289c0d2eb012c675b60b81e455",
+   "tests": "tests/project7_retention/test_causal_geometry.py",
+   "tests_sha256": "aa3b162b8081db984162034d2ad31087a7ac65ae69c00777b189dd3366b14819"
+  },
+  "definitions": {
+   "anchor": "one held-out path and step t (0..194); rollout = the network prediction of views t+1..t+5 from h_t (zero view input, action inputs act[t+1..t+5])",
+   "E": "squared error of a rollout, mean over 5 horizons and 147 pixels",
+   "V": "oracle value of side at t under the network conditioning: mean over horizons and pixels of (q - q_reset)^2, q the ideal-observer rollout prediction, q_reset the same after reset of the side belief (w = p_t L_t)",
+   "dq": "q_twin - q, q_twin the ideal prediction from the belief with every side state moved to its twin",
+   "lag": "oracle side lag_discriminating (secondary clock, steps since the last observation that tells twins apart)",
+   "eligible": "side cell, oracle bound on side >= 0.99, lag >= 1; value set V > 1e-12, zero set V <= 1e-12",
+   "subspaces": "side1: pooled difference of per-cell class means, unit length; sidek: top-k singular vectors of the per-cell differences, k smallest reaching 90% of their squared norm, at most 16; pos1, posk: top 1 or k principal directions of the per-cell midpoints; rand1, randk: 20 isotropic random orthonormal draws; ract1: 20 random directions from N(0, Sigma) of the fit states (secondary)",
+   "ablation": "h - (h - mu) Q Q^T, mu the balanced mean of the per-cell midpoints (mean ablation)",
+   "patch": "h + (h_donor - h) Q Q^T; donor twin = a donor-path state of the twin state (same cell and heading, other side), same lag bin; donor same = a donor-path state of the recipient state, same lag bin; full = whole state replaced by the twin donor (ceiling)",
+   "R": "sum(E_ablated - E_none) / sum(V) over value anchors: 1 = all of side's predictive value lost",
+   "Z": "mean(E_ablated - E_none) over zero anchors / mean(V) over value anchors with lag 1..30",
+   "F": "sum((p_patched - p_none) . dq) / sum(dq . dq) over value anchors with both donors: fraction of the oracle A-to-B difference reproduced",
+   "OFF_ON": "mean squared prediction change on components with |dq| <= 1e-9 (OFF) and above it (ON)"
+  },
+  "primary": {
+   "outcome": "D_side1 = R(side1) - mean R(rand1) over the 20 draws, pooled over value anchors with lag 1..30, per network",
+   "rule": "effect present if the 95% t-interval over the 8 networks lies above 0; no useful effect if it lies inside (-0.1, 0.1); else inconclusive"
+  },
+  "secondary": {
+   "same_rule": [
+    "D_sidek = R(sidek) - mean R(randk)",
+    "Fd_side1 = F(side1) - mean F(rand1)",
+    "Fd_sidek = F(sidek) - mean F(randk)",
+    "Fd_side1_vs_same = F(side1) - F(same-room side1 patch)"
+   ],
+   "specificity": "Zd_side1 = Z(side1) - mean Z(rand1) on zero anchors (and Zd_sidek). Prediction: no useful effect (interval inside (-0.1, 0.1)). A claim of specific causal use of side needs D_side1 present and Zd_side1 no useful effect.",
+   "position_control": "D_pos1, Zd_pos1 reported without a verdict; expectation: position ablation costs on both value and zero anchors (non-specific damage)",
+   "position_stays_put": "OFF and ON of the side1 patch against the same-room patch, reported descriptively",
+   "ceiling": "F(full) reported: what a whole-state swap with the twin donor reproduces",
+   "variance_matched": "D_side1_vs_ract = R(side1) - mean R(ract1), reported without a verdict"
+  },
+  "lag": {
+   "bins": "stage2_retention.BINS with lo >= 1; a bin is reported for a network with >= 200 value anchors; a median over networks needs >= 6 networks",
+   "causal_half_life": "per network, first lag (stage2 half_lag interpolation on bin mean lags) where D_side1(bin) / D_side1(first reported bin) falls below 0.5; inf if it never does (censored at the last reported lag); NaN if the first value is not positive. Same for D_sidek and Fd_side1",
+   "comparison": "decoding half-life of side on the secondary clock, per network, L3 run2 L3_per_network.csv column half_side_secondary (store paths, n = 8)",
+   "rule": "clock_verdict: different clock (causal longer) if causal half-life or its censoring lag exceeds 1.5 x decoding in >= 6 networks; causal shorter if below decoding / 1.5 in >= 6; same clock if >= 6 finite ratios, at most 1 censored, and the 95% t-interval of log(causal / decoding) lies inside (-ln 1.5, ln 1.5); else inconclusive; fewer than 6 networks with a value: not computable. Applied to D_side1 (headline), D_sidek and Fd_side1"
+  },
+  "validation": "synthetic linear RNN with a planted side direction (tests): used code R(side1) 1.021, random R 0.010, F(side1) 1.0005, F(same) -0.0002, F(random) -0.0026; decodable but unused code R 0.002, F 0.0009; cell-specific code R(side1) 0.220, R(sidek) 1.001 (k = 4). Oracle q and q_reset reproduce retention_l4.rollout_errors E_io and E_mem to 1e-12",
+  "limits": [
+   "mean ablation along a linear subspace; a nonlinear side code outside sidek is not removed, so a null does not show the network ignores side",
+   "the rollout predicts views only; the network has no payoff output in this world, so \"payoff\" outcomes are the views whose oracle prediction depends on side",
+   "the decoding half-life comes from store paths, the causal half-life from held-out paths",
+   "secondary outcomes are not corrected for multiplicity"
+  ],
+  "conduct": [
+   "all 8 networks enter every verdict; if a network job fails it is reported as a failure, and a verdict on the remaining networks is computed only with at least 6 and labelled as such",
+   "random subspaces and donor draws use numpy default_rng([seed, 0xCA05A1]); no rerun with changed settings; a crashed job is rerun once with the same settings",
+   "the oracle record was written by an earlier version of causal_geometry.py (sha256 bfeb5b28060a6be145b102035aaba3b00ff514f8c87739b1db5e8f83ab267d58); the version registered here adds clock_verdict and the aggregate rows only; the oracle and network functions are unchanged",
+   "every job: 4 threads, nice 19, under 2 GB, heartbeat files, at most 3 jobs at once"
+  ],
+  "written_before": "no network was intervened on (no network stage run) when this file was written; the oracle stage (no network) had run"
+ },
+ "written_utc": "2026-11-20T12:58:20+00:00"
+}

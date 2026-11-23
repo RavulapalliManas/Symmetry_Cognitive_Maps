@@ -1,0 +1,141 @@
+{
+ "experiment": "A4",
+ "written_utc": "2026-11-20T13:49:26Z",
+ "prediction": {
+  "policies": [
+   "random_walk",
+   "rodent"
+  ],
+  "direction": "Box identity is decodable from the hidden state above chance and rises with steps since entry; it is higher with distal cues than without.",
+  "primary_measure": "cross-validated linear decoding accuracy of box (4 classes) at 1-10 and 21-30 steps since entry; with cues > without, one-sided sign test over 5 seeds per policy; cross-box repetition index reported against Duvelle et al. (median cross-box r 0.10)",
+  "oracle": "~/symm/results/project7/twins_20261120/results_v2/four_rooms_full.json, four_rooms_const.json (bound_since_entry)",
+  "note": "Distal cues enter as the allocentric heading signal (no parallax); boxes 5 x 5 cells.",
+  "seeds": "5 per world per policy",
+  "networks": 20,
+  "gpu_hours_at_800_per_s": 0.556,
+  "trainer_note": "training.policy 'rodent' needs the trainer to draw paths with project7_retention.rodent.paths; entries rebuild through training.bridge.world_from_entry (layouts.make dispatches the twins)"
+ },
+ "entries": {
+  "four_rooms_full": {
+   "document": {
+    "params": {
+     "family": "four_rooms",
+     "side": 5,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "5cbff4f3b49ce5a6e2f99ebcadb1e0e12298e99b2772d161b2861313162e2367",
+    "tag": "four_rooms_full"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "four_rooms_full_rodent": {
+   "document": {
+    "params": {
+     "family": "four_rooms",
+     "side": 5,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "5cbff4f3b49ce5a6e2f99ebcadb1e0e12298e99b2772d161b2861313162e2367",
+    "tag": "four_rooms_full_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "rodent"
+   }
+  },
+  "four_rooms_const": {
+   "document": {
+    "params": {
+     "family": "four_rooms",
+     "side": 5,
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "bffafc6dac94c464ef883410a40014bddbcf76b16c2a08127061a36cd96bb851",
+    "tag": "four_rooms_const"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "four_rooms_const_rodent": {
+   "document": {
+    "params": {
+     "family": "four_rooms",
+     "side": 5,
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "bffafc6dac94c464ef883410a40014bddbcf76b16c2a08127061a36cd96bb851",
+    "tag": "four_rooms_const_rodent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "rodent"
+   }
+  }
+ },
+ "content_sha256": "5d524564b25ede540c50d71b62695d196475603e047af0617ec104afc912701e"
+}

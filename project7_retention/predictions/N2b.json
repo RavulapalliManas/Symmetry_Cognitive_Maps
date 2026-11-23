@@ -1,0 +1,268 @@
+{
+ "experiment": "N2b",
+ "status": "light prediction (brief 20 Nov 2026; parent fix 2 of 20 Nov), written before training",
+ "question": "Does the map lose a distinction with the steps elapsed since the evidence, or with the distance moved? The rodent is slower than the paper walk, so in N2 delay in steps partly measures speed.",
+ "arm": "the paper walk with an added stay probability p per world (rodent.policy_paths \"random_walk_stay<p>\"), p set so its moves per step equal the rodent's: {\"arena_c4\": \"random_walk_stay0.433\", \"rooms_translation\": \"random_walk_stay0.319\", \"compartments\": \"random_walk_stay0.221\"}",
+ "compared_with": "the N2 networks (random_walk, rodent, rodent_no_home, rodent_no_wall), same worlds, seeds and training",
+ "oracle_before_training": {
+  "source": "/home/manasvenkatasairavulapalli/symm/results/project7/part4_20261120/oracle_v4/oracle_delays.json",
+  "movement_source": "/home/manasvenkatasairavulapalli/symm/results/project7/part4_20261120/movement_v5/movement.json",
+  "n_paths": 500,
+  "T": 200,
+  "values": {
+   "arena_c4|random_walk": {
+    "moves_per_step": 0.471,
+    "bound": 1.0,
+    "steps_primary_median": NaN,
+    "steps_secondary_median": NaN,
+    "cells_primary_median": NaN,
+    "cells_secondary_median": NaN,
+    "n_onsets_with_delay": 0
+   },
+   "arena_c4|rodent": {
+    "moves_per_step": 0.267,
+    "bound": 1.0,
+    "steps_primary_median": NaN,
+    "steps_secondary_median": NaN,
+    "cells_primary_median": NaN,
+    "cells_secondary_median": NaN,
+    "n_onsets_with_delay": 0
+   },
+   "arena_c4|rodent_no_home": {
+    "moves_per_step": 0.346,
+    "bound": 1.0,
+    "steps_primary_median": NaN,
+    "steps_secondary_median": NaN,
+    "cells_primary_median": NaN,
+    "cells_secondary_median": NaN,
+    "n_onsets_with_delay": 0
+   },
+   "arena_c4|rodent_no_wall": {
+    "moves_per_step": 0.271,
+    "bound": 1.0,
+    "steps_primary_median": NaN,
+    "steps_secondary_median": NaN,
+    "cells_primary_median": NaN,
+    "cells_secondary_median": NaN,
+    "n_onsets_with_delay": 0
+   },
+   "arena_c4|random_walk_stay0.433": {
+    "moves_per_step": 0.268,
+    "bound": 1.0,
+    "steps_primary_median": NaN,
+    "steps_secondary_median": NaN,
+    "cells_primary_median": NaN,
+    "cells_secondary_median": NaN,
+    "n_onsets_with_delay": 0
+   },
+   "rooms_translation|random_walk": {
+    "moves_per_step": 0.302,
+    "bound": 0.691,
+    "steps_primary_median": 40.0,
+    "steps_secondary_median": 3.0,
+    "cells_primary_median": 10.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 516
+   },
+   "rooms_translation|rodent": {
+    "moves_per_step": 0.202,
+    "bound": 0.677,
+    "steps_primary_median": 86.5,
+    "steps_secondary_median": 5.0,
+    "cells_primary_median": 11.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 536
+   },
+   "rooms_translation|rodent_no_home": {
+    "moves_per_step": 0.265,
+    "bound": 0.689,
+    "steps_primary_median": 43.0,
+    "steps_secondary_median": 4.0,
+    "cells_primary_median": 7.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 502
+   },
+   "rooms_translation|rodent_no_wall": {
+    "moves_per_step": 0.218,
+    "bound": 0.65,
+    "steps_primary_median": 93.5,
+    "steps_secondary_median": 4.0,
+    "cells_primary_median": 13.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 770
+   },
+   "rooms_translation|random_walk_stay0.319": {
+    "moves_per_step": 0.203,
+    "bound": 0.68,
+    "steps_primary_median": 50.0,
+    "steps_secondary_median": 4.0,
+    "cells_primary_median": 8.5,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 364
+   },
+   "compartments|random_walk": {
+    "moves_per_step": 0.241,
+    "bound": 0.96,
+    "steps_primary_median": 80.0,
+    "steps_secondary_median": 3.0,
+    "cells_primary_median": 17.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 4699
+   },
+   "compartments|rodent": {
+    "moves_per_step": 0.186,
+    "bound": 0.959,
+    "steps_primary_median": 87.0,
+    "steps_secondary_median": 3.0,
+    "cells_primary_median": 15.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 4298
+   },
+   "compartments|rodent_no_home": {
+    "moves_per_step": 0.256,
+    "bound": 0.974,
+    "steps_primary_median": 83.0,
+    "steps_secondary_median": 3.0,
+    "cells_primary_median": 20.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 5028
+   },
+   "compartments|rodent_no_wall": {
+    "moves_per_step": 0.222,
+    "bound": 0.972,
+    "steps_primary_median": 90.0,
+    "steps_secondary_median": 3.0,
+    "cells_primary_median": 20.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 5586
+   },
+   "compartments|random_walk_stay0.221": {
+    "moves_per_step": 0.188,
+    "bound": 0.95,
+    "steps_primary_median": 80.0,
+    "steps_secondary_median": 4.0,
+    "cells_primary_median": 13.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 3807
+   }
+  }
+ },
+ "primary_measure": "as N2: translated rooms, aliasing gap of side at payoff onsets of held-out paths of the network's own policy, one value per network",
+ "direction": "translated rooms: if the step clock governs, the gap of the speed-matched walk is larger than the paper walk's (primary-lag median 50 against 40 steps; secondary 4 against 3) and smaller than the rodent's (86.5 steps); if distance governs, it is the smallest of the three (8.5 cells against 10 and 11). Prediction: the step clock (the network forgets per update of its recurrent state).",
+ "falsified_if": "the speed-matched walk's gap is not above the paper walk's by more than the seed spread",
+ "power_note": "the step difference against the paper walk is small (50 against 40 primary, 4 against 3 secondary); a null result here is weak evidence",
+ "n2_update": "N2.json quoted delays from oracle_v3 (before the RatInABox collision fix of 20 Nov). After the fix (oracle_v4, same paths and keys): rooms primary-lag medians 40 (random_walk), 86.5 (rodent), 43 (rodent_no_home), 93.5 (rodent_no_wall). The N2 direction is unchanged.",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "training": {
+  "hidden": 500,
+  "k": 5,
+  "n_steps": 80000,
+  "log_ckpts": 20,
+  "init": "seed",
+  "source": "online"
+ },
+ "entries": {
+  "N2b_arena_c4_speed_matched_walk": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21",
+    "tag": "N2b_arena_c4_speed_matched_walk"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "online",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "policy": "random_walk_stay0.433"
+   }
+  },
+  "N2b_rooms_translation_speed_matched_walk": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "mode": "translation",
+     "side": 6,
+     "tint_b": 0.0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "81a60bcce7d02714413e705aa11b33837eedafe00d16ce5f240c55bdef701eaf",
+    "tag": "N2b_rooms_translation_speed_matched_walk"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "online",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "policy": "random_walk_stay0.319"
+   }
+  },
+  "N2b_compartments_speed_matched_walk": {
+   "document": {
+    "params": {
+     "family": "compartments",
+     "n": 4,
+     "width": 3,
+     "depth": 4,
+     "corridor": 2,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "f8f8771a4261390bebfe9dd76a7ac01133fd760f6656c8ac2755130807a7ba95",
+    "tag": "N2b_compartments_speed_matched_walk"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "online",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "policy": "random_walk_stay0.221"
+   }
+  }
+ },
+ "written_utc": "2026-11-20T15:12:48Z"
+}

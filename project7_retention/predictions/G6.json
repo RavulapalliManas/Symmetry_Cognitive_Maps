@@ -1,0 +1,113 @@
+{
+ "brief": "docs/brief_full_paper_20261120.md, part 2, G6",
+ "entries": {
+  "g6_flat": {
+   "document": {
+    "N": 1296,
+    "params": {
+     "family": "ridged",
+     "hd": "full",
+     "period": 4,
+     "relief": "flat",
+     "seed": 0,
+     "size": 18,
+     "touch_sigma": 0.0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "44c7a6582885ef368a810c3517db7c06792cd83580cc863247ee70b52c1dfadc",
+    "tag": "g6_flat"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g6_ridge": {
+   "document": {
+    "N": 1296,
+    "params": {
+     "family": "ridged",
+     "hd": "full",
+     "period": 4,
+     "relief": "ridge",
+     "seed": 0,
+     "size": 18,
+     "touch_sigma": 0.0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "6351b30e02a0b9b147cac006819509619d393fdf0d64d73ff1870094ef633bef",
+    "tag": "g6_ridge"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "g6_texture": {
+   "document": {
+    "N": 1296,
+    "params": {
+     "family": "ridged",
+     "hd": "full",
+     "period": 4,
+     "relief": "texture",
+     "seed": 0,
+     "size": 18,
+     "touch_sigma": 0.0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "9980a1a8e3c8012523b9bb1a574fca582c9f04666bf7d8c4a673b18e49146be5",
+    "tag": "g6_texture"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "experiment": "G6",
+ "prediction": {
+  "built_on": "cpu-angad:~/symm/repo, layouts.py md5 418ec56e90948f6afd8807586c668385; spec hashes rebuilt there",
+  "direction": "with ridges that block the view and are felt as slope, fields end at crests: the fraction of field boundary on crest rows exceeds the texture control and the flat floor",
+  "launch": "python -m project7_retention.training.launch --experiment G6 --predictions project7_retention/predictions/G6.json --run --runs /workspace/runs (needs EXPERIMENTS['G6'] = [{{}}] in launch.py: trainer workstream)",
+  "policy": "random walk now; rodent-like arm when policies/rodent.py exists",
+  "primary_measure": "per network, fraction of field-edge cells on crest rows, ridge world minus texture control",
+  "seeds": "20-24 (5) per relief",
+  "trainer": "bridge.world_from_entry needs a branch: family ridged -> terrain.make_ridged(**params without family)",
+  "worlds": "pomdp/terrain.make_ridged, size 18, period 4: ridge, texture control, flat"
+ },
+ "written_utc": "2026-11-20T13:57:44Z"
+}

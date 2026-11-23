@@ -1,0 +1,143 @@
+{
+ "experiment": "L4pilot_value",
+ "prediction": {
+  "status": "PILOT, EXPLORATORY (owner approval, 21 November 2026, 16:55 UTC); not a registered L4 test",
+  "question": "Do most networks split the delayed distinction when its value is raised far above every world that already split, at the shortest scorable lag?",
+  "worlds": "cue lag L = 6 (shortest scorable lag at 20,000 paths, L4x counts), payoff amplitude a = 4x, 8x and 16x the registered 80/255; built as the L4 cue-lag worlds (pomdp_derived._T)",
+  "V5_last_room": {
+   "a_1x (l4x_cue_lag_refractory_L6, already trained)": 3.208393437951927e-07,
+   "a_4x": 5.133429500723083e-06,
+   "a_8x": 2.0533718002892332e-05,
+   "a_16x": 8.213487201156933e-05,
+   "source": "cpu-angad:~/symm/results/project7/L4_scoring_seeds20-24/diagnostics/pilot_v5_L6.json (lean V5, same code as the sheets; it reproduces every stored sheet V5 exactly, v5_recomputed.json)"
+  },
+  "level_rule": "top level V5 >= 3 x the highest V5 among worlds that already split: payoff v16 4.661e-6 (recomputed) and rooms_translation side 1.986e-5 (recomputed); 3 x 1.986e-5 = 5.96e-5; a_16x gives 8.21e-5",
+  "reused_networks": "the a = 1x level and the value-zero control at L = 6 are L4x's l4x_cue_lag_refractory_L6 and l4x_value_zero_L6 (same worlds and settings), seeds 20 and 21",
+  "training": {
+   "hidden": 500,
+   "init": "seed",
+   "k": 5,
+   "log_ckpts": 40,
+   "n_steps": 320000,
+   "seeds": [
+    20,
+    21
+   ],
+   "source": "online"
+  },
+  "scoring": "retention_l4.py drive --predictions predictions/L4pilot_value.json at 20,000 held-out paths, chunk 100, quota 3,000, --window --max-ckpts 10, as L4x section 10; drho4 against l4x_value_zero_L6 of the same seed",
+  "success_criterion": "at least 4 of 5 networks split at the top level (a_16x), split as in L4 A5 (drho4 >= 0.1 from a checkpoint on); with 2 seeds the result is descriptive only",
+  "seeds": [
+   20,
+   21
+  ],
+  "budget": "about 2.3 GPU hours approved; re-quote above 3"
+ },
+ "entries": {
+  "l4p_cue_lag_refractory_L6_a4x": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 6,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "refractory": true,
+      "a": 1.2549019607843137
+     }
+    },
+    "spec_hash": "3ff3eb349ce854f502a370472afb47849a5d1dfb98271667a6845a964ace8d79",
+    "tag": "l4p_cue_lag_refractory_L6_a4x"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21
+    ],
+    "source": "online"
+   }
+  },
+  "l4p_cue_lag_refractory_L6_a8x": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 6,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "refractory": true,
+      "a": 2.5098039215686274
+     }
+    },
+    "spec_hash": "85560acf57e63cff0104dd47e28092e36ecb6f555424579e84d0ef4e41c1bc2f",
+    "tag": "l4p_cue_lag_refractory_L6_a8x"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21
+    ],
+    "source": "online"
+   }
+  },
+  "l4p_cue_lag_refractory_L6_a16x": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 6,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "refractory": true,
+      "a": 5.019607843137255
+     }
+    },
+    "spec_hash": "283b0ef95d16ff659129a1b77c76f01863b6c630644e2252e5cf2342b050a2fc",
+    "tag": "l4p_cue_lag_refractory_L6_a16x"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "content_sha256": "4d1a5138c32822d1b7230521438c04c4685fb5d7f83c3c06a5c64e9824cd079f",
+ "entries_sha256": "52fed926573faee4564076569a3dd1b4fb4adfa67e06499581380a2a8ca1f35b",
+ "written_utc": "2026-11-21T16:57:22+00:00"
+}

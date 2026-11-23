@@ -1,0 +1,272 @@
+{
+ "experiment": "L4x",
+ "prediction": {
+  "question": "Across six cue lags, does the network keep the delayed distinction for less time, and split it later, the longer the delay to its payoff?",
+  "lags": [
+   6,
+   8,
+   12,
+   16,
+   24,
+   32
+  ],
+  "new_worlds": "L = 6, 12, 24 (entries below) and their value-zero controls (payoff amplitude a = 0); built as the L4 cue-lag worlds (pomdp_derived.L4: make_lagged with L, payoff_len 1, sigma 0.65625, refractory)",
+  "pooled_with": "L4's l4_cue_lag_refractory_L8, _L16, _L32 and their value-zero controls (predictions/L4.json), same training settings and seeds, under one analysis",
+  "direction": "split time and half-life rise with L; drho4 (rho at lag 4 minus the value-zero control's) falls with L",
+  "primary_measure": "L4's A5 split order across all six lags: per seed, Kendall tau-b between L and the split time (retention_l4.split_order_test), scored and tested exactly as registered for L4 (predictions/L4.json with L4_amendment1-7 and L5_combination); predicted positive",
+  "secondary": [
+   "half-life against L (Kendall tau per seed)",
+   "drho4 against L (predicted to fall)"
+  ],
+  "target_and_scorability": "the named last_room target (L4_amendment6) and per-outcome scorability (L4_amendment7)",
+  "counts_before_training": "cpu-angad:~/symm/results/project7/L4x_counts_20261120/recount_named_l4x_*.json (20,000 held-out paths, chunk 100, quota 3,000): every new world has a lag-4 bin of 282 to 284 balanced states and 5 to 13 bins of at least 200 (both clocks); the L4 lags L8, L16, L32 have 284, 282, 270 and 7, 11, 13 (L3_20261119/named_a6_p20000)",
+  "checkpoint": "the final checkpoint (320,000 updates), as L4",
+  "falsified_if": "the A5 test across the six lags does not reject at the registered level, or tau <= 0 in the pooled per-seed values",
+  "seeds": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "training": {
+   "hidden": 500,
+   "init": "seed",
+   "k": 5,
+   "log_ckpts": 40,
+   "n_steps": 320000,
+   "seeds": [
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "source": "online"
+  }
+ },
+ "entries": {
+  "l4x_cue_lag_refractory_L6": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 6,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "refractory": true
+     }
+    },
+    "spec_hash": "5be5615f56c7d11920600e2ca32c78229ae7270bf248489ed6c3f6d67f092232",
+    "tag": "l4x_cue_lag_refractory_L6"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4x_value_zero_L6": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 6,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "refractory": true,
+      "a": 0.0
+     }
+    },
+    "spec_hash": "3d6b74ae4799ad3cef9595430b0be1410e1cf489026039c0e4d0760e8026f29f",
+    "tag": "l4x_value_zero_L6"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4x_cue_lag_refractory_L12": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 12,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "refractory": true
+     }
+    },
+    "spec_hash": "e6d465cea967e1c4dda42795d8d6965246d81dc2526604243256454e3956800e",
+    "tag": "l4x_cue_lag_refractory_L12"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4x_value_zero_L12": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 12,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "refractory": true,
+      "a": 0.0
+     }
+    },
+    "spec_hash": "5b64408c608bf2dc04990aed6df43b8de2701f4ae404b00c320f04eebdc1ea34",
+    "tag": "l4x_value_zero_L12"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4x_cue_lag_refractory_L24": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 24,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "refractory": true
+     }
+    },
+    "spec_hash": "0a7c49ec8f6d01c6a0bc3c21699a473a4ad0895ab7ea4f0284ddf4ffada5edab",
+    "tag": "l4x_cue_lag_refractory_L24"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4x_value_zero_L24": {
+   "document": {
+    "params": {
+     "family": "lagged",
+     "side": 6,
+     "contrast": 0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "lagged": {
+      "L": 24,
+      "payoff_len": 1,
+      "sigma": 0.65625,
+      "refractory": true,
+      "a": 0.0
+     }
+    },
+    "spec_hash": "e0dd0c1f434718e0819d883c63ef03b97e987212410ebe566a87151e2a55dc24",
+    "tag": "l4x_value_zero_L24"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "content_sha256": "3ef77bac4b7b18a3d5218fb890df743068968ff6c3388d3f111c7fe912f0ae4a",
+ "entries_sha256": "ea70e17244b5edf146084b082a4315664323a1e7bb6e94fac6f50d8d73808a4f",
+ "written_utc": "2026-11-20T18:08:52+00:00"
+}

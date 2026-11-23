@@ -1,0 +1,32 @@
+{
+ "amendment": {
+  "amends": [
+   "predictions/L4.json",
+   "predictions/L4_amendment1.json"
+  ],
+  "amends_hashes": {
+   "L4.content_sha256": "d36e19495d3e87044e47aa6417db042a6ce33dbec9ddac34bd9517f5da7cf722",
+   "L4.protocol_sha256": "1e5083ccb30b83d9a5c7eeff68da156342fdc5ec020734f19589337fa1c0c2bc",
+   "L4_amendment1.content_sha256": "cb57e08d4bf96188a728e3ea9178d7922431a8f62dc61702b4393a9e96967905"
+  },
+  "contrast_sweep": {
+   "measure": "the contrast sweep is reported as raw retention (rho), without value-zero subtraction",
+   "pilot_use": "the pilot is used only as a check for bugs, never as a verdict",
+   "run": "the 2 contrast ensembles run whatever the pilot shows, with a cap of 6 GPU hours (written in runs/L4/CONTRAST_GO); this replaces the A7 pilot rule as the start condition",
+   "why_no_control": "contrast_corrected_c0 is not a valid value-zero control: its side bound is 0.7354 against 0.7953 at c5, c80 and c144 (information sheets, n = 100,500 steps each), so it changes the information available as well as the value, and the registered condition (equal bound within 2 standard errors) fails"
+  },
+  "lags_for_derived_classes": {
+   "L3": "L3 is recomputed with these lags and reported old against new",
+   "applies_when": "the oracle lag counter never fires for a derived target (lag -1 at every step), as the derived workstream reports for derived classes",
+   "before_first_event": "lag undefined (-1); such steps are not scored",
+   "class_belief": "the oracle state belief summed within each class of the derived latent",
+   "primary_lag": "steps since the last informative event; an informative event at step t is an observation update (from the prediction-step belief at t to the observation-step belief at t) that moves the class belief by KL(observation-step class belief || prediction-step class belief) > epsilon nats; transitions (the prediction step) never count; epsilon = 0.01 nats as registered for the oracle primary lag, with 0.001 and 0.1 as sensitivity",
+   "secondary_lag": "unchanged: steps since the last observation that separates twin states (oracle lag_discriminating)"
+  },
+  "owner_decision": "owner instructions of 19 November 2026, given before any L4 network was scored (EXPERIMENT_LEDGER.md section 23)",
+  "unchanged": "every other key of L4.json and L4_amendment1.json"
+ },
+ "content_sha256": "057de2414dd78e88783189f0d0611e796bf9239733e972c5494e0f092a8b9415",
+ "experiment": "L4_amendment2",
+ "written_utc": "2026-11-19T18:23:05+00:00"
+}

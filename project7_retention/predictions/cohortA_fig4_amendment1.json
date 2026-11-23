@@ -1,0 +1,16 @@
+{
+ "experiment": "cohortA_fig4_amendment1",
+ "amendment": {
+  "amends": {
+   "file": "project7_retention/predictions/cohortA_fig4.json",
+   "content_sha256": "c02053f52d2bb39fc9bc8c100c520427025caa306328aec940d56dc5180b3f0a",
+   "written_utc": "2026-11-21T10:05:38Z"
+  },
+  "change": "Search roots of the cohort commands for Y3 and S2. The base file's commands use --runs $(ls -d ~/symm/results/project7/gpu_mirror_*/runs/Y3) and .../runs/S2. Those folders hold only seeds 20-24, because cohort A Y3 and S2 networks are written under runs/cohortA/Y3/Y3 and runs/cohortA/S2/S2. The commands would therefore select no cohort network. Replace each Y3 root with $(ls -d ~/symm/results/project7/gpu_mirror_*/runs/cohortA/Y3) and each S2 root with $(ls -d ~/symm/results/project7/gpu_mirror_*/runs/cohortA/S2). The Y3b2 root is unchanged: the cohort Y3b2 networks (seeds 25-29) sit in runs/Y3b2/Y3b, recorded in ~/symm/results/project7/cohortA_20261121/Y3b2_layout.json.",
+  "unchanged": "every outcome, measure, pass rule, falsifying sentence, seed set (25-29), output folder and code hash of the base file",
+  "scored_before_this_file": "no cohort A figure 4 network has been scored; at writing, no cohort Y3 or S2 network was on the cpu-angad mirror",
+  "found_by": "trainer workstream check of 21 Nov 2026 (about 18:20 UTC); written by the parent"
+ },
+ "content_sha256": "96ed7016d38387eacf00f0ff72fbe75e67fd23074bc3f82c61eef7e6ce1a34c8",
+ "written_utc": "2026-11-21T18:02:52Z"
+}

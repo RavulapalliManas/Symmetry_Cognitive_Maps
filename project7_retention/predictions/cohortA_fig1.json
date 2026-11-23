@@ -1,0 +1,290 @@
+{
+ "code": {
+  "n_files": 70,
+  "note": "the snapshot holds every repository module loaded by the analysis commands and by a full run of the test file, plus read-only copies of the Y prediction files the tests read",
+  "sha256": {
+   "project5_symmetry/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project5_symmetry/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project5_symmetry/analysis/ceiling_exact.py": "2c46da7e0d8abd62550b30518fe56191878233d20dfab1b5e375bb7c8c146217",
+   "project5_symmetry/analysis/isotypic.py": "8b78999290e3d929ae66ec32591b5bde3e7f49aee5a0452606c88219d4d33bf2",
+   "project5_symmetry/analysis/run_compartments.py": "0233c76f220c510e704b0da515311c9aba3fef1193b55b492cb3726df515b539",
+   "project5_symmetry/analysis/run_phase_decoding.py": "2567f2db9516bca3b07ca0779aabbb36cc28c6aaa72f22b4dc23865f85bc4859",
+   "project5_symmetry/analysis/run_spectrum.py": "b93eb2620b4ae9e5ee4eaf8cb3138da464425121ed43446b90192a9b0a6d1a4e",
+   "project5_symmetry/environments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project5_symmetry/environments/arena.py": "5cbe43c5629e50e13d18efecb1f8d0c9280e3146f92594fd986e69e17a4297fd",
+   "project5_symmetry/environments/cityblock.py": "b00aa003c51990c282c1e1d3a4fca65e8775c17cd2745c58bb0d02ba517ddc2b",
+   "project5_symmetry/environments/compartment4.py": "aa603e781e4cf29eac9ea17c9addd34939c0299ad7c054a6578e30c9062bb5fe",
+   "project5_symmetry/environments/compartment_arenas.py": "5f6ede8da2971be43fd8609fdf3800d66819135e768a14ea085ce9aee63b3c58",
+   "project5_symmetry/environments/generate_trajectories.py": "b7166ab5a20ec1902c33183e3aec32d84e0c70d8afcff95e8a47017738e7e5b5",
+   "project5_symmetry/environments/hd_encodings.py": "ea550f52106cfe01e785b6a7e458c7f3a455489d8e70b84ba336f51dc8d0a5b6",
+   "project5_symmetry/environments/topology_arenas.py": "1b85be334328c6fad0e1ac2f60efcc41d121d34bcb8255834c39f80fe484a0a4",
+   "project5_symmetry/environments/topology_arenas_c2.py": "e0c2cb51ec2771965ef44f9494af619f9fc859e6767d0b2ea1c01a40c6050f9c",
+   "project5_symmetry/evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project5_symmetry/evaluation/metrics.py": "7f0f51311a49d011658bf6c25360d49d9182de6a636a6f5984d473fee509fee0",
+   "project5_symmetry/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project5_symmetry/experiments/run_ensemble_sweep.py": "9269661e153bc2056bc2ae9be980013cf6085280c5b5e9edfe30f8767a23bc4e",
+   "project5_symmetry/experiments/run_hd_invariance.py": "dba2cf6ee481ecfd2a8b4e29b37c05e74b8bb3474cb04ddd72f73eb203d7bd55",
+   "project5_symmetry/experiments/run_multi.py": "ff7814bb2edac01f5b65f958fb48257ec63f6caac9eeedbc5971ab92ab72b724",
+   "project5_symmetry/experiments/run_round3_train.py": "9dcd9732d492f4c4d1aae23cf4aedc270aee1b88243d1fb719103d171e38c8c0",
+   "project5_symmetry/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project5_symmetry/training/dataset.py": "e6fa25ac141371192dcccd18a030925f5b11260c22331e64eaa12c1773f6014a",
+   "project5_symmetry/training/ensemble.py": "bab48f636b76970a1916c9c9079af5594f7f2770a9825ecbdc76758f159e8436",
+   "project5_symmetry/training/inits.py": "17a18ea2b2a20fa9b898601c9f0f795aa23cd6a67dd661d246aba3c32a5570f2",
+   "project7_retention/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project7_retention/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project7_retention/analysis/symmetry_part1.py": "5b8b511596f849571740c0d7ec17b25f80fd330f694f0a2a80d94f3a1f626e9a",
+   "project7_retention/policies.py": "71ef418f08c62cef1b40ce1e29cc4996c59fa8381da55a5d207966e3aca1cb3d",
+   "project7_retention/pomdp/__init__.py": "226860e997acd6748f886c2bdbd03700543080af3ac269cb3a81158908d4dc8d",
+   "project7_retention/pomdp/calibrate.py": "3ab2c7211db8a94e74b2fde8b1d1783c44362d313070ced000f0f6e36cf49792",
+   "project7_retention/pomdp/channels.py": "c86e9834a16fa38574ab2266132912dd836698fe2849e8f69d23b43d2f0a4584",
+   "project7_retention/pomdp/derived.py": "a8eccbb1c1dba0df819be7245e0abfbe0f8b6e6389cec29da5f797f8efa3428d",
+   "project7_retention/pomdp/lagged.py": "e5dbfc6f3a0711df37ac8fd93e128858785474ec90a3aa33fbd6553533e6c180",
+   "project7_retention/pomdp/layouts.py": "77a28c4eb022e13b57eb586f5b26fb37182581082610e517d240cea41095b040",
+   "project7_retention/pomdp/matched.py": "57725c663722b643f0ae13021181c61d18b798937f887b47b92cb11fdc8a1f1f",
+   "project7_retention/pomdp/model.py": "13ced95aefaeac5cbc9eeb58700dd89cd0b33ddf94240f8c57a3a91e8c695277",
+   "project7_retention/pomdp/oracle.py": "24a0cebbadd80418a1bcf348cf4216616ac0a86952d835b5b042bc6ee01ea0b9",
+   "project7_retention/pomdp/senses.py": "12e1f36bc19f14fc9ec3e54dfdd951d5d56df986d7aa7afcae16d21dc0baeb23",
+   "project7_retention/pomdp/symmetry_worlds.py": "7089564d06433311c0fe6a9c7e6be29a5bf9b68535dbcd61e00c0616d61e7a8d",
+   "project7_retention/predictions/Y1.json": "68f1c52ce1db383d354a9bc9982e9748bcb8dd1d702842d3f93607c3815bdb1b",
+   "project7_retention/predictions/Y2.json": "abd383287aecad208cc49c070155ff506bdafba948c194d92df18c647aefbd7c",
+   "project7_retention/predictions/Y4.json": "608a61f447c2685c2ef7c3eabf40357eaa6c876d64a9f81a4fac2c0d458e54cb",
+   "project7_retention/predictions/Y5.json": "5ada1b48b57099da08e75d9492cf59a92cceb528db3e358d35ed4018610876ef",
+   "project7_retention/predictions/Y5b.json": "b09c84d693f32cc23e90a152804c5470d984c92c79777ed24947e0bbda6f6e50",
+   "project7_retention/predictions/Y6.json": "409a784a2085a4445f918a4e4b589745812c9fdc94a1c84378404056c00367a7",
+   "project7_retention/predictions/Y7.json": "ea64ca30e67a547963b1e0aa55bfde1627bafb8149994b76ba9dbcebc65fde3b",
+   "project7_retention/rodent.py": "327c181b88ca08784fdcfe40ca5836cf56c3ea4d5cd17af25f51de17fbef5ae0",
+   "project7_retention/scenes.py": "7e492d68fc39f52f785f8d257eb822cb665b94baff035e94487fcc566cf040d6",
+   "project7_retention/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "project7_retention/training/bridge.py": "094fd40785c6aa649fc86ed7a0ed0fdabdc0003dc8fba673bfc4eda0fecff338",
+   "project7_retention/training/train.py": "5323df5ede5a00fe8a58cc31397a18acc2aa2664a4b43436f9237c1a54e84ffa",
+   "project7_retention/worlds.py": "bd6b0ec07eaef94335a659d26c5771296d1f3a95fc51693d8a710a38226ca432",
+   "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "tests/conftest.py": "4ef41f7743c63f4d3a8d59be45692776bdb98b4eea8783e7791bf4787f55f945",
+   "tests/project7_retention/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "tests/project7_retention/test_symmetry_part1.py": "39b3d49e8bb8f8755fc01914d8fbc028fc737f7a813eaf395827858c50d2addb",
+   "theory/__init__.py": "90f68c2352c5183a55a33c390a2a073217d85ab61fb3a823007993649c14af36",
+   "theory/symmetry/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "theory/symmetry/harmonic.py": "8c552ab94fea9c3da507dd2508b3f3b466b9aec1ee3d06641962e42114bf1b7c",
+   "theory/symmetry/rd_boundary.py": "31ebdff325c3555adc7cad453b1297d23244df186d527b3718e8bcd3158c0150",
+   "utils/Architectures.py": "2749a8956d8db49ab3612a240b4088279e4d792aec3f89e7c731c668e4711a3b",
+   "utils/CANNtools.py": "34328c5dbba392088cf6a7ece66b305a770b47c6234f4529eae77fa1c075cdfd",
+   "utils/__init__.py": "5e5299ff088bf3e4f373ce92a1945d4c39a56d90b1e5f87fe5ee1010c934355a",
+   "utils/agent.py": "df879dc9beed842b0d891d5dde794a3de7800bc51d348824e71bbdf4a6ab2f89",
+   "utils/data_schema.py": "887ef570ed1df4fce138a3ab82f3b4fdce4dc9a76f593ea4b0bdb19fe6e612a9",
+   "utils/pytorchInits.py": "7177ea3c6f245772a74837a97bc9b3ece91d0b60740ee701122dd2670cc0a54a",
+   "utils/thetaRNN.py": "560ba89618faea72df8180d0db50c0595107302b401dc9ab436374b3e6bc248b"
+  },
+  "sha256_listing_sha256": "ef3b4e37c555a00924490595fc02284b9426e38107168cb5415787c2321e325d",
+  "snapshot": "/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo",
+  "snapshot_test": "44 passed, exit 0, run from the snapshot alone (2026-11-21)",
+  "test_file": "tests/project7_retention/test_symmetry_part1.py",
+  "test_file_sha256": "39b3d49e8bb8f8755fc01914d8fbc028fc737f7a813eaf395827858c50d2addb"
+ },
+ "cohort": {
+  "conditions": "every entry of Y1.json and Y2.json, retrained with fresh seeds; training as in the entries (500 units, k 5, 80,000 updates, 20 log-spaced checkpoints)",
+  "seeds": [
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "selection": "networks whose config world is a Y1 or Y2 entry tag and whose config seed is in 25-29; collect() refuses a network whose rebuilt world spec_hash differs from its config; for every other network only config.json is read, no checkpoint is loaded"
+ },
+ "commands": {
+  "figure1": "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 figure1 --net /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --png /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/figures/fig1_cohortA.png --csv /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/fig1_cohortA.csv",
+  "measure_Y1": [
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 0 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 10 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 16 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 26 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 41 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 66 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 106 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 171 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 274 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 440 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 706 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 1133 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 1818 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 2918 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 4683 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 7516 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 12061 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 19356 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 31063 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 49850 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y1 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step final --seeds 25-29"
+  ],
+  "measure_Y2": [
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y2 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y2.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step 0 --seeds 25-29",
+   "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 measure --experiment Y2 --runs \"/home/manasvenkatasairavulapalli/symm/results/project7/gpu_mirror_*/runs/*\" --predictions /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/Y2.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --step final --seeds 25-29"
+  ],
+  "order": "measure_Y1 at every step and measure_Y2, then figure1 and outcomes once every cohort network has its final checkpoint; at most 2 host jobs at once, each under 2 GB",
+  "outcomes": "cd /home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/manasvenkatasairavulapalli/symm/scratch/p7_part1/frozen_cohortA/repo && nice -n 19 /home/manasvenkatasairavulapalli/symm/venv/bin/python -W ignore -m project7_retention.analysis.symmetry_part1 outcomes --net /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/networks --frozen /home/manasvenkatasairavulapalli/symm/repo/project7_retention/predictions/cohortA_fig1.json --out /home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121/outcomes_cohortA.json"
+ },
+ "confirmatory_from_exploratory": {
+  "step0_merges": {
+   "claim": "At step 0, places with identical inputs are fully merged (O4), and heading-separable places are partly merged: above generic confusion and below a full merge (O5).",
+   "direction": "O4: pooled step-0 required index near 1; O5: step-0 forbidden index above its sham and below 1 in every condition",
+   "outcomes": [
+    "O4_full_merge_at_step0",
+    "O5_partial_merge_at_step0"
+   ]
+  },
+  "transient_rise": {
+   "claim": "The forbidden-merge index rises above its step-0 value before it falls, in the conditions where seeds 20-24 showed it.",
+   "direction": "a rise above 0 at the frozen peak step",
+   "outcomes": [
+    "O6_transient_rise"
+   ],
+   "scope": "6 of the 15 forbidden conditions; in the others seeds 20-24 showed no rise of 0.02 or more, and none is claimed there"
+  }
+ },
+ "content_sha256": "2d1a2ef6518bbbb837a12aef3d720de6b6013e70cd113754cc2f1d42b99dd42d",
+ "experiment": "cohortA_fig1",
+ "exploratory_reference": {
+  "data": "seeds 20-24, 175 networks; steps 0 and final rescored with the frozen code (networks_v2; identical per-rotation rates to the first scoring on the shared runs, maximum difference 0.0), intermediate steps from networks/ (86 networks)",
+  "note": "exploratory values on the data that set the rules; not evidence for the cohort outcomes",
+  "results": "/home/manasvenkatasairavulapalli/symm/results/project7/part1_20261120/exploratory_dryrun/outcomes_exploratory.json",
+  "verdicts": {
+   "O1": "pass, 15 of 15",
+   "O2": "pass, -0.44 (CI -0.50 to -0.37, n 20)",
+   "O3": "pass",
+   "O4": "pass, 1.017 (CI 0.997 to 1.037, n 70)",
+   "O5": "pass, 15 of 15",
+   "O6": "pass, 5 of 6 (Y1_hexC6_harmonic3 lower bound -0.022); circular on these data",
+   "O7": "170 of 175",
+   "O8": "no Y2 networks yet"
+  }
+ },
+ "followed": {
+  "project7_retention/predictions/Y1.json": {
+   "amendments": "none exist",
+   "content_sha256": "ce631021d27cfd2bef4e74490577544075294ea220f090b34dcf4ac2b90ac80c",
+   "file_sha256": "68f1c52ce1db383d354a9bc9982e9748bcb8dd1d702842d3f93607c3815bdb1b",
+   "written_utc": "2026-11-20T13:35:55Z"
+  },
+  "project7_retention/predictions/Y2.json": {
+   "amendments": "none exist",
+   "content_sha256": "c42f862b934bba8ffb26fdd54e63cb80d1bc141343806b214e171080425346fb",
+   "file_sha256": "abd383287aecad208cc49c070155ff506bdafba948c194d92df18c647aefbd7c",
+   "written_utc": "2026-11-20T13:35:55Z"
+  }
+ },
+ "outcomes": {
+  "O1_forbidden_split": {
+   "definition": "Per condition with forbidden rotations (arena rotations outside G_q = G_arena intersected with G_hd): the change from step 0 to the final checkpoint of the forbidden-merge index, the mean over those rotations of c_g / c_e, where c_g is the rate at which the held-out nearest-centroid decoder names g(true cell) and c_e the rate at which it names the true cell (symmetry_part1.merge_indices, figure1_effects).",
+   "falsifier": "The claim that training splits the merges the heading forbids is false if the interval of the change includes 0 or lies above it in any condition, or if a decisive cell keeps a trained forbidden index above 0.10.",
+   "interval": "95% t-interval over the seeds (networks) of the condition, df = n - 1 (symmetry_part1.t_interval)",
+   "kind": "primary, confirmatory",
+   "pass_rule": "Every condition: upper bound of the interval below 0. Decisive cells Y1_hexC2_harmonic3 and Y1_hexC3_harmonic2: both present, and each trained mean at most 0.10."
+  },
+  "O2_within_network_control": {
+   "definition": "Per network in conditions with both forbidden and required rotations: (change in forbidden index) minus (change in required index), step 0 to final, same network and decoder; pooled over those networks (within_contrast).",
+   "falsifier": "The split is a general gain in position decoding, not a specific removal of forbidden merges, if the pooled interval includes 0 or lies above it.",
+   "interval": "95% t-interval over the pooled networks",
+   "kind": "control, confirmatory",
+   "pass_rule": "Upper bound below 0."
+  },
+  "O3_required_kept_trained": {
+   "definition": "Per condition with |G_q| > 1: the mean over seeds of the trained required-merge index (mean over g in G_q other than the identity of c_g / c_e).",
+   "falsifier": "A failure means a leak or a measurement error: twins under G_q have identically distributed input histories, so no network can split them.",
+   "interval": "none (mean over seeds)",
+   "kind": "check, guaranteed by construction",
+   "pass_rule": "Every condition mean inside [0.85, 1.15]."
+  },
+  "O4_full_merge_at_step0": {
+   "definition": "The required-merge index at step 0, pooled over every network in conditions with |G_q| > 1.",
+   "falsifier": "Identical-input places are not fully merged at initialisation if the pooled interval leaves [0.90, 1.10].",
+   "interval": "95% t-interval over the pooled networks",
+   "kind": "confirmatory from exploratory; guaranteed by construction, so it tests the instrument",
+   "pass_rule": "Interval inside [0.90, 1.10]."
+  },
+  "O5_partial_merge_at_step0": {
+   "definition": "Per condition with forbidden rotations, at step 0: the forbidden-merge index minus the same index over distance-matched sham targets (for each cell, a cell outside its arena orbit at the nearest available distance to that of the rotated cell; symmetry_part1.sham_perms, seed 0); and the forbidden index itself.",
+   "falsifier": "Heading-separable places are not partly merged at initialisation if, in any condition, the excess over the sham includes 0 (no merge beyond generic confusion) or the forbidden index reaches 1 (a full merge).",
+   "interval": "95% t-interval over the seeds (networks) of the condition, df = n - 1 (symmetry_part1.t_interval)",
+   "kind": "confirmatory from exploratory",
+   "pass_rule": "Every condition: lower bound of the excess above 0, and upper bound of the forbidden index below 1."
+  },
+  "O6_transient_rise": {
+   "definition": "Per condition in rules.peak_steps (selected on seeds 20-24: the logged step in 10..1133 where the seed-mean forbidden index peaks, kept where that peak exceeds the step-0 mean by at least 0.02): the forbidden index at that step (the cohort's nearest logged step on a log scale) minus the index at step 0.",
+   "falsifier": "The forbidden merging does not rise transiently before it falls if fewer than 5 of the 6 conditions show a rise whose interval lies above 0.",
+   "interval": "95% t-interval over the seeds (networks) of the condition, df = n - 1 (symmetry_part1.t_interval)",
+   "kind": "confirmatory from exploratory",
+   "pass_rule": "At least 5 of the 6 conditions with lower bound above 0."
+  },
+  "O7_registered_Y1": {
+   "definition": "The Y1 rule as registered in predictions/Y1.json, per network on the final checkpoint: off-quotient mass (sum over rotations outside G_q of c_g / c_e) at most 0.1 and, where |G_q| > 1, F_q at least 0.5 (registered_y1).",
+   "falsifier": "As registered in Y1.json.",
+   "interval": "counts",
+   "kind": "registered, reported",
+   "pass_rule": "Reported as registered: networks passing / n per condition."
+  },
+  "O8_registered_Y2": {
+   "definition": "The Y2 rule as registered in predictions/Y2.json, per network and twin latent (y2_pass). Mirror twins (Y2_mirror_const and Y2_rectangle_const, latent mirror) equivariant: fitted partner-map R^2 at least identity R^2 + 0.2 and at least one eigenvalue within 0.25 of -1. Half-turn twins (Y2_arena_s2_const and Y2_rectangle_const, latent half_turn) invariant: identity R^2 within 0.1 of the fitted R^2. Random-pairing R^2 below both. Effect size: the equivariance gap g = fitted R^2 - identity R^2 (y2_effects).",
+   "falsifier": "Mirror twins are not equivariant, or half-turn twins not invariant, if any cell has fewer than 4 of 5 networks passing.",
+   "interval": "95% t-interval over the seeds (networks) of the condition, df = n - 1 (symmetry_part1.t_interval), for g",
+   "kind": "registered in Y2.json; first test on networks",
+   "pass_rule": "Each of the 4 (condition, latent) cells: at least 4 of 5 networks pass."
+  }
+ },
+ "output_dir": "/home/manasvenkatasairavulapalli/symm/results/project7/part1_cohortA_20261121",
+ "overall_falsifier": "Figure 1 fails if trained networks keep the merges the heading forbids (O1), if that drop is no larger than the change in the merges the quotient requires (O2), or if untrained networks do not hold the forbidden merges above generic confusion (O5).",
+ "rule": "light (brief 20 Nov 2026); frozen for the cohort",
+ "rules": {
+  "decisive": [
+   "Y1_hexC2_harmonic3",
+   "Y1_hexC3_harmonic2"
+  ],
+  "decisive_final_max": 0.1,
+  "full_merge_band": [
+   0.85,
+   1.15
+  ],
+  "min_rise": 0.02,
+  "peak_steps": {
+   "Y1_hexC2_harmonic3": {
+    "mean_peak": 0.8251658760754748,
+    "mean_zero": 0.608230822238941,
+    "step": 274
+   },
+   "Y1_hexC3_harmonic1": {
+    "mean_peak": 0.05035280047499273,
+    "mean_zero": 0.02259436825423626,
+    "step": 41
+   },
+   "Y1_hexC6_harmonic1": {
+    "mean_peak": 0.25243817544902275,
+    "mean_zero": 0.10077984903614914,
+    "step": 41
+   },
+   "Y1_hexC6_harmonic3": {
+    "mean_peak": 0.7066907944253634,
+    "mean_zero": 0.6174972823509317,
+    "step": 274
+   },
+   "Y1_s4_harmonic1": {
+    "mean_peak": 0.3785198177890966,
+    "mean_zero": 0.2609940722617875,
+    "step": 274
+   },
+   "Y1_s4_harmonic1_noisy": {
+    "mean_peak": 0.6356150955878554,
+    "mean_zero": 0.395375134864672,
+    "step": 440
+   }
+  },
+  "pooled_full_merge_band": [
+   0.9,
+   1.1
+  ],
+  "rise_min_conditions": 5,
+  "y2_min_passing": 4
+ },
+ "status": "frozen before any cohort network is scored; any later change to code or rules is an amendment written before scoring",
+ "title": "Confirmation cohort for figure 1 (the quotient as the starting point): Y1 and Y2 retrained with seeds 25-29",
+ "written_by": "Part 1 workstream",
+ "written_utc": "2026-11-21T09:23:36Z"
+}

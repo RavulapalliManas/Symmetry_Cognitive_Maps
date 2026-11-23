@@ -1,0 +1,207 @@
+{
+ "brief": "docs/brief_full_paper_20261120.md, priority update; parent request 21 November 2026",
+ "content_sha256": "48ce9128882a7fd02cdafd7c59531b796c5af5a35c3d4e1f9f9fd850ac40297c",
+ "experiment": "cohortA_fig5_v2",
+ "prediction": {
+  "code": {
+   "memory": "peak 1.39 GB on the largest world (g4_arena_x4, N = 20,736, one network, 84 s, exit 0; output in scratch, not read); cap 1.9 GB per job (systemd MemoryMax)",
+   "repo_files_loaded_sha256": {
+    "project5_symmetry/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/analysis/ceiling_exact.py": "2c46da7e0d8abd62550b30518fe56191878233d20dfab1b5e375bb7c8c146217",
+    "project5_symmetry/analysis/field_stats.py": "a9197a06a86e53b1a541f098aa74a90145b8024fafc62ffe3d6a3a7744e94f13",
+    "project5_symmetry/analysis/isotypic.py": "8b78999290e3d929ae66ec32591b5bde3e7f49aee5a0452606c88219d4d33bf2",
+    "project5_symmetry/analysis/rate_maps.py": "9cba09aa47b2ec4283100e0df1c69e684a95281da2550d015733c2abe32f5e7d",
+    "project5_symmetry/analysis/room_decoding_block.py": "79ca76dcb8070b16fcca5a887cde94eadd2c1b8f221bb125020e51ae11978cd1",
+    "project5_symmetry/analysis/room_decoding_block4.py": "383b810326ef92da51d63118b8babef96b6a04739fd90172f40273cdb38af017",
+    "project5_symmetry/analysis/room_dwell_control.py": "20271f331d0e723d0e6357b97340616a62befbc699da846c1dbe4381e3b4ded4",
+    "project5_symmetry/analysis/run_compartments.py": "0233c76f220c510e704b0da515311c9aba3fef1193b55b492cb3726df515b539",
+    "project5_symmetry/analysis/run_compartments4.py": "471baa685ff61f1714a721665fe3f91ae80e6a890120d692042e4770f260dcff",
+    "project5_symmetry/analysis/run_phase_decoding.py": "2567f2db9516bca3b07ca0779aabbb36cc28c6aaa72f22b4dc23865f85bc4859",
+    "project5_symmetry/analysis/run_spectrum.py": "b93eb2620b4ae9e5ee4eaf8cb3138da464425121ed43446b90192a9b0a6d1a4e",
+    "project5_symmetry/analysis/stage2_retention.py": "338f408b2d4e0b1cc784d35aafb180122c5970e8ad2d46be6feeb5da51eb581a",
+    "project5_symmetry/environments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/environments/arena.py": "5cbe43c5629e50e13d18efecb1f8d0c9280e3146f92594fd986e69e17a4297fd",
+    "project5_symmetry/environments/cityblock.py": "b00aa003c51990c282c1e1d3a4fca65e8775c17cd2745c58bb0d02ba517ddc2b",
+    "project5_symmetry/environments/compartment4.py": "aa603e781e4cf29eac9ea17c9addd34939c0299ad7c054a6578e30c9062bb5fe",
+    "project5_symmetry/environments/compartment_arenas.py": "5f6ede8da2971be43fd8609fdf3800d66819135e768a14ea085ce9aee63b3c58",
+    "project5_symmetry/environments/generate_trajectories.py": "b7166ab5a20ec1902c33183e3aec32d84e0c70d8afcff95e8a47017738e7e5b5",
+    "project5_symmetry/environments/hd_encodings.py": "ea550f52106cfe01e785b6a7e458c7f3a455489d8e70b84ba336f51dc8d0a5b6",
+    "project5_symmetry/environments/topology_arenas.py": "1b85be334328c6fad0e1ac2f60efcc41d121d34bcb8255834c39f80fe484a0a4",
+    "project5_symmetry/environments/topology_arenas_c2.py": "e0c2cb51ec2771965ef44f9494af619f9fc859e6767d0b2ea1c01a40c6050f9c",
+    "project5_symmetry/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/experiments/run_ensemble_sweep.py": "9269661e153bc2056bc2ae9be980013cf6085280c5b5e9edfe30f8767a23bc4e",
+    "project5_symmetry/experiments/run_hd_invariance.py": "dba2cf6ee481ecfd2a8b4e29b37c05e74b8bb3474cb04ddd72f73eb203d7bd55",
+    "project5_symmetry/experiments/run_multi.py": "ff7814bb2edac01f5b65f958fb48257ec63f6caac9eeedbc5971ab92ab72b724",
+    "project5_symmetry/experiments/run_round3_train.py": "9dcd9732d492f4c4d1aae23cf4aedc270aee1b88243d1fb719103d171e38c8c0",
+    "project5_symmetry/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project5_symmetry/training/dataset.py": "e6fa25ac141371192dcccd18a030925f5b11260c22331e64eaa12c1773f6014a",
+    "project5_symmetry/training/ensemble.py": "bab48f636b76970a1916c9c9079af5594f7f2770a9825ecbdc76758f159e8436",
+    "project5_symmetry/training/inits.py": "17a18ea2b2a20fa9b898601c9f0f795aa23cd6a67dd661d246aba3c32a5570f2",
+    "project7_retention/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project7_retention/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project7_retention/analysis/geometry_g3.py": "70e7b360c48c512a38e266b5c537840485d5cd0496a43a6fd110202c9e771601",
+    "project7_retention/analysis/retention.py": "0d0d614224d2e98b031b313cf36287690569522230a7984eafc9382d8eef8820",
+    "project7_retention/analysis/retention_l4.py": "5dcc50ad8de17ffb90f5e79fe2a06f65e8bce48282458e83c7fe5ea4e1b717bc",
+    "project7_retention/analysis/side_retention.py": "9a6b134c8fa6a9cc58b9c7cf84882fbe85ebd99b353e9739d5077255759af1bb",
+    "project7_retention/analysis/symmetry_part1.py": "6ff77ddfe615e46eebbc10434d3e085c55c8724ecd1ad9a9dd02f9d6a64c4e0b",
+    "project7_retention/generate.py": "3c92dbf319ae7e1d4bed4db0a3af88c49bcf20f837d8859284acaa93baff696b",
+    "project7_retention/policies.py": "71ef418f08c62cef1b40ce1e29cc4996c59fa8381da55a5d207966e3aca1cb3d",
+    "project7_retention/pomdp/__init__.py": "226860e997acd6748f886c2bdbd03700543080af3ac269cb3a81158908d4dc8d",
+    "project7_retention/pomdp/channels.py": "c86e9834a16fa38574ab2266132912dd836698fe2849e8f69d23b43d2f0a4584",
+    "project7_retention/pomdp/derived.py": "a8eccbb1c1dba0df819be7245e0abfbe0f8b6e6389cec29da5f797f8efa3428d",
+    "project7_retention/pomdp/layouts.py": "77a28c4eb022e13b57eb586f5b26fb37182581082610e517d240cea41095b040",
+    "project7_retention/pomdp/model.py": "13ced95aefaeac5cbc9eeb58700dd89cd0b33ddf94240f8c57a3a91e8c695277",
+    "project7_retention/pomdp/oracle.py": "24a0cebbadd80418a1bcf348cf4216616ac0a86952d835b5b042bc6ee01ea0b9",
+    "project7_retention/pomdp/senses.py": "12e1f36bc19f14fc9ec3e54dfdd951d5d56df986d7aa7afcae16d21dc0baeb23",
+    "project7_retention/provenance.py": "d9705b81f4f8d39455b3cfa0f7ad62f916c36ac3e4cfca8095eb58af83fa3a0e",
+    "project7_retention/rodent.py": "327c181b88ca08784fdcfe40ca5836cf56c3ea4d5cd17af25f51de17fbef5ae0",
+    "project7_retention/scenes.py": "7e492d68fc39f52f785f8d257eb822cb665b94baff035e94487fcc566cf040d6",
+    "project7_retention/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project7_retention/training/bridge.py": "094fd40785c6aa649fc86ed7a0ed0fdabdc0003dc8fba673bfc4eda0fecff338",
+    "project7_retention/training/train.py": "5323df5ede5a00fe8a58cc31397a18acc2aa2664a4b43436f9237c1a54e84ffa",
+    "project7_retention/worlds.py": "bd6b0ec07eaef94335a659d26c5771296d1f3a95fc51693d8a710a38226ca432",
+    "tests/project7_retention/test_geometry_g.py": "c86383504d1fbdd7d8e80db610432f6d2dfbb08dfeb4182ac35f4048db97eb40",
+    "utils/Architectures.py": "2749a8956d8db49ab3612a240b4088279e4d792aec3f89e7c731c668e4711a3b",
+    "utils/CANNtools.py": "34328c5dbba392088cf6a7ece66b305a770b47c6234f4529eae77fa1c075cdfd",
+    "utils/__init__.py": "5e5299ff088bf3e4f373ce92a1945d4c39a56d90b1e5f87fe5ee1010c934355a",
+    "utils/agent.py": "df879dc9beed842b0d891d5dde794a3de7800bc51d348824e71bbdf4a6ab2f89",
+    "utils/data_schema.py": "887ef570ed1df4fce138a3ab82f3b4fdce4dc9a76f593ea4b0bdb19fe6e612a9",
+    "utils/pytorchInits.py": "7177ea3c6f245772a74837a97bc9b3ece91d0b60740ee701122dd2670cc0a54a",
+    "utils/thetaRNN.py": "560ba89618faea72df8180d0db50c0595107302b401dc9ab436374b3e6bc248b"
+   },
+   "repo_files_note": "every file under ~/symm/repo in sys.modules after the imports of the scoring path (cpu-angad:~/symm/scratch/p7_geomG/modules.py), 63 files including the test file; files changed since cohortA_fig5.json: project7_retention/analysis/geometry_g3.py, tests/project7_retention/test_geometry_g.py",
+   "scorer": "project7_retention/analysis/geometry_g3.py, jobs fig5 and fig5_summary",
+   "scorer_sha256": "70e7b360c48c512a38e266b5c537840485d5cd0496a43a6fd110202c9e771601",
+   "test_file": "tests/project7_retention/test_geometry_g.py",
+   "test_sha256": "c86383504d1fbdd7d8e80db610432f6d2dfbb08dfeb4182ac35f4048db97eb40",
+   "tests_run": "cpu-angad ~/symm/repo, 21 November 2026: 26 passed, exit 0, maxrss 0.70 GB"
+  },
+  "cohorts": {
+   "cohortA": {
+    "gate": "scored only after the parent confirms this file",
+    "networks": "the owner-approved confirmation cohort (G1 and G4 retrained with fresh seeds)",
+    "out": "~/symm/results/project7/cohortA_fig5_20261121",
+    "seeds": "25-29"
+   },
+   "original": {
+    "networks": "G1 30 and G4 50 runs on the mirror; the first attempt (~/symm/results/project7/fig5_original_20261121, 09:08 UTC) crashed before writing any part; its folder is kept as a record and the scoring restarts into ~/symm/results/project7/fig5_original_20261121b",
+    "out": "~/symm/results/project7/fig5_original_20261121b",
+    "seeds": "20-24"
+   }
+  },
+  "commands": {
+   "cohortA": [
+    "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4",
+    "systemd-run --user --scope -q -p MemoryMax=1900M /usr/bin/time -v nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/geometry_g3.py fig5 --runs '~/symm/results/project7/gpu_mirror_*/runs/*' --predictions project7_retention/predictions/G1.json project7_retention/predictions/G4.json --seeds 25-29 --out ~/symm/results/project7/cohortA_fig5_20261121 --lane 0 --lanes 2 > ~/symm/results/project7/cohortA_fig5_20261121/fig5_lane0.log 2>&1",
+    "systemd-run --user --scope -q -p MemoryMax=1900M /usr/bin/time -v nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/geometry_g3.py fig5 --runs '~/symm/results/project7/gpu_mirror_*/runs/*' --predictions project7_retention/predictions/G1.json project7_retention/predictions/G4.json --seeds 25-29 --out ~/symm/results/project7/cohortA_fig5_20261121 --lane 1 --lanes 2 > ~/symm/results/project7/cohortA_fig5_20261121/fig5_lane1.log 2>&1",
+    "systemd-run --user --scope -q -p MemoryMax=1900M /usr/bin/time -v nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/geometry_g3.py fig5_summary --out ~/symm/results/project7/cohortA_fig5_20261121 > ~/symm/results/project7/cohortA_fig5_20261121/fig5_summary.log 2>&1"
+   ],
+   "note": "mkdir -p the out folder first. The two lanes run in parallel (2 jobs). A run counts when its config.json world tag and spec_hash both equal a G1.json or G4.json entry and its seed is in --seeds; the matched list is written to runs_lane*_of2.json. A cohort trained under other tags matches nothing and the job stops with an error.",
+   "original": [
+    "cd ~/symm/repo && export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4",
+    "systemd-run --user --scope -q -p MemoryMax=1900M /usr/bin/time -v nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/geometry_g3.py fig5 --runs '~/symm/results/project7/gpu_mirror_*/runs/*' --predictions project7_retention/predictions/G1.json project7_retention/predictions/G4.json --seeds 20-24 --out ~/symm/results/project7/fig5_original_20261121b --lane 0 --lanes 2 > ~/symm/results/project7/fig5_original_20261121b/fig5_lane0.log 2>&1",
+    "systemd-run --user --scope -q -p MemoryMax=1900M /usr/bin/time -v nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/geometry_g3.py fig5 --runs '~/symm/results/project7/gpu_mirror_*/runs/*' --predictions project7_retention/predictions/G1.json project7_retention/predictions/G4.json --seeds 20-24 --out ~/symm/results/project7/fig5_original_20261121b --lane 1 --lanes 2 > ~/symm/results/project7/fig5_original_20261121b/fig5_lane1.log 2>&1",
+    "systemd-run --user --scope -q -p MemoryMax=1900M /usr/bin/time -v nice -n 19 ~/symm/venv/bin/python project7_retention/analysis/geometry_g3.py fig5_summary --out ~/symm/results/project7/fig5_original_20261121b > ~/symm/results/project7/fig5_original_20261121b/fig5_summary.log 2>&1"
+   ]
+  },
+  "heldout_policy": "each network is run on 200-step held-out paths of its own training policy, read from config.json (random_walk: bridge.paths; any other: rodent.policy_paths), key (bridge.HELDOUT_STREAM,); a config without a policy is an error. Every output row carries heldout_policy.",
+  "limits": [
+   "n = 5 networks per world: the t-interval has 4 degrees of freedom and is wide",
+   "seed-matched pairs (O2, O3) pair different networks that share a seed number, not repeated measures",
+   "oracle distances on at most 1,500 states per world",
+   "the G1 and G4 networks used here are random-walk only; the rodent arm is the scenes workstream's N3a",
+   "O1 was formulated after the existing-network analysis (geometry_20261120/g3_rooms_effect.json); the G4 and cohort networks are new training runs"
+  ],
+  "outcomes": {
+   "C_collinearity (required companion)": {
+    "applies_to": "every G1 world and every G4 arena world (and reported for the G4 rooms)",
+    "measure": "on the scored state pairs of the world: Spearman of pred_k5 and of pred_k1 with view similarity and with the SR, and the VIF of each among view similarity and the SR; next to it the G3 partial of O1 with its interval",
+    "rule": "where rho(pred_k5, view) > 0.9 the G3 comparison is reported as \"cannot distinguish\" (neither pass nor fail); the same for k = 1 with rho(pred_k1, view). Collinearity is computed from the world, before and independent of the networks."
+   },
+   "O1_rooms (G3_rooms.json, figure 5 main)": {
+    "control": "mean of rho(net, pred_k5) minus rho(net, view similarity)",
+    "effect": "mean over networks of the partial Spearman of network distance with pred_k5 given view similarity, Euclidean distance, geodesic distance and the SR",
+    "falsified": "R1 in rooms is falsified for this cohort if, in any of the three room worlds, the interval of the partial correlation includes or lies below 0, or the interval of the view control includes or lies below 0.",
+    "pass_rule": "in each of the three worlds the 95% interval of the effect lies above 0 and the 95% interval of the control lies above 0",
+    "worlds": "g4_rooms_x1, g4_rooms_x2, g4_rooms_x4 at 80,000 updates"
+   },
+   "O2_elongation (G1.json)": {
+    "also_reported": "a2 minus a1, and b2 (24 x 24) minus a1 (expected near 0), with intervals and no pass rule",
+    "effect": "mean over seed-matched pairs of median log2 elongation in g1_box_a4 (12 x 48) minus g1_box_a1 (12 x 12)",
+    "falsified": "field elongation with the stretched box is falsified for this cohort if the interval includes or lies below 0.",
+    "pass_rule": "the 95% interval lies above 0"
+   },
+   "O3_barrier (G1.json)": {
+    "effect": "mean over seed-matched pairs of the fraction of tuned units with a second field across the barrier, g1_barrier_18 minus g1_box_18",
+    "falsified": "field duplication across an inserted barrier is falsified for this cohort if the interval includes or lies below 0.",
+    "pass_rule": "the 95% interval lies above 0"
+   },
+   "descriptive (no pass rule)": {
+    "G4_field_area": "median field area per network, per G4 world, with intervals",
+    "G4_primary": "the G4.json primary (field size against the scene correlation length along the path) is not computed by this file: the correlation length is not built",
+    "time_scaled": "the _timescaled G4 networks (seeds 20-24 only unless retrained) reported as a separate arm"
+   }
+  },
+  "question": "Figure 5 (geometry where views and predictive distance diverge): does network geometry follow predictive distance beyond view similarity in the rooms (G4 rooms), do place fields stretch with the box and duplicate across a barrier (G1), and where can the test not distinguish predictive distance from view similarity?",
+  "registrations": {
+   "G1": {
+    "content_sha256_prediction": "46f1b583f7249bac5a1b826d13a89ac37f8936901b59ed40f839ffba62770ea8",
+    "content_sha256_recorded": "none (light-rule file)",
+    "file": "project7_retention/predictions/G1.json",
+    "file_sha256": "c55f66bfeb4a078ed0b8930161b4a760c604668847a4e588bda52b45deb9b7dc",
+    "written_utc": "2026-11-20T13:57:44Z"
+   },
+   "G3_predictive_distance": {
+    "content_sha256_prediction": "6a4346af608379ec4dc2ae930e018c71ae23025380dcb06e5d963b927dcad525",
+    "content_sha256_recorded": "6a4346af608379ec4dc2ae930e018c71ae23025380dcb06e5d963b927dcad525",
+    "file": "project7_retention/predictions/G3_predictive_distance.json",
+    "file_sha256": "84963283e02492035af16b47d086633eb385079fc2169bbe514af91d334c2f3b",
+    "written_utc": "2026-11-20T12:58:31+00:00"
+   },
+   "G3_rooms": {
+    "content_sha256_prediction": "ddfdac9dc4e8c489b1d481e5a77a1b4fb9bd3ad938a51d4f50d025bf1dbb5607",
+    "content_sha256_recorded": "none (light-rule file)",
+    "file": "project7_retention/predictions/G3_rooms.json",
+    "file_sha256": "17ec7b6bd7d428a033fbb977ce5ac954a608cd649adc0b7b3fa08dcd4c39cfcd",
+    "written_utc": "2026-11-20T17:58:56Z"
+   },
+   "G4": {
+    "content_sha256_prediction": "006bc23b9b2214e463d2ec38466e1c58336158da7582e35a6728d3bdc9824e72",
+    "content_sha256_recorded": "none (light-rule file)",
+    "file": "project7_retention/predictions/G4.json",
+    "file_sha256": "1a0f67b78c038dae22b3c1aeef4392f098869c71e5de8c7ad4f63f163fcd8bd0",
+    "written_utc": "2026-11-20T13:57:44Z"
+   }
+  },
+  "reporting": "each cohort is summarised from its own output folder and reported on its own; the two are never pooled. Pass and fail are read per cohort. Agreement or disagreement of the two cohorts is reported as such.",
+  "settings": {
+   "T": 200,
+   "elongation": "row extent / column extent of the unit's largest field (rows are the stretched axis); per network the median of log2 elongation over tuned units",
+   "fields": "cell rate maps (headings pooled, visit-weighted); spatially tuned unit: Skaggs information > 0.3 (field_stats default) and at least one field; fields: field_stats rule (smoothing sigma 0.9, half peak, at least 3 cells), applied to raw activations as in the fold paper",
+   "held_out_paths": "ceil(30 N / 195), clipped to 200..3000",
+   "interval": "two-sided 95% t-interval over networks (n = 5 per world: t with 4 df)",
+   "min_visits": 10,
+   "network_distance": "Euclidean between per-state mean hidden states",
+   "oracle_states": "at most 1,500 states per world, default_rng([0, N]) (all states when N <= 1,500)",
+   "second_field": "a field entirely above row 9 and another entirely below it, both overlapping columns 6-13 (the barrier of g1_barrier_18); the same region in g1_box_18 is the control",
+   "sr_gamma": 0.8,
+   "step": "final",
+   "view_similarity": "predv_k0: vision-only current-view distance"
+  },
+  "supersedes": {
+   "content_sha256": "9a07349537d9e509126f46441f836c9e7c4052bcef6b751ef951f7e3c5619ad5",
+   "file": "project7_retention/predictions/cohortA_fig5.json",
+   "fixes": [
+    "job_fig5 passed n_steps twice to the output row (TypeError on every network)",
+    "run matching keyed entries by spec_hash alone, so a world with a _timescaled twin matched only the twin: the 80,000-update g4_arena_x2, g4_arena_x4, g4_rooms_x2 and g4_rooms_x4 networks (20 of 50 G4 runs) were dropped; now keyed by (spec_hash, tag) in match_runs",
+    "fig5_summary created empty entries for absent tags and then read them (StopIteration)"
+   ],
+   "new_test": "test_fig5_scores_every_matched_run_including_a_timescaled_twin (end to end; fails on the first version)",
+   "reason": "the scorer frozen there could not score: three code bugs, found when the original networks started (no part file and no outcome was produced) and by a new end-to-end test. Questions, outcomes, effect sizes, intervals, pass rules, falsifying sentences, commands and output folders are unchanged.",
+   "written_utc": "2026-11-21T09:08:07+00:00"
+  },
+  "unchanged_after_scoring": "read-only; any change goes in a new file with its own name"
+ },
+ "written_utc": "2026-11-21T09:16:26+00:00"
+}

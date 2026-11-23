@@ -1,0 +1,515 @@
+{
+ "experiment": "N2c",
+ "status": "light prediction (brief 20 Nov 2026; owner decision of 20 Nov: wall-running arm), written before training",
+ "label": "non-default thigmotaxis chosen to produce wall running (RatInABox default 0.5 gives none)",
+ "question": "Does wall running change what the map keeps, and only through the delay it sets between evidence and payoff?",
+ "arms": {
+  "rodent_thig08": "home base, thigmotaxis 0.8 (non-default thigmotaxis chosen to produce wall running (RatInABox default 0.5 gives none))",
+  "rodent_thig08_no_home": "no home base, thigmotaxis 0.8 (non-default thigmotaxis chosen to produce wall running (RatInABox default 0.5 gives none))",
+  "rodent": "comparison: the default rodent (thigmotaxis 0.5); its networks are N2_<world>_rodent in N2.json (same worlds, seeds, training and rodent.py), not trained again here"
+ },
+ "near_wall_outside_dwell": {
+  "recorded_by_owner": {
+   "rodent_thig08": 0.286,
+   "rodent_thig08_no_home": 0.35,
+   "world": "arena_c4",
+   "source": "/home/manasvenkatasairavulapalli/symm/results/project7/part4_20261120/movement_v5/thigmotaxis_scan.json",
+   "rows": [
+    {
+     "world": "arena_c4",
+     "base": "rodent",
+     "thigmotaxis": 0.5,
+     "near_wall": 0.2185223880597015,
+     "near_wall_outside_home": 0.2155161057859949,
+     "random": 0.20987654320987653,
+     "moves_per_step": 0.265215
+    },
+    {
+     "world": "arena_c4",
+     "base": "rodent_no_home",
+     "thigmotaxis": 0.5,
+     "near_wall": 0.23154228855721393,
+     "near_wall_outside_home": 0.231605,
+     "random": 0.20987654320987653,
+     "moves_per_step": 0.351125
+    },
+    {
+     "world": "arena_c4",
+     "base": "rodent",
+     "thigmotaxis": 0.8,
+     "near_wall": 0.259,
+     "near_wall_outside_home": 0.2859327335812033,
+     "random": 0.20987654320987653,
+     "moves_per_step": 0.25335
+    },
+    {
+     "world": "arena_c4",
+     "base": "rodent_no_home",
+     "thigmotaxis": 0.8,
+     "near_wall": 0.34993034825870645,
+     "near_wall_outside_home": 0.3498,
+     "random": 0.20987654320987653,
+     "moves_per_step": 0.325405
+    }
+   ],
+   "n_paths": 1000,
+   "T": 200
+  },
+  "this_file": {
+   "source": "/home/manasvenkatasairavulapalli/symm/results/project7/part4_20261120/movement_v6/movement.json",
+   "n_paths": 1000,
+   "T": 200,
+   "values": {
+    "arena_c4|rodent": {
+     "near_wall_outside_home": 0.214,
+     "random_placement": 0.21,
+     "moves_per_step": 0.265,
+     "home_fraction": 0.423
+    },
+    "arena_c4|rodent_no_home": {
+     "near_wall_outside_home": 0.239,
+     "random_placement": 0.21,
+     "moves_per_step": 0.35,
+     "home_fraction": 0.021
+    },
+    "arena_c4|rodent_no_wall": {
+     "near_wall_outside_home": 0.149,
+     "random_placement": 0.21,
+     "moves_per_step": 0.27,
+     "home_fraction": 0.427
+    },
+    "arena_c4|rodent_thig08": {
+     "near_wall_outside_home": 0.271,
+     "random_placement": 0.21,
+     "moves_per_step": 0.256,
+     "home_fraction": 0.428
+    },
+    "arena_c4|rodent_thig08_no_home": {
+     "near_wall_outside_home": 0.34,
+     "random_placement": 0.21,
+     "moves_per_step": 0.329,
+     "home_fraction": 0.022
+    },
+    "rooms_translation|rodent": {
+     "near_wall_outside_home": 0.673,
+     "random_placement": 0.68,
+     "moves_per_step": 0.203,
+     "home_fraction": 0.464
+    },
+    "rooms_translation|rodent_no_home": {
+     "near_wall_outside_home": 0.699,
+     "random_placement": 0.68,
+     "moves_per_step": 0.27,
+     "home_fraction": 0.049
+    },
+    "rooms_translation|rodent_no_wall": {
+     "near_wall_outside_home": 0.597,
+     "random_placement": 0.68,
+     "moves_per_step": 0.22,
+     "home_fraction": 0.464
+    },
+    "rooms_translation|rodent_thig08": {
+     "near_wall_outside_home": 0.767,
+     "random_placement": 0.68,
+     "moves_per_step": 0.18,
+     "home_fraction": 0.49
+    },
+    "rooms_translation|rodent_thig08_no_home": {
+     "near_wall_outside_home": 0.806,
+     "random_placement": 0.68,
+     "moves_per_step": 0.233,
+     "home_fraction": 0.054
+    },
+    "compartments|rodent": {
+     "near_wall_outside_home": 0.909,
+     "random_placement": 0.902,
+     "moves_per_step": 0.186,
+     "home_fraction": 0.486
+    },
+    "compartments|rodent_no_home": {
+     "near_wall_outside_home": 0.91,
+     "random_placement": 0.902,
+     "moves_per_step": 0.256,
+     "home_fraction": 0.061
+    },
+    "compartments|rodent_no_wall": {
+     "near_wall_outside_home": 0.85,
+     "random_placement": 0.902,
+     "moves_per_step": 0.219,
+     "home_fraction": 0.472
+    },
+    "compartments|rodent_thig08": {
+     "near_wall_outside_home": 0.943,
+     "random_placement": 0.902,
+     "moves_per_step": 0.159,
+     "home_fraction": 0.497
+    },
+    "compartments|rodent_thig08_no_home": {
+     "near_wall_outside_home": 0.956,
+     "random_placement": 0.902,
+     "moves_per_step": 0.203,
+     "home_fraction": 0.065
+    }
+   },
+   "note": "different path seeds from the scan; random placement is the near-wall fraction of the cells"
+  }
+ },
+ "n2_contrast": "in N2, rodent against rodent_no_wall is reported as no preference against wall avoidance (arena_c4 outside dwell 0.214 and 0.149 against 0.210 random placement, movement_v6); the brief's wall-running claim is tested only in N2c",
+ "oracle_before_training": {
+  "source": "/home/manasvenkatasairavulapalli/symm/results/project7/part4_20261120/oracle_v5/oracle_delays.json",
+  "n_paths": 500,
+  "T": 200,
+  "values": {
+   "arena_c4|rodent": {
+    "moves_per_step": 0.267,
+    "bound": 1.0,
+    "steps_primary_median": NaN,
+    "steps_secondary_median": NaN,
+    "cells_primary_median": NaN,
+    "cells_secondary_median": NaN,
+    "n_onsets_with_delay": 0
+   },
+   "arena_c4|rodent_no_home": {
+    "moves_per_step": 0.346,
+    "bound": 1.0,
+    "steps_primary_median": NaN,
+    "steps_secondary_median": NaN,
+    "cells_primary_median": NaN,
+    "cells_secondary_median": NaN,
+    "n_onsets_with_delay": 0
+   },
+   "arena_c4|rodent_no_wall": {
+    "moves_per_step": 0.271,
+    "bound": 1.0,
+    "steps_primary_median": NaN,
+    "steps_secondary_median": NaN,
+    "cells_primary_median": NaN,
+    "cells_secondary_median": NaN,
+    "n_onsets_with_delay": 0
+   },
+   "arena_c4|rodent_thig08": {
+    "moves_per_step": 0.25,
+    "bound": 1.0,
+    "steps_primary_median": NaN,
+    "steps_secondary_median": NaN,
+    "cells_primary_median": NaN,
+    "cells_secondary_median": NaN,
+    "n_onsets_with_delay": 0
+   },
+   "arena_c4|rodent_thig08_no_home": {
+    "moves_per_step": 0.328,
+    "bound": 1.0,
+    "steps_primary_median": NaN,
+    "steps_secondary_median": NaN,
+    "cells_primary_median": NaN,
+    "cells_secondary_median": NaN,
+    "n_onsets_with_delay": 0
+   },
+   "rooms_translation|rodent": {
+    "moves_per_step": 0.202,
+    "bound": 0.677,
+    "steps_primary_median": 86.5,
+    "steps_secondary_median": 5.0,
+    "cells_primary_median": 11.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 536
+   },
+   "rooms_translation|rodent_no_home": {
+    "moves_per_step": 0.265,
+    "bound": 0.689,
+    "steps_primary_median": 43.0,
+    "steps_secondary_median": 4.0,
+    "cells_primary_median": 7.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 502
+   },
+   "rooms_translation|rodent_no_wall": {
+    "moves_per_step": 0.218,
+    "bound": 0.65,
+    "steps_primary_median": 93.5,
+    "steps_secondary_median": 4.0,
+    "cells_primary_median": 13.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 770
+   },
+   "rooms_translation|rodent_thig08": {
+    "moves_per_step": 0.182,
+    "bound": 0.661,
+    "steps_primary_median": 100.0,
+    "steps_secondary_median": 5.0,
+    "cells_primary_median": 15.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 455
+   },
+   "rooms_translation|rodent_thig08_no_home": {
+    "moves_per_step": 0.233,
+    "bound": 0.665,
+    "steps_primary_median": 48.0,
+    "steps_secondary_median": 4.0,
+    "cells_primary_median": 8.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 394
+   },
+   "compartments|rodent": {
+    "moves_per_step": 0.186,
+    "bound": 0.959,
+    "steps_primary_median": 87.0,
+    "steps_secondary_median": 3.0,
+    "cells_primary_median": 15.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 4298
+   },
+   "compartments|rodent_no_home": {
+    "moves_per_step": 0.256,
+    "bound": 0.974,
+    "steps_primary_median": 83.0,
+    "steps_secondary_median": 3.0,
+    "cells_primary_median": 20.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 5028
+   },
+   "compartments|rodent_no_wall": {
+    "moves_per_step": 0.222,
+    "bound": 0.972,
+    "steps_primary_median": 90.0,
+    "steps_secondary_median": 3.0,
+    "cells_primary_median": 20.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 5586
+   },
+   "compartments|rodent_thig08": {
+    "moves_per_step": 0.16,
+    "bound": 0.946,
+    "steps_primary_median": 87.0,
+    "steps_secondary_median": 4.0,
+    "cells_primary_median": 12.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 3301
+   },
+   "compartments|rodent_thig08_no_home": {
+    "moves_per_step": 0.2,
+    "bound": 0.956,
+    "steps_primary_median": 78.0,
+    "steps_secondary_median": 4.0,
+    "cells_primary_median": 15.0,
+    "cells_secondary_median": 1.0,
+    "n_onsets_with_delay": 3675
+   }
+  }
+ },
+ "primary_measure": "as N2: translated rooms, aliasing gap of side at payoff onsets of held-out paths of the network's own policy (the L3 estimator), one value per network",
+ "direction": "translated rooms: rodent_thig08 has a larger gap than the default rodent, as its delay is longer (primary-lag median 100 against 86.5 steps; 15 against 11 cells moved); rodent_thig08_no_home is close to rodent_no_home (48 against 43 steps). Law test: at matched secondary lag the gap does not differ between thigmotaxis 0.8 and 0.5 by more than the seed spread. C4 arena (full compass): no policy effect (bound 1.000, no payoff onset). Compartments: primary-lag medians 87 and 78 steps against 87 and 83: gaps within the seed spread.",
+ "falsified_if": "rodent_thig08 does not have the larger pooled gap in the translated rooms, or a thigmotaxis effect remains at matched lag",
+ "drawbacks": [
+  "thigmotaxis 0.8 also slows the rodent: 0.180 against 0.203 moves per step in the translated rooms (movement_v6), so the delay difference is partly speed"
+ ],
+ "rodent_sha256": "327c181b88ca08784fdcfe40ca5836cf56c3ea4d5cd17af25f51de17fbef5ae0",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "training": {
+  "hidden": 500,
+  "k": 5,
+  "n_steps": 80000,
+  "log_ckpts": 20,
+  "init": "seed",
+  "source": "online"
+ },
+ "entries": {
+  "N2c_arena_c4_rodent_thig08": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21",
+    "tag": "N2c_arena_c4_rodent_thig08"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "online",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "policy": "rodent_thig08"
+   }
+  },
+  "N2c_arena_c4_rodent_thig08_no_home": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21",
+    "tag": "N2c_arena_c4_rodent_thig08_no_home"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "online",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "policy": "rodent_thig08_no_home"
+   }
+  },
+  "N2c_rooms_translation_rodent_thig08": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "mode": "translation",
+     "side": 6,
+     "tint_b": 0.0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "81a60bcce7d02714413e705aa11b33837eedafe00d16ce5f240c55bdef701eaf",
+    "tag": "N2c_rooms_translation_rodent_thig08"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "online",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "policy": "rodent_thig08"
+   }
+  },
+  "N2c_rooms_translation_rodent_thig08_no_home": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "mode": "translation",
+     "side": 6,
+     "tint_b": 0.0,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "81a60bcce7d02714413e705aa11b33837eedafe00d16ce5f240c55bdef701eaf",
+    "tag": "N2c_rooms_translation_rodent_thig08_no_home"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "online",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "policy": "rodent_thig08_no_home"
+   }
+  },
+  "N2c_compartments_rodent_thig08": {
+   "document": {
+    "params": {
+     "family": "compartments",
+     "n": 4,
+     "width": 3,
+     "depth": 4,
+     "corridor": 2,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "f8f8771a4261390bebfe9dd76a7ac01133fd760f6656c8ac2755130807a7ba95",
+    "tag": "N2c_compartments_rodent_thig08"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "online",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "policy": "rodent_thig08"
+   }
+  },
+  "N2c_compartments_rodent_thig08_no_home": {
+   "document": {
+    "params": {
+     "family": "compartments",
+     "n": 4,
+     "width": 3,
+     "depth": 4,
+     "corridor": 2,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "f8f8771a4261390bebfe9dd76a7ac01133fd760f6656c8ac2755130807a7ba95",
+    "tag": "N2c_compartments_rodent_thig08_no_home"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "online",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "policy": "rodent_thig08_no_home"
+   }
+  }
+ },
+ "written_utc": "2026-11-20T15:49:17Z"
+}

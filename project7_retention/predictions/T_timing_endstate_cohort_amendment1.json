@@ -1,0 +1,46 @@
+{
+ "experiment": "T_timing_endstate_cohort_amendment1",
+ "amendment": {
+  "written_utc": "2026-11-22T10:33:29Z",
+  "amends": {
+   "file": "project7_retention/predictions/T_timing_endstate_cohort.json",
+   "content_sha256": "5809d894510aa48d651bd429cb26d2096f9467079c15f8b4aa5a2ded296934d6",
+   "file_sha256": "f4ee80846fa5a3449d9d6fea53b38fc4766652488713a6664a4017c2e96902fa",
+   "written_utc": "2026-11-22T10:27:24Z"
+  },
+  "decided_by": "parent agent under the owner's delegation (22 Nov 2026, after the original-seed exploratory D)",
+  "written_before": "any cohort analysis (no end-state, Cox or below-range number computed on cohort networks; measurement rows are being written) and before the original-seed exploratory co-primary",
+  "reason": "On the original seeds (exploratory), the in-range restriction is delay dependent: all 75 above-limit networks at delay <= 5 are in range; at delay > 5, 22 of 65 are, and all 43 excluded networks have delay > 5 (in-range D +0.094 [-0.016, 0.206]). D alone measures strength conditional on reaching the calibrated range and cannot see an effect that keeps networks below it.",
+  "coprimary": {
+   "quantity": "per measurable network (real S finite), below = below the detection limit (S < L or S <= 0) or log10 S* below the lowest pooled reference median min(m) (m_k: median over all cohort networks of the clean planted log10 S* at 10^-2 to 10^0)",
+   "test": "logistic regression (GLM binomial) of below on log2(1 + delay), covariance clustered by world; 95% Wald interval of the slope",
+   "claim_rule": "a delay effect on reaching the calibrated range is claimed only if the 95% interval of the slope excludes 0",
+   "instrument_bias": "at strengths below 10^-2 the clean-plant validation slopes were positive (+0.076, +0.055, +0.037 at 10^-3.5, 10^-3, 10^-2.5; T_timing_clean): the measure reads long-delay networks as stronger at low strength, which works against finding more below-range networks at long delay",
+   "not_computable": "fewer than 3 worlds, one outcome value, one delay, or a failed fit (for example perfect separation), reported as such"
+  },
+  "secondary": {
+   "test": "the co-primary within Y3 and Y3b2 only (delay varies within this task family; floor min(m) kept from all cohort networks)",
+   "purpose": "bears on the family confound: across all worlds, delay is partly carried by task family (S2 and A2 against Y3)",
+   "claim_rule": "as the co-primary; secondary"
+  },
+  "readings": {
+   "graded_weakening": "in-range D interval below 0 (the end-state code is weaker with longer delay among networks that build it), with or without a rise in the below-range fraction: the L5 linear endpoint",
+   "all_or_none": "below-range fraction rises with delay (interval above 0) and the in-range D interval contains 0: delay decides whether a network builds the code, not how strong the code is once built; consistent with latch formation (consistent with, not a test of, a latch mechanism)",
+   "neither": "both intervals contain 0: no delay effect on the end-state code is shown in the cohort",
+   "other": "any other combination is reported as observed, with both intervals"
+  },
+  "unchanged": "every other part of the base file: networks, measures, reference, D statistic and claim rule, validation, Cox secondary, timing of the single analysis (completion or 2026-11-23T12:00Z)",
+  "exploratory_original_seeds": "the co-primary and the family secondary on the 200 original-seed networks, computed after this file is frozen; labelled exploratory",
+  "code": {
+   "sha256": {
+    "project7_retention/analysis/audit/timing_cohort.py": "434a87a585156f4b2eed82240e5f45de2959be0c1feea3de8bf327cac5ecc0e7",
+    "tests/project7_retention/test_audit_timing_cohort.py": "b2eb6621e4d965bd11e2b0fcc856491a2affaa3a3db10940839ffd937c91376c"
+   },
+   "functions": "timing_cohort.below_range_logistic (co-primary: experiments=None; secondary: experiments=['Y3', 'Y3b2']); called by timing_cohort.py analyze and explore",
+   "measurement_code": "strength_network, clean_strengths, tot_var and the endpoint and trajectory calls are unchanged from the base file's hash; only analysis functions were added",
+   "tests": "tests/project7_retention/test_audit_timing_cohort.py: 10 passed (22 Nov 2026, cpu-angad)"
+  }
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "fdf98098d483fe5c2dd65479318df8d707314b70bb67fe4144784bd8b2fa30a0"
+}

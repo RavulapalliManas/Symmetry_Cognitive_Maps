@@ -1,0 +1,8 @@
+quantity,median,min,max,n,description
+half_room_paper_clock,14.4271,13.9354,15.656,8,"room half-life, paper clock (r2)"
+half_side_secondary,16.6831,16.0807,17.8324,8,"side half-life, last distinguishing view"
+half_side_primary,32.5922,29.7591,35.0612,8,"side half-life, last belief update"
+ratio_side_primary_secondary,1.94703,1.7758,2.08756,8,"side half-life ratio, primary over secondary (per network)"
+frac_primary_later_view,0.808098,0.782086,0.824545,8,fraction of primary-clock steps with a distinguishing view after the last belief update
+half_side_primary_no_later_view,14.1131,13.2194,15.9155,8,side primary half-life on steps without a later distinguishing view
+half_derived_m4_secondary,16.0002,15.1525,16.5608,8,"derived_m4 half-life, amendment-3 secondary lag, 10,000 held-out paths"

@@ -1,0 +1,584 @@
+% DRAFT for owner review (21 November 2026). Methods: network, training data and policies, decoders and probes,
+% causal interventions, pre-registration and amendments, the confirmation cohort, statistics, compute.
+% Figure-3-independent: no L4, L4x or L4d verdict is stated. Figure 2 is not described as "same clock".
+% Sources: project7_retention/training/train.py, bridge.py; project5_symmetry/training/ensemble.py and
+% experiments/run_round3_train.py; utils/Architectures.py (pRNN_th) and utils/thetaRNN.py (LayerNormRNNCellEager);
+% project5_symmetry/analysis/stage2_retention.py; project7_retention/analysis/{side_retention,retention_l4,
+% causal_geometry}.py; predictions/{L4,L4_amendment1-8,L4x,L4x_amendment1,L4d,L4d_amendment1,L5_combination,
+% L_causal_rooms,cohortA_fig2_amendment1,cohortA_fig3,cohortA_fig3_amendment1}.json; predictions/AMENDMENT_LOG.md;
+% EXPERIMENT_LEDGER.md sections 28-38; config.json of two L4 networks and cohort A check SUMMARY.json (copies in
+% project7_retention/reports/data/methods_inputs/, sha256 in MANIFEST.json).
+% Numbers: project7_retention/analysis/methods_paper_numbers.py -> reports/data/methods_paper_numbers.csv and
+% reports/data/methods_paper_text.json (times and hash prefixes) (macros \Me...).
+% Citations: none of the needed keys is in references.bib yet; each place is marked "% CITE NEEDED: key".
+\section{Methods}
+\label{sec:methods}
+
+\subsection*{Network and training}
+
+\paragraph{Architecture.}
+Every network is the predictive recurrent network of the earlier work, unchanged
+% CITE NEEDED: levenstein2024 (pRNN_th)
+except where a figure states a change. It has \MeHidden{} recurrent units. At each step the input is the
+observation, concatenated with the action columns: a speed bit for the action taken and the heading signal of
+the world (\MeActDim{} columns in the translated rooms). The observation is the view (\MeObsDim{} values) and, in
+the timed worlds, also the cue and payoff channels (\MeObsDimTimed{} values). The recurrent update adds the
+input projection to the recurrent projection, normalises the sum across units, adds a bias and Gaussian noise
+of standard deviation \MeNoiseStd{}, and applies a rectifier. The observation input is dropped out with
+probability \MeDropout{}. A linear readout followed by a sigmoid predicts the observation. Input and recurrent weights start
+uniform within $\pm1/\sqrt{n}$ for $n$ inputs to a unit, with \MeRecurrentDiag{} added to the recurrent
+diagonal; readout weights start Gaussian with standard deviation \MeOutInitSd{}; the hidden state of each path
+starts uniform on $[0,\MeInitState]$.
+
+\paragraph{Objective.}
+The loss is the rollout loss of the earlier work. On each path, \MeAnchors{} anchor steps are drawn at random.
+From its state at an anchor the network runs \MeHorizon{} further steps with the views set to zero and the true
+actions given, and its readout predicts the observation at the anchor and at each of those steps. The loss is
+the mean squared error over the predicted columns. Input-only channels, such as the cue of the timed worlds,
+are masked out of the loss. No reward and no label enters the loss of any network in this paper unless a figure
+states it.
+
+\paragraph{Optimisation.}
+RMSprop (smoothing \MeRmsAlpha{}, $\epsilon=\MeRmsEpsMant\times10^{\MeRmsEpsExp}$) updates four parameter groups
+with learning rates $\lambda/\sqrt{H}$ for the recurrent and readout weights ($H$ hidden units),
+$\lambda/\sqrt{n_{\mathrm{in}}}$ for the input weights, and $\MeLrBiasScale\,\lambda$ for the biases, with
+$\lambda=\MeLrMant\times10^{\MeLrExp}$. Only the biases have weight decay, with a coefficient of
+$\MeWeightDecayMant\times10^{\MeWeightDecayExp}$ times their learning rate. Each update uses \MeBatch{} paths of \MePathLen{} steps; the learning rates scale with
+$\sqrt{\MeRefBatch/B}$ for a batch of $B$ paths, so they are unchanged at this batch. The gradient of each network
+is clipped to norm \MeClip{}. Networks train for \MeUpdatesDefault{} updates unless a figure states otherwise;
+the networks of the delay and value sweeps train for \MeUpdatesLfour{}. Checkpoints are saved at the initial
+weights, at the steps kept in the earlier work, and at \MeLogCkpts{} update counts spaced evenly on a logarithmic
+scale.
+
+\paragraph{Window of backpropagation through time.}
+The gradient flows through the whole path: the truncation length equals the path length, so the error at an
+anchor at step $t$ reaches back through all $t$ earlier steps. The window therefore differs between anchors.
+Where a figure truncates the gradient every $W$ steps, an anchor at step $t$ receives gradient through the
+$t \bmod W$ steps since the last cut, not through $W$ steps.
+
+\paragraph{Initial weights.}
+A network's initial weights come from the random-number generator seeded with its seed before the network is
+built, so networks with one seed on worlds with the same input widths start from the same weights. The
+translated-room networks instead use the seeding rule of the earlier work's translated-room networks, which
+reproduces their initial, untrained weights for the same seed (the j3\_comp rule; a test checks equality with
+the earlier constructor). A second check compared the initial weights that the trainer builds with the earlier
+work's saved initial weights, for \MeInitTrees{} versions of the training code and seeds \MeInitSeedFirst{} to
+\MeInitSeedLast{}. In all \MeInitCases{} cases the largest absolute difference is \MeInitCoreMax{} over the
+\MeInitTensors{} recurrent-network tensors and \MeInitReadoutMax{} for the readout. The same comparison with
+the seed rule of the other worlds gives \MeInitNegMin{} to \MeInitNegMax{}. Seeds \MeInitMissingFirst{} and
+\MeInitMissingLast{} have no saved initial weights in the earlier work, so they are not checked.
+% Source: methods_inputs/init_check_output.txt (cpu-angad:~/symm/results/project7/init_check_20261121/, sha256 in
+% methods_inputs/MANIFEST.json; reference ckpt_0 hashes in methods_inputs/init_check_MANIFEST.sha256).
+
+\paragraph{Ensembles and one change to the training code.}
+Networks that share input widths, horizon and size train together on one GPU as one vectorised ensemble, with
+per-network gradients, clipping and random streams. During the first delay and value sweep, one ensemble hung
+at exit in the GPU driver. The owner approved one change to the training code for the later ensembles: data
+workers start from a fork server, and compiler worker processes stop after compilation. On the CPU, loss traces
+of the old and new code were identical for \MeCodechangeNets{} networks over \MeCodechangeUpdates{} updates
+(largest difference \MeCodechangeMaxdiff{}). No analysis rule changed.
+
+\subsection*{Training data and movement}
+In the online regime, each update draws \MeBatch{} new random-walk paths from the world, each from the world's
+start distribution; a network of the delay and value sweeps therefore sees \MeOnlinePathsLfourM{} million paths. Networks
+with the same seed on worlds with the same tables see the same paths. In the fixed-data regime, minibatches are
+drawn from a store made once. The earlier work's networks, and the store-matched arm of the Figure~2
+replication, train on the earlier work's store of \MeStoreLegacy{} paths. The finite-data arm of Figure~3 uses
+stores of \MeStoreSmall{}, \MeStoreMid{} and \MeStoreLarge{} paths, drawn once per network with store seed equal
+to the network seed plus \MeStoreSeedOffset{}, and its held-out loss uses \MeHeldoutLossPaths{} fresh paths that
+no store contains. Every network in the main figures moves under the random walk of
+Section~\ref{sec:worlds}, except where a figure states a rodent-like policy; that policy is described with its
+figure.
+
+\subsection*{Decoders and retention}
+
+\paragraph{Which steps are scored.}
+A step is eligible when the agent is in a twin state whose current view equals the view of its twin, the
+ideal observer's bound on the distinction is at least \MeBoundMin{}, and the lag in use (primary or secondary) is defined.
+For the delay and value sweeps, hidden states are read along held-out paths from a stream that no network
+trained on; the earlier work's networks are read on paths of their training store, held out from the decoder
+only. The registered count for the sweeps is \MeHeldoutPaths{} held-out paths per network; an outcome that has too few states may use more, in steps of
+\MeHeldoutPaths{}, up to \MeHeldoutMax{}. The stream is read in chunks of \MeChunk{} paths, and at most
+\MeQuota{} states are kept per lag bin.
+
+\paragraph{Retention.}
+Retention compares the network with two observers that see the same steps. $R$ is the accuracy of a logistic
+regression decoder of the distinction from the hidden state, cross-validated over \MeFolds{} folds grouped by
+path, so that no scored state comes from a path the decoder was trained on; training and scored states are
+balanced between the two twin values in each cell. $F$, the memoryless floor, is the mean accuracy of the same
+decoder given the current input with Gaussian noise of standard deviation \MeMemNoise{}, and given that input
+together with a random \MePathCodeDim{}-dimensional code of the path. $B$ is the ideal observer's maximum
+posterior probability on the same steps. Normalised retention in a lag bin is
+\begin{equation}
+\rho=\frac{R-F}{B-F},
+\label{eq:rho}
+\end{equation}
+and a bin needs at least \MeMinBin{} scored states. The half-life is the lag at which $\rho$ first falls below
+\MeHalfThreshold{}, interpolated linearly between the mean lags of adjacent bins. Each result is computed on
+both lags of Section~\ref{sec:worlds}. The single-lag outcome of the delay and value sweeps is
+$\Delta\rho$: $\rho$ at a lag of \MePrimaryLagOutcome{} steps minus $\rho$ of the value-zero world with the same
+cue lag and seed. A half-life needs, for every seed, at least \MeScoreBinsMin{} bins within
+\MeScoreLagLo{} to \MeScoreLagHi{} steps that meet the count; a single-lag outcome needs the count in its own bin.
+The split time is the first checkpoint from which $\Delta\rho$ is at least \MeSei{} at that checkpoint and at
+every later one. A decoder shows that the information is present in the hidden state, not that the network uses
+it; use is tested by intervention.
+
+\subsection*{Causal interventions}
+The causal tests use the \MeCausalNetworks{} translated-room networks of the earlier work at update
+\MeCausalCkpt{}. Directions are fitted on training paths. The side direction is the difference between the mean
+hidden states of the two sides, pooled over cells and normalised to unit length. The side subspace holds the top
+singular vectors of the per-cell differences, the fewest that reach \MeCausalVar{}\% of their squared norm and
+at most \MeCausalKmax{}. Controls are \MeCausalRand{} random directions drawn for each test, and the leading
+directions of position. An ablation replaces the hidden state $h$ at an anchor by $h-(h-\mu)QQ^{\top}$, where
+the columns of $Q$ span the directions and $\mu$ is the mean of the per-cell midpoints. Its cost is the increase
+in rollout error, summed over anchors, divided by the summed value $V$ that the ideal observer assigns to the side
+at those anchors, so a cost of one means that all of the side's value is lost. A patch replaces $h$ by
+$h+(h_{\mathrm{d}}-h)QQ^{\top}$, where $h_{\mathrm{d}}$ is the state of a donor path in the twin state, in the same
+lag bin. Its effect is the fraction of the ideal observer's change in prediction, from one side to the other,
+that the patch reproduces. Of \MeCausalPaths{} paths from a held-out stream, the first \MeCausalDonors{} supply
+donors and the rest supply anchors, with at most \MeCausalQuota{} anchors per lag bin. The registered outcome is the cost
+of ablating the side direction minus the mean cost of the random directions, pooled over lags up to
+\MeCausalLagHi{} steps; the effect is present when its \MeCi{}\% $t$-interval over networks lies above zero, and
+absent in practice when the interval lies inside $\pm\MeCausalBand$.
+
+% DRAFT for owner review (23 November 2026). Methods of the causal retention measure and the interventions of
+% Sections~\ref{sec:ratio} and \ref{sec:hold}. Numbers: macros \Rt... from retention_paper_numbers.py. Code: project7_retention/
+% analysis/weights/{latch,ideal_ratio,planted_hold,ext_score}.py (sha256 in the ledger); registrations in predictions/.
+% Open for the owner: the definitions of the continual-learning arms and of the planted leak are in their registration files
+% and are not restated here.
+\subsection*{Causal retention against the ideal observer}
+\paragraph{Anchors, donors and the switch.}
+A checkpoint reads the hidden states of held-out paths. An anchor is a step in a twin state with a lag of at least one
+step; in the tables of this paper the anchors are all such steps, with no filter on the bound or on the value. The class
+subspace $Q$ holds the top singular vectors of the within-group residual class means of the hidden state on fit paths, the
+fewest that reach \RtEnergy{} of the squared norm and at most \RtKMax{}. The twin of a state is the state of the same alias
+group with the next present class. A patch replaces the hidden state $h$ at an anchor by $h+(h_{\mathrm{d}}-h)QQ^{\top}$, with
+$h_{\mathrm{d}}$ the state of a donor in the twin class at the same lag. The switch $\Phi$ is the fraction of the ideal
+observer's change in prediction, from the anchor's class to the twin class over the next \RtPatchHorizon{} steps, that the
+patched network reproduces. Anchors are kept in causal lag bins with at most \RtQuota{} and at least \RtMinAnchors{}
+anchors per bin.
+
+\paragraph{The ideal reference and the ratio.}
+The reference $\Phi_{\mathrm{ideal}}$ is the switch of a planted perfect Bayes filter, the exact filter of Section~\ref{sec:worlds}
+without leak, read with the same instrument on the anchors that it keeps, a subset of the network's anchors. Before its run, each world passes a validity gate that
+compares the planted filter's posterior on the latent with the oracle's (the registration gives the tolerance). The ratio
+is $\rho_\Phi(\text{bin})=\Phi_{\mathrm{net}}(\text{bin})/\Phi_{\mathrm{ideal}}(\text{bin})$ in bins with
+$\Phi_{\mathrm{ideal}}\ge\RtIdealMin$, for each network. It is read at the required median lag of the world (and at the 90th
+percentile) by linear interpolation between bins. The half-life of the ratio is the first lag at which $\rho_\Phi$ falls below one half,
+interpolated. A table row is the median over the networks of a world at \MeUpdatesDefault{} updates, with the smallest
+and largest network. The registered class bars were withdrawn after the planted holds (Section~\ref{sec:ratio}).
+The bin pairing of the first version of \texttt{ideal\_ratio.py} was wrong (Deviations, below).
+
+\paragraph{Planted calibration of the switch.}
+The registered calibration plants a hold of half-life $T$ in the Y3 wall world, with the perfect hold ($T=\infty$) and the zero
+hold ($T=0$) as references, and reads the switch of the planted filter with the same instrument. Its bars are a median switch
+within \RtCalPerfectBarLo{} to \RtCalPerfectBarHi{} for the perfect hold, a half-life read from the switch within
+\RtCalTol\% of $1+T$ for each finite $T$, and a switch near zero for the zero hold. The registered planted-hold experiment
+of Section~\ref{sec:ratio} divides the switch of each planted condition by that of the perfect hold in each bin, which puts
+numerator and denominator on the same anchors, and reads the quotient at each world's required median lag by the same
+interpolation. It plants $T=0$, \RtCalTThree, \RtCalTTen, \RtCalTThirty{} and 100 in \RtPlWorlds{} worlds, one planted network
+per condition. Q1 asks for a ratio monotone in $T$ in every world. Q2a asks for a spread across worlds of at most
+\RtPlQTwoBar{} at each $T$, and Q2b asks the same at matched lag bins, with no pass threshold. The network ratio, by contrast,
+sums the network's switch over all anchors and divides by the ideal's switch over the anchors where the planted filter's
+projection is finite.
+
+\subsection*{Interventions on the networks}
+\paragraph{Loss arms.} Arm L divides the loss of each sense column by that column's variance, estimated on random-walk paths;
+the vision block keeps weight 1. Arm E scales the wall input and its prediction target by a gain. The effective value of a
+cue under an arm is the oracle's squared change in prediction, $\sum_{c}w_c\,\Delta q_c^{2}$ over the columns $c$ of the
+output and the steps ahead, with the arm's column weights $w_c$, summarised by its 90th percentile over anchors.
+
+\paragraph{Gated cell, training time, horizon.} The gated cell replaces the recurrent cell by a layer-normalised gated
+recurrent cell. In the extended-training experiment, each network continues from its \MeUpdatesDefault{}-update checkpoint, with the
+optimiser state restored and a new noise stream after that step. The ratio at \MeUpdatesDefault{} updates of the continued
+runs equals its parent's (largest absolute difference \RtExtIdentity). The horizon experiment trains from scratch with the
+rollout horizon set to the value stated in the text.
+
+\paragraph{Test 3.} The integrator reads absolute position: the start cell plus the displacement that self-motion has
+accumulated (a forward step that changes the cell adds the heading unit vector; turns, stops, blocked steps and the room
+jump add nothing), supplied as two input-only columns divided by the largest extent of the cells. The reading was chosen
+after a gate that showed the displacement from the start alone to be nearly uninformative about the room. The yoked network receives the integrator computed from another path's efference stream. The
+registered quantity is the paired drop in the between-room correlation $r$ from step 0 to the final checkpoint,
+integrator minus yoked, over \RtThreeN{} seeds in each of two worlds (junction and none), with a one-sided sign test.
+
+\paragraph{Confirmation on fresh seeds.} Three paired tests compare arm L with the original networks in the wall and odour
+worlds and arm E with them in the wall world, on seeds 23 to 31. Each test is a one-sided exact sign-flip test on the paired
+differences, with Holm correction over the three, and the estimate is the median paired difference with a percentile
+bootstrap interval over seeds. A sensitivity analysis uses seeds 25 to 31, for which no earlier ratio exists. The matched-anchor check rescores the same networks
+on the anchors that the planted ideal keeps and repeats the three tests; a test that failed there would be reported beside its
+registered pass, and a test that passes is reported as robust to the anchor subset only.
+
+\paragraph{Continual learning and the Colgin twin.} The arms and the contrasts H1 to H7 and H$_{\mathrm{hold}}$ of the
+continual-learning experiment are defined in \texttt{T\_CL\_core.json} and its two amendments. The Colgin twin and its two
+settings are defined in \texttt{T\_colgin\_twin.json}.
+
+\subsection*{Registrations of the retention experiments}
+Each experiment below has a prediction file written before its networks were scored. Table~\ref{tab:retreg} lists the file,
+the first digits of its content hash (recomputed from the file where the stored hash reproduces under one of three
+serialisation rules) and the time recorded in it.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Registration files of the retention experiments. Times are UTC, from each file. Hash: first hexadecimal digits of the
+content hash. Every content hash in the table was recomputed from its file (check in
+\texttt{retention\_paper\_numbers.py} and its test). The six files marked $^{b}$ carry no content hash; their entry is the
+first digits of the sha256 of the file.}
+\label{tab:retreg}
+\begin{tabular}{@{}lllp{4.6cm}@{}}
+\toprule
+File & Hash & Written & What it fixes \\
+\midrule
+\texttt{ideal\_registration}$^{b}$ & \texttt{\RtHashIdeal} & \RtWhenIdeal & The ratio, its bins, the class bars (withdrawn) \\
+\texttt{planted\_registration}$^{b}$ & \texttt{\RtHashPl} & \RtWhenPl & Planted finite holds in five worlds; Q1, Q2a, Q2b \\
+\texttt{matched\_registration}$^{b}$ & \texttt{\RtHashMa} & \RtWhenMa & Matched-anchor check of the confirmation; consequence stated in advance \\
+\texttt{arms\_registration}$^{b}$ & \texttt{\RtHashArms} & \RtWhenArms & Loss arms L and E, worlds, networks, measures \\
+\texttt{arms\_registration\_amendment1}$^{b}$ & \texttt{\RtHashArmsOne} & \RtWhenArmsOne & Effective value and the threshold rule; written after some arm L jobs had finished, before any arm result was read \\
+\texttt{confirm\_registration}$^{b}$ & \texttt{\RtHashConf} & \RtWhenConf & Three paired tests on fresh seeds, before any ratio of arm L or E on them \\
+\texttt{Y3\_loss\_arms} & \texttt{\RtHashTla} & \RtWhenTla & The decoder-based loss-arm test \\
+\texttt{Y3\_loss\_arms\_amendment6} & \texttt{\RtHashTlaSix} & \RtWhenTlaSix & The sixth amendment to it \\
+\texttt{T\_integrator\_carpenter} & \texttt{\RtHashTint} & \RtWhenTint & Test 3 \\
+\texttt{T\_gru\_control} & \texttt{\RtHashTgru} & \RtWhenTgru & Gated cell on the Y3 worlds \\
+\texttt{T\_gru\_control\_amendment1} & \texttt{\RtHashTgruOne} & \RtWhenTgruOne & Above-limit form of the primary \\
+\texttt{T\_gru\_control\_amendment2} & \texttt{\RtHashTgruTwo} & \RtWhenTgruTwo & Analysis code hashed before scoring \\
+\texttt{T\_extended\_training} & \texttt{\RtHashText} & \RtWhenText & Continuation to \MeUpdatesLfour{} updates \\
+\texttt{T\_horizon} & \texttt{\RtHashThor} & \RtWhenThor & Horizons 1 and 20; primary test \\
+\texttt{T\_horizon\_amendment1} & \texttt{\RtHashThorOne} & \RtWhenThorOne & Fresh horizon-\MeHorizon{} arm \\
+\texttt{T\_horizon\_amendment2} & \texttt{\RtHashThorTwo} & \RtWhenThorTwo & Scoring commands and instrument hashes \\
+\texttt{T\_horizon\_amendment3} & \texttt{\RtHashThorThree} & \RtWhenThorThree & Fixed-lag secondary, after the horizon-1 scores \\
+\texttt{T\_CL\_core} & \texttt{\RtHashTcl} & \RtWhenTcl & Continual learning, H1 to H7 \\
+\texttt{T\_CL\_core\_amendment1} & \texttt{\RtHashTclOne} & \RtWhenTclOne & Arm sources \\
+\texttt{T\_CL\_core\_amendment2} & \texttt{\RtHashTclTwo} & \RtWhenTclTwo & Write and hold code, before scoring \\
+\texttt{T\_colgin\_twin} & \texttt{\RtHashTcol} & \RtWhenTcol & Colgin twin, settings A and B \\
+\texttt{T\_carpenter\_twin} & \texttt{\RtHashTct} & \RtWhenTct & Carpenter-like twin on M6; run, and its primary \RtCarVerdict{} (\RtCarBelow{} of \RtCarPairs{} pairs) \\
+\texttt{L4pilot\_value} & \texttt{\RtHashTpv} & \RtWhenTpv & Value pilot; its registered worlds could not be trained \\
+\texttt{L4pilot\_value\_amendment1} & \texttt{\RtHashTpvOne} & \RtWhenTpvOne & Exploratory and descriptive; payoff views 64 and 128 \\
+\texttt{T\_timing\_endstate\_cohort} & \texttt{\RtHashTtc} & \RtWhenTtc & Cohort timing, end state \\
+\texttt{\ldots\_amendment1} & \texttt{\RtHashTtcOne} & \RtWhenTtcOne & Co-primary and family secondary \\
+\texttt{\ldots\_amendment2} & \texttt{\RtHashTtcTwo} & \RtWhenTtcTwo & Long-hold equivalence, indicator model \\
+\texttt{\ldots\_amendment3} & \texttt{\RtHashTtcThree} & \RtWhenTtcThree & Firth code fix \\
+\texttt{\ldots\_amendment4} & \texttt{\RtHashTtcFour} & \RtWhenTtcFour & Inheritance test and its guard \\
+\texttt{\ldots\_amendment5} & \texttt{\RtHashTtcFive} & \RtWhenTtcFive & Prediction frequency (A5) \\
+\texttt{\ldots\_amendment6} & \texttt{\RtHashTtcSix} & \RtWhenTtcSix & Input-only readout (A6) \\
+\texttt{cohortA\_fig2} & \texttt{\RtHashCaTwo} & \RtWhenCaTwo & Figure 2 cohort: outcomes, pass rules, figure claim, late lag \\
+\texttt{\ldots\_amendment1} & \texttt{\RtHashCaTwoOne} & \RtWhenCaTwoOne & Store arm decides; online arm secondary; clock correction \\
+\texttt{\ldots\_amendment2} & \texttt{\RtHashCaTwoTwo} & \RtWhenCaTwoTwo & Frozen code tree, cohort paths; test file not found \\
+\texttt{cohortA\_fig4} & \texttt{\RtHashCaFour} & \RtWhenCaFour & Figure 4 cohort: $\Delta q$, E1, matched arm, falsifying outcome \\
+\texttt{\ldots\_amendment1} & \texttt{\RtHashCaFourOne} & \RtWhenCaFourOne & Search roots of the cohort commands \\
+\texttt{\ldots\_amendment2} & \texttt{\RtHashCaFourTwo} & \RtWhenCaFourTwo & Frozen code tree, cohort roots \\
+\texttt{cohortA\_fig6} & \texttt{\RtHashCaSix} & \RtWhenCaSix & Figure 6 cohort: E1 to E7 and their pass rules \\
+\texttt{\ldots\_amendment1} & \texttt{\RtHashCaSixOne} & \RtWhenCaSixOne & E5 as an equivalence test with a margin; E2 and E7 rules \\
+\texttt{\ldots\_amendment2} & \texttt{\RtHashCaSixTwo} & \RtWhenCaSixTwo & Frozen code tree, cohort roots; two modules not hashed \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize
+The hash of \texttt{T\_CL\_core} and its two amendments recomputes as the SHA-256 of the whole document without the
+\texttt{content\_sha256} key, serialised with sorted keys, compact separators and \texttt{ensure\_ascii=False}. The other
+files recompute from their registered content under the rules of the first table. The cohort files recompute as
+the whole document without \texttt{content\_sha256} (and, for \texttt{cohortA\_fig4}, without \texttt{written\_utc}), or as the
+registered content with the \texttt{entries} key (\texttt{cohortA\_fig6} and its amendment 1).
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Registered verdicts of the cohort timing analysis, run once on $n=\RtTcN$ networks in \RtTcWorlds{} worlds
+(\texttt{T\_timing\_endstate\_cohort} and amendments 1 to 6). All measures read input visibility, not retention. Intervals are
+95\% unless stated. Wald: world-clustered. Firth: profile likelihood.}
+\label{tab:timing}
+\begin{tabular}{@{}p{3.1cm}p{6.6cm}p{4.6cm}@{}}
+\toprule
+Test & Result & Registered verdict \\
+\midrule
+Validation & slope inside the bar at \RtTcValPass{} of \RtTcValStrengths{} planted strengths & \RtTcValVerdict \\
+End-state $D$ & $\RtTcD$ ($\RtTcDLo$ to $\RtTcDHi$), $n=\RtTcDN$ networks in \RtTcDWorlds{} worlds; \RtTcDLowDelay{} at delay $\le5$ & no claim \\
+Co-primary: below range against $\log_2(1+\text{delay})$ & Wald $\RtTcCoWald$ ($\RtTcCoWaldLo$ to $\RtTcCoWaldHi$); Firth $\RtTcCoFirth$ ($\RtTcCoFirthLo$ to $\RtTcCoFirthHi$); $n=\RtTcN$; below range: \RtTcCoBelowLo{} of \RtTcCoNLo{} at delay $\le5$, \RtTcCoBelowHi{} of \RtTcCoNHi{} above & not claimed: Wald holds 0, the rule needs both \\
+Secondary, Y3 and Y3b2 & Wald $\RtTcFamWald$ ($\RtTcFamWaldLo$ to $\RtTcFamWaldHi$); Firth $\RtTcFamFirth$ ($\RtTcFamFirthLo$ to $\RtTcFamFirthHi$); $n=\RtTcFamN$ & rule met; delay confounded with cue type \\
+Long-hold equivalence, delay $>5$ & Firth 90\% interval $\RtTcLongFirthLo$ to $\RtTcLongFirthHi$ against $\pm\RtTcLongBound$; $n=\RtTcLongN$ in \RtTcLongWorlds{} worlds & \RtTcLongOutcome \\
+Indicator against continuous delay (post hoc) & $\Delta\mathrm{AIC}=\RtTcAic$; the cut was chosen on the original seeds & post hoc, no verdict \\
+Cox secondary with $\log_{10}S^{*}$ & delay $\RtTcCox$ ($\RtTcCoxLo$ to $\RtTcCoxHi$); $n=\RtTcCoxN$ networks, \RtTcCoxEvents{} splits, \RtTcCoxWorlds{} worlds & rule met; conditions on $S^{*}$, which partly defines acquisition; no claim that delay slows learning \\
+A4, step-0 strength given family & Firth $\RtTcInh$ ($\RtTcInhLo$ to $\RtTcInhHi$); \RtTcInhMinority{} network differs from its family, guard \RtTcInhGuard & not informative \\
+A5, prediction frequency & Spearman $\RtTcFiveRho$, permutation $p=\RtTcFiveP$, \RtTcWorlds{} worlds; \RtTcFiveDiffer{} of \RtTcFivePairs{} matched pairs differ by $\ge$ one half & confirmed by rule, over seeds of the same worlds \\
+A6, input-only readout & Spearman $\RtTcSixRho$, permutation $p=\RtTcSixP$, \RtTcWorlds{} worlds; \RtTcSixNoRange{} worlds detected with no in-range network & confirmed by rule, over seeds of the same worlds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Registered verdicts of the Figure 3 sweeps on the cohort A seeds, run once, beside the original-seed verdict where one
+exists. $\tau$: mean Kendall $\tau_b$ over seeds; the split-order tests need $\tau>0$ in the registered number of seeds (\RtPsBarK{} of \RtPsBarN{} on the original seeds; \MePooledBarK{} of \MePooledBarN{} for the pooled test on the cohort, fixed in an amendment before scoring).}
+\label{tab:fig3}
+\begin{tabular}{@{}p{3.3cm}p{4.6cm}p{4.0cm}p{2.6cm}@{}}
+\toprule
+Test & Cohort A & Original seeds & Verdict (cohort) \\
+\midrule
+A1 contrast & effect $\RtFConEffect$ ($\RtFConEffectLo$ to $\RtFConEffectHi$), $n=\RtFConN$; interval unreliable (Hessian) & $\RtFOConEffect$ ($\RtFOConEffectLo$ to $\RtFOConEffectHi$), $n=\RtFOConN$; same warning & \RtFConVerdict{} (cohort) and \RtFOConVerdict{} (original), confounded with salience \\
+A1 payoff & $\RtFPayEffect$ ($\RtFPayEffectLo$ to $\RtFPayEffectHi$), $n=\RtFPayN$, $p=\RtFPayP$ & $\RtFOPayEffect$ ($\RtFOPayEffectLo$ to $\RtFOPayEffectHi$), code-corrected; the registered test did not compute & \RtFPayVerdict{} \\
+Value claim (Holm over both) & payoff $p=\RtFHolmP$ & payoff $p=\RtFOHolmP$ & \RtFValueClaim{} on both sets \\
+A5 cue-lag & $\tau=\RtFCueATau$, $p=\RtFCueAP$, \RtFCueAPos{} of \RtFCueASeeds{} seeds; \RtFCueSplit{} of \RtFCueNets{} split & $\tau=\RtFOCueATau$, $p=\RtFOCueAP$, \RtFOCueAPos{} of \RtFOCueASeeds{}; \RtFOCueSplit{} of \RtFOCueNets{} split & \RtFCueAVerdict{} \\
+A5 payoff & $\tau=\RtFPayATau$, $p=\RtFPayAP$, \RtFPayAPos{} of \RtFPayASeeds{}; \RtFPaySplit{} of \RtFPayNets{} split & $\tau=\RtFOPayATau$, $p=\RtFOPayAP$, \RtFOPayAPos{} of \RtFOPayASeeds{}; \RtFOPaySplit{} of \RtFOPayNets{} split & \RtFPayAVerdict{} \\
+A5 contrast & $\tau=\RtFConTau$, $p=\RtFConTauP$, \RtFConTauPos{} of \RtFConSeeds{}; highest level \RtFTopSplit{} of \RtFTopN{} split, lower levels \RtFLowSplit{} of \RtFLowN{} & $\tau=\RtFOConTau$, $p=\RtFOConTauP$, \RtFOConTauPos{} of \RtFOConSeeds{}; highest level \RtFOTopSplit{} of \RtFOTopN{}, lower levels \RtFOLowSplit{} of \RtFOLowN{} & \RtFConTauVerdict{} on both sets, one level \\
+Pooled split order & $\tau=\RtFPoolATau$, $p=\RtFPoolAP$, \RtFPoolAPos{} of \RtFPoolASeeds{} seeds (bar \MePooledBarK{}); \RtFPoolPairs{} pairs & $\tau=\RtFOPoolATau$, $p=\RtFOPoolAP$, \RtFOPoolAPos{} of \RtFOPoolASeeds{}; \RtFOPoolPairs{} pairs & \RtFPoolAVerdict{} (cohort); original \RtFOPoolAVerdict{}; fails to replicate \\
+Six-lag A5 (L4x) & $\tau=\RtFLxTau$, $p=\RtFLxP$, \RtFLxPos{} of \RtFConSeeds{}; \RtFLxSplit{} of \RtFLxNets{} split & $\tau=\RtFOLxTau$, $p=\RtFOLxP$, \RtFOLxPos{} of \RtFConSeeds{}; \RtFOLxSplit{} of \RtFLxNets{} split & \RtFLxVerdict{} \\
+A4 plateau & \RtFPlatYes{} plateaued, \RtFPlatNo{} inconclusive of \RtFPlatN{} & \RtFOPlatYes{} plateaued, \RtFOPlatNo{} inconclusive of \RtFOPlatN{} & mostly inconclusive (censoring) \\
+Value pilot (exploratory, descriptive) & \RtPvLowSplit{} of \RtPvLowN{} split at \RtPvLowViews{} views, \RtPvHighSplit{} of \RtPvHighN{} at \RtPvHighViews{} & no such stage & criterion \RtPvMet{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% DRAFT for owner review (24 November 2026). Cohort figures 2, 4 and 6, scored once (seeds 25 to 29; the store arm of Figure 2 uses its own seeds).
+% Numbers: macros \RtHTwo..., \RtHFour..., \RtHSix... Figure 6 has no owning section in this draft, so its verdicts are only in this table.
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Registered verdicts of Figures 2, 4 and 6 on the cohort networks, scored once (\texttt{cohortA\_fig2}, \texttt{cohortA\_fig4},
+\texttt{cohortA\_fig6} and their amendments). Figure 2: the store arm decides and the online arm is secondary. Figure 4: the
+registered falsifying outcome is applied to the numbers. Figure 6: the cohort (seeds 25 to 29) beside the original networks
+(seeds 0 to 4); effects are the change from initialisation to the final checkpoint, with 95\% intervals over $n=5$ seeds except
+E5 (90\%, margin \RtHSixMargin). E7 has $n=\RtHSixCESevenWorlds$ worlds.}
+\label{tab:cohort246}
+\begin{tabular}{@{}p{2.6cm}p{5.4cm}p{3.4cm}p{2.9cm}@{}}
+\toprule
+Test & Cohort & Original seeds, where scored & Verdict \\
+\midrule
+Fig.~2 figure claim & store $\RtHTwoStoreAblOne$ ($\RtHTwoStoreAblOneLo$ to $\RtHTwoStoreAblOneHi$); online $\RtHTwoOnlineAblOne$ ($\RtHTwoOnlineAblOneLo$ to $\RtHTwoOnlineAblOneHi$) & exploratory, $n=\RtHTwoExpNets$: $\RtHTwoExpAblOne$ ($\RtHTwoExpAblOneLo$ to $\RtHTwoExpAblOneHi$) & \RtHTwoStoreClaim{} (store), \RtHTwoOnlineClaim{} (online) \\
+Fig.~2 late lag & store $\RtHTwoStoreLatePatchDec$ ($\RtHTwoStoreLatePatchDecLo$ to $\RtHTwoStoreLatePatchDecHi$); online $\RtHTwoOnlineLatePatchDec$ & exploratory: $\RtHTwoExpLatePatchDec$ ($\RtHTwoExpLatePatchDecLo$ to $\RtHTwoExpLatePatchDecHi$) & \RtHTwoStoreLate{} (store), \RtHTwoOnlineLate{} (online) \\
+Fig.~2 position control & store $\RtHTwoStorePosCtl$ ($\RtHTwoStorePosCtlLo$ to $\RtHTwoStorePosCtlHi$); online $\RtHTwoOnlinePosCtl$ ($\RtHTwoOnlinePosCtlLo$ to $\RtHTwoOnlinePosCtlHi$) & exploratory: $\RtHTwoExpPosCtl$ ($\RtHTwoExpPosCtlLo$ to $\RtHTwoExpPosCtlHi$), \RtHTwoExpPosCtlVerdict & \RtHTwoStorePosCtlVerdict{} in both arms; the cohort reverses the exploratory pass \\
+Fig.~2 clock (secondary) & $\log$ ratio $\RtHTwoStoreLogHalf$ ($\RtHTwoStoreLogHalfLo$ to $\RtHTwoStoreLogHalfHi$) store; $\RtHTwoOnlineLogHalf$ ($\RtHTwoOnlineLogHalfLo$ to $\RtHTwoOnlineLogHalfHi$) online; band edge $\RtHTwoLnBar$ & exploratory: $\RtHTwoExpLogHalf$ ($\RtHTwoExpLogHalfLo$ to $\RtHTwoExpLogHalfHi$), \RtHTwoExpClock & secondary \RtHTwoStoreLogHalfVerdict; upper end above the band on the cohort; same clock not supported \\
+Fig.~4 matched slope & $\RtHFourMatched$ ($\RtHFourMatchedLo$ to $\RtHFourMatchedHi$), \RtHFourMatchedNeg{} of \RtHFourSeeds{} negative; concordance positive in \RtHFourTauPos{} of \RtHFourSeeds{}, bar \RtHFourTauBar{} & not in the inputs & falsifying outcome \RtHFourFalsifier{} \\
+Fig.~4 E1 pooled slope & $\RtHFourPooled$ ($\RtHFourPooledLo$ to $\RtHFourPooledHi$), \RtHFourPooledNeg{} of \RtHFourSeeds{} negative & not in the inputs & \RtHFourPooledVerdict \\
+Fig.~4 E3 sense terms & $p=\RtHFourSenseP$, \RtHFourWorlds{} worlds & $p=\RtHFourOrigSenseP$ (ledger) & prediction met on the cohort; failed on the original seeds \\
+Fig.~4 E3 residual variance & delay $\RtHFourResDelay$ against bound $\RtHFourResBound$ & $\RtHFourOrigResDelay$ against $\RtHFourOrigResBound$ (ledger) & \RtHFourResVerdict{} on the cohort; failed on the original seeds \\
+Fig.~4 S2 alone (post hoc) & slope $\RtHFourSTwoSlope$ ($\RtHFourSTwoSlopeLo$ to $\RtHFourSTwoSlopeHi$), \RtHFourSTwoNeg{} of \RtHFourSTwoSeeds{} negative, \RtHFourSTwoWorlds{} worlds & not in the inputs & no registered statistic; the registered direction is negative \\
+Fig.~6 E1 & $\RtHSixCEOneLearn$ ($\RtHSixCEOneLearnLo$ to $\RtHSixCEOneLearnHi$) & $\RtHSixOEOneLearn$ ($\RtHSixOEOneLearnLo$ to $\RtHSixOEOneLearnHi$) & \RtHSixCEOneVerdict{} (cohort), \RtHSixOEOneVerdict{} \\
+Fig.~6 E2, rare prior & $\RtHSixCETwoRareLearn$ ($\RtHSixCETwoRareLearnLo$ to $\RtHSixCETwoRareLearnHi$) & $\RtHSixOETwoRareLearn$ ($\RtHSixOETwoRareLearnLo$ to $\RtHSixOETwoRareLearnHi$) & \RtHSixCETwoVerdict{} (both priors), \RtHSixOETwoVerdict{} \\
+Fig.~6 E2, frequent prior & $\RtHSixCETwoFreqLearn$ ($\RtHSixCETwoFreqLearnLo$ to $\RtHSixCETwoFreqLearnHi$) & $\RtHSixOETwoFreqLearn$ ($\RtHSixOETwoFreqLearnLo$ to $\RtHSixOETwoFreqLearnHi$) & as above \\
+Fig.~6 E2b (not primary) & rare $\RtHSixCETwoBRareLearn$ ($\RtHSixCETwoBRareLearnLo$ to $\RtHSixCETwoBRareLearnHi$), frequent $\RtHSixCETwoBFreqLearn$ ($\RtHSixCETwoBFreqLearnLo$ to $\RtHSixCETwoBFreqLearnHi$) & rare $\RtHSixOETwoBRareLearn$, frequent $\RtHSixOETwoBFreqLearn$ & reported, no verdict \\
+Fig.~6 E3 & $\RtHSixCEThreeLearn$ ($\RtHSixCEThreeLearnLo$ to $\RtHSixCEThreeLearnHi$) & $\RtHSixOEThreeLearn$ ($\RtHSixOEThreeLearnLo$ to $\RtHSixOEThreeLearnHi$) & \RtHSixCEThreeVerdict{}, \RtHSixOEThreeVerdict{} \\
+Fig.~6 E4 & $\RtHSixCEFourLearn$ ($\RtHSixCEFourLearnLo$ to $\RtHSixCEFourLearnHi$) & $\RtHSixOEFourLearn$ ($\RtHSixOEFourLearnLo$ to $\RtHSixOEFourLearnHi$) & \RtHSixCEFourVerdict{}, \RtHSixOEFourVerdict{} \\
+Fig.~6 E5 (90\% interval) & $\RtHSixCEFiveNinety$ ($\RtHSixCEFiveNinetyLo$ to $\RtHSixCEFiveNinetyHi$); upper end above the margin by $\RtHSixCEFiveOver$ & $\RtHSixOEFiveNinety$ ($\RtHSixOEFiveNinetyLo$ to $\RtHSixOEFiveNinetyHi$) & \RtHSixCEFiveVerdict{}; failed on both sets \\
+Fig.~6 E6 & $\RtHSixCESixLearn$ ($\RtHSixCESixLearnLo$ to $\RtHSixCESixLearnHi$) & $\RtHSixOESixLearn$ ($\RtHSixOESixLearnLo$ to $\RtHSixOESixLearnHi$) & \RtHSixCESixVerdict{}, \RtHSixOESixVerdict{} \\
+Fig.~6 rodent policy (secondary, same rules) & E3 $\RtHSixCRodEThreeLearn$ ($\RtHSixCRodEThreeLearnLo$ to $\RtHSixCRodEThreeLearnHi$), E4 $\RtHSixCRodEFourLearn$ ($\RtHSixCRodEFourLearnLo$ to $\RtHSixCRodEFourLearnHi$), E6 $\RtHSixCRodESixLearn$ ($\RtHSixCRodESixLearnLo$ to $\RtHSixCRodESixLearnHi$), E5 90\% $\RtHSixCRodEFiveNinety$ ($\RtHSixCRodEFiveNinetyLo$ to $\RtHSixCRodEFiveNinetyHi$) & E3 \RtHSixORodEThreeVerdict, E4 \RtHSixORodEFourVerdict, E6 \RtHSixORodESixVerdict, E5 \RtHSixORodEFiveVerdict & E3 \RtHSixCRodEThreeVerdict, E4 \RtHSixCRodEFourVerdict, E6 \RtHSixCRodESixVerdict, E5 \RtHSixCRodEFiveVerdict (cohort) \\
+Fig.~6 E7 & $\rho=\RtHSixCESevenRho$ ($\RtHSixCESevenLo$ to $\RtHSixCESevenHi$, bootstrap over seeds); permutation $p=\RtHSixCESevenPerm$ & $\rho=\RtHSixOESevenRho$ ($\RtHSixOESevenLo$ to $\RtHSixOESevenHi$); $p=\RtHSixOESevenPerm$ & \RtHSixCESevenVerdict{} by the seed bootstrap; the permutation over worlds is reported and is not a pass rule \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading of the Figure 6 verdicts.}
+E5 failed: the 90\% interval of the heading effect in parallel compartments excludes zero and its upper end passes the margin
+of \RtHSixMargin{}, on the cohort and on the original seeds. E6 is not confirmed: its interval includes zero. In the rodent-policy secondary, E5 reads ``\RtHSixCRodEFiveVerdict'' on the cohort and
+``\RtHSixORodEFiveVerdict'' on the original seeds, and E6 is \RtHSixCRodESixVerdict{} on both. E7 passes its registered
+rule through a bootstrap over seeds, with the worlds fixed. A permutation over the \RtHSixCESevenWorlds{} worlds gives
+$p=\RtHSixCESevenPerm$, which is above the smallest attainable value, and the worlds come from two task families, so delay is
+confounded with task family. The same correlation at initialisation, before any learning, is $\rho=\RtHSixCESevenInit$ (not
+registered). We make no claim that the delay causes the learned split.
+
+\paragraph{Deviations and defects.}
+These are in addition to those of the delay and value sweeps above.
+\begin{itemize}
+\item The effective-value reading of the loss arms was written after some arm L network jobs had finished and before any arm
+  result was read, on the word of the analysis agent (file \texttt{arms\_registration\_amendment1}). Its threshold rests on
+  one holding world and is not calibrated.
+\item The reading of test 3 was fixed after a gate and before any network of the design was trained: absolute position, not
+  displacement from the start.
+\item The first version of \texttt{ideal\_ratio.py} paired lag bins by their float mean lag, which silently dropped the bins
+  beyond a lag of ten steps. The fix has a test that failed before it and passes after it; the first table is kept as
+  superseded. The 10-world table was made with the first bin-index version, and its rows were recomputed with the later
+  version of the script; the ledger records no difference.
+\item A manifest defect in the arm E wrapper stopped the first arm E run; the wrapper was fixed to patch only the provenance
+  manifest, and the arm was rerun.
+\item In the Figure 3 analysis, the descriptive taus of the pooled section were wrong in the first output (no verdict changed);
+  \texttt{twin\_worlds.py} changed after registration (four rescored jobs match except for peak memory, and no contrast world
+  could be checked); and one L4x seed counts as $\tau=0$ because its tau is undefined. The rules for the
+  original-seed contrast stage and the value pilot were frozen before the cohort verdicts; the two stages were scored after
+  those verdicts were seen.
+\item The outcome table of the Figure 3 sweeps was bound to tests on 21 November, after the original-seed verdicts and before any
+  cohort verdict. Its row for an untestable split-order test was added after the original-seed scores.
+\item The fresh-seed confirmation excludes seeds 20 to 22, which chose the direction. It is not an independent replication.
+\item The registered primary of the horizon experiment reads each arm at its own required lag, which depends on the
+  horizon. It is reported as registered. A fixed-lag secondary was added by amendment after the horizon-1 networks were scored.
+\item The registered measure of H2 of the continual-learning experiment does not fit the interleaved networks. This was stated
+  before scoring, and a refit-decoder secondary is reported beside it.
+\item One gated-cell job ran out of GPU memory because the trainer made no per-instance memory check. It was rerun alone with
+  the budget cap unchanged.
+\item The logit extrapolation registered for the extended-training experiment was not run after the result was seen.
+\item Test 3 passes by its letter, and the registration did not foresee that the paired drop tracks the step-0 difference.
+\item The registered test file for Figure 2, \texttt{tests/project7\_retention/test\_retention\_l4.py} (registered hash prefix
+  \RtHTwoMissingTestHash), was not found by its sha256 on cpu-angad or on the Mac. It is not in the frozen tree and was not run.
+  \RtHTwoVerified{} of the \RtHTwoRegistered{} registered code and test files equal their registered hashes, and the scoring code
+  is among them. The file of that name in the working tree has a different hash and changed after the registration.
+\item The \texttt{collect} step of Figure 6 imports two modules that the registration does not hash,
+  \texttt{pomdp/lagged.py} (hash prefix \RtHSixUnhashedOneHash) and \texttt{pomdp/matched.py} (\RtHSixUnhashedTwoHash). Their hashes
+  in the frozen tree equal those registered for the same files in the Figure 2 and Figure 4 files. All \RtHSixVerified{} registered
+  files of Figure 6 equal their registered hashes.
+\item The cohort of Figures 2, 4 and 6 was scored from frozen copies of the registered code tree, because the repository file of
+  some modules had changed after registration. Each amendment 2 changed the code tree and the paths only, and was written before scoring.
+\end{itemize}
+
+\subsection*{Pre-registration}
+Before a set of networks is scored, a prediction file records the question, the worlds and seeds, the measures,
+each test with its decision rule, and the code that will score it. The file records a
+content hash of its registered content (Table~\ref{tab:amendments}, note~$c$). The file is read-only after it is
+written. A later file changes only the rules it names, cites the hashes of the files it amends, and states why
+and how many networks had been scored. Table~\ref{tab:amendments} lists the registration of the delay and value
+sweeps and its \MeNAmendments{} amendments. The amendment log records that \MeScoredBeforeMax{} networks of these
+sweeps had been scored when each of them was written. Every hash in the table was recomputed from its file for this draft.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Registration of the delay and value sweeps and every change to it. Times are UTC, from each file.
+Hash: the first hexadecimal digits of the content hash, recomputed from the file$^{c}$. Scored: networks of these
+sweeps scored before the file was written, from the amendment log.}
+\label{tab:amendments}
+\begin{tabular}{@{}lllp{5.0cm}l@{}}
+\toprule
+File & Written & Hash & What it fixes & Scored \\
+\midrule
+\texttt{L4} & \MeWhenLFour & \texttt{\MeHashLFour} & Worlds, seeds, measures and tests & \MeScoredLFour \\
+\texttt{L4\_amendment1} & \MeWhenLFourAmOne & \texttt{\MeHashLFourAmOne} & The target distinction of each world is the one with
+  the larger value; \MeHeldoutPaths{} held-out paths & \MeScoredLFourAmOne \\
+\texttt{L4\_amendment2} & \MeWhenLFourAmTwo & \texttt{\MeHashLFourAmTwo} & Lags for derived targets; the contrast sweep reported
+  as raw retention, because removing the mark changes the bound & \MeScoredLFourAmTwo \\
+\texttt{L4\_amendment3} & \MeWhenLFourAmThree & \texttt{\MeHashLFourAmThree} & Only information about the class inside an alias
+  group counts as an event & \MeScoredLFourAmThree \\
+\texttt{L4\_amendment4} & \MeWhenLFourAmFour & \texttt{\MeHashLFourAmFour} & A world is scorable with \MeMinBin{} states in
+  \MeScoreBinsMin{} bins; the only remedy is more held-out paths, up to \MeHeldoutMax{} & \MeScoredLFourAmFour \\
+\texttt{L4\_amendment5} & \MeWhenLFourAmFive & \texttt{\MeHashLFourAmFive} & Claims on derived targets use the secondary lag;
+  an exploratory payoff analysis is registered & \MeScoredLFourAmFive$^{a}$ \\
+\texttt{L4\_amendment6} & \MeWhenLFourAmSix & \texttt{\MeHashLFourAmSix} & Each sweep's target is the variable it was built
+  to change; a value claim needs both value sweeps, with Holm correction & \MeScoredLFourAmSix \\
+\texttt{L4\_amendment7} & \MeWhenLFourAmSeven & \texttt{\MeHashLFourAmSeven} & Scorability is decided per outcome; a rule
+  for a payoff result below the detectable range & \MeScoredLFourAmSeven \\
+\texttt{L4\_amendment8} & \MeWhenLFourAmEight & \texttt{\MeHashLFourAmEight} & Each outcome is scored at its smallest
+  scorable path count, from a count table made from the oracle alone & \MeScoredLFourAmEight$^{b}$ \\
+\midrule
+\texttt{L5\_combination} & \MeWhenLFivecombination & \texttt{\MeHashLFivecombination} & Form of the value and delay
+  combination for the pooled split-order test & before scoring \\
+\texttt{L4x} & \MeWhenLFourx & \texttt{\MeHashLFourx}$^{d}$ & Extended cue-lag sweep & before training \\
+\texttt{L4x\_amendment1} & \MeWhenLFourxAmOne & \texttt{\MeHashLFourxAmOne} & Path count, chunk and quota of the
+  extended sweep & before training \\
+\texttt{L4d} & \MeWhenLFourd & \texttt{\MeHashLFourd} & Finite-data arm & before training \\
+\texttt{L4d\_amendment1} & \MeWhenLFourdAmOne & \texttt{\MeHashLFourdAmOne} & Its scoring commands and readings &
+  before scoring \\
+\texttt{cohortA\_fig3} & \MeWhenCohort & \texttt{\MeHashCohort} & Confirmation cohort for these sweeps & before training \\
+\texttt{cohortA\_fig3\_amendment1} & \MeWhenCohortAmOne & \texttt{\MeHashCohortAmOne} & Cohort staging by world name &
+  before training \\
+\texttt{cohortA\_fig3\_amendment2} & \MeWhenCohortAmTwo & \texttt{\MeHashCohortAmTwo} & Cohort seed rule for the contrast
+  worlds and the pooled split-order test & before scoring \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize
+$^{a}$Checkpoints of two ensembles were on the analysis host, unscored.
+$^{b}$The score files then on the host came from tests of the scoring code on pilot and synthetic networks.
+$^{c}$The content hash is the SHA-256 of the JSON serialisation of the file's registered content (its entries,
+amendment, prediction or registration), with sorted keys and no spaces between items. This rule reproduces the
+stored hash of \MeRegCompact{} of the \MeRegFiles{} files.
+$^{d}$\texttt{L4x} was serialised with sorted keys and a one-space indent, and that rule reproduces its stored hash.
+\end{table}
+
+The scoring code changed once after the last amendment, before any network of these sweeps was scored: a scoring
+job keeps only the steps it scores, which lowers its peak memory. On the pilot networks its outputs are
+identical bit for bit to those of the registered code, and no analysis rule changed. Each later figure has its own
+prediction files, written before its networks were scored, and its section names them.
+
+\paragraph{Deviations after scoring.}
+Four changes were found or made after the networks of the delay and value sweeps (seeds \WoSeedFirst{} to
+\WoSeedLast{}) had been scored.
+\begin{itemize}
+\item A code defect, found after scoring, made the registered value test on the payoff sweep fail to run: the
+  scoring code passed two columns of the same name to the model fit, so the record reports the test as not
+  computable. The defect was fixed as a code correction with a regression test, and only the analysis step was
+  run again on the stored score files. Every other section of the analysis is identical to the record. The
+  corrected test gives an effect of $\MeAOneEffect$ (\MeCi{}\% interval $\MeAOneLo$ to $\MeAOneHi$, $n=\MeAOneN$
+  world and seed pairs).
+\item A defect in how score files were named, found after scoring: two arena worlds that differ only in the
+  training schedule of the heading noise share one world hash, and the scoring code named runs by that hash. All
+  \MeTagFailed{} score jobs of the scheduled-noise world failed on existing files, and its row in the plateau test
+  was computed from the other world's networks. The fix takes each run's name from its own configuration and stops
+  when the name and the hash disagree. Both worlds were scored again from their own runs (\MeTagFiles{} score
+  files, \MeTagPerWorld{} per world, \MeTagRescoreFailed{} failed). Both rows read
+  \MeTagAFourCensoredPct{}\% censored, as the mislabelled row did, so no reported outcome changes.
+\item An outcome class added after the original-seed scores, labelled post hoc: a split-order test is
+  untestable when fewer than \MeUntestableK{} of \MeUntestableN{} networks split in the sweep's strongest
+  condition. The class applies to the split-order tests only, not to the value test.
+\item A resource change for the cohort, decided before any cohort network was scored: the registered scoring
+  code runs \MeJobsNew{} score processes at once instead of \MeJobsRegistered{}. Each process writes its own
+  file, so the number of processes changes no computed value.
+\end{itemize}
+
+\subsection*{Confirmation cohort}
+Before a confirmation cohort is scored, every main-figure analysis is frozen in its own prediction file. The
+cohort uses fresh seeds, \MeCohortFirst{} to \MeCohortLast{}, with the configuration of the original networks except
+for the seed; the store-matched arm of Figure~2 uses seeds \MeCohortFigTwoFirst{} to \MeCohortFigTwoLast{}.
+The \MeContrastWorlds{} contrast worlds of Figure~3 use seeds \MeContrastSeedFirst{} to \MeContrastSeedLast{}
+instead, because seed \MePilotSeed{} would repeat the contrast pilot, whose result had been seen; the other worlds
+of Figure~3 use seeds \MeOtherSeedFirst{} to \MeOtherSeedLast{}. Networks with one seed share initial weights,
+so the pooled split-order test, which needs contrast and timed worlds from one seed, uses the seeds common to
+both sets, \MePooledSeedFirst{} to \MePooledSeedLast{}. Its bar becomes a positive $\tau$ in \MePooledBarK{} of
+\MePooledBarN{} seeds, stricter than the registered \MePooledOrigK{} of \MePooledOrigN{}, and seeds
+\MeDescSeedTimed{} and \MeDescSeedContrast{} are reported as descriptive only.
+Before training, a check compared the configuration of every planned cohort network with an original network of
+the same world, field by field except the seed. It found \MeCohortLfourMismatch{} differences among the
+\MeCohortLfourNets{} planned networks of the delay and value sweeps and the extended cue-lag sweep. Across all groups it found \MeCohortMismatchAll{} differences
+among \MeCohortNetsAll{} planned networks, in \MeCohortGroupsWithMismatch{} groups, and none in the
+\MeCohortJobs{} jobs that were queued.
+% OWNER: the 25 differences are in the L4d and M1 groups (SUMMARY.json); the file does not record why. Check
+% before the cohort result is written.
+Cohort results are reported beside the original results and never pooled with them. A test replicates when its
+cohort verdict equals its original verdict; a disagreement is reported as a failure to replicate, with both
+values, and no combined $p$-value is computed.
+In Figure 2, online seeds \RtHTwoShareExpLo{} to \RtHTwoShareExpHi{} start from the initial weights of the exploratory networks of the same seeds, and online seeds
+\RtHTwoShareStoreLo{} and \RtHTwoShareStoreHi{} start from the same initial weights as the store-arm seeds, so the cohort of Figure 2 is not independent of the
+exploratory networks or of its other arm at those seeds (the registration states this on condition, and it was not checked).
+
+\subsection*{Statistics}
+The unit of replication is the network: one training run from one seed. Each condition has \MeNSeeds{} networks,
+and every condition of a sweep uses the same seeds, so comparisons within a sweep are paired by seed. Unless a
+figure states otherwise, an interval is a \MeCi{}\% $t$-interval over networks. The value test of the delay and
+value sweeps fits a linear mixed model of $\Delta\rho$ on the logarithm of $V$, with an intercept and a slope
+for each seed, by restricted maximum likelihood; if the fit fails, it falls back to a model with an intercept for
+each seed. A rise needs the \MeCi{}\% Wald interval of the slope above zero, a positive slope in at least
+\MeMinPositive{} of the \MeNSeeds{} seeds, and a change of at least \MeSei{} in $\Delta\rho$ across the range of
+$V$. A value claim needs a rise in both value sweeps, with Holm correction across the two (smaller $p$ at most
+\MeHolmFirst{}, larger at most \MeHolmSecond{}).
+% CITE NEEDED: holm1979 (not found in Crossref; reference to be verified by the owner)
+The split order is tested with Kendall's $\tau_b$ between split time and predicted rank in each seed, against
+\MeNPerm{} permutations of the conditions within each seed. Whether the half-life still grows late in training
+is decided from a \MeAFourCi{}\% interval by cluster bootstrap over seeds (\MeNPerm{} resamples). A claim counts
+only if its direction holds under both lags. Tests of the other figures are registered in their own files with
+the same unit of replication.
+
+\subsection*{Compute}
+The new networks trained on rented single RTX~4090 GPUs (Vast.ai), several networks to an ensemble; the
+earlier work's networks trained as described there. The original-seed networks of the main figures took
+\MeGpuHOriginal{} GPU hours in \MeGpuNOriginal{} ensembles (\MeGpuNetsOriginal{} networks): \MeGpuHFigOne{} for
+Figure~1, \MeGpuHFigThree{} for Figure~3, \MeGpuHFigFour{} for Figure~4, \MeGpuHFigFive{} for Figure~5 and
+\MeGpuHFigSix{} for Figure~6. Figure~2's original networks are the earlier work's and are not included. The
+confirmation cohort has taken \MeGpuHCohort{} GPU hours so far, in the \MeGpuNCohort{} ensembles that have
+finished. These hours are the trainer's own clock, which starts after the network, the data workers and the initial
+checkpoint are set up and stops after the final checkpoint; they exclude process start-up and include compilation at
+the first update and every checkpoint write.
+% Source: methods_inputs/gpu_hours_ensembles.csv (one row per ensemble, made by methods_paper_numbers.py gpu-extract
+% from cpu-angad gpu_mirror_*/runs/**/training_log.json; sha256 in MANIFEST.json). Per ensemble, GPU hours =
+% ms_per_ensemble_step x n_steps, equal to the logged 'hours' (largest difference 5e-10 h); counted once per
+% ensemble. Timing per train.py lines 498-549: t0 is set after save(0) and the config writes; the loop includes the
+% first step (torch.compile), save(step) and dump(); tot_s is taken after save('final'). A resumed run adds the time
+% of earlier segments up to their last saved state; time after that state is not counted. 65 logs are not counted:
+% every one is a cohort run that had not finished (no 'hours' key), listed in the table with its last logged step.
+% Figure mapping: FIGURE_RUNS in the script. The 20 cohort-A Y3b2 networks in an original folder are counted as
+% cohort (EXPERIMENT_LEDGER.md section 38).
+Oracle tables, information sheets and all analyses ran on a shared CPU host, each process at \MeCpuThreads{}
+threads and niceness \MeCpuNice{}, and jobs run through the guarded wrapper were capped at \MeCpuMemMb{}~MB of
+memory.

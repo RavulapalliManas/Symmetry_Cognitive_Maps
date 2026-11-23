@@ -1,0 +1,337 @@
+{
+ "experiment": "T_timing_floor",
+ "registration": {
+  "written_utc": "2026-11-22T08:15:10Z",
+  "decided_by": "parent agent under the owner's delegation (ledger \"Owner decisions delegated to the parent\", 22 Nov 08:20 UTC)",
+  "statement": "written before any planted run on real hidden states; written after the registered timing results (T_timing_fig456 and amendment 1) and the exploratory delay sensitivity were known",
+  "question": "Does detection by the timing instrument (detect_T, the class rule, split time) depend on delay when the code strength per state is held fixed?",
+  "why": "the pooled Cox delay effect (-1.12 [-1.62, -0.61]) is the main timing result; the L4 rho4 instrument has a lag-dependent floor; the timing decoder had no such check",
+  "worlds_and_networks": {
+   "rule": "every figure 4 and figure 6 world with a registered delay (timing.predictors), registered seeds, step-0 checkpoint",
+   "n_worlds": 40,
+   "n_networks": 200,
+   "worlds": {
+    "s2_odour_L16": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "s2_odour_L32": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "s2_odour_L8": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "s2_touch_L16": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "s2_touch_L32": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "s2_touch_L8": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "s2_vision_L16": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "s2_vision_L32": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "s2_vision_L8": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_floor_n1_r1": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_floor_n1_r2": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_floor_n2_r1": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_floor_n2_r2": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_odour_n1_r1": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_odour_n1_r2": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_odour_n2_r1": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_odour_n2_r2": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_vision_patch": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_wall_n1_r1": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_wall_n1_r2": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_wall_n2_r1": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3_wall_n2_r2": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3b2_floor": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3b2_odour": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3b2_vision": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "y3b2_wall": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "morph_frequent": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "morph_rare": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "compartments_const": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "compartments_const_rodent": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "compartments_full": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "compartments_full_rodent": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "odour_identity": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "odour_identity_rodent": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "odour_shared": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "odour_shared_rodent": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "cue_delay_0": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "cue_delay_10": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "cue_delay_20": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "cue_delay_5": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "planted_code": {
+   "base": "REAL step-0 hidden states of each network on its registered held-out paths (timing.PATHS)",
+   "plant": "x' = x + a f u_l: l the state's label of the registered latent (repchange.EXP_LATENTS[exp][0]), u_l a fixed random unit vector per label value (default_rng(20261122)), a = sqrt(s tr Cov(X0))",
+   "strengths": [
+    0.001,
+    0.003,
+    0.01,
+    0.03
+   ],
+   "strength_unit": "per-sample plant energy as a fraction of the total step-0 hidden variance",
+   "ramp": "f(t) = sigmoid((log10(t + 1) - 3.0) / 0.5), divided by its value at the last step; t over the network's real checkpoint steps",
+   "time_course": "strength per state fixed; the latent's own label sequence on each path decides which u a state carries"
+  },
+  "instrument": "unchanged: repchange.distinction_measures with X0 as step 0 and the fully planted states as the end; timing.classify; acc_{T->t} by timing.fit_final_decoder and timing.read_decoder; timing.split_time",
+  "outcomes": "per network and strength: class (acquired, present_at_start, never), detect_T, split time (acquired only); per world and strength: acquired rate, never rate, detect_T rate, median split time",
+  "pass_bars": {
+   "trend": "at every strength, Kendall tau-b of the world acquired rate against log2(1 + delay), 95% percentile bootstrap interval over worlds (5,000 resamples), lies inside (-0.3, 0.3); if the acquired rate is identical in every world at a strength, that strength shows no trend",
+   "trend_note": "the parent's bar (\"upper 95% bound below 0.3\") cannot detect a floor that lowers detection at long delays (a negative tau); the two-sided bar contains it and closes that gap; the parent's one-sided bar is reported beside it",
+   "never_rate": "at the inner strengths [0.003, 0.01] (the \"middle\" of four), the never rate differs by at most 0.1 across the three delay terciles of worlds (worlds ranked by log2(1 + delay))",
+   "verdict": "PASS only if every bar holds; otherwise FAIL, with the strengths and numbers that fail"
+  },
+  "secondary": [
+   "tau of the detect_T rate against delay at each strength",
+   "tau of the world median split time against delay at each strength (descriptive)",
+   "present_at_start rates by tercile (step-0 networks that already carry the latent are present at start whatever the plant)"
+  ],
+  "instrument_property": "known-answer test: split time depends on the final code strength (accuracy saturates, so a stronger code crosses the half level earlier: 0.05 against 0.002 on synthetic states); a first test that expected the ramp midpoint failed and was corrected before this file",
+  "consequence": "FAIL: a delay claim from the timing instrument is not used until the floor is modelled; PASS: the instrument shows no delay-dependent detection at these strengths",
+  "code": {
+   "sha256": {
+    "project7_retention/analysis/audit/timing_floor.py": "d0f86f4cb9f051eb3f37335b673c4229abd7711a29a114db89beadb74654e9a0",
+    "project7_retention/analysis/audit/timing.py": "2da54a9a91b7a9fc7f35741db14c41bb3d65101f545e0a8d2d789a9b96c66411",
+    "project7_retention/analysis/audit/repchange.py": "2afc20e52110612623e69a07d38e1ec7a41cb0e1a534398e55efbc2ffa08a67b",
+    "tests/project7_retention/test_audit_timing_floor.py": "c947ae9d85413b0f3a03636b75e5fc61df0b9945d8b1ec25c837fd6b200b1313"
+   },
+   "tests": "test_audit_timing_floor.py: 4 passed (cpu-angad, 22 Nov 2026)"
+  },
+  "command": "timing_floor.py run --manifest manifest_v2/manifest.csv --figure fig4 (and fig6) --out ~/symm/results/project7/audit_20261121/timing_floor; then timing_floor.py table"
+ },
+ "content_sha256_rule": "sha256 of json.dumps(registration, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "5c13ee631db41ce62c127709f1aba6a883ed002154bc6473da45b448a3026ca8"
+}

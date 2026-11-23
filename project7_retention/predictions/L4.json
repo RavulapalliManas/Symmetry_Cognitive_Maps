@@ -1,0 +1,1380 @@
+{
+ "content_sha256": "d36e19495d3e87044e47aa6417db042a6ce33dbec9ddac34bd9517f5da7cf722",
+ "entries": {
+  "arena_s4_hd_axis": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "axis",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "a7b39b899c8ef63dfffd720bbfaf688bdcc62ea0eb65cf1a3d3138605fbd7098",
+    "tag": "arena_s4_hd_axis"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/a7b39b899c8ef63dfffd720bbfaf688bdcc62ea0eb65cf1a3d3138605fbd7098.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "arena_s4_hd_const": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "9f878b7f45c3dc1d61cceaa95647ebb930401dd5e6df9b681ad09910f1beffac",
+    "tag": "arena_s4_hd_const"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/9f878b7f45c3dc1d61cceaa95647ebb930401dd5e6df9b681ad09910f1beffac.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "arena_s4_hd_full": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21",
+    "tag": "arena_s4_hd_full"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/69efcc3e449b8df03211f5bc8c17b4eef714501e68a64bfbc127b90efd320a21.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "arena_s4_hd_full_noise0.2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "full",
+     "hd_noise": 0.2,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "9d6348b1b759d0d697633561beeef596726d78f01a979da788b2829a762ebf24",
+    "tag": "arena_s4_hd_full_noise0.2"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/9d6348b1b759d0d697633561beeef596726d78f01a979da788b2829a762ebf24.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "arena_s4_hd_harmonic1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "8c8469817de7993b0a2c7c0b92ecb5db32f43e1995c267b5f8bb67e0b28a7f55",
+    "tag": "arena_s4_hd_harmonic1"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/8c8469817de7993b0a2c7c0b92ecb5db32f43e1995c267b5f8bb67e0b28a7f55.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "arena_s4_hd_harmonic1_sigma0.25": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "hd_sigma": 0.25,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "33797894a7a29607634cab28101983e9eab660dc954eb805eccef51f5859ab02",
+    "tag": "arena_s4_hd_harmonic1_sigma0.25"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/33797894a7a29607634cab28101983e9eab660dc954eb805eccef51f5859ab02.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "arena_s4_hd_harmonic1_sigma0.5": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "hd_sigma": 0.5,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "d9c8467a8f92342323650cba1f942a3676e48a96d41f4bae8d4b6abfd68c9570",
+    "tag": "arena_s4_hd_harmonic1_sigma0.5"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/d9c8467a8f92342323650cba1f942a3676e48a96d41f4bae8d4b6abfd68c9570.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "arena_s4_hd_harmonic1_sigma1.0": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "hd_sigma": 1.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "c77fadf8bee9bc1a5f3d13e21388079b7a5c8da8abf79dfabb2c94adc940e3eb",
+    "tag": "arena_s4_hd_harmonic1_sigma1.0"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/c77fadf8bee9bc1a5f3d13e21388079b7a5c8da8abf79dfabb2c94adc940e3eb.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "arena_s4_hd_harmonic1_sigma2.0": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "hd_sigma": 2.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "b83418f08dc8a8d46beb56d8faf735e375a625a65176c22e453c0b720c54d15a",
+    "tag": "arena_s4_hd_harmonic1_sigma2.0"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/b83418f08dc8a8d46beb56d8faf735e375a625a65176c22e453c0b720c54d15a.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "arena_s4_hd_harmonic2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "harmonic2",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "d39939a9c535d3a6c017cc94ea05df4e9250588e68456f5cd86a402eb846a9db",
+    "tag": "arena_s4_hd_harmonic2"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/d39939a9c535d3a6c017cc94ea05df4e9250588e68456f5cd86a402eb846a9db.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "arena_s4_hd_harmonic4": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "harmonic4",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "c21edc0c1a72b7b40959495bf680ce608d9f6304d19ad8f7b9713ce8630ea570",
+    "tag": "arena_s4_hd_harmonic4"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/c21edc0c1a72b7b40959495bf680ce608d9f6304d19ad8f7b9713ce8630ea570.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "arena_s4_hd_parity": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "parity",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "1c9ef3350d3373313a1f6dd48e93e589f92d3fecaaeccadf399d1f92250cba8c",
+    "tag": "arena_s4_hd_parity"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/1c9ef3350d3373313a1f6dd48e93e589f92d3fecaaeccadf399d1f92250cba8c.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "contrast_corrected_c0": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "8664826586823235f814b612f7c234c02e6acbc31508523c9727c4ee1c7f8035",
+    "tag": "contrast_corrected_c0"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/8664826586823235f814b612f7c234c02e6acbc31508523c9727c4ee1c7f8035.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "contrast_corrected_c10": {
+   "document": {
+    "params": {
+     "contrast": 10,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "cb4a47c78ee367dc3f2018914a9abce419f83257aa7563716aa2cd20225b3d70",
+    "tag": "contrast_corrected_c10"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/cb4a47c78ee367dc3f2018914a9abce419f83257aa7563716aa2cd20225b3d70.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "contrast_corrected_c144": {
+   "document": {
+    "params": {
+     "contrast": 144,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "0a5ec5ee0946ee3c6c9854ca1c1b2100102115a887e5b70e27725cdc6586d377",
+    "tag": "contrast_corrected_c144"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/0a5ec5ee0946ee3c6c9854ca1c1b2100102115a887e5b70e27725cdc6586d377.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "contrast_corrected_c20": {
+   "document": {
+    "params": {
+     "contrast": 20,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "28ffbe57098d02ea72212d157616db42e9ebe638c75bf7c4a8323301f3d92820",
+    "tag": "contrast_corrected_c20"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/28ffbe57098d02ea72212d157616db42e9ebe638c75bf7c4a8323301f3d92820.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "contrast_corrected_c40": {
+   "document": {
+    "params": {
+     "contrast": 40,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "d580fe1ad1309eb2d45797e2c8ba644875d0f7812ac25a4fdf2a4b7c0c1a8681",
+    "tag": "contrast_corrected_c40"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/d580fe1ad1309eb2d45797e2c8ba644875d0f7812ac25a4fdf2a4b7c0c1a8681.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "contrast_corrected_c5": {
+   "document": {
+    "params": {
+     "contrast": 5,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "d7f9398a28ac949b6dbf17c670f21f101140c63356a6a1e00cfc41d9691f8e90",
+    "tag": "contrast_corrected_c5"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/d7f9398a28ac949b6dbf17c670f21f101140c63356a6a1e00cfc41d9691f8e90.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "contrast_corrected_c80": {
+   "document": {
+    "params": {
+     "contrast": 80,
+     "family": "rooms_contrast",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "link": 23,
+     "seed": 0,
+     "side": 6,
+     "stub": 22,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "8c6bdef97d05e184f252f31cb97d8a74cdca764c3ce87d16de366e2d62e66e3f",
+    "tag": "contrast_corrected_c80"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/8c6bdef97d05e184f252f31cb97d8a74cdca764c3ce87d16de366e2d62e66e3f.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_arena_s4_hd_absent": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "absent",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "5e6b1bb29f32c75266b47d4e72761d72a51f81e33ebf601e3474567ffd71848e",
+    "tag": "l4_arena_s4_hd_absent"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/5e6b1bb29f32c75266b47d4e72761d72a51f81e33ebf601e3474567ffd71848e.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_arena_s4_hd_landmark_drift0.05": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "landmark_corrected",
+     "hd_drift": 0.05,
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "1f4f8ef65acc1727b3793484c6cd2269ddaf5f1a7f02f945575dac29140c4d4e",
+    "tag": "l4_arena_s4_hd_landmark_drift0.05"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/1f4f8ef65acc1727b3793484c6cd2269ddaf5f1a7f02f945575dac29140c4d4e.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_arena_s4_hd_staged": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "hd": "harmonic1",
+     "hd_noise": 0.0,
+     "seed": 0,
+     "symmetry": "s4",
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "8c8469817de7993b0a2c7c0b92ecb5db32f43e1995c267b5f8bb67e0b28a7f55",
+    "tag": "l4_arena_s4_hd_staged"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/8c8469817de7993b0a2c7c0b92ecb5db32f43e1995c267b5f8bb67e0b28a7f55.json",
+   "training": {
+    "hd_sigma_schedule": {
+     "n_steps": 80000,
+     "shape": "linear",
+     "sigma0": 64.0,
+     "sigma1": 0.0
+    },
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_cue_lag_refractory_L16": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 16,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "e5fd7caf5d888dc2b5b49129a51eb7db3dc64cdd7678e7aa67325655b13d9fef",
+    "tag": "l4_cue_lag_refractory_L16"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/e5fd7caf5d888dc2b5b49129a51eb7db3dc64cdd7678e7aa67325655b13d9fef.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_cue_lag_refractory_L2": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 2,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "31ce82d310013e65dec779d02a04870d7371d96ab25406390166d81c8b7fc325",
+    "tag": "l4_cue_lag_refractory_L2"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/31ce82d310013e65dec779d02a04870d7371d96ab25406390166d81c8b7fc325.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_cue_lag_refractory_L32": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 32,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "eacd62f7595c4eaaf374023c46f5e9afa97309d39a1d44401920a7b3dd458f85",
+    "tag": "l4_cue_lag_refractory_L32"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/eacd62f7595c4eaaf374023c46f5e9afa97309d39a1d44401920a7b3dd458f85.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_cue_lag_refractory_L4": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 4,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "a3efff1493e1d31aebed2e2ef79b77640b882788380c07dcddb4ebbe479a19af",
+    "tag": "l4_cue_lag_refractory_L4"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/a3efff1493e1d31aebed2e2ef79b77640b882788380c07dcddb4ebbe479a19af.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_cue_lag_refractory_L8": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "e1e34676ff5efa505f5146fe336b05e90bee948923cd5afb8a375e26e607761c",
+    "tag": "l4_cue_lag_refractory_L8"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/e1e34676ff5efa505f5146fe336b05e90bee948923cd5afb8a375e26e607761c.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_payoff_views_v16": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "payoff_views": 16,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "0db3ee44edade7ce9467cdf38db24070d1df2550901f8e42ec4fcac5d29c5aa3",
+    "tag": "l4_payoff_views_v16"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/0db3ee44edade7ce9467cdf38db24070d1df2550901f8e42ec4fcac5d29c5aa3.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_payoff_views_v2": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "payoff_views": 2,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "be22043d04e3385acc4ba6e9c7d5578177a2af35cf745441349b17bb44e20608",
+    "tag": "l4_payoff_views_v2"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/be22043d04e3385acc4ba6e9c7d5578177a2af35cf745441349b17bb44e20608.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_payoff_views_v4": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "payoff_views": 4,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "8535c2e01916d251fc1bf8fb3fea34a922a694df60597bb9f06cad58f11ac267",
+    "tag": "l4_payoff_views_v4"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/8535c2e01916d251fc1bf8fb3fea34a922a694df60597bb9f06cad58f11ac267.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_payoff_views_v8": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 8,
+      "payoff_len": 1,
+      "payoff_views": 8,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "7313a9b33248043b9172ae6883b8dca7c99c32da1f87c983a91c999d51f26cb3",
+    "tag": "l4_payoff_views_v8"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/7313a9b33248043b9172ae6883b8dca7c99c32da1f87c983a91c999d51f26cb3.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_value_zero_L16": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 16,
+      "a": 0.0,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "4a9a2e890d3e50ef4e37b7bd57dcd1d6dbba6ad4b7641241f84b3e86c3e5783d",
+    "tag": "l4_value_zero_L16"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/4a9a2e890d3e50ef4e37b7bd57dcd1d6dbba6ad4b7641241f84b3e86c3e5783d.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_value_zero_L2": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 2,
+      "a": 0.0,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "bbfebb3a025204a7adaaa22ed2848ec97fc2e81afd016a12dadd88078f17dcc9",
+    "tag": "l4_value_zero_L2"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/bbfebb3a025204a7adaaa22ed2848ec97fc2e81afd016a12dadd88078f17dcc9.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_value_zero_L32": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 32,
+      "a": 0.0,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "4078d29391456304d01ed2250973234377cadd9819ae5bb207ce5ce9bcc481ea",
+    "tag": "l4_value_zero_L32"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/4078d29391456304d01ed2250973234377cadd9819ae5bb207ce5ce9bcc481ea.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_value_zero_L4": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 4,
+      "a": 0.0,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "98ad425e12b643278bfddebabde6d858a39a36265dd4e094cbae9c9d28d6a2a7",
+    "tag": "l4_value_zero_L4"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/98ad425e12b643278bfddebabde6d858a39a36265dd4e094cbae9c9d28d6a2a7.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "l4_value_zero_L8": {
+   "document": {
+    "params": {
+     "contrast": 0,
+     "family": "lagged",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "lagged": {
+      "L": 8,
+      "a": 0.0,
+      "payoff_len": 1,
+      "refractory": true,
+      "sigma": 0.65625
+     },
+     "seed": 0,
+     "side": 6,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "1b9d084cce28165ea088f666d2ff75720d1db3d45d1dbbd8da2262a6a4b3d07a",
+    "tag": "l4_value_zero_L8"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/1b9d084cce28165ea088f666d2ff75720d1db3d45d1dbbd8da2262a6a4b3d07a.json",
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  },
+  "rooms_translation": {
+   "document": {
+    "params": {
+     "family": "rooms",
+     "hd": "full",
+     "hd_noise": 0.0,
+     "mode": "translation",
+     "seed": 0,
+     "side": 6,
+     "tint_b": 0.0,
+     "vision_sigma": 0.0
+    },
+    "spec_hash": "81a60bcce7d02714413e705aa11b33837eedafe00d16ce5f240c55bdef701eaf",
+    "tag": "rooms_translation"
+   },
+   "information_sheet": "~/symm/results/project7/derived_20261119/info_sheets/81a60bcce7d02714413e705aa11b33837eedafe00d16ce5f240c55bdef701eaf.json",
+   "training": {
+    "hidden": 500,
+    "init": "j3_comp",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 320000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   }
+  }
+ },
+ "experiment": "L4",
+ "protocol": {
+  "A1_value_test": {
+   "model": "drho4 ~ 1 + x + (1 + x | seed), statsmodels MixedLM, REML; fallback registered: if the fit does not converge or the random-slope variance is 0, the random-intercept model, both reported",
+   "regressor": "x = natural log of V5 of the target distinction at the prediction step, from the information sheet of each world",
+   "rise": "the 95% Wald interval of the fixed slope lies above 0 AND the per-seed OLS slope is above 0 in at least 4 of 5 seeds",
+   "secondary": [
+    "slope of log half-life on x, payoff_views and contrast sweeps, same model",
+    "drho4 slope on the contrast sweep, same model"
+   ],
+   "smallest_effect_of_interest": "0.1 in drho4 across the full value range: slope * (x_max - x_min)",
+   "sweep": "payoff_views (primary); contrast (secondary)",
+   "verdict": "rise (rule above and slope * range >= 0.1); no useful effect (95% interval of slope * range inside -0.1 to 0.1); inconclusive otherwise"
+  },
+  "A2_lags": "a claim counts only if its direction holds under both lag definitions",
+  "A4_plateau": {
+   "censoring": "half-life infinite (rho never below 0.5) or undefined (first bin below 0.5): if more than 20% of the checkpoint-seed values in the window are censored, the verdict is inconclusive",
+   "model": "log(half-life) ~ log10(step) with one intercept per seed, pooled slope; 90% interval by cluster bootstrap over seeds, 10,000 resamples",
+   "verdict": "plateaued if the 90% interval lies inside -ln(1.2) to +ln(1.2); still growing if its lower end is above 0 and it is not inside that band; inconclusive otherwise",
+   "window": "checkpoints from 32,000 to 320,000 updates"
+  },
+  "A5_split_order": {
+   "order": "within each sweep: predicted earliest split = largest V5 (payoff_views, contrast) or shortest L (cue_lag)",
+   "pooled": "across sweeps only after the L5 combination of value and delay is registered in a new prediction file",
+   "split_time": "the first checkpoint from which drho4 >= 0.1 at that checkpoint and at every later one; never: censored, placed last as tied",
+   "test": "Kendall tau-b per seed between split time and predicted rank; mean tau against 10,000 permutations of the conditions within each seed; match = mean tau > 0, p < 0.05, tau > 0 in at least 4 of 5 seeds"
+  },
+  "A6_target": "per world: of derived_m1 and derived_m4, the one with the larger V5 mean, excluding a derived latent whose classes equal position or heading; if the two are within 10% of each other in V5, both are targets and both are reported; every other latent of the sheet is reported next to it",
+  "A7_contrast_pilot": {
+   "contrast_160": "not buildable: layouts.make raises at contrast 145 and above (view pixel above 255); 144 is the largest contrast that renders",
+   "rule": "if rho at lag 4 of c144 minus rho at lag 4 of c0 is below 0.1 under both lag definitions, the contrast sweep cannot show the smallest effect of interest: its 5-seed run is not started and the payoff_views sweep carries the value claim",
+   "run": "seed 25 (not an L4 seed), contrast 0, 5 and 144, the L4 schedule; runs/L4_pilot on the RTX 4090"
+  },
+  "A8_seeds": "every condition uses seeds 20-24, so comparisons are paired; rooms_translation starts from the j3_comp weights of those seeds, every other world from the seed",
+  "A9_value_zero": "one value-zero world (payoff amplitude a = 0) per lag level of the cue_lag sweep, L = 2, 4, 8, 16, 32; contrast_corrected_c0 for the contrast sweep under the bound condition above; rooms_translation and the arena have no value-zero control",
+  "measures": {
+   "count_rule": "a lag bin with fewer than 200 scored states has no rho (side_retention.MIN_SPLIT)",
+   "half_life": "half_lag_net_logit of side_retention.py (first lag where rho falls below 0.5), per lag definition",
+   "lag_definitions": "both oracle lags, reported side by side in every table: lag_moved (primary in the oracle) and lag_discriminating (secondary; used for the comparison with the 14.6-step result)",
+   "primary_outcome": "drho4 = rho at lag exactly 4 steps after the last informative event minus rho of the value-zero control of the same lag level and the same seed at lag 4; final checkpoint (320,000 updates); raw rho also reported",
+   "rho": "normalised retention of project7_retention/analysis/side_retention.py: rho = (R - F) / (B - F); R held-out decoder score of the network, F memoryless floor, B oracle bound; decoders and scoring as in that module, applied to the target distinction (A6) instead of side",
+   "secondary_readout": "excess prediction loss of the network at payoff steps: f = (E_net - E_io) / (E_mem - E_io) on the predicted channels at steps where the oracle value of the target distinction is above 0, with E_io the ideal observer and E_mem the observer that forgot the target distinction; reported per target class"
+  },
+  "not_registered_here": "L4d (finite-data arm) has its own prediction file",
+  "owner_decisions": "owner answers of 19 November 2026 to questions A1-A9 (EXPERIMENT_LEDGER.md section 21)",
+  "schedule": "contrast-sweep ensembles run last; they start only after the A7 pilot verdict"
+ },
+ "protocol_sha256": "1e5083ccb30b83d9a5c7eeff68da156342fdc5ec020734f19589337fa1c0c2bc",
+ "sweeps": {
+  "arena_heading": {
+   "conditions": [
+    "arena_s4_hd_axis",
+    "arena_s4_hd_const",
+    "arena_s4_hd_full",
+    "arena_s4_hd_full_noise0.2",
+    "arena_s4_hd_harmonic1",
+    "arena_s4_hd_harmonic1_sigma0.25",
+    "arena_s4_hd_harmonic1_sigma0.5",
+    "arena_s4_hd_harmonic1_sigma1.0",
+    "arena_s4_hd_harmonic1_sigma2.0",
+    "arena_s4_hd_harmonic2",
+    "arena_s4_hd_harmonic4",
+    "arena_s4_hd_parity",
+    "l4_arena_s4_hd_absent",
+    "l4_arena_s4_hd_landmark_drift0.05",
+    "l4_arena_s4_hd_staged"
+   ],
+   "role": "head-direction conditions (owner decision: all 15)",
+   "value_zero_control": null
+  },
+  "contrast": {
+   "conditions": [
+    "contrast_corrected_c5",
+    "contrast_corrected_c10",
+    "contrast_corrected_c20",
+    "contrast_corrected_c40",
+    "contrast_corrected_c80",
+    "contrast_corrected_c144"
+   ],
+   "manipulated": "V5 of the target distinction",
+   "role": "secondary value test (A1); runs 5 seeds only if the A7 pilot passes",
+   "value_zero_control": "contrast_corrected_c0, only if its side bound equals the c5 bound within 2 standard errors (sheet); otherwise raw rho only"
+  },
+  "cue_lag": {
+   "conditions": [
+    "l4_cue_lag_refractory_L2",
+    "l4_cue_lag_refractory_L4",
+    "l4_cue_lag_refractory_L8",
+    "l4_cue_lag_refractory_L16",
+    "l4_cue_lag_refractory_L32"
+   ],
+   "manipulated": "lag L (V5 held at the prediction step)",
+   "role": "split order by lag (A5)",
+   "value_zero_control": {
+    "l4_cue_lag_refractory_L16": "l4_value_zero_L16",
+    "l4_cue_lag_refractory_L2": "l4_value_zero_L2",
+    "l4_cue_lag_refractory_L32": "l4_value_zero_L32",
+    "l4_cue_lag_refractory_L4": "l4_value_zero_L4",
+    "l4_cue_lag_refractory_L8": "l4_value_zero_L8"
+   }
+  },
+  "payoff_views": {
+   "conditions": [
+    "l4_cue_lag_refractory_L8",
+    "l4_payoff_views_v2",
+    "l4_payoff_views_v4",
+    "l4_payoff_views_v8",
+    "l4_payoff_views_v16"
+   ],
+   "manipulated": "V5 of the target distinction at the prediction step",
+   "note": "l4_cue_lag_refractory_L8 is payoff_views = 1 (same spec hash); trained once, used in both sweeps",
+   "role": "primary value test (A1)",
+   "value_zero_control": "l4_value_zero_L8"
+  },
+  "rooms": {
+   "conditions": [
+    "rooms_translation"
+   ],
+   "role": "link to the 14.6-step result",
+   "value_zero_control": null
+  }
+ },
+ "sweeps_sha256": "c66e5aeda262aebc651e864768b3f949946c2921b3d704c56fcfd32cce9fd5ad",
+ "written_utc": "2026-11-19T12:16:13+00:00"
+}

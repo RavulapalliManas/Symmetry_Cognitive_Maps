@@ -1,0 +1,39 @@
+{
+ "experiment": "Y3_analysis_2",
+ "written_utc": "2026-11-20T19:59:18Z",
+ "state": "written before any Y3, Y3b2, S2 or M6 network was trained or scored",
+ "amends": {
+  "Y3_analysis_1.json": "66c07958a11e22b15748681e997b240501d5b75e8039e3300d9c59b756c0b451",
+  "Y3b2.json": "0b3a17acb49beb6a532ecf1b0904bee8bdc14aef2fd44c841abb0653c92a9388",
+  "S2.json": "66a0c65239b9e47af02196c9036e0bb76e6d7325b67f8687fc084e6c39d7aab0",
+  "M6.json": "700b7b415d9413dc2827060614e0394dc969ecc3578c30d6f98c76b57a32dc6e"
+ },
+ "why": {
+  "test_could_only_confirm": "A dry run on untrained networks (5 seeds, 1,000 held-out paths per world) gave a pooled slope of q on log2(1 + delay) of +0.176 [0.136, 0.217] and, on the old Y3b arm, a slope of -0.100 [-0.177, -0.024] (5 of 5 seeds negative) with pair concordance 0.32 (4 of 5 positive): an untrained network passed the registered Y3b test. Source: cpu-angad:~/symm/results/project7/senses_fig4_20261120/failed_v1_chance_per_group_and_S2_short_paths/figure4_stats_untrained.json. That run also used a chance level later found wrong (below), so its values are not baselines; its lesson is that the test must be on the change that training makes.",
+  "chance": "q needs a chance level that holds for every code. Known-answer tests showed that in an alias group lacking a class a decoder that reads position scores 1 / (classes present), and one that does not scores 1 / K. Scoring only groups that hold all K classes makes the chance 1 / K for every code (tests/project7_retention/test_senses_retention.py, test_chance_is_one_over_K_when_groups_miss_classes).",
+  "rare_events": "S2 and M6 events are rare on 200-step paths (0 to 8 balanced scored states per S2 world in the dry run); they read 1,000-step paths."
+ },
+ "primary_quantity": "dq = q(trained, 80,000 updates) - q(untrained), per world and seed. The untrained network of a seed is that seed's trained network at step 0 (training/train.py init_seed rule \"seed\"; senses_retention.untrained builds the same core). q = (R - 1/K) / (B - 1/K) on the balanced scored states of the alias groups that hold all K classes.",
+ "scored_steps": "Y3 and Y3b2: payoff onsets (oracle._onsets); S2: prediction steps; M6: first payoff onset after each exit. Settings per experiment: senses_retention.SETTINGS (Y3, Y3b2: 1,000 paths of 200 steps; S2: 2,000 of 1,000, classes balanced globally because last_room is independent of the pose; M6: 4,000 of 1,000).",
+ "matched_arm": "Y3b2 (predictions/Y3b2.json) replaces Y3b, which was never trained.",
+ "effect_sizes": {
+  "E1_pooled": "per-seed OLS slope of dq on log2(1 + delay) over the value-carrying worlds of Y3, Y3b2 and S2; mean over 5 seeds with a 95% t-interval. Predicted: negative, interval below 0.",
+  "E2_matched": "Y3b2: the per-seed slope of dq over its 4 worlds (95% t-interval) and the concordance on its determined pairs (positive in at least 4 of 5 seeds). Predicted: negative slope, interval below 0.",
+  "E3_sense_and_information": "on Y3 world means of dq: the F test of sense terms (predicted p > 0.05) and the residual variance of dq ~ log2(1 + delay) against dq ~ bound (predicted smaller)."
+ },
+ "baseline_reported": "raw q of the untrained networks per world, as the quotient the map starts from (figure 4 d).",
+ "falsifying_outcome": "The claim is false if, at matched scored bound (Y3b2), the 95% interval of the per-seed slope of dq on log2(1 + delay) includes 0 or lies above it, or the concordance on the determined pairs is positive in fewer than 4 of 5 seeds, or sense terms improve the pooled fit beyond delay (F test p < 0.05).",
+ "limits": [
+  "Y3b2 contrasts delay 0 (floor) with delay about 20 (wall, odour, vision within 1.5 steps).",
+  "V5 varies 221-fold in Y3b2; every vision pair is confounded by value.",
+  "S2 holds bound and value fixed while the delay varies, within each sense: the cleanest information control."
+ ],
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "content_sha256": "d0d705f51fbc5439f7df674f088747384f1691d03ef1cfd9e26116488b5374b8"
+}

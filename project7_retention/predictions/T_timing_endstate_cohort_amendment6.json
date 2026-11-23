@@ -1,0 +1,83 @@
+{
+ "experiment": "T_timing_endstate_cohort_amendment6",
+ "amendment": {
+  "written_utc": "2026-11-22T14:51:08Z",
+  "amends": {
+   "file": "project7_retention/predictions/T_timing_endstate_cohort_amendment5.json",
+   "content_sha256": "0ad25a803dbe4759dacc8135607d6ea77973fd01f28e24ede785aa7155f5633b",
+   "file_sha256": "3d99ac8f3bc3e4b0e13b61506ae54cf4e820a96368744e1ac04bebd4c2dc3bd7",
+   "chain": "T_timing_endstate_cohort and amendments 1-5 unchanged"
+  },
+  "decided_by": "parent agent under the owner's delegation (22 Nov 2026: \"if it separates the pair, register it as amendment 6 before the cohort analysis\")",
+  "written_before": "any cohort analysis; after the exploratory original-seed run (review/input_link_original_exploratory.json); the reduced-path readouts of A2 and Y3 wall had been reported before the rules were fixed, so the pair comparison on the original seeds was not blind",
+  "question": "Does current-input visibility of the latent predict whether networks end in the calibrated range?",
+  "predictor": {
+   "definition": "per world, the input-only readout of the registered latent from the current observation columns (k = 1, no recurrence, no actions): timing_strength.strength on the encoded observations, the world's training policy, the registered held-out path counts (timing.PATHS), torch seed 0 (input_control.py --ks 1 --full-paths --variants obs)",
+   "detected": "S >= L and S > 0",
+   "value": "log10 S* (S* = max(S, L))",
+   "cohort": "the readout depends on the world and the held-out paths only, not on the network; the cohort worlds are the original worlds, so the per-world values are those already computed (review/inputk1_*.jsonl); nothing is recomputed for the cohort"
+  },
+  "primary": {
+   "outcome": "per world, the fraction of cohort networks in the calibrated range (amendment-1 indicator, floor from all cohort rows)",
+   "test": "world-level Spearman rho of the input log10 S* against the in-range fraction; one-sided permutation p (20,000, seed 0); confirmed if rho > 0 and p < 0.05"
+  },
+  "counts_against": [
+   "criterion 1: rho <= 0 or p >= 0.05",
+   "criterion 2: the input readout does not separate the cohort A2 worlds from the Y3/Y3b2 wall worlds (their input log10 S* ranges overlap); not assessable if the A2 cohort worlds are missing",
+   "reported counterexamples: input undetected but >= 80% of networks in range; input detected but no network in range"
+  ],
+  "boundary_check": "descriptive: on the original seeds y3_floor_n2_r2 (input -2.65, in-range 1.00) lies beside y3_wall_n1_r1 (-2.63, 0.00) and y3_odour_n1_r1 (-2.69, 0.00): equal visibility, opposite outcomes; the cohort values of these three worlds are reported",
+  "interpretation_limits": [
+   "the in-range outcome uses the same variance-fraction measure as the predictor; a network that passes its current input forward is in range without holding anything, so a confirmed relation can mean \"the measure sees input-driven codes\" as well as \"networks keep what the input shows\"",
+   "the weights agent's causal F says the Y3 wall networks hold and use a code (F 0.68-0.83) while they sit below the S* floor; S* in-range status is therefore not a retention measure for held codes",
+   "S2 input readouts are undetected with high limits (80 paths), so their log10 S* is the limit"
+  ],
+  "exploratory_original": {
+   "spearman": {
+    "rho": 0.7752444688784297,
+    "p_one_sided_perm": 4.999750012499375e-05,
+    "n_worlds": 40
+   },
+   "detected_vs_not": {
+    "n_detected": 31,
+    "n_undetected": 9,
+    "mean_diff": 0.6258064516129032,
+    "p_one_sided_perm": 0.000599970001499925
+   },
+   "pair_gap_log10": 1.553140489412336,
+   "counterexamples": {
+    "undetected_but_in_range": [],
+    "detected_but_none_in_range": [
+     "s2_touch_L8",
+     "y3_odour_n1_r1",
+     "y3_odour_n1_r2",
+     "y3_odour_n2_r1",
+     "y3_odour_n2_r2",
+     "y3_vision_patch",
+     "y3_wall_n1_r1",
+     "y3_wall_n1_r2",
+     "y3_wall_n2_r1",
+     "y3_wall_n2_r2",
+     "y3b2_wall"
+    ]
+   }
+  },
+  "code": {
+   "sha256": {
+    "project7_retention/analysis/audit/input_link.py": "88b269e2df1d45bda561de0311dd538aaf1695a733d5601973935b69032aa50f",
+    "project7_retention/analysis/audit/input_control.py": "b0ca379e33a6e1d5b4698d7c7f1ba320f0ddb745d3731e46369dfabf78bd53d6",
+    "project7_retention/analysis/audit/timing_cohort.py": "06c8811e91c6df2d9ef16af83756d8d4828af24070428b44e351e411a6f851ab",
+    "tests/project7_retention/test_audit_input_link.py": "236d74b4ae371896731fe5e9695044250309fdf10cf32a5ab87833935c5e0612"
+   },
+   "inputs": {
+    "review/inputk1_A1_A2_A3.jsonl": "a4b9257f4dda5da1b0452c2eb86e032f66c52d87ef9b035a8ff14b18745d435a",
+    "review/inputk1_S2.jsonl": "fe6ca881f0c6e1150f231b9b009936593932573acd3c9a01b13e8867cc5b932d",
+    "review/inputk1_Y3_Y3b2.jsonl": "c9c9074fe9f2f80238aad182e937c01f16d9242288630b8bc4346c66e0ae2567"
+   },
+   "command": "input_link.py cohort --input <R>/review/inputk1_*.jsonl --rows <R>/timing_cohort/rows --out <R>/timing_cohort/input_link_cohort.json, once, with the analyze stage",
+   "tests": "tests/project7_retention/test_audit_input_link.py: 2 passed (22 Nov 2026, cpu-angad)"
+  }
+ },
+ "content_sha256_rule": "sha256 of json.dumps(amendment, sort_keys=True, separators=(',', ':'))",
+ "content_sha256": "3f4a1c2c52adc29965384550b05dc3ce4d400a36062a989ca5076cb774d6bc5d"
+}

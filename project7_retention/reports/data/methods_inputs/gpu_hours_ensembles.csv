@@ -1,0 +1,201 @@
+kind,ensemble,set,run_folder,figure,mirrors,n_networks,n_steps,ms_per_ensemble_step,gpu_hours,hours_logged,worlds,seeds,detail
+ensemble,855fa520c2ec,original,L4,3,gpu_mirror_61130084,5,320000,14.628811437643753,1.3003387944572224,1.300338794,l4_arena_s4_hd_absent,20;21;22;23;24,L4
+ensemble,2d2b702cc882,original,L4,3,gpu_mirror_61130084,5,320000,15.070872761962482,1.339633134396665,1.339633134,rooms_translation,20;21;22;23;24,L4
+ensemble,a955f1f60ce0,original,L4,3,gpu_mirror_61130084,5,320000,15.753186840003128,1.4002832746669445,1.400283275,l4_payoff_views_v4,20;21;22;23;24,L4
+ensemble,38105ab07f6d,original,L4,3,gpu_mirror_61130084,5,320000,16.920475625275003,1.5040422778022224,1.504042278,l4_payoff_views_v2,20;21;22;23;24,L4
+ensemble,e7c656dd772f,original,L4,3,gpu_mirror_61130084,5,320000,17.123081772815613,1.5220517131391658,1.522051713,l4_payoff_views_v8,20;21;22;23;24,L4
+ensemble,44f7234bf1f0,original,L4,3,gpu_mirror_61130084,5,320000,22.937924482253127,2.0389266206447223,2.038926621,l4_payoff_views_v16,20;21;22;23;24,L4
+ensemble,d4c2ea309d46,original,L4,3,gpu_mirror_61130084,20,320000,31.368293155981227,2.788292724976109,2.788292725,arena_s4_hd_harmonic1_sigma2.0;arena_s4_hd_harmonic2;arena_s4_hd_harmonic4;l4_arena_s4_hd_staged,20;21;22;23;24,L4
+ensemble,d7cadbe0b0a8,original,L4,3,gpu_mirror_61130084,18,320000,32.716074485865605,2.90809550985472,2.90809551,contrast_corrected_c0;contrast_corrected_c10;contrast_corrected_c144;contrast_corrected_c20,20;21;22;23;24,L4
+ensemble,0a268c14325d,original,L4,3,gpu_mirror_61130084,25,320000,33.73460101483124,2.9986312013183327,2.998631201,l4_cue_lag_refractory_L16;l4_cue_lag_refractory_L2;l4_cue_lag_refractory_L32;l4_cue_lag_refractory_L4;l4_cue_lag_refractory_L8,20;21;22;23;24,L4
+ensemble,a4c1e953b622,original,L4,3,gpu_mirror_61130084,20,320000,34.057378377506254,3.0273225224450004,3.027322522,arena_s4_hd_harmonic1;arena_s4_hd_harmonic1_sigma0.25;arena_s4_hd_harmonic1_sigma0.5;arena_s4_hd_harmonic1_sigma1.0,20;21;22;23;24,L4
+ensemble,da473b6abb93,original,L4,3,gpu_mirror_61130084,17,320000,34.874863134953145,3.0999878342180573,3.099987834,contrast_corrected_c20;contrast_corrected_c40;contrast_corrected_c5;contrast_corrected_c80,20;21;22;23;24,L4
+ensemble,448f98714aaf,original,L4,3,gpu_mirror_61130084,30,320000,38.78645414498132,3.447684812887229,3.447684813,arena_s4_hd_axis;arena_s4_hd_const;arena_s4_hd_full;arena_s4_hd_full_noise0.2;arena_s4_hd_parity;l4_arena_s4_hd_landmark_drift0.05,20;21;22;23;24,L4
+ensemble,0e9f99859b6e,original,L4,3,gpu_mirror_61130084,25,320000,48.56150512794063,4.316578233594723,4.316578234,l4_value_zero_L16;l4_value_zero_L2;l4_value_zero_L32;l4_value_zero_L4;l4_value_zero_L8,20;21;22;23;24,L4
+ensemble,579eed076e52,original,L4_pilot,,gpu_mirror_61130084,3,320000,16.516913185590603,1.4681700609413868,1.468170061,contrast_corrected_c0;contrast_corrected_c144;contrast_corrected_c5,25,L4_pilot
+ensemble,5cfc87089f76,original,A2,6,gpu_mirror_61647709,10,80000,29.368613803074915,0.6526358622905537,0.652635862,odour_shared;odour_shared_rodent,0;1;2;3;4,A2
+ensemble,264ec0672688,original,A2,6,gpu_mirror_61647709,20,80000,42.479972544500015,0.9439993898777781,0.94399939,radial_const;radial_const_rodent;radial_full;radial_full_rodent,0;1;2;3;4,A2
+ensemble,cadfa03a335b,original,G5,,gpu_mirror_61647709,27,80000,47.84719414698775,1.0632709810441723,1.063270981,g5_irregular_s0;g5_irregular_s1;g5_irregular_s2;g5_irregular_s3;g5_irregular_s4;g5_irregular_s5,20;21;22;23;24,G5
+ensemble,d68e01ea000e,original,M1,3,gpu_mirror_61647709,10,80000,27.319345392037395,0.6070965642674976,0.607096564,l4_cue_lag_refractory_L32;l4_cue_lag_refractory_L8,20;21;22;23;24,M1
+ensemble,5132b7fdf2dd,original,M1,3,gpu_mirror_61647709,10,80000,70.64909010431256,1.5699797800958348,1.56997978,l4_cue_lag_refractory_L32;l4_cue_lag_refractory_L8,20;21;22;23;24,M1
+ensemble,7b82c714c16f,original,M3,3,gpu_mirror_61647709,20,80000,38.05835270263742,0.8457411711697206,0.845741171,l4_cue_lag_refractory_L8,20;21;22;23;24,M3
+ensemble,50981e44957b,original,M7,,gpu_mirror_61647709,10,80000,27.60782458931244,0.6135072130958319,0.613507213,rooms_translation,20;21;22;23;24,M7
+ensemble,35b2f2c74a24,original,M7,,gpu_mirror_61647709,15,80000,31.98647669568745,0.710810593237499,0.710810593,contrast_corrected_c144;contrast_corrected_c40,20;21;22;23;24,M7
+ensemble,f3972d4f7f31,original,M7,,gpu_mirror_61647709,15,80000,36.16658404012487,0.8037018675583304,0.803701868,contrast_corrected_c144;contrast_corrected_c40,20;21;22;23;24,M7
+ensemble,de19205a9828,original,M7,,gpu_mirror_61647709,15,80000,66.01900414671236,1.4670889810380525,1.467088981,contrast_corrected_c144;contrast_corrected_c40,20;21;22;23;24,M7
+ensemble,66f115d61da4,original,N1b,,gpu_mirror_61647709,30,80000,52.80921815389993,1.1735381811977763,1.173538181,n1b_arena_s4_const_natural;n1b_arena_s4_const_natural_rodent;n1b_arena_s4_const_plain;n1b_arena_s4_const_plain_rodent;n1b_arena_s4_const_white;n1b_arena_s4_const_white_rodent,20;21;22;23;24,N1b
+ensemble,58e7888ffa95,original,N2,,gpu_mirror_61647709,30,80000,50.54102101528751,1.1231338003397224,1.1231338,N2_arena_c4_random_walk;N2_arena_c4_rodent;N2_arena_c4_rodent_no_home;N2_arena_c4_rodent_no_wall;N2_rooms_translation_random_walk;N2_rooms_translation_rodent,0;1;2;3;4,N2
+ensemble,2838bb234c64,original,N3a,,gpu_mirror_61647709,28,80000,52.5351048212875,1.1674467738063887,1.167446774,n3_Y1_s1_full;n3_Y1_s2_full;n3_Y2_arena_s2_const;n3_Y2_mirror_const;n3_Y2_rectangle_const;n3_g1_barrier_18,20;21;22;23;24,N3a
+ensemble,4bddcb07c3ec,original,N3b,,gpu_mirror_61647709,10,80000,27.9635889027375,0.6214130867275,0.621413087,n3_y3_selfmotion_n1;n3_y3_selfmotion_n2,20;21;22;23;24,N3b
+ensemble,e530eed26023,original,Y1,1,gpu_mirror_61647709,15,80000,31.986934383987503,0.7108207640886112,0.710820764,Y1_s1_full;Y1_s2_full;Y1_s4_full,20;21;22;23;24,Y1
+ensemble,86008607a6e7,original,Y1,1,gpu_mirror_61647709,29,80000,36.779369991762536,0.8173193331502785,0.817319333,Y1_hexC1_harmonic1;Y1_hexC1_harmonic2;Y1_hexC1_harmonic3;Y1_hexC1_harmonic6;Y1_hexC2_harmonic1;Y1_hexC2_harmonic2,20;21;22;23;24,Y1
+ensemble,841a1ebb9b8e,original,Y1,1,gpu_mirror_61647709,27,80000,40.10388785399991,0.8911975078666646,0.891197508,Y1_hexC3_harmonic6;Y1_hexC6_harmonic1;Y1_hexC6_harmonic2;Y1_hexC6_harmonic3;Y1_hexC6_harmonic4;Y1_hexC6_harmonic6,20;21;22;23;24,Y1
+ensemble,d13399c2c1a0,original,Y4,,gpu_mirror_61647709,24,80000,48.933662798637485,1.0874147288586107,1.087414729,Y4_L16_mu0;Y4_L16_mu0.0625;Y4_L16_mu0.125;Y4_L16_mu0.25;Y4_L16_mu0.5,20;21;22;23;24,Y4
+ensemble,85b2d360dc3a,original,A3,,gpu_mirror_61647713,20,80000,25.778890841463,0.5728642409214,0.572864241,cue_delay_0;cue_delay_10;cue_delay_20;cue_delay_5,0;1;2;3;4,A3
+ensemble,f315e462ee07,original,G6,,gpu_mirror_61647713,5,80000,13.195334362162976,0.2932296524925106,0.293229652,g6_texture,20;21;22;23;24,G6
+ensemble,d7122b83f892,original,G6,,gpu_mirror_61647713,5,80000,13.427129877911648,0.2983806639535922,0.298380664,g6_flat,20;21;22;23;24,G6
+ensemble,0b82a26a75ce,original,M1,3,gpu_mirror_61647713,5,80000,13.360278984738398,0.29689508854974217,0.296895089,rooms_translation,20;21;22;23;24,M1
+ensemble,ee7407e4b47b,original,M1,3,gpu_mirror_61647713,10,80000,19.085709562999547,0.4241268791777677,0.424126879,l4_cue_lag_refractory_L32;l4_cue_lag_refractory_L8,20;21;22;23;24,M1
+ensemble,5dfee4264c51,original,M1,3,gpu_mirror_61647713,5,80000,25.13195640615013,0.5584879201366696,0.55848792,rooms_translation,20;21;22;23;24,M1
+ensemble,af20cecf8b79,original,M1,3,gpu_mirror_61647713,5,80000,52.808383115599284,1.173519624791095,1.173519625,rooms_translation,20;21;22;23;24,M1
+ensemble,0f577fb691a5,original,M1,3,gpu_mirror_61647713,5,80000,57.81314267374982,1.2847365038611072,1.284736504,rooms_translation,20;21;22;23;24,M1
+ensemble,43a7112e6a57,original,M3,3,gpu_mirror_61647713,20,80000,30.59726445141132,0.6799392100313627,0.67993921,l4_cue_lag_refractory_L32,20;21;22;23;24,M3
+ensemble,d0b7a66c5f1a,original,M7,,gpu_mirror_61647713,10,80000,44.285146611888194,0.9841143691530709,0.984114369,rooms_translation,20;21;22;23;24,M7
+ensemble,d35644d96dae,original,M7,,gpu_mirror_61647713,15,80000,65.18797612697526,1.4486216917105614,1.448621692,contrast_corrected_c40;contrast_corrected_c5,20;21;22;23;24,M7
+ensemble,bad1b99308a4,original,N1,,gpu_mirror_61647713,20,80000,42.13539736116363,0.9363421635814141,0.936342164,n1_arena_s4_random_cells;n1_arena_s4_random_cells_rodent;n1_rooms_random_cells;n1_rooms_random_cells_rodent,20;21;22;23;24,N1
+ensemble,515a0de95a9a,original,N2,,gpu_mirror_61647713,30,80000,41.83462445482437,0.9296583212183194,0.929658321,N2_compartments_random_walk;N2_compartments_rodent;N2_compartments_rodent_no_home;N2_compartments_rodent_no_wall;N2_rooms_translation_rodent_no_home;N2_rooms_translation_rodent_no_wall,0;1;2;3;4,N2
+ensemble,8590c023a955,original,N3a,,gpu_mirror_61647713,27,80000,38.66674952951434,0.8592611006558742,0.859261101,n3_g1_barrier_18;n3_g1_box_18;n3_g1_box_a1;n3_g1_box_a2;n3_g1_box_a4;n3_g1_box_b2,20;21;22;23;24,N3a
+ensemble,8f4b37cff345,original,N3b,,gpu_mirror_61647713,10,80000,26.530331270486933,0.5895629171219318,0.589562917,n3_y3_vision_C1;n3_y3_vision_patch,20;21;22;23;24,N3b
+ensemble,0151e2f5ea0e,original,Y1,1,gpu_mirror_61647713,29,80000,36.64695142394921,0.8143766983099825,0.814376698,Y1_hexC2_harmonic2;Y1_hexC2_harmonic3;Y1_hexC2_harmonic6;Y1_hexC3_harmonic1;Y1_hexC3_harmonic2;Y1_hexC3_harmonic3;Y1_hexC3_harmonic6,20;21;22;23;24,Y1
+ensemble,9e3bf4fa77f3,original,Y2,1,gpu_mirror_61647713,15,80000,24.4138981128257,0.5425310691739045,0.542531069,Y2_arena_s2_const;Y2_mirror_const;Y2_rectangle_const,20;21;22;23;24,Y2
+ensemble,436a5247b9d4,original,Y4,,gpu_mirror_61647713,24,80000,35.23118712457362,0.7829152694349695,0.782915269,Y4_L16_mu0.5;Y4_L16_mu1;Y4_L16_mu2;Y4_L2_mu0;Y4_L2_mu0.0625;Y4_L2_mu0.125,20;21;22;23;24,Y4
+ensemble,408171e461e6,original,L4d,3,gpu_mirror_61654242,15,320000,20.151702599237435,1.7912624532655497,1.791262453,contrast_corrected_c144;contrast_corrected_c40;contrast_corrected_c5,20;21;22;23;24,L4d
+ensemble,f3e11938a97e,original,L4d,3,gpu_mirror_61654242,15,320000,20.6095123418032,1.8319566526047288,1.831956653,contrast_corrected_c144;contrast_corrected_c40;contrast_corrected_c5,20;21;22;23;24,L4d
+ensemble,ac830df26b26,original,L4d,3,gpu_mirror_61654242,15,320000,20.610945057615755,1.8320840051214005,1.832084005,contrast_corrected_c144;contrast_corrected_c40;contrast_corrected_c5,20;21;22;23;24,L4d
+ensemble,bbe52eeca9ac,original,L4d,3,gpu_mirror_61654242,15,320000,20.61676678954682,1.8326014924041616,1.832601492,contrast_corrected_c144;contrast_corrected_c40;contrast_corrected_c5,20;21;22;23;24,L4d
+ensemble,4d41493ef8b5,original,L4d,3,gpu_mirror_61654242,15,320000,20.617563627334313,1.8326723224297166,1.832672322,contrast_corrected_c144;contrast_corrected_c40;contrast_corrected_c5,20;21;22;23;24,L4d
+ensemble,c5e607a5b057,original,L4d,3,gpu_mirror_61654242,15,320000,20.618206836718674,1.8327294965972154,1.832729497,contrast_corrected_c144;contrast_corrected_c40;contrast_corrected_c5,20;21;22;23;24,L4d
+ensemble,02a303b22faf,original,L4d,3,gpu_mirror_61654242,15,320000,21.019004366484296,1.868355943687493,1.868355944,contrast_corrected_c144;contrast_corrected_c40;contrast_corrected_c5,20;21;22;23;24,L4d
+ensemble,4f7d070e8bfe,original,L4d,3,gpu_mirror_61654242,5,320000,9.038905024081396,0.8034582243627907,0.803458224,rooms_translation,20;21;22;23;24,L4d
+ensemble,7afc3b7c33af,original,L4d,3,gpu_mirror_61654242,5,320000,9.470290192074936,0.8418035726288832,0.841803573,rooms_translation,20;21;22;23;24,L4d
+ensemble,694efe6336e0,original,L4d,3,gpu_mirror_61654242,5,320000,9.479890447243633,0.8426569286438785,0.842656929,rooms_translation,20;21;22;23;24,L4d
+ensemble,ea0f987c831c,original,L4d,3,gpu_mirror_61654242,5,320000,9.480362839500048,0.8426989190666708,0.842698919,rooms_translation,20;21;22;23;24,L4d
+ensemble,4f8d9f7e1adf,original,L4d,3,gpu_mirror_61654242,5,320000,9.480705872903128,0.8427294109247225,0.842729411,rooms_translation,20;21;22;23;24,L4d
+ensemble,f4e33d602b96,original,L4d,3,gpu_mirror_61654242,5,320000,9.48808517478119,0.8433853488694392,0.843385349,rooms_translation,20;21;22;23;24,L4d
+ensemble,8a943f301839,original,L4d,3,gpu_mirror_61654242,5,320000,9.86340904296576,0.8767474704858452,0.87674747,rooms_translation,20;21;22;23;24,L4d
+ensemble,9107d8ec33ac,original,M1,3,gpu_mirror_61654244,5,80000,10.832063928374556,0.24071253174165677,0.240712532,rooms_translation,20;21;22;23;24,M1
+ensemble,2f90fab450e5,original,M1,3,gpu_mirror_61654244,5,80000,19.440608687888016,0.43201352639751145,0.432013526,rooms_translation,20;21;22;23;24,M1
+ensemble,ea76f6eafef9,original,M1,3,gpu_mirror_61654244,10,80000,26.835221145999093,0.5963382476888688,0.596338248,l4_cue_lag_refractory_L32;l4_cue_lag_refractory_L8,20;21;22;23;24,M1
+ensemble,7f8c67caa766,original,M1,3,gpu_mirror_61654244,10,80000,27.92446445808746,0.6205436546241657,0.620543655,l4_cue_lag_refractory_L32;l4_cue_lag_refractory_L8,20;21;22;23;24,M1
+ensemble,b2e7ef6337dd,original,M1,3,gpu_mirror_61654244,10,80000,63.21402577241242,1.4047561282758316,1.404756128,l4_cue_lag_refractory_L32;l4_cue_lag_refractory_L8,20;21;22;23;24,M1
+ensemble,9abddb490736,original,M7,,gpu_mirror_61654244,15,80000,11.277666257311648,0.2506148057180366,0.250614806,contrast_corrected_c40;contrast_corrected_c5,20;21;22;23;24,M7
+ensemble,c799be626305,original,M7,,gpu_mirror_61654244,15,80000,21.375134013124626,0.4750029780694361,0.475002978,contrast_corrected_c40;contrast_corrected_c5,20;21;22;23;24,M7
+ensemble,61bbb9244e3e,original,M7,,gpu_mirror_61654244,10,80000,9.61507732042519,0.21366838489833753,0.213668385,rooms_translation,20;21;22;23;24,M7
+ensemble,a0f742a5ba57,original,N2b,,gpu_mirror_61654244,15,80000,19.71493353258702,0.4381096340574893,0.438109634,N2b_arena_c4_speed_matched_walk;N2b_compartments_speed_matched_walk;N2b_rooms_translation_speed_matched_walk,0;1;2;3;4,N2b
+ensemble,a137f1a3db13,original,N3a,,gpu_mirror_61654244,30,80000,36.45556499485101,0.8101236665522447,0.810123667,n3_Y1_s2_harmonic2;n3_Y1_s2_harmonic4;n3_Y1_s4_harmonic1;n3_Y1_s4_harmonic1_noisy;n3_Y1_s4_harmonic2;n3_Y1_s4_harmonic4,20;21;22;23;24,N3a
+ensemble,7b803aac6f4b,original,N3b,,gpu_mirror_61654244,20,80000,27.093426108712446,0.6020761357491655,0.602076136,n3_y3_wall_n1_r1;n3_y3_wall_n1_r2;n3_y3_wall_n2_r1;n3_y3_wall_n2_r2,20;21;22;23;24,N3b
+ensemble,e44bd7b9e679,original,Y1,1,gpu_mirror_61654244,15,80000,20.97781429557508,0.4661736510127796,0.466173651,Y1_s1_absent;Y1_s2_absent;Y1_s4_absent,20;21;22;23;24,Y1
+ensemble,1880c1d6d29e,original,Y1,1,gpu_mirror_61654244,30,80000,36.46876189237519,0.810416930941671,0.810416931,Y1_s1_harmonic1;Y1_s1_harmonic1_noisy;Y1_s1_harmonic2;Y1_s1_harmonic4;Y1_s2_harmonic1;Y1_s2_harmonic1_noisy,20;21;22;23;24,Y1
+ensemble,ed757fe2b799,original,Y1,1,gpu_mirror_61654244,30,80000,39.1607764437751,0.8702394765283354,0.870239477,Y1_s2_harmonic2;Y1_s2_harmonic4;Y1_s4_harmonic1;Y1_s4_harmonic1_noisy;Y1_s4_harmonic2;Y1_s4_harmonic4,20;21;22;23;24,Y1
+ensemble,0b057cc0c536,original,Y4,,gpu_mirror_61654244,22,80000,29.52443432416185,0.65609854053693,0.656098541,Y4_L2_mu0.125;Y4_L2_mu0.25;Y4_L2_mu0.5;Y4_L2_mu1;Y4_L2_mu2,20;21;22;23;24,Y4
+ensemble,0b064cec0645,original,Y6,,gpu_mirror_61654244,20,80000,26.44702125142503,0.5877115833650007,0.587711583,Y6_track_linear_const_walk;Y6_track_linear_full_walk;Y6_track_loop_const_walk;Y6_track_loop_full_walk,20;21;22;23;24,Y6
+ensemble,ccf62048db52,original,A4,,gpu_mirror_61665755,20,80000,26.72480395044986,0.593884532232219,0.593884532,four_rooms_const;four_rooms_const_rodent;four_rooms_full;four_rooms_full_rodent,0;1;2;3;4,A4
+ensemble,d8a7258d4262,original,G1,5,gpu_mirror_61665755,30,80000,38.62417856231332,0.8583150791625181,0.858315079,g1_barrier_18;g1_box_18;g1_box_a1;g1_box_a2;g1_box_a4;g1_box_b2,20;21;22;23;24,G1
+ensemble,813d586d4ea9,original,G4,5,gpu_mirror_61665755,5,959000,8.998789661282666,2.3971775792139103,2.397177579,g4_rooms_x4_timescaled,20;21;22;23;24,G4
+ensemble,37615c2c4e1e,original,G5,,gpu_mirror_61665755,27,80000,35.3383939169129,0.7852976425980644,0.785297643,g5_loops_l20;g5_loops_l24;g5_loops_l4;g5_loops_l8;g5_tree_s0;g5_tree_s1;g5_tree_s2,20;21;22;23;24,G5
+ensemble,d2f2bf58936f,original,L4,3,gpu_mirror_61665755,30,320000,37.45447669804053,3.329286817603603,3.329286818,l4x_cue_lag_refractory_L12;l4x_cue_lag_refractory_L24;l4x_cue_lag_refractory_L6;l4x_value_zero_L12;l4x_value_zero_L24;l4x_value_zero_L6,20;21;22;23;24,L4
+ensemble,bb09f46ba4a9,original,M6,,gpu_mirror_61665755,5,80000,11.17959015679953,0.24843533681776736,0.248435337,matched_odour,20;21;22;23;24,M6
+ensemble,cb54d1f9dd60,original,M6,,gpu_mirror_61665755,15,80000,21.188225985162717,0.47084946633694924,0.470849466,matched_junction;matched_none;matched_path_integration,20;21;22;23;24,M6
+ensemble,f3726148b270,original,N1,,gpu_mirror_61665755,30,80000,37.06077719494933,0.8235728265544296,0.823572827,n1_rooms_natural;n1_rooms_natural_rodent;n1_rooms_plain;n1_rooms_plain_rodent;n1_rooms_white;n1_rooms_white_rodent,20;21;22;23;24,N1
+ensemble,fef521529c5d,original,N2c,,gpu_mirror_61665755,30,80000,36.97640154771361,0.8216978121714135,0.821697812,N2c_arena_c4_rodent_thig08;N2c_arena_c4_rodent_thig08_no_home;N2c_compartments_rodent_thig08;N2c_compartments_rodent_thig08_no_home;N2c_rooms_translation_rodent_thig08;N2c_rooms_translation_rodent_thig08_no_home,0;1;2;3;4,N2c
+ensemble,4998e4eb4198,original,N3a,,gpu_mirror_61665755,15,80000,21.534148957375148,0.4785366434972255,0.478536643,n3_Y1_s1_absent;n3_Y1_s2_absent;n3_Y1_s4_absent,20;21;22;23;24,N3a
+ensemble,832a76bed596,original,N3b,,gpu_mirror_61665755,20,80000,25.789562153937005,0.5731013811986001,0.573101381,n3_y3_floor_n1_r1;n3_y3_floor_n1_r2;n3_y3_floor_n2_r1;n3_y3_floor_n2_r2,20;21;22;23;24,N3b
+ensemble,87bedc551101,original,S2,4,gpu_mirror_61665755,15,80000,21.855253250412353,0.4856722944536078,0.485672294,s2_vision_L16;s2_vision_L32;s2_vision_L8,20;21;22;23;24,S2
+ensemble,b1826afabd76,original,Y3,4,gpu_mirror_61665755,5,80000,10.498312885737688,0.23329584190528196,0.233295842,y3_symmetric,20;21;22;23;24,Y3
+ensemble,9761945df0e7,original,Y3,4,gpu_mirror_61665755,10,80000,16.978031457375618,0.37728958794168044,0.377289588,y3_vision_C1;y3_vision_patch,20;21;22;23;24,Y3
+ensemble,64203ffe50e0,original,Y3,4,gpu_mirror_61665755,20,80000,27.423674088774714,0.6094149797505493,0.60941498,y3_wall_n1_r1;y3_wall_n1_r2;y3_wall_n2_r1;y3_wall_n2_r2,20;21;22;23;24,Y3
+ensemble,fce8370482a8,original,A1,6,gpu_mirror_61665756,10,80000,15.828870266249941,0.35175267258333204,0.351752673,morph_frequent;morph_rare,0;1;2;3;4,A1
+ensemble,3c6298d75e52,original,A2,6,gpu_mirror_61665756,10,80000,18.6496872075375,0.4144374935008333,0.414437494,odour_identity;odour_identity_rodent,0;1;2;3;4,A2
+ensemble,1811b0d85c9d,original,G2,,gpu_mirror_61665756,5,80000,10.2264720533125,0.22725493451805556,0.227254935,g2_lee_all,20;21;22;23;24,G2
+ensemble,3fea9eff43e6,original,G4,5,gpu_mirror_61665756,5,1280000,9.864157532025,3.5072560113866666,3.507256011,g4_arena_x4_timescaled,20;21;22;23;24,G4
+ensemble,68aecbe57903,original,G5,,gpu_mirror_61665756,27,80000,38.22057004757498,0.8493460010572218,0.849346001,g5_irregular_s5;g5_irregular_s6;g5_loops_l12;g5_loops_l16;g5_loops_l2;g5_loops_l20,20;21;22;23;24,G5
+ensemble,4e8f01ef12b6,original,M6,,gpu_mirror_61665756,5,80000,13.858110633750039,0.3079580140833342,0.307958014,matched_texture,20;21;22;23;24,M6
+ensemble,f9c594b26578,original,N1b,,gpu_mirror_61665756,10,80000,37.37032122572509,0.8304515827938909,0.830451583,n1b_arena_s4_const_random_cells;n1b_arena_s4_const_random_cells_rodent,20;21;22;23;24,N1b
+ensemble,3ca206ac357c,original,N3a,,gpu_mirror_61665756,30,80000,41.5366667535749,0.923037038968331,0.923037039,n3_Y1_s1_harmonic1;n3_Y1_s1_harmonic1_noisy;n3_Y1_s1_harmonic2;n3_Y1_s1_harmonic4;n3_Y1_s2_harmonic1;n3_Y1_s2_harmonic1_noisy,20;21;22;23;24,N3a
+ensemble,672702e19f3a,original,N3b,,gpu_mirror_61665756,5,80000,13.290524050862587,0.2953449789080575,0.295344979,n3_y3_floor_n1_r1_input,20;21;22;23;24,N3b
+ensemble,4d21306019a7,original,N3b,,gpu_mirror_61665756,20,80000,31.712508114837508,0.7047224025519446,0.704722403,n3_y3_odour_n1_r1;n3_y3_odour_n1_r2;n3_y3_odour_n2_r1;n3_y3_odour_n2_r2,20;21;22;23;24,N3b
+ensemble,713051fe9e8e,original,S2,4,gpu_mirror_61665756,15,80000,25.166157183549874,0.5592479374122195,0.559247937,s2_odour_L16;s2_odour_L32;s2_odour_L8,20;21;22;23;24,S2
+ensemble,3604a933bed8,original,Y3,4,gpu_mirror_61665756,5,80000,13.060696459799965,0.2902376991066659,0.290237699,y3_odour_n1_r1_input,20;21;22;23;24,Y3
+ensemble,20ebb26d70aa,original,Y3,4,gpu_mirror_61665756,10,80000,31.242660772450016,0.6942813504988893,0.69428135,y3_selfmotion_n1;y3_selfmotion_n2,20;21;22;23;24,Y3
+ensemble,f5d888f804fa,original,Y5b,,gpu_mirror_61665756,15,80000,24.071894798462562,0.5349309955213902,0.534930996,Y5b_s4_const_home_corner;Y5b_s4_const_rodent;Y5b_s4_const_walk,20;21;22;23;24,Y5b
+ensemble,a127c6dc95e3,original,A2,6,gpu_mirror_61665759,20,80000,26.54618820652499,0.5899152934783332,0.589915293,compartments_const;compartments_const_rodent;compartments_full;compartments_full_rodent,0;1;2;3;4,A2
+ensemble,89cdd7e561bb,original,G3,5,gpu_mirror_61665759,30,80000,36.97536937257501,0.8216748749461112,0.821674875,g3_annulus_s1;g3_irregular_n8;g3_loops_l8;g3_mirror;g3_rectangle;g3_tree_c8,20;21;22;23;24,G3
+ensemble,4b72ebaa5c80,original,G4,5,gpu_mirror_61665759,30,80000,38.4717495967375,0.854927768816389,0.854927769,g4_arena_x1;g4_arena_x2;g4_arena_x4;g4_rooms_x1;g4_rooms_x2;g4_rooms_x4,20;21;22;23;24,G4
+ensemble,ef47f574339e,original,G4,5,gpu_mirror_61665759,5,258000,8.85463188982171,0.6345819521038891,0.634581952,g4_rooms_x2_timescaled,20;21;22;23;24,G4
+ensemble,ad19a998d57e,original,G4,5,gpu_mirror_61665759,5,320000,9.204243133062505,0.8181549451611116,0.818154945,g4_arena_x2_timescaled,20;21;22;23;24,G4
+ensemble,62e73332606c,original,G5,,gpu_mirror_61665759,24,80000,31.52108466693753,0.7004685481541674,0.700468548,g5_tree_s2;g5_tree_s3;g5_tree_s4;g5_tree_s5;g5_tree_s6,20;21;22;23;24,G5
+ensemble,79361035c0b1,original,M6,,gpu_mirror_61665759,5,80000,10.498445860812534,0.23329879690694522,0.233298797,matched_doorway_cue,20;21;22;23;24,M6
+ensemble,46718c138176,original,M6,,gpu_mirror_61665759,5,80000,10.850689284749933,0.24112642854999852,0.241126429,matched_odour_predict_cues,20;21;22;23;24,M6
+ensemble,22b96239f3bb,original,N1,,gpu_mirror_61665759,30,80000,37.05647515182508,0.823477225596113,0.823477226,n1_arena_s4_natural;n1_arena_s4_natural_rodent;n1_arena_s4_plain;n1_arena_s4_plain_rodent;n1_arena_s4_white;n1_arena_s4_white_rodent,20;21;22;23;24,N1
+ensemble,187374e2f0b2,original,N3b,,gpu_mirror_61665759,5,80000,10.272365236849964,0.2282747830411103,0.228274783,n3_y3_symmetric,20;21;22;23;24,N3b
+ensemble,a1f25301e45c,original,N3b,,gpu_mirror_61665759,5,80000,10.554539514287534,0.23454532253972296,0.234545323,n3_y3_odour_n1_r1_input,20;21;22;23;24,N3b
+ensemble,bff2381af356,original,S2,4,gpu_mirror_61665759,15,80000,21.617620996962522,0.4803915777102783,0.480391578,s2_touch_L16;s2_touch_L32;s2_touch_L8,20;21;22;23;24,S2
+ensemble,3c2780b65bf9,original,Y3,4,gpu_mirror_61665759,5,80000,10.998571827837532,0.2444127072852785,0.244412707,y3_floor_n1_r1_input,20;21;22;23;24,Y3
+ensemble,cc40ba40e708,original,Y3,4,gpu_mirror_61665759,20,80000,26.81711527617499,0.595935895026111,0.595935895,y3_floor_n1_r1;y3_floor_n1_r2;y3_floor_n2_r1;y3_floor_n2_r2,20;21;22;23;24,Y3
+ensemble,69fff5f0ce82,original,Y3,4,gpu_mirror_61665759,20,80000,27.171740588149987,0.6038164575144441,0.603816458,y3_odour_n1_r1;y3_odour_n1_r2;y3_odour_n2_r1;y3_odour_n2_r2,20;21;22;23;24,Y3
+ensemble,662690df628f,cohortA,L4,3,gpu_mirror_61781406,25,320000,32.7354516202744,2.9098179218021687,2.909817922,l4_cue_lag_refractory_L16;l4_cue_lag_refractory_L2;l4_cue_lag_refractory_L32;l4_cue_lag_refractory_L4;l4_cue_lag_refractory_L8,25;26;27;28;29,cohortA/L4_v1/L4
+ensemble,b57bc7b96b9b,cohortA,L4,3,gpu_mirror_61781410,30,320000,68.46720058139981,6.085973385013316,6.085973385,l4x_cue_lag_refractory_L12;l4x_cue_lag_refractory_L24;l4x_cue_lag_refractory_L6;l4x_value_zero_L12;l4x_value_zero_L24;l4x_value_zero_L6,25;26;27;28;29,cohortA/L4x/L4
+ensemble,2360dc702da5,cohortA,L4,3,gpu_mirror_61781418,30,320000,38.890713810293526,3.456952338692758,3.456952339,arena_s4_hd_axis;arena_s4_hd_const;arena_s4_hd_full;arena_s4_hd_full_noise0.2;arena_s4_hd_parity;l4_arena_s4_hd_landmark_drift0.05,25;26;27;28;29,cohortA/L4_v1/L4
+ensemble,ba070cf33149,original,Y3b2,4,gpu_mirror_61781421,5,80000,12.037339962524129,0.2674964436116473,0.267496444,y3b2_odour,20;21;22;23;24,Y3b2
+ensemble,7b3af6fcefe8,cohortA,Y3b2,4,gpu_mirror_61781421,5,80000,13.376217095574248,0.2972492687905388,0.297249269,y3b2_vision,25;26;27;28;29,Y3b2
+ensemble,d9b8bb2c28a5,original,Y3b2,4,gpu_mirror_61781421,5,80000,14.903500032686862,0.3311888896152636,0.33118889,y3b2_vision,20;21;22;23;24,Y3b2
+ensemble,0a5413dfc30c,cohortA,Y3b2,4,gpu_mirror_61781421,10,80000,15.01548488800181,0.3336774419555958,0.333677442,y3b2_floor;y3b2_wall,25;26;27;28;29,Y3b2
+ensemble,78431260532a,original,Y3b2,4,gpu_mirror_61781421,10,80000,17.245383082100304,0.38323073515778455,0.383230735,y3b2_floor;y3b2_wall,20;21;22;23;24,Y3b2
+ensemble,e60502284695,cohortA,Y3b2,4,gpu_mirror_61781421,5,80000,9.789745980512816,0.2175499106780626,0.217549911,y3b2_odour,25;26;27;28;29,Y3b2
+ensemble,230cc20d5884,cohortA,L4,3,gpu_mirror_61781421,25,320000,34.00089927673471,3.022302157931974,3.022302158,l4_value_zero_L16;l4_value_zero_L2;l4_value_zero_L32;l4_value_zero_L4;l4_value_zero_L8,25;26;27;28;29,cohortA/L4_v2/L4
+ensemble,71b9172d4eae,cohortA,M7,,gpu_mirror_61781421,5,80000,11.673483768687584,0.2594107504152796,0.25941075,rooms_translation,28;29;30;31;32,cohortA/M7_store/M7
+unread,,,,,,,,,,,,,gpu_mirror_61781406/runs/cohortA/G4/G4/43d1c455d2a106ba/seed_25/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 1029000)
+unread,,,,,,,,,,,,,gpu_mirror_61781406/runs/cohortA/G4/G4/43d1c455d2a106ba/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 1029000)
+unread,,,,,,,,,,,,,gpu_mirror_61781406/runs/cohortA/G4/G4/43d1c455d2a106ba/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 1029000)
+unread,,,,,,,,,,,,,gpu_mirror_61781406/runs/cohortA/G4/G4/43d1c455d2a106ba/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 1029000)
+unread,,,,,,,,,,,,,gpu_mirror_61781406/runs/cohortA/G4/G4/43d1c455d2a106ba/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 1029000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/38811d86f77e4f3c/seed_25/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 9000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/38811d86f77e4f3c/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 9000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/38811d86f77e4f3c/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 10000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/38811d86f77e4f3c/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 10000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/38811d86f77e4f3c/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 11000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/4be5616f80e29b4d/seed_25/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 12000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/4be5616f80e29b4d/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 12000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/4be5616f80e29b4d/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 13000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/4be5616f80e29b4d/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 14000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/4be5616f80e29b4d/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 14000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/9fc43209266f5506/seed_25/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 15000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/9fc43209266f5506/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 15000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/9fc43209266f5506/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 16000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/9fc43209266f5506/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 17000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/9fc43209266f5506/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 17000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/fa06cfe2ffc63b78/seed_25/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 18000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/fa06cfe2ffc63b78/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 19000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/fa06cfe2ffc63b78/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 20000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/fa06cfe2ffc63b78/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 20000)
+unread,,,,,,,,,,,,,gpu_mirror_61781410/runs/cohortA/L4_v2/L4/fa06cfe2ffc63b78/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 21000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/0e39fa1e8045ab77/seed_25/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 159000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/0e39fa1e8045ab77/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 159000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/0e39fa1e8045ab77/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 159000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/0e39fa1e8045ab77/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 159000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/0e39fa1e8045ab77/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 159000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/10750d72fa1df62a/seed_25/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 159000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/10750d72fa1df62a/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/10750d72fa1df62a/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/10750d72fa1df62a/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/10750d72fa1df62a/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/41f7c5cf7b7e9728/seed_25/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/41f7c5cf7b7e9728/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/41f7c5cf7b7e9728/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/41f7c5cf7b7e9728/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/41f7c5cf7b7e9728/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/6b8fda49c8edd266/seed_25/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/6b8fda49c8edd266/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/6b8fda49c8edd266/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/6b8fda49c8edd266/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781418/runs/cohortA/L4_v2/L4/6b8fda49c8edd266/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 160000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/2369b5ab3f88208b/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 75000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/2369b5ab3f88208b/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 78000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/2369b5ab3f88208b/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 81000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/2369b5ab3f88208b/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 83000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/2369b5ab3f88208b/seed_30/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 85000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/3cb312b14d553f24/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 87000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/3cb312b14d553f24/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 89000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/3cb312b14d553f24/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 91000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/3cb312b14d553f24/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 94000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/3cb312b14d553f24/seed_30/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 96000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/d81d64a243acbcbc/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 99000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/d81d64a243acbcbc/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 102000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/d81d64a243acbcbc/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 104000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/d81d64a243acbcbc/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 106000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/d81d64a243acbcbc/seed_30/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 109000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/e1c3caf6162cfa4e/seed_26/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 111000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/e1c3caf6162cfa4e/seed_27/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 114000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/e1c3caf6162cfa4e/seed_28/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 117000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/e1c3caf6162cfa4e/seed_29/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 119000)
+unread,,,,,,,,,,,,,gpu_mirror_61781421/runs/cohortA/L4_contrast/L4/e1c3caf6162cfa4e/seed_30/training_log.json: no ms_per_ensemble_step or hours (run not finished; last logged step 122000)

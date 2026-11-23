@@ -1,0 +1,31 @@
+{
+ "amendment": {
+  "A2_for_derived_targets": "a claim on a derived target counts if it holds under the secondary lag; the primary lag is reported as undefined, with the reason above. Named variables keep both lags.",
+  "amends": [
+   "predictions/L4.json",
+   "predictions/L4_amendment1.json",
+   "predictions/L4_amendment2.json",
+   "predictions/L4_amendment3.json",
+   "predictions/L4_amendment4.json"
+  ],
+  "amends_hashes": {
+   "L4_amendment4.content_sha256": "77836ef4228d207bbff3cdee1e122aaad367d5350bdabc45e8823934b390e946"
+  },
+  "confirmatory_value_test": "A1 (confirmatory) runs on the contrast sweep (c5 to c144, raw retention, registered secondary sweep; scorable, binding count 1,024). The payoff-sweep A1 is reported as not computable under the registered target and the registered count rule.",
+  "exploratory_payoff_analysis": {
+   "eligibility": "within-group bound on that marginal >= 0.99; balance and count rule as registered (200 per bin); lags: derived_m4 secondary lag",
+   "status": "EXPLORATORY, registered before scoring, labelled exploratory in every report and in the paper",
+   "target": "last_room in the timed worlds: the within-group posterior of derived_m4 summed over side (the marginal over last_room within each alias group)",
+   "tests": "the A1 model and verdict rules applied to the payoff sweep (v1 to v16) and the A5 split order on the cue-lag sweep, as registered, on this target; results are not confirmatory whatever they show"
+  },
+  "owner_decision": "owner answers of 20 November 2026, given before any L4 network was scored (EXPERIMENT_LEDGER.md section 26). The target is not changed.",
+  "reasons": {
+   "primary_lag": "the amendment-3 within-group primary lag is identically 0 for derived targets: an alias group is defined by equal emissions, so an observation cannot change the class mix inside it (largest term 2.6e-16 over all worlds, 10,000 paths each)",
+   "timed_worlds": "in the timed worlds every value-pair alias group of derived_m4 has 4 states and 4 classes (side x last_room); the registered eligibility (within-group bound >= 0.99) keeps 40 of 1,380 value-pair steps at L = 8 and 1,694 of 8,281 at L = 32; binding count 4 (L = 8) and 16 (L = 32) against 200, about 40 at 100,000 paths"
+  },
+  "unchanged": "targets (amendment 1), contrast decisions (amendment 2), scorable rule and path remedy (amendment 4), every other registered rule"
+ },
+ "content_sha256": "f12120f9683e1bcbdf3cff4a2f02bda869cbd3d1daccf5bd3670cc1b7c0dcaab",
+ "experiment": "L4_amendment5",
+ "written_utc": "2026-11-20T10:21:38+00:00"
+}

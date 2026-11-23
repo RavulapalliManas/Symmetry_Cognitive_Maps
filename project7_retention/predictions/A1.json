@@ -1,0 +1,83 @@
+{
+ "experiment": "A1",
+ "written_utc": "2026-11-20T13:49:25Z",
+ "prediction": {
+  "policies": [
+   "random_walk"
+  ],
+  "direction": "Bayesian remapping: on imaging-world test paths, the normalised similarity fraction (SF) at shared morph 0.25 is lower in rare-trained than in frequent-trained networks, and each network's SF curve is closer to the Bayesian curve of its prior than to the SR curve.",
+  "primary_measure": "normalised SF at shared morph 0.25 (twins.similarity_fraction, trial vector = hidden state averaged per track bin); rare < frequent, one-sided exact Mann-Whitney U, 5 against 5 seeds",
+  "oracle": "~/symm/results/project7/twins_20261120/results_v2/a1.json (delay 0 steps under both lags; model curves); sensitivity a1_sd0.3.json, a1_q0.02.json",
+  "caveat": "The oracle contrast between priors is small (Bayesian SF curves differ by an RMSE of a few hundredths, a1.json discriminability); a null on the primary measure is weak evidence.",
+  "note": "Track world: the 2-D rodent policy does not apply; random walk only (forward 0.6, else stay).",
+  "seeds": "5 per world per policy",
+  "networks": 10,
+  "gpu_hours_at_800_per_s": 0.278,
+  "trainer_note": "training.policy 'rodent' needs the trainer to draw paths with project7_retention.rodent.paths; entries rebuild through training.bridge.world_from_entry (layouts.make dispatches the twins)"
+ },
+ "entries": {
+  "morph_rare": {
+   "document": {
+    "params": {
+     "family": "morph_track",
+     "prior": "rare",
+     "rare_intermediate": 0.04,
+     "track_bins": 45,
+     "dark_bins": 5,
+     "sigma": 1.281083135475602,
+     "seed": 0
+    },
+    "spec_hash": "1bfc96a5cb9fcbdba0f69a787458053fc4fe539dbf37152fe5e286844b851dba",
+    "tag": "morph_rare"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  },
+  "morph_frequent": {
+   "document": {
+    "params": {
+     "family": "morph_track",
+     "prior": "frequent",
+     "rare_intermediate": 0.04,
+     "track_bins": 45,
+     "dark_bins": 5,
+     "sigma": 1.281083135475602,
+     "seed": 0
+    },
+    "spec_hash": "09816d33f3555e6ddc65a8d43e2ef9b6ccc8fb50d9e5d710f8c6944db3b0534f",
+    "tag": "morph_frequent"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 40,
+    "n_steps": 80000,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "source": "online",
+    "policy": "random_walk"
+   }
+  }
+ },
+ "content_sha256": "9da9da1bdb66d8c84eed337270135e0561628786213d65f0dcfe3b721f7f72e4"
+}

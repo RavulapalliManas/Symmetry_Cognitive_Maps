@@ -1,0 +1,116 @@
+{
+ "rule": "every planned cohort network: config hash equal to an original network of the same world, every hashed field equal except the seed; code tree record equal to the original run folder record (record_check.py: 15 of 15 MATCH)",
+ "groups": {
+  "A1": {
+   "tree": "V3",
+   "networks": 10,
+   "mismatches": 0
+  },
+  "A2": {
+   "tree": "V3",
+   "networks": 60,
+   "mismatches": 0
+  },
+  "G1": {
+   "tree": "V3",
+   "networks": 30,
+   "mismatches": 0
+  },
+  "G4": {
+   "tree": "V3",
+   "networks": 50,
+   "mismatches": 0
+  },
+  "L4_contrast": {
+   "tree": "v2",
+   "networks": 35,
+   "mismatches": 0
+  },
+  "L4_contrast_a": {
+   "tree": "v2",
+   "networks": 20,
+   "mismatches": 0
+  },
+  "L4_contrast_b": {
+   "tree": "v2",
+   "networks": 15,
+   "mismatches": 0
+  },
+  "L4_v1": {
+   "tree": "v1",
+   "networks": 55,
+   "mismatches": 0
+  },
+  "L4_v2": {
+   "tree": "v2",
+   "networks": 95,
+   "mismatches": 0
+  },
+  "L4d": {
+   "tree": "V2b",
+   "networks": 140,
+   "mismatches": 10
+  },
+  "L4x": {
+   "tree": "v2",
+   "networks": 30,
+   "mismatches": 0
+  },
+  "M1": {
+   "tree": "V3",
+   "networks": 105,
+   "mismatches": 15
+  },
+  "M3": {
+   "tree": "V3",
+   "networks": 40,
+   "mismatches": 0
+  },
+  "M7_bd93": {
+   "tree": "V3",
+   "networks": 10,
+   "mismatches": 0
+  },
+  "Y1_V0": {
+   "tree": "V0",
+   "networks": 55,
+   "mismatches": 0
+  },
+  "Y1_V3": {
+   "tree": "V3",
+   "networks": 120,
+   "mismatches": 0
+  },
+  "Y2": {
+   "tree": "V3",
+   "networks": 15,
+   "mismatches": 0
+  },
+  "Y3": {
+   "tree": "V3",
+   "networks": 95,
+   "mismatches": 0
+  }
+ },
+ "queued_jobs": 68,
+ "queued_job_mismatches": 0,
+ "excluded": {
+  "M1": [
+   "2f590b770cc0",
+   "4bd92450d7c9"
+  ],
+  "reason": "M1 full-BPTT control arm: the original did not train it; its networks are M3 (L8, L32, weight 0) and M7-bd93 (rooms_translation, 500 units, weight 0)"
+ },
+ "held": [
+  {
+   "id": "07dec74dbf8a",
+   "group": "L4d",
+   "reason": "exact-replication check: no matching original yet for ['rooms_translation']"
+  },
+  {
+   "id": "64124b453f6f",
+   "group": "L4d",
+   "reason": "exact-replication check: no matching original yet for ['rooms_translation']"
+  }
+ ]
+}

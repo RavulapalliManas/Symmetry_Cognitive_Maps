@@ -1,0 +1,37 @@
+{
+ "experiment": "T_rate_remap_A2",
+ "written_utc": "2026-11-22T08:15:14Z",
+ "prediction": {
+  "question": "Is the A2 networks' compartment code rate remapping: units keep the location of their field across the four identical compartments while their rate changes with the compartment (Leutgeb et al. 2005, Science 309:619-623; CITATION_PROVENANCE.md rows 59-60)?",
+  "status": "registered before any network was measured with project7_retention/analysis/rate_remap.py. The planted tests ran once before this file was written (tests/project7_retention/test_rate_remap.py, 4 passed, synthetic rates over real A2 states); they are the registered planted step.",
+  "known_at_writing": {
+   "A2_networks": "cpu-angad:~/symm/results/project7/competitors_20261121/matched/matched_table.csv (sha256 83c6da9d...), rows 66-69: at the final checkpoint, 200 held-out paths, 5 networks: compartment decoding 0.736 (min 0.730, max 0.744; chance 0.250), floored repetition index 0.849 (0.827-0.859), between-compartment r 0.967 (compartments 0 and 1).",
+   "animal_condition": "Leutgeb et al. 2005 found rate remapping when the chamber changed in a constant place (row 59) and a change of location and rate when an identical chamber was in different places (row 60). The A2 compartments are identical boxes at different places, the condition of row 60. A rate-remapping result here therefore does not match that condition of the source; it matches the parallel-compartment repetition of Spiers et al. 2015 with a rate code added.",
+   "planted": "rate-remap units: P1 and P2 true (FC 0.9997, RD 0.320 against null p95 0.077); field-shift units: P1 false (FC -0.153) and P2 true (RD 0.102 against 0.031); no-remap units: P1 true, P2 false (RD 0.0012 against 0.0014). P2 alone does not separate rate remapping from a field shift; P1 does."
+  },
+  "networks": "A2 compartments_full, random walk, online, 80,000 updates: cpu-angad:~/symm/results/project7/gpu_mirror_61665759/runs/A2/b9967b68fe8f3732/seed_00..seed_04; trained = ckpt_80000, untrained control = ckpt_0",
+  "paths": "repchange.run_paths(world, 'random_walk', 400, 200): key (HELDOUT_STREAM,); hidden states by repchange.hidden_many, torch seed 0, aligned with st[:, :Tl]. Even paths select the decoder units; odd paths measure FC and RD.",
+  "measure": "rate_remap.py module docstring: rates = hidden states minus the per-unit minimum; heading-balanced maps on the aligned bins of the 4 compartments; FC = mean over the 6 pairs of the per-unit Pearson r over bins visited in both; RD = mean over pairs of |m_i - m_j| / (m_i + m_j) over bins visited in all four; decoder weight = mean square of the z-scored residual class means of the compartment latent (the code read by repchange.decode).",
+  "units": "decoder units: the top 10% (50 of 500) of units by decoder weight on the even paths",
+  "prediction": "In the trained networks the decoder units show rate remapping: P1, median FC of the decoder units >= 0.5 and above the median unit-shuffle FC of the same units; P2, median RD of the decoder units above the 95th percentile of 200 visit-shuffle medians (one-sided p < 0.05).",
+  "test": "Verdict per network from P1 and P2. Rate remapping is supported when P1 and P2 hold in at least 4 of 5 trained networks. Global remapping (field shift) is the reading when P2 holds and P1 fails in at least 4 of 5. When P2 fails in at least 2 of 5, the compartment code is not carried by a rate difference of the decoder units. Any other pattern is reported as mixed.",
+  "falsifying_sentence": "The registered prediction is false if P1 or P2 fails in 2 or more of the 5 trained networks.",
+  "competing_predictions": [
+   "global remapping: the decoder units move their fields between compartments (P1 fails, P2 holds)",
+   "a distributed code: small consistent offsets across many units carry the decoding, with decoder units no different from the rest (P2 fails, or the decoder units' RD equals the RD of all units)",
+   "a sampling artefact: rate differences from heading or occupancy differences between compartments; heading-balanced maps and the visit shuffle control it",
+   "a sequence code (the entry door or the previous compartment sets the gain), not compartment identity; not separated by this test"
+  ],
+  "effect_size": "Reported, not tested: the decoder units' median RD and its ratio to the null median; Leutgeb et al. report rate changes 'often over more than an order of magnitude' (a 10-fold change is RD 0.82). The rates here are shifted hidden states, not firing rates, so the scale comparison is descriptive only.",
+  "controls": "untrained networks (ckpt_0): the same analysis with their own decoder units; reported next to the trained values, paired by seed (no registered test).",
+  "secondary_measures": "FC and RD of all units; the per-unit distributions (per_unit_s<seed>_step<step>.npz: fc, fc_shuffle, rd, weight, decoder).",
+  "planted_tests": "tests/project7_retention/test_rate_remap.py (sha256 8220d3b2...): rate-remap units recovered (P1, P2), field-shift units fail P1, no-remap units fail P2, decoder units are the planted units (fraction > 0.9).",
+  "commands": "python -m pytest tests/project7_retention/test_rate_remap.py; python -m project7_retention.analysis.rate_remap measure --out ~/symm/results/project7/rate_remap_20261122",
+  "code_sha256": {
+   "project7_retention/analysis/rate_remap.py": "5c441fb795b9176b4d774d2e600579e3292fa19d0ec10a70173dde9dd0a5eb56",
+   "tests/project7_retention/test_rate_remap.py": "8220d3b21b9df06492da8e8435ad9e24e23b11ea0656ecb7b988d1703aa7ec0d"
+  },
+  "scope": "Existing networks, CPU analysis, no training. Descriptive of the network code; no claim about animals beyond the comparison stated in known_at_writing."
+ },
+ "content_sha256": "908f4ba8aa34971dc80c4c275d08db13dbbfddaba055588e3455075a2c3a7d81"
+}

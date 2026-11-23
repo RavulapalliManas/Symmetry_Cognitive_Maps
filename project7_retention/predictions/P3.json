@@ -1,0 +1,21 @@
+{
+ "experiment": "P3",
+ "status": "light prediction (brief 20 Nov 2026); no new training: the N5 base_state networks",
+ "question": "After a change of internal state, do the network's offline rollouts go toward the resource the new state needs, or away from it as rat replay does?",
+ "comparison": "Carey, Tanaka and van der Meer 2019 Nat Neurosci 22:1450: \"replay content was shifted away from the restricted outcome\" on a T-maze with food and water",
+ "procedure": "held-out store windows; at a step in the arena, the intero input is set to hungry (0.8, 0.1, f) or thirsty (0.1, 0.8, f) and held; offline rollouts with the P1 procedure (L3/analysis workstream), started from the network state at that step; position decoded from rollout hidden states with the position probe of the same network; a rollout reaches a resource when its decoded position comes within 2 cells of a spout (water) or a patch (food)",
+ "depends_on": "the P1 offline-rollout tool; not built by this workstream",
+ "primary_measure": "delta = P(rollout reaches water | thirsty input) - P(rollout reaches water | hungry input), per network",
+ "direction": "delta > 0 (toward the needed resource), the opposite of the rat result; a prediction-only network has no route for the rat's away-bias",
+ "falsified_if": "delta <= 0 across the 5 seeds",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "networks": "N5_base_state (5 seeds)",
+ "entries": {},
+ "written_utc": "2026-11-20T14:18:13Z"
+}

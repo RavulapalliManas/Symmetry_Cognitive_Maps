@@ -1,0 +1,319 @@
+{
+ "experiment": "T_colgin_twin",
+ "written_utc": "2026-11-21T20:25:01Z",
+ "prediction": {
+  "question": "Does training at two locations joined by a passage, against training at one location, make a predictive recurrent network change more abruptly across a morph series between the two trained shapes, when every cue and every view inside the shapes is held fixed? Twin of Colgin et al. 2010 (J Neurophysiol 104:35-50), who found abrupt midpoint transitions after two-location training and gradual change after one-location training (CITATION_PROVENANCE.md, entry 'History-dependent remapping and acquired distinctions: source check (added 2026-11-21)', Colgin subsection).",
+  "status": "registered before any Colgin network was trained; training approved by the owner on 2026-11-22 (both door settings, seeds 0-9, dose arms). Exploratory artificial-agent twin; no claim about rats.",
+  "known_at_writing": {
+   "provenance": "Colgin's protocol details beyond the abstract (cue types, segment ratios, plot order, 5-cm bins, in-field rule, sigmoid P < 0.05, 30 of 34 midpoint transitions) are agent-verified only. The paper's two groups also differed in cue, early circle material and pretraining; the twin varies location alone, so it tests the authors' conjecture, which they did not establish.",
+   "design": "history_twins.make_colgin: 12 x 12 enclosures; square, octagons 1:7-4:4, digital disk; disk series d1-d4 (primary test series, graded toward the disk in view space; the octagon series jumps in view space at its circle end); doors with opaque panels on the west and east walls of every enclosure; corridors 4 cells; cue tiles at the north wall; hd full. double = square and circle joined by a corridor; single = each alone with dead ends. Views inside the shapes are identical in double, single and the test worlds at every door width (tests).",
+   "crossings": "share of double paths that visit both shapes, random walk: door 1 at 2,000 steps 271 of 500 (colgin_T_scan.json); door 3 at 800 steps 262, 257, 282 of 500 on three path seeds (colgin_door_scan.json, colgin_door3_seeds.txt); dose arms at 200 steps: door 1, 28 to 42 of 500; door 3, 85 of 500.",
+   "oracle": "shape bound double against single within 0.014% at every setting; memory value at k = 5 higher in double by 3.2% (door 1, 2,000 steps, 100 paths) and by 6.8% and 7.2% (door 3, 800 steps, 200 paths, oracle seeds 0 and 1); absolute values about 2.2e-5 to 2.6e-5 (oracle/colgin_*_door*_T*.json).",
+   "views_baseline": "the views as units (no network; colgin_twin measure --views, 480 paths x 800 steps): disk series SF stepness 0.313 with the largest rise at the midpoint (jump_at 2), SF rise 0.009; octagon series 0.411 (door 1) and 0.409 (door 3), jump_at 2 (colgin_views/). The midpoint location of the largest rise is therefore a property of the input and is not used as evidence.",
+   "calibration": "colgin_calibration/calibration.json (v2, 2026-11-22): abrupt = sigmoid beats line (F test, P < 0.05) and step_frac >= 0.5. Planted (500 fields per cell, 8 sessions): ramps abrupt 0.0%, 0.2%, 3.4% at noise 0.1, 0.2, 0.4 of the amplitude; flat noise 0.4%, 0.2%, 0.4%; midpoint steps 100%, 100%, 92.6%; end steps 100%, 100%, 98.4%. Views: 9 of 147 fields abrupt (144 beat a line). The v1 criterion (F test alone) called 144 of 147 view fields abrupt and is superseded (colgin_calibration_v1_superseded/). Colgin's criterion as recorded (sigmoid against constant) fires on 99.8-100% of ramps and is reported but never interpreted alone.",
+   "pipeline_planted": "SF stepness: midpoint remap 0.998 (jump_at 2), end remap 1.000 (jump_at 0), linear morph 0.207, one map 0.32 with defined = False (rise below 2 SE).",
+   "module_note": "a peer session reported that between 19:23 and about 20:20 UTC on 2026-11-21 the repo bridge.py on cpu-angad was a port (34f8dda5) of the registered 094fd407 with identical encodings (y3arms_20261121/checks/bridge_equivalence.json); the calibration stage imports no bridge code."
+  },
+  "settings": {
+   "A_door1_T2000": {
+    "door": 1,
+    "path_len": 2000,
+    "paths_per_update": 1,
+    "condition_worlds": {
+     "double": "colgin_double_door1",
+     "single": "colgin_single_door1"
+    },
+    "test_worlds": {
+     "primary": "colgin_morph_disk_door1",
+     "secondary": "colgin_morph_door1"
+    }
+   },
+   "B_door3_T800": {
+    "door": 3,
+    "path_len": 800,
+    "paths_per_update": 2,
+    "condition_worlds": {
+     "double": "colgin_double_door3",
+     "single": "colgin_single_door3"
+    },
+    "test_worlds": {
+     "primary": "colgin_morph_disk_door3",
+     "secondary": "colgin_morph_door3"
+    }
+   }
+  },
+  "test_worlds": {
+   "colgin_morph_disk_door1": {
+    "params": {
+     "family": "colgin",
+     "condition": "morph_disk",
+     "side": 12,
+     "arm": 4,
+     "doors": true,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "hd_sigma": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "ed4c661a936c070b3f6bb9e4bf281fc99837605f990b652f1abacbe3c186363e"
+   },
+   "colgin_morph_door1": {
+    "params": {
+     "family": "colgin",
+     "condition": "morph",
+     "side": 12,
+     "arm": 4,
+     "doors": true,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "hd_sigma": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "7daaa1bd27326efb5b2c3f7adf385e80547ddcf7e468038b134c264420feb17c"
+   },
+   "colgin_morph_disk_door3": {
+    "params": {
+     "family": "colgin",
+     "condition": "morph_disk",
+     "side": 12,
+     "arm": 4,
+     "doors": true,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "hd_sigma": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "door": 3
+    },
+    "spec_hash": "5c999f9f361900534cd69f594d2779710c9061447462a29e5d279962f5bcd43a"
+   },
+   "colgin_morph_door3": {
+    "params": {
+     "family": "colgin",
+     "condition": "morph",
+     "side": 12,
+     "arm": 4,
+     "doors": true,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "hd_sigma": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "door": 3
+    },
+    "spec_hash": "d9cd8f869925a09b990f5bf733419efc5308fc7c019232892382cd25d708134f"
+   }
+  },
+  "networks": "per setting: double and single, seeds 0-9 (n = 10 pairs; init seed gives a pair the same initial weights), 500 units, k = 5, random walk, 80,000 updates, 40 logged checkpoints; dose arms: path length 200 (8 paths per update), seeds 0-4 per condition, at door 1 and door 3.",
+  "test_protocol": "colgin_twin measure on the final checkpoint (and on checkpoint 0 for the control), test world of the same door width, 480 random-walk paths x 800 steps, path seed 0, first 20 steps of each path dropped, 8 sessions (path index mod 8), all hidden units.",
+  "primary": {
+   "measure": "SF stepness of the disk series (colgin_twin.summarize: stepness, defined)",
+   "per_setting": "d_i = stepness(double, seed i) - stepness(single, seed i) over the pairs where both stepness values are defined; a setting with fewer than 8 defined pairs is reported as not testable",
+   "test": "exact one-sided Wilcoxon signed-rank (double > single) per setting; Holm correction over the two settings at family alpha 0.05",
+   "effect_size": "Hodges-Lehmann estimate (median of Walsh averages) with the exact CI from the Walsh averages (n = 10: 9th smallest to 9th largest of 55, confidence 95.1%; smaller n: the attainable level is reported)",
+   "prediction": "Colgin conjecture (location-driven): HL > 0 and Holm-adjusted p < 0.05 in both settings"
+  },
+  "ratio": {
+   "definition": "R = HL(B_door3_T800) / HL(A_door1_T2000), computed when both HL > 0",
+   "predictions": {
+    "value_driven": "R about 7.0 / 3.2 = 2.19 (the ratio of the oracle memory-value gaps; mean of 6.8 and 7.2 for door 3)",
+    "location_driven": "R about 52.4 / 54.2 = 0.97 (the ratio of the shares of double paths that visit both shapes)"
+   },
+   "bands": "boundary at the geometric midpoint sqrt(2.19 x 0.97) = 1.46; location band [0.645, 1.46), value band [1.46, 3.29]; the outer limits lie as far from each prediction on the log scale as the boundary does; R outside both bands: neither account",
+   "decision": "95% percentile interval of R from 10,000 bootstrap resamples of seed pairs within each setting (generator seed 20261122); a verdict only when the whole interval lies in one band, else undecided. HL(A) <= 0 < HL(B): effect only at the larger value gap, reported as consistent with value-driven; both HL <= 0: no ratio.",
+   "limits": "the settings also differ in door width, path length (BPTT window 2,000 against 800) and the learning-rate batch (trainer rule: 10 against 8); the ratio test assumes these do not change the effect"
+  },
+  "falsifying_sentences": [
+   "Per setting: if the Hodges-Lehmann paired difference in stepness (double minus single) is at or below zero, or the Holm-adjusted exact one-sided Wilcoxon p is 0.05 or above, the twin does not show that training at two connected locations makes the predictive network change more abruptly across the morph series in that setting.",
+   "Acquired change: if the trained double networks do not exceed the stepness of their own checkpoint 0 in at least 8 of 10 seeds, a double-single difference is not an acquired categorical change.",
+   "Value account: if the bootstrap interval of R lies in the value band, the effect follows the memory-value gap, not location."
+  ],
+  "competing_predictions": [
+   "identifiability alone: no difference (shape bound equal within 0.014%)",
+   "lazy learning (the trained map keeps its input structure): both conditions near their checkpoint-0 stepness and near the views baseline (0.313)",
+   "value-driven: an effect that scales with the memory-value gap (R in the value band)"
+  ],
+  "secondary": [
+   "share of abrupt fields (calibrated criterion), paired double minus single, per setting",
+   "PV correlation of each morph with the square and the circle",
+   "median spatial r circle against square, with chance from 1,000 random unit pairings",
+   "the octagon series",
+   "stepness at each of the 40 checkpoints (order over learning)",
+   "dose arms: paired stepness difference at path length 200, descriptive (n = 5), expected smaller than at the primary path length"
+  ],
+  "controls": [
+   "checkpoint 0 of the same networks through the same pipeline",
+   "the views as units (known, above)",
+   "the oracle value gap per setting (known, above)",
+   "Holm over the two settings"
+  ],
+  "trainer": {
+   "predictions_file": "project7_retention/predictions/T_colgin_twin.json",
+   "invocations": {
+    "A_door1_T2000": {
+     "nets": [
+      "colgin_double_door1:0-9",
+      "colgin_single_door1:0-9"
+     ],
+     "path_len": 2000,
+     "paths_per_update": 1,
+     "n_steps": 80000,
+     "log_ckpts": 40,
+     "out": "runs/T_colgin/A_door1_T2000"
+    },
+    "B_door3_T800": {
+     "nets": [
+      "colgin_double_door3:0-9",
+      "colgin_single_door3:0-9"
+     ],
+     "path_len": 800,
+     "paths_per_update": 2,
+     "n_steps": 80000,
+     "log_ckpts": 40,
+     "out": "runs/T_colgin/B_door3_T800"
+    },
+    "dose_door1_T200": {
+     "nets": [
+      "colgin_double_door1:0-4",
+      "colgin_single_door1:0-4"
+     ],
+     "path_len": 200,
+     "paths_per_update": 0,
+     "n_steps": 80000,
+     "log_ckpts": 40,
+     "out": "runs/T_colgin/dose_door1_T200"
+    },
+    "dose_door3_T200": {
+     "nets": [
+      "colgin_double_door3:0-4",
+      "colgin_single_door3:0-4"
+     ],
+     "path_len": 200,
+     "paths_per_update": 0,
+     "n_steps": 80000,
+     "log_ckpts": 40,
+     "out": "runs/T_colgin/dose_door3_T200"
+    }
+   },
+   "common_flags": "--source online --init seed --hidden 500 --k 5; policy random_walk from the training block; worlds rebuilt by bridge.world_from_entry (twin_worlds.FAMILIES colgin registration, sha256 of twin_worlds.py below)"
+  },
+  "code_sha256": {
+   "project7_retention/pomdp/history_twins.py": "af66a05a02ee0104a23c2076894f20773779355bc3b3b1159056338d83e3b36f",
+   "project7_retention/pomdp/twin_worlds.py": "be9780581ed12d423b21923634b3465e4e4bdee2b4d242f80f92a93ab92a1bea",
+   "project7_retention/analysis/colgin_twin.py": "564d47b323f851103caec83221feab888367a50636241d3698fb704c611ba5cc",
+   "project7_retention/analysis/twins.py": "d56ed8b726970d15d28cbda666c03518337d398d97b75e13525d4281f0a22f77",
+   "project7_retention/analysis/audit/repchange.py": "2afc20e52110612623e69a07d38e1ec7a41cb0e1a534398e55efbc2ffa08a67b",
+   "project7_retention/training/bridge.py": "094fd40785c6aa649fc86ed7a0ed0fdabdc0003dc8fba673bfc4eda0fecff338",
+   "project7_retention/training/train.py": "5323df5ede5a00fe8a58cc31397a18acc2aa2664a4b43436f9237c1a54e84ffa",
+   "tests/project7_retention/test_history_twins.py": "23f9b450b8cd6073821d9d47b883f50e1fe9d4dd94e3c4ff348836d4ec7cbea0",
+   "tests/project7_retention/test_colgin_twin.py": "1db5ff1b9667b7dbe600beb32e9fbbd52607491484ed4070b1bf19f4ae7284ea"
+  }
+ },
+ "entries": {
+  "colgin_double_door1": {
+   "document": {
+    "params": {
+     "family": "colgin",
+     "condition": "double",
+     "side": 12,
+     "arm": 4,
+     "doors": true,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "hd_sigma": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "fa0a9cb4bb7c52fc7f26a183c9740b561e280914e57ad5f6925c7fd9495d5211",
+    "tag": "colgin_double_door1"
+   },
+   "training": {
+    "policy": "random_walk",
+    "hidden": 500,
+    "k": 5,
+    "init": "seed",
+    "source": "online"
+   }
+  },
+  "colgin_single_door1": {
+   "document": {
+    "params": {
+     "family": "colgin",
+     "condition": "single",
+     "side": 12,
+     "arm": 4,
+     "doors": true,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "hd_sigma": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0
+    },
+    "spec_hash": "4e9b42e8fb1cf2c5f4c9834586f505024c9829ff04d366b4b4620d5ae936f986",
+    "tag": "colgin_single_door1"
+   },
+   "training": {
+    "policy": "random_walk",
+    "hidden": 500,
+    "k": 5,
+    "init": "seed",
+    "source": "online"
+   }
+  },
+  "colgin_double_door3": {
+   "document": {
+    "params": {
+     "family": "colgin",
+     "condition": "double",
+     "side": 12,
+     "arm": 4,
+     "doors": true,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "hd_sigma": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "door": 3
+    },
+    "spec_hash": "8b48c7b45ce11c4cf37bd39d5917f329425c9b1da5cfd9b2e0b8aa2110258d4e",
+    "tag": "colgin_double_door3"
+   },
+   "training": {
+    "policy": "random_walk",
+    "hidden": 500,
+    "k": 5,
+    "init": "seed",
+    "source": "online"
+   }
+  },
+  "colgin_single_door3": {
+   "document": {
+    "params": {
+     "family": "colgin",
+     "condition": "single",
+     "side": 12,
+     "arm": 4,
+     "doors": true,
+     "hd": "full",
+     "hd_noise": 0.0,
+     "hd_sigma": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "door": 3
+    },
+    "spec_hash": "ff5df9e479be14ba9c3ffcea51f77bd1776c84ce8c204bbd0a819aa23e74fb34",
+    "tag": "colgin_single_door3"
+   },
+   "training": {
+    "policy": "random_walk",
+    "hidden": 500,
+    "k": 5,
+    "init": "seed",
+    "source": "online"
+   }
+  }
+ },
+ "content_sha256": "d03d368654dcbb157ad4a42a82ec0d7b4dbec4c0baf7d0ddaa8f2efb7debd06f"
+}

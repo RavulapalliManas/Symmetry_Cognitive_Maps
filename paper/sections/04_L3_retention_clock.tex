@@ -1,0 +1,204 @@
+% L3: retention of the old networks on derived distinctions; the clock result. Sources: L3_20261119 run2, heldout_a3; reports/L3.md.
+% Status: DRAFT for owner review (L3/analysis stream, 20 Nov 2026). Numbers: project7_retention/analysis/l3_paper_numbers.py
+% -> project7_retention/reports/data/L3_paper_numbers.csv -> numbers/sources.json (macros \Lthree...).
+% Panel draft: project7_retention/reports/figures/L3_panel_clocks.png (same script; a network enters a lag bin only
+% with at least 200 scored states). Not yet copied into paper/; no \includegraphics until the figure set is fixed.
+\section{Decoder retention is timed from the last view that tells look-alike places apart}
+\label{sec:retention}
+
+How long does a network keep a distinction that its current view cannot supply? In the translated-room world,
+every cell inside one room has a twin in the other room with the same view, and only views outside the rooms
+tell the twins apart. We measured decoder retention as $\rho = (R - F)/(B - F)$. Here $R$ is the path-held-out accuracy
+of a logistic decoder of the twin identity trained on the network state, $F$ is the mean accuracy of the same
+decoder given only the current input and given only a code of the path, and $B$ is the accuracy of the exact
+filter. The half-life is the first lag at which $\rho$ falls below one half. We read $\rho$ against two clocks, on
+\LthreeN{} trained networks. The first clock counts steps since the last view that tells the twins apart. The
+second counts steps since the last observation that moved the exact filter's belief. On the first clock,
+decoder retention of the room side falls to one half after \LthreeHalfSide{} steps (median; range
+\LthreeHalfSideMin{}--\LthreeHalfSideMax{}). The distinction derived from the oracle gives
+\LthreeHalfDerived{} steps (\LthreeHalfDerivedMin{}--\LthreeHalfDerivedMax{}), and the room probe of the earlier
+work gives \LthreeHalfRoom{} steps (\LthreeHalfRoomMin{}--\LthreeHalfRoomMax{}). On the second clock, the side
+half-life is \LthreeHalfSidePrimary{} steps (\LthreeHalfSidePrimaryMin{}--\LthreeHalfSidePrimaryMax{}),
+\LthreeRatio{} times the first-clock value (per network, \LthreeRatioMin{}--\LthreeRatioMax{}). The excess comes
+from steps that the second clock counts as old but that had a later distinguishing view: a fraction
+\LthreeLaterView{} of second-clock steps had one (\LthreeLaterViewMin{}--\LthreeLaterViewMax{}). On the steps
+without such a view, the second-clock half-life is \LthreeHalfNoLater{} steps
+(\LthreeHalfNoLaterMin{}--\LthreeHalfNoLaterMax{}). Decoder retention therefore follows the time since the last
+distinguishing view, not the time since the belief last moved. A decoder reads codes in the hidden state and does not show that the network uses them (next subsection). This is a statement about timing; we did not
+test which network mechanism keeps the distinction, or why it resets on a distinguishing view.
+%
+% DRAFT for owner review (L3/analysis stream, 20 Nov 2026): P1c, retention along a path (predictions/P1c.json),
+% and the exploratory P1c-track (designed after P1c). Numbers: project7_retention/analysis/p1c_numbers.py ->
+% reports/data/p1c_numbers.csv (macros \Ponec..., \Ponect...).
+\paragraph{Retention along a path, without new views.} A second test removes the views instead of timing them.
+From the network state on a held-out path, we drive the network with the real actions of that path for
+\PonecWindow{} steps and feed it its own predicted observations, so it receives no new view. The side is the
+quarter-turn image the agent occupies in the fourfold arena; its retention is the side accuracy after $t$ steps,
+scaled between chance and the accuracy with true views, and the drift rate $\lambda$ is the decay rate of an
+exponential fitted to it. Networks without a side code at wake are excluded (\PonecN{} of \PonecNAll{} remain; no
+translated-room network codes its room at wake). As predicted, the drift rate falls as the aliasing gap rises
+(Spearman \PonecRho{}, $p = \PonecPMant \times 10^{\PonecPExp}$, $n = \PonecN$). The result is not a merge
+effect. The correlation comes from the three head-direction encodings ($\lambda$ = \PonecSideFull{},
+\PonecSideParity{} and \PonecSideAxis{} per step for full, parity and axis); within an encoding the aliasing gap
+does not predict the drift rate (Spearman \PonecWithinMin{} to \PonecWithinMax{}, $n = \PonecNPer$ each, all
+$p \geq \PonecWithinP$). The encoding sets both the merge and the heading information the network receives along
+the path, so this design cannot separate them. The rollout also leaves the path: the decoded position leaves
+the true path (up to look-alike places) at rates \PonecTrackFull{}, \PonecTrackParity{} and \PonecTrackAxis{}
+per step, faster than the side is lost under full and parity; only under axis is the side lost faster. In an exploratory analysis designed after this result, scoring the side
+only on steps where the rollout still follows the path, the side half-life is \PonectHalfParity{} steps under
+parity (range \PonectHalfParityMin{}--\PonectHalfParityMax{}) and \PonectHalfAxis{} under axis
+(\PonectHalfAxisMin{}--\PonectHalfAxisMax{}), and longer than the \PonecWindow{}-step window under the full
+compass; within an encoding it is again unrelated to the aliasing gap (Spearman \PonectWithinMin{} to
+\PonectWithinMax{}, all $p \geq \PonectWithinP$). Unlike the L3 clock, which keeps the network on its path with
+true views, this test measures how long the network holds its place and its side together under its own
+predictions.
+
+% DRAFT for owner review (24 November 2026). Figure 2 on the cohort networks, scored once. Numbers: macros \RtHTwo... from
+% project7_retention/analysis/retention_paper_numbers.py (inputs fig2_cohort_online_verdicts.json, fig2_cohort_store_verdicts.json).
+% Label: registered (cohortA_fig2.json and its amendments 1 and 2). The comparison with the factor-1.5 band is not a registered verdict.
+\paragraph{On new networks the side direction is used, but the position control of Figure 2 fails in both arms, and the same-clock reading is not supported.}
+The cohort has two arms of \RtHTwoStoreNets{} networks. The store-matched arm (seeds \RtHTwoStoreSeedMin{} to \RtHTwoStoreSeedMax{})
+decides the figure by the registered amendment, and the online arm (seeds \RtHTwoOnlineSeedMin{} to \RtHTwoOnlineSeedMax{}) is secondary.
+Both were scored once. The control check failed first. It asks that removing the leading position direction costs more on steps
+where side has no value than removing the side direction does. In the store arm the difference is $\RtHTwoStorePosCtl$
+($\RtHTwoStorePosCtlLo$ to $\RtHTwoStorePosCtlHi$, $n=\RtHTwoStoreNets$), and in the online arm $\RtHTwoOnlinePosCtl$
+($\RtHTwoOnlinePosCtlLo$ to $\RtHTwoOnlinePosCtlHi$). Both intervals include zero, and the registered rule needs them above zero.
+The registration states that a failed control is a failure of the design and does not change the two verdicts. We report it as a
+failure of the design, and we do not know why it failed.
+The figure claim is \RtHTwoStoreClaim{} in the store arm (registered, n = \RtHTwoStoreNets). Removing the one-dimensional side direction
+costs $\RtHTwoStoreAblOne$ ($\RtHTwoStoreAblOneLo$ to $\RtHTwoStoreAblOneHi$) more of the side's value than removing random
+directions. On steps without side value the extra cost is $\RtHTwoStoreNovOne$ ($\RtHTwoStoreNovOneLo$ to $\RtHTwoStoreNovOneHi$),
+inside the registered band of plus or minus $\RtHTwoBand$. Copying the side direction from the twin room moves the prediction toward the other
+room by $\RtHTwoStorePatchOne$ ($\RtHTwoStorePatchOneLo$ to $\RtHTwoStorePatchOneHi$) more than a random direction does. The
+online arm gives the same verdicts, with $\RtHTwoOnlineAblOne$ ($\RtHTwoOnlineAblOneLo$ to $\RtHTwoOnlineAblOneHi$), $\RtHTwoOnlineNovOne$
+($\RtHTwoOnlineNovOneLo$ to $\RtHTwoOnlineNovOneHi$) and $\RtHTwoOnlinePatchOne$ ($\RtHTwoOnlinePatchOneLo$ to $\RtHTwoOnlinePatchOneHi$).
+The late-lag prediction is \RtHTwoStoreLate{} in the store arm and \RtHTwoOnlineLate{} in the online arm. At lags 21 to 30, the
+patch moves the prediction by $\RtHTwoStoreLatePatchDec$ ($\RtHTwoStoreLatePatchDecLo$ to $\RtHTwoStoreLatePatchDecHi$) more than the
+held-out decoder reads in the same bin (online arm $\RtHTwoOnlineLatePatchDec$, $\RtHTwoOnlineLatePatchDecLo$ to $\RtHTwoOnlineLatePatchDecHi$).
+Ablation and patch act on linear subspaces of the hidden state, so these results do not exclude a nonlinear code.
+The causal half-life is longer than the decoding half-life by a factor whose logarithm is $\RtHTwoStoreLogHalf$ in the store arm
+($\RtHTwoStoreLogHalfLo$ to $\RtHTwoStoreLogHalfHi$) and $\RtHTwoOnlineLogHalf$ in the online arm ($\RtHTwoOnlineLogHalfLo$ to
+$\RtHTwoOnlineLogHalfHi$). Both secondary outcomes pass, since both intervals lie above zero. The registered factor-1.5 band for
+the same clock has its edge at $\RtHTwoLnBar$. The upper end of the interval is above that edge in both arms, so the intervals do not
+lie inside the band, and the same-clock reading is not supported. The registered same-clock rule needs \RtHTwoClockMinNets{} networks,
+and each arm has \RtHTwoStoreNets{}, so the rule gives no verdict on the cohort. The comparison with the band is ours and is not a
+registered verdict.
+
+The cohort reverses two results of the exploratory networks. The \RtHTwoExpNets{} exploratory networks (seeds 20 to 27, trained on a fixed store
+of paths) gave, with the same rules applied after the fact, an ablation cost of $\RtHTwoExpAblOne$ ($\RtHTwoExpAblOneLo$ to $\RtHTwoExpAblOneHi$),
+a position control of $\RtHTwoExpPosCtl$ ($\RtHTwoExpPosCtlLo$ to $\RtHTwoExpPosCtlHi$, a pass) and a log half-life ratio of $\RtHTwoExpLogHalf$
+($\RtHTwoExpLogHalfLo$ to $\RtHTwoExpLogHalfHi$, inside the band); these are exploratory. On the cohort the control fails in both arms, and
+the upper end of the clock interval lies above the band in both arms. The two half-lives come from different readouts: the causal
+half-life is the lag at which the side-ablation effect falls below half its lag-1 value, and the decoding half-life comes from the held-out
+decoder of the clock above. The log ratio therefore compares two readouts, not one quantity read twice.
+The arms are not independent of each other or of the exploratory networks. Online seeds \RtHTwoShareExpLo{} to \RtHTwoShareExpHi{} start from the
+initial weights of the exploratory networks of the same seeds, and online seeds \RtHTwoShareStoreLo{} and \RtHTwoShareStoreHi{} start from the same
+initial weights as store-arm seeds \RtHTwoShareStoreLo{} and \RtHTwoShareStoreHi{}. The registration states this on the condition that the
+trainer's initialisation reproduces the earlier weights, and we did not check it. The store arm shares no initial weights with the exploratory networks.
+
+% DRAFT for owner review (23 November 2026). The causal retention measure and its reference. Numbers:
+% project7_retention/analysis/retention_paper_numbers.py (macros \Rt...). Symbols: the decoder retention above is
+% \rho; the ideal-referenced causal ratio below is \rho_\Phi, because F already names the memoryless floor in Methods.
+\subsection{The ratio of a network's prediction switch to the ideal observer's is measured within a world and is not comparable across worlds}
+\label{sec:ratio}
+
+A decoder shows that a distinction is present in the hidden state. It does not show that the network uses it. To
+measure use, we replace the class component of the network's state at an anchor by that of a donor in the twin class at
+the same lag, and we read the change in the next \MeHorizon{} predictions. The switch $\Phi$ is the fraction of the ideal
+observer's change in prediction that the network reproduces. A planted perfect filter does not reach $\Phi=1$ in every
+world, because it also corrects a wrong belief as evidence arrives. We therefore divide by the switch of that filter, per lag bin. The
+filter's switch comes from a subset of the network's anchors (below): $\rho_\Phi=\Phi_{\mathrm{net}}/\Phi_{\mathrm{ideal}}$. We keep bins with
+$\Phi_{\mathrm{ideal}}\ge\RtIdealMin$ and read the ratio at the required median lag of the world, the median lag since the
+last distinguishing view over the steps where the distinction has value (Section~\ref{sec:methods}). The measure and
+its table were registered before any ratio was computed (registration \RtHashIdeal, \RtWhenIdeal). We write $\rho_\Phi$ to keep it
+apart from the decoder retention $\rho$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Ideal-referenced ratio $\rho_\Phi$ at the required median lag after \MeUpdatesDefault{} updates. Registered
+measurement; $n=\RtNNets{}$ networks per world ($n=\RtNNetsMsix{}$ per M6 world); median over networks, with the smallest and
+largest network in brackets. Required lag: median and 90th percentile in steps. The scale of $\rho_\Phi$ is not shared
+across worlds.}
+\label{tab:ratio}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+World & Required lag, median & Required lag, 90th percentile & $\rho_\Phi$ \\
+\midrule
+Translated rooms & \RtLagRooms & \RtLagNinetyRooms & \RtRhoRooms{} [\RtRhoRoomsMin, \RtRhoRoomsMax] \\
+A2 compartments (full) & \RtLagATwo & \RtLagNinetyATwo & \RtRhoATwo{} [\RtRhoATwoMin, \RtRhoATwoMax] \\
+A3 cue delay 10 & \RtLagCueTen & \RtLagNinetyCueTen & \RtRhoCueTen{} [\RtRhoCueTenMin, \RtRhoCueTenMax] \\
+A3 cue delay 20 & \RtLagCueTwenty & \RtLagNinetyCueTwenty & \RtRhoCueTwenty{} [\RtRhoCueTwentyMin, \RtRhoCueTwentyMax] \\
+Y3 floor cue & \RtLagFloor & \RtLagNinetyFloor & \RtRhoFloor{} [\RtRhoFloorMin, \RtRhoFloorMax] \\
+Y3 wall & \RtLagWall & \RtLagNinetyWall & \RtRhoWall{} [\RtRhoWallMin, \RtRhoWallMax] \\
+Y3b2 wall & \RtLagBWall & \RtLagNinetyBWall & \RtRhoBWall{} [\RtRhoBWallMin, \RtRhoBWallMax] \\
+Y3 odour & \RtLagOdour & \RtLagNinetyOdour & \RtRhoOdour{} [\RtRhoOdourMin, \RtRhoOdourMax] \\
+Y3b2 odour & \RtLagBOdour & \RtLagNinetyBOdour & \RtRhoBOdour{} [\RtRhoBOdourMin, \RtRhoBOdourMax] \\
+Y3 vision patch & \RtLagVision & \RtLagNinetyVision & \RtRhoVision{} [\RtRhoVisionMin, \RtRhoVisionMax] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ratio} lists the ratio world by world. It is a list of values and not a ranking, because the ratio is not
+comparable across worlds (below). In the \RtNWorldsMsix{} M6 worlds the world medians lie between \RtRhoMsixMin{} and
+\RtRhoMsixMax{} (largest network \RtRhoMsixNetMax{} at the required median lag, \RtRhoMsixLagOne{} at lag 1), although the planted
+perfect filter's switch is \RtFidealMsixMin{} to \RtFidealMsixMax{} there. Single untrained networks ($n=\RtUntrainedPerWorld$ per world,
+$\RtUntrainedMin$ to $\RtUntrainedMax{}$ over the \RtNWorldsTen{} worlds) read near zero. In \RtUntSeparated{} of the \RtNWorldsTen{} worlds every
+trained network lies above every untrained network. In three worlds the ranges overlap: the Y3 odour world (trained
+$\RtUntOdourTrLo$ to $\RtUntOdourTrHi$, untrained $\RtUntOdourUntLo$ to $\RtUntOdourUntHi$), the Y3b2 odour world (trained
+$\RtUntBOdourTrLo$ to $\RtUntBOdourTrHi$, untrained $\RtUntBOdourUntLo$ to $\RtUntBOdourUntHi$) and the Y3 vision patch (trained
+$\RtUntVisionTrLo$ to $\RtUntVisionTrHi$, untrained $\RtUntVisionUntLo$ to $\RtUntVisionUntHi$). In those worlds the ratio does not
+show that training changed the use of the distinction.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Planted finite holds: ratio of the planted switch to the planted perfect switch, at each world's required median lag,
+for planted half-lives $T$ (one planted network per condition and world; registered). The same $T$ gives different ratios in
+different worlds.}
+\label{tab:planted}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+World & Lag & $T=0$ & $T=3$ & $T=10$ & $T=30$ & $T=100$ \\
+\midrule
+Translated rooms & \RtPlLagRooms & \RtPlRoomsZero & \RtPlRoomsThree & \RtPlRoomsTen & \RtPlRoomsThirty & \RtPlRoomsHundred \\
+A2 compartments (full) & \RtPlLagATwo & \RtPlATwoZero & \RtPlATwoThree & \RtPlATwoTen & \RtPlATwoThirty & \RtPlATwoHundred \\
+Y3 wall & \RtPlLagWall & \RtPlWallZero & \RtPlWallThree & \RtPlWallTen & \RtPlWallThirty & \RtPlWallHundred \\
+Y3 odour & \RtPlLagOdour & \RtPlOdourZero & \RtPlOdourThree & \RtPlOdourTen & \RtPlOdourThirty & \RtPlOdourHundred \\
+A3 cue delay 20 & \RtPlLagCueTwenty & \RtPlCueTwentyZero & \RtPlCueTwentyThree & \RtPlCueTwentyTen & \RtPlCueTwentyThirty & \RtPlCueTwentyHundred \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A planted hold raises the ratio in every world, and the same hold gives different ratios in different worlds, so we do not compare worlds.}
+We planted holds of half-life $T=0$, \RtCalTThree, \RtCalTTen, \RtCalTThirty{} and 100 in \RtPlWorlds{} worlds and read the ratio
+at each world's required median lag (Table~\ref{tab:planted}). The registered check Q1 passes: the ratio is monotone in $T$
+in \RtPlMonotone{} of \RtPlWorlds{} worlds. The registered check Q2a fails: at the same $T$, the ratio differs between worlds
+by $\RtPlSpreadThree$, $\RtPlSpreadTen$, $\RtPlSpreadThirty$ and $\RtPlSpreadHundred$ at $T=\RtCalTThree$, \RtCalTTen,
+\RtCalTThirty{} and 100, against a bound of \RtPlQTwoBar{} (largest spread $\RtPlSpreadMax$). Unequal required lags alone
+produce such a spread, and the registration says that failing Q2a means the ratio at the required lag is not a world-free
+unit, whatever the cause. As registered, we therefore make no comparison of the ratio across worlds, and we read it only
+within a world. At matched lag bins (Q2b), \RtPlQTwoBWithin{} of \RtPlQTwoBCells{} cells lie within the bound. In the odour
+world the ideal switch is not flat in lag ($\RtPlOdourFOne$ at lag 1 and $\RtPlOdourFEight$ at lag 8), and we do not know why.
+The class bars of the registration read different half-lives in different worlds: the lower bar reads $T$ from
+$\RtPlBarLowMin$ to $\RtPlBarLowMax$, and the upper bar reads $T$ from $\RtPlBarHighMin$ upward, beyond $T=100$ in
+\RtPlBarHighBeyond{} of the \RtPlWorlds{} worlds. We therefore withdraw the class bars and use no class label for the ratio.
+
+\paragraph{The registered calibration of the switch in the wall world also failed.}
+We planted holds of known half-life in the Y3 wall world and read the switch. The registered calibration failed:
+\RtCalFailed{} of \RtCalConds{} planted conditions missed their bar. The planted perfect hold reads a median switch of
+\RtCalPerfectMedian, outside the bar of \RtCalPerfectBarLo{} to \RtCalPerfectBarHi. The condition $T=\RtCalTThree$ reads
+a half-life of \RtCalMeasuredThree{} against \RtCalKnownThree{}, and $T=\RtCalTThirty$ reads \RtCalMeasuredThirty{} against
+\RtCalKnownThirty. Only $T=\RtCalTTen$ and the zero hold pass (\RtCalPassed{} of \RtCalConds{} conditions). The switch is
+therefore not a calibrated hold length.
+
+\paragraph{The numerator and the denominator of the ratio use different anchors, and the odour ratios in Table~\ref{tab:ratio} are low.}
+The network's switch uses all \RtQuota{} anchors per bin, and the ideal's switch keeps a subset: pooled over bins, at least $\RtAnKept$ of the anchors, and as few as $\RtAnKeptBinWall$ of the anchors of one lag bin in the wall world.
+Scored on the ideal's anchors only, all \RtAnRise{} of the \RtAnN{} original wall and odour networks rise (exploratory), the
+largest in the odour world, from $\RtAnOdourAll$ to $\RtAnOdourIdeal$. On the fresh-seed confirmation networks, all
+\RtMaRiseOdour{} of \RtMaOdourN{} odour networks rise on matched anchors (original median $\RtMaPubOrigOdour$ published,
+$\RtMaMatOrigOdour$ matched), and the wall networks move both ways (Section~\ref{sec:hold}, Table~\ref{tab:matched}). The odour
+ratios of the published tables are therefore low, by about a factor of two for the original networks. Table~\ref{tab:ratio}, the
+M6 values and every other per-world ratio use the mismatched denominator, and so do the horizon and vision results of
+Section~\ref{sec:hold}. The extended-training and gated-cell networks were rescored on matched anchors (Table~\ref{tab:matchedb}),
+and the odour values depend on the anchor subset, so we quote them with both.

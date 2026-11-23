@@ -1,0 +1,19 @@
+{
+ "experiment": "P2",
+ "prediction": {
+  "question": "Does replay appear at the same training checkpoint as the fold?",
+  "direction": "replay and the fold appear at the same checkpoint: in networks that fold, the replay onset and the fold onset differ by at most one checkpoint",
+  "primary_measure": "per network that folds, onset(replay) minus onset(fold) in checkpoint steps; predicted |difference| <= 1 checkpoint in at least 75% of networks, median 0",
+  "definitions": {
+   "replay_index": "(offline continuity - shuffle continuity) / (wake continuity - shuffle continuity), run_replay.path_stats on the ridge-decoded offline path (fold-paper readout)",
+   "fold_index": "1 - aliasing gap (P1 definition)",
+   "onset": "the first checkpoint from which the index is >= 0.5 at that checkpoint and every later one; never: censored",
+   "folds": "a network folds when its fold index is >= 0.5 at the final checkpoint"
+  },
+  "networks": "existing checkpoint series: X0.1 T_k5 s1, s2, s4 and T_k1 s2 (full, parity, axis, const; 3 seeds; 5,000 to 80,000 updates); j3_comp translation and rotation (seeds 20-27; 0 to 80,000 updates); X0.1 weakbreak (8 delays, 3 seeds); Part 1 and Part 3 series as they arrive",
+  "seeds": "3 per X0.1 condition, 8 per j3_comp condition",
+  "training": "none (existing networks)"
+ },
+ "content_sha256": "79f62ccffabc9b6e670032da5c63e1fbc4606a54a1f36173910329a675c23c91",
+ "written_utc": "2026-11-20T13:08:46+00:00"
+}

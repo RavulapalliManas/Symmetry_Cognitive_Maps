@@ -1,0 +1,183 @@
+{
+ "experiment": "N6",
+ "status": "light prediction (brief 20 Nov 2026), written before training",
+ "question": "Does threat remap the map where the predator has predictive value, and only there?",
+ "comparison": "Kim et al. 2015 Curr Biol 25:1362 (remapping in the region nearer the threat, not near the nest); Kong et al. 2021 eLife 10:e72040 (remapping in a subset of cells, as a function of risk location)",
+ "arms": {
+  "predator": "predator store (appears next to a food patch, probability 1/400 per step, mean stay 40 steps); all senses",
+  "no_predator": "base store; all senses (the noise floor of the remapping measure)"
+ },
+ "primary_measure": "Spearman correlation across cells between remapping (forage_part4.remap_index: predator present and not in view against absent, minus the split-half floor) and the predator's predictive value at the cell, V(x) = P(the predator is in view within the next 5 steps | at x, predator present), from the store; one value per network",
+ "direction": "positive correlation in the predator arm; in the no_predator arm the remapping of a random split of time is at the floor everywhere",
+ "falsified_if": "the correlation is not above zero across the 5 seeds",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "training": {
+  "hidden": 500,
+  "k": 5,
+  "n_steps": 80000,
+  "log_ckpts": 20,
+  "init": "seed",
+  "source": "forage_store",
+  "burn_in": 500
+ },
+ "world": "project7_retention/forage.py (compact foraging world; not a ForageWorld fork)",
+ "stores": {
+  "root": "/home/manasvenkatasairavulapalli/symm/results/project7/part4_20261120/stores",
+  "episodes": 2000,
+  "steps_per_episode": 5000,
+  "note": "each store is 10 million steps; a network draws 8 x 201 x 80,000 = 128.6 million step-windows, so each step is reused about 13 times"
+ },
+ "entries": {
+  "N6_predator": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "fixed",
+     "water_mean": 1500.0,
+     "regrow_mean": 60.0,
+     "predator": true,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 600.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour",
+      "intero"
+     ],
+     "invisible": false,
+     "store": "predator"
+    },
+    "spec_hash": "3a19a0a37a95cbbd0f8a1dc5743c669bce2254f2ddc814b32aa773cab21e2afd",
+    "tag": "N6_predator"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "N6_no_predator": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "fixed",
+     "water_mean": 1500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 600.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour",
+      "intero"
+     ],
+     "invisible": false,
+     "store": "base"
+    },
+    "spec_hash": "1f38a457a76e7a300274ba3cdf45f3be9b8efb6750af51c450683f9f6e788c72",
+    "tag": "N6_no_predator"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  }
+ },
+ "written_utc": "2026-11-20T14:18:13Z"
+}

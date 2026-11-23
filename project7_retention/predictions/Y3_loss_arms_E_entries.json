@@ -1,0 +1,259 @@
+{
+ "experiment": "Y3_loss_arms_E",
+ "arm": "E (wall only; odour pairs with the original Y3 networks)",
+ "registration": "project7_retention/predictions/Y3_loss_arms.json",
+ "registration_content_sha256": "0827d243b00260f207df806851b29a8b1a3d36b5257149e164510e30f8c1a05b",
+ "written_utc": "2026-11-21T19:28:17Z",
+ "written_by": "trainer (compute workstream)",
+ "code_tree": "V3y (tree V3 plus the arm options; TREE_RECORD.json)",
+ "seeds": "set by the launcher (--seeds); the registration and its amendments fix them",
+ "rule": "the 4 Y3 wall entries; document params add column_gain {wall: g}; bridge.world_from_entry removes it before building, so each spec hash equals the original; bridge.layout(world) applies it (training and scoring encode alike)",
+ "gains": {
+  "definition": "g = sqrt(odour total variance / wall total variance) at the same level",
+  "estimator": "2,000 random-walk paths of 200 steps, key (0x1A55,), bridge.encode, variance of each sense column summed",
+  "values": {
+   "n1_r1": 0.346585,
+   "n1_r2": 0.309157,
+   "n2_r1": 0.280417,
+   "n2_r2": 0.251851
+  }
+ },
+ "entries": {
+  "y3_wall_n1_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "wall_pattern": "segment",
+     "wall_confusion": 0.1,
+     "wall_rate": 0.9,
+     "wall_target": true,
+     "column_gain": {
+      "wall": 0.346585
+     }
+    },
+    "spec_hash": "aa89c85de7e3654ef42502bb7aa7d4f47820f976bb2197a0bb04592eec9d4227"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "wall",
+    "latent": "quarter_turn",
+    "N": 1296,
+    "n": 500,
+    "T": 200,
+    "bound": 0.5189638616993573,
+    "bound_n": 100500,
+    "V1": 0.00013977685657719498,
+    "V5": 0.0001139458898382172,
+    "delay_secondary": 12.0,
+    "delay_secondary_mean": 21.330499468650373,
+    "delay_secondary_p90": 57.0,
+    "n_onsets": 1882,
+    "delay_primary": 35.0,
+    "delay_primary_n": 1882,
+    "breaking_channels": "wall",
+    "informative_fraction": "wall=0.2442",
+    "dprime": "wall=2.161",
+    "time_to_0p9": 89.5,
+    "n_reached": 240,
+    "ablation": "hd:0.0000;vision:0.1600;wall:0.2690",
+    "half_turn_bound": 0.6902513174641087
+   }
+  },
+  "y3_wall_n1_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "wall_pattern": "segment",
+     "wall_confusion": 0.1,
+     "wall_rate": 0.3,
+     "wall_target": true,
+     "column_gain": {
+      "wall": 0.309157
+     }
+    },
+    "spec_hash": "d8e5d84a7ec838029d6a320d1861606b3bd41db77a7b63d5fd56f482ae542b63"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "wall",
+    "latent": "quarter_turn",
+    "N": 1296,
+    "n": 500,
+    "T": 200,
+    "bound": 0.4829362924029154,
+    "bound_n": 100500,
+    "V1": 2.232751494026748e-05,
+    "V5": 1.7769706539522962e-05,
+    "delay_secondary": 15.0,
+    "delay_secondary_mean": 24.614910313901344,
+    "delay_secondary_p90": 65.0,
+    "n_onsets": 1784,
+    "delay_primary": 29.0,
+    "delay_primary_n": 1784,
+    "breaking_channels": "wall",
+    "informative_fraction": "wall=0.2442",
+    "dprime": "wall=0.611",
+    "time_to_0p9": 90.5,
+    "n_reached": 202,
+    "ablation": "hd:0.0000;vision:0.1647;wall:0.2329",
+    "half_turn_bound": 0.6629150022785953
+   }
+  },
+  "y3_wall_n2_r1": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "wall_pattern": "segment",
+     "wall_confusion": 0.3,
+     "wall_rate": 0.9,
+     "wall_target": true,
+     "column_gain": {
+      "wall": 0.280417
+     }
+    },
+    "spec_hash": "cf1a16658542df039a1c089fc04a01da40879c8522ff73068e8b00099be8007e"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "wall",
+    "latent": "quarter_turn",
+    "N": 1296,
+    "n": 500,
+    "T": 200,
+    "bound": 0.46023754940413986,
+    "bound_n": 100500,
+    "V1": 4.868170168011592e-05,
+    "V5": 3.853576319326034e-05,
+    "delay_secondary": 7.0,
+    "delay_secondary_mean": 17.317781690140844,
+    "delay_secondary_p90": 51.0,
+    "n_onsets": 2272,
+    "delay_primary": 13.0,
+    "delay_primary_n": 2272,
+    "breaking_channels": "wall",
+    "informative_fraction": "wall=0.2442",
+    "dprime": "wall=0.935",
+    "time_to_0p9": 92.5,
+    "n_reached": 190,
+    "ablation": "hd:0.0000;vision:0.1466;wall:0.2102",
+    "half_turn_bound": 0.6440853626561007
+   }
+  },
+  "y3_wall_n2_r2": {
+   "document": {
+    "params": {
+     "family": "arena",
+     "symmetry": "s4",
+     "hd": "const",
+     "hd_noise": 0.0,
+     "vision_sigma": 0.0,
+     "seed": 0,
+     "wall_pattern": "segment",
+     "wall_confusion": 0.3,
+     "wall_rate": 0.3,
+     "wall_target": true,
+     "column_gain": {
+      "wall": 0.251851
+     }
+    },
+    "spec_hash": "4aa471e4032168cf4df60c08fe03e22e7d82b7fd422156f8a680518d249d12a6"
+   },
+   "training": {
+    "hidden": 500,
+    "init": "seed",
+    "k": 5,
+    "log_ckpts": 20,
+    "n_steps": 80000,
+    "seeds": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "source": "online"
+   },
+   "oracle": {
+    "sense": "wall",
+    "latent": "quarter_turn",
+    "N": 1296,
+    "n": 500,
+    "T": 200,
+    "bound": 0.3785767608557114,
+    "bound_n": 100500,
+    "V1": 4.003889132807586e-06,
+    "V5": 3.168060402678623e-06,
+    "delay_secondary": 11.0,
+    "delay_secondary_mean": 20.941807044410414,
+    "delay_secondary_p90": 59.0,
+    "n_onsets": 1959,
+    "delay_primary": 14.0,
+    "delay_primary_n": 1959,
+    "breaking_channels": "wall",
+    "informative_fraction": "wall=0.2442",
+    "dprime": "wall=0.302",
+    "time_to_0p9": 106.0,
+    "n_reached": 94,
+    "ablation": "hd:0.0000;vision:0.0989;wall:0.1286",
+    "half_turn_bound": 0.5851908685056345
+   }
+  }
+ }
+}

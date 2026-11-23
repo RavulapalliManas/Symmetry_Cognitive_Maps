@@ -1,0 +1,167 @@
+quantity,value,description
+hidden,500,hidden units (L4 config.json)
+horizon,5,rollout horizon k (L4 config.json)
+batch,8,paths per update (L4 config.json batch_size)
+path_len,200,steps per path (L4 config.json path_len)
+anchors,32,rollout anchors per path (L4 config.json)
+updates_L4,320000,"updates, L4 and L4x networks (L4 config.json n_steps)"
+online_paths_L4,2560000,fresh paths seen by one online L4 network (updates x batch)
+noise_std,0.03,hidden-state noise SD (L4 config.json)
+dropout,0.15,input dropout probability (L4 config.json)
+init_state,0.1,"initial hidden state: uniform on [0, this] (L4 config.json)"
+clip,1.0,gradient norm clip per network (L4 config.json)
+obs_dim,147,"observation columns, translated rooms: the view (L4 config.json layout)"
+obs_dim_timed,149,"observation columns, timed worlds: view, cue, payoff (L4 config.json layout)"
+act_dim,5,action input columns: speed bit and heading (L4 config.json layout)
+updates_default,80000,"updates, trainer default (train.py --n-steps)"
+lr,0.002,base learning rate (ensemble.GLOBAL_LR)
+lr_bias_scale,0.1,bias learning-rate factor (ensemble.BIAS_LR_SCALE)
+weight_decay,0.003,bias weight decay (ensemble.WEIGHT_DECAY)
+rms_alpha,0.95,RMSprop smoothing (ensemble.RMSPROP_ALPHA)
+rms_eps,1e-06,RMSprop epsilon (ensemble.RMSPROP_EPS)
+ref_batch,8,reference batch of the learning-rate rule (ensemble)
+timescale,2,neuralTimescale of pRNN_th (train.build_net)
+recurrent_diag,0.5,added to the recurrent diagonal at initialisation: 1 - 1/neuralTimescale (Architectures.pRNN)
+out_init_sd,0.01,readout weight SD at initialisation (Architectures.pRNN)
+log_ckpts_L4,40,log-spaced checkpoints (L4.json training)
+online_paths_L4_millions,2.56,"the same, in millions"
+store_small,1000,"L4d fixed store, smallest (L4d.json)"
+store_mid,10000,"L4d fixed store, middle"
+store_large,100000,"L4d fixed store, largest"
+store_seed_offset,1000,L4d store seed = network seed + this
+store_legacy,10000,paths in the fold-paper store (cohortA_fig2_amendment1)
+heldout_loss_paths,1000,fresh held-out paths for the L4d held-out loss (train.py)
+folds,5,path-grouped cross-validation folds (stage2_retention GroupKFold)
+logit_iter,2000,logistic regression iterations (stage2_retention)
+mem_noise,0.05,noise SD added to the current input in the memoryless code (stage2_retention)
+path_code_dim,16,dimension of the path-identity code (stage2_retention)
+min_bin,200,scored states a lag bin needs (side_retention.MIN_SPLIT)
+bound_min,0.99,eligible step: oracle bound at least this (side_retention.BOUND_MIN)
+half_threshold,0.5,half-life: first lag where rho falls below this (L4.json)
+heldout_paths,10000,"held-out paths per network (retention_l4.HELDOUT_PATHS, L4_amendment1)"
+heldout_max,100000,"held-out paths, ceiling of the remedy (L4_amendment4)"
+chunk,100,paths per chunk of the held-out stream (L4_amendment8)
+quota,3000,states kept per lag bin (L4_amendment8)
+score_lag_lo,1,scorable lag bins lie within this lag ... (retention_l4.SCORE_RANGE)
+score_lag_hi,32,... and this lag
+score_bins_min,4,bins a half-life needs (retention_l4.SCORE_BINS_MIN)
+primary_lag_outcome,4,lag of the primary single-lag outcome drho (L4.json)
+sei,0.1,smallest effect of interest in drho4; split threshold (retention_l4.SEI)
+a4_lo,32000,A4 window: first update
+a4_hi,320000,A4 window: last update
+causal_networks,8,translated-room networks in the causal tests (L_causal_rooms.json)
+causal_ckpt,80000,checkpoint of the causal tests
+causal_paths,10000,held-out paths (L_causal_rooms.json)
+causal_donors,2000,donor paths
+causal_quota,1500,anchors per lag bin per set
+causal_rand,20,random directions (draws) per control
+causal_var,90,sidek: percent of squared norm
+causal_kmax,16,sidek: largest k
+causal_lag_hi,30,primary outcome pools lags 1 to this
+causal_band,0.1,no-useful-effect band half-width
+reg_files,17,registration files in Table 1
+reg_compact,16,"of those, hash reproduced with compact separators"
+reg_indent,1,"of those, hash reproduced with a one-space indent (L4x)"
+n_amendments,8,L4 amendments (AMENDMENT_LOG.md table)
+scored_before_max,0,largest count of L4 networks scored before an amendment (AMENDMENT_LOG.md)
+scored_L4,0,L4 networks scored before L4.json (AMENDMENT_LOG.md)
+scored_L4_amendment1,0,L4 networks scored before L4_amendment1.json (AMENDMENT_LOG.md)
+scored_L4_amendment2,0,L4 networks scored before L4_amendment2.json (AMENDMENT_LOG.md)
+scored_L4_amendment3,0,L4 networks scored before L4_amendment3.json (AMENDMENT_LOG.md)
+scored_L4_amendment4,0,L4 networks scored before L4_amendment4.json (AMENDMENT_LOG.md)
+scored_L4_amendment5,0,L4 networks scored before L4_amendment5.json (AMENDMENT_LOG.md)
+scored_L4_amendment6,0,L4 networks scored before L4_amendment6.json (AMENDMENT_LOG.md)
+scored_L4_amendment7,0,L4 networks scored before L4_amendment7.json (AMENDMENT_LOG.md)
+scored_L4_amendment8,0,L4 networks scored before L4_amendment8.json (AMENDMENT_LOG.md)
+codechange_nets,3,CPU check of the training-code change: networks
+codechange_updates,2000,CPU check: updates
+codechange_maxdiff,0.0,CPU check: largest loss difference
+ci,95,"interval level, percent (L4.json A1)"
+n_perm,10000,permutations and bootstrap resamples (retention_l4)
+min_positive,4,seeds with a positive per-seed slope or tau (retention_l4)
+n_seeds,5,seeds per condition (L4.json)
+holm_first,0.025,Holm: smaller p at most (L4_amendment6)
+holm_second,0.05,Holm: larger p at most (L4_amendment6)
+a4_ci,90,A4 interval level
+a4_band,0.1823215567939546,"A4 band half-width, ln units"
+a4_band_factor,1.2,A4 band: factor
+cohort_first,25,cohort A seeds: first (cohortA_fig3.json)
+cohort_last,29,cohort A seeds: last
+cohort_fig2_first,28,figure 2 store arm seeds: first (cohortA_fig2_amendment1.json)
+cohort_fig2_last,32,figure 2 store arm seeds: last
+cohort_l4_nets,180,"cohort networks checked, L4 and L4x groups L4_v1, L4_v2, L4x (SUMMARY.json)"
+cohort_l4_mismatch,0,config mismatches in those groups
+cohort_groups_with_mismatch,2,"groups with a mismatch: ['L4d', 'M1']"
+cohort_nets_all,980,"cohort networks checked, all groups"
+cohort_mismatch_all,25,"config mismatches, all groups"
+cohort_jobs,68,queued cohort jobs
+cohort_job_mismatch,0,queued jobs with a mismatch
+contrast_seed_first,26,contrast family cohort seeds: first (cohortA_fig3_amendment2)
+contrast_seed_last,30,contrast family cohort seeds: last
+pilot_seed,25,"seed of the L4 contrast pilot, excluded from the contrast family"
+contrast_worlds,7,contrast-family worlds under the seed rule
+other_seed_first,25,other L4 and L4x worlds: first cohort seed
+other_seed_last,29,other L4 and L4x worlds: last cohort seed
+pooled_seed_first,26,pooled split order (section 8): first seed
+pooled_seed_last,29,pooled split order (section 8): last seed
+pooled_bar_k,4,section 8 bar in the cohort: seeds with tau > 0
+pooled_bar_n,4,section 8 bar in the cohort: of seeds
+pooled_orig_k,4,"section 8 bar, original: seeds with tau > 0"
+pooled_orig_n,5,"section 8 bar, original: of seeds"
+desc_seed_timed,25,"seed reported descriptively, timed worlds only"
+desc_seed_contrast,30,"seed reported descriptively, contrast worlds only"
+a1_effect,-0.0303,A1 payoff rerun after the column fix: effect
+a1_lo,-0.1071,A1 rerun: 95% CI low
+a1_hi,0.0464,A1 rerun: 95% CI high
+a1_pos,2,A1 rerun: seeds with a positive slope
+a1_seeds,5,A1 rerun: seeds
+a1_p,0.781,A1 rerun: one-sided p
+a1_n,25,A1 rerun: rows (worlds x seeds)
+tag_failed,50,score jobs of the staged world that failed in the record
+tag_files,100,pair rescore: score files
+tag_per_world,50,pair rescore: score files per world
+tag_rescore_failed,0,pair rescore: failed jobs
+tag_a4_n,50,"pair rescore: A4 rows, values per world"
+tag_a4_censored_pct,100,"pair rescore: A4 rows, percent censored"
+untestable_k,4,untestable row: fewer than this many networks split ...
+untestable_n,5,"... of this many, in the strongest condition"
+jobs_new,4,cohort scoring: concurrent jobs used
+jobs_registered,2,cohort scoring: concurrent jobs registered
+init_cases,24,j3_comp init check: tree-seed cases
+init_trees,3,j3_comp init check: code trees
+init_seed_first,20,j3_comp init check: first seed
+init_seed_last,27,j3_comp init check: last seed
+init_tensors,9,core tensors compared per case
+init_core_max,0.0,largest core max |diff| over cases
+init_readout_max,0.0,largest readout max |diff| over cases
+init_neg_min,0.161,negative control (seed init): smallest max |diff|
+init_neg_max,0.162,negative control (seed init): largest max |diff|
+init_missing_first,28,first seed without a reference ckpt_0
+init_missing_last,29,last seed without a reference ckpt_0
+cpu_threads,4,threads per analysis process (cohortA_fig3)
+cpu_nice,19,nice level (cohortA_fig3)
+cpu_mem_mb,1900,"memory cap per guarded job, MB (guarded_run.sh)"
+gpu_h_original,89.3950012944894,"GPU hours, original-seed main-figure ensembles"
+gpu_n_original,76,"ensembles counted, original-seed main figures"
+gpu_nets_original,1015,networks in those ensembles
+gpu_h_cohort,16.582933175279695,"GPU hours, cohort A ensembles finished so far"
+gpu_n_cohort,8,cohort A ensembles finished so far
+gpu_unread,65,logs not counted (not finished or unreadable)
+gpu_h_fig1,5.923075431072228,"GPU hours, figure 1, original seeds"
+gpu_n_fig1,8,"ensembles, figure 1, original seeds"
+gpu_h_fig2,0,"GPU hours, figure 2, original seeds"
+gpu_n_fig2,0,"ensembles, figure 2, original seeds"
+gpu_h_fig3,64.47118454390605,"GPU hours, figure 3, original seeds"
+gpu_n_fig3,42,"ensembles, figure 3, original seeds"
+gpu_h_fig4,6.155912396989701,"GPU hours, figure 4, original seeds"
+gpu_n_fig4,14,"ensembles, figure 4, original seeds"
+gpu_h_fig5,9.892088210790597,"GPU hours, figure 5, original seeds"
+gpu_n_fig5,7,"ensembles, figure 5, original seeds"
+gpu_h_fig6,2.95274071173083,"GPU hours, figure 6, original seeds"
+gpu_n_fig6,5,"ensembles, figure 6, original seeds"
+lr_mant,2.0,base learning rate (ensemble.GLOBAL_LR): mantissa
+lr_exp,-3,base learning rate (ensemble.GLOBAL_LR): power of ten
+weight_decay_mant,3.0,bias weight decay (ensemble.WEIGHT_DECAY): mantissa
+weight_decay_exp,-3,bias weight decay (ensemble.WEIGHT_DECAY): power of ten
+rms_eps_mant,1.0,RMSprop epsilon (ensemble.RMSPROP_EPS): mantissa
+rms_eps_exp,-6,RMSprop epsilon (ensemble.RMSPROP_EPS): power of ten

@@ -1,0 +1,23 @@
+{
+ "written_utc": "2026-11-22T17:32:05Z",
+ "amends": "arms_registration.json (file sha256 c04058f8...); that file is locked, so this reading is an amendment file",
+ "decided_by": "parent agent (ledger 'Parent synthesis', 22 Nov 2026): the loss arms read as a value intervention",
+ "status": "written while the arm jobs run and before any arm ratio is computed or any arm output is read",
+ "effective_value": {
+  "definition": "per anchor, sum over horizons and output columns of w_c * dq_c^2, dq = q_twin - q from the oracle file (value_dq); reported as p90 and mean over the anchors",
+  "original_loss": "w_c = 1 for every column (unweighted dqq)",
+  "arm_L": "w_c from the V3y train.py loss_norm_weights(world, layout, 'column_variance_sense', path_len) exactly (1 / column variance on 2,000 random-walk paths of key 0x1A55, floor 1e-4; the vision block keeps weight 1); dq from the original world's oracle (arm L does not change the world)",
+  "arm_E": "w_c = 1 on dq from arm E's own oracle; the gained target already scales the wall column's dq by g, so its squared error by g^2 (0.120 at n1_r1). Arm E therefore lowers the wall column's effective weight; it does not change input energy alone"
+ },
+ "unit_correction": "The parent stated the holding range as 3.4e-3 to 1.4e-2. Those are p90 of value_V = mean (q - q_reset)^2 (compartments, rooms, cue_delay_10), not of dq^2. In the units of the effective value (unweighted dqq p90) the holding worlds span 1.6 (y3_floor_n1_r2) to 15.6 (rooms_translation); cue_delay_20 holds at p90 0 (fewer than 10% of its anchors carry dq). The reading uses the dqq range.",
+ "prediction_value_account": {
+  "arm_L": "in a world where the arm L effective value p90 is >= 1.6 (the lowest holding world's unweighted dqq p90), arm L median rho at the required median exceeds the original networks' median rho by >= 0.1; where it stays below 1.6, no such rise is predicted",
+  "arm_E": "arm E median rho at the required median is within 0.1 of the original networks' median rho (y3_wall_n1_r1)",
+  "against": "arm L effective value >= 1.6 and rise < 0.1; or arm E differs from the originals by >= 0.1"
+ },
+ "limits": [
+  "n = 3 networks per arm and world; descriptive, no test",
+  "the threshold 1.6 is set from one holding world (y3_floor_n1_r2) and is not calibrated",
+  "the effective value is computed from the oracle's dq, not from the network's own predictions"
+ ]
+}

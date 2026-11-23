@@ -1,0 +1,42 @@
+{
+ "amendment": {
+  "amends": {
+   "files": [
+    {
+     "content_sha256": "5d65df37f6f86925a995542305ee252fb82b3e4b17d8b9250bcb54ec99b1a467",
+     "file": "project7_retention/predictions/cohortA_fig2.json",
+     "file_sha256": "b6aab66955d78bdd0403a82f645aeb201e893a9e2229b7cb3e4e18bb7bcdc5b9"
+    },
+    {
+     "content_sha256": "3956c674edf8b6df4f5cbb04f1b933fa5be6246cc5c045f94a8789b2aa3b5634",
+     "file": "project7_retention/predictions/cohortA_fig2_amendment1.json",
+     "file_sha256": "5b79d5228030e7ff6766a1ae5fc5901fd492489cc2ef82853dd2e309cb409ab4"
+    }
+   ]
+  },
+  "change1_code_tree": {
+   "command_change": "every command: `cd ~/symm/repo` becomes `cd ~/symm/scratch/cohort_fig246/fig2`; nothing else in a command changes.",
+   "deviation": "tests/project7_retention/test_retention_l4.py (registered 892fd762) was not found: searched by sha256 in ~/symm and /mnt/data on cpu-angad (all scratch trees, every tree_*.tar.xz archive, every file of that name) and on the Mac. It is not in the tree and is not run. The scored code (retention_l4.py, causal_geometry.py, every module the pipeline imports) is complete and registered.",
+   "tree": "~/symm/scratch/cohort_fig246/fig2 (read-only copy of ~/symm/repo; every file the registration and amendment1 hash is replaced where needed by a copy whose sha256 equals the registered value; manifest FROZEN_TREE_MANIFEST.json sha256 c2c3eba754a96e3359d2ca5ab12f6263fad52b7c716a65873dd47dd3c27c892f)",
+   "verified_files": "67 of 68 registered code and test files equal their registered sha256, checked file by file: causal_geometry.py 2f60b5f5 and test_causal_geometry.py 38b8cee4 as set by amendment1; retention_l4.py 5dcc50ad from ~/symm/scratch/trees/V3y.",
+   "why": "~/symm/repo no longer holds the registered code: project7_retention/analysis/retention_l4.py is 01388a70 (registered 5dcc50ad) and tests/project7_retention/test_retention_l4.py is 36c23fc4 (registered 892fd762), both changed 21 November 2026 16:49 UTC, after the registration (09:13 UTC) and after the store arm was scored (15:38 UTC, with 5dcc50ad). Parent decision 23 November 2026: score from the registered code."
+  },
+  "change2_cohort_path": {
+   "COHORT": "~/symm/results/project7/gpu_mirror_61781410/runs/cohortA/M7_bd93/M7/c3fa756a035019b6 (replaces the placeholder `<cohort runs folder on cpu-angad>/c3fa756a035019b6`)",
+   "M5_and_REF": "unchanged: M5=~/symm/results/project7/causal_rooms_20261120; REF=~/symm/results/project7/gpu_mirror_61647709/runs/M7/c3fa756a035019b6/seed_20/config.json",
+   "OUT": "~/symm/results/project7/causal_cohortA_online_20261123 (replaces `causal_cohortA_<YYYYMMDD of the run>`; the store arm keeps causal_cohortA_store_20261121; must not exist before)",
+   "selects": "exactly 5 networks: seeds 25, 26, 27, 28, 29, each with ckpt_80000.pt (counted 5 of 5 on 23 November 2026). The sibling config e34ff53fa6091556 in the same ensemble (room_weight 1.0; configs differ only in room_weight) is not under COHORT and is not scored."
+  },
+  "change3_wrapper": "Each registered command runs through ~/symm/private_helpers/tracked_fig246.py (sha256 873ba0d67c21ba5d768e08d88efffaad4b2e8e8ce4c895524abccb2392ba48f7) from the frozen tree: it puts the tree and the script folder on sys.path as `PYTHONPATH=.` does, sets torch threads to 4, stops the job above 1,900 MiB RSS, and writes the list of imported tree files that are not in the registered hash table (two entries, `_classes.py` and `_ops.py`, are torch modules with relative file names, not tree files). Environment otherwise as registered: OMP/OPENBLAS/MKL threads 4, nice 19, at most 2 jobs of this workstream at once, load governor pausing this task's jobs above load 40, `python -I` for helpers, results under ~/symm/results/project7.",
+  "dry_run": {
+   "comparison_script": "~/symm/private_helpers/compare_fig246.py (sha256 28a8f32884009fdcea75f61341fc844a3cd3cc30a087b7b9ac787649af4d405a)",
+   "result": "parts s28_bins.csv, s28_extras.csv, s28_extras.json, s28_anchors.npz (5,483,479 numeric leaves): largest absolute difference 0.0. decode json and heldout3 csv: identical (the summary csv differs only in peak_rss_mb, 1083.1 against 1105.7 MiB). The confirm verdict file is byte-identical to cohortA_fig2_store_verdicts.json. Peak RSS of the dry jobs: decode 1083, network 1398, extras 1492 MiB.",
+   "what": "From the frozen tree, store-arm seed 28 (stored output: ~/symm/results/project7/causal_cohortA_store_20261121): cfgcheck on the 5 store checkpoints, decode, network, extras, then the confirm stage on a copy of the five stored per-network files. Output ~/symm/results/project7/cohort_fig246_dryrun/fig2/."
+  },
+  "kind": "path-only amendment, online arm (secondary data-regime test of amendment1, change2). No rule, statistic, threshold, outcome, pass rule, falsifying sentence, seed set, decision rule or fixed input changes. Only the paths and the code tree named here change.",
+  "scored_before_this_file": "no online-arm (M7_bd93) network has been scored; no online-arm checkpoint has been read by any analysis."
+ },
+ "content_sha256": "0c55dba6bdb9a17e5cb0389168cc95c26824f8a22e940357204207171cc4409f",
+ "experiment": "cohortA_fig2_amendment2",
+ "written_utc": "2026-11-23T12:54:48Z"
+}
