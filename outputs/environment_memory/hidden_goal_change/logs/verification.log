@@ -1,0 +1,123 @@
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:27: RuntimeWarning: divide by zero encountered in matmul
+  _,directions=np.linalg.eigh(source.T@source)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:27: RuntimeWarning: overflow encountered in matmul
+  _,directions=np.linalg.eigh(source.T@source)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:27: RuntimeWarning: invalid value encountered in matmul
+  _,directions=np.linalg.eigh(source.T@source)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:36: RuntimeWarning: divide by zero encountered in matmul
+  old_at=visual[:,idx]@np.linalg.inv(A)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:36: RuntimeWarning: overflow encountered in matmul
+  old_at=visual[:,idx]@np.linalg.inv(A)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:36: RuntimeWarning: invalid value encountered in matmul
+  old_at=visual[:,idx]@np.linalg.inv(A)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:37: RuntimeWarning: divide by zero encountered in matmul
+  before=.4+old_at@(d["old"][idx]+d["old_noise"]-.4)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:37: RuntimeWarning: overflow encountered in matmul
+  before=.4+old_at@(d["old"][idx]+d["old_noise"]-.4)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:37: RuntimeWarning: invalid value encountered in matmul
+  before=.4+old_at@(d["old"][idx]+d["old_noise"]-.4)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:38: RuntimeWarning: divide by zero encountered in matmul
+  before_cov=visual-old_at@visual[idx]
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:38: RuntimeWarning: overflow encountered in matmul
+  before_cov=visual-old_at@visual[idx]
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:38: RuntimeWarning: invalid value encountered in matmul
+  before_cov=visual-old_at@visual[idx]
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:46: RuntimeWarning: divide by zero encountered in matmul
+  Q+=fac*(Z@Y.T)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:46: RuntimeWarning: overflow encountered in matmul
+  Q+=fac*(Z@Y.T)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:46: RuntimeWarning: invalid value encountered in matmul
+  Q+=fac*(Z@Y.T)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:63: RuntimeWarning: divide by zero encountered in matmul
+  postpred.append(before[hold]+cross@beta)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:63: RuntimeWarning: overflow encountered in matmul
+  postpred.append(before[hold]+cross@beta)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:63: RuntimeWarning: invalid value encountered in matmul
+  postpred.append(before[hold]+cross@beta)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:27: RuntimeWarning: divide by zero encountered in matmul
+  _,directions=np.linalg.eigh(source.T@source)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:27: RuntimeWarning: overflow encountered in matmul
+  _,directions=np.linalg.eigh(source.T@source)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:27: RuntimeWarning: invalid value encountered in matmul
+  _,directions=np.linalg.eigh(source.T@source)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:36: RuntimeWarning: divide by zero encountered in matmul
+  old_at=visual[:,idx]@np.linalg.inv(A)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:36: RuntimeWarning: overflow encountered in matmul
+  old_at=visual[:,idx]@np.linalg.inv(A)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:36: RuntimeWarning: invalid value encountered in matmul
+  old_at=visual[:,idx]@np.linalg.inv(A)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:37: RuntimeWarning: divide by zero encountered in matmul
+  before=.4+old_at@(d["old"][idx]+d["old_noise"]-.4)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:37: RuntimeWarning: overflow encountered in matmul
+  before=.4+old_at@(d["old"][idx]+d["old_noise"]-.4)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:37: RuntimeWarning: invalid value encountered in matmul
+  before=.4+old_at@(d["old"][idx]+d["old_noise"]-.4)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:38: RuntimeWarning: divide by zero encountered in matmul
+  before_cov=visual-old_at@visual[idx]
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:38: RuntimeWarning: overflow encountered in matmul
+  before_cov=visual-old_at@visual[idx]
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:38: RuntimeWarning: invalid value encountered in matmul
+  before_cov=visual-old_at@visual[idx]
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:46: RuntimeWarning: divide by zero encountered in matmul
+  Q+=fac*(Z@Y.T)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:46: RuntimeWarning: overflow encountered in matmul
+  Q+=fac*(Z@Y.T)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:46: RuntimeWarning: invalid value encountered in matmul
+  Q+=fac*(Z@Y.T)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:63: RuntimeWarning: divide by zero encountered in matmul
+  postpred.append(before[hold]+cross@beta)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:63: RuntimeWarning: overflow encountered in matmul
+  postpred.append(before[hold]+cross@beta)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:63: RuntimeWarning: invalid value encountered in matmul
+  postpred.append(before[hold]+cross@beta)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:27: RuntimeWarning: divide by zero encountered in matmul
+  _,directions=np.linalg.eigh(source.T@source)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:27: RuntimeWarning: overflow encountered in matmul
+  _,directions=np.linalg.eigh(source.T@source)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:27: RuntimeWarning: invalid value encountered in matmul
+  _,directions=np.linalg.eigh(source.T@source)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:36: RuntimeWarning: divide by zero encountered in matmul
+  old_at=visual[:,idx]@np.linalg.inv(A)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:36: RuntimeWarning: overflow encountered in matmul
+  old_at=visual[:,idx]@np.linalg.inv(A)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:36: RuntimeWarning: invalid value encountered in matmul
+  old_at=visual[:,idx]@np.linalg.inv(A)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:37: RuntimeWarning: divide by zero encountered in matmul
+  before=.4+old_at@(d["old"][idx]+d["old_noise"]-.4)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:37: RuntimeWarning: overflow encountered in matmul
+  before=.4+old_at@(d["old"][idx]+d["old_noise"]-.4)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:37: RuntimeWarning: invalid value encountered in matmul
+  before=.4+old_at@(d["old"][idx]+d["old_noise"]-.4)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:38: RuntimeWarning: divide by zero encountered in matmul
+  before_cov=visual-old_at@visual[idx]
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:38: RuntimeWarning: overflow encountered in matmul
+  before_cov=visual-old_at@visual[idx]
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:38: RuntimeWarning: invalid value encountered in matmul
+  before_cov=visual-old_at@visual[idx]
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:46: RuntimeWarning: divide by zero encountered in matmul
+  Q+=fac*(Z@Y.T)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:46: RuntimeWarning: overflow encountered in matmul
+  Q+=fac*(Z@Y.T)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:46: RuntimeWarning: invalid value encountered in matmul
+  Q+=fac*(Z@Y.T)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:63: RuntimeWarning: divide by zero encountered in matmul
+  postpred.append(before[hold]+cross@beta)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:63: RuntimeWarning: overflow encountered in matmul
+  postpred.append(before[hold]+cross@beta)
+/private/tmp/hidden-goal-change.pJqJCo/verify_hidden_change.py:63: RuntimeWarning: invalid value encountered in matmul
+  postpred.append(before[hold]+cross@beta)
+doorway_159 detection gate True primary medians {'change': np.float64(0.8587), 'auc': np.float64(0.8414), 'timely': np.float64(0.5378), 'false_alarm': np.float64(0.1771), 'corrupt_alarm': np.float64(0.4531)}
+add_band 0.10206 8 True 0.01991 8 False
+equal_rank 0.01188 8 False 0.00364 6 False
+learned_vs_reservoir -0.00062 4 False 0.01261 8 False
+learned_vs_diagonal 0.09352 8 True 0.01213 8 False
+doorway_158 detection gate True primary medians {'change': np.float64(0.8533), 'auc': np.float64(0.8424), 'timely': np.float64(0.5326), 'false_alarm': np.float64(0.1693), 'corrupt_alarm': np.float64(0.4583)}
+add_band 0.10203 8 True 0.02011 8 False
+equal_rank 0.00424 7 False 0.00121 7 False
+learned_vs_reservoir 0.00302 6 False 0.01185 8 False
+learned_vs_diagonal 0.09889 8 True 0.01309 8 False
+end_detour_158 detection gate False primary medians {'change': np.float64(0.8609), 'auc': np.float64(0.7995), 'timely': np.float64(0.5156), 'false_alarm': np.float64(0.3177), 'corrupt_alarm': np.float64(0.5312)}
+add_band 0.09973 8 True 0.00679 8 False
+equal_rank 0.00477 6 False 0.00198 6 False
+learned_vs_reservoir -0.00264 3 False 0.02182 8 False
+learned_vs_diagonal 0.09163 8 True 0.02774 8 True

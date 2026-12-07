@@ -1,0 +1,65 @@
+{
+  "readers": "Computational neuroscience lab assessing whether environmental ambiguity explains memory and action errors.",
+  "assumption_to_test": "Spatially tuned predictive states necessarily retain distinctions needed for later behavior.",
+  "contribution": "Separate informational, learning, and access limitations and connect verified source tables to downstream value and closed-loop errors.",
+  "insight": "The equivalence relation induced by sensory prediction can be coarser than the distinctions needed for reward or control.",
+  "argument": "Predictive learning builds useful spatial structure. Equivalent sensory predictions can conceal behaviorally different situations. Test evidence, representation, access, and sampling separately.",
+  "mode": "User-authorized scientific extension with new theory explicitly marked; focused audit, no full-manuscript certification.",
+  "historical_body_sha256": "2f5c6c70a7ae491a22929a5618052e1650c5f7a5ac3401916d1a1ea3eddd877e",
+  "before_source_sha256": "e0b833ac017f1144e3880269be1a6fe86b8841b0fc6cb76732b7c58357e4d715",
+  "historical_preservation": "Preserve historical body verbatim; add integrative section and literature references separately.",
+  "historical_body_preserved_verbatim": true,
+  "duplicate_labels": [],
+  "undefined_refs": [],
+  "undefined_citations": [],
+  "uncited_bibliography": [],
+  "missing_figures": [],
+  "figure_count": 10,
+  "new_bibliography_entries": 24,
+  "source_sha256": "ee11ece71530e4ffed5a775be6e00950578bd7b8d50942189bf2f2cb7ce946e9",
+  "pdf_sha256": "4c72b7e725544c62b89439006ffd1301cb0a4dcdb69d2bfa0c50a305ab55804f",
+  "latex_warnings": [],
+  "overfull_boxes": [],
+  "pages": 31,
+  "short_pages": [],
+  "source_hash_mismatches": [],
+  "artifact_hash_mismatches": [],
+  "focused_review": {
+    "scope": "new integrated synthesis and replots; no full historical manuscript certification",
+    "findings": [
+      {
+        "issue": "Forecast conditioning caption did not match plotted rollout-only curves",
+        "status": "corrected in script labels and report caption"
+      },
+      {
+        "issue": "Masking rescue wording needed to be specific to translated rooms",
+        "status": "corrected in figure title and report text"
+      }
+    ],
+    "additional_clarification": "Ideal full-history observers do not forget; compensatory checking must condition on bounded agent state.",
+    "all_reported_findings_corrected": true
+  },
+  "checks_run": [
+    "Nine-plate generator: exit 0, 46 input files, zero failures",
+    "Exact toy and framework generator: exit 0",
+    "latexmk -pdf -interaction=nonstopmode -halt-on-error: exit 0",
+    "Historical-body SHA256 preservation",
+    "Source and artifact SHA256 comparisons",
+    "LaTeX label/citation checks",
+    "Poppler render and visual inspection"
+  ],
+  "environment": {
+    "python": "3.12.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.9.2"
+  },
+  "final_empirical_run": {
+    "plates": 9,
+    "input_files": 46,
+    "failures": []
+  },
+  "visual_checks": "All report pages rendered and contact sheets inspected; changed final pages 16-17 re-rendered after notation/command-spacing correction. All ten figure PNGs inspected.",
+  "snapshot_status": "Historical validation snapshot; the report now also contains the local training pilot. Current checks are linked in current_report_checks.",
+  "current_report_checks": "outputs/local_worlds/analysis/report_checks.json"
+}

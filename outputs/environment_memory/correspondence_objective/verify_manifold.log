@@ -1,0 +1,36 @@
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:55: RuntimeWarning: divide by zero encountered in matmul
+  err=float(np.max(np.abs(b@a.T-bc@ac.T)))
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:55: RuntimeWarning: overflow encountered in matmul
+  err=float(np.max(np.abs(b@a.T-bc@ac.T)))
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:55: RuntimeWarning: invalid value encountered in matmul
+  err=float(np.max(np.abs(b@a.T-bc@ac.T)))
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:57: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(b@a.T,bc@ac.T,atol=2e-12)
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:57: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(b@a.T,bc@ac.T,atol=2e-12)
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:57: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(b@a.T,bc@ac.T,atol=2e-12)
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:59: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(z@z.T,train_again@z.T,atol=2e-10)
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:59: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(z@z.T,train_again@z.T,atol=2e-10)
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:59: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(z@z.T,train_again@z.T,atol=2e-10)
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:55: RuntimeWarning: divide by zero encountered in matmul
+  err=float(np.max(np.abs(b@a.T-bc@ac.T)))
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:55: RuntimeWarning: overflow encountered in matmul
+  err=float(np.max(np.abs(b@a.T-bc@ac.T)))
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:55: RuntimeWarning: invalid value encountered in matmul
+  err=float(np.max(np.abs(b@a.T-bc@ac.T)))
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:57: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(b@a.T,bc@ac.T,atol=2e-12)
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:57: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(b@a.T,bc@ac.T,atol=2e-12)
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:57: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(b@a.T,bc@ac.T,atol=2e-12)
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:59: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(z@z.T,train_again@z.T,atol=2e-10)
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:59: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(z@z.T,train_again@z.T,atol=2e-10)
+/private/tmp/correspondence.bXN5s9/verify_manifold.py:59: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(z@z.T,train_again@z.T,atol=2e-10)

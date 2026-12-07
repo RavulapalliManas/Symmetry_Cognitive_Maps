@@ -1,0 +1,100 @@
+nice: setpriority: Operation not permitted
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:222: RuntimeWarning: divide by zero encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:222: RuntimeWarning: overflow encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:222: RuntimeWarning: invalid value encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:227: RuntimeWarning: divide by zero encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:227: RuntimeWarning: overflow encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:227: RuntimeWarning: invalid value encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:232: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:232: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:232: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+Probe gate passed. Minimum per-cell counts: {'s1': [5, 5, 4], 's2': [6, 3, 3], 's4': [6, 4, 6]}
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:210: RuntimeWarning: divide by zero encountered in matmul
+  geo = a@a.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:210: RuntimeWarning: overflow encountered in matmul
+  geo = a@a.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:210: RuntimeWarning: invalid value encountered in matmul
+  geo = a@a.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:212: RuntimeWarning: divide by zero encountered in matmul
+  return geo,b@b.T,c@b.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:212: RuntimeWarning: overflow encountered in matmul
+  return geo,b@b.T,c@b.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:212: RuntimeWarning: invalid value encountered in matmul
+  return geo,b@b.T,c@b.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:188: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0)+cross@weights
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:188: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0)+cross@weights
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:188: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0)+cross@weights
+Dev s1 width 500 recipe (0.1, 0.3, 10) done
+Dev s1 width 500 recipe (0.1, 0.3, 30) done
+Dev s1 width 500 recipe (0.1, 0.3, 100) done
+Dev s1 width 500 recipe (0.5, 0.9, 1) done
+Dev s1 width 500 recipe (0.5, 0.9, 10) done
+Dev s1 width 500 recipe (1.0, 0.9, 1) done
+Selected s1 width 500: (1.1511821290143085, (0.1, 0.3, 100))
+Dev s2 width 500 recipe (0.1, 0.3, 10) done
+Dev s2 width 500 recipe (0.1, 0.3, 30) done
+Dev s2 width 500 recipe (0.1, 0.3, 100) done
+Dev s2 width 500 recipe (0.5, 0.9, 1) done
+Dev s2 width 500 recipe (0.5, 0.9, 10) done
+Dev s2 width 500 recipe (1.0, 0.9, 1) done
+Selected s2 width 500: (1.053350322731032, (0.1, 0.3, 100))
+Dev s4 width 500 recipe (0.1, 0.3, 10) done
+Dev s4 width 500 recipe (0.1, 0.3, 30) done
+Dev s4 width 500 recipe (0.1, 0.3, 100) done
+Dev s4 width 500 recipe (0.5, 0.9, 1) done
+Dev s4 width 500 recipe (0.5, 0.9, 10) done
+Dev s4 width 500 recipe (1.0, 0.9, 1) done
+Selected s4 width 500: (0.7783221139051727, (0.1, 0.3, 100))
+Tuned control s1 width 500 seed 10 done
+Tuned control s2 width 500 seed 10 done
+Tuned control s4 width 500 seed 10 done
+Tuned control s1 width 500 seed 11 done
+Tuned control s2 width 500 seed 11 done
+Tuned control s4 width 500 seed 11 done
+Tuned control s1 width 500 seed 12 done
+Tuned control s2 width 500 seed 12 done
+Tuned control s4 width 500 seed 12 done
+Dev s1 width 2000 recipe (0.1, 0.3, 10) done
+Dev s1 width 2000 recipe (0.1, 0.3, 30) done
+Dev s1 width 2000 recipe (0.1, 0.3, 100) done
+Dev s1 width 2000 recipe (0.5, 0.9, 1) done
+Dev s1 width 2000 recipe (0.5, 0.9, 10) done
+Dev s1 width 2000 recipe (1.0, 0.9, 1) done
+Selected s1 width 2000: (1.0608140989346733, (0.1, 0.3, 100))
+Dev s2 width 2000 recipe (0.1, 0.3, 10) done
+Dev s2 width 2000 recipe (0.1, 0.3, 30) done
+Dev s2 width 2000 recipe (0.1, 0.3, 100) done
+Dev s2 width 2000 recipe (0.5, 0.9, 1) done
+Dev s2 width 2000 recipe (0.5, 0.9, 10) done
+Dev s2 width 2000 recipe (1.0, 0.9, 1) done
+Selected s2 width 2000: (0.9617558453618829, (0.1, 0.3, 100))
+Dev s4 width 2000 recipe (0.1, 0.3, 10) done
+Dev s4 width 2000 recipe (0.1, 0.3, 30) done
+Dev s4 width 2000 recipe (0.1, 0.3, 100) done
+Dev s4 width 2000 recipe (0.5, 0.9, 1) done
+Dev s4 width 2000 recipe (0.5, 0.9, 10) done
+Dev s4 width 2000 recipe (1.0, 0.9, 1) done
+Selected s4 width 2000: (0.7401544369454454, (0.1, 0.3, 100))
+Tuned control s1 width 2000 seed 10 done
+Tuned control s2 width 2000 seed 10 done
+Tuned control s4 width 2000 seed 10 done
+Tuned control s1 width 2000 seed 11 done
+Tuned control s2 width 2000 seed 11 done
+Tuned control s4 width 2000 seed 11 done
+Tuned control s1 width 2000 seed 12 done
+Tuned control s2 width 2000 seed 12 done
+Tuned control s4 width 2000 seed 12 done
+       18.41 real        48.90 user        11.29 sys
+time: sysctl kern.clockrate: Operation not permitted

@@ -1,0 +1,104 @@
+{
+  "readers": "Computational neuroscience lab studying how environmental structure shapes recurrent representations during learning and interaction.",
+  "assumption_to_test": "A low-dimensional embedding or dimensionality curve explains which distinctions the representation learns and why.",
+  "contribution": "A source-backed geometry method separating conditional state organization, environmental transition geometry, developmental mode alignment, and causal decision relevance.",
+  "insight": "Comparable global dimensionality can hide different task-relevant distinctions; geometry must be measured against competing controlled reference structures.",
+  "argument": "Learned neural distances increasingly match maze distances. The topology assay is preprocessing-dependent and dimensionality alone misses context separation. Controlled geometry models and selective interventions can identify which organization supports behavior.",
+  "before_source_sha256": "0db6b1e993824eecc2316e9e8df78afeb4304abc0330724965c6e02c4e8624da",
+  "prior_extensions_sha256": "9196c5af3dd718bd56673e07d3c327f9fd4143c606ad7f0fec5c880bb25218ac",
+  "historical_body_sha256": "2f5c6c70a7ae491a22929a5618052e1650c5f7a5ac3401916d1a1ea3eddd877e",
+  "prior_extensions_preserved_verbatim": true,
+  "historical_body_preserved_verbatim": true,
+  "duplicate_labels": [],
+  "undefined_refs": [],
+  "undefined_citations": [],
+  "uncited_bibliography": [],
+  "missing_figures": [],
+  "source_hash_mismatches": [],
+  "inputs_by_ledger": {
+    "provenance": 46,
+    "dynamics_provenance": 30,
+    "geometry_summary": 5
+  },
+  "audit_source_count": 32,
+  "artifact_sha256": {
+    "project5_symmetry/Report/images/environment_memory/00_framework.pdf": "d9c6496e0e46f1c71a10362b92676cb6f5226c791eb8abca66f46e09ca5f1000",
+    "project5_symmetry/Report/images/environment_memory/00_framework.png": "2ed75a61a87b117c31ea8e126efca68a21746fdfe2c0497510fafdfb4db1ea02",
+    "project5_symmetry/Report/images/environment_memory/01_symmetry_and_transfer.pdf": "520ef5a879b326ad52b1fbec46ff2b7493c6363c9b81c1e697e2b11db9ce8669",
+    "project5_symmetry/Report/images/environment_memory/01_symmetry_and_transfer.png": "ab56347f0eef4576f2992f1e94d8902c7968c54023926d7e2475557d988ca110",
+    "project5_symmetry/Report/images/environment_memory/02_emergence.pdf": "7c1fbb21a2d21478f1403175c178c28df125d35feb99f86bc2a4fd34177c462d",
+    "project5_symmetry/Report/images/environment_memory/02_emergence.png": "8fbda8645c383c29623d5f1a471b983103707f118f0f71c50534d4cff965ffea",
+    "project5_symmetry/Report/images/environment_memory/03_value_and_interference.pdf": "41447b53edbd555311919455609240e17a7d2fb77d13e378f93c2bd7f69779af",
+    "project5_symmetry/Report/images/environment_memory/03_value_and_interference.png": "fa7751ce6e7f49022319cd16e40176ac7937b4919ce6743fd64b6631bd17f245",
+    "project5_symmetry/Report/images/environment_memory/04_navigation_and_failure.pdf": "ab56153b12b39db27f3e88d74001ce218b1489d43b25d98ff01e2c2d54e9983f",
+    "project5_symmetry/Report/images/environment_memory/04_navigation_and_failure.png": "07ea3b80209894fa49ee720398f8b8f6caa5f92f24e5b95a60b2a7cfa5ca460e",
+    "project5_symmetry/Report/images/environment_memory/05_retention_and_ceiling.pdf": "718a19406566179fbd46da8954b1ac2d620802f0aca336f3731a2fcbf5342c8a",
+    "project5_symmetry/Report/images/environment_memory/05_retention_and_ceiling.png": "54966cb05b9188210a8584c146df1bb371ade6cc71aa34b794fc78c3850e9329",
+    "project5_symmetry/Report/images/environment_memory/06_report_objective.pdf": "301320e834291a9efedce10b141999fddf717451f09518ab947c95d5a5db55c0",
+    "project5_symmetry/Report/images/environment_memory/06_report_objective.png": "ba9c28d37cd5e8f74ba6952bb73535ae03433d499e925d960ce7abe1d31f046f",
+    "project5_symmetry/Report/images/environment_memory/07_door_and_predictive_worth.pdf": "4f3a98ed7e2a4536fe366cfa2e262348a0b3d8963a332827c9259db3c3a66123",
+    "project5_symmetry/Report/images/environment_memory/07_door_and_predictive_worth.png": "91583c8ca78b0ea7a57a8377ecb51a2a1d931dca9341f15d0b128e0a91027a70",
+    "project5_symmetry/Report/images/environment_memory/08_policy_sampling_confounds.pdf": "68a94f90b6404625ccf0278cb41240517e1b192afe10647ed4e115c2198825b4",
+    "project5_symmetry/Report/images/environment_memory/08_policy_sampling_confounds.png": "e21a127556909bf6fa7dfdfc5404ccce19abb39c9636bc7850a1d057e8d15274",
+    "project5_symmetry/Report/images/environment_memory/09_extent_negative_control.pdf": "9c88d77ed695c22fc3c0e492d49c95c20f624ad6d703a4227a531fd9504739b2",
+    "project5_symmetry/Report/images/environment_memory/09_extent_negative_control.png": "ba4ccb1f06b04a6f3febd2d01553cc4c0295f803e66a800e2660cb04181e2789",
+    "project5_symmetry/Report/images/environment_memory/10_dynamical_evidence.pdf": "08adbd1f7abe496d3f6634b9df3214cd0c77648598e1533d82c0f89123bf2ae1",
+    "project5_symmetry/Report/images/environment_memory/10_dynamical_evidence.png": "b231d62427d046a8ee19c33f33eafdad41986e740ef6ecaf8f5b36343c88eea9",
+    "project5_symmetry/Report/images/environment_memory/11_operator_counterexamples.pdf": "939c868d41d7b269dd2b61322799511cdae5cd53de6b6f44b5ea273cb7b0a7ff",
+    "project5_symmetry/Report/images/environment_memory/11_operator_counterexamples.png": "dca981c6a351f46f55d4568c54263b21dcf9cc0e1638a0ade5e29edbcaf76669",
+    "project5_symmetry/Report/images/environment_memory/12_density_and_current.pdf": "73f5642c64cc82ef3d0c562b064e96f8cec1490e2f03e44ec9fb29bf47b63925",
+    "project5_symmetry/Report/images/environment_memory/12_density_and_current.png": "b8b1a5d75740aae3041833a5905a5569f46edee9189eda005f0677b30d8e0d0d",
+    "project5_symmetry/Report/images/environment_memory/13_geometry_evidence.pdf": "722322cf0cea658538b2a59aa77371b33161ac2cd240e07e74df8abc5993430b",
+    "project5_symmetry/Report/images/environment_memory/13_geometry_evidence.png": "67f9e9d78c0e28877ca9c8e8c38cd636f61b4ca5e432e10e605c205884e4fe05",
+    "project5_symmetry/Report/images/environment_memory/14_transition_geometry.pdf": "99846c839455d7fd71c0bf94e752d5edb780709e5541a2a490753125f1dc601d",
+    "project5_symmetry/Report/images/environment_memory/14_transition_geometry.png": "04dd0f08ef6a2cbfc108d916de7f874f65e3300c539adb9dbc5777fcd217c2ca",
+    "project5_symmetry/Report/images/environment_memory/15_geometry_development.pdf": "f1ad5c165d605212f580c9633f0e37e5e67ab621b52cf0937d76742c02a5640e",
+    "project5_symmetry/Report/images/environment_memory/15_geometry_development.png": "ca8d46541026c07bb8d8b834028d852aa462bf1d0f91be612e672febd2676d99"
+  },
+  "script_sha256": {
+    "project5_symmetry/analysis/representation_geometry.py": "cdef5dd00e3f2c324c468242bb3dbcb21e41735f4c14f423cbb734b3d74d9c6e"
+  },
+  "latex_warnings": [],
+  "overfull_boxes": [],
+  "pages": 48,
+  "short_pages": [],
+  "source_sha256": "00acc684a8606d9a2308609e395cb8e20a5e073ab4710217c7588bb57d27eb6d",
+  "pdf_sha256": "570c1e7f0b4a2fcf65876049229fad1743489a5849272f6456d95e228f8def35",
+  "figure_count": 16,
+  "bibliography_count": 45,
+  "focused_review": {
+    "scope": "New geometric methods, source-summary claims, exact transition construction and update-identity calculation; no whole-manuscript certification.",
+    "findings": [
+      {
+        "issue": "CKA invariance statement needed kernel qualification",
+        "resolution": "Specified linear CKA."
+      },
+      {
+        "issue": "Untrained initialization comparison was already present",
+        "resolution": "Acknowledged initialization and limited missing-controls wording to input, Euclidean and sham comparisons."
+      }
+    ],
+    "update_identity_review": "No mismatch found; fixed-history total parameter derivative, gradient-flow decomposition and adaptive-optimizer caveat checked.",
+    "remaining_reported_findings": []
+  },
+  "analytic_update_check": {
+    "scope": "Analytic two-probe tanh response; not trained RNN evidence.",
+    "directional_distance_derivative": -0.3398337766514387,
+    "central_finite_difference": -0.33983377664970055,
+    "step": 1e-05,
+    "absolute_error": 1.738165167353145e-12,
+    "status": "passed"
+  },
+  "checks_run": [
+    "Generator: exit 0; five source tables and analytic constructions",
+    "32 audited source hashes verified",
+    "Finite-difference update-identity check passed",
+    "All prior extension and historical text SHA256 preservation",
+    "latexmk: exit 0; all references/citations resolved",
+    "PDF render and visual review",
+    "HTML preview: no console errors,16 image paths verified"
+  ],
+  "visual_checks": "All 48 final pages rendered; contact sheets inspected, with new geometry equations and changed boundary pages inspected at full size. Three new plots inspected; contents compacted to remove a sparse overflow page.",
+  "current_report_checks": "outputs/local_worlds/analysis/report_checks.json",
+  "snapshot_status": "Historical validation snapshot; the report now also contains the local training pilot. Current checks are linked in current_report_checks."
+}

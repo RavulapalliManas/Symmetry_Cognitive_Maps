@@ -1,0 +1,1412 @@
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain0.5-bptt", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain0.5/local-world-20261101T013425-2a4dcedc/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain0.5-one_step", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain0.5/local-world-20261101T013425-2a4dcedc/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain0.5-head_only", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain0.5/local-world-20261101T013425-2a4dcedc/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain1-bptt", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain1/local-world-20261101T013426-fe5aa22e/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain1-one_step", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain1/local-world-20261101T013426-fe5aa22e/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain1-head_only", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain1/local-world-20261101T013426-fe5aa22e/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain0.5-bptt", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain0.5/local-world-20261101T013427-a90aa119/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain0.5-one_step", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain0.5/local-world-20261101T013427-a90aa119/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain0.5-head_only", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain0.5/local-world-20261101T013427-a90aa119/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain1-bptt", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain1/local-world-20261101T013429-3486a081/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain1-one_step", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain1/local-world-20261101T013429-3486a081/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain1-head_only", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain1/local-world-20261101T013429-3486a081/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain0.5-bptt", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain0.5/local-world-20261101T013430-65f97bbb/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain0.5-one_step", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain0.5/local-world-20261101T013430-65f97bbb/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain0.5-head_only", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain0.5/local-world-20261101T013430-65f97bbb/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain1-bptt", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain1/local-world-20261101T013431-0a95480a/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain1-one_step", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain1/local-world-20261101T013431-0a95480a/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain1-head_only", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain1/local-world-20261101T013431-0a95480a/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain0.5-bptt", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain0.5/local-world-20261101T013432-f67cb2f8/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain0.5-one_step", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain0.5/local-world-20261101T013432-f67cb2f8/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain0.5-head_only", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain0.5/local-world-20261101T013432-f67cb2f8/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain1-bptt", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain1/local-world-20261101T013434-5cbb94a7/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain1-one_step", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain1/local-world-20261101T013434-5cbb94a7/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain1-head_only", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain1/local-world-20261101T013434-5cbb94a7/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain0.5-bptt", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain0.5/local-world-20261101T013435-5e86b448/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain0.5-one_step", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain0.5/local-world-20261101T013435-5e86b448/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain0.5-head_only", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain0.5/local-world-20261101T013435-5e86b448/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain1-bptt", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain1/local-world-20261101T013436-f3a4a1ad/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain1-one_step", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain1/local-world-20261101T013436-f3a4a1ad/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain1-head_only", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain1/local-world-20261101T013436-f3a4a1ad/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain0.5-bptt", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain0.5/local-world-20261101T013437-5d8c5ff0/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain0.5-one_step", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain0.5/local-world-20261101T013437-5d8c5ff0/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain0.5-head_only", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain0.5/local-world-20261101T013437-5d8c5ff0/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain1-bptt", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain1/local-world-20261101T013439-a439db38/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain1-one_step", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain1/local-world-20261101T013439-a439db38/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 0, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain1-head_only", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain1/local-world-20261101T013439-a439db38/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain0.5-bptt", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain0.5/local-world-20261101T013440-ee8644dc/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain0.5-one_step", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain0.5/local-world-20261101T013440-ee8644dc/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain0.5-head_only", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain0.5/local-world-20261101T013440-ee8644dc/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain1-bptt", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain1/local-world-20261101T013441-5a8252e8/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain1-one_step", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain1/local-world-20261101T013441-5a8252e8/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain1-head_only", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain1/local-world-20261101T013441-5a8252e8/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain0.5-bptt", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain0.5/local-world-20261101T013443-4eb90d17/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain0.5-one_step", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain0.5/local-world-20261101T013443-4eb90d17/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain0.5-head_only", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain0.5/local-world-20261101T013443-4eb90d17/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain1-bptt", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain1/local-world-20261101T013444-65448d25/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain1-one_step", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain1/local-world-20261101T013444-65448d25/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain1-head_only", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain1/local-world-20261101T013444-65448d25/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain0.5-bptt", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain0.5/local-world-20261101T013445-50736033/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain0.5-one_step", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain0.5/local-world-20261101T013445-50736033/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain0.5-head_only", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain0.5/local-world-20261101T013445-50736033/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain1-bptt", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain1/local-world-20261101T013446-91260b0b/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain1-one_step", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain1/local-world-20261101T013446-91260b0b/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain1-head_only", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain1/local-world-20261101T013446-91260b0b/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain0.5-bptt", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain0.5/local-world-20261101T013448-12dcfeed/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain0.5-one_step", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain0.5/local-world-20261101T013448-12dcfeed/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain0.5-head_only", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain0.5/local-world-20261101T013448-12dcfeed/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain1-bptt", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain1/local-world-20261101T013449-c66385dc/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain1-one_step", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain1/local-world-20261101T013449-c66385dc/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain1-head_only", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain1/local-world-20261101T013449-c66385dc/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain0.5-bptt", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain0.5/local-world-20261101T013450-3b91147b/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain0.5-one_step", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain0.5/local-world-20261101T013450-3b91147b/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain0.5-head_only", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain0.5/local-world-20261101T013450-3b91147b/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain1-bptt", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain1/local-world-20261101T013451-18a03053/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain1-one_step", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain1/local-world-20261101T013451-18a03053/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain1-head_only", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain1/local-world-20261101T013451-18a03053/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain0.5-bptt", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain0.5/local-world-20261101T013453-88d37d4f/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain0.5-one_step", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain0.5/local-world-20261101T013453-88d37d4f/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain0.5-head_only", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain0.5/local-world-20261101T013453-88d37d4f/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain1-bptt", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain1/local-world-20261101T013454-1ff5204c/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain1-one_step", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain1/local-world-20261101T013454-1ff5204c/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 1, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain1-head_only", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain1/local-world-20261101T013454-1ff5204c/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain0.5-bptt", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain0.5/local-world-20261101T013455-0cc29777/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain0.5-one_step", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain0.5/local-world-20261101T013455-0cc29777/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain0.5-head_only", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain0.5/local-world-20261101T013455-0cc29777/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain1-bptt", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain1/local-world-20261101T013457-833fad94/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain1-one_step", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain1/local-world-20261101T013457-833fad94/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain1-head_only", "experience_seed": 101, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain1/local-world-20261101T013457-833fad94/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain0.5-bptt", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain0.5/local-world-20261101T013458-005bf123/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain0.5-one_step", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain0.5/local-world-20261101T013458-005bf123/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain0.5-head_only", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain0.5/local-world-20261101T013458-005bf123/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain1-bptt", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain1/local-world-20261101T013459-cce941ed/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain1-one_step", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain1/local-world-20261101T013459-cce941ed/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain1-head_only", "experience_seed": 101, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain1/local-world-20261101T013459-cce941ed/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain0.5-bptt", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain0.5/local-world-20261101T013500-d394a6d7/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain0.5-one_step", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain0.5/local-world-20261101T013500-d394a6d7/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain0.5-head_only", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain0.5/local-world-20261101T013500-d394a6d7/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain1-bptt", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain1/local-world-20261101T013502-5fbd70c0/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain1-one_step", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain1/local-world-20261101T013502-5fbd70c0/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain1-head_only", "experience_seed": 101, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain1/local-world-20261101T013502-5fbd70c0/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain0.5-bptt", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain0.5/local-world-20261101T013503-f79de4c8/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain0.5-one_step", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain0.5/local-world-20261101T013503-f79de4c8/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain0.5-head_only", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain0.5/local-world-20261101T013503-f79de4c8/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain1-bptt", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain1/local-world-20261101T013504-1969f085/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain1-one_step", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain1/local-world-20261101T013504-1969f085/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain1-head_only", "experience_seed": 102, "initialization_structure": "iid", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain1/local-world-20261101T013504-1969f085/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain0.5-bptt", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain0.5/local-world-20261101T013505-4002fd4d/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain0.5-one_step", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain0.5/local-world-20261101T013505-4002fd4d/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain0.5-head_only", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain0.5/local-world-20261101T013505-4002fd4d/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain1-bptt", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain1/local-world-20261101T013507-18e1970a/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain1-one_step", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain1/local-world-20261101T013507-18e1970a/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain1-head_only", "experience_seed": 102, "initialization_structure": "orthogonal", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain1/local-world-20261101T013507-18e1970a/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain0.5-bptt", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain0.5/local-world-20261101T013508-bbc2e6a0/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain0.5-one_step", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain0.5/local-world-20261101T013508-bbc2e6a0/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain0.5-head_only", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 0.5, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain0.5/local-world-20261101T013508-bbc2e6a0/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain1-bptt", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "bptt", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain1/local-world-20261101T013509-fea0d151/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain1-one_step", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "one_step", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain1/local-world-20261101T013509-fea0d151/checkpoint_0600"}
+{"world": "open", "model": "relu_rnn", "seed": 2, "returncode": 0, "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain1-head_only", "experience_seed": 102, "initialization_structure": "identity", "initialization_gain": 1.0, "learning_rule": "head_only", "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain1/local-world-20261101T013509-fea0d151/checkpoint_0600"}
+{
+  "record": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/record.json",
+  "result": {
+    "arms": [
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain0.5-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain0.5/local-world-20261101T013425-2a4dcedc/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain0.5-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain0.5/local-world-20261101T013425-2a4dcedc/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain0.5-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain0.5/local-world-20261101T013425-2a4dcedc/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain1-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain1/local-world-20261101T013426-fe5aa22e/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain1-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain1/local-world-20261101T013426-fe5aa22e/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain1-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-iid-gain1/local-world-20261101T013426-fe5aa22e/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain0.5-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain0.5/local-world-20261101T013427-a90aa119/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain0.5-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain0.5/local-world-20261101T013427-a90aa119/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain0.5-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain0.5/local-world-20261101T013427-a90aa119/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain1-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain1/local-world-20261101T013429-3486a081/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain1-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain1/local-world-20261101T013429-3486a081/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain1-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain1/local-world-20261101T013429-3486a081/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain0.5-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain0.5/local-world-20261101T013430-65f97bbb/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain0.5-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain0.5/local-world-20261101T013430-65f97bbb/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain0.5-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain0.5/local-world-20261101T013430-65f97bbb/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain1-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain1/local-world-20261101T013431-0a95480a/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain1-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain1/local-world-20261101T013431-0a95480a/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-identity-gain1-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-identity-gain1/local-world-20261101T013431-0a95480a/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain0.5-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain0.5/local-world-20261101T013432-f67cb2f8/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain0.5-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain0.5/local-world-20261101T013432-f67cb2f8/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain0.5-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain0.5/local-world-20261101T013432-f67cb2f8/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain1-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain1/local-world-20261101T013434-5cbb94a7/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain1-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain1/local-world-20261101T013434-5cbb94a7/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain1-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain1/local-world-20261101T013434-5cbb94a7/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain0.5-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain0.5/local-world-20261101T013435-5e86b448/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain0.5-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain0.5/local-world-20261101T013435-5e86b448/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain0.5-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain0.5/local-world-20261101T013435-5e86b448/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain1-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain1/local-world-20261101T013436-f3a4a1ad/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain1-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain1/local-world-20261101T013436-f3a4a1ad/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-orthogonal-gain1-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-orthogonal-gain1/local-world-20261101T013436-f3a4a1ad/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain0.5-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain0.5/local-world-20261101T013437-5d8c5ff0/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain0.5-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain0.5/local-world-20261101T013437-5d8c5ff0/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain0.5-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain0.5/local-world-20261101T013437-5d8c5ff0/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain1-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain1/local-world-20261101T013439-a439db38/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain1-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain1/local-world-20261101T013439-a439db38/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 0,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-identity-gain1-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-identity-gain1/local-world-20261101T013439-a439db38/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain0.5-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain0.5/local-world-20261101T013440-ee8644dc/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain0.5-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain0.5/local-world-20261101T013440-ee8644dc/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain0.5-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain0.5/local-world-20261101T013440-ee8644dc/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain1-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain1/local-world-20261101T013441-5a8252e8/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain1-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain1/local-world-20261101T013441-5a8252e8/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-iid-gain1-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-iid-gain1/local-world-20261101T013441-5a8252e8/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain0.5-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain0.5/local-world-20261101T013443-4eb90d17/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain0.5-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain0.5/local-world-20261101T013443-4eb90d17/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain0.5-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain0.5/local-world-20261101T013443-4eb90d17/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain1-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain1/local-world-20261101T013444-65448d25/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain1-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain1/local-world-20261101T013444-65448d25/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-orthogonal-gain1-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-orthogonal-gain1/local-world-20261101T013444-65448d25/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain0.5-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain0.5/local-world-20261101T013445-50736033/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain0.5-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain0.5/local-world-20261101T013445-50736033/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain0.5-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain0.5/local-world-20261101T013445-50736033/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain1-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain1/local-world-20261101T013446-91260b0b/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain1-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain1/local-world-20261101T013446-91260b0b/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience101-identity-gain1-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience101-identity-gain1/local-world-20261101T013446-91260b0b/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain0.5-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain0.5/local-world-20261101T013448-12dcfeed/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain0.5-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain0.5/local-world-20261101T013448-12dcfeed/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain0.5-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain0.5/local-world-20261101T013448-12dcfeed/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain1-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain1/local-world-20261101T013449-c66385dc/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain1-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain1/local-world-20261101T013449-c66385dc/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain1-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain1/local-world-20261101T013449-c66385dc/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain0.5-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain0.5/local-world-20261101T013450-3b91147b/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain0.5-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain0.5/local-world-20261101T013450-3b91147b/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain0.5-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain0.5/local-world-20261101T013450-3b91147b/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain1-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain1/local-world-20261101T013451-18a03053/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain1-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain1/local-world-20261101T013451-18a03053/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-orthogonal-gain1-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-orthogonal-gain1/local-world-20261101T013451-18a03053/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain0.5-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain0.5/local-world-20261101T013453-88d37d4f/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain0.5-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain0.5/local-world-20261101T013453-88d37d4f/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain0.5-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain0.5/local-world-20261101T013453-88d37d4f/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain1-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain1/local-world-20261101T013454-1ff5204c/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain1-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain1/local-world-20261101T013454-1ff5204c/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 1,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-identity-gain1-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-identity-gain1/local-world-20261101T013454-1ff5204c/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain0.5-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain0.5/local-world-20261101T013455-0cc29777/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain0.5-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain0.5/local-world-20261101T013455-0cc29777/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain0.5-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain0.5/local-world-20261101T013455-0cc29777/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain1-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain1/local-world-20261101T013457-833fad94/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain1-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain1/local-world-20261101T013457-833fad94/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-iid-gain1-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-iid-gain1/local-world-20261101T013457-833fad94/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain0.5-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain0.5/local-world-20261101T013458-005bf123/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain0.5-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain0.5/local-world-20261101T013458-005bf123/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain0.5-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain0.5/local-world-20261101T013458-005bf123/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain1-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain1/local-world-20261101T013459-cce941ed/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain1-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain1/local-world-20261101T013459-cce941ed/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-orthogonal-gain1-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-orthogonal-gain1/local-world-20261101T013459-cce941ed/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain0.5-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain0.5/local-world-20261101T013500-d394a6d7/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain0.5-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain0.5/local-world-20261101T013500-d394a6d7/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain0.5-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain0.5/local-world-20261101T013500-d394a6d7/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain1-bptt",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain1/local-world-20261101T013502-5fbd70c0/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain1-one_step",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain1/local-world-20261101T013502-5fbd70c0/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience101-identity-gain1-head_only",
+        "experience_seed": 101,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience101-identity-gain1/local-world-20261101T013502-5fbd70c0/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain0.5-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain0.5/local-world-20261101T013503-f79de4c8/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain0.5-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain0.5/local-world-20261101T013503-f79de4c8/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain0.5-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain0.5/local-world-20261101T013503-f79de4c8/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain1-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain1/local-world-20261101T013504-1969f085/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain1-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain1/local-world-20261101T013504-1969f085/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-iid-gain1-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "iid",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain1/local-world-20261101T013504-1969f085/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain0.5-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain0.5/local-world-20261101T013505-4002fd4d/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain0.5-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain0.5/local-world-20261101T013505-4002fd4d/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain0.5-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain0.5/local-world-20261101T013505-4002fd4d/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain1-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain1/local-world-20261101T013507-18e1970a/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain1-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain1/local-world-20261101T013507-18e1970a/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-orthogonal-gain1-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "orthogonal",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-orthogonal-gain1/local-world-20261101T013507-18e1970a/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain0.5-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain0.5/local-world-20261101T013508-bbc2e6a0/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain0.5-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain0.5/local-world-20261101T013508-bbc2e6a0/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain0.5-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 0.5,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain0.5/local-world-20261101T013508-bbc2e6a0/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain1-bptt",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "bptt",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain1/local-world-20261101T013509-fea0d151/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain1-one_step",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "one_step",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain1/local-world-20261101T013509-fea0d151/checkpoint_0600"
+      },
+      {
+        "world": "open",
+        "model": "relu_rnn",
+        "seed": 2,
+        "returncode": 0,
+        "path": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-2-experience102-identity-gain1-head_only",
+        "experience_seed": 102,
+        "initialization_structure": "identity",
+        "initialization_gain": 1.0,
+        "learning_rule": "head_only",
+        "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-identity-gain1/local-world-20261101T013509-fea0d151/checkpoint_0600"
+      }
+    ],
+    "n_completed": 108
+  }
+}

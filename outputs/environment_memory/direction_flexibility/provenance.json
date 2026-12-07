@@ -1,0 +1,35 @@
+{
+  "ledger_section": 161,
+  "hardware": "local CPU",
+  "inputs": {
+    "doorway_159": "outputs/environment_memory/wall_directions/banks",
+    "wall_158": "outputs/environment_memory/wall_goal_transfer/banks",
+    "reservoir_158": "outputs/environment_memory/wall_goal_transfer/results"
+  },
+  "notes": [
+    "Set REPO to the absolute repository root and RESULTS to a fresh run directory.",
+    "The development command freezes the penalty table. Confirm only after this file is complete.",
+    "The reflection was registered after the scored cohort comparison, on unchanged saved representations.",
+    "Normalize vector figure with the existing sensory_correspondence/normalize_publication.py pipeline."
+  ],
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.1",
+    "pandas": "2.3.3",
+    "torch": "2.6.0"
+  },
+  "environment": {
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg",
+    "PYTHONPATH_from_root": ".:project5_symmetry/analysis/direction_flexibility:project5_symmetry/analysis/wall_manifold:project5_symmetry/analysis/wall_directions:project5_symmetry/analysis/wall_goal_transfer:project5_symmetry/analysis/novel_goal_transfer:project5_symmetry/analysis/pca_copy_transfer:project5_symmetry/analysis/checkpoint_manifold:project5_symmetry/analysis/correspondence_objective:project5_symmetry/analysis/sensory_correspondence"
+  },
+  "commands_from_root": [
+    "python3 project5_symmetry/analysis/direction_flexibility/flexibility.py REPO RESULTS development",
+    "python3 project5_symmetry/analysis/direction_flexibility/flexibility.py REPO RESULTS confirmation",
+    "python3 project5_symmetry/analysis/direction_flexibility/verify_flexibility.py REPO RESULTS",
+    "python3 project5_symmetry/analysis/direction_flexibility/reflect_flexibility.py REPO RESULTS",
+    "python3 project5_symmetry/analysis/direction_flexibility/fig_flexibility.py RESULTS FIGURES"
+  ]
+}

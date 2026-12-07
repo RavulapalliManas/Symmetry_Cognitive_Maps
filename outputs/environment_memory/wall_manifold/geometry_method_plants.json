@@ -1,0 +1,86 @@
+{
+  "end_detour": {
+    "flat_full": {
+      "seam_rho": 0.0,
+      "seam_gap": 0.0,
+      "geodesic_partial": 0.0006084456239048885
+    },
+    "flat_PCA": {
+      "seam_rho": 0.0,
+      "seam_gap": -2.3425705819590803e-14,
+      "geodesic_partial": -0.09341500496259864
+    },
+    "flat_diffusion": {
+      "seam_rho": 0.18740973319538523,
+      "seam_gap": 0.05300448637799149,
+      "geodesic_partial": -0.27242435904862167
+    },
+    "flat_Isomap": {
+      "seam_rho": -0.5247472529470787,
+      "seam_gap": -0.1624876507641323,
+      "geodesic_partial": -0.24447634223865045
+    },
+    "geodesic_full": {
+      "seam_rho": 0.9999999999999998,
+      "seam_gap": 5.2777911914545115,
+      "geodesic_partial": 0.3860242019064197
+    },
+    "geodesic_PCA": {
+      "seam_rho": 0.9927271762054324,
+      "seam_gap": 5.329492913178738,
+      "geodesic_partial": 0.38608262118081527
+    },
+    "geodesic_diffusion": {
+      "seam_rho": 0.9870245948290289,
+      "seam_gap": 3.5621785658811005,
+      "geodesic_partial": -0.005194605973619618
+    },
+    "geodesic_Isomap": {
+      "seam_rho": 0.9911892555667041,
+      "seam_gap": 4.743401491630007,
+      "geodesic_partial": 0.34866355368373436
+    }
+  },
+  "doorway": {
+    "flat_full": {
+      "seam_rho": 0.0,
+      "seam_gap": 0.0,
+      "geodesic_partial": 0.0004217278962365829
+    },
+    "flat_PCA": {
+      "seam_rho": 0.0,
+      "seam_gap": 1.4432899320127035e-14,
+      "geodesic_partial": 0.08774091316079137
+    },
+    "flat_diffusion": {
+      "seam_rho": -0.21656235835911183,
+      "seam_gap": 0.038551506926014056,
+      "geodesic_partial": 0.1853920686814921
+    },
+    "flat_Isomap": {
+      "seam_rho": 0.5414058958977794,
+      "seam_gap": -0.006437042647564839,
+      "geodesic_partial": 0.09312886246548588
+    },
+    "geodesic_full": {
+      "seam_rho": 0.9999999999999998,
+      "seam_gap": 3.5038391792291756,
+      "geodesic_partial": 0.4312688664829233
+    },
+    "geodesic_PCA": {
+      "seam_rho": 0.9922137408588538,
+      "seam_gap": 3.547067370371356,
+      "geodesic_partial": 0.43128263120546495
+    },
+    "geodesic_diffusion": {
+      "seam_rho": 0.9328840052392509,
+      "seam_gap": 2.414915861354376,
+      "geodesic_partial": 0.1586041709328736
+    },
+    "geodesic_Isomap": {
+      "seam_rho": 0.9911892555667041,
+      "seam_gap": 3.1028608172576426,
+      "geodesic_partial": 0.4384630945383298
+    }
+  }
+}

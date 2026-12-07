@@ -1,0 +1,24 @@
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:50: RuntimeWarning: divide by zero encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:50: RuntimeWarning: overflow encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:50: RuntimeWarning: invalid value encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:68: RuntimeWarning: divide by zero encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:68: RuntimeWarning: overflow encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:68: RuntimeWarning: invalid value encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:70: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:70: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:70: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:43: RuntimeWarning: divide by zero encountered in matmul
+  mats = [(x - train.mean(0)) @ vectors[:12].T for x in mats]
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:43: RuntimeWarning: overflow encountered in matmul
+  mats = [(x - train.mean(0)) @ vectors[:12].T for x in mats]
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:43: RuntimeWarning: invalid value encountered in matmul
+  mats = [(x - train.mean(0)) @ vectors[:12].T for x in mats]

@@ -1,0 +1,37 @@
+{
+  "world": "s4",
+  "seed": 964,
+  "arm": "shared",
+  "init": "31acda5b1db62e2134038bd8e48ce481ea2f8f7cbdbdf8c161cce2e1a6889f1a",
+  "elapsed_s": 2.9006164169986732,
+  "max_rss": 448348160,
+  "history": [
+    {
+      "step": 0,
+      "view_diagnostic": 0.36013638973236084,
+      "aux_diagnostic": 1.1438311338424683,
+      "train_view_recent": 0.0,
+      "train_aux_recent": 0.0,
+      "input_tape": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "weights": "31acda5b1db62e2134038bd8e48ce481ea2f8f7cbdbdf8c161cce2e1a6889f1a"
+    },
+    {
+      "step": 250,
+      "view_diagnostic": 0.018855106085538864,
+      "aux_diagnostic": 0.7852330803871155,
+      "train_view_recent": 0.01943565151472347,
+      "train_aux_recent": 0.7437819986938099,
+      "input_tape": "8503ad2073aaef4ba639c06d6151ceda01c8c0672bc3d999434b2a4caafb5e1c",
+      "weights": "005d31646b2e790393bbb7942b0cabc826eb7fcabb787817e4a279dd9ad7986c"
+    },
+    {
+      "step": 1000,
+      "view_diagnostic": 0.015528811141848564,
+      "aux_diagnostic": 0.4613178074359894,
+      "train_view_recent": 0.015422770429916348,
+      "train_aux_recent": 0.48865803828604387,
+      "input_tape": "4676c713679269371c34a8b491cef7421db51f76b13afae01094d3a513c21f53",
+      "weights": "4322f82735fd29a37986f2784905a24962d46323bd543663f1ef65c657672dfe"
+    }
+  ]
+}

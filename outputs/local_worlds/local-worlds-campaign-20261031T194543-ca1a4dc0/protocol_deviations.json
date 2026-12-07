@@ -1,0 +1,5 @@
+{
+  "status": "exploratory pilot; no checkpoint selection",
+  "issue": "The v1 splits wording said test scoring only at endpoint plus untrained control, but the fixed cross-history coordinate diagnostic was scored at all four prespecified checkpoints. Navigation was evaluated only at 0 and600.",
+  "effect": "All terminal models and seeds retained; no model selection, budget extension within an arm or additional seeds. Future wording explicitly separates longitudinal diagnostics from terminal navigation."
+}

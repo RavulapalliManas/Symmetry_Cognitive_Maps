@@ -1,0 +1,42 @@
+{
+  "scope": "Exact balanced two-context example; not trained RNN or animal data.",
+  "assumptions": [
+    "Initial cue reveals context; later sensory targets are constant.",
+    "Final action is rewarded iff it matches context.",
+    "Noise is independent of context; all four outcomes are equiprobable."
+  ],
+  "outcomes": [
+    {
+      "context": 0,
+      "noise": 0,
+      "probability": 0.25
+    },
+    {
+      "context": 0,
+      "noise": 1,
+      "probability": 0.25
+    },
+    {
+      "context": 1,
+      "noise": 0,
+      "probability": 0.25
+    },
+    {
+      "context": 1,
+      "noise": 1,
+      "probability": 0.25
+    }
+  ],
+  "sensory_mse_blind": 0.0,
+  "sensory_mse_memory": 0.0,
+  "reward_blind": 0.5,
+  "reward_memory": 1.0,
+  "reward_noise_policy": 0.5,
+  "reward_target_mse_blind": 0.25,
+  "entropy_cue_bits": 1.0,
+  "entropy_noise_bits": 1.0,
+  "cue_context_information_bits": 1.0,
+  "noise_context_information_bits": 0.0,
+  "checks": "All exact-enumeration assertions passed.",
+  "script_sha256": "cbd082fe7d2229f7d0d82bb642aba21d8b184edd4d551567a7de17645630c282"
+}

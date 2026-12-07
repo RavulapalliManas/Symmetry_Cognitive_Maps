@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;background:transparent;color:var(--foreground);font-family:var(--font-sans)}
+#recurrent-scaling h3{font:inherit;font-weight:500;margin:0 0 8px}
+#recurrent-scaling svg{display:block;width:100%;height:220px}
+#recurrent-scaling svg text{fill:var(--foreground);font-size:12px;font-weight:400}
+</style></head><body>
+<div id="recurrent-scaling"><h3>Dense recurrent parameter count</h3>
+<svg role="img" aria-label="500 units have 250,000 recurrent weights; 1,000 units have 1 million; 10,000 units have 100 million. The horizontal scale is logarithmic."></svg></div>
+<script>
+(() => {
+ const root=document.getElementById('recurrent-scaling'),svg=root.querySelector('svg'),ns='http://www.w3.org/2000/svg';
+ const data=[{units:500,weights:250000,label:'250,000'},{units:1000,weights:1000000,label:'1 million'},{units:10000,weights:100000000,label:'100 million'}];
+ function add(tag,attrs,text){const el=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;svg.append(el);return el;}
+ function draw(){
+  const w=root.getBoundingClientRect().width,left=96,right=w-20,top=16,bottom=169;
+  const lo=Math.log10(Math.min(...data.map(d=>d.weights)))-.35,hi=Math.log10(Math.max(...data.map(d=>d.weights)))+.18;
+  const x=value=>left+(Math.log10(value)-lo)/(hi-lo)*(right-left);
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${w} 220`);
+  add('rect',{'data-chart-frame':'',x:left,y:top,width:right-left,height:bottom-top,fill:'none',stroke:'var(--border)'});
+  for(const value of [1000000,10000000,100000000]){
+   add('line',{x1:x(value),x2:x(value),y1:top,y2:bottom,stroke:'var(--border)'});
+   add('text',{x:x(value),y:188,'text-anchor':value===100000000?'end':'middle'},`${value/1000000}M`);
+  }
+  data.forEach((d,i)=>{
+   const y=43+i*50;
+   add('text',{x:left-9,y:y+4,'text-anchor':'end'},`${d.units.toLocaleString('en-US')} units`);
+   add('circle',{cx:x(d.weights),cy:y,r:5,fill:'var(--chart-1)'});
+   add('text',{x:x(d.weights)+(i===2?-9:9),y:y+4,'text-anchor':i===2?'end':'start'},d.label);
+  });
+  add('text',{class:'axis-title','data-axis':'x',x:(left+right)/2,y:214,'text-anchor':'middle'},'Recurrent weights · log scale');
+ }
+ new ResizeObserver(draw).observe(root);draw();
+})();
+</script></body></html>

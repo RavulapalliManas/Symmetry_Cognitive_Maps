@@ -1,0 +1,19 @@
+{
+  "ledger_section": 162,
+  "compute": "local CPU",
+  "interpretation": "Run commands from repository root; use a fresh RESULTS directory. The selection file must be frozen before confirmation.",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MPLBACKEND": "Agg",
+    "PYTHONPATH": ".:project5_symmetry/analysis/hidden_goal_change:project5_symmetry/analysis/direction_flexibility:project5_symmetry/analysis/wall_manifold:project5_symmetry/analysis/wall_directions:project5_symmetry/analysis/wall_goal_transfer:project5_symmetry/analysis/novel_goal_transfer:project5_symmetry/analysis/pca_copy_transfer:project5_symmetry/analysis/checkpoint_manifold:project5_symmetry/analysis/correspondence_objective:project5_symmetry/analysis/sensory_correspondence"
+  },
+  "inputs": "Same archived \u00a7159 and \u00a7158 banks and reservoir recipes listed in direction_flexibility/input_sha256.txt.",
+  "commands": [
+    "python3 project5_symmetry/analysis/hidden_goal_change/hidden_goal_change.py REPO RESULTS development",
+    "python3 project5_symmetry/analysis/hidden_goal_change/hidden_goal_change.py REPO RESULTS confirmation",
+    "python3 project5_symmetry/analysis/hidden_goal_change/verify_hidden_change.py REPO RESULTS",
+    "python3 project5_symmetry/analysis/hidden_goal_change/fig_hidden_change.py RESULTS FIGURES"
+  ]
+}

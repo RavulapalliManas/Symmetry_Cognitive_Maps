@@ -1,0 +1,56 @@
+{
+  "total_rows": 138240,
+  "passed_primary_source": true,
+  "advance_to_fresh_lineages": true,
+  "primary": {
+    "visual_cost": {
+      "n": 8,
+      "favorable": 8,
+      "median": 0.41012427349167646
+    },
+    "odor_gain": {
+      "n": 8,
+      "favorable": 8,
+      "median": 0.4803911375604778
+    },
+    "interaction": {
+      "n": 8,
+      "favorable": 8,
+      "median": 0.8847662957083013
+    }
+  },
+  "early_odd": {
+    "visual_cost": {
+      "n": 8,
+      "favorable": 8,
+      "median": 0.2545487946669654
+    },
+    "odor_gain": {
+      "n": 8,
+      "favorable": 8,
+      "median": 0.27114011793670145
+    },
+    "interaction": {
+      "n": 8,
+      "favorable": 8,
+      "median": 0.5153984032805042
+    }
+  },
+  "late_even": {
+    "visual_cost": {
+      "n": 8,
+      "favorable": 6,
+      "median": 0.009070318888469014
+    },
+    "odor_gain": {
+      "n": 8,
+      "favorable": 2,
+      "median": -0.009070318888469014
+    },
+    "interaction": {
+      "n": 8,
+      "favorable": 0,
+      "median": 0.0
+    }
+  }
+}

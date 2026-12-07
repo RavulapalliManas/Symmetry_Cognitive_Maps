@@ -1,0 +1,144 @@
+{
+  "scope": "Mathematical development and proposed mechanisms. No new empirical finding or fitted dynamical model is claimed.",
+  "central_claim": "Memory relevant to behavior depends jointly on how a cue enters recurrent state, its propagation along the experienced trajectory, and access by a downstream task readout. Environment and policy alter those trajectories. Internal state can alter each component.",
+  "variables": {
+    "s_t": "External physical state; includes position, room identity, cues, and relevant environmental context.",
+    "m_t": "Internal physiological or task state. Hunger, arousal, and task mode must be distinguished when interpreted biologically.",
+    "x_t": "Observation actually available to the agent; any heading, context, or internal-state input must be specified.",
+    "h_t": "Recurrent neural state at runtime.",
+    "theta_k": "Learned recurrent and prediction parameters at optimizer update k. Optimizer state is another variable.",
+    "phi_k": "Learned policy/readout parameters at optimizer update k. A frozen fitted controller and an autonomously learned policy are distinct protocols."
+  },
+  "runtime_equations": [
+    "x_t ~ O(. | s_t, m_t)",
+    "h_{t+1} = F_{theta_k}(h_t, x_t, m_t)",
+    "a_t ~ pi_{phi_k}(. | h_t, m_t)",
+    "s_{t+1} ~ T(. | s_t, a_t)",
+    "m_{t+1} ~ U(. | m_t, s_t, a_t)"
+  ],
+  "runtime_conventions": "The policy here uses h_t. A policy using h_{t+1} produces a different block Jacobian. An m input is included only if actually available. Runtime t, optimizer k, and physiological change need not have separated timescales. Reward enters the learning objective and can affect state updates if explicitly supplied.",
+  "linear_response": {
+    "equations": [
+      "delta h_{t+1} = J_t delta h_t + B_t delta x_t + G_t delta m_t",
+      "Phi(t,s) = J_{t-1} ... J_s for t>s; Phi(s,s)=I",
+      "delta h_t = Phi(t,s) delta h_s + sum_{j=s}^{t-1} Phi(t,j+1) B_j delta x_j, when delta m=0",
+      "K_{t,s} = C_t Phi(t,s+1) B_s, for a cue entering through x_s and output y_t=C_t h_t"
+    ],
+    "interpretation": "J is the derivative of the full state update, including LayerNorm and activation where present, not the raw recurrent weight matrix. K separates cue writing, propagation, and decision access. Different predictor and task heads define different C matrices.",
+    "limits": [
+      "Linear response is local and protocol-specific. Large perturbations and branch changes require finite intervention checks.",
+      "Products and singular gains depend on the input trajectory and internal-state protocol.",
+      "Hidden-state singular values require a stated perturbation metric; arbitrary invertible state-coordinate changes alter Euclidean singular values. Input-output operators are more directly comparable.",
+      "Positive finite-time gain is not evidence of asymptotic chaos. A finite-time Lyapunov rate needs its horizon and conditioning protocol.",
+      "A stable input-clamped fixed point characterizes that clamp. It does not summarize the naturally driven process."
+    ]
+  },
+  "counterexamples": [
+    {
+      "claim_refuted": "All one-step eigenvalue magnitudes below one imply no useful memory.",
+      "construction": "For J=[[a,g],[0,a]], 0<a<1, J^n=[[a^n,n*g*a^(n-1)],[0,a^n]]. A cue written into coordinate 2 can become more visible at coordinate 1 before decaying. The origin remains the unique asymptotically stable fixed point.",
+      "qualification": "Transient amplification can also amplify noise. It establishes logical possibility, not a favorable capacity bound."
+    },
+    {
+      "claim_refuted": "Every J_t having spectral radius below one makes all products contractive.",
+      "construction": "J_1=[[0,L],[0,0]], J_2=[[0,0],[L,0]]. Both have spectral radius zero, but J_2 J_1=diag(0,L^2). Alternating products grow for L>1.",
+      "qualification": "Whether such products occur in the actual trained network is empirical."
+    },
+    {
+      "claim_refuted": "No current linear decoding means no dynamically available information.",
+      "construction": "C_s delta h_s can vanish while C_{s+1} J_s delta h_s is nonzero. A state distinction can enter a downstream readout later.",
+      "qualification": "Failure of one global linear decoder also does not establish absence of nonlinear or conditional information."
+    }
+  ],
+  "gramians": {
+    "observability": "W_o(s,H)=sum_{j=0}^{H} Phi(s+j,s)^T C_{s+j}^T C_{s+j} Phi(s+j,s)",
+    "reachability": "W_c(t,H)=sum_{j=t-H}^{t-1} Phi(t,j+1) B_j B_j^T Phi(t,j+1)^T",
+    "meaning": "Reachability measures which local directions cues can write. Observability measures which local directions a stated sequence of outputs can reveal. Neither alone is behavioral memory. Include input, state, and output noise covariances when interpreting signal-to-noise, and state the coordinate metric."
+  },
+  "closed_loop": {
+    "minimal_system": "[delta h_{t+1}; delta s_{t+1}] = [[a,b],[k,d]] [delta h_t; delta s_t]",
+    "characteristic_polynomial": "lambda^2-(a+d)*lambda+ad-b*k",
+    "result": "Changing policy gain k can change joint stability while the recurrent derivative a is fixed. For 0<=a,d<1 and b*k>0, b*k>(1-a)*(1-d) forces an eigenvalue above one.",
+    "interpretation": "b is the sensory route from environment to network; k combines policy response and action consequences. Stability of a neural block with clamped inputs is distinct from stability of the coupled agent-environment system.",
+    "discrete_environment": "For grid states or discrete actions, use a controlled transition operator, expected soft-policy dynamics, or direct interventions. A literal differentiable state-space Jacobian is then an illustrative local model."
+  },
+  "symmetry": {
+    "exact_equivariance": "F(R_g h, g.x)=R_g F(h,x), with R_g R_q=R_{gq}",
+    "derivative_relation": "J(R_g h,g.x)=R_g J(h,x) R_g^{-1}",
+    "sector_condition": "Commutation J R_g=R_g J, and hence a same-operator sector decomposition, follows at a group-invariant operating state and input. General transformed trajectories give conjugate products, not automatically commuting Jacobians.",
+    "involution": "If R^2=I, P_+=(I+R)/2 and P_-=(I-R)/2 project onto even and odd sectors. Orthogonality is an additional metric condition.",
+    "finite_group_invariant_projection": "P_0=|G|^{-1} sum_g R_g projects onto the invariant sector when R is a representation.",
+    "identification": "A Procrustes transform fitted to sampled hidden activity is identified only on the sampled span. Check the group law, held-out state transformations, transformed actions, and transition equivariance. Low activity alignment error alone does not establish a symmetry of the full vector field.",
+    "impossibility": "Identical observations, identical supplied internal inputs, the same initial neural state, and coupled noise imply identical recurrent states by induction. Independent noise gives identical conditional distributions. An internally chosen random frame cannot reveal a physical room label absent an anchoring observation or asymmetric prior.",
+    "qualification": "Different histories can distinguish locally identical observations. A symmetry result requires the observation process, action transformations, initial distribution, and policy conditions, not visual similarity alone."
+  },
+  "learning_and_physics": {
+    "scope": "The network is an open driven dynamical system. No generic neural energy, equilibrium free energy, thermodynamic phase transition, or biological energetic cost follows from the update equation.",
+    "learning_stages": "Initial representational collapse followed by separation can result from smooth changes in singular modes, cue availability, or readout alignment. An abrupt-looking learning curve does not identify a neural bifurcation.",
+    "bifurcation_evidence": "Hold the input/probe protocol fixed. Track a specified family of runtime systems across learned checkpoints or an explicit control parameter. Identify the invariant solution or set, its stability change, and reproducible perturbation consequences. For driven dynamics, conditional Lyapunov or Floquet analysis needs a specified driving process.",
+    "hysteresis_evidence": "Sweep the same control parameter in both directions, approach stationary behavior at each setting, repeat with longer equilibration, and test multiple initial conditions. Finite optimization time, adaptation lag, and unequal training exposure can mimic hysteresis.",
+    "phase_transition_evidence": "State the asymptotic limit and an order parameter, and test finite-size scaling. A finite-network crossover alone does not establish a thermodynamic transition.",
+    "circuit_criteria": "Require controlled transition structure, usable cue writing and output access, perturbation recovery, generalization, and selective behavioral consequences. A visually smooth manifold or loop in an embedding is insufficient evidence for an attractor."
+  },
+  "internal_state_routes": [
+    {
+      "route": "Sensory access or attention",
+      "affected_objects": "O and B",
+      "test": "Control the physical cue and history; determine whether internal-state manipulation changes received evidence or cue-evoked writing."
+    },
+    {
+      "route": "Recurrent dynamics or gain",
+      "affected_objects": "J, Phi, nonlinear recovery",
+      "test": "Change internal state after a matched encoding period; measure cue response propagation and matched-state perturbation recovery."
+    },
+    {
+      "route": "Readout, valuation, or policy",
+      "affected_objects": "C and pi; subsequently the encountered observations",
+      "test": "Hold hidden-state trajectories fixed in replay to isolate output changes. Compare with closed-loop behavior to quantify the changed exposure."
+    }
+  ],
+  "reward_distinction": "Hunger, arousal, and task mode are internal states. Intrinsic reward is an objective such as information gain, prediction improvement, or novelty. Extrinsic reward is supplied by a task or environment. Either reward can depend on internal state. An auxiliary room report is supervised task pressure, not automatically intrinsic reward, extrinsic RL, or a physiological state manipulation.",
+  "hypotheses": [
+    {
+      "name": "Task-relevant observability controls retained distinctions",
+      "mechanism": "A context cue persists when its written directions influence future prediction or useful task outputs under the training distribution, subject to the architecture and optimization constraints.",
+      "prediction": "With matched cue statistics, training budget, architecture, and trajectory exposure, increasing delayed context consequences should selectively increase cue-to-output gain or improve its noise robustness. A purely readout consequence can instead improve access without increasing recurrent persistence.",
+      "measure": "Cue injection B, trajectory propagators Phi, separate predictor and policy C, held-out delayed context decisions, and matched random-network baselines.",
+      "falsifier": "Delayed-task improvement is fully explained by cue frequency or trajectory shortcuts, with no improved context access on the common probe; or task consequence changes do not affect access after adequate powered controls.",
+      "existing_constraint": "Symmetry folding, heading dependence, transient translated-room decoding, and report supervision are compatible. They do not identify optimal compression, a universal memory law, or the responsible dynamical component."
+    },
+    {
+      "name": "Internal state gates persistence separately from access",
+      "mechanism": "Physiological or task state can change sensory writing, recurrent propagation, or task readout through separable routes.",
+      "prediction": "A manipulation delivered after encoding changes perturbation propagation if it gates recurrent dynamics. A readout-only manipulation changes decisions with unchanged common-input propagation. A sensory-access manipulation acts chiefly at cue acquisition.",
+      "measure": "Cross encoding-state and retrieval-state manipulations, matched input replay, hidden-state transplant, cue perturbations, policy readouts, and controlled biological proxy measurements.",
+      "falsifier": "An apparent persistence change vanishes under matched inputs, or the three route models are observationally indistinguishable under the available interventions.",
+      "existing_constraint": "No existing hunger/arousal intervention or intrinsic-reward-trained policy comparison identifies this mechanism. Report supervision establishes a task-demand effect, not physiological gating."
+    },
+    {
+      "name": "Policy and predictive representation form a coupled adaptive system",
+      "mechanism": "Policy determines encountered evidence and the learning distribution; the representation determines policy. External value, checking costs, and a specified intrinsic reward can shift their self-consistent solution.",
+      "prediction": "Changing checking cost or context-dependent value should alter cue revisits and context errors. Active learning, yoked replay of identical trajectories, and passive replay on a common probe should distinguish exposure effects from action-contingent learning effects.",
+      "measure": "Cue revisit timing, occupancy and action kernels, common-probe representation metrics, delayed decisions, and interventions that hold one component fixed while changing the other.",
+      "falsifier": "All changes follow from visit counts or immediate observations and disappear on delayed common probes; or intrinsic and extrinsic objectives yield indistinguishable controlled behavior despite predicted differences.",
+      "existing_constraint": "Unchanged networks show different retention assays under different paths. This establishes a sampling confound and motivates feedback tests; it does not establish learned coadaptation or multiple stable policy-map solutions."
+    },
+    {
+      "name": "Learning constructs reusable dynamical computations",
+      "mechanism": "Training changes cue writing, finite-time persistence, and readout alignment in task-specific directions. Where an exact hidden symmetry is validated, these changes can be assigned to its representation sectors.",
+      "prediction": "Checkpoint analysis should distinguish early suppression of nuisance directions from later access to context directions. Interventions in validated symmetry sectors should cause corresponding partner-action errors while sparing unrelated decisions. Reusable transition structure should generalize to held-out layouts under controlled sensory statistics.",
+      "measure": "Checkpoint-matched cue kernels, Gramian structure with fixed metrics, conditional Lyapunov modes, perturb-and-recover trajectories, sector interventions only after equivariance validation, and cross-layout controlled prediction and behavior.",
+      "falsifier": "The same effects arise in untrained controls, depend on occupancy changes, fail task-specific causal interventions, or disappear outside the fitted symmetry span. Smooth changes without a stability change falsify a bifurcation interpretation but can support gradual circuit formation.",
+      "existing_constraint": "Collapse-then-separation supplies a learning-stage observation. Current one-step spectra and fitted Procrustes maps do not identify a bifurcation, a continuous attractor, or a reusable dynamical module."
+    }
+  ],
+  "density_and_probability_current": {
+    "discrete_definition": "For transition matrix P with stationary distribution pi, J_ij=pi_i*P_ij-pi_j*P_ji is the antisymmetric probability current.",
+    "counterexample": "A forward directed four-cycle and its reverse have the same uniform stationary occupancy. Their currents have opposite signs and their next-state predictions differ. Self-loops can make both chains aperiodic without changing this distinction.",
+    "continuous_illustration": "For dX=b(X)dt+sqrt(2D)dW with constant diffusion matrix D, probability current is j=b*p-D*grad(p). Stationarity requires div(j)=0, not j=0. Wherever p>0, b=D*grad(log p)+j/p. Boundary conditions and regularity must also hold.",
+    "implication": "A stationary density and its score do not identify transition flow. Detailed balance j=0 is an additional assumption. A static denoising/score model can identify properties of the density without identifying nonzero circulation, temporal prediction, or policy-conditioned dynamics.",
+    "analysis_implication": "Matching state occupancy does not match transition kernels, movement direction, action-conditioned observations, or longer histories. Compare temporal order, conditional transitions, probability currents, and common-input trajectory propagators.",
+    "scope": "Probability current is a mathematical property of a stochastic process. It is not by itself a measurement of physical energy, metabolic dissipation, or thermodynamic entropy production in the animal or RNN."
+  },
+  "report_language": "A defensible organizing claim is that environment structure and task requirements constrain which distinctions are available and useful, while recurrent dynamics and downstream access determine how those distinctions affect behavior. The data establish several constraints and intervention effects; the dynamical and internal-state mechanisms remain hypotheses requiring trajectory-controlled causal tests."
+}

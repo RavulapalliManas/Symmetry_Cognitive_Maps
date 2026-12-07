@@ -1,0 +1,81 @@
+nice: setpriority: Operation not permitted
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:52: RuntimeWarning: divide by zero encountered in matmul
+  coef=f.T@np.linalg.solve(f@f.T+ridge*np.eye(len(train)),yy)
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:52: RuntimeWarning: overflow encountered in matmul
+  coef=f.T@np.linalg.solve(f@f.T+ridge*np.eye(len(train)),yy)
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:52: RuntimeWarning: invalid value encountered in matmul
+  coef=f.T@np.linalg.solve(f@f.T+ridge*np.eye(len(train)),yy)
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:53: RuntimeWarning: divide by zero encountered in matmul
+  pred=(c[test]-a[train].mean(0))@coef+y[train].mean(0)
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:53: RuntimeWarning: overflow encountered in matmul
+  pred=(c[test]-a[train].mean(0))@coef+y[train].mean(0)
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:53: RuntimeWarning: invalid value encountered in matmul
+  pred=(c[test]-a[train].mean(0))@coef+y[train].mean(0)
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:62: RuntimeWarning: divide by zero encountered in matmul
+  return z - 2*(zz-(zz@u)@u.T)
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:62: RuntimeWarning: overflow encountered in matmul
+  return z - 2*(zz-(zz@u)@u.T)
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:62: RuntimeWarning: invalid value encountered in matmul
+  return z - 2*(zz-(zz@u)@u.T)
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:87: RuntimeWarning: divide by zero encountered in matmul
+  dy=max(dy,float(np.max(np.abs((alt_c[copy]-c[copy])@coef))))
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:87: RuntimeWarning: overflow encountered in matmul
+  dy=max(dy,float(np.max(np.abs((alt_c[copy]-c[copy])@coef))))
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:87: RuntimeWarning: invalid value encountered in matmul
+  dy=max(dy,float(np.max(np.abs((alt_c[copy]-c[copy])@coef))))
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:89: RuntimeWarning: divide by zero encountered in matmul
+  basegram=b@b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:89: RuntimeWarning: overflow encountered in matmul
+  basegram=b@b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:89: RuntimeWarning: invalid value encountered in matmul
+  basegram=b@b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:90: RuntimeWarning: divide by zero encountered in matmul
+  basecross=c@b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:90: RuntimeWarning: overflow encountered in matmul
+  basecross=c@b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:90: RuntimeWarning: invalid value encountered in matmul
+  basecross=c@b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:91: RuntimeWarning: divide by zero encountered in matmul
+  newgram=alt_b@alt_b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:91: RuntimeWarning: overflow encountered in matmul
+  newgram=alt_b@alt_b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:91: RuntimeWarning: invalid value encountered in matmul
+  newgram=alt_b@alt_b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:92: RuntimeWarning: divide by zero encountered in matmul
+  newcross=alt_c@b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:92: RuntimeWarning: overflow encountered in matmul
+  newcross=alt_c@b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:92: RuntimeWarning: invalid value encountered in matmul
+  newcross=alt_c@b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:93: RuntimeWarning: divide by zero encountered in matmul
+  new_cross_local=alt_c@alt_b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:93: RuntimeWarning: overflow encountered in matmul
+  new_cross_local=alt_c@alt_b.T
+/private/tmp/novel-goal-transfer.pgREat/cross_copy_goal_edit.py:93: RuntimeWarning: invalid value encountered in matmul
+  new_cross_local=alt_c@alt_b.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:188: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0)+cross@weights
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:188: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0)+cross@weights
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:188: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0)+cross@weights
+Cross-copy trained s2 seed 0 done
+Cross-copy trained s2 seed 1 done
+Cross-copy trained s2 seed 2 done
+Cross-copy trained s4 seed 0 done
+Cross-copy trained s4 seed 1 done
+Cross-copy trained s4 seed 2 done
+Cross-copy trained s4 seed 3 done
+Cross-copy trained s4 seed 4 done
+Cross-copy reservoir500 s2 seed 10 done
+Cross-copy reservoir500 s4 seed 10 done
+Cross-copy reservoir500 s2 seed 11 done
+Cross-copy reservoir500 s4 seed 11 done
+Cross-copy reservoir500 s2 seed 12 done
+Cross-copy reservoir500 s4 seed 12 done
+Cross-copy reservoir2000 s2 seed 10 done
+Cross-copy reservoir2000 s4 seed 10 done
+Cross-copy reservoir2000 s2 seed 11 done
+Cross-copy reservoir2000 s4 seed 11 done
+Cross-copy reservoir2000 s2 seed 12 done
+Cross-copy reservoir2000 s4 seed 12 done

@@ -1,0 +1,88 @@
+nice: setpriority: Operation not permitted
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:222: RuntimeWarning: divide by zero encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:222: RuntimeWarning: overflow encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:222: RuntimeWarning: invalid value encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:227: RuntimeWarning: divide by zero encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:227: RuntimeWarning: overflow encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:227: RuntimeWarning: invalid value encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:232: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:232: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:232: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:159: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(goal_alignment(a @ orthogonal, ids, goal), sc, atol=1e-12)
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:159: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(goal_alignment(a @ orthogonal, ids, goal), sc, atol=1e-12)
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:159: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(goal_alignment(a @ orthogonal, ids, goal), sc, atol=1e-12)
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:121: RuntimeWarning: divide by zero encountered in matmul
+  cross, gram = predict_set @ b[train].T, b[train] @ b[train].T
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:121: RuntimeWarning: overflow encountered in matmul
+  cross, gram = predict_set @ b[train].T, b[train] @ b[train].T
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:121: RuntimeWarning: invalid value encountered in matmul
+  cross, gram = predict_set @ b[train].T, b[train] @ b[train].T
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0)+cross@weights
+Known answers passed: signed targets, offset, rotation, ridge, root, and indexing
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:63: RuntimeWarning: divide by zero encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:63: RuntimeWarning: overflow encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:63: RuntimeWarning: invalid value encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:89: RuntimeWarning: divide by zero encountered in matmul
+  smooth_energy = (smooth.T @ scores[:, j:k])**2
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:89: RuntimeWarning: overflow encountered in matmul
+  smooth_energy = (smooth.T @ scores[:, j:k])**2
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:89: RuntimeWarning: invalid value encountered in matmul
+  smooth_energy = (smooth.T @ scores[:, j:k])**2
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:93: RuntimeWarning: divide by zero encountered in matmul
+  source = ((vsource.T @ y)**2).sum(0) / (y**2).sum(0)
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:93: RuntimeWarning: overflow encountered in matmul
+  source = ((vsource.T @ y)**2).sum(0) / (y**2).sum(0)
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:93: RuntimeWarning: invalid value encountered in matmul
+  source = ((vsource.T @ y)**2).sum(0) / (y**2).sum(0)
+s2_trained_0_5000.npz
+s2_trained_0_20000.npz
+s2_trained_0_80000.npz
+s2_trained_1_5000.npz
+s2_trained_1_20000.npz
+s2_trained_1_80000.npz
+s2_trained_2_5000.npz
+s2_trained_2_20000.npz
+s2_trained_2_80000.npz
+s2_reservoir_10_0.npz
+s2_reservoir_11_0.npz
+s2_reservoir_12_0.npz
+s2_input_-1_0.npz
+s4_trained_0_5000.npz
+s4_trained_0_20000.npz
+s4_trained_0_80000.npz
+s4_trained_1_5000.npz
+s4_trained_1_20000.npz
+s4_trained_1_80000.npz
+s4_trained_2_5000.npz
+s4_trained_2_20000.npz
+s4_trained_2_80000.npz
+s4_trained_3_5000.npz
+s4_trained_3_20000.npz
+s4_trained_3_80000.npz
+s4_trained_4_5000.npz
+s4_trained_4_20000.npz
+s4_trained_4_80000.npz
+s4_reservoir_10_0.npz
+s4_reservoir_11_0.npz
+s4_reservoir_12_0.npz
+s4_input_-1_0.npz

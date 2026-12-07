@@ -1,0 +1,45 @@
+/private/tmp/wall_local_geometry.il4gAq/wall_local_geometry.py:71: RuntimeWarning: divide by zero encountered in matmul
+  y_pc, w_pc = (y - r.mean(axis=0)) @ basis, (w - r.mean(axis=0)) @ basis
+/private/tmp/wall_local_geometry.il4gAq/wall_local_geometry.py:71: RuntimeWarning: overflow encountered in matmul
+  y_pc, w_pc = (y - r.mean(axis=0)) @ basis, (w - r.mean(axis=0)) @ basis
+/private/tmp/wall_local_geometry.il4gAq/wall_local_geometry.py:71: RuntimeWarning: invalid value encountered in matmul
+  y_pc, w_pc = (y - r.mean(axis=0)) @ basis, (w - r.mean(axis=0)) @ basis
+/private/tmp/wall_local_geometry.il4gAq/wall_local_geometry.py:72: RuntimeWarning: divide by zero encountered in matmul
+  y_rest, w_rest = y - y_pc @ basis.T, w - w_pc @ basis.T
+/private/tmp/wall_local_geometry.il4gAq/wall_local_geometry.py:72: RuntimeWarning: overflow encountered in matmul
+  y_rest, w_rest = y - y_pc @ basis.T, w - w_pc @ basis.T
+/private/tmp/wall_local_geometry.il4gAq/wall_local_geometry.py:72: RuntimeWarning: invalid value encountered in matmul
+  y_rest, w_rest = y - y_pc @ basis.T, w - w_pc @ basis.T
+end_detour invisible 1001
+end_detour invisible 1002
+end_detour invisible 1003
+end_detour invisible 1004
+end_detour invisible 1005
+end_detour invisible 1006
+end_detour invisible 1007
+end_detour invisible 1008
+end_detour visible 1001
+end_detour visible 1002
+end_detour visible 1003
+end_detour visible 1004
+end_detour visible 1005
+end_detour visible 1006
+end_detour visible 1007
+end_detour visible 1008
+doorway invisible 1001
+doorway invisible 1002
+doorway invisible 1003
+doorway invisible 1004
+doorway invisible 1005
+doorway invisible 1006
+doorway invisible 1007
+doorway invisible 1008
+doorway visible 1001
+doorway visible 1002
+doorway visible 1003
+doorway visible 1004
+doorway visible 1005
+doorway visible 1006
+doorway visible 1007
+doorway visible 1008
+Validated 960 keyed atlas/arm/method cases and reconstructed the seam gaps.

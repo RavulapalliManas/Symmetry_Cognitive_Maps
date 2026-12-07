@@ -1,0 +1,68 @@
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: divide by zero encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: overflow encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: invalid value encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: divide by zero encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: overflow encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: invalid value encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_directions/direction_score.py:63: RuntimeWarning: divide by zero encountered in matmul
+  return solve(a.T@a+rel*length*np.eye(x.shape[1]),a.T@cols_center(y),assume_a="pos")
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_directions/direction_score.py:63: RuntimeWarning: overflow encountered in matmul
+  return solve(a.T@a+rel*length*np.eye(x.shape[1]),a.T@cols_center(y),assume_a="pos")
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_directions/direction_score.py:63: RuntimeWarning: invalid value encountered in matmul
+  return solve(a.T@a+rel*length*np.eye(x.shape[1]),a.T@cols_center(y),assume_a="pos")
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:177: RuntimeWarning: divide by zero encountered in matmul
+  coef = V.T @ cols_center(labels)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:177: RuntimeWarning: overflow encountered in matmul
+  coef = V.T @ cols_center(labels)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:177: RuntimeWarning: invalid value encountered in matmul
+  coef = V.T @ cols_center(labels)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:179: RuntimeWarning: divide by zero encountered in matmul
+  return (Q@V)[None] @ weights + labels.mean(0)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:179: RuntimeWarning: overflow encountered in matmul
+  return (Q@V)[None] @ weights + labels.mean(0)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:179: RuntimeWarning: invalid value encountered in matmul
+  return (Q@V)[None] @ weights + labels.mean(0)
+[
+  {
+    "cohort": "doorway_159",
+    "seed": 1105,
+    "support_draw": 0,
+    "within_target_distance_gap": 1.7763568394002505e-15,
+    "local_gram_max_gap": 6.439293542825908e-15,
+    "change_prediction_max_gap": 6.938893903907228e-16,
+    "fixed_source_target_shift_rms": 0.2081447140230034,
+    "primal_dual_max_gap": 2.0816681711721685e-15
+  },
+  {
+    "cohort": "doorway_158",
+    "seed": 1001,
+    "support_draw": 0,
+    "within_target_distance_gap": 1.7763568394002505e-15,
+    "local_gram_max_gap": 5.218048215738236e-15,
+    "change_prediction_max_gap": 6.661338147750939e-16,
+    "fixed_source_target_shift_rms": 0.21443554821410288,
+    "primal_dual_max_gap": 7.771561172376096e-16
+  },
+  {
+    "cohort": "end_detour_158",
+    "seed": 1001,
+    "support_draw": 0,
+    "within_target_distance_gap": 1.7763568394002505e-15,
+    "local_gram_max_gap": 7.993605777301127e-15,
+    "change_prediction_max_gap": 9.159339953157541e-16,
+    "fixed_source_target_shift_rms": 0.21146794281627193,
+    "primal_dual_max_gap": 1.4432899320127035e-15
+  }
+]

@@ -1,0 +1,72 @@
+/private/tmp/correspondence.bXN5s9/residual_goals.py:25: RuntimeWarning: divide by zero encountered in matmul
+  z=y-basis@coef
+/private/tmp/correspondence.bXN5s9/residual_goals.py:25: RuntimeWarning: overflow encountered in matmul
+  z=y-basis@coef
+/private/tmp/correspondence.bXN5s9/residual_goals.py:25: RuntimeWarning: invalid value encountered in matmul
+  z=y-basis@coef
+/private/tmp/correspondence.bXN5s9/residual_goals.py:26: RuntimeWarning: divide by zero encountered in matmul
+  assert np.max(np.abs(basis.T@z))<1e-12
+/private/tmp/correspondence.bXN5s9/residual_goals.py:26: RuntimeWarning: overflow encountered in matmul
+  assert np.max(np.abs(basis.T@z))<1e-12
+/private/tmp/correspondence.bXN5s9/residual_goals.py:26: RuntimeWarning: invalid value encountered in matmul
+  assert np.max(np.abs(basis.T@z))<1e-12
+/private/tmp/correspondence.bXN5s9/residual_goals.py:29: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(basis.T@mirrored,0.,atol=2e-6)
+/private/tmp/correspondence.bXN5s9/residual_goals.py:29: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(basis.T@mirrored,0.,atol=2e-6)
+/private/tmp/correspondence.bXN5s9/residual_goals.py:29: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(basis.T@mirrored,0.,atol=2e-6)
+/private/tmp/correspondence.bXN5s9/correspondence_replication.py:67: RuntimeWarning: divide by zero encountered in matmul
+  gram,cross=xb@xb.T,pred@xb.T
+/private/tmp/correspondence.bXN5s9/correspondence_replication.py:67: RuntimeWarning: overflow encountered in matmul
+  gram,cross=xb@xb.T,pred@xb.T
+/private/tmp/correspondence.bXN5s9/correspondence_replication.py:67: RuntimeWarning: invalid value encountered in matmul
+  gram,cross=xb@xb.T,pred@xb.T
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0)+cross@weights
+/private/tmp/correspondence.bXN5s9/summarize_correspondence.py:37: RuntimeWarning: divide by zero encountered in matmul
+  p=(perm@d>=d.sum()-1e-12).mean()
+/private/tmp/correspondence.bXN5s9/summarize_correspondence.py:37: RuntimeWarning: overflow encountered in matmul
+  p=(perm@d>=d.sum()-1e-12).mean()
+/private/tmp/correspondence.bXN5s9/summarize_correspondence.py:37: RuntimeWarning: invalid value encountered in matmul
+  p=(perm@d>=d.sum()-1e-12).mean()
+/private/tmp/correspondence.bXN5s9/residual_goals.py:25: RuntimeWarning: divide by zero encountered in matmul
+  z=y-basis@coef
+/private/tmp/correspondence.bXN5s9/residual_goals.py:25: RuntimeWarning: overflow encountered in matmul
+  z=y-basis@coef
+/private/tmp/correspondence.bXN5s9/residual_goals.py:25: RuntimeWarning: invalid value encountered in matmul
+  z=y-basis@coef
+/private/tmp/correspondence.bXN5s9/residual_goals.py:26: RuntimeWarning: divide by zero encountered in matmul
+  assert np.max(np.abs(basis.T@z))<1e-12
+/private/tmp/correspondence.bXN5s9/residual_goals.py:26: RuntimeWarning: overflow encountered in matmul
+  assert np.max(np.abs(basis.T@z))<1e-12
+/private/tmp/correspondence.bXN5s9/residual_goals.py:26: RuntimeWarning: invalid value encountered in matmul
+  assert np.max(np.abs(basis.T@z))<1e-12
+/private/tmp/correspondence.bXN5s9/residual_goals.py:29: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(basis.T@mirrored,0.,atol=2e-6)
+/private/tmp/correspondence.bXN5s9/residual_goals.py:29: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(basis.T@mirrored,0.,atol=2e-6)
+/private/tmp/correspondence.bXN5s9/residual_goals.py:29: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(basis.T@mirrored,0.,atol=2e-6)
+/private/tmp/correspondence.bXN5s9/correspondence_replication.py:67: RuntimeWarning: divide by zero encountered in matmul
+  gram,cross=xb@xb.T,pred@xb.T
+/private/tmp/correspondence.bXN5s9/correspondence_replication.py:67: RuntimeWarning: overflow encountered in matmul
+  gram,cross=xb@xb.T,pred@xb.T
+/private/tmp/correspondence.bXN5s9/correspondence_replication.py:67: RuntimeWarning: invalid value encountered in matmul
+  gram,cross=xb@xb.T,pred@xb.T
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0)+cross@weights
+/private/tmp/correspondence.bXN5s9/summarize_correspondence.py:37: RuntimeWarning: divide by zero encountered in matmul
+  p=(perm@d>=d.sum()-1e-12).mean()
+/private/tmp/correspondence.bXN5s9/summarize_correspondence.py:37: RuntimeWarning: overflow encountered in matmul
+  p=(perm@d>=d.sum()-1e-12).mean()
+/private/tmp/correspondence.bXN5s9/summarize_correspondence.py:37: RuntimeWarning: invalid value encountered in matmul
+  p=(perm@d>=d.sum()-1e-12).mean()

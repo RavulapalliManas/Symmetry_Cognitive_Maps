@@ -1,0 +1,13 @@
+one_door_transition,two_door_transition,model,seed,initial_cka,final_cka,final_rdm_correlation,matched_probe_inputs,graph_preference_difference_in_differences
+one_door,two_doors_looks_closed,gru,0,1.0,0.9873716719233121,0.9870176352459968,True,-0.0006359947777484498
+one_door,two_doors_looks_closed,gru,1,1.0,0.9857712427510699,0.9870048880630634,True,-0.002927343523153547
+one_door,two_doors_looks_closed,gru,2,1.0,0.9914464814169209,0.9911774009078261,True,-0.0009574481039114624
+one_door,two_doors_looks_closed,current_input,0,1.0,0.973691123005217,0.9502178118046782,True,0.004695047806105496
+one_door,two_doors_looks_closed,current_input,1,1.0,0.9670254322203236,0.9550084317354869,True,-0.007180045142738345
+one_door,two_doors_looks_closed,current_input,2,1.0,0.9877184249970425,0.9718107518613771,True,0.003472088848850946
+one_door_looks_open,two_doors,gru,0,1.0,0.9930503468036267,0.9926588874698343,True,-0.0010922428805337225
+one_door_looks_open,two_doors,gru,1,1.0,0.9907259247455704,0.9911144394206856,True,0.0021689271836932145
+one_door_looks_open,two_doors,gru,2,1.0,0.9926591390784912,0.9939640169500065,True,0.00228721244893626
+one_door_looks_open,two_doors,current_input,0,1.0,0.9840337487522397,0.9694068401048338,True,-0.0047930302215387355
+one_door_looks_open,two_doors,current_input,1,1.0,0.9669426888243762,0.9285980017571529,True,-0.0054752299523969095
+one_door_looks_open,two_doors,current_input,2,1.0,0.9642497392703425,0.9410177554282557,True,-0.0038482011505575897

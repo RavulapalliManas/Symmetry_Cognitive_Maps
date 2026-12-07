@@ -1,0 +1,25 @@
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:46: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(deg@markov,deg,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:46: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(deg@markov,deg,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:46: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(deg@markov,deg,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:50: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(symmetric@v,v*eig,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:50: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(symmetric@v,v*eig,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:50: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(symmetric@v,v*eig,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:63: RuntimeWarning: divide by zero encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:63: RuntimeWarning: overflow encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:63: RuntimeWarning: invalid value encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/private/tmp/wall-manifold.WyAxx8/wall_manifold.py:46: RuntimeWarning: divide by zero encountered in matmul
+  return y-x@np.linalg.lstsq(x,y,rcond=None)[0]
+/private/tmp/wall-manifold.WyAxx8/wall_manifold.py:46: RuntimeWarning: overflow encountered in matmul
+  return y-x@np.linalg.lstsq(x,y,rcond=None)[0]
+/private/tmp/wall-manifold.WyAxx8/wall_manifold.py:46: RuntimeWarning: invalid value encountered in matmul
+  return y-x@np.linalg.lstsq(x,y,rcond=None)[0]
+{'end_detour': {'flat_gap': 0.0, 'geodesic_gap': 5.2777911914545115, 'geodesic_rank': 0.9999999999999998, 'paths_check': True}, 'doorway': {'flat_gap': 0.0, 'geodesic_gap': 3.5038391792291756, 'geodesic_rank': 0.9999999999999998, 'paths_check': True}}

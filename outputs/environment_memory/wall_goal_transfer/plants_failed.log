@@ -1,0 +1,35 @@
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:139: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(ridge_matrix(f@f.T, q@f.T, labels),
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:139: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(ridge_matrix(f@f.T, q@f.T, labels),
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:139: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(ridge_matrix(f@f.T, q@f.T, labels),
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:67: RuntimeWarning: divide by zero encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:67: RuntimeWarning: overflow encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:67: RuntimeWarning: invalid value encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:68: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0) + np.einsum("qn,rng->rqg", kq @ basis,
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:68: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0) + np.einsum("qn,rng->rqg", kq @ basis,
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:68: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0) + np.einsum("qn,rng->rqg", kq @ basis,
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:140: RuntimeWarning: divide by zero encountered in matmul
+  np.stack([fit_from_grams(f@f.T, q@f.T, labels, x) for x in PENALTIES]),
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:140: RuntimeWarning: overflow encountered in matmul
+  np.stack([fit_from_grams(f@f.T, q@f.T, labels, x) for x in PENALTIES]),
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:140: RuntimeWarning: invalid value encountered in matmul
+  np.stack([fit_from_grams(f@f.T, q@f.T, labels, x) for x in PENALTIES]),
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:49: RuntimeWarning: divide by zero encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:49: RuntimeWarning: overflow encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/private/tmp/wall-goals.UpSrIA/wall_goal_score.py:49: RuntimeWarning: invalid value encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/private/tmp/wall-goals.UpSrIA/wall_goal_score.py", line 153, in controls
+    assert result["wall_graph"]["target_wall"] < result["open_graph"]["target_wall"], result
+AssertionError: {'open_graph': {'target_wall': 3.6394435665358276, 'target_open': 2.4844284049288996, 'wall_coefficient': -0.6124446844511744}, 'wall_graph': {'target_wall': 4.610964648564598, 'target_open': 3.5856386995185194, 'wall_coefficient': -0.3983832057149453}}

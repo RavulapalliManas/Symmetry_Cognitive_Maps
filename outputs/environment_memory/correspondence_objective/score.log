@@ -1,0 +1,106 @@
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:46: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(deg@markov,deg,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:46: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(deg@markov,deg,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:46: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(deg@markov,deg,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:50: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(symmetric@v,v*eig,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:50: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(symmetric@v,v*eig,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:50: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(symmetric@v,v*eig,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:63: RuntimeWarning: divide by zero encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:63: RuntimeWarning: overflow encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:63: RuntimeWarning: invalid value encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:121: RuntimeWarning: divide by zero encountered in matmul
+  cross, gram = predict_set @ b[train].T, b[train] @ b[train].T
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:121: RuntimeWarning: overflow encountered in matmul
+  cross, gram = predict_set @ b[train].T, b[train] @ b[train].T
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:121: RuntimeWarning: invalid value encountered in matmul
+  cross, gram = predict_set @ b[train].T, b[train] @ b[train].T
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0)+cross@weights
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:222: RuntimeWarning: divide by zero encountered in matmul
+  projection=((f0.T@y)**2).sum(0)/((y**2).sum(0)*(f0**2).sum())
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:222: RuntimeWarning: overflow encountered in matmul
+  projection=((f0.T@y)**2).sum(0)/((y**2).sum(0)*(f0**2).sum())
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:222: RuntimeWarning: invalid value encountered in matmul
+  projection=((f0.T@y)**2).sum(0)/((y**2).sum(0)*(f0**2).sum())
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:224: RuntimeWarning: divide by zero encountered in matmul
+  src=((sg.T@z)**2).sum(0)/((z**2).sum(0)*(sg**2).sum())
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:224: RuntimeWarning: overflow encountered in matmul
+  src=((sg.T@z)**2).sum(0)/((z**2).sum(0)*(sg**2).sum())
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:224: RuntimeWarning: invalid value encountered in matmul
+  src=((sg.T@z)**2).sum(0)/((z**2).sum(0)*(sg**2).sum())
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:230: RuntimeWarning: divide by zero encountered in matmul
+  load0=center(g[ids[:,0]]).T@z
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:230: RuntimeWarning: overflow encountered in matmul
+  load0=center(g[ids[:,0]]).T@z
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:230: RuntimeWarning: invalid value encountered in matmul
+  load0=center(g[ids[:,0]]).T@z
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:233: RuntimeWarning: divide by zero encountered in matmul
+  signed=cosine_weights(load0,t.T@z)
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:233: RuntimeWarning: overflow encountered in matmul
+  signed=cosine_weights(load0,t.T@z)
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:233: RuntimeWarning: invalid value encountered in matmul
+  signed=cosine_weights(load0,t.T@z)
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:234: RuntimeWarning: divide by zero encountered in matmul
+  wrong=cosine_weights(load0,t.T@z[mirror])
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:234: RuntimeWarning: overflow encountered in matmul
+  wrong=cosine_weights(load0,t.T@z[mirror])
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:234: RuntimeWarning: invalid value encountered in matmul
+  wrong=cosine_weights(load0,t.T@z[mirror])
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:227: RuntimeWarning: divide by zero encountered in matmul
+  projection=((q.T@y)**2).sum(0)/(y**2).sum(0)
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:227: RuntimeWarning: overflow encountered in matmul
+  projection=((q.T@y)**2).sum(0)/(y**2).sum(0)
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:227: RuntimeWarning: invalid value encountered in matmul
+  projection=((q.T@y)**2).sum(0)/(y**2).sum(0)
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:229: RuntimeWarning: divide by zero encountered in matmul
+  src=((qs.T@z)**2).sum(0)/(z**2).sum(0)
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:229: RuntimeWarning: overflow encountered in matmul
+  src=((qs.T@z)**2).sum(0)/(z**2).sum(0)
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:229: RuntimeWarning: invalid value encountered in matmul
+  src=((qs.T@z)**2).sum(0)/(z**2).sum(0)
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:291: RuntimeWarning: divide by zero encountered in matmul
+  w=solve(t.T@t+reg*np.eye(WIDTH),t.T@(y-y.mean()),assume_a="pos")
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:291: RuntimeWarning: overflow encountered in matmul
+  w=solve(t.T@t+reg*np.eye(WIDTH),t.T@(y-y.mean()),assume_a="pos")
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:291: RuntimeWarning: invalid value encountered in matmul
+  w=solve(t.T@t+reg*np.eye(WIDTH),t.T@(y-y.mean()),assume_a="pos")
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:292: RuntimeWarning: divide by zero encountered in matmul
+  v=(d[ids[test].ravel()]-xb.mean(0))@w+y.mean()
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:292: RuntimeWarning: overflow encountered in matmul
+  v=(d[ids[test].ravel()]-xb.mean(0))@w+y.mean()
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:292: RuntimeWarning: invalid value encountered in matmul
+  v=(d[ids[test].ravel()]-xb.mean(0))@w+y.mean()
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:297: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(pdist(pc),pdist(arrays[0]@vh[:12].T),atol=2e-9)
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:297: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(pdist(pc),pdist(arrays[0]@vh[:12].T),atol=2e-9)
+/private/tmp/correspondence.bXN5s9/correspondence_score.py:297: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(pdist(pc),pdist(arrays[0]@vh[:12].T),atol=2e-9)
+s4 951 (0.1, 0.3, 100) complete
+s4 952 (0.1, 0.3, 100) complete
+s4 953 (0.1, 0.3, 100) complete
+s4 954 (0.1, 0.3, 100) complete
+s4 955 (0.1, 0.3, 100) complete
+s4 956 (0.1, 0.3, 100) complete
+s4 957 (0.1, 0.3, 100) complete
+s4 958 (0.1, 0.3, 100) complete
+s2 951 (0.1, 0.3, 10) complete
+s2 952 (0.1, 0.3, 10) complete
+s2 953 (0.1, 0.3, 10) complete
+s2 954 (0.1, 0.3, 10) complete
+s2 955 (0.1, 0.3, 10) complete
+s2 956 (0.1, 0.3, 10) complete
+s2 957 (0.1, 0.3, 10) complete
+s2 958 (0.1, 0.3, 10) complete

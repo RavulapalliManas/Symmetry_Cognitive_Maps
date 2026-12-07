@@ -1,0 +1,40 @@
+nice: setpriority: Operation not permitted
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:222: RuntimeWarning: divide by zero encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:222: RuntimeWarning: overflow encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:222: RuntimeWarning: invalid value encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:227: RuntimeWarning: divide by zero encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:227: RuntimeWarning: overflow encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:227: RuntimeWarning: invalid value encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:232: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:232: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:232: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+Probe gate passed. Minimum per-cell counts: {'s1': [5, 5, 4], 's2': [6, 3, 3], 's4': [6, 4, 6]}
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:210: RuntimeWarning: divide by zero encountered in matmul
+  geo = a@a.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:210: RuntimeWarning: overflow encountered in matmul
+  geo = a@a.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:210: RuntimeWarning: invalid value encountered in matmul
+  geo = a@a.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:212: RuntimeWarning: divide by zero encountered in matmul
+  return geo,b@b.T,c@b.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:212: RuntimeWarning: overflow encountered in matmul
+  return geo,b@b.T,c@b.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:212: RuntimeWarning: invalid value encountered in matmul
+  return geo,b@b.T,c@b.T
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:188: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0)+cross@weights
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:188: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0)+cross@weights
+/private/tmp/novel-goal-transfer.pgREat/goal_transfer_checkpoint.py:188: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0)+cross@weights
+Prior-tuned wide control s2 seed 10 done
+Prior-tuned wide control s4 seed 10 done

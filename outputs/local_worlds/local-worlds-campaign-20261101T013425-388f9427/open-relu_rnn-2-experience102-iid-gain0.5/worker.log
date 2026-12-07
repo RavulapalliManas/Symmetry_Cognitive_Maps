@@ -1,0 +1,72 @@
+{
+  "record": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-2-experience102-iid-gain0.5/local-world-20261101T013503-f79de4c8/record.json",
+  "result": {
+    "world": "open",
+    "model": "relu_rnn",
+    "seed": 2,
+    "parameters": 11032,
+    "initial_validation_mse": 0.19894522428512573,
+    "final_validation_mse": 0.09801508486270905,
+    "wall_training_seconds": 0.8954439170192927,
+    "median_update_seconds_after_warmup": 0.0009528750088065863,
+    "resources": {
+      "available_bytes": 3995009024,
+      "swap_growth_bytes": 0,
+      "mlx_active_bytes": 640376,
+      "mlx_peak_bytes": 8721784
+    },
+    "checkpoints": {
+      "0": {
+        "coordinate_r2": 0.5027680232352325,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "a2b8fb95bafa65bfc4e7adfa840a4a5d2c68115b44b5b7456e20f8b37d732b98"
+      },
+      "20": {
+        "coordinate_r2": 0.6107890979345028,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "fcba477c0e4d5aae1f2c45b97690108e5c9789dbc52c6b42004463c695504f62"
+      },
+      "60": {
+        "coordinate_r2": 0.6340327786519433,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "a6fe3a58c6ced27587de67a796afb45eb33cd564a599afe8394cc5b6cebfdcae"
+      },
+      "120": {
+        "coordinate_r2": 0.7046134567212876,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "550ea738d2fca94f906e28591315a60ad467a398a88ad239b7494973e78236ca"
+      },
+      "300": {
+        "coordinate_r2": 0.7406720387209083,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "ddad37d7074abce04556ebdf58e4da62a286aec9b9cf2483bccb458caf2f0cbc"
+      },
+      "600": {
+        "coordinate_r2": 0.7908640581763304,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "ce3c13c3cdaa22a2be30479af89d322c2457d09a53534e70d34ddf0f564da29f"
+      }
+    },
+    "updates": 600,
+    "initialization": {
+      "structure": "iid",
+      "gain": 0.5,
+      "frobenius_norm": 3.464101615137754,
+      "spectral_radius": 0.6030625119940961,
+      "largest_singular_value": 0.9870510269651142,
+      "smallest_singular_value": 0.010063906619106893,
+      "other_parameter_hashes": {
+        "encoder.weight": "4a50cd9f32f11717443e54d1384a0951a8ec619f267862967c390071f16df871",
+        "encoder.bias": "c142fbbb390bd25cab509aefd3da368f589514780bec3d81493f8c746c148471",
+        "core.Wxh": "e1362fd0e2ac58356f5a846094785db97072c757b0860e96e6c8579422a2305f",
+        "core.bias": "b1481ae3bcb12518f0bf8dc1aa15357d80ab79892d1486012d5edfa3fd735f15",
+        "forecast.weight": "f4584d334d45337e50679bd2ee7e58ea00b9052572014e78e9fb98118c121ed9",
+        "forecast.bias": "bd6a30b83b4c1e6848ab8418d606fe2698305451f583099c29603acde326d78b",
+        "output.weight": "b0a4e3067b4e0364b4da05242c34626ed550489f11c69051af66ba5ff6168462",
+        "output.bias": "9bf5816ad8b6bc86e051d1d434d12c2578df34163bf03b8257dc204d46d2004f"
+      },
+      "initial_activity": "zero state at each sampled sequence; no prior training"
+    },
+    "experience_seed": 102
+  }
+}

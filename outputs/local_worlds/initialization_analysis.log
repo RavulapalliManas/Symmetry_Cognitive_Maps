@@ -1,0 +1,222 @@
+{
+  "n_models": 36,
+  "n_checkpoints": 216,
+  "groups": [
+    {
+      "structure": "iid",
+      "gain": 0.5,
+      "trained_instances": 6,
+      "means": {
+        "validation_auc_per_update": 0.10630817883130576,
+        "initial_coordinate_r2": 0.515315845231372,
+        "final_coordinate_r2": 0.7827251120963575,
+        "initial_reliable_fraction": 0.875,
+        "final_reliable_fraction": 0.7743055555555555,
+        "clean_r2": 0.7827251120963575,
+        "noisy_r2": 0.744494446311486,
+        "occluded_r2": 0.42268257907775464,
+        "recomputed_clean_prediction_mse": 0.09807070344686508,
+        "noisy_prediction_mse": 0.09963300327459972,
+        "natural_history_fixed_readout_r2": 0.8299848358286758,
+        "natural_history_refitted_readout_r2": 0.8595700398859112,
+        "natural_history_reliable_fraction": 0.798611111111111
+      },
+      "prediction_criterion_reached": 6,
+      "coordinate_criterion_reached": 0,
+      "descriptive_ss_fractions": {
+        "validation_auc_per_update": {
+          "weight_seed": 0.491452116981619,
+          "experience_stream": 0.4174143196610454,
+          "interaction_unresolved": 0.09113356335733562
+        },
+        "final_coordinate_r2": {
+          "weight_seed": 0.02327218671458313,
+          "experience_stream": 0.8796048645624065,
+          "interaction_unresolved": 0.0971229487230103
+        }
+      }
+    },
+    {
+      "structure": "iid",
+      "gain": 1.0,
+      "trained_instances": 6,
+      "means": {
+        "validation_auc_per_update": 0.10630969932923713,
+        "initial_coordinate_r2": 0.39745625137501567,
+        "final_coordinate_r2": 0.7840301463228875,
+        "initial_reliable_fraction": 0.8055555555555557,
+        "final_reliable_fraction": 0.8055555555555555,
+        "clean_r2": 0.7840301463228875,
+        "noisy_r2": 0.7492756119359529,
+        "occluded_r2": 0.3440874492875862,
+        "recomputed_clean_prediction_mse": 0.09796666602293651,
+        "noisy_prediction_mse": 0.09947678695122401,
+        "natural_history_fixed_readout_r2": 0.81541508103207,
+        "natural_history_refitted_readout_r2": 0.859228272113686,
+        "natural_history_reliable_fraction": 0.8368055555555555
+      },
+      "prediction_criterion_reached": 6,
+      "coordinate_criterion_reached": 0,
+      "descriptive_ss_fractions": {
+        "validation_auc_per_update": {
+          "weight_seed": 0.8458118492822416,
+          "experience_stream": 0.04077817912661543,
+          "interaction_unresolved": 0.11340997159114294
+        },
+        "final_coordinate_r2": {
+          "weight_seed": 0.32028509867644794,
+          "experience_stream": 0.011448338711852454,
+          "interaction_unresolved": 0.6682665626116996
+        }
+      }
+    },
+    {
+      "structure": "orthogonal",
+      "gain": 0.5,
+      "trained_instances": 6,
+      "means": {
+        "validation_auc_per_update": 0.10614419689195025,
+        "initial_coordinate_r2": 0.5068345647759801,
+        "final_coordinate_r2": 0.7806390544106122,
+        "initial_reliable_fraction": 0.8611111111111112,
+        "final_reliable_fraction": 0.7743055555555557,
+        "clean_r2": 0.7806390544106122,
+        "noisy_r2": 0.7459324268761103,
+        "occluded_r2": 0.29273852620617297,
+        "recomputed_clean_prediction_mse": 0.09793685128291447,
+        "noisy_prediction_mse": 0.09934378912051518,
+        "natural_history_fixed_readout_r2": 0.7985967243967149,
+        "natural_history_refitted_readout_r2": 0.8617058987610696,
+        "natural_history_reliable_fraction": 0.8090277777777778
+      },
+      "prediction_criterion_reached": 6,
+      "coordinate_criterion_reached": 0,
+      "descriptive_ss_fractions": {
+        "validation_auc_per_update": {
+          "weight_seed": 0.5365774106064132,
+          "experience_stream": 0.044277593718911115,
+          "interaction_unresolved": 0.4191449956746758
+        },
+        "final_coordinate_r2": {
+          "weight_seed": 0.3521364594255779,
+          "experience_stream": 0.3901809517618892,
+          "interaction_unresolved": 0.2576825888125328
+        }
+      }
+    },
+    {
+      "structure": "orthogonal",
+      "gain": 1.0,
+      "trained_instances": 6,
+      "means": {
+        "validation_auc_per_update": 0.10666277143690321,
+        "initial_coordinate_r2": 0.3694846681398434,
+        "final_coordinate_r2": 0.780045814280296,
+        "initial_reliable_fraction": 0.7222222222222222,
+        "final_reliable_fraction": 0.7847222222222222,
+        "clean_r2": 0.780045814280296,
+        "noisy_r2": 0.7366114349786438,
+        "occluded_r2": 0.38210896745804596,
+        "recomputed_clean_prediction_mse": 0.09853929529587428,
+        "noisy_prediction_mse": 0.10001860807339351,
+        "natural_history_fixed_readout_r2": 0.826146304025802,
+        "natural_history_refitted_readout_r2": 0.858482407773996,
+        "natural_history_reliable_fraction": 0.8194444444444445
+      },
+      "prediction_criterion_reached": 6,
+      "coordinate_criterion_reached": 0,
+      "descriptive_ss_fractions": {
+        "validation_auc_per_update": {
+          "weight_seed": 0.04431132276906303,
+          "experience_stream": 0.14841666336210763,
+          "interaction_unresolved": 0.8072720138688294
+        },
+        "final_coordinate_r2": {
+          "weight_seed": 0.8275606549688731,
+          "experience_stream": 0.04776433645946662,
+          "interaction_unresolved": 0.12467500857166022
+        }
+      }
+    },
+    {
+      "structure": "identity",
+      "gain": 0.5,
+      "trained_instances": 6,
+      "means": {
+        "validation_auc_per_update": 0.10590664204210043,
+        "initial_coordinate_r2": 0.6198356438866587,
+        "final_coordinate_r2": 0.7989644733011599,
+        "initial_reliable_fraction": 0.8888888888888888,
+        "final_reliable_fraction": 0.78125,
+        "clean_r2": 0.7989644733011599,
+        "noisy_r2": 0.755212772486589,
+        "occluded_r2": 0.3231205532479225,
+        "recomputed_clean_prediction_mse": 0.09761315956711769,
+        "noisy_prediction_mse": 0.09925310562054317,
+        "natural_history_fixed_readout_r2": 0.8408069257995413,
+        "natural_history_refitted_readout_r2": 0.8748737075419534,
+        "natural_history_reliable_fraction": 0.8090277777777778
+      },
+      "prediction_criterion_reached": 6,
+      "coordinate_criterion_reached": 0,
+      "descriptive_ss_fractions": {
+        "validation_auc_per_update": {
+          "weight_seed": 0.8774012065123168,
+          "experience_stream": 0.08917968681323252,
+          "interaction_unresolved": 0.03341910667445073
+        },
+        "final_coordinate_r2": {
+          "weight_seed": 0.6067169691487664,
+          "experience_stream": 6.499571881102509e-07,
+          "interaction_unresolved": 0.3932823808940455
+        }
+      }
+    },
+    {
+      "structure": "identity",
+      "gain": 1.0,
+      "trained_instances": 6,
+      "means": {
+        "validation_auc_per_update": 0.10887962407949897,
+        "initial_coordinate_r2": 0.7292600684853842,
+        "final_coordinate_r2": 0.7323970462863366,
+        "initial_reliable_fraction": 0.9097222222222223,
+        "final_reliable_fraction": 0.6145833333333334,
+        "clean_r2": 0.7323970462863366,
+        "noisy_r2": 0.7029770998696248,
+        "occluded_r2": 0.27683045742229395,
+        "recomputed_clean_prediction_mse": 0.09925404687722524,
+        "noisy_prediction_mse": 0.10093820467591286,
+        "natural_history_fixed_readout_r2": 0.7763246370128253,
+        "natural_history_refitted_readout_r2": 0.8126514335476674,
+        "natural_history_reliable_fraction": 0.6770833333333334
+      },
+      "prediction_criterion_reached": 6,
+      "coordinate_criterion_reached": 0,
+      "descriptive_ss_fractions": {
+        "validation_auc_per_update": {
+          "weight_seed": 0.2971304084551561,
+          "experience_stream": 0.3048843085627987,
+          "interaction_unresolved": 0.39798528298204516
+        },
+        "final_coordinate_r2": {
+          "weight_seed": 0.45370198748354507,
+          "experience_stream": 0.14652732281568398,
+          "interaction_unresolved": 0.39977068970077084
+        }
+      }
+    }
+  ],
+  "verification": {
+    "other_initial_parameters_match": true,
+    "experience_rng_states_match": true,
+    "all_probe_banks_match": true,
+    "all_validation_banks_match": true,
+    "natural_probe_paths_disjoint": true,
+    "recurrent_frobenius_norms_verified": true,
+    "fit_test_physical_paths_disjoint": true,
+    "initial_weights_match_across_experience_streams": true,
+    "maximum_coordinate_recount_error": 0.0,
+    "maximum_prediction_recount_error": 1.4901161193847656e-08
+  }
+}

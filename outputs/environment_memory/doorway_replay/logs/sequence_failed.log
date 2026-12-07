@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/private/tmp/doorway-replay.3EUrOe/sequence_evidence.py", line 147, in <module>
+    run(a.parse_args().root)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/doorway-replay.3EUrOe/sequence_evidence.py", line 135, in run
+    episodes.append(dict(seed=seed,topology=topo,horizon=k,mode=mode,trial=j,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'topology'

@@ -1,0 +1,44 @@
+{
+  "seed": 1111,
+  "layout": "doorway",
+  "arm": "transparent",
+  "snapshots": [
+    {
+      "step": 0,
+      "view_error": 0.01387199480086565,
+      "wall_error": 8.419159712502733e-05,
+      "walls_hit": 0,
+      "initial": "0b8f23c76876644ceaa2371474b0adc550743d560ff12a7d0f8373a841c51827",
+      "action_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "weights": "0b8f23c76876644ceaa2371474b0adc550743d560ff12a7d0f8373a841c51827"
+    },
+    {
+      "step": 50,
+      "view_error": 0.013735322281718254,
+      "wall_error": 0.00010042871872428805,
+      "walls_hit": 1266,
+      "initial": "0b8f23c76876644ceaa2371474b0adc550743d560ff12a7d0f8373a841c51827",
+      "action_hash": "77d4828d6659fb8a1eb84f14399e3240071d9693e91c075722fd69f3fbf1ba14",
+      "weights": "29912c229e10d368738a6e5ab20955ab1c04c8c07a82a011204d5386b769b04b"
+    },
+    {
+      "step": 150,
+      "view_error": 0.01366426981985569,
+      "wall_error": 7.563002145616338e-05,
+      "walls_hit": 3283,
+      "initial": "0b8f23c76876644ceaa2371474b0adc550743d560ff12a7d0f8373a841c51827",
+      "action_hash": "1c39d714b8034cc61adb461f0908f0b2419b850753099034af5e986c31f62fb4",
+      "weights": "68226c5084ae55713835977769d6d9c88fb08205929dc89dff23b8e335fef9f0"
+    },
+    {
+      "step": 600,
+      "view_error": 0.013052496127784252,
+      "wall_error": 8.885146235115826e-05,
+      "walls_hit": 13006,
+      "initial": "0b8f23c76876644ceaa2371474b0adc550743d560ff12a7d0f8373a841c51827",
+      "action_hash": "dc831ab2a2eaf87f3641104f283ba4daa9f2617121089220d5eaf7d561fbe5e6",
+      "weights": "1de8d4d19cbbd5c450a0b317d5d64572b50dd2e7e5b0c6f2a8981e20adf4c11b"
+    }
+  ],
+  "elapsed": 3.5720547499950044
+}

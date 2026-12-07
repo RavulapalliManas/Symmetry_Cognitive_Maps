@@ -1,0 +1,21 @@
+/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/initialization_characterization.py:91: RuntimeWarning: divide by zero encountered in matmul
+  commutator = matrix.T @ matrix - matrix @ matrix.T
+/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/initialization_characterization.py:91: RuntimeWarning: overflow encountered in matmul
+  commutator = matrix.T @ matrix - matrix @ matrix.T
+/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/initialization_characterization.py:91: RuntimeWarning: invalid value encountered in matmul
+  commutator = matrix.T @ matrix - matrix @ matrix.T
+{
+  "n_models": 108,
+  "n_checkpoints": 540,
+  "controls": {
+    "ideal_gaussian_place_code": 0.998003000553372,
+    "random_code": 0.00036984706697183603,
+    "current_observation": 0.10534255978809373,
+    "full_current_input": 0.11502851444579998
+  },
+  "final_pass_count": 3,
+  "ever_pass_count": 6,
+  "confirmed_pass_count": 4,
+  "maximum_cell_forward_error": 2.69739270408742e-06,
+  "elapsed_seconds": 62.585453291016165
+}

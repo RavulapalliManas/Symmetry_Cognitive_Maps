@@ -1,0 +1,88 @@
+Collecting numpy==2.2.6 (from -r requirements-reference-frame.txt (line 1))
+  Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting scipy==1.15.1 (from -r requirements-reference-frame.txt (line 2))
+  Downloading scipy-1.15.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting pandas==2.3.3 (from -r requirements-reference-frame.txt (line 3))
+  Downloading pandas-2.3.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (91 kB)
+Collecting scikit-learn==1.8.0 (from -r requirements-reference-frame.txt (line 4))
+  Downloading scikit_learn-1.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+Collecting matplotlib==3.9.2 (from -r requirements-reference-frame.txt (line 5))
+  Downloading matplotlib-3.9.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting gymnasium==1.2.3 (from -r requirements-reference-frame.txt (line 6))
+  Downloading gymnasium-1.2.3-py3-none-any.whl.metadata (10 kB)
+Collecting minigrid==2.3.1 (from -r requirements-reference-frame.txt (line 7))
+  Downloading minigrid-2.3.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting h5py==3.16.0 (from -r requirements-reference-frame.txt (line 8))
+  Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting tqdm==4.67.3 (from -r requirements-reference-frame.txt (line 9))
+  Downloading tqdm-4.67.3-py3-none-any.whl.metadata (57 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.3.3->-r requirements-reference-frame.txt (line 3))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Requirement already satisfied: pytz>=2020.1 in /opt/conda/lib/python3.11/site-packages (from pandas==2.3.3->-r requirements-reference-frame.txt (line 3)) (2024.2)
+Collecting tzdata>=2022.7 (from pandas==2.3.3->-r requirements-reference-frame.txt (line 3))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting joblib>=1.3.0 (from scikit-learn==1.8.0->-r requirements-reference-frame.txt (line 4))
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting threadpoolctl>=3.2.0 (from scikit-learn==1.8.0->-r requirements-reference-frame.txt (line 4))
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.9.2->-r requirements-reference-frame.txt (line 5))
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.9.2->-r requirements-reference-frame.txt (line 5))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.9.2->-r requirements-reference-frame.txt (line 5))
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.9.2->-r requirements-reference-frame.txt (line 5))
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Requirement already satisfied: packaging>=20.0 in /opt/conda/lib/python3.11/site-packages (from matplotlib==3.9.2->-r requirements-reference-frame.txt (line 5)) (24.2)
+Requirement already satisfied: pillow>=8 in /opt/conda/lib/python3.11/site-packages (from matplotlib==3.9.2->-r requirements-reference-frame.txt (line 5)) (11.0.0)
+Collecting pyparsing>=2.3.1 (from matplotlib==3.9.2->-r requirements-reference-frame.txt (line 5))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting cloudpickle>=1.2.0 (from gymnasium==1.2.3->-r requirements-reference-frame.txt (line 6))
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Requirement already satisfied: typing-extensions>=4.3.0 in /opt/conda/lib/python3.11/site-packages (from gymnasium==1.2.3->-r requirements-reference-frame.txt (line 6)) (4.12.2)
+Collecting farama-notifications>=0.0.1 (from gymnasium==1.2.3->-r requirements-reference-frame.txt (line 6))
+  Downloading farama_notifications-0.0.6-py3-none-any.whl.metadata (729 bytes)
+Collecting pygame>=2.4.0 (from minigrid==2.3.1->-r requirements-reference-frame.txt (line 7))
+  Downloading pygame-2.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (12 kB)
+Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 7.9 MB/s eta 0:00:00
+Downloading scipy-1.15.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (40.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.6/40.6 MB 6.7 MB/s eta 0:00:00
+Downloading pandas-2.3.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 8.5 MB/s eta 0:00:00
+Downloading scikit_learn-1.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.1/9.1 MB 10.1 MB/s eta 0:00:00
+Downloading matplotlib-3.9.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 13.2 MB/s eta 0:00:00
+Downloading gymnasium-1.2.3-py3-none-any.whl (952 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 952.1/952.1 kB 6.7 MB/s eta 0:00:00
+Downloading minigrid-2.3.1-py3-none-any.whl (103 kB)
+Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl (5.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 9.8 MB/s eta 0:00:00
+Downloading tqdm-4.67.3-py3-none-any.whl (78 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading farama_notifications-0.0.6-py3-none-any.whl (2.9 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 8.6 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 6.0 MB/s eta 0:00:00
+Downloading pygame-2.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 8.1 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: farama-notifications, tzdata, tqdm, threadpoolctl, pyparsing, pygame, numpy, kiwisolver, fonttools, cycler, cloudpickle, scipy, python-dateutil, joblib, h5py, gymnasium, contourpy, scikit-learn, pandas, minigrid, matplotlib
+  Attempting uninstall: tqdm
+    Found existing installation: tqdm 4.67.1
+    Uninstalling tqdm-4.67.1:
+      Successfully uninstalled tqdm-4.67.1
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.2.2
+    Uninstalling numpy-2.2.2:
+      Successfully uninstalled numpy-2.2.2
+Successfully installed cloudpickle-3.1.3 contourpy-1.3.3 cycler-0.12.1 farama-notifications-0.0.6 fonttools-4.69.1 gymnasium-1.2.3 h5py-3.16.0 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.9.2 minigrid-2.3.1 numpy-2.2.6 pandas-2.3.3 pygame-2.6.1 pyparsing-3.3.3 python-dateutil-4.0.0 scikit-learn-1.8.0 scipy-1.15.1 threadpoolctl-3.8.0 tqdm-4.67.3 tzdata-2026.6
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.

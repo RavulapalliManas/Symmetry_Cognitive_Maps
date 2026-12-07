@@ -1,0 +1,38 @@
+nice: setpriority: Operation not permitted
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:167: RuntimeWarning: divide by zero encountered in matmul
+  w = solve(x.T @ x + shrink * np.eye(x.shape[1]),
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:167: RuntimeWarning: overflow encountered in matmul
+  w = solve(x.T @ x + shrink * np.eye(x.shape[1]),
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:167: RuntimeWarning: invalid value encountered in matmul
+  w = solve(x.T @ x + shrink * np.eye(x.shape[1]),
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:168: RuntimeWarning: divide by zero encountered in matmul
+  x.T @ (yb - yb.mean()), assume_a="pos")
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:168: RuntimeWarning: overflow encountered in matmul
+  x.T @ (yb - yb.mean()), assume_a="pos")
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:168: RuntimeWarning: invalid value encountered in matmul
+  x.T @ (yb - yb.mean()), assume_a="pos")
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:169: RuntimeWarning: divide by zero encountered in matmul
+  fitted = ((xd - xb.mean(0)) @ w + yb.mean()).reshape(len(test), ids.shape[1])
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:169: RuntimeWarning: overflow encountered in matmul
+  fitted = ((xd - xb.mean(0)) @ w + yb.mean()).reshape(len(test), ids.shape[1])
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:169: RuntimeWarning: invalid value encountered in matmul
+  fitted = ((xd - xb.mean(0)) @ w + yb.mean()).reshape(len(test), ids.shape[1])
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:175: RuntimeWarning: divide by zero encountered in matmul
+  c_prediction = (xc - xb.mean(0)) @ w
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:175: RuntimeWarning: overflow encountered in matmul
+  c_prediction = (xc - xb.mean(0)) @ w
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:175: RuntimeWarning: invalid value encountered in matmul
+  c_prediction = (xc - xb.mean(0)) @ w
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:179: RuntimeWarning: divide by zero encountered in matmul
+  z = a @ vh[:12].T
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:179: RuntimeWarning: overflow encountered in matmul
+  z = a @ vh[:12].T
+/private/tmp/pca-copy.FM7wzJ/summarize_pca_copy.py:179: RuntimeWarning: invalid value encountered in matmul
+  z = a @ vh[:12].T
+world  step  support  total  train_mean  reservoir_mean  abs_gap    worst  passed
+   s2  5000       96     96    0.119514        0.106953 0.012562 0.122736    True
+   s2 20000       96     96    0.113970        0.106953 0.007017 0.116534    True
+   s2 80000       96     96    0.111045        0.106953 0.004092 0.112262    True
+   s4  5000       96     96    0.254055        0.239549 0.014506 0.260463    True
+   s4 20000       96     96    0.220527        0.239549 0.019022 0.243816    True
+   s4 80000       96     96    0.217544        0.239549 0.022004 0.243816    True

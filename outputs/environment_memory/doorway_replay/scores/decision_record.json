@@ -1,0 +1,62 @@
+{
+  "soft_wake": [
+    {
+      "topology": "doorway",
+      "horizon": 1,
+      "topology_auc": 0.9416147896623279,
+      "movement_auc": 0.9969641772920461,
+      "order": 1.0,
+      "median_true_passage": 0.01196057110092495,
+      "median_true_blocked": -14.050001675685234
+    },
+    {
+      "topology": "doorway",
+      "horizon": 5,
+      "topology_auc": 0.9266176193171098,
+      "movement_auc": 0.9933970856102003,
+      "order": 1.0,
+      "median_true_passage": 0.0023537462456352503,
+      "median_true_blocked": -12.882240635104766
+    },
+    {
+      "topology": "open",
+      "horizon": 1,
+      "topology_auc": 0.9407187323146577,
+      "movement_auc": 0.9965846994535519,
+      "order": 1.0,
+      "median_true_passage": 0.0078334655706875,
+      "median_true_blocked": -14.355018101765479
+    },
+    {
+      "topology": "open",
+      "horizon": 5,
+      "topology_auc": 0.9328900207508017,
+      "movement_auc": 0.9921827565270188,
+      "order": 1.0,
+      "median_true_passage": 0.002208628869976,
+      "median_true_blocked": -12.084998139827682
+    }
+  ],
+  "soft_zero_h5": {
+    "doorway": -3.24298093987386,
+    "open": -6.731171446931489
+  },
+  "soft_relative_h5": 3.725372823541594,
+  "soft_relative_positive": 11,
+  "conditional_mean_h5": {
+    "step": 3.5,
+    "projection_wall": 0.4841708890959915,
+    "mean_error": 0.0036211013871493,
+    "persistence_error": 0.008237517274024424,
+    "oracle_other_mse": 0.00152351020191595,
+    "irreducible": 0.020198759490533923
+  },
+  "conditional_geometry_shift": {
+    "1": 0.010248357709961575,
+    "5": 0.09864926074451058
+  },
+  "geometry_positive": {
+    "1": 9,
+    "5": 12
+  }
+}

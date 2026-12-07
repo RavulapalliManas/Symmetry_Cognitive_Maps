@@ -1,0 +1,123 @@
+{
+  "scope": "Reconstructed actual short-pilot training streams; no training or new trajectory-policy intervention.",
+  "training_streams": [
+    {
+      "experience_seed": 101,
+      "terminal_rng_matches_saved": true,
+      "action_fractions": [
+        0.20001970108695652,
+        0.19986277173913045,
+        0.199890625,
+        0.2008084239130435,
+        0.19941847826086956
+      ],
+      "trajectories": 64000,
+      "frames": 24,
+      "mean_unique_locations": 10.458921875,
+      "unique_location_quartiles": [
+        9.0,
+        10.0,
+        12.0
+      ],
+      "stationary_transition_fraction": 0.2878070652173913,
+      "globally_visited_locations": 81,
+      "occupancy_maximum_to_minimum_ratio": 1.0688245872159556,
+      "mean_endpoint_euclidean_displacement": 2.9797203497045612
+    },
+    {
+      "experience_seed": 102,
+      "terminal_rng_matches_saved": true,
+      "action_fractions": [
+        0.2001827445652174,
+        0.20006589673913044,
+        0.19993070652173914,
+        0.20003804347826087,
+        0.19978260869565218
+      ],
+      "trajectories": 64000,
+      "frames": 24,
+      "mean_unique_locations": 10.453015625,
+      "unique_location_quartiles": [
+        8.0,
+        10.0,
+        12.0
+      ],
+      "stationary_transition_fraction": 0.28850271739130434,
+      "globally_visited_locations": 81,
+      "occupancy_maximum_to_minimum_ratio": 1.0671580671580672,
+      "mean_endpoint_euclidean_displacement": 2.983471362709081
+    }
+  ],
+  "probe_distributions": {
+    "common_backbone_testing": {
+      "trajectories": 324,
+      "frames": 24,
+      "mean_unique_locations": 4.8765432098765435,
+      "unique_location_quartiles": [
+        4.0,
+        5.0,
+        6.0
+      ],
+      "stationary_transition_fraction": 0.6037305421363393,
+      "globally_visited_locations": 81,
+      "occupancy_maximum_to_minimum_ratio": 3.5,
+      "mean_endpoint_euclidean_displacement": 1.5899545456615711
+    },
+    "uniform_action_testing": {
+      "trajectories": 1024,
+      "frames": 24,
+      "mean_unique_locations": 10.330078125,
+      "unique_location_quartiles": [
+        8.0,
+        10.0,
+        12.0
+      ],
+      "stationary_transition_fraction": 0.29194972826086957,
+      "globally_visited_locations": 81,
+      "occupancy_maximum_to_minimum_ratio": 1.91324200913242,
+      "mean_endpoint_euclidean_displacement": 2.990452536127491
+    }
+  },
+  "pilot": {
+    "optimizer_updates": 2000,
+    "batch": 32,
+    "history_frames": 24,
+    "horizon": 3,
+    "nominal_input_frame_presentations": 1536000,
+    "hidden_state_reset": "zero at every independently started history",
+    "policy": "iid uniform E,N,W,S,stay; fresh trajectories each update"
+  },
+  "legacy_initialization_reference": {
+    "evidence": "Source protocol defaults, not raw-log recount",
+    "optimizer_updates": 80000,
+    "batch": 8,
+    "trajectory_movement_steps": 200,
+    "offline_trajectories": 10000,
+    "nominal_movement_step_presentations": 128000000,
+    "policy": {
+      "forward": 0.6,
+      "left": 0.15,
+      "right": 0.15,
+      "stop": 0.1
+    },
+    "initial_activity": "random uniform [0,0.1), plus model noise during activity"
+  },
+  "limitations": [
+    "Different model, sensory interface, optimizer and trajectory process prevent update-equivalent replication.",
+    "No universal 60000-update emergence requirement is established by a protocol endpoint.",
+    "Two thousand updates cannot establish asymptotic failure, converged initialization ranking or permanent loss of spatial geometry.",
+    "Extra updates do not lengthen the 24-frame recurrent history or change its reset/policy distribution.",
+    "Common-backbone probes differ from training trajectories. Their sRSA remains the declared assay, not a distribution-independent result."
+  ],
+  "source_sha256": "43b475a7879facffb93dbda5ee45fa078ccbb9d426b2c2f9d3eb1eff334a20d4",
+  "input_hashes": {
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-iid-gain0.5-bptt/local-world-20261101T021401-c568d733/checkpoint_2000/state.json": "9f5847d07fd6435780be41ba3422c556f17f2c34233f31c55ef7330758f9ba17",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain0.5-bptt/local-world-20261101T021432-d3fc9ac5/checkpoint_2000/state.json": "1b8452af2bb651be9df4a51f612181351efee54dc0e27470daee4f738391f85b",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain0.5-bptt/local-world-20261101T021432-d3fc9ac5/testing_probes.npz": "5c64d2c04a0032f5cfae14158a8f089a0c601e30e62aae29ad4d575545a39778",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/initialization_analysis/natural_testing_probes.npz": "a43b068b3e25c66543b83c411d2d7f466e6af4ccdaf710cfe32df906f1ab51d8",
+    "project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "project5_symmetry/environments/generate_trajectories.py": "b7166ab5a20ec1902c33183e3aec32d84e0c70d8afcff95e8a47017738e7e5b5",
+    "project5_symmetry/experiments/run_init_study.py": "bcb9d5b7c9a0207cf1970628f2747d9fb4e6efa2ab634bfae2e7eeea0892f0c7",
+    "project5_symmetry/experiments/run_ensemble_sweep.py": "9269661e153bc2056bc2ae9be980013cf6085280c5b5e9edfe30f8767a23bc4e"
+  }
+}

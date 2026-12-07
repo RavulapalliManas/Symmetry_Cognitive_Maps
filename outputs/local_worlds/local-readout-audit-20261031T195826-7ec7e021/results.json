@@ -1,0 +1,164 @@
+[
+  {
+    "world": "one_door",
+    "model": "gru",
+    "seed": 0,
+    "original_success": 0.96875,
+    "reset_calibrated_success": 0.8125,
+    "difference": -0.15625,
+    "n_episodes": 32
+  },
+  {
+    "world": "one_door",
+    "model": "current_input",
+    "seed": 0,
+    "original_success": 0.75,
+    "reset_calibrated_success": 0.75,
+    "difference": 0.0,
+    "n_episodes": 32
+  },
+  {
+    "world": "one_door",
+    "model": "gru",
+    "seed": 1,
+    "original_success": 0.9375,
+    "reset_calibrated_success": 0.9375,
+    "difference": 0.0,
+    "n_episodes": 32
+  },
+  {
+    "world": "one_door",
+    "model": "current_input",
+    "seed": 1,
+    "original_success": 0.78125,
+    "reset_calibrated_success": 0.78125,
+    "difference": 0.0,
+    "n_episodes": 32
+  },
+  {
+    "world": "one_door",
+    "model": "gru",
+    "seed": 2,
+    "original_success": 0.65625,
+    "reset_calibrated_success": 0.625,
+    "difference": -0.03125,
+    "n_episodes": 32
+  },
+  {
+    "world": "one_door",
+    "model": "current_input",
+    "seed": 2,
+    "original_success": 0.78125,
+    "reset_calibrated_success": 0.75,
+    "difference": -0.03125,
+    "n_episodes": 32
+  },
+  {
+    "world": "branching",
+    "model": "gru",
+    "seed": 0,
+    "original_success": 0.15625,
+    "reset_calibrated_success": 0.15625,
+    "difference": 0.0,
+    "n_episodes": 32
+  },
+  {
+    "world": "branching",
+    "model": "current_input",
+    "seed": 0,
+    "original_success": 0.09375,
+    "reset_calibrated_success": 0.09375,
+    "difference": 0.0,
+    "n_episodes": 32
+  },
+  {
+    "world": "branching",
+    "model": "gru",
+    "seed": 1,
+    "original_success": 0.09375,
+    "reset_calibrated_success": 0.15625,
+    "difference": 0.0625,
+    "n_episodes": 32
+  },
+  {
+    "world": "branching",
+    "model": "current_input",
+    "seed": 1,
+    "original_success": 0.09375,
+    "reset_calibrated_success": 0.09375,
+    "difference": 0.0,
+    "n_episodes": 32
+  },
+  {
+    "world": "branching",
+    "model": "gru",
+    "seed": 2,
+    "original_success": 0.125,
+    "reset_calibrated_success": 0.15625,
+    "difference": 0.03125,
+    "n_episodes": 32
+  },
+  {
+    "world": "branching",
+    "model": "current_input",
+    "seed": 2,
+    "original_success": 0.125,
+    "reset_calibrated_success": 0.125,
+    "difference": 0.0,
+    "n_episodes": 32
+  },
+  {
+    "world": "one_door_aliased",
+    "model": "gru",
+    "seed": 0,
+    "original_success": 0.53125,
+    "reset_calibrated_success": 0.65625,
+    "difference": 0.125,
+    "n_episodes": 32
+  },
+  {
+    "world": "one_door_aliased",
+    "model": "current_input",
+    "seed": 0,
+    "original_success": 0.75,
+    "reset_calibrated_success": 0.78125,
+    "difference": 0.03125,
+    "n_episodes": 32
+  },
+  {
+    "world": "one_door_aliased",
+    "model": "gru",
+    "seed": 1,
+    "original_success": 0.5625,
+    "reset_calibrated_success": 0.59375,
+    "difference": 0.03125,
+    "n_episodes": 32
+  },
+  {
+    "world": "one_door_aliased",
+    "model": "current_input",
+    "seed": 1,
+    "original_success": 0.75,
+    "reset_calibrated_success": 0.75,
+    "difference": 0.0,
+    "n_episodes": 32
+  },
+  {
+    "world": "one_door_aliased",
+    "model": "gru",
+    "seed": 2,
+    "original_success": 0.59375,
+    "reset_calibrated_success": 0.53125,
+    "difference": -0.0625,
+    "n_episodes": 32
+  },
+  {
+    "world": "one_door_aliased",
+    "model": "current_input",
+    "seed": 2,
+    "original_success": 0.75,
+    "reset_calibrated_success": 0.75,
+    "difference": 0.0,
+    "n_episodes": 32
+  }
+]

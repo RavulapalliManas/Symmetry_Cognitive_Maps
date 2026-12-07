@@ -1,0 +1,242 @@
+{
+  "kind": "local-world",
+  "status": "completed",
+  "config": {
+    "protocol": "flat_arena_late_credit_assignment_exploratory_v1",
+    "question": "Does later map emergence or maintenance require temporal credit assignment or plasticity in the recurrent representation, from identical parent circuits and subsequent experience?",
+    "worlds": [
+      "open"
+    ],
+    "models": [
+      "relu_rnn"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "experience_seeds": [
+      101,
+      102
+    ],
+    "initialization_structures": [
+      "iid",
+      "orthogonal",
+      "identity"
+    ],
+    "initialization_gains": [
+      0.5,
+      1.0
+    ],
+    "updates": 2000,
+    "checkpoints": [
+      600,
+      800,
+      1200,
+      1600,
+      2000
+    ],
+    "batch": 32,
+    "frames": 24,
+    "horizon": 3,
+    "hidden": 48,
+    "learning_rate": 0.002,
+    "mask_rate": 0.15,
+    "fit_probe_seed": 41000,
+    "test_probe_seed": 51000,
+    "probe_repeats": 4,
+    "ridge": 0.01,
+    "navigation_episodes": 32,
+    "navigation_steps": 128,
+    "evaluate_navigation": false,
+    "worker_seconds": 120,
+    "campaign_seconds": 900,
+    "mlx_memory_gib": 1,
+    "minimum_available_gib": 1,
+    "maximum_new_swap_mib": 256,
+    "selection": "All 36 parents, including failures, branch into all three rules; fixed absolute endpoint 2000. No selection, stopping at success, or overwrite of the original 600-update protocol.",
+    "splits": "Weights, Adam moments, optimizer clock and both random states restored at 600. The next 1400 minibatches are identical within every parent triplet. Probe/validation histories are unchanged.",
+    "replication_unit": "36 paired parents: 3 weight seeds crossed with 2 experience streams in each of 6 initialization conditions; 108 dependent continuations are not 108 independent seeds.",
+    "hypotheses": [
+      "If delayed map acquisition needs temporal credit, full BPTT should differ from one-step credit under matched experience.",
+      "If changing representations matters, head-only plasticity cannot change the fixed-bank hidden-state sRSA.",
+      "A settled dynamical response need not imply sRSA>0.6, nor does map geometry imply behavioral usefulness."
+    ],
+    "resource_estimate": "108 sequential continuations, each 1400 new updates and 5 saved checkpoints. Existing 1GiB MLX, RAM/swap, 120s worker and 900s campaign limits remain. No cloud compute.",
+    "claim_limits": "One-step credit is not e-prop, Hebbian, STDP or a biologically local rule: instantaneous errors still backpropagate through the head and encoder. Head-only changes plasticity locus. This later-phase intervention does not test which rule acquires the first 600 updates from naive initialization. One arena/texture and exploratory crossed seeds; no animal mechanism or policy claim.",
+    "parent_campaign": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427",
+    "expected_parents": 36,
+    "start_step": 600,
+    "learning_rules": [
+      "bptt",
+      "one_step",
+      "head_only"
+    ],
+    "primary_metrics": [
+      "Canonical unaveraged held-out sRSA; strict >0.6 criterion",
+      "First recorded crossing and two-consecutive-checkpoint confirmation",
+      "Paired parent-wise sRSA changes and retention of initial passes"
+    ],
+    "secondary_metrics": [
+      "Held-out sensory prediction loss",
+      "Clamped fixed-point residual and finite-time confirmation",
+      "Same-driven-input perturbation recovery and finite-time Jacobian amplification",
+      "Recurrent matrix spectra, non-normality and learned-change rank"
+    ],
+    "source_protocol": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain0.5-head_only/config.json",
+    "world": "open",
+    "seed": 1,
+    "model": "relu_rnn",
+    "experience_seed": 102,
+    "initialization_structure": "iid",
+    "initialization_gain": 0.5,
+    "learning_rule": "head_only",
+    "resume_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain0.5/local-world-20261101T013448-12dcfeed/checkpoint_0600"
+  },
+  "command": [
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/experiments/local_world_training.py",
+    "--worker",
+    "--config",
+    "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain0.5-head_only/config.json",
+    "--out",
+    "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-1-experience102-iid-gain0.5-head_only"
+  ],
+  "owner": "manasvenkatasairavulapalli",
+  "source_hashes": {
+    "maclab/capacity.py": "ffdb675de3711c4baa64af92c09fb4ba32a1cf16f84a90b342309d6e63ffd7ab",
+    "maclab/verification.py": "990fb138b133b10a114e4746074ecd46cc2a80c43d253d099dcf3fdfca54d45d",
+    "maclab/models.py": "e5773695470efc72c4a1d57f618925e5ced1101a4361cbae902146258e7337ad",
+    "maclab/comfort.py": "482b6c68dc7e5dcd3d53d98f46a9722876ff2b3b1b8e2af0a76e1d4af7777787",
+    "maclab/__init__.py": "9ebf36b87ab75dfaa07c830f5710cc45ee4b0451de4b752025ffc4926637372b",
+    "maclab/runtime.py": "530d0273b743c58b13f44608ef34a99f871b425edb2625da6c733c733b04d969",
+    "maclab/optimizers.py": "b4d2ded922daae40d5dba1291fb7015253866a36a780650628ef179ca25b113d",
+    "maclab/cli.py": "345e3bb33882385c61c7d7e09f2aa9e6c92f63aac027fd8b3330e41bcdc9577f",
+    "maclab/cuda.py": "c40159bcba3d0e09af57a7f897075c0011907f652dfca46e85ab49899c386793",
+    "maclab/kernels.py": "53146601e2a8805510ccbead3c26a01f0d89ea35b8215e6f51fce66588ecf9a7",
+    "maclab/learning.py": "547c513c4ff5c677dc3fa27df32a65a781171864a7708cf28ec9ad8b62f610d6",
+    "maclab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "maclab/training.py": "8586092de377b4716991665c3686d1a5e49d85940ced70d47e95b190fecaa4ad",
+    "maclab/mnist.py": "1b45876dbcd9fa0807b27eace57d26c10cccbf38b80f429f5a73c5e77973c35f",
+    "maclab/meta.py": "023c4fca826731241e1c2de4b2ebd7f2c1d570676b96266ebbf01861025013fc",
+    "tests/test_correctness.py": "2b2e98247989a7afd37d349874761a167b44678636d7db3b79df4e85af6e6907",
+    "tests/test_comfort.py": "9d40931a456e019fd2380ed335188397fb88993c4667648041ce02f392236e9a",
+    "tests/conftest.py": "7d695bae1b07b12035d0975eadaab25517bc4d6eb0aba8c48ea5eebe9e169bae",
+    "tests/test_capacity.py": "aa9ed6d3b0c1d9b13335a6e603f0454001b80be61ec4f62a29f2ac65f80007fa",
+    "tests/test_mnist.py": "e4b81c827a77133ec908d9d1f42002b35f9828316defbf34a4357eb11ce90a41",
+    "tests/test_learning.py": "ee6ba2f79c79727b79200f1ff99b872aefbb6a9e2c88601ea7d4c0aca479457d",
+    "tools/efficiency.py": "9e3afd064dea00cc8d1e543bf5dc0dddd32d0e56b1a7903a8ecbba0a44640020",
+    "tools/comfort_sweep.py": "46d7734fc9a14d1504415b2a05aab951171fbb37f1f4822cf551e48f5e224700",
+    "tools/throughput.py": "59a6e9b82863f26412d0a021b77da428a6395a9404decef847d7860ef2c6398e",
+    "tools/setup_cumetal.sh": "7d8d68de365136938c9dc90317b2a9061da959d7148c0bb873455b25994bc541",
+    "tools/finish_cumetal.sh": "f1825b0ab7b46f0bc33f6057e61b202ff08e83e903785ab947adcf6d61868efb",
+    "tools/meta_throughput.py": "cf759197be2f36c65a4d716a078033252a70f0c5bad283d7bbe2de55d9255c46",
+    "tools/mnist_experiment.py": "88038d245cd1da6835fe53f54c20843fcd24b598dfa648b9d7341b31e4d2dfa7",
+    "tools/preliminary.py": "46d8c18a52ed54f9379047bb0196bf064c17b8a9c40ee5fe9a52cb99b638dee6",
+    "tools/cuda_smoke.cu": "838eff336f43e605a1cf075f11a4fa7f8358a12663bcc65d51204b73ca538d19",
+    "tools/setup_cudapple.sh": "e0c2bbc21afb213a3a948fd8b521baad1e4b926a2efdd1b3ac9935b196e04f88",
+    "tools/cudapple_verify.swift": "a372e969343fa2d2d074fc6edacdf2cd50127c0d7a3b3907da0385a89b1cbce6",
+    "pyproject.toml": "8bd283c96ed3331aba46f8abcd58dc354bba07180928997f124a24ea956a5dd6",
+    "uv.lock": "006cb297753fbc85e7dce6dfd4da825885e3c64d74824296e90708592f5b8bc0"
+  },
+  "environment": {
+    "timestamp": "2026-11-01T02:15:39+0530",
+    "python": "3.11.15 (main, Apr 14 2026, 14:45:51) [Clang 22.1.3 ]",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "device": {
+      "device_name": "Apple M5",
+      "max_recommended_working_set_size": 12713115648,
+      "memory_size": 17179869184,
+      "architecture": "applegpu_g17g",
+      "max_buffer_length": 9534832640,
+      "resource_limit": 499000
+    },
+    "precision_environment": {
+      "MLX_ENABLE_TF32": "0",
+      "MLX_CONV_WINOGRAD": null
+    },
+    "dependencies": {
+      "mlx": "0.32.4",
+      "mlx-metal": "0.32.4",
+      "numpy": "2.4.6",
+      "torch": "2.14.1",
+      "psutil": "7.2.2"
+    },
+    "developer_dir_override": "/Applications/Xcode.app/Contents/Developer",
+    "ram_available_bytes": 3502718976,
+    "power": {
+      "command": [
+        "pmset",
+        "-g",
+        "batt"
+      ],
+      "returncode": 0,
+      "stdout": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=35586147)\t71%; discharging; 6:52 remaining present: true",
+      "stderr": ""
+    },
+    "thermal": {
+      "command": [
+        "pmset",
+        "-g",
+        "therm"
+      ],
+      "returncode": 0,
+      "stdout": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "stderr": ""
+    }
+  },
+  "result": {
+    "world": "open",
+    "model": "relu_rnn",
+    "seed": 1,
+    "parameters": 11032,
+    "trainable_parameters": 5656,
+    "initial_validation_mse": 0.0980408638715744,
+    "final_validation_mse": 0.08697601407766342,
+    "wall_training_seconds": 1.033636457985267,
+    "median_update_seconds_after_warmup": 0.0005480840336531401,
+    "resources": {
+      "available_bytes": 3601842176,
+      "swap_growth_bytes": 0,
+      "mlx_active_bytes": 2156920,
+      "mlx_peak_bytes": 10201464
+    },
+    "checkpoints": {
+      "600": {
+        "coordinate_r2": 0.7940537030695443,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "d54dd4613d685f349254407dfaaccd62fcafb6d133db30ab66e4b7b1bcc3233f"
+      },
+      "800": {
+        "coordinate_r2": 0.7940537030695443,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "7094df45fe6722f0c3b77b1e36e55254b78f60e52c50d4177dd2b5a9aae7e9d5"
+      },
+      "1200": {
+        "coordinate_r2": 0.7940537030695443,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "3d1752a7deef5eaa97aa339774114ecdd862f983e521237c3a2e705011361fba"
+      },
+      "1600": {
+        "coordinate_r2": 0.7940537030695443,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "042bcc561bf93ab07e92592f64830239ec06d8f2924456fa1c93ede479f5f485"
+      },
+      "2000": {
+        "coordinate_r2": 0.7940537030695443,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "fd4ad075c7b7fe34cdb57abd1481d4abf420babfea2c7809c2908363e090dfc7"
+      }
+    },
+    "updates": 2000,
+    "updates_executed": 1400,
+    "initialization": {
+      "structure": "restored_parent",
+      "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-1-experience102-iid-gain0.5/local-world-20261101T013448-12dcfeed/checkpoint_0600",
+      "parent_model_sha256": "d54dd4613d685f349254407dfaaccd62fcafb6d133db30ab66e4b7b1bcc3233f",
+      "optimizer_and_rng_restored": true
+    },
+    "experience_seed": 102,
+    "learning_rule": "head_only"
+  },
+  "elapsed_s": 1.1158642080263235
+}

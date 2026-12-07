@@ -1,0 +1,92 @@
+{
+  "step": 100,
+  "numpy_rng": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": 68806095928551586331261163754940748073,
+      "inc": 119065948144835586474643535142778641169
+    },
+    "has_uint32": 0,
+    "uinteger": 722926930
+  },
+  "config": {
+    "protocol": "local_worlds_L0_exploratory_v1",
+    "question": "Does predictive training change history-dependent geometry and frozen-controller performance across connectivity and sensory controls?",
+    "worlds": [
+      "two_doors",
+      "one_door",
+      "branching",
+      "one_door_retextured"
+    ],
+    "models": [
+      "gru",
+      "current_input"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "updates": 600,
+    "checkpoints": [
+      0,
+      100,
+      300,
+      600
+    ],
+    "batch": 32,
+    "frames": 24,
+    "horizon": 3,
+    "hidden": 48,
+    "learning_rate": 0.002,
+    "mask_rate": 0.15,
+    "fit_probe_seed": 41000,
+    "test_probe_seed": 51000,
+    "probe_repeats": 4,
+    "ridge": 0.01,
+    "navigation_episodes": 32,
+    "navigation_steps": 128,
+    "worker_seconds": 120,
+    "campaign_seconds": 900,
+    "mlx_memory_gib": 1,
+    "minimum_available_gib": 1,
+    "maximum_new_swap_mib": 256,
+    "selection": "All prespecified final checkpoints; no best-seed selection or extension to obtain a positive result.",
+    "splits": "Fresh training stream; independent fixed validation stream; fit/test probe histories have distinct fixed seeds and balanced endpoints; test scoring only at endpoint plus recorded untrained control.",
+    "primary_metrics": [
+      "held-out action-conditioned sensory MSE",
+      "cross-history coordinate R2",
+      "frozen fitted-controller goal reach rate",
+      "full-state neural distance correlation with graph and Euclidean reference distances"
+    ],
+    "claim_limits": "New small GRU range-sensor pilot, not legacy pRNN replication, policy-gradient training, confirmatory study, or biological mechanism evidence. Fitted controller uses supervised shortest-path action values after representation training.",
+    "world": "one_door_retextured",
+    "seed": 0,
+    "model": "gru"
+  },
+  "optimizer_state_keys": [
+    "step",
+    "learning_rate",
+    "encoder.weight.m",
+    "encoder.weight.v",
+    "encoder.bias.m",
+    "encoder.bias.v",
+    "core.Wx.m",
+    "core.Wx.v",
+    "core.Wh.m",
+    "core.Wh.v",
+    "core.b.m",
+    "core.b.v",
+    "core.bhn.m",
+    "core.bhn.v",
+    "forecast.weight.m",
+    "forecast.weight.v",
+    "forecast.bias.m",
+    "forecast.bias.v",
+    "output.weight.m",
+    "output.weight.v",
+    "output.bias.m",
+    "output.bias.v",
+    "mlx_random_state"
+  ]
+}

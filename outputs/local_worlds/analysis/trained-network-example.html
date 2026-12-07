@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A trained-network result: prediction, representation, and behavior</title>
+<style>
+:root{color-scheme:light dark;--foreground:CanvasText;--border:color-mix(in srgb,CanvasText 18%,transparent);--viz-series-1:light-dark(#0072b2,#66bfff);--viz-series-2:light-dark(#bd5700,#ffb66a)}
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;color:var(--foreground);background:transparent}
+h2{font-weight:500;margin:0 0 8px}p{margin:8px 0}.detail{color:color-mix(in srgb,CanvasText 78%,transparent)}
+figure{margin:10px 0}.plot{width:100%}.plot svg{display:block;width:100%;overflow:visible}
+.plot text{fill:var(--foreground);font-size:12px;font-weight:400}.plot .metric{font-weight:500}
+figcaption{margin-top:12px}
+</style>
+</head>
+<body>
+<main id="trained-network-example">
+<h2>Better decoding, worse routing</h2>
+<p class="detail">One-door world with no texture variation · 3 seeds per model</p>
+<figure aria-label="Three comparisons of trained GRU and current-input models in the texture-aliased one-door world">
+<div class="plot" id="prediction"></div>
+<div class="plot" id="representation"></div>
+<div class="plot" id="behavior"></div>
+<figcaption class="detail">Lines: model means. Small marks: individual seeds. Routing uses a frozen supervised controller, 32 trials per network. Exploratory, one fixed world.</figcaption>
+</figure>
+</main>
+<script type="application/json" id="network-example-data">
+{"source":"outputs/local_worlds/analysis/network_results.csv","world":"one_door_aliased","models":[{"name":"GRU","values":{"mse":[0.01661684922873974,0.016836080700159073,0.017006434500217438],"r2":[0.5692487670887134,0.611175419553917,0.565517556164921],"success":[0.53125,0.5625,0.59375]}},{"name":"Current input","values":{"mse":[0.025331059470772743,0.02587573044002056,0.02582094445824623],"r2":[0.3852947380313033,0.3829309192267384,0.3880516574694509],"success":[0.75,0.75,0.75]}}]}
+</script>
+<script>
+(() => {
+ const root=document.getElementById('trained-network-example');
+ const data=JSON.parse(document.getElementById('network-example-data').textContent);
+ const ns='http://www.w3.org/2000/svg';
+ const specs=[
+  {id:'prediction',key:'mse',title:'Sensory prediction error · lower is better',axis:'Held-out mean squared error',fmt:x=>x.toFixed(4)},
+  {id:'representation',key:'r2',title:'Position decoding · higher is better',axis:'Coordinate R²',fmt:x=>x.toFixed(3),ceiling:1},
+  {id:'behavior',key:'success',title:'Goal reach · higher is better',axis:'Successful trials (%)',fmt:x=>(100*x).toFixed(2)+'%',ceiling:1}
+ ];
+ const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+ const element=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n;};
+ function draw(spec){
+  const box=root.querySelector('#'+spec.id),width=box.clientWidth,height=160;
+  const left=100,right=70,top=39,bottom=113;
+  const observed=data.models.flatMap(m=>m.values[spec.key]);
+  const maximum=spec.ceiling||Math.ceil(Math.max(...observed)*1.12*1000)/1000;
+  const x=v=>left+(width-left-right)*v/maximum;
+  const svg=element('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':spec.title});
+  svg.append(element('title',{},spec.title));
+  svg.append(element('desc',{},data.models.map(m=>`${m.name}: mean ${spec.fmt(mean(m.values[spec.key]))}, three trained networks`).join('. ')));
+  svg.append(element('text',{x:0,y:18,class:'metric'},spec.title));
+  const frame=element('rect',{x:left,y:top,width:width-left-right,height:bottom-top,fill:'none',stroke:'var(--border)','data-chart-frame':''});svg.append(frame);
+  const ticks=width<500?2:3;
+  for(let i=0;i<=ticks;i++){
+   const value=maximum*i/ticks,xx=x(value);
+   if(i>0&&i<ticks)svg.append(element('line',{x1:xx,x2:xx,y1:top,y2:bottom,stroke:'var(--border)'}));
+   const label=spec.key==='success'?String(Math.round(value*100)):spec.key==='r2'?value.toFixed(2):value.toFixed(3);
+   svg.append(element('text',{x:xx,y:bottom+18,'text-anchor':i===0?'start':i===ticks?'end':'middle'},label));
+  }
+  data.models.forEach((m,i)=>{
+   const yy=57+i*37,color=`var(--viz-series-${i+1})`,values=m.values[spec.key],avg=mean(values);
+   svg.append(element('text',{x:left-10,y:yy+4,'text-anchor':'end'},m.name));
+   svg.append(element('rect',{x:left,y:yy-6,width:Math.max(0,x(avg)-left),height:12,fill:color,opacity:0.24}));
+   svg.append(element('line',{x1:x(avg),x2:x(avg),y1:yy-10,y2:yy+10,stroke:color,'stroke-width':3}));
+   values.forEach((v,j)=>{
+    const cy=yy+(j-1)*6,mark=i===0?element('circle',{cx:x(v),cy,r:3.5,fill:color}):element('rect',{x:x(v)-3.5,y:cy-3.5,width:7,height:7,fill:color});
+    svg.append(mark);
+   });
+   svg.append(element('text',{x:Math.min(width-3,x(Math.max(...values))+13),y:yy+4},spec.fmt(avg)));
+  });
+  svg.append(element('text',{x:(left+width-right)/2,y:height-3,'text-anchor':'middle',class:'axis-title','data-axis':'x'},spec.axis));
+  box.replaceChildren(svg);
+ }
+ const observer=new ResizeObserver(()=>specs.forEach(draw));observer.observe(root);specs.forEach(draw);
+})();
+</script>
+</body>
+</html>

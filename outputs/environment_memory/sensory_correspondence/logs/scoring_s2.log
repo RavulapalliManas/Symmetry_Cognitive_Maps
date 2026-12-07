@@ -1,0 +1,56 @@
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:46: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(deg@markov,deg,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:46: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(deg@markov,deg,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:46: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(deg@markov,deg,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:50: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(symmetric@v,v*eig,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:50: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(symmetric@v,v*eig,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/checkpoint_manifold/checkpoint_diffusion.py:50: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(symmetric@v,v*eig,atol=1e-12)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_replication.py:67: RuntimeWarning: divide by zero encountered in matmul
+  gram,cross=xb@xb.T,pred@xb.T
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_replication.py:67: RuntimeWarning: overflow encountered in matmul
+  gram,cross=xb@xb.T,pred@xb.T
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_replication.py:67: RuntimeWarning: invalid value encountered in matmul
+  gram,cross=xb@xb.T,pred@xb.T
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_score.py:305: RuntimeWarning: divide by zero encountered in matmul
+  w=solve(t.T@t+reg*np.eye(WIDTH),t.T@(y-y.mean()),assume_a="pos")
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_score.py:305: RuntimeWarning: overflow encountered in matmul
+  w=solve(t.T@t+reg*np.eye(WIDTH),t.T@(y-y.mean()),assume_a="pos")
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_score.py:305: RuntimeWarning: invalid value encountered in matmul
+  w=solve(t.T@t+reg*np.eye(WIDTH),t.T@(y-y.mean()),assume_a="pos")
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_score.py:306: RuntimeWarning: divide by zero encountered in matmul
+  v=(d[ids[test].ravel()]-xb.mean(0))@w+y.mean()
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_score.py:306: RuntimeWarning: overflow encountered in matmul
+  v=(d[ids[test].ravel()]-xb.mean(0))@w+y.mean()
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_score.py:306: RuntimeWarning: invalid value encountered in matmul
+  v=(d[ids[test].ravel()]-xb.mean(0))@w+y.mean()
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:63: RuntimeWarning: divide by zero encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:63: RuntimeWarning: overflow encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/pca_copy_transfer/pca_copy.py:63: RuntimeWarning: invalid value encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_score.py:311: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(pdist(pc),pdist(arrays[0]@vh[:12].T),atol=2e-9)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_score.py:311: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(pdist(pc),pdist(arrays[0]@vh[:12].T),atol=2e-9)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/correspondence_objective/correspondence_score.py:311: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(pdist(pc),pdist(arrays[0]@vh[:12].T),atol=2e-9)
+s2 981 complete
+s2 982 complete
+s2 983 complete
+s2 984 complete
+s2 985 complete
+s2 986 complete
+s2 987 complete
+s2 988 complete

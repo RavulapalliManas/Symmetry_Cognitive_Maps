@@ -1,0 +1,92 @@
+{
+  "step": 0,
+  "numpy_rng": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": 166110077734690349622093398695385059758,
+      "inc": 75832438150325598680414078138474848963
+    },
+    "has_uint32": 0,
+    "uinteger": 0
+  },
+  "config": {
+    "protocol": "local_worlds_L0_remaining_worlds_v1.1",
+    "question": "Does predictive training change history-dependent geometry and frozen-controller performance across connectivity and sensory controls?",
+    "worlds": [
+      "open",
+      "looped_branching",
+      "one_door_aliased"
+    ],
+    "models": [
+      "gru",
+      "current_input"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "updates": 600,
+    "checkpoints": [
+      0,
+      100,
+      300,
+      600
+    ],
+    "batch": 32,
+    "frames": 24,
+    "horizon": 3,
+    "hidden": 48,
+    "learning_rate": 0.002,
+    "mask_rate": 0.15,
+    "fit_probe_seed": 41000,
+    "test_probe_seed": 51000,
+    "probe_repeats": 4,
+    "ridge": 0.01,
+    "navigation_episodes": 32,
+    "navigation_steps": 128,
+    "worker_seconds": 120,
+    "campaign_seconds": 900,
+    "mlx_memory_gib": 1,
+    "minimum_available_gib": 1,
+    "maximum_new_swap_mib": 256,
+    "selection": "All prespecified final checkpoints; no best-seed selection or extension to obtain a positive result.",
+    "splits": "Fresh training stream; independent fixed validation stream; fit/test probe histories have distinct fixed seeds and balanced endpoints. Fixed cross-history coordinate diagnostics at all checkpoints; navigation at 0 and final. All terminal models retained; no selection.",
+    "primary_metrics": [
+      "held-out action-conditioned sensory MSE",
+      "cross-history coordinate R2",
+      "frozen fitted-controller goal reach rate",
+      "full-state neural distance correlation with graph and Euclidean reference distances"
+    ],
+    "claim_limits": "New small GRU range-sensor pilot, not legacy pRNN replication, policy-gradient training, confirmatory study, or biological mechanism evidence. Fitted controller uses supervised shortest-path action values after representation training.",
+    "extension_reason": "Complete the three already implemented world families: Euclidean/open baseline, loops in branching layout, and texture-information removal at fixed one-door connectivity. Same seeds, model sizes, updates and objectives as initial pilot. Added after initial pilot; exploratory.",
+    "world": "open",
+    "seed": 1,
+    "model": "gru"
+  },
+  "optimizer_state_keys": [
+    "step",
+    "learning_rate",
+    "encoder.weight.m",
+    "encoder.weight.v",
+    "encoder.bias.m",
+    "encoder.bias.v",
+    "core.Wx.m",
+    "core.Wx.v",
+    "core.Wh.m",
+    "core.Wh.v",
+    "core.b.m",
+    "core.b.v",
+    "core.bhn.m",
+    "core.bhn.v",
+    "forecast.weight.m",
+    "forecast.weight.v",
+    "forecast.bias.m",
+    "forecast.bias.v",
+    "output.weight.m",
+    "output.weight.v",
+    "output.bias.m",
+    "output.bias.v",
+    "mlx_random_state"
+  ]
+}

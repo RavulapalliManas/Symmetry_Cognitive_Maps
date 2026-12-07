@@ -1,0 +1,103 @@
+/private/tmp/correspondence.bXN5s9/source_manifold.py:93: RuntimeWarning: divide by zero encountered in matmul
+  return (x@x.T,q@x.T),1,"ok"
+/private/tmp/correspondence.bXN5s9/source_manifold.py:93: RuntimeWarning: overflow encountered in matmul
+  return (x@x.T,q@x.T),1,"ok"
+/private/tmp/correspondence.bXN5s9/source_manifold.py:93: RuntimeWarning: invalid value encountered in matmul
+  return (x@x.T,q@x.T),1,"ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0)+cross@weights
+/private/tmp/correspondence.bXN5s9/source_manifold.py:91: RuntimeWarning: divide by zero encountered in matmul
+  return (t@t.T,c@t.T),1,"ok"
+/private/tmp/correspondence.bXN5s9/source_manifold.py:91: RuntimeWarning: overflow encountered in matmul
+  return (t@t.T,c@t.T),1,"ok"
+/private/tmp/correspondence.bXN5s9/source_manifold.py:91: RuntimeWarning: invalid value encountered in matmul
+  return (t@t.T,c@t.T),1,"ok"
+/private/tmp/correspondence.bXN5s9/source_manifold.py:98: RuntimeWarning: divide by zero encountered in matmul
+  return (t@t.T,c@t.T),n,status
+/private/tmp/correspondence.bXN5s9/source_manifold.py:98: RuntimeWarning: overflow encountered in matmul
+  return (t@t.T,c@t.T),n,status
+/private/tmp/correspondence.bXN5s9/source_manifold.py:98: RuntimeWarning: invalid value encountered in matmul
+  return (t@t.T,c@t.T),n,status
+/private/tmp/correspondence.bXN5s9/source_manifold.py:90: RuntimeWarning: divide by zero encountered in matmul
+  t,c=(x-x.mean(0))@projection,(q-x.mean(0))@projection
+/private/tmp/correspondence.bXN5s9/source_manifold.py:90: RuntimeWarning: overflow encountered in matmul
+  t,c=(x-x.mean(0))@projection,(q-x.mean(0))@projection
+/private/tmp/correspondence.bXN5s9/source_manifold.py:90: RuntimeWarning: invalid value encountered in matmul
+  t,c=(x-x.mean(0))@projection,(q-x.mean(0))@projection
+s4 961 complete
+s4 962 complete
+s4 963 complete
+s4 964 complete
+s4 965 complete
+s4 966 complete
+s4 967 complete
+s4 968 complete
+s2 961 complete
+s2 962 complete
+s2 963 complete
+s2 964 complete
+s2 965 complete
+s2 966 complete
+s2 967 complete
+s2 968 complete
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+world       arm    method  min_folds  joint_seeds  median_shape_gain  worst_shape_gain  median_normalized_error  median_raw  median_source_shape  calibration_gate  mean_source_gap  max_source_gap  passes_retention
+   s2 reflected       PCA         10            8           0.041303         -0.044438                 0.865146    1.342837             0.875593              True         0.003320        0.007263              True
+   s2 reflected diffusion         10            8           0.135161          0.076626                 0.770831    0.862878             0.876862              True         0.007168        0.014092              True
+   s2 reflected    Isomap         10            8           0.026278         -0.028176                 0.893086    1.143477             0.744651              True         0.033420        0.086643              True
+   s2 reflected       RBF         10            8           0.076849         -0.006497                 0.852017    1.092472             0.978508              True         0.001780        0.004395              True
+   s2 reservoir       PCA          0            3           0.152028          0.129660                      NaN    0.808689             0.756103             False              NaN             NaN             False
+   s2 reservoir diffusion          0            3           0.090244          0.089164                      NaN    0.917837             0.616778             False              NaN             NaN             False
+   s2 reservoir    Isomap          0            3           0.037376          0.037342                      NaN    0.941160             0.553646             False              NaN             NaN             False
+   s2 reservoir       RBF          0            3           0.142222          0.141821                      NaN    0.975976             0.951255             False              NaN             NaN             False
+   s2   sensory       PCA          0            6          -0.047083         -0.085395                      NaN    0.672048             0.591679             False              NaN             NaN             False
+   s2   sensory diffusion          0            6          -0.122088         -0.160732                      NaN    0.735955             0.518451             False              NaN             NaN             False
+   s2   sensory    Isomap          0            6          -0.164456         -0.210771                      NaN    0.778307             0.463710             False              NaN             NaN             False
+   s2   sensory       RBF          0            6           0.096358          0.065437                      NaN    0.478048             0.756326             False              NaN             NaN             False
+   s2    shared       PCA         10            8          -0.040081         -0.043327                 0.420818    0.150614             0.927390              True         0.001894        0.003658             False
+   s2    shared diffusion         10            8          -0.045711         -0.055860                 0.418389    0.163373             0.919336              True         0.003761        0.005692             False
+   s2    shared    Isomap         10            8          -0.207951         -0.214721                 0.424966    0.427363             0.756966              True         0.005049        0.008203             False
+   s2    shared       RBF         10            8           0.010276          0.007289                 0.419031    0.048825             0.976648              True         0.001186        0.002229              True
+   s4 reflected       PCA         10            8          -0.016868         -0.039635                 0.947137    1.498574             0.937526             False         0.003431        0.005743             False
+   s4 reflected diffusion         10            8          -0.050594         -0.080205                 0.978489    1.722211             0.880249             False         0.004173        0.007091             False
+   s4 reflected    Isomap         10            8          -0.154382         -0.193802                 1.236076    1.809786             0.743053             False         0.005730        0.010097             False
+   s4 reflected       RBF         10            8           0.009755         -0.024177                 0.923633    1.294259             0.979118             False         0.002235        0.007479             False
+   s4 reservoir       PCA          5            8           0.010101         -0.035300                 0.883609    0.956292             0.842615             False         0.006571        0.012488             False
+   s4 reservoir diffusion          5            8           0.057552          0.025617                 0.820589    0.920300             0.726000             False         0.022277        0.047733             False
+   s4 reservoir    Isomap          5            8          -0.028834         -0.059707                 0.871633    1.156217             0.713096             False         0.027171        0.066459             False
+   s4 reservoir       RBF          5            8           0.062867          0.036562                 0.877093    0.845720             0.938108             False         0.006058        0.018981             False
+   s4   sensory       PCA          4            8          -0.099607         -0.176798                      NaN    0.624944             0.622560             False              NaN             NaN             False
+   s4   sensory diffusion          4            8          -0.141556         -0.241541                      NaN    0.685395             0.566788             False              NaN             NaN             False
+   s4   sensory    Isomap          4            8          -0.185460         -0.218588                      NaN    0.775949             0.548500             False              NaN             NaN             False
+   s4   sensory       RBF          4            8           0.093931          0.035050                      NaN    0.370234             0.805514             False              NaN             NaN             False
+   s4    shared       PCA         10            8          -0.018388         -0.026243                 0.452170    0.132357             0.930912              True         0.004235        0.012157              True
+   s4    shared diffusion         10            8          -0.091456         -0.124306                 0.451994    0.265109             0.857371              True         0.008585        0.017298             False
+   s4    shared    Isomap         10            8          -0.200767         -0.223582                 0.474027    0.458820             0.745362              True         0.016224        0.047624             False
+   s4    shared       RBF         10            8           0.010909          0.006581                 0.458054    0.070748             0.967194              True         0.001827        0.004013              True

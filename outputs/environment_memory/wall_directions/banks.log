@@ -1,0 +1,31 @@
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: divide by zero encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: overflow encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: invalid value encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: divide by zero encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: overflow encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: invalid value encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+source-only reservoir selection {'fresh_centers': 0, 'fresh_mixtures': 0, 'original_fields': 0}
+1101 features complete
+1102 features complete
+1103 features complete
+1104 features complete
+1105 features complete
+1106 features complete
+1107 features complete
+1108 features complete
+1109 features complete
+1110 features complete
+1111 features complete
+1112 features complete

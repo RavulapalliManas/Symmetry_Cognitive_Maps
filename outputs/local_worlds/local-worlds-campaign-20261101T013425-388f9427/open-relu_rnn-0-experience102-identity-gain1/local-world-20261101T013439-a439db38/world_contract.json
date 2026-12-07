@@ -1,0 +1,19 @@
+{
+  "name": "open",
+  "states": 81,
+  "edges": 144,
+  "input_version": "local_edge_sensor_v1",
+  "obs_dim": 8,
+  "input_dim": 14,
+  "observation": "four reported allocentric blocked-edge bits; four one-hot tile colours; reported bits differ from transitions in the two visual-sham worlds",
+  "motion": "previous action one-hot (five); previous realized movement bit",
+  "actions": [
+    "east",
+    "north",
+    "west",
+    "south",
+    "stay"
+  ],
+  "policy": "uniform independent actions; symmetric transitions and uniform stationary occupancy",
+  "limits": "not egocentric vision, not legacy pRNN; no reward or coordinates supplied"
+}

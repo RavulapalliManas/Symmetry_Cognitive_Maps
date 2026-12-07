@@ -1,0 +1,199 @@
+{
+  "checked_date": "2026-10-31",
+  "purpose": "Primary methods for identifying which geometry a predictive representation acquires, how that geometry changes during learning and generation, and what would explain the change.",
+  "scope": "Eight primary research/method papers. Project tests below are proposed applications, not existing results or claims that the cited papers establish this project's mechanism.",
+  "sources": [
+    {
+      "id": "StachenfeldPredictiveMap2017",
+      "title": "The hippocampus as a predictive map",
+      "authors": "Kimberly L. Stachenfeld; Matthew M. Botvinick; Samuel J. Gershman",
+      "venue": "Nature Neuroscience 20, 1643-1653",
+      "date": "2017-10-02 online; corrected 2018-04-25",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1038/nn.4650",
+      "url": "https://www.nature.com/articles/nn.4650",
+      "full_text": "https://gershmanlab.com/pubs/Stachenfeld17.pdf",
+      "verified_primary_sections": "Full 13-page article; successor representation, obstacle/policy simulations, spectral regularization, and discussion of transfer limitations.",
+      "excerpt": "two physically adjacent states that predict divergent future states will have dissimilar representations",
+      "method_and_support": "The successor representation encodes discounted future occupancy under a behavioral policy. It distinguishes predictive accessibility from physical proximity and produces obstacle-, direction-, and policy-dependent spatial representations. Spectral components provide a candidate multiscale basis.",
+      "assumptions_and_limits": "A computational hypothesis, not proof that every predictive RNN learns an SR. The representation depends on policy and discount. Reward changes that alter the optimal policy can invalidate simple value transfer. In partial observability, position alone may not be a sufficient state.",
+      "falsifiable_project_use": "Compare held-out neural geometry against Euclidean, graph-shortest-path, and policy-specific successor predictions. Relocate a barrier or change policy while controlling probes; test which model predicts the resulting representational change."
+    },
+    {
+      "id": "CoifmanLafonDiffusion2006",
+      "title": "Diffusion maps",
+      "authors": "Ronald R. Coifman; Stéphane Lafon",
+      "venue": "Applied and Computational Harmonic Analysis 21(1), 5-30",
+      "date": "2006-06-19 online; 2006-07 issue",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1016/j.acha.2006.04.006",
+      "url": "https://doi.org/10.1016/j.acha.2006.04.006",
+      "full_text": "https://www.math.ucdavis.edu/~strohmer/courses/270/diffusion_maps.pdf",
+      "verified_primary_sections": "Full 26-page article; diffusion-distance construction, density-dependent normalization, and section 3.4 on the Laplace-Beltrami limit.",
+      "excerpt": "this normalization removes all influence of the density and recovers the Riemannian geometry of the data set",
+      "method_and_support": "Markov-operator eigenfunctions define coordinates preserving diffusion distances at chosen timescales. Normalization determines whether the operator reflects sampling density or approximates underlying manifold geometry in the stated asymptotic setting.",
+      "assumptions_and_limits": "Finite data, kernel bandwidth, neighborhood graph, boundaries, noise, and normalization affect recovery. A random walk constructed from neural similarity is not automatically the animal's behavioral transition process. Standard symmetric constructions discard directed flow.",
+      "falsifiable_project_use": "Construct neural-neighborhood and environment-transition operators separately. Compare density-sensitive and density-corrected estimates under matched occupancy. A geometric effect that disappears after resampling may reflect visitation density rather than changed representational organization."
+    },
+    {
+      "id": "KriegeskorteRSA2008",
+      "title": "Representational similarity analysis – connecting the branches of systems neuroscience",
+      "authors": "Nikolaus Kriegeskorte; Marieke Mur; Peter Bandettini",
+      "venue": "Frontiers in Systems Neuroscience 2, article 4",
+      "date": "2008-11-24",
+      "status": "Peer-reviewed original research article",
+      "doi": "10.3389/neuro.06.004.2008",
+      "url": "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/neuro.06.004.2008/full",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2605405/",
+      "verified_primary_sections": "Full publisher article; RDM construction, second-order isomorphism, model comparisons, visualization, and inference.",
+      "excerpt": "the match of dissimilarity matrices",
+      "method_and_support": "Representational dissimilarity matrices compare relations among matched conditions without requiring neuron-to-neuron correspondence. Candidate model RDMs operationalize competing accounts of what distinctions a population represents.",
+      "assumptions_and_limits": "Results depend on conditions, metric, normalization, noise, and inference. RDM similarity establishes relational resemblance, not identical information, circuit mechanism, transition dynamics, or causal behavioral use. A two-dimensional MDS picture is an additional approximation.",
+      "falsifiable_project_use": "At every checkpoint use identical held-out trajectories. Compare neural RDMs with sensory, Euclidean, geodesic, successor, heading, cue-history, and task-value models. Evaluate predictions on held-out conditions rather than selecting a model from its visualization."
+    },
+    {
+      "id": "KornblithCKA2019",
+      "title": "Similarity of Neural Network Representations Revisited",
+      "authors": "Simon Kornblith; Mohammad Norouzi; Honglak Lee; Geoffrey Hinton",
+      "venue": "Proceedings of the 36th International Conference on Machine Learning, PMLR 97, 3519-3529",
+      "date": "2019",
+      "status": "Peer-reviewed conference paper",
+      "doi": null,
+      "url": "https://proceedings.mlr.press/v97/kornblith19a.html",
+      "full_text": "https://proceedings.mlr.press/v97/kornblith19a/kornblith19a.pdf",
+      "verified_primary_sections": "Full 11-page paper; section 2 invariances, section 3 CKA construction, Table 1, and network comparisons.",
+      "excerpt": "invariant to orthogonal transformation and isotropic scaling, but not invertible linear transformation",
+      "method_and_support": "CKA compares centered similarity structures on the same examples. Linear CKA tolerates rotations and global rescaling while retaining sensitivity to changes hidden by arbitrary invertible alignment. The paper proves a high-dimensional degeneracy for fully invertible-invariant comparisons.",
+      "assumptions_and_limits": "A descriptive similarity index conditional on the probe distribution and kernel. It does not identify task-relevant dimensions or dynamical equivalence. Global rescaling is deliberately removed and must be measured separately when gain matters.",
+      "falsifiable_project_use": "Build checkpoint-by-checkpoint and seed-by-seed CKA matrices on shared probes. Ask whether learning converges to common geometry before or after memory and behavior improve; report absolute activity scale and task decoding alongside CKA."
+    },
+    {
+      "id": "WilliamsShape2021",
+      "title": "Generalized Shape Metrics on Neural Representations",
+      "authors": "Alex H. Williams; Erin Kunz; Simon Kornblith; Scott W. Linderman",
+      "venue": "Advances in Neural Information Processing Systems 34, 4738-4750",
+      "date": "2021-12",
+      "status": "Peer-reviewed conference paper",
+      "doi": null,
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/252a3dbaeb32e7690242ad3b556e626b-Abstract.html",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10760997/",
+      "verified_primary_sections": "Full conference paper; sections 2.3-2.5 on transformation groups, partial whitening, Procrustes metrics, and sample-size dependence.",
+      "excerpt": "defining a broad family of metric spaces that quantify representational dissimilarity",
+      "method_and_support": "Treats representations as equivalent under explicitly chosen transformations and derives proper distances on the resulting shape spaces. Partial whitening connects orthogonal alignment with more permissive linear invariance; sample size relative to feature dimension affects estimates.",
+      "assumptions_and_limits": "Equivalence is a scientific choice: removing an anisotropic deformation may remove the learning effect of interest. Full whitening can be unstable or degenerate with insufficient samples. Matching state clouds does not establish matching vector fields.",
+      "falsifiable_project_use": "Compare checkpoints with rotation-only Procrustes and a prespecified whitening sensitivity analysis. Fit alignment on one trajectory set and test on another. Distinguish coordinate rotation from altered distances, factor separation, and action-conditioned flow."
+    },
+    {
+      "id": "GardnerTorus2022",
+      "title": "Toroidal topology of population activity in grid cells",
+      "authors": "Richard J. Gardner; Erik Hermansen; Marius Pachitariu; Yoram Burak; Nils A. Baas; Benjamin A. Dunn; May-Britt Moser; Edvard I. Moser",
+      "venue": "Nature 602(7895), 123-128",
+      "date": "2022-01-12 online; 2022-02-03 issue",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1038/s41586-021-04268-7",
+      "url": "https://www.nature.com/articles/s41586-021-04268-7",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8810387/",
+      "full_text_xml": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8810387/fullTextXML",
+      "verified_primary_sections": "Full article and methods, including preprocessing, persistent cohomology, cohomological decoding, state/environment comparisons, and model qualifications.",
+      "excerpt": "the findings do not exclude co-existing feedforward mechanisms",
+      "method_and_support": "Persistent cohomology and decoded circular coordinates identify toroidal grid-module population structure across environments and sleep states. Stable organization across these conditions provides evidence beyond a visually toroidal embedding.",
+      "assumptions_and_limits": "Topology depends on sampling and preprocessing. Torus topology alone is compatible with multiple mechanisms; cross-condition invariance strengthens the tested attractor account without identifying unique wiring. Grid-module topology is not simply arena topology.",
+      "falsifiable_project_use": "Test prespecified topology on neural point clouds across checkpoints and generation, with coverage, dimensionality, preprocessing, and shuffle controls. Require persistent features and held-out decoded-coordinate prediction, not a ring or torus drawn by a two-dimensional embedding."
+    },
+    {
+      "id": "BernardiAbstraction2020",
+      "title": "The Geometry of Abstraction in the Hippocampus and Prefrontal Cortex",
+      "authors": "Silvia Bernardi; Marcus K. Benna; Mattia Rigotti; Jérôme Munuera; Stefano Fusi; C. Daniel Salzman",
+      "venue": "Cell 183(4), 954-967.e21",
+      "date": "2020-10-14 online; 2020-11-12 issue",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1016/j.cell.2020.09.031",
+      "url": "https://doi.org/10.1016/j.cell.2020.09.031",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8451959/",
+      "author_pdf": "https://www.matrig.net/publications/articles/bernardi2020.pdf",
+      "verified_primary_sections": "Full 22,254-word article and methods; CCGP, parallelism score, dimensionality, decoder assumptions, and conservative random-control models.",
+      "excerpt": "high parallelism scores for multiple variables do not guarantee good generalization",
+      "method_and_support": "Cross-condition generalization performance tests whether a variable can be decoded in combinations excluded from training. Parallel coding directions describe a related geometric feature. Abstraction and high-dimensional mixed selectivity can coexist.",
+      "assumptions_and_limits": "Held-out trials are not held-out conditions. Parallelism is not equivalent to CCGP; noise geometry and nonorthogonal coding directions can impair generalization. Linear-decoder abstraction is an operational definition, not proof of causal use.",
+      "falsifiable_project_use": "Train a cue-identity or task-context decoder in selected positions, headings, needs, or environments; test on withheld combinations. Track CCGP and parallelism separately across learning and generation, alongside matched decoding and behavior."
+    },
+    {
+      "id": "SussilloBarakDynamics2013",
+      "title": "Opening the Black Box: Low-Dimensional Dynamics in High-Dimensional Recurrent Neural Networks",
+      "authors": "David Sussillo; Omri Barak",
+      "venue": "Neural Computation 25(3), 626-649",
+      "date": "2013-03",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1162/NECO_a_00409",
+      "url": "https://doi.org/10.1162/NECO_a_00409",
+      "full_text": "https://web.stanford.edu/class/cs379c/archive/2016/calendar_invited_talks/articles/SussilloandBarakNC-13.pdf",
+      "alternate_full_text": "https://compneurojc.github.io/pdf/NECO_a_00409.pdf",
+      "verified_primary_sections": "Full 11,075-word paper; velocity-norm minimization, local-linearization conditions, slow manifolds, linear time-varying approximation tests, and structural perturbations.",
+      "excerpt": "the dynamics near a fixed point are approximately linear and thus easy to analyze",
+      "method_and_support": "Numerically locates fixed and slow points in trained RNNs, then tests local linearizations and interactions among these regions. Moving-average examples expose manifolds storing task variables and verify an approximate dynamical account against trajectories.",
+      "assumptions_and_limits": "Local approximations require their stated validity conditions; speed minima need not be fixed points. Search is not exhaustive. The analyzed input condition matters, and projected arrows can conceal state/history dependence or transverse instability.",
+      "falsifiable_project_use": "Use fixed/slow points as candidate mechanisms, then predict held-out perturbation trajectories under the actual input protocol. Compare aligned vector fields and action-conditioned transitions across checkpoints; state-cloud alignment alone is insufficient."
+    }
+  ],
+  "methodological_distinctions": [
+    {
+      "distinction": "Five meanings of geometry",
+      "statement": "Separate physical Euclidean geometry; accessible-path or transition geometry; neural metric geometry; topological invariants; and geometry supporting task generalization. Agreement among some of these is a result to explain, not a definition.",
+      "sources": ["StachenfeldPredictiveMap2017", "CoifmanLafonDiffusion2006", "GardnerTorus2022", "BernardiAbstraction2020"]
+    },
+    {
+      "distinction": "A representation's shape versus its dynamics",
+      "statement": "The same neural point cloud can support different temporal orderings, velocity fields, and downstream readouts. RSA, CKA, Procrustes, and topology characterize selected aspects of organization. Dynamical explanation requires predicting transitions and responses to interventions.",
+      "sources": ["KriegeskorteRSA2008", "KornblithCKA2019", "WilliamsShape2021", "SussilloBarakDynamics2013"]
+    },
+    {
+      "distinction": "A learned neural metric versus a data-analysis metric",
+      "statement": "A diffusion embedding built from chosen neural distances reflects those distance and kernel choices. It must not be interpreted as a learned environmental transition model without separate validation against environmental and behavioral transitions.",
+      "sources": ["CoifmanLafonDiffusion2006", "StachenfeldPredictiveMap2017"]
+    },
+    {
+      "distinction": "Learning trajectories versus differently sampled snapshots",
+      "statement": "A checkpoint comparison requires the same evaluation histories, initial-state protocol, and condition weighting. Otherwise apparent reorganization can reflect changed policy, occupancy, input history, or state coverage rather than changed encoding.",
+      "sources": ["StachenfeldPredictiveMap2017", "KornblithCKA2019", "WilliamsShape2021"]
+    },
+    {
+      "distinction": "What the invariance removes",
+      "statement": "Rotational alignment removes arbitrary basis orientation; global normalization removes gain; whitening can remove anisotropic expansion. Choose invariances before examining results and retain separate measurements of discarded quantities when they are biologically relevant.",
+      "sources": ["KornblithCKA2019", "WilliamsShape2021"]
+    }
+  ],
+  "proposed_project_workflow": [
+    {
+      "step": "Construct a common probe bank",
+      "details": "Cross physical position, heading, action, cue history, delay, and internal/task state as supported by the model. Replay the identical held-out histories through every frozen checkpoint and seed. Keep a separate free-policy evaluation to measure experience selection. Avoid treating every time step as an independent replicate."
+    },
+    {
+      "step": "Fit competing geometry models",
+      "details": "Predict neural pairwise relations using sensory similarity, Euclidean distance, accessible-path distance, policy-specific multistep transitions, successor features, and task variables. Select predictive horizons and regularization on training probes; evaluate held-out episodes, locations, or condition combinations. Report unique predictive improvement rather than only a visually plausible map."
+    },
+    {
+      "step": "Track reorganization through learning",
+      "details": "Compute model-fit trajectories, checkpoint CKA, rotation-only shape distances, factor separability, participation dimension, cue retention, and behavioral outcomes on common probes. Quantify across-seed uncertainty. Test whether graph/task organization precedes useful memory and generalization or merely accompanies improved prediction."
+    },
+    {
+      "step": "Validate topology and generation separately",
+      "details": "Compare online and generated states using identical preprocessing and reference coordinates fitted on training data. Evaluate coverage, persistent features, held-out coordinate decoding, transition errors, and directional flow. Matching occupancy, topology, or shape does not establish faithful generation."
+    },
+    {
+      "step": "Intervene on the proposed organizing cause",
+      "details": "Manipulate accessible transitions, sampling policy, predictive horizon, or task relevance while preserving other factors as far as the experimental design permits. Test prespecified changes in held-out geometry and downstream behavior. Quantify sensory and occupancy changes rather than assuming an intervention isolates geometry."
+    },
+    {
+      "step": "Test a dynamical explanation",
+      "details": "From candidate fixed/slow structures and local trajectory dynamics, predict held-out perturbation transport and recovery. Compare input, recurrent-state, and readout interventions. A mechanism should explain when relevant distinctions are written, retained, transformed, and used, including failures under changed environments."
+    }
+  ],
+  "not_established_by_descriptive_geometry": [
+    "A ring, torus, fold, or cluster in a low-dimensional plot proves the corresponding topology in the original neural population.",
+    "An environmental manifold and a neural population manifold have identical topology.",
+    "High CKA or aligned neural geometry implies dynamical equivalence or a shared circuit mechanism.",
+    "Good cue decoding on held-out trials demonstrates abstraction across novel task conditions.",
+    "A standard symmetric distance or reversible diffusion operator identifies directional policy or probability current.",
+    "A geometry learned by a predictive network is necessarily a successor representation."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "seed": 1103,
+  "topology": "open",
+  "horizon": 1,
+  "metadata": [
+    {
+      "step": 0,
+      "initial": "f2a460e5c3a2f798ced0f7625353b6c36902db0a0cf601073bb21b24fbec81d7",
+      "weights": "f2a460e5c3a2f798ced0f7625353b6c36902db0a0cf601073bb21b24fbec81d7",
+      "tape": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_blocked": 0,
+      "horizon_mse": [
+        0.014196226373314857,
+        0.09446544200181961,
+        0.12128057330846786,
+        0.12442588806152344,
+        0.1303630769252777
+      ]
+    },
+    {
+      "step": 150,
+      "initial": "f2a460e5c3a2f798ced0f7625353b6c36902db0a0cf601073bb21b24fbec81d7",
+      "weights": "07a4cd91ffc9dd2e84e6896ebb482fb4c4ec6e4dd85affbcba6c2a429bc85e44",
+      "tape": "8f1845508e98a667840d371b926f8b216f45352a71b7993fe485f05ec61377ec",
+      "observed_blocked": 0,
+      "horizon_mse": [
+        0.013928575441241264,
+        0.09513358026742935,
+        0.12564828991889954,
+        0.1314549595117569,
+        0.14042335748672485
+      ]
+    },
+    {
+      "step": 600,
+      "initial": "f2a460e5c3a2f798ced0f7625353b6c36902db0a0cf601073bb21b24fbec81d7",
+      "weights": "6cae1c0a893c97ea2a3ecce5c86416edf8d5ef29dd78fb9e643510cddc597984",
+      "tape": "601595d9899f0ca50e1358b0c071e23566636c84b88cb5277e92d3b8290ba972",
+      "observed_blocked": 0,
+      "horizon_mse": [
+        0.013198518194258213,
+        0.08142150938510895,
+        0.1101490780711174,
+        0.12942777574062347,
+        0.13584646582603455
+      ]
+    }
+  ],
+  "elapsed": 7.031085291993804
+}

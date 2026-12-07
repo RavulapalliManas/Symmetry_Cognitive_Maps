@@ -1,0 +1,132 @@
+{
+  "checked_utc": "2026-10-31T21:58:59.299969+00:00",
+  "source": "Vast.ai live authenticated CLI offers search; verified/rentable defaults, one GPU, reliability>0.98, 25 GiB storage, interruptible prices. Not reserved or invoiced.",
+  "offers": [
+    {
+      "id": 58281163,
+      "machine_id": 140809,
+      "gpu_name": "L4",
+      "gpu_ram": 23034,
+      "num_gpus": 1,
+      "min_bid": 0.19999999999999998,
+      "dph_total": 0.20694444444444443,
+      "storage_cost": 0.19999999999999998,
+      "reliability": 0.9897795,
+      "geolocation": "Switzerland, CH",
+      "inet_up_cost": 0.00390625,
+      "inet_down_cost": 0.0026041666666666665
+    },
+    {
+      "id": 20130144,
+      "machine_id": 37216,
+      "gpu_name": "RTX 3090",
+      "gpu_ram": 24576,
+      "num_gpus": 1,
+      "min_bid": 0.08,
+      "dph_total": 0.08462962962962962,
+      "storage_cost": 0.1333333333333333,
+      "reliability": 0.9941448,
+      "geolocation": "Czechia, CZ",
+      "inet_up_cost": 0.011999999999999999,
+      "inet_down_cost": 0.011999999999999999
+    },
+    {
+      "id": 45716572,
+      "machine_id": 56760,
+      "gpu_name": "A100 PCIE",
+      "gpu_ram": 81920,
+      "num_gpus": 1,
+      "min_bid": 0.2,
+      "dph_total": 0.20694444444444446,
+      "storage_cost": 0.19999999999999998,
+      "reliability": 0.9930938,
+      "geolocation": "United Kingdom, GB",
+      "inet_up_cost": 0.00390625,
+      "inet_down_cost": 0.0026041666666666665
+    }
+  ],
+  "counts": {
+    "scope": "Analytical counts, not measured GPU peaks or timings",
+    "sizes": [
+      {
+        "units": 48,
+        "recurrent_weights": 2304,
+        "FP32_recurrent_weights_bytes": 9216,
+        "four_FP32_training_buffers_bytes": 36864,
+        "relative_recurrent_compute_vs_500": 0.009216,
+        "one_hidden_activation_B8_T200_bytes": 307200
+      },
+      {
+        "units": 500,
+        "recurrent_weights": 250000,
+        "FP32_recurrent_weights_bytes": 1000000,
+        "four_FP32_training_buffers_bytes": 4000000,
+        "relative_recurrent_compute_vs_500": 1.0,
+        "one_hidden_activation_B8_T200_bytes": 3200000
+      },
+      {
+        "units": 1000,
+        "recurrent_weights": 1000000,
+        "FP32_recurrent_weights_bytes": 4000000,
+        "four_FP32_training_buffers_bytes": 16000000,
+        "relative_recurrent_compute_vs_500": 4.0,
+        "one_hidden_activation_B8_T200_bytes": 6400000
+      },
+      {
+        "units": 10000,
+        "recurrent_weights": 100000000,
+        "FP32_recurrent_weights_bytes": 400000000,
+        "four_FP32_training_buffers_bytes": 1600000000,
+        "relative_recurrent_compute_vs_500": 400.0,
+        "one_hidden_activation_B8_T200_bytes": 64000000
+      }
+    ],
+    "proposed_replication": {
+      "initialization_study_500": {
+        "conditions": 5,
+        "weight_seeds": 5,
+        "experience_streams": 2,
+        "arena_layouts": 2,
+        "runs": 100
+      },
+      "width_1000_core_replication": {
+        "conditions": 5,
+        "weight_seeds": 3,
+        "experience_streams": 2,
+        "arena_layouts": 1,
+        "runs": 30
+      },
+      "dense_10000_exploratory": {
+        "conditions": 2,
+        "weight_seeds": 3,
+        "experience_streams": 1,
+        "arena_layouts": 1,
+        "runs": 6
+      },
+      "factorized_10000_exploratory": {
+        "conditions": 1,
+        "weight_seeds": 3,
+        "experience_streams": 1,
+        "arena_layouts": 1,
+        "runs": 3
+      },
+      "core_runs": 139,
+      "mechanistic_extra_runs_500": {
+        "preselected_priors": 2,
+        "weight_seeds": 3,
+        "experience_streams": 2,
+        "extra_controls": 5,
+        "runs": 60
+      }
+    }
+  },
+  "status": "Design only. No rental, GPU benchmark or larger-network training performed.",
+  "proposed_structured_prior": {
+    "rank": 8,
+    "background_eigenvalue": 0.5,
+    "structured_mode_increment": 0.45,
+    "structured_eigenvalue": 0.95,
+    "input_alignment": "U=orth(W_in S), fixed random S without positions or task labels",
+    "scope": "Raw matrix eigenvalues only; the actual normalized-cell dynamics must be measured."
+  }
+}

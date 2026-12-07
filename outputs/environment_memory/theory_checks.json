@@ -1,0 +1,65 @@
+{
+  "scope": "Exact four-outcome illustration; not fitted or trained RNN evidence. A balanced context C is revealed by an initial cue, then future sensory targets are constant. N is independent noise. Reward is one iff final action equals C. The context-memory representation is feasible because the cue appeared in the available history.",
+  "outcomes": [
+    {
+      "context": 0,
+      "independent_noise": 0,
+      "probability": 0.25,
+      "future_sensory_target": 0
+    },
+    {
+      "context": 0,
+      "independent_noise": 1,
+      "probability": 0.25,
+      "future_sensory_target": 0
+    },
+    {
+      "context": 1,
+      "independent_noise": 0,
+      "probability": 0.25,
+      "future_sensory_target": 0
+    },
+    {
+      "context": 1,
+      "independent_noise": 1,
+      "probability": 0.25,
+      "future_sensory_target": 0
+    }
+  ],
+  "sensory_prediction_mse": {
+    "constant_representation": 0,
+    "context_memory_representation": 0
+  },
+  "memory_bits": {
+    "constant_representation": 0,
+    "context_memory_representation": 1
+  },
+  "expected_extrinsic_reward": {
+    "constant_action_0": 0.5,
+    "constant_action_1": 0.5,
+    "context_memory": 1.0,
+    "independent_noise_policy": 0.5
+  },
+  "intrinsic_information": {
+    "revealing_cue_observation_entropy_bits": 1.0,
+    "independent_noise_observation_entropy_bits": 1.0,
+    "revealing_cue_information_gain_bits": 1.0,
+    "independent_noise_information_gain_bits": 0.0
+  },
+  "memory_cost_tradeoff": "With objective E[reward] - beta H(Z), resolved context memory beats constant policy iff beta < 1/2, provided feasible encoders and exact optimization. This is a toy threshold, not a universal neural law.",
+  "checking_tradeoff": "A perfect one-step context check before final action with cost c and no discount is worthwhile for extrinsic reward iff c < 1/2.",
+  "verification": {
+    "reward_blind_half": true,
+    "reward_memory_one": true,
+    "noise_mi_zero": true,
+    "cue_mi_one": true
+  },
+  "source_files": {
+    "project5_symmetry/program/PROGRAM.md": "640a29f924afbe4636b0e6b9b7067d7997727461e3bcd50edd3e0aa98ff0d530",
+    "project5_symmetry/Report/overfolding_study_report.tex": "e0b833ac017f1144e3880269be1a6fe86b8841b0fc6cb76732b7c58357e4d715",
+    "project5_symmetry/experiments/symmetry_compression.py": "3829983364fd727a598617f4b87c8e3e19dd5f78dcc020708822c405b97aac37",
+    "project5_symmetry/analysis/ib_merge.py": "8bc8a7a33bf6a6c79b494df5cb0df5d3f32310f47d627c15f133199bcbe64fb6"
+  },
+  "git_head": "758020e8007f85ca1ba8556965a3116f72f7d4d9",
+  "evidence_control": "If the initial cue is removed and no other context evidence exists, no history-based architecture can exceed expected reward 0.5 under this balanced task."
+}

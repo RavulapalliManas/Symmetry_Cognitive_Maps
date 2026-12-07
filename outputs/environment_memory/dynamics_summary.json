@@ -1,0 +1,1783 @@
+{
+  "unit": "trained network; positions, headings and trials are within-network observations",
+  "fixed_point_protocol": {
+    "finder": "iterate",
+    "iterations": 1000,
+    "initial_states_per_position": 100,
+    "residual_norm_threshold": 0.0001,
+    "single_linkage_distance_fraction_of_median_hidden_norm": 0.01,
+    "scope": "sampled basin endpoints under constant view and action; not an exhaustive search",
+    "by_condition": [
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "n_positions": 160,
+        "n_ge2": 159,
+        "n_one_shared": 0,
+        "n_no_point": 0,
+        "n_room_pure": 159,
+        "n_converged": 15950,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "n_positions": 160,
+        "n_ge2": 44,
+        "n_one_shared": 115,
+        "n_no_point": 1,
+        "n_room_pure": 31,
+        "n_converged": 15900,
+        "n_init": 16000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "n_positions": 160,
+        "n_ge2": 0,
+        "n_one_shared": 160,
+        "n_no_point": 0,
+        "n_room_pure": 0,
+        "n_converged": 16000,
+        "n_init": 16000
+      }
+    ],
+    "warning": "Rotation actual pools two input maps; multiplicity there does not establish bistability of one map."
+  },
+  "fixed_point_sensitivity": {
+    "counts": [
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "iterate",
+        "cluster_fraction": 0.001,
+        "n_positions": 160,
+        "n_ge2": 159,
+        "n_converged": 15950,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "iterate",
+        "cluster_fraction": 0.01,
+        "n_positions": 160,
+        "n_ge2": 159,
+        "n_converged": 15950,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "iterate",
+        "cluster_fraction": 0.05,
+        "n_positions": 160,
+        "n_ge2": 159,
+        "n_converged": 15950,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "iterate",
+        "cluster_fraction": 0.1,
+        "n_positions": 160,
+        "n_ge2": 159,
+        "n_converged": 15950,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "speed",
+        "cluster_fraction": 0.001,
+        "n_positions": 160,
+        "n_ge2": 57,
+        "n_converged": 6391,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "speed",
+        "cluster_fraction": 0.01,
+        "n_positions": 160,
+        "n_ge2": 57,
+        "n_converged": 6391,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "speed",
+        "cluster_fraction": 0.05,
+        "n_positions": 160,
+        "n_ge2": 57,
+        "n_converged": 6391,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "speed",
+        "cluster_fraction": 0.1,
+        "n_positions": 160,
+        "n_ge2": 57,
+        "n_converged": 6391,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "union",
+        "cluster_fraction": 0.001,
+        "n_positions": 160,
+        "n_ge2": 159,
+        "n_converged": 22341,
+        "n_init": 32000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "union",
+        "cluster_fraction": 0.01,
+        "n_positions": 160,
+        "n_ge2": 159,
+        "n_converged": 22341,
+        "n_init": 32000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "union",
+        "cluster_fraction": 0.05,
+        "n_positions": 160,
+        "n_ge2": 159,
+        "n_converged": 22341,
+        "n_init": 32000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "actual",
+        "finder": "union",
+        "cluster_fraction": 0.1,
+        "n_positions": 160,
+        "n_ge2": 159,
+        "n_converged": 22341,
+        "n_init": 32000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "iterate",
+        "cluster_fraction": 0.001,
+        "n_positions": 160,
+        "n_ge2": 44,
+        "n_converged": 15900,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "iterate",
+        "cluster_fraction": 0.01,
+        "n_positions": 160,
+        "n_ge2": 44,
+        "n_converged": 15900,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "iterate",
+        "cluster_fraction": 0.05,
+        "n_positions": 160,
+        "n_ge2": 44,
+        "n_converged": 15900,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "iterate",
+        "cluster_fraction": 0.1,
+        "n_positions": 160,
+        "n_ge2": 43,
+        "n_converged": 15900,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "speed",
+        "cluster_fraction": 0.001,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 3203,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "speed",
+        "cluster_fraction": 0.01,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 3203,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "speed",
+        "cluster_fraction": 0.05,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 3203,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "speed",
+        "cluster_fraction": 0.1,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 3203,
+        "n_init": 16000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "union",
+        "cluster_fraction": 0.001,
+        "n_positions": 160,
+        "n_ge2": 44,
+        "n_converged": 19103,
+        "n_init": 32000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "union",
+        "cluster_fraction": 0.01,
+        "n_positions": 160,
+        "n_ge2": 44,
+        "n_converged": 19103,
+        "n_init": 32000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "union",
+        "cluster_fraction": 0.05,
+        "n_positions": 160,
+        "n_ge2": 44,
+        "n_converged": 19103,
+        "n_init": 32000
+      },
+      {
+        "dataset": "rotation",
+        "condition": "identical",
+        "finder": "union",
+        "cluster_fraction": 0.1,
+        "n_positions": 160,
+        "n_ge2": 43,
+        "n_converged": 19103,
+        "n_init": 32000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "iterate",
+        "cluster_fraction": 0.001,
+        "n_positions": 160,
+        "n_ge2": 0,
+        "n_converged": 16000,
+        "n_init": 16000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "iterate",
+        "cluster_fraction": 0.01,
+        "n_positions": 160,
+        "n_ge2": 0,
+        "n_converged": 16000,
+        "n_init": 16000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "iterate",
+        "cluster_fraction": 0.05,
+        "n_positions": 160,
+        "n_ge2": 0,
+        "n_converged": 16000,
+        "n_init": 16000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "iterate",
+        "cluster_fraction": 0.1,
+        "n_positions": 160,
+        "n_ge2": 0,
+        "n_converged": 16000,
+        "n_init": 16000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "speed",
+        "cluster_fraction": 0.001,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 10764,
+        "n_init": 16000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "speed",
+        "cluster_fraction": 0.01,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 10764,
+        "n_init": 16000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "speed",
+        "cluster_fraction": 0.05,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 10764,
+        "n_init": 16000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "speed",
+        "cluster_fraction": 0.1,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 10764,
+        "n_init": 16000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "union",
+        "cluster_fraction": 0.001,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 26764,
+        "n_init": 32000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "union",
+        "cluster_fraction": 0.01,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 26764,
+        "n_init": 32000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "union",
+        "cluster_fraction": 0.05,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 26764,
+        "n_init": 32000
+      },
+      {
+        "dataset": "translation",
+        "condition": "actual",
+        "finder": "union",
+        "cluster_fraction": 0.1,
+        "n_positions": 160,
+        "n_ge2": 1,
+        "n_converged": 26764,
+        "n_init": 32000
+      }
+    ],
+    "warning": "Stable-endpoint counts are robust to clustering fractions 0.001-0.05 (rotation identical 44/160; 43 at 0.1). Speed minimization also finds an additional unstable point in one translation probe; one iterated endpoint is not proof that no other fixed point exists."
+  },
+  "driven_open_geometry": {
+    "s1_axis": {
+      "n_networks": 10,
+      "local_PCA_dimension_k20": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": 5.0,
+        "median": 5.0,
+        "min": 5.0,
+        "max": 5.0
+      },
+      "slow_mode_overlap_over_active_null": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": 7.6477344755269865,
+        "median": 7.72305488627898,
+        "min": 6.798748842652479,
+        "max": 8.038762745403877
+      },
+      "leading_10step_exponent_tangent": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": -0.1469778585521045,
+        "median": -0.1448855941155323,
+        "min": -0.1629021384948178,
+        "max": -0.1388776605680698
+      },
+      "leading_10step_exponent_normal": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": -0.31387464153142886,
+        "median": -0.3124236973906342,
+        "min": -0.3232215145541368,
+        "max": -0.3084872450122508
+      },
+      "n_tangent_slower_by_leading_exponent": 10,
+      "n_tangent_leading_exponent_negative": 10
+    },
+    "s1_full": {
+      "n_networks": 10,
+      "local_PCA_dimension_k20": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": 4.0,
+        "median": 4.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "slow_mode_overlap_over_active_null": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": 8.408565727733171,
+        "median": 8.467089224853055,
+        "min": 7.772268290555259,
+        "max": 8.781150924838656
+      },
+      "leading_10step_exponent_tangent": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": -0.12014267530577745,
+        "median": -0.12044928934958615,
+        "min": -0.1281065871973727,
+        "max": -0.113402067940468
+      },
+      "leading_10step_exponent_normal": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": -0.28767165403086153,
+        "median": -0.2876907403847525,
+        "min": -0.2977611013417111,
+        "max": -0.2733477169899824
+      },
+      "n_tangent_slower_by_leading_exponent": 10,
+      "n_tangent_leading_exponent_negative": 10
+    },
+    "s2_axis": {
+      "n_networks": 10,
+      "local_PCA_dimension_k20": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": 4.0,
+        "median": 4.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "slow_mode_overlap_over_active_null": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": 7.504326969056459,
+        "median": 7.510168215615213,
+        "min": 6.891596704285185,
+        "max": 8.051125366623486
+      },
+      "leading_10step_exponent_tangent": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": -0.1702952301088761,
+        "median": -0.17191156780446548,
+        "min": -0.1839034887305797,
+        "max": -0.1592577370792814
+      },
+      "leading_10step_exponent_normal": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": -0.34646747091243685,
+        "median": -0.3454723557123216,
+        "min": -0.3544551541135231,
+        "max": -0.3372725013081719
+      },
+      "n_tangent_slower_by_leading_exponent": 10,
+      "n_tangent_leading_exponent_negative": 10
+    },
+    "s2_full": {
+      "n_networks": 10,
+      "local_PCA_dimension_k20": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": 4.35,
+        "median": 4.0,
+        "min": 4.0,
+        "max": 5.0
+      },
+      "slow_mode_overlap_over_active_null": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": 7.840000773817513,
+        "median": 7.833032918787014,
+        "min": 7.432518466606787,
+        "max": 8.580803783309355
+      },
+      "leading_10step_exponent_tangent": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": -0.12549262421761312,
+        "median": -0.12546189323206605,
+        "min": -0.1329813032282157,
+        "max": -0.1138184156785124
+      },
+      "leading_10step_exponent_normal": {
+        "n": 10,
+        "n_finite": 10,
+        "mean": -0.29120318324173455,
+        "median": -0.29212703271228296,
+        "min": -0.2985719150950883,
+        "max": -0.2817666165401173
+      },
+      "n_tangent_slower_by_leading_exponent": 10,
+      "n_tangent_leading_exponent_negative": 10
+    }
+  },
+  "translation_memory": {
+    "n_networks": 8,
+    "half_lag_decoder_steps": {
+      "n": 8,
+      "n_finite": 8,
+      "mean": 14.61845301426452,
+      "median": 14.421820192417044,
+      "min": 13.942612719070196,
+      "max": 15.678851764230863
+    },
+    "W_leading_10step_efold_steps": {
+      "n": 8,
+      "n_finite": 8,
+      "mean": 2.3847875580332625,
+      "median": 2.3841286615502595,
+      "min": 2.3190801184133334,
+      "max": 2.460199706511577
+    },
+    "random_subspace_leading_10step_efold_steps": {
+      "n": 8,
+      "n_finite": 8,
+      "mean": 2.451486058924348,
+      "median": 2.4701028334409054,
+      "min": 2.36935562872877,
+      "max": 2.5041329481744916
+    },
+    "n_F1_declared_prediction_pass": 0,
+    "caution": "Decoder half-lag and perturbation e-fold are different observables. The mismatch rejects this fitted 10-step local account, not every transient-memory mechanism."
+  },
+  "heading_intervention": {
+    "round3": {
+      "clamp_counts": [
+        {
+          "arm": "base_rot",
+          "seed": "20",
+          "n_positions": 20,
+          "n_ge2": 7,
+          "n_room_pure": 5,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        },
+        {
+          "arm": "base_rot",
+          "seed": "21",
+          "n_positions": 20,
+          "n_ge2": 8,
+          "n_room_pure": 7,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        },
+        {
+          "arm": "base_rot",
+          "seed": "22",
+          "n_positions": 20,
+          "n_ge2": 4,
+          "n_room_pure": 4,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        },
+        {
+          "arm": "base_rot",
+          "seed": "23",
+          "n_positions": 20,
+          "n_ge2": 5,
+          "n_room_pure": 2,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        },
+        {
+          "arm": "base_rot",
+          "seed": "24",
+          "n_positions": 20,
+          "n_ge2": 4,
+          "n_room_pure": 3,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        },
+        {
+          "arm": "base_rot",
+          "seed": "25",
+          "n_positions": 20,
+          "n_ge2": 3,
+          "n_room_pure": 2,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        },
+        {
+          "arm": "hdwalk",
+          "seed": "20",
+          "n_positions": 20,
+          "n_ge2": 0,
+          "n_room_pure": 0,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        },
+        {
+          "arm": "hdwalk",
+          "seed": "21",
+          "n_positions": 20,
+          "n_ge2": 0,
+          "n_room_pure": 0,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        },
+        {
+          "arm": "hdwalk",
+          "seed": "22",
+          "n_positions": 20,
+          "n_ge2": 0,
+          "n_room_pure": 0,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        },
+        {
+          "arm": "hdwalk",
+          "seed": "23",
+          "n_positions": 20,
+          "n_ge2": 0,
+          "n_room_pure": 0,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        },
+        {
+          "arm": "hdwalk",
+          "seed": "24",
+          "n_positions": 20,
+          "n_ge2": 1,
+          "n_room_pure": 0,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        },
+        {
+          "arm": "hdwalk",
+          "seed": "25",
+          "n_positions": 20,
+          "n_ge2": 0,
+          "n_room_pure": 0,
+          "frac_inits_converged": 1.0,
+          "paired_wilcoxon_p_exact_n_ge2": null
+        }
+      ],
+      "mean_room_decoding": {
+        "base_rot": 0.9952038389249753,
+        "hdwalk": 0.5178743025678795
+      },
+      "warning": "The no-cue decorrelation arm loses room identifiability; it cannot isolate heading correlation."
+    },
+    "round4": {
+      "variant_i": {
+        "n_pairs": 6,
+        "seeds": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "left": "cue",
+        "right": "cue_hdwalk",
+        "left_values": [
+          6.0,
+          8.0,
+          4.0,
+          6.0,
+          6.0,
+          8.0
+        ],
+        "right_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_left_greater": 6,
+        "n_left_less": 0,
+        "wilcoxon_exact_two_sided_p": 0.03125
+      },
+      "variant_ii": {
+        "n_pairs": 6,
+        "seeds": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "left": "cue",
+        "right": "cue_hdwalk",
+        "left_values": [
+          3.0,
+          8.0,
+          1.0,
+          5.0,
+          4.0,
+          6.0
+        ],
+        "right_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_left_greater": 6,
+        "n_left_less": 0,
+        "wilcoxon_exact_two_sided_p": 0.03125
+      },
+      "by_arm_variant": [
+        {
+          "arm": "cue",
+          "variant": "i",
+          "n_positions": 120,
+          "n_ge2": 38,
+          "n_room_pure": 35,
+          "n_one_shared": 82
+        },
+        {
+          "arm": "cue",
+          "variant": "ii",
+          "n_positions": 120,
+          "n_ge2": 27,
+          "n_room_pure": 21,
+          "n_one_shared": 93
+        },
+        {
+          "arm": "cue",
+          "variant": "iii",
+          "n_positions": 120,
+          "n_ge2": 120,
+          "n_room_pure": 119,
+          "n_one_shared": 0
+        },
+        {
+          "arm": "cue_hdwalk",
+          "variant": "i",
+          "n_positions": 120,
+          "n_ge2": 0,
+          "n_room_pure": 0,
+          "n_one_shared": 120
+        },
+        {
+          "arm": "cue_hdwalk",
+          "variant": "ii",
+          "n_positions": 120,
+          "n_ge2": 0,
+          "n_room_pure": 0,
+          "n_one_shared": 120
+        },
+        {
+          "arm": "cue_hdwalk",
+          "variant": "iii",
+          "n_positions": 120,
+          "n_ge2": 120,
+          "n_room_pure": 120,
+          "n_one_shared": 0
+        }
+      ],
+      "room_decoding": [
+        {
+          "arm": "cue",
+          "mean": 0.9975357325225418,
+          "min": 0.9960729104919976,
+          "max": 0.9981981981981982
+        },
+        {
+          "arm": "cue_hdwalk",
+          "mean": 0.9946233177468661,
+          "min": 0.9919235328986368,
+          "max": 0.9963430374300876
+        }
+      ],
+      "Q": [
+        {
+          "arm": "cue",
+          "mean": 0.98535526421386,
+          "min": 0.9836145829224444,
+          "max": 0.986561209092048
+        },
+        {
+          "arm": "cue_hdwalk",
+          "mean": 0.9738743794326127,
+          "min": 0.9675657954042532,
+          "max": 0.9775933094584242
+        }
+      ],
+      "warning": "Cue control maintains room decoding, but dynamics are probed under noise-free clamped input that contradicts the other room's cue; map quality is slightly lower after decorrelation. This supports a training-statistics effect in this protocol, not a universal attractor law."
+    }
+  },
+  "intrinsic_dimension": {
+    "rotation_all": {
+      "n_networks": 8,
+      "added_dimension": {
+        "n": 8,
+        "n_finite": 8,
+        "mean": -0.14071306926003949,
+        "median": -0.1417849348045329,
+        "min": -0.18802411407463432,
+        "max": -0.08913687916711265
+      },
+      "room_A_dimension": {
+        "n": 8,
+        "n_finite": 8,
+        "mean": 1.8185291825052894,
+        "median": 1.823222440736098,
+        "min": 1.779425962192774,
+        "max": 1.8695933576951957
+      },
+      "union_dimension": {
+        "n": 8,
+        "n_finite": 8,
+        "mean": 1.6751375008036224,
+        "median": 1.6699910178122201,
+        "min": 1.632895549877838,
+        "max": 1.7238712108976952
+      }
+    },
+    "translation_all": {
+      "n_networks": 8,
+      "added_dimension": {
+        "n": 8,
+        "n_finite": 8,
+        "mean": 4.6697992033772895e-05,
+        "median": -0.005779456921445687,
+        "min": -0.0386005454525866,
+        "max": 0.060908114753241926
+      },
+      "room_A_dimension": {
+        "n": 8,
+        "n_finite": 8,
+        "mean": 1.5689231875346121,
+        "median": 1.5727118960743232,
+        "min": 1.515541666769714,
+        "max": 1.6225744619587856
+      },
+      "union_dimension": {
+        "n": 8,
+        "n_finite": 8,
+        "mean": 1.5652843601722481,
+        "median": 1.5705561240507195,
+        "min": 1.4813873647940083,
+        "max": 1.6197586283403658
+      }
+    },
+    "translation_lag_gt30": {
+      "n_networks": 8,
+      "added_dimension": {
+        "n": 8,
+        "n_finite": 8,
+        "mean": -0.011313118934610341,
+        "median": -0.005040283680611774,
+        "min": -0.06617977756138879,
+        "max": 0.045183077599322524
+      },
+      "room_A_dimension": {
+        "n": 8,
+        "n_finite": 8,
+        "mean": 1.565670690581508,
+        "median": 1.5665999110774251,
+        "min": 1.5304031596487278,
+        "max": 1.594776084270862
+      },
+      "union_dimension": {
+        "n": 8,
+        "n_finite": 8,
+        "mean": 1.5596578847598628,
+        "median": 1.5563114450999365,
+        "min": 1.5330937787647423,
+        "max": 1.5997625144472885
+      }
+    }
+  },
+  "declared_absolute_ID_prediction": {
+    "bar": "2-4 per single room and heading",
+    "n_single_room_heading_estimates": 192,
+    "n_below_2": 192,
+    "n_within_2_to_4": 0,
+    "outcome": "All 192 single-room heading estimates fall below the predeclared 2-4 interval. The saved summary emphasizes the added-ID clause and does not test this absolute-ID clause."
+  },
+  "dimension_caution": "TwoNN estimates local sampling dimension. A disjoint union of two equal-dimensional sheets has the same intrinsic dimension; added dimension near zero cannot establish that room information is absent. Negative added estimates and sub-2 single-room estimates warrant sampling/density/temporal-dependence controls; they are not negative physical dimension or a literal dimension theorem.",
+  "room_geometry_separation": {
+    "bins": [
+      {
+        "mode": "rotation",
+        "lag_lo": 1,
+        "lag_hi": 2,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 10.0,
+          "median": 10.0,
+          "min": 10.0,
+          "max": 10.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 4.775074309513168,
+          "median": 4.768017226958198,
+          "min": 4.6140539238482905,
+          "max": 4.90692318312314
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 4.775074309513168,
+          "median": 4.768017226958198,
+          "min": 4.6140539238482905,
+          "max": 4.90692318312314
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": -0.0974073756141797,
+          "median": -0.1902786930820018,
+          "min": -0.3053499929682648,
+          "max": 0.3367607507091832
+        }
+      },
+      {
+        "mode": "rotation",
+        "lag_lo": 3,
+        "lag_hi": 5,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 29.375,
+          "median": 29.5,
+          "min": 28.0,
+          "max": 31.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.6730324839263195,
+          "median": 3.6686579048324592,
+          "min": 3.440948951718826,
+          "max": 3.810467747501855
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.6730324839263195,
+          "median": 3.6686579048324592,
+          "min": 3.440948951718826,
+          "max": 3.810467747501855
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.0429610671694706,
+          "median": 0.037464441634969106,
+          "min": -0.1883619279762511,
+          "max": 0.3963275198143308
+        }
+      },
+      {
+        "mode": "rotation",
+        "lag_lo": 6,
+        "lag_hi": 10,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 55.5,
+          "median": 56.0,
+          "min": 50.0,
+          "max": 60.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.358475305172349,
+          "median": 3.373037000193139,
+          "min": 3.210626096342479,
+          "max": 3.4658012238703506
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.358475305172349,
+          "median": 3.373037000193139,
+          "min": 3.210626096342479,
+          "max": 3.4658012238703506
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.09733401684466624,
+          "median": 0.18764684320576558,
+          "min": -0.27459778085776,
+          "max": 0.3508482605557166
+        }
+      },
+      {
+        "mode": "rotation",
+        "lag_lo": 11,
+        "lag_hi": 15,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 48.875,
+          "median": 48.5,
+          "min": 42.0,
+          "max": 53.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.608919249569573,
+          "median": 3.6574276510425596,
+          "min": 3.3522243428147376,
+          "max": 3.774418198420189
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.608919249569573,
+          "median": 3.6574276510425596,
+          "min": 3.3522243428147376,
+          "max": 3.774418198420189
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.1631902829686656,
+          "median": 0.17193628232248453,
+          "min": -0.070332027585609,
+          "max": 0.2975671392600091
+        }
+      },
+      {
+        "mode": "rotation",
+        "lag_lo": 16,
+        "lag_hi": 20,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 47.875,
+          "median": 49.0,
+          "min": 40.0,
+          "max": 55.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.7589881709104254,
+          "median": 3.743420926667614,
+          "min": 3.610186420241912,
+          "max": 3.869257439376592
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.7589881709104254,
+          "median": 3.743420926667614,
+          "min": 3.610186420241912,
+          "max": 3.869257439376592
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.032579246391466615,
+          "median": 0.029011156632236152,
+          "min": -0.2200180968617499,
+          "max": 0.2460867029353438
+        }
+      },
+      {
+        "mode": "rotation",
+        "lag_lo": 21,
+        "lag_hi": 30,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 78.75,
+          "median": 77.0,
+          "min": 74.0,
+          "max": 89.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.531431375445427,
+          "median": 3.5388702555368248,
+          "min": 3.4147916027894687,
+          "max": 3.603729677289884
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.531431375445427,
+          "median": 3.5388702555368248,
+          "min": 3.4147916027894687,
+          "max": 3.603729677289884
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.2291812598410223,
+          "median": 0.2127579218015809,
+          "min": 0.1540842746546467,
+          "max": 0.3143907552223952
+        }
+      },
+      {
+        "mode": "rotation",
+        "lag_lo": 31,
+        "lag_hi": 50,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 130.375,
+          "median": 131.5,
+          "min": 122.0,
+          "max": 137.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.297499421195541,
+          "median": 3.3331819321441225,
+          "min": 3.177193516072045,
+          "max": 3.3824027483974337
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.297499421195541,
+          "median": 3.3331819321441225,
+          "min": 3.177193516072045,
+          "max": 3.3824027483974337
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.10468867813585131,
+          "median": 0.15201105626246936,
+          "min": -0.1562461446769237,
+          "max": 0.2816698196770922
+        }
+      },
+      {
+        "mode": "rotation",
+        "lag_lo": 51,
+        "lag_hi": 100,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 143.625,
+          "median": 144.0,
+          "min": 143.0,
+          "max": 144.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.227531475577713,
+          "median": 3.259596584715958,
+          "min": 3.1347650283514112,
+          "max": 3.2957131712853114
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.227531475577713,
+          "median": 3.259596584715958,
+          "min": 3.1347650283514112,
+          "max": 3.2957131712853114
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.08161281199946621,
+          "median": 0.11086758907587885,
+          "min": -0.0881815817135799,
+          "max": 0.2504666340683739
+        }
+      },
+      {
+        "mode": "rotation",
+        "lag_lo": 101,
+        "lag_hi": 1000000,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 140.875,
+          "median": 142.0,
+          "min": 138.0,
+          "max": 143.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.251282219230953,
+          "median": 3.276164587314027,
+          "min": 3.16119591586778,
+          "max": 3.318635470440832
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 3.251282219230953,
+          "median": 3.276164587314027,
+          "min": 3.16119591586778,
+          "max": 3.318635470440832
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.10279336193707113,
+          "median": 0.11607886530934525,
+          "min": -0.1231245707651138,
+          "max": 0.2213690759143454
+        }
+      },
+      {
+        "mode": "translation",
+        "lag_lo": 1,
+        "lag_hi": 2,
+        "n_networks_with_pairs": 0,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 0,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 0,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 0,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null
+        }
+      },
+      {
+        "mode": "translation",
+        "lag_lo": 3,
+        "lag_hi": 5,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 1.375,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 1.0070871417963039,
+          "median": 0.9776770940594951,
+          "min": 0.817158454328381,
+          "max": 1.2694817648439052
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 1.0070871417963039,
+          "median": 0.9776770940594951,
+          "min": 0.817158454328381,
+          "max": 1.2694817648439052
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 6,
+          "mean": -0.17326273294383399,
+          "median": -0.367870073188926,
+          "min": -0.431149877008099,
+          "max": 0.2739942957200697
+        }
+      },
+      {
+        "mode": "translation",
+        "lag_lo": 6,
+        "lag_hi": 10,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 14.25,
+          "median": 14.5,
+          "min": 12.0,
+          "max": 15.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.49932134168205,
+          "median": 0.5115860729511534,
+          "min": 0.3346288960366719,
+          "max": 0.6414524901963409
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.49932134168205,
+          "median": 0.5115860729511534,
+          "min": 0.3346288960366719,
+          "max": 0.6414524901963409
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": -0.019935946528790133,
+          "median": -0.0351234163442112,
+          "min": -0.3116273580257823,
+          "max": 0.2415934387506121
+        }
+      },
+      {
+        "mode": "translation",
+        "lag_lo": 11,
+        "lag_hi": 15,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 39.75,
+          "median": 39.5,
+          "min": 36.0,
+          "max": 43.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.2535844274697991,
+          "median": 0.24444797895873693,
+          "min": 0.1784377469756027,
+          "max": 0.3336259077642579
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.2535844274697991,
+          "median": 0.24444797895873693,
+          "min": 0.1784377469756027,
+          "max": 0.3336259077642579
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.11969573852116064,
+          "median": 0.21430398438510875,
+          "min": -0.1857239754378438,
+          "max": 0.253972701853606
+        }
+      },
+      {
+        "mode": "translation",
+        "lag_lo": 16,
+        "lag_hi": 20,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 62.875,
+          "median": 62.0,
+          "min": 58.0,
+          "max": 71.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.20202000105116555,
+          "median": 0.19661054697236585,
+          "min": 0.0,
+          "max": 0.3660404700715043
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.18875936779302566,
+          "median": 0.19661054697236585,
+          "min": -0.1060850660651191,
+          "max": 0.3660404700715043
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.16242026213278837,
+          "median": 0.1852302906703452,
+          "min": -0.172203207502303,
+          "max": 0.4273480420753377
+        }
+      },
+      {
+        "mode": "translation",
+        "lag_lo": 21,
+        "lag_hi": 30,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 118.25,
+          "median": 119.5,
+          "min": 112.0,
+          "max": 124.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.14886363659942822,
+          "median": 0.15071940059118094,
+          "min": 0.0326128444693337,
+          "max": 0.2887597523384596
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.14886363659942822,
+          "median": 0.15071940059118094,
+          "min": 0.0326128444693337,
+          "max": 0.2887597523384596
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.18640540378491122,
+          "median": 0.17829222133634876,
+          "min": 0.0763808928632032,
+          "max": 0.3195020217903426
+        }
+      },
+      {
+        "mode": "translation",
+        "lag_lo": 31,
+        "lag_hi": 50,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 142.375,
+          "median": 143.0,
+          "min": 139.0,
+          "max": 144.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.09750178311970528,
+          "median": 0.10028525335888225,
+          "min": 0.0,
+          "max": 0.1737074807949933
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.08551842889466967,
+          "median": 0.10028525335888225,
+          "min": -0.095866833800285,
+          "max": 0.1737074807949933
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.15194395315933865,
+          "median": 0.1530143279468805,
+          "min": 0.0676235793191698,
+          "max": 0.2319882911453881
+        }
+      },
+      {
+        "mode": "translation",
+        "lag_lo": 51,
+        "lag_hi": 100,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 144.0,
+          "median": 144.0,
+          "min": 144.0,
+          "max": 144.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.09688974676493006,
+          "median": 0.10174022997659771,
+          "min": 0.026566056798804,
+          "max": 0.1335831115623813
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.09688974676493006,
+          "median": 0.10174022997659771,
+          "min": 0.026566056798804,
+          "max": 0.1335831115623813
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.06705652549615701,
+          "median": 0.09795973762909735,
+          "min": -0.0782089816756215,
+          "max": 0.1898658288593393
+        }
+      },
+      {
+        "mode": "translation",
+        "lag_lo": 101,
+        "lag_hi": 1000000,
+        "n_networks_with_pairs": 8,
+        "matched_pair_count": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 143.625,
+          "median": 144.0,
+          "min": 143.0,
+          "max": 144.0
+        },
+        "bias_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.11448150328585158,
+          "median": 0.11574175863464481,
+          "min": 0.0783164953443177,
+          "max": 0.159692355143683
+        },
+        "signed_corrected_separation_over_spread": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.11448150328585158,
+          "median": 0.11574175863464481,
+          "min": 0.0783164953443177,
+          "max": 0.159692355143683
+        },
+        "same_room_random_half_null_signed": {
+          "n": 8,
+          "n_finite": 8,
+          "mean": 0.09232054037363562,
+          "median": 0.10655674568074142,
+          "min": -0.1082174769201203,
+          "max": 0.2620747135105788
+        }
+      }
+    ],
+    "warning": "Translation late-lag room separation approaches the same-room split null. Rotation remains geometrically separated, but online heading identifies the room, so separation does not isolate memory. The translation lag 1-2 bin has no eligible matched pairs; lag 3-5 has a median of one pair per network."
+  },
+  "teleport_contraction": {
+    "per_network": [
+      {
+        "seed": 20,
+        "n_trials": 400,
+        "n_latency_censored_at_30": 1,
+        "n_ftle_finite": 400,
+        "spearman_latency_ftle": -0.21670821506858576,
+        "spearman_latency_nonlinear": -0.6648787209252697
+      },
+      {
+        "seed": 21,
+        "n_trials": 400,
+        "n_latency_censored_at_30": 1,
+        "n_ftle_finite": 400,
+        "spearman_latency_ftle": -0.014811082598992322,
+        "spearman_latency_nonlinear": -0.5689544814053507
+      },
+      {
+        "seed": 22,
+        "n_trials": 400,
+        "n_latency_censored_at_30": 2,
+        "n_ftle_finite": 400,
+        "spearman_latency_ftle": -0.15572080009013367,
+        "spearman_latency_nonlinear": -0.6844509347931232
+      },
+      {
+        "seed": 23,
+        "n_trials": 400,
+        "n_latency_censored_at_30": 1,
+        "n_ftle_finite": 400,
+        "spearman_latency_ftle": -0.18069467061407402,
+        "spearman_latency_nonlinear": -0.5786941961558835
+      },
+      {
+        "seed": 24,
+        "n_trials": 400,
+        "n_latency_censored_at_30": 1,
+        "n_ftle_finite": 400,
+        "spearman_latency_ftle": -0.01654706501844238,
+        "spearman_latency_nonlinear": -0.6492131818002352
+      },
+      {
+        "seed": 25,
+        "n_trials": 400,
+        "n_latency_censored_at_30": 2,
+        "n_ftle_finite": 400,
+        "spearman_latency_ftle": -0.24228022251641115,
+        "spearman_latency_nonlinear": -0.6495282988873798
+      },
+      {
+        "seed": 26,
+        "n_trials": 400,
+        "n_latency_censored_at_30": 0,
+        "n_ftle_finite": 400,
+        "spearman_latency_ftle": 0.004729223118238384,
+        "spearman_latency_nonlinear": -0.6359565129177944
+      },
+      {
+        "seed": 27,
+        "n_trials": 400,
+        "n_latency_censored_at_30": 2,
+        "n_ftle_finite": 400,
+        "spearman_latency_ftle": 0.0080517430284118,
+        "spearman_latency_nonlinear": -0.5850798090779661
+      }
+    ],
+    "pooled_ftle_spearman": -0.09637967078971747,
+    "pooled_nonlinear_spearman": -0.6288370524043415,
+    "caution": "Local linear contraction is weakly associated with switching latency. The nonlinear state-to-destination distance uses the same post-teleport trajectory and is descriptive, not independent causal confirmation."
+  },
+  "low_rank_circuit": {
+    "rank20_W_to_W_captured": {
+      "n": 8,
+      "n_finite": 8,
+      "mean": 0.4710338442222446,
+      "median": 0.4755994187555129,
+      "min": 0.4254113563039179,
+      "max": 0.5123803773381737
+    },
+    "rank20_input_to_W_captured": {
+      "n": 8,
+      "n_finite": 8,
+      "mean": 0.8865437958401808,
+      "median": 0.8858373127717116,
+      "min": 0.8687961547980452,
+      "max": 0.904814891998418
+    },
+    "W_right_singular_participation_ratio": {
+      "n": 8,
+      "n_finite": 8,
+      "mean": 126.07774977097006,
+      "median": 124.64384391665352,
+      "min": 95.97625192607792,
+      "max": 155.20755074925435
+    },
+    "n_declared_L1_pass": 0,
+    "caution": "Distributed participation in W_hh singular directions rejects this rank-20/PR<=10 criterion; it does not rule out every low-rank effective nonlinear circuit."
+  },
+  "jacobian_radius_by_group": {
+    "open_s2_axis": {
+      "n": 10,
+      "n_finite": 10,
+      "mean": 0.8761802582500501,
+      "median": 0.8773704963389628,
+      "min": 0.8566332900074805,
+      "max": 0.8962336525990682
+    },
+    "open_s2_full": {
+      "n": 10,
+      "n_finite": 10,
+      "mean": 0.8801262248080436,
+      "median": 0.8769258602462836,
+      "min": 0.8669609984246818,
+      "max": 0.8988499015591122
+    },
+    "rotation": {
+      "n": 8,
+      "n_finite": 8,
+      "mean": 0.7891477942231692,
+      "median": 0.7882938742864005,
+      "min": 0.7676141511343191,
+      "max": 0.8097263013884934
+    },
+    "translation": {
+      "n": 8,
+      "n_finite": 8,
+      "mean": 0.7266869032653958,
+      "median": 0.7255682518482462,
+      "min": 0.7176433383129128,
+      "max": 0.740392121185145
+    }
+  },
+  "old_note_audit": [
+    "A constant-input fixed-point analysis is meaningful for its declared input map; changing the clamp changes the map. Online-mechanism relevance requires a separate perturbation or driven-flow link.",
+    "Architectures._rollout_from_anchors supplies zero observations during predictive training rollouts. A permanent blank observation with fixed mean speed/heading is still a different regime from these finite action-conditioned rollouts.",
+    "Old jac_along_traj.visited_states pairs returned post-input h[t] with u[t] again instead of u[t+1]; the advertised along-trajectory alignment is not established. Later dynamics_jacobian/r3_manifold use explicit next inputs.",
+    "A one-step spectral radius below one does not establish Euclidean contraction of a nonnormal Jacobian, stability of time-varying products, edge of chaos, or absence of transient memory.",
+    "Matched Jacobian eigenvalue spectra do not establish matched flow; projected conjugacy negatives do not exclude nonlinear/full-space dynamical symmetry. The 48-PC representation fit needs controls against generic spatial smoothness.",
+    "No existing probe establishes an autonomous continuous attractor, a critical point, a closed-loop behavior-generating circuit, or a mechanistic explanation of the decoder retention curve."
+  ],
+  "cross_regime_warning": "The July dynamics note concerns k=1, C2 and seeds 0-4; later compartment controls use k=5 and seeds 20 onward. Their numbers are not a matched replication and should not be treated as a direct contradiction.",
+  "validation": {
+    "r3man_rows": 15,
+    "n_passed": 15,
+    "limits": "Stored planted-control outcomes audited; no checkpoint inference rerun."
+  },
+  "separation_rows_audited": 144
+}

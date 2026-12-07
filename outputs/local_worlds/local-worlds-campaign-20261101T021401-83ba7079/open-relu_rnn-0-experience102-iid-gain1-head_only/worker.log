@@ -1,0 +1,57 @@
+{
+  "record": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience102-iid-gain1-head_only/local-world-20261101T021441-7a921031/record.json",
+  "result": {
+    "world": "open",
+    "model": "relu_rnn",
+    "seed": 0,
+    "parameters": 11032,
+    "trainable_parameters": 5656,
+    "initial_validation_mse": 0.09706061333417892,
+    "final_validation_mse": 0.08615998923778534,
+    "wall_training_seconds": 1.0181059580063447,
+    "median_update_seconds_after_warmup": 0.0005382910021580756,
+    "resources": {
+      "available_bytes": 3857629184,
+      "swap_growth_bytes": 0,
+      "mlx_active_bytes": 2156920,
+      "mlx_peak_bytes": 10201464
+    },
+    "checkpoints": {
+      "600": {
+        "coordinate_r2": 0.7588251062907834,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "d123dc63e8d01b18e66f6d10a9e9518bece2649dd1c97f6ab4c9ec5a2b51f32a"
+      },
+      "800": {
+        "coordinate_r2": 0.7588251062907834,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "5535ab65fd7a0d4356b214e7f020d8879a91abfd459b22badd086cddf9e65932"
+      },
+      "1200": {
+        "coordinate_r2": 0.7588251062907834,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "b81ad81b04bd9e8e4afc1ecca815704a750fd00a48672faa47d15e5338979b49"
+      },
+      "1600": {
+        "coordinate_r2": 0.7588251062907834,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "3129f94eb4f854ff3964e4bdffd7afa41ce53adc45f8a10c9e5f4be4bc7aa15a"
+      },
+      "2000": {
+        "coordinate_r2": 0.7588251062907834,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "cbd764ecb8c77637c86b44ad8ccc3b07beee912e9d54dc2e2c9e8c8dc710c9ca"
+      }
+    },
+    "updates": 2000,
+    "updates_executed": 1400,
+    "initialization": {
+      "structure": "restored_parent",
+      "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience102-iid-gain1/local-world-20261101T013434-5cbb94a7/checkpoint_0600",
+      "parent_model_sha256": "d123dc63e8d01b18e66f6d10a9e9518bece2649dd1c97f6ab4c9ec5a2b51f32a",
+      "optimizer_and_rng_restored": true
+    },
+    "experience_seed": 102,
+    "learning_rule": "head_only"
+  }
+}

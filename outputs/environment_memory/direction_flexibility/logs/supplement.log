@@ -1,0 +1,246 @@
+Rc files read:
+  NONE
+Latexmk: This is Latexmk, John Collins, 7 Jan. 2023. Version 4.79.
+Force everything to be remade.
+Latexmk: applying rule 'bibtex supplementary'...
+Rule 'bibtex supplementary':  Reasons for rerun
+Category 'other':
+  Rerun of 'bibtex supplementary' forced or previously required
+
+------------
+Run number 1 of rule 'bibtex supplementary'
+------------
+------------
+Running 'bibtex  "supplementary.aux"'
+------------
+This is BibTeX, Version 0.99d (TeX Live 2023)
+The top-level auxiliary file: supplementary.aux
+The style file: plainnat.bst
+Database file #1: ../references.bib
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder  "supplementary.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./supplementary.tex
+LaTeX2e <2022-11-01> patch level 1
+L3 programming layer <2023-02-22>
+(/usr/local/texlive/2023/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2022/07/02 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2023/texmf-dist/tex/latex/base/size10.clo))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2023/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2023/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2023/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2023/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/local/texlive/2023/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/newtxtext.sty
+`newtxtext' v1.71, 2022/02/28 Text macros taking advantage of TeXGyre Termes an
+d its extensions (msharpe)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+(/usr/local/texlive/2023/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/local/texlive/2023/texmf-dist/tex/generic/xkeyval/xkvutils.tex)))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/base/textcomp.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/xstring/xstring.sty
+(/usr/local/texlive/2023/texmf-dist/tex/generic/xstring/xstring.tex))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/base/ifthen.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/carlisle/scalefnt.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/kastrup/binhex.tex)
+ntx@otftextfalse
+(/usr/local/texlive/2023/texmf-dist/tex/latex/fontaxes/fontaxes.sty))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/psnfss/helvet.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/newtxmath.sty
+`newtxmath' v1.71, 2022/01/16 Math macros based originally on txfonts (msharpe)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/iftex/ifxetex.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/iftex/ifluatex.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/oberdiek/centernot.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/kastrup/binhex.tex)
+amsthm NOT loaded
+) (/usr/local/texlive/2023/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2023/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2023/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/titlesec/titlesec.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2023/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/caption/caption.sty
+(/usr/local/texlive/2023/texmf-dist/tex/latex/caption/caption3.sty))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/natbib/natbib.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/hyperref/xr-hyper.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2023/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2023/texmf-dist/tex/generic/infwarerr/infwarerr.sty))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2023/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty (/usr/local/texlive/2023/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/etexcmds/etexcmds.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2023/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/local/texlive/2023/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2023/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/usr/local/texlive/2023/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+))) (/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/t1ntxtlf.fd)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./supplementary.aux)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/omlntxmi.fd)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/untxexa.fd)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/lmsntxsy.fd)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/lmxntxexx.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/local/texlive/2023/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/local/texlive/2023/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/local/texlive/2023/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(./supplementary.out) (./supplementary.out)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/psnfss/t1phv.fd)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/ot1minntx.fd)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/untxmia.fd)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/untxsym.fd)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/untxsyc.fd) [1{/usr/local/t
+exlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/20
+23/texmf-dist/fonts/enc/dvips/base/8r.enc}{/usr/local/texlive/2023/texmf-dist/f
+onts/enc/dvips/newtx/ntx-ec-tlf.enc}{/usr/local/texlive/2023/texmf-dist/fonts/e
+nc/dvips/newtx/ntx-ot1-tlf.enc}] [2 <./figures/publication/supplementary/fig5_g
+enerality.pdf>] [3] [4 <./figures/publication/supplementary/fig3_function.pdf>]
+ [5 <./figures/publication/supplementary/fig_spectrum.pdf>]
+Underfull \hbox (badness 1755) in paragraph at lines 394--395
+\T1/ntxtlf/m/n/9 in a cylin-der po-larised by a cue
+
+Underfull \hbox (badness 1107) in paragraph at lines 394--395
+\T1/ntxtlf/m/n/9 card leave place-field size and in-
+
+Underfull \hbox (badness 10000) in paragraph at lines 438--438
+[]\T1/ntxtlf/m/n/9 tested, not
+
+Underfull \hbox (badness 10000) in paragraph at lines 444--444
+[]\T1/ntxtlf/m/n/9 not
+[6] [7] [8] [9] [10] [11]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 727.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 727.
+
+[12] [13] [14] [15] [16]
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[17] [18 <./figures/publication/supplementary/fig2_fold.pdf>] [19 <./figures/pu
+blication/supplementary/fig_isometry.pdf> <./figures/publication/supplementary/
+fig_bvc.pdf>] [20 <./figures/publication/supplementary/figS_program_overview.pd
+f>] [21 <./figures/publication/supplementary/figS_units_s1_full.pdf>] [22 <./fi
+gures/publication/supplementary/figS_units_s2_full.pdf>] [23 <./figures/publica
+tion/supplementary/figS_units_s2_axis.pdf>] [24 <./figures/publication/suppleme
+ntary/figS_units_s4_const.pdf>] [25 <./figures/publication/supplementary/figS_c
+elltypes.pdf>] [26 <./figures/publication/supplementary/fig4_geometry.pdf>]
+[27 <./figures/publication/supplementary/figS_diffusion.pdf>]
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[28 <./figures/publication/supplementary/figS_fundamental_domain.pdf>] [29]
+[30 <./figures/publication/supplementary/figS_init.pdf>] [31 <./figures/publica
+tion/supplementary/figS_ca1.pdf>] [32 <./figures/publication/supplementary/figS
+_coset_phase.pdf>] [33 <./figures/publication/supplementary/figS_isomap_compart
+ment.pdf>] [34] [35 <./figures/publication/supplementary/fig_population.pdf>]
+[36] [37] [38] [39] [40] [41]
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[42] [43] [44] [45] [46] [47]
+(/usr/local/texlive/2023/texmf-dist/tex/latex/newtx/t1ntxtt.fd) [48]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[49] [50] [51 <./figures/publication/supplementary/fig_wall_local_geometry.pdf>
+] [52] [53 <./figures/publication/fig_lesion.pdf>] [54 <./figures/publication/f
+ig_recordings.pdf>] [55 <./figures/publication/fig_cue_loss_control.pdf>]
+[56 <./figures/publication/fig_cue_transfer.pdf>] [57] [58 <./figures/publicati
+on/fig_novel_goal_transfer.pdf>] [59 <./figures/publication/fig_barrier_develop
+ment.pdf>] [60 <./figures/publication/fig_wall_manifold.pdf>] [61] [62 <./figur
+es/publication/fig_wall_goal_transfer.pdf>] [63 <./figures/publication/fig_wall
+_trajectories.pdf>] [64 <./figures/publication/fig_objective_geometry.pdf>]
+[65 <./figures/publication/fig_source_manifold.pdf>] [66] [67 <./figures/public
+ation/fig_learning_operations.pdf>] [68 <./figures/publication/fig_cue_response
+.pdf>] [69] [70]
+Underfull \hbox (badness 1033) in paragraph at lines 3229--3229
+[]\T1/ntxtlf/m/n/9 Successor rep-re-sen-ta-tion ([]Stachen-feld et al.[],
+
+Underfull \hbox (badness 10000) in paragraph at lines 3231--3231
+[]\T1/ntxtlf/m/n/9 Tolman--Eichenbaum ma-chine ([]Whit-ting-ton
+[71] [72] [73 <./figures/publication/supplementary/fig_input_free_replay.pdf>]
+[74] [75 <./figures/publication/supplementary/fig_direction_flexibility.pdf>]
+(./supplementary.bbl [76] [77] [78]) [79] (./supplementary.aux) )
+(see the transcript file for additional information)</usr/local/texlive/2023/te
+xmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/local/texlive/2023/texmf-di
+st/fonts/type1/public/newtx/NewTXMI5.pfb></usr/local/texlive/2023/texmf-dist/fo
+nts/type1/public/newtx/NewTXMI7.pfb></usr/local/texlive/2023/texmf-dist/fonts/t
+ype1/public/txfonts/t1xtt.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/p
+ublic/newtx/txexs.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/ne
+wtx/txmiaX.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/txfonts/t
+xsyb.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/newtx/txsys.pfb
+></usr/local/texlive/2023/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/
+local/texlive/2023/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/local/t
+exlive/2023/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/local/texlive/20
+23/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/local/texlive/2023/texmf-
+dist/fonts/type1/public/newtx/ztmri.pfb>
+Output written on supplementary.pdf (79 pages, 4888210 bytes).
+Transcript written on supplementary.log.
+Latexmk: Getting log file 'supplementary.log'
+Latexmk: Examining 'supplementary.fls'
+Latexmk: Examining 'supplementary.log'
+Latexmk: Found input bbl file 'supplementary.bbl'
+Latexmk: Log file says output to 'supplementary.pdf'
+Latexmk: Found bibliography file(s):
+  ../references.bib
+Latexmk: All targets () are up-to-date
+

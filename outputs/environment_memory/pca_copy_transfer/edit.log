@@ -1,0 +1,106 @@
+nice: setpriority: Operation not permitted
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:55: RuntimeWarning: divide by zero encountered in matmul
+  a = b @ q + np.arange(12)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:55: RuntimeWarning: overflow encountered in matmul
+  a = b @ q + np.arange(12)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:55: RuntimeWarning: invalid value encountered in matmul
+  a = b @ q + np.arange(12)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:42: RuntimeWarning: divide by zero encountered in matmul
+  u, _, v = np.linalg.svd(center(a).T @ center(b))
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:42: RuntimeWarning: overflow encountered in matmul
+  u, _, v = np.linalg.svd(center(a).T @ center(b))
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:42: RuntimeWarning: invalid value encountered in matmul
+  u, _, v = np.linalg.svd(center(a).T @ center(b))
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:58: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(pdist(a @ q.T), pdist(a), atol=2e-14)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:58: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(pdist(a @ q.T), pdist(a), atol=2e-14)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:58: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(pdist(a @ q.T), pdist(a), atol=2e-14)
+Rotation, identity, spectrum and error-term plants passed
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:63: RuntimeWarning: divide by zero encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:63: RuntimeWarning: overflow encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:63: RuntimeWarning: invalid value encountered in matmul
+  values, vectors = eigh(a @ a.T, subset_by_index=(N - 12, N - 1))
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:117: RuntimeWarning: divide by zero encountered in matmul
+  basis = center(a).T @ (score / norm)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:117: RuntimeWarning: overflow encountered in matmul
+  basis = center(a).T @ (score / norm)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:117: RuntimeWarning: invalid value encountered in matmul
+  basis = center(a).T @ (score / norm)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:118: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_allclose(basis.T @ basis, np.eye(12), atol=3e-10)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:118: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_allclose(basis.T @ basis, np.eye(12), atol=3e-10)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:118: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_allclose(basis.T @ basis, np.eye(12), atol=3e-10)
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:121: RuntimeWarning: divide by zero encountered in matmul
+  cross, gram = predict_set @ b[train].T, b[train] @ b[train].T
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:121: RuntimeWarning: overflow encountered in matmul
+  cross, gram = predict_set @ b[train].T, b[train] @ b[train].T
+/private/tmp/pca-copy.FM7wzJ/pca_copy.py:121: RuntimeWarning: invalid value encountered in matmul
+  cross, gram = predict_set @ b[train].T, b[train] @ b[train].T
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0)+cross@weights
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:188: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0)+cross@weights
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:126: RuntimeWarning: divide by zero encountered in matmul
+  q = rotation(target @ basis, source @ basis)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:126: RuntimeWarning: overflow encountered in matmul
+  q = rotation(target @ basis, source @ basis)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:126: RuntimeWarning: invalid value encountered in matmul
+  q = rotation(target @ basis, source @ basis)
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:127: RuntimeWarning: divide by zero encountered in matmul
+  ref, _ = orthogonal_procrustes(center(target @ basis), center(source @ basis))
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:127: RuntimeWarning: overflow encountered in matmul
+  ref, _ = orthogonal_procrustes(center(target @ basis), center(source @ basis))
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:127: RuntimeWarning: invalid value encountered in matmul
+  ref, _ = orthogonal_procrustes(center(target @ basis), center(source @ basis))
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:108: RuntimeWarning: divide by zero encountered in matmul
+  u, w, vt = svd((B.T @ np.conjugate(A)).T)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:108: RuntimeWarning: overflow encountered in matmul
+  u, w, vt = svd((B.T @ np.conjugate(A)).T)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:108: RuntimeWarning: invalid value encountered in matmul
+  u, w, vt = svd((B.T @ np.conjugate(A)).T)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:109: RuntimeWarning: divide by zero encountered in matmul
+  R = u @ vt
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:109: RuntimeWarning: overflow encountered in matmul
+  R = u @ vt
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:109: RuntimeWarning: invalid value encountered in matmul
+  R = u @ vt
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:131: RuntimeWarning: divide by zero encountered in matmul
+  sham = v.T @ q @ v
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:131: RuntimeWarning: overflow encountered in matmul
+  sham = v.T @ q @ v
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:131: RuntimeWarning: invalid value encountered in matmul
+  sham = v.T @ q @ v
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:47: RuntimeWarning: divide by zero encountered in matmul
+  projected = (d - mean) @ basis
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:47: RuntimeWarning: overflow encountered in matmul
+  projected = (d - mean) @ basis
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:47: RuntimeWarning: invalid value encountered in matmul
+  projected = (d - mean) @ basis
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:48: RuntimeWarning: divide by zero encountered in matmul
+  return d + ((projected @ transform) - projected) @ basis.T
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:48: RuntimeWarning: overflow encountered in matmul
+  return d + ((projected @ transform) - projected) @ basis.T
+/private/tmp/pca-copy.FM7wzJ/edit_pca_copy.py:48: RuntimeWarning: invalid value encountered in matmul
+  return d + ((projected @ transform) - projected) @ basis.T
+s2 trained 0
+s2 trained 1
+s2 trained 2
+s2 reservoir 10
+s2 reservoir 11
+s2 reservoir 12
+s4 trained 0
+s4 trained 1
+s4 trained 2
+s4 trained 3
+s4 trained 4
+s4 reservoir 10
+s4 reservoir 11
+s4 reservoir 12

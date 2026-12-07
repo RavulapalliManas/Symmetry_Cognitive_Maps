@@ -1,0 +1,200 @@
+{
+  "scope": "Exact constructed linear systems; no fitted RNN, animal, or new training evidence.",
+  "nonnormal": {
+    "matrix": "[[0.8, gain], [0, 0.8]]",
+    "cue": [
+      0.0,
+      1.0
+    ],
+    "decision_readout": [
+      1.0,
+      0.0
+    ],
+    "spectral_radius_all_gains": 0.8,
+    "gain_2_peak_readout": 4.096000000000002,
+    "gain_2_peak_readout_steps": [
+      4,
+      5
+    ],
+    "gain_2_peak_singular_gain": 4.136558392767606,
+    "analytic_power_max_errors": {
+      "0.0": 1.1102230246251565e-16,
+      "2.0": 1.5543122344752192e-15
+    },
+    "limitation": "Transient amplification is not indefinite memory; noise can also amplify."
+  },
+  "switching": {
+    "matrices": [
+      [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0
+        ]
+      ]
+    ],
+    "individual_spectral_radii": [
+      0.0,
+      0.0
+    ],
+    "two_step_product": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        4.0
+      ]
+    ],
+    "two_step_spectral_radius": 4.0,
+    "limitation": "This is an intentionally unstable linear counterexample, not a claim of RNN instability."
+  },
+  "closed_loop": {
+    "matrix": "[[0.8, 0.1], [feedback, 0.6]]",
+    "conditional_neural_derivative": 0.8,
+    "stability_crossing_feedback": 0.7999999999999998,
+    "radii_at_feedback_0_06_08_12": {
+      "0.0": 0.8,
+      "0.6": 0.9645751311064591,
+      "0.8": 1.0,
+      "1.2": 1.060555127546399
+    },
+    "limitation": "Two coupled scalar states; no biological or energetic interpretation is inferred."
+  },
+  "density_vs_current": {
+    "forward_kernel": [
+      [
+        0.2,
+        0.7,
+        0.0,
+        0.1
+      ],
+      [
+        0.1,
+        0.2,
+        0.7,
+        0.0
+      ],
+      [
+        0.0,
+        0.1,
+        0.2,
+        0.7
+      ],
+      [
+        0.7,
+        0.0,
+        0.1,
+        0.2
+      ]
+    ],
+    "reverse_kernel": [
+      [
+        0.2,
+        0.1,
+        0.0,
+        0.7
+      ],
+      [
+        0.7,
+        0.2,
+        0.1,
+        0.0
+      ],
+      [
+        0.0,
+        0.7,
+        0.2,
+        0.1
+      ],
+      [
+        0.1,
+        0.0,
+        0.7,
+        0.2
+      ]
+    ],
+    "stationary_distribution_both": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "forward_current": [
+      [
+        0.0,
+        0.15,
+        0.0,
+        -0.15
+      ],
+      [
+        -0.15,
+        0.0,
+        0.15,
+        0.0
+      ],
+      [
+        0.0,
+        -0.15,
+        0.0,
+        0.15
+      ],
+      [
+        0.15,
+        0.0,
+        -0.15,
+        0.0
+      ]
+    ],
+    "reverse_current": [
+      [
+        0.0,
+        -0.15,
+        0.0,
+        0.15
+      ],
+      [
+        0.15,
+        0.0,
+        -0.15,
+        0.0
+      ],
+      [
+        0.0,
+        0.15,
+        0.0,
+        -0.15
+      ],
+      [
+        -0.15,
+        0.0,
+        0.15,
+        0.0
+      ]
+    ],
+    "directional_current_per_edge": 0.15,
+    "limitation": "A constructed Markov example; no offline replay or biological dissipation is measured."
+  },
+  "checks": "Analytic matrix powers, nilpotent spectra/product, switching trajectory, feedback threshold, stationary occupancy, and opposite currents passed.",
+  "script_sha256": "51d42d964d7fdee3223edcfc56ec2dea7a8739c1ffb74f0030b02c88d779a05c",
+  "artifact_sha256": {
+    "project5_symmetry/Report/images/environment_memory/11_operator_counterexamples.pdf": "939c868d41d7b269dd2b61322799511cdae5cd53de6b6f44b5ea273cb7b0a7ff",
+    "project5_symmetry/Report/images/environment_memory/11_operator_counterexamples.png": "dca981c6a351f46f55d4568c54263b21dcf9cc0e1638a0ade5e29edbcaf76669",
+    "project5_symmetry/Report/images/environment_memory/12_density_and_current.pdf": "73f5642c64cc82ef3d0c562b064e96f8cec1490e2f03e44ec9fb29bf47b63925",
+    "project5_symmetry/Report/images/environment_memory/12_density_and_current.png": "b8b1a5d75740aae3041833a5905a5569f46edee9189eda005f0677b30d8e0d0d"
+  }
+}

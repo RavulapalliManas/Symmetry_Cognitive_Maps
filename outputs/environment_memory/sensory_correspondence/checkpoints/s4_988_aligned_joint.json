@@ -1,0 +1,43 @@
+{
+  "world": "s4",
+  "seed": 988,
+  "arm": "aligned_joint",
+  "mode": "aligned",
+  "lag": 1,
+  "joint": true,
+  "init": "996206a8bc021500b83cbb1360628548342a3049c9d27818c3f451fa82845861",
+  "log": [
+    {
+      "step": 0,
+      "visual_now": 0.32134321331977844,
+      "visual_next": 0.32081714272499084,
+      "cue_now": 0.15078860521316528,
+      "cue_next": 0.14985717833042145,
+      "base_path": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "model_hash": "996206a8bc021500b83cbb1360628548342a3049c9d27818c3f451fa82845861"
+    },
+    {
+      "step": 250,
+      "visual_now": 0.014856461435556412,
+      "visual_next": 0.01709420420229435,
+      "cue_now": 0.010170822963118553,
+      "cue_next": 0.024634186178445816,
+      "base_path": "c527e0a7372eeb7535750e3dea2a0a548ee7ea7712791928e43d36943c64a21f",
+      "observed_path": "1c745bb62e03027774eb30373c283b224fe299e0e089786fbb87af98273b1815",
+      "model_hash": "1d708802ce684b90c9b4c08b44b34ec46553e61bceb4549c6d72069efc5f6a57"
+    },
+    {
+      "step": 1000,
+      "visual_now": 0.018739165738224983,
+      "visual_next": 0.012173749506473541,
+      "cue_now": 0.025440605357289314,
+      "cue_next": 0.007109126076102257,
+      "base_path": "ecc9d57b29a621eb4bdaea98325f2e0e9fc0a54bb1eca7824b4bc6347812b4c8",
+      "observed_path": "7a3adf7a91cfc1e4acb56c6688012372f9c67d77d6d1f80d031013cb387eba6b",
+      "model_hash": "d8e4aba4c3a17cb17d4d12afb99a69520a47bd96432cc9c5bdacba7960f39176"
+    }
+  ],
+  "elapsed": 4.157992332999129,
+  "torch": "2.6.0"
+}

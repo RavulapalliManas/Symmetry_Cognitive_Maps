@@ -1,0 +1,19 @@
+{
+  "structure": "iid",
+  "gain": 1.0,
+  "frobenius_norm": 6.928203230275508,
+  "spectral_radius": 1.2061250239881922,
+  "largest_singular_value": 1.9741020539302283,
+  "smallest_singular_value": 0.020127813238213787,
+  "other_parameter_hashes": {
+    "encoder.weight": "4a50cd9f32f11717443e54d1384a0951a8ec619f267862967c390071f16df871",
+    "encoder.bias": "c142fbbb390bd25cab509aefd3da368f589514780bec3d81493f8c746c148471",
+    "core.Wxh": "e1362fd0e2ac58356f5a846094785db97072c757b0860e96e6c8579422a2305f",
+    "core.bias": "b1481ae3bcb12518f0bf8dc1aa15357d80ab79892d1486012d5edfa3fd735f15",
+    "forecast.weight": "f4584d334d45337e50679bd2ee7e58ea00b9052572014e78e9fb98118c121ed9",
+    "forecast.bias": "bd6a30b83b4c1e6848ab8418d606fe2698305451f583099c29603acde326d78b",
+    "output.weight": "b0a4e3067b4e0364b4da05242c34626ed550489f11c69051af66ba5ff6168462",
+    "output.bias": "9bf5816ad8b6bc86e051d1d434d12c2578df34163bf03b8257dc204d46d2004f"
+  },
+  "initial_activity": "zero state at each sampled sequence; no prior training"
+}

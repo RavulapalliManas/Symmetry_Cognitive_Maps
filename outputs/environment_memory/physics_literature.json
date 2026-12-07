@@ -1,0 +1,271 @@
+{
+  "checked_date": "2026-10-31",
+  "purpose": "Primary-source evidence for a theory of predictive map formation, driven circuit dynamics, memory, and internal-state-dependent behavior.",
+  "scope": "Literature evidence and explicitly labeled mathematical inferences. These are not new experimental results from this repository.",
+  "sources": [
+    {
+      "id": "KrishnaRichardsICLR2024",
+      "title": "Sufficient conditions for offline reactivation in recurrent neural networks",
+      "authors": "Nanda H Krishna; Colin Bredenberg; Daniel Levenstein; Blake A Richards; Guillaume Lajoie",
+      "venue": "International Conference on Learning Representations (ICLR 2024)",
+      "date": "2024; arXiv manuscript deposited 2025-05-22",
+      "status": "Peer-reviewed conference paper",
+      "doi": null,
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/84a5e12638504e3256e5b6ebaca7a456-Abstract-Conference.html",
+      "full_text": "https://arxiv.org/html/2505.17003v1",
+      "excerpt": "noisy recurrent networks optimized to track environmental state variables using change-based sensory information naturally develop denoising dynamics",
+      "supports": "A constructive sufficient mechanism: noisy state tracking from change-based inputs can induce denoising and offline diffusion over online neural states. Position and head-direction simulations support the theory.",
+      "assumptions_and_limits": "Theory assumes change-based integration, stationary inputs and constant policy, greedy near-optimal updates, and a particular dynamics decomposition. Exact sampling equivalence changes quiescent noise; reactivation also occurs without that change. Matching stationary occupancy does not guarantee matching temporal transitions, planning, or episodic replay.",
+      "project_implication": "Test manifold restoration and offline transition structure separately; adapting policies require an extension of the stationary theory.",
+      "additional_verified_result": "Figure C.5 and Discussion report partial preservation of biased head-direction transitions offline. The authors explicitly state their stationary-distribution theory does not explain this result.",
+      "scope_clarification": "A different fixed policy can satisfy stationarity; adapting policies and changing states require checking or extending the assumption. A stationary offline current needs equilibration or a matched reversible transient-null control."
+    },
+    {
+      "id": "Levenstein2024preprint",
+      "title": "Sequential predictive learning is a unifying theory for hippocampal representation and replay",
+      "authors": "Daniel Levenstein; Aleksei Efremov; Roy Henha Eyono; Adrien Peyrache; Blake A Richards",
+      "venue": "bioRxiv",
+      "date": "2024-04-29; version 2 posted 2024-06-04",
+      "status": "Preprint; bioRxiv API reports no linked journal publication as checked",
+      "doi": "10.1101/2024.04.28.591528",
+      "url": "https://www.biorxiv.org/content/10.1101/2024.04.28.591528v2",
+      "metadata_verification": "https://api.biorxiv.org/details/biorxiv/10.1101/2024.04.28.591528",
+      "excerpt": "spatially-tuned cells, which robustly emerge from all forms of predictive learning, do not guarantee the presence of a cognitive map",
+      "supports": "Within tested models, recurrence, head-direction information, and multi-step prediction supported continuous-attractor-like maps and offline trajectories. Cyclical prediction accelerated formation and yielded theta-like sweeps.",
+      "assumptions_and_limits": "Constructive computational evidence under chosen tasks, signals, and objectives; not necessity across all architectures or proof of the hippocampal mechanism. Spatial tuning alone is insufficient evidence for generative dynamics.",
+      "project_implication": "Treat geometry, autonomous sequence generation, and useful memory as distinct measurements."
+    },
+    {
+      "id": "RajanAbbottSompolinsky2010",
+      "title": "Stimulus-dependent suppression of chaos in recurrent neural networks",
+      "authors": "Kanaka Rajan; L. F. Abbott; Haim Sompolinsky",
+      "venue": "Physical Review E 82, 011903",
+      "date": "2010-07-07",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1103/PhysRevE.82.011903",
+      "url": "https://journals.aps.org/pre/abstract/10.1103/PhysRevE.82.011903",
+      "full_text": "https://columbia.edu/cu/neurotheory/Larry/RajanPRE10.pdf",
+      "excerpt": "inputs not only drive network responses, but they also actively suppress ongoing activity",
+      "supports": "Mean-field theory shows that external drive can quench chaotic activity, with a frequency-dependent critical input intensity. Neural stability depends jointly on circuit and drive.",
+      "assumptions_and_limits": "Specific random rate-network ensemble and mean-field limit; its phase transition is not evidence that learned cognitive maps undergo the same transition.",
+      "project_implication": "Compare driven and quiescent dynamics under controlled inputs; a zero-input stability portrait cannot characterize every behavioral regime."
+    },
+    {
+      "id": "MastrogiuseppeOstojic2018",
+      "title": "Linking Connectivity, Dynamics, and Computations in Low-Rank Recurrent Neural Networks",
+      "authors": "Francesca Mastrogiuseppe; Srdjan Ostojic",
+      "venue": "Neuron 99(3), 609-623.e29",
+      "date": "2018-08-08 (issue date)",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1016/j.neuron.2018.07.003",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0896627318305439",
+      "full_text": "https://arxiv.org/abs/1711.09672",
+      "excerpt": "the connectivity is a sum of a random part and a minimal, low-dimensional structure",
+      "supports": "In analytically tractable random-plus-low-rank rate networks, geometric relations among connectivity, inputs, and readout explain low-dimensional computations and context dependence.",
+      "assumptions_and_limits": "A model class and constructive mechanism. Low-dimensional PCA activity alone does not establish low-rank synaptic connectivity or identify this mechanism in a trained network.",
+      "project_implication": "Measure alignment of cue-writing, dynamical, and behavioral-readout directions; representation dimensionality alone is insufficient."
+    },
+    {
+      "id": "SaxeMcClellandGanguli2019",
+      "title": "A mathematical theory of semantic development in deep neural networks",
+      "authors": "Andrew M. Saxe; James L. McClelland; Surya Ganguli",
+      "venue": "Proceedings of the National Academy of Sciences 116(23), 11537-11546",
+      "date": "2019-05-17 online; 2019-06-04 issue",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1073/pnas.1820226116",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6561300/",
+      "excerpt": "the hierarchical differentiation of concepts through rapid developmental transitions",
+      "supports": "Exact deep-linear learning dynamics connect environmental correlation structure to mode-dependent learning times and progressive representational differentiation.",
+      "assumptions_and_limits": "Analytical results concern deep linear learning under specified training and initialization conditions, not nonlinear recurrent neural-time dynamics. Abrupt learning curves are not, by themselves, attractor bifurcations or thermodynamic transitions.",
+      "project_implication": "Track representational modes across training checkpoints separately from perturbation dynamics within a frozen checkpoint."
+    },
+    {
+      "id": "Goldman2009",
+      "title": "Memory without Feedback in a Neural Network",
+      "authors": "Mark S. Goldman",
+      "venue": "Neuron 61(4), 621-634",
+      "date": "2009-02-26",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1016/j.neuron.2008.12.012",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2674525/",
+      "excerpt": "although recurrent in architecture, this network is feedforward in function",
+      "supports": "Sequential propagation through activity patterns sustains responses beyond single-neuron time constants. Rotated feedforward networks can look recurrent anatomically. Schur analysis exposes interactions obscured by eigenmode descriptions.",
+      "assumptions_and_limits": "Constructed rate-network mechanisms; robustness depends on noise, perturbations, nonlinearities, and task. Long transient memory need not imply an attracting memory state.",
+      "project_implication": "Similar one-step eigenvalues do not exclude different finite-time amplification, sequential memory, or readout performance."
+    },
+    {
+      "id": "GanguliHuhSompolinsky2008",
+      "title": "Memory traces in dynamical systems",
+      "authors": "Surya Ganguli; Dongsung Huh; Haim Sompolinsky",
+      "venue": "Proceedings of the National Academy of Sciences 105(48), 18970-18975",
+      "date": "2008-11-19 online; 2008-12-02 issue",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1073/pnas.0804451105",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2596211/",
+      "excerpt": "the input connectivity must optimally match this architecture",
+      "supports": "Fisher-memory analysis separates recoverable past-input information from persistent activity. Nonnormal amplification and input alignment determine efficient transient memory under noise.",
+      "assumptions_and_limits": "Capacity bounds depend on the defined signal/noise normalization, scalar input, connectivity class, dynamical noise, and saturation constraints. They are not universal biological working-memory limits.",
+      "project_implication": "Evaluate cue-direction sensitivity, noise covariance, and downstream decoding across delay; latent separation alone does not establish usable memory."
+    },
+    {
+      "id": "RajanHarveyTank2016",
+      "title": "Recurrent Network Models of Sequence Generation and Memory",
+      "authors": "Kanaka Rajan; Christopher D. Harvey; David W. Tank",
+      "venue": "Neuron 90(1), 128-142",
+      "date": "2016-03-10 online; 2016-04-06 issue",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1016/j.neuron.2016.02.009",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4824643/",
+      "full_text": "https://harveylab.hms.harvard.edu/pdf/rajan2016.pdf",
+      "excerpt": "sequences propagate by the cooperation between recurrent synaptic interactions and external inputs",
+      "supports": "Partial In-Network Training modifies a fraction of initially random connections to produce sequences and working memory, including fits to mouse posterior-parietal activity during virtual memory-guided choice.",
+      "assumptions_and_limits": "Data-constrained sequence reproduction is a constructive computational account. It does not uniquely identify biological wiring, plasticity, or an autonomous sequence generator.",
+      "project_implication": "Intervene on sensory drive and recurrent state jointly to distinguish stored autonomous flow from input-supported sequence progression."
+    },
+    {
+      "id": "PerichRajanCURBD2026",
+      "title": "Inferring brain-wide interactions using data-constrained recurrent neural network models",
+      "authors": "Matthew G. Perich and colleagues; Kanaka Rajan, senior coauthor",
+      "venue": "Neuron; online article S0896-6273(26)00571-4",
+      "date": "2026-08-07 online; manuscript available in PMC 2026-09-12",
+      "status": "Peer-reviewed journal article; updates the older CURBD preprint",
+      "doi": "10.1016/j.neuron.2026.07.016",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13565020/",
+      "excerpt": "the directed interactions inferred by CURBD need not capture causal relationships or relate to actual synaptic connectivity",
+      "supports": "RNNs reproducing multiregion recordings support current-based decomposition of functional population interactions. Ground-truth simulations and multiple species demonstrate utility at the population-dynamics level.",
+      "assumptions_and_limits": "Degenerate fits can preserve low-dimensional currents while changing individual weights. Hidden causes and indirect effects prevent interpreting inferred edges as synapses or causal connections.",
+      "project_implication": "A modular extension should be judged by intervention predictions and robust population currents, not apparent anatomical similarity alone."
+    },
+    {
+      "id": "HuangRajanDegeneracy2025",
+      "title": "Measuring and Controlling Solution Degeneracy across Task-Trained Recurrent Neural Networks",
+      "authors": "Ann Huang; Satpreet Harcharan Singh; Flavio Martinelli; Kanaka Rajan",
+      "venue": "Advances in Neural Information Processing Systems 38 (NeurIPS 2025)",
+      "date": "2025",
+      "status": "Peer-reviewed conference paper",
+      "doi": "10.52202/085713-3517",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/hash/979d5a0ecc2cc3653928c5b793fc416b-Abstract-Conference.html",
+      "full_text": "https://arxiv.org/html/2410.03972v3",
+      "excerpt": "different RNNs trained on the same task and achieving similar performance can exhibit strikingly different internal solutions",
+      "supports": "Across 3,400 RNNs and four tasks, behavior, dynamics, and weights exhibit distinct degeneracies. Task complexity, learning regime, size, and regularization affect these levels differently.",
+      "assumptions_and_limits": "Empirical relationships within tested tasks and model families; neither a general identification theorem nor a biological scaling law.",
+      "project_implication": "Require cross-seed intervention-level predictions; similar performance or representational geometry cannot uniquely identify circuit mechanism."
+    },
+    {
+      "id": "BurgessRamesh2016",
+      "title": "Hunger-dependent enhancement of food cue responses in mouse postrhinal cortex and lateral amygdala",
+      "authors": "Christian R. Burgess; Rohan N. Ramesh; Arthur U. Sugden; Kirsten M. Levandowski; Margaret A. Minnig; Henning Fenselau; Bradford B. Lowell; Mark L. Andermann",
+      "venue": "Neuron 91(5), 1154-1169",
+      "date": "2016-08-11 online; 2016-09-07 issue",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1016/j.neuron.2016.07.032",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5017916/",
+      "excerpt": "neurons in mouse POR, but not V1, exhibited biases towards food-associated cues that were abolished by satiety",
+      "supports": "Chronic calcium imaging under presented visual cues shows need-dependent processing in association cortex and amygdalo-cortical feedback. Changing occupancy alone cannot explain the experimental cue-response contrast.",
+      "assumptions_and_limits": "Head-fixed learned food-cue task; response and feedback correlations do not alone prove pathway necessity or a general multiplicative-gain law. Behavior and trial history also matter.",
+      "project_implication": "Separate matched-input state modulation from the changed observations induced by free behavior."
+    },
+    {
+      "id": "LivnehHomeostaticGating2017",
+      "title": "Homeostatic circuits selectively gate food cue responses in insular cortex",
+      "authors": "Yoav Livneh and colleagues",
+      "venue": "Nature 546(7660), 611-616",
+      "date": "2017-06-14 online; 2017-06-29 issue",
+      "status": "Peer-reviewed journal article",
+      "doi": "10.1038/nature22375",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5577930/",
+      "excerpt": "chemogenetic activation of hypothalamic ‘hunger neurons’ (expressing agouti-related peptide (AgRP)) bypasses these signals to restore hunger-like response patterns",
+      "supports": "Imaging, circuit mapping, and pathway-specific manipulations identify an AgRP-to-insular pathway through paraventricular thalamus and basolateral amygdala that gates food-cue processing.",
+      "assumptions_and_limits": "Causal evidence for a particular homeostatic circuit and learned cue task. It does not establish that hunger universally rewrites a cognitive map or that modulation is only gain/readout gating.",
+      "project_implication": "Test internal-state inputs at fixed sensory histories, and distinguish sensory encoding, recurrent flow, behavioral readout, and policy sampling."
+    }
+  ],
+  "theory_synthesis": [
+    {
+      "principle": "Separate a learned state-density scaffold from directed predictive dynamics",
+      "status": "Mathematical inference and proposed research distinction, motivated by the stated scope of the sources",
+      "statement": "A stationary occupancy distribution does not determine transition probabilities or directional probability currents. Map geometry and replay occupancy can therefore match while action-conditioned predictions and temporal ordering differ. The gradient-score sampling construction is a specific limiting mechanism, not a universal thermodynamic description of every predictive RNN.",
+      "sources": [
+        "KrishnaRichardsICLR2024",
+        "Levenstein2024preprint"
+      ],
+      "decisive_measurements": [
+        "Common-input action-conditioned transition errors",
+        "Forward-versus-reversed trajectory likelihood or transition asymmetry",
+        "Online and offline transition matrices in addition to occupancy",
+        "Need-state changes under fixed versus freely sampled trajectories"
+      ]
+    },
+    {
+      "principle": "Measure finite-time transport rather than only local eigenvalues",
+      "status": "Exact tangent-dynamics identity plus proposed diagnostics; not an empirical finding about this repository",
+      "statement": "Along a driven nonlinear trajectory, a perturbation propagates through the ordered product of successive state Jacobians. One-step eigenvalues discard changing tangent directions and nonnormal interactions. Cue writing additionally depends on the input Jacobian; useful memory additionally depends on the readout and accumulated noise.",
+      "sources": [
+        "Goldman2009",
+        "GanguliHuhSompolinsky2008",
+        "RajanAbbottSompolinsky2010"
+      ],
+      "decisive_measurements": [
+        "Singular values and cue-direction amplification of finite-time Jacobian products",
+        "Finite-time conditional Lyapunov growth under shared input",
+        "Delay-dependent readout of injected cue perturbations",
+        "Perturbation signal-to-noise ratio and matched trajectory controls"
+      ]
+    },
+    {
+      "principle": "Separate learning dynamics from neural dynamics",
+      "status": "Proposed multi-timescale model organization",
+      "statement": "Fast neural state evolution, changing endogenous need, policy adaptation, and slow synaptic learning have different state variables and interventions. A sharp change across training checkpoints is not automatically a neural bifurcation. Conversely, changing drive or context can reorganize neural computations without any weight update.",
+      "sources": [
+        "SaxeMcClellandGanguli2019",
+        "RajanAbbottSompolinsky2010",
+        "LivnehHomeostaticGating2017"
+      ],
+      "decisive_measurements": [
+        "Checkpoint-resolved representational modes and cue retention",
+        "Frozen-weight internal-state and sensory-drive interventions",
+        "Plasticity-on versus plasticity-off adaptation",
+        "Shared-trajectory evaluation before testing freely adapting policies"
+      ]
+    },
+    {
+      "principle": "Robust circuits require a specified perturbation and a useful output",
+      "status": "Proposed operational definition",
+      "statement": "Transverse restoration to a manifold, preservation of a cue along that manifold, stability to weight changes, and preserved behavior are distinct forms of robustness. A circuit can restore activity yet erase a task-relevant distinction. A persistent distinction can remain inaccessible to the current policy readout.",
+      "sources": [
+        "KrishnaRichardsICLR2024",
+        "Goldman2009",
+        "GanguliHuhSompolinsky2008"
+      ],
+      "decisive_measurements": [
+        "Perturbations tangent and transverse to the task manifold",
+        "Cue-specific retention and noise growth",
+        "Fixed readout versus retrained readout",
+        "Behavioral transfer and recovery under matched sensory inputs"
+      ]
+    },
+    {
+      "principle": "Identify mechanisms through interventions, not resemblance alone",
+      "status": "Evidence-backed methodological conclusion",
+      "statement": "Equivalent behavior, similar spatial tuning, or similar low-dimensional geometry can coexist with different circuit solutions. Circuit claims become stronger when models predict how targeted state, input, readout, and connectivity perturbations alter trajectories and choices across seeds and environments.",
+      "sources": [
+        "HuangRajanDegeneracy2025",
+        "PerichRajanCURBD2026",
+        "Levenstein2024preprint"
+      ],
+      "decisive_measurements": [
+        "Cross-seed causal perturbation profiles",
+        "Recurrent-state versus input versus readout lesions",
+        "Common-input evaluation across environments",
+        "Recovery and transfer predictions tested before post-hoc alignment"
+      ]
+    }
+  ],
+  "not_established_by_this_literature": [
+    "That this repository's networks undergo spontaneous physical symmetry breaking or a thermodynamic phase transition.",
+    "That a trained representation's fold or low-dimensional structure uniquely determines an attractor mechanism.",
+    "That every internal need changes the cognitive map rather than sensory processing, readout, or sampled experience.",
+    "That offline reactivation proves planning or downstream memory benefit.",
+    "That matching one-step eigenvalue spectra rules out different finite-time cue memory."
+  ]
+}

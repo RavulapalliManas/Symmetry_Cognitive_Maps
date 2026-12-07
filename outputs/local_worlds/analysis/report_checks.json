@@ -1,0 +1,406 @@
+{
+  "readers": "Computational neuroscience lab evaluating a new local predictive-learning pilot.",
+  "assumption_to_test": "Better sensory prediction and coordinate decoding necessarily improve closed-loop routing.",
+  "contribution": "Controlled nine-world small-model training with complete local checkpoints, common probe histories, baseline-aware behavior and readout support control.",
+  "insight": "Representation quality and frozen-controller competence can dissociate, and identical sensory probes enable a controlled test of training-connectivity effects.",
+  "argument": "Small recurrent learners can be trained locally and retain useful history. Prediction and decoding gains do not uniformly improve goal reach. Retain untrained/current-input controls and separate representation, readout and trajectory-distribution explanations.",
+  "prior_extensions_sha256": "3c6c1b6977d037da60b0607839adfb67da874e1e538b33cc5d6c760056b39ddd",
+  "historical_body_sha256": "2f5c6c70a7ae491a22929a5618052e1650c5f7a5ac3401916d1a1ea3eddd877e",
+  "prior_extensions_preserved_verbatim": true,
+  "historical_body_preserved_verbatim": true,
+  "duplicate_labels": [],
+  "undefined_refs": [],
+  "undefined_citations": [],
+  "uncited_bibliography": [],
+  "missing_figures": [],
+  "source_hash_mismatches": [],
+  "verified_source_count": 1569,
+  "latex_warnings": [],
+  "overfull_boxes": [],
+  "pages": 57,
+  "short_pages": [],
+  "source_sha256": "975003f84b436074d40088c993ce6b082c0d8f5b4f08deac84bd262d1cccb70c",
+  "pdf_sha256": "ab6199b24f413b2b437ecf07526c0cf4513d69895d492456f1749b41aa94047f",
+  "new_figure_hashes": {
+    "learning_results.pdf": "ac12ff260c14f4cb94a4fac6d997a0423d8acf4bcefc65c6385a51fe1c6096f9",
+    "learning_results.png": "6eec204ac773b58fac5b2e48c31b8fd7e0e8cee84c1f35c6edb31cda6ce7c6bf",
+    "development.pdf": "3c3a227807f395ddce6aa9654489fb15e1a6231d525c22a19ad01fa605d91f89",
+    "development.png": "964a8548483f7a407a04554b8cbd580c1bc41f71e3d82b7699d5075b1e2d50dd",
+    "worlds.pdf": "c922da6f301ac3fe29b5ddbc43ccd74144b3e89bdf0f657405dbca8d36a646e0",
+    "worlds.png": "6eee873ceb6c11e2546f5045f1a2a1fdbb9f74b3c09299fa621e3d23d6c39cc4"
+  },
+  "test_command": "/Users/manasvenkatasairavulapalli/Projects/maclab/.venv/bin/python -m pytest -q tests/project5_symmetry/test_local_worlds.py tests/project5_symmetry/test_local_world_learning.py",
+  "test_result": "...................                                                      [100%]\n19 passed in 0.12s",
+  "audit": {
+    "scope": "Focused new-pilot source/metric/trace checks, not whole-manuscript certification.",
+    "model_runs": 54,
+    "checkpoints": 216,
+    "worlds": 9,
+    "readout_models": 18,
+    "all_coordinate_readouts_independently_recomputed": true,
+    "physical_probe_splits_verified_disjoint": true,
+    "paired_appearance_probe_inputs_verified_identical": true,
+    "paired_untrained_hidden_states_verified_identical": true,
+    "all_readout_original_navigation_outcomes_reproduced": true,
+    "all_audit_trace_transitions_verified": true,
+    "remaining_limits": [
+      "Exploratory sequential cohorts and post-hoc analyses",
+      "Three seeds and one layout instance per world",
+      "Supervised same-world controller, not RL or unseen-world transfer",
+      "No task-necessity or physiological mechanism claim"
+    ]
+  },
+  "visual_checks": "Earlier 54-page body/layout inspection remains the record for unchanged source sections. Current 57-page build: front matter, section9 and transition pages rendered and inspected; final table layout corrected and inspected. No new figures or interactive visuals.",
+  "current_code_sha256": {
+    "project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "project5_symmetry/experiments/local_world_training.py": "6709140496f9f007614203df83f28eb3e03e7affb5c64cb49ba8ac5be9bf2454",
+    "project5_symmetry/experiments/local_worlds_pilot.json": "4d1f5a5f93f2a7d47b77d4dfad9371e9cb5a932a25c6febff269c92069798f46",
+    "project5_symmetry/analysis/local_world_results.py": "6476f7c574e1ea95c5ccaec477d5cf16a567f2204bd1740aaaf8a5f8f95d989b",
+    "project5_symmetry/analysis/local_readout_audit.py": "928b67259a09e33ed38c6ce92922b3d68e37824ccefa1edbcdb1e93469f2d67f",
+    "tests/project5_symmetry/test_local_worlds.py": "2ce9d00f42b644f4cd0b0647b26916e2161bf443a78408b69a1d16020c8bd49d",
+    "tests/project5_symmetry/test_local_world_learning.py": "a7aff2003c6ccc4df212b7ee9732f530075549a465652009ffc319c01264a0a0"
+  },
+  "archived_project_source_hashes": {
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-current_input-0/local-world-20261031T195104-93eb7ffd/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-current_input-0/local-world-20261031T195104-93eb7ffd/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-current_input-1/local-world-20261031T195107-0a6cc17d/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-current_input-1/local-world-20261031T195107-0a6cc17d/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-gru-1/local-world-20261031T195113-d543245b/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-gru-1/local-world-20261031T195113-d543245b/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-gru-0/local-world-20261031T195110-65b6064c/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-gru-0/local-world-20261031T195110-65b6064c/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-current_input-0/local-world-20261031T195112-0d8588cc/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-current_input-0/local-world-20261031T195112-0d8588cc/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-gru-1/local-world-20261031T195105-a34529bf/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-gru-1/local-world-20261031T195105-a34529bf/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-current_input-1/local-world-20261031T195115-ec98efb3/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-current_input-1/local-world-20261031T195115-ec98efb3/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-gru-0/local-world-20261031T195103-25943819/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-gru-0/local-world-20261031T195103-25943819/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-current_input-2/local-world-20261031T195109-f58d91b7/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-current_input-2/local-world-20261031T195109-f58d91b7/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-gru-2/local-world-20261031T195115-ad9e7b5f/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-gru-2/local-world-20261031T195115-ad9e7b5f/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-gru-2/local-world-20261031T195108-901ba509/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/two_doors_looks_closed-gru-2/local-world-20261031T195108-901ba509/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-current_input-2/local-world-20261031T195117-7a699d0f/source_project/project5_symmetry/environments/local_worlds.py": "5fe42c28f19658b5a437c8e329fa48bd53f4db7757e0d834c0ae2e16ba80ee29",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f/one_door_looks_open-current_input-2/local-world-20261031T195117-7a699d0f/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-current_input-2/local-world-20261031T194822-974c2df0/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-current_input-2/local-world-20261031T194822-974c2df0/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-current_input-0/local-world-20261031T194825-c4e54d41/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-current_input-0/local-world-20261031T194825-c4e54d41/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-current_input-1/local-world-20261031T194828-974978bc/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-current_input-1/local-world-20261031T194828-974978bc/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-gru-2/local-world-20261031T194821-31f9d02d/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-gru-2/local-world-20261031T194821-31f9d02d/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-current_input-2/local-world-20261031T194838-12fbbd07/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-current_input-2/local-world-20261031T194838-12fbbd07/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-gru-2/local-world-20261031T194836-6ce4ab27/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-gru-2/local-world-20261031T194836-6ce4ab27/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-gru-1/local-world-20261031T194826-08537419/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-gru-1/local-world-20261031T194826-08537419/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-gru-0/local-world-20261031T194823-11be802f/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-gru-0/local-world-20261031T194823-11be802f/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-current_input-1/local-world-20261031T194820-dd288a97/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-current_input-1/local-world-20261031T194820-dd288a97/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-current_input-2/local-world-20261031T194830-d388f336/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-current_input-2/local-world-20261031T194830-d388f336/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-current_input-0/local-world-20261031T194817-b7094da1/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-current_input-0/local-world-20261031T194817-b7094da1/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-gru-1/local-world-20261031T194818-76f85327/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-gru-1/local-world-20261031T194818-76f85327/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-current_input-0/local-world-20261031T194833-41901f7c/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-current_input-0/local-world-20261031T194833-41901f7c/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-current_input-1/local-world-20261031T194835-c58e38b4/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-current_input-1/local-world-20261031T194835-c58e38b4/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-gru-0/local-world-20261031T194815-45311edc/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/open-gru-0/local-world-20261031T194815-45311edc/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-gru-0/local-world-20261031T194831-0d24dfcb/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-gru-0/local-world-20261031T194831-0d24dfcb/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-gru-1/local-world-20261031T194833-879ea376/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/one_door_aliased-gru-1/local-world-20261031T194833-879ea376/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-gru-2/local-world-20261031T194828-d3c57a2f/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148/looped_branching-gru-2/local-world-20261031T194828-d3c57a2f/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-current_input-2/local-world-20261031T194550-5030534c/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-current_input-2/local-world-20261031T194550-5030534c/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-gru-2/local-world-20261031T194604-617f8a1c/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-gru-2/local-world-20261031T194604-617f8a1c/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-current_input-2/local-world-20261031T194614-396ba3f6/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-current_input-2/local-world-20261031T194614-396ba3f6/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-gru-2/local-world-20261031T194549-6faa8047/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-gru-2/local-world-20261031T194549-6faa8047/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-current_input-1/local-world-20261031T194604-efb35b75/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-current_input-1/local-world-20261031T194604-efb35b75/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-current_input-0/local-world-20261031T194601-a6b69912/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-current_input-0/local-world-20261031T194601-a6b69912/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-current_input-0/local-world-20261031T194553-c5f5c5dd/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-current_input-0/local-world-20261031T194553-c5f5c5dd/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-gru-1/local-world-20261031T194554-6d1be0ba/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-gru-1/local-world-20261031T194554-6d1be0ba/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-current_input-1/local-world-20261031T194556-92b472f9/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-current_input-1/local-world-20261031T194556-92b472f9/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-gru-0/local-world-20261031T194551-e6662cea/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-gru-0/local-world-20261031T194551-e6662cea/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-gru-2/local-world-20261031T194612-8065c124/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-gru-2/local-world-20261031T194612-8065c124/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-current_input-0/local-world-20261031T194609-03d6a36d/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-current_input-0/local-world-20261031T194609-03d6a36d/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-current_input-1/local-world-20261031T194548-1ec0d914/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-current_input-1/local-world-20261031T194548-1ec0d914/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-gru-0/local-world-20261031T194559-f85a688c/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-gru-0/local-world-20261031T194559-f85a688c/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-current_input-0/local-world-20261031T194545-9fa24118/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-current_input-0/local-world-20261031T194545-9fa24118/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-current_input-1/local-world-20261031T194612-4be7cd6f/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-current_input-1/local-world-20261031T194612-4be7cd6f/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-gru-1/local-world-20261031T194602-30cd9822/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-gru-1/local-world-20261031T194602-30cd9822/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-current_input-2/local-world-20261031T194606-229c3e10/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/branching-current_input-2/local-world-20261031T194606-229c3e10/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-gru-1/local-world-20261031T194546-2b1b951f/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-gru-1/local-world-20261031T194546-2b1b951f/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-gru-0/local-world-20261031T194543-a14fbc07/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/two_doors-gru-0/local-world-20261031T194543-a14fbc07/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-gru-2/local-world-20261031T194557-2ee261a7/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-gru-2/local-world-20261031T194557-2ee261a7/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-gru-0/local-world-20261031T194607-7ba94bd0/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-gru-0/local-world-20261031T194607-7ba94bd0/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-gru-1/local-world-20261031T194610-d26fa17d/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door_retextured-gru-1/local-world-20261031T194610-d26fa17d/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-current_input-2/local-world-20261031T194558-008b5fe5/source_project/project5_symmetry/environments/local_worlds.py": "3cbf1f1b742b35eee44aafbcba690c8c06376dfaa49c71e743abbe0070725ad4",
+    "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0/one_door-current_input-2/local-world-20261031T194558-008b5fe5/source_project/project5_symmetry/experiments/local_world_training.py": "854a98551815017822db9777f24a30f0778400f8751fc46ed5136e7daa3f9cdc"
+  },
+  "animal_modeling_amendment": {
+    "status": "complete",
+    "date": "2026-10-31",
+    "contract": {
+      "readers": "Computational neuroscientists seeking simple mechanisms that predict animal behavior.",
+      "assumption_to_test": "Complex worlds and improved decoding suffice to explain animal learning and decisions.",
+      "contribution": "An explicit animal-modeling objective, information-regime distinctions, and a fixed-decision risk decomposition with falsifiable behavioral comparisons.",
+      "insight": "Predictability, retention and use impose different limits; actions and internal needs jointly change future evidence.",
+      "argument": "Environmental evidence constrains inference. Prediction and decoding gains can coexist with poor control. Evaluate minimal mechanisms by held-out animal behavior and intervention predictions before claiming AI transfer."
+    },
+    "scope": "Mission and analytical design amendment; no new experiment or animal fit.",
+    "before_source_sha256": "409fd8928949af02d049f78db1ef384e8d2595539d6667be89b6e9d106468d3f",
+    "before_pdf_sha256": "618467b5aeaa7d1d69ae63a746e793e42c86e09f825073f6936c7b48d887c0b9",
+    "prior_sections_1_to_8_sha256": "31ee99543451b3576171baa9e174ced342e9cad31fe65d66f9430a2ed8a1fa2e",
+    "historical_body_sha256": "2f5c6c70a7ae491a22929a5618052e1650c5f7a5ac3401916d1a1ea3eddd877e",
+    "checks_planned": [
+      "Preserve all earlier report sections verbatim",
+      "Audit analytical assumptions and scientific claim status",
+      "Resolve local links and all LaTeX citations/labels",
+      "Build PDF with latexmk",
+      "Render and inspect changed pages"
+    ],
+    "prior_sections_1_to_8_preserved_verbatim": true,
+    "historical_body_preserved_verbatim": true,
+    "analytical_claims": [
+      {
+        "claim": "MSE decomposes into conditional residual plus conditional-mean approximation error",
+        "status": "analytical identity",
+        "assumptions": "Square-integrable target and forecast; actual declared predictor information; cross term has zero conditional expectation."
+      },
+      {
+        "claim": "Constant forecast is optimal exactly when conditional means equal the marginal mean almost surely",
+        "status": "analytical consequence",
+        "assumptions": "Finite second moments; concerns forecast output rather than all hidden-state content."
+      },
+      {
+        "claim": "Fixed-decision excess risk splits into unavailable evidence, representation loss, and policy-use loss",
+        "status": "algebraic identity with information-order inequalities",
+        "assumptions": "Finite risks; same decision loss/actions and evaluation distribution; history-to-state channel contains no extra task information; privileged information includes history; policy uses only declared state."
+      }
+    ],
+    "literature_reused": [
+      {
+        "url": "https://arxiv.org/abs/1808.04355",
+        "claim": "Prediction-based intrinsic rewards have stochastic-distraction limitations",
+        "verification": "Primary abstract reopened 2026-10-31; existing bibliography key burda."
+      },
+      {
+        "url": "https://arxiv.org/html/2506.06981v2",
+        "claim": "ForageWorld has explicit internal resources and recurrent model-free agents with behavioral analyses",
+        "verification": "Primary methods and behavior-first discussion reopened 2026-10-31; existing key forage."
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8451959/",
+        "claim": "CCGP tests disjoint task conditions, distinct from held-out trials of fitted conditions",
+        "verification": "Primary methods reopened 2026-10-31; existing key BernardiAbstraction2020."
+      }
+    ],
+    "remaining_limits": [
+      "No new experiment, animal dataset fit, or model comparison",
+      "Bayes-risk terms are theoretical reference quantities, not empirically estimated here",
+      "Animal assay and trial-level data still require selection",
+      "No full-manuscript scientific certification"
+    ],
+    "source_and_build_checks": {
+      "duplicate_labels": [],
+      "undefined_refs": [],
+      "undefined_citations": [],
+      "missing_figures": [],
+      "latex_warnings": [],
+      "overfull_boxes": []
+    },
+    "local_links_checked": 9,
+    "build_command": "latexmk -pdf -interaction=nonstopmode -halt-on-error overfolding_study_report.tex",
+    "build_exit_code": 0,
+    "rendered_pages": [
+      1,
+      2,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "visual_check": "Inspected rendered front matter (pages 1\u20132), section 9 (pages 39\u201342), and historical-section transition (page 43). Rebuilt after making the new table ragged-right and inspected final pages 40\u201342. Equations, table, headings and page boundaries are legible without clipping.",
+    "verification_scope": "Focused analytical/source/link/build/layout verification of this amendment; not full-manuscript scientific certification. No experiment or animal fit performed.",
+    "guidance_files": {
+      "AGENTS.md": "e1c725d1a118ff1493ea2d3eede48dfb61eb3ec37e8fbbbeb045456815ca6e3a",
+      "README.md": "c8bec8a8c61ae9f75a351dfe11a50687428fc6681e8fb6d18d2a92339530b6e8",
+      "project5_symmetry/program/PROGRAM.md": "06b4c7a84c0dc969ccef8b304d9146dc594126a2dbe65b0e8a07a1478f1a1022",
+      "project5_symmetry/RESULTS_AND_IDEAS.md": "a483908c5af31f887653ca49cc26b70edb35032e53733750c858251ea75857e7",
+      "project5_symmetry/REWRITE_CHANGELOG.md": "d306dcb8e755cf0cd7ff968de93fe607ebc365224daf842b5c258bb6a1a9a60e"
+    }
+  },
+  "prior_visual_checks": "All54 body/layout pages rendered and contact sheets inspected; final revised abstract and contents re-rendered and inspected at full size. Three new scientific figures inspected. HTML preview has no console errors; all19image paths verified.",
+  "trained_network_availability_20261101": {
+    "scope": "Read-only checkpoint inventory and one bounded forward reproduction; no training.",
+    "local_trained_models": 54,
+    "local_gru_models": 27,
+    "local_current_input_models": 27,
+    "checkpoint_counts": {
+      "0": 54,
+      "100": 54,
+      "300": 54,
+      "600": 54
+    },
+    "safetensors_header_and_extent_checks": "216 pass",
+    "reloaded_example": "one_door GRU seed0, checkpoint600",
+    "probe_batch_shape": [
+      4,
+      24,
+      14
+    ],
+    "reproduced_hidden_shape": [
+      4,
+      24,
+      48
+    ],
+    "maximum_saved_hidden_reproduction_error": 0.0,
+    "older_checkpoint_access": "Historical Crucial X6 mount absent. Older result tables accessible; older weights not reloaded.",
+    "example_chart": "outputs/local_worlds/analysis/trained-network-example.html",
+    "chart_seed_values_match_source": true,
+    "sources": {
+      "outputs/local_worlds/analysis/network_results.csv": "874dfcfdb14bd6dfdc177bba20f929fdf2884222794d6f17624233d1330365d0",
+      "project5_symmetry/Report/data/phase_block_fresh.csv": "cdad07d15ce1b3f6f63f89622681de204b7bdb70acbe6eba3e8baa4190c726c2",
+      "project5_symmetry/RESULTS_AND_IDEAS.md": "5ea8a9b5b357b19ddf6884495ed9cb9d403242c9a660e8986a265020c29de986"
+    },
+    "chart_sha256": "2394600bda048be23fdef0373a887a5edf0b39b0b7bd6097c1f9b691f8d903c6",
+    "chart_visual_check": "Desktop light and mobile dark layouts inspected; tick and label overlap repaired; no console errors.",
+    "animal_source_check": {
+      "publication": "Hockeimer et al., eLife version of record 29 April 2025",
+      "url": "https://elifesciences.org/articles/85599",
+      "local_interpretation": "Existing eLife manuscript methods identify global directional tuning as a sufficient alternative explanation; reanalysis is exploratory."
+    }
+  },
+  "current_code_sha256_status": "Historical source snapshot for the original54-model pilot. Current initialization-study source and verification are recorded separately below.",
+  "initialization_development_20261101": {
+    "scope": "Exploratory initialization pilot and bounded analysis, not whole-manuscript certification or animal-model validation.",
+    "campaign": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427",
+    "models": 36,
+    "checkpoints": 216,
+    "scientific_checks": {
+      "other_initial_parameters_match": true,
+      "experience_rng_states_match": true,
+      "all_probe_banks_match": true,
+      "all_validation_banks_match": true,
+      "natural_probe_paths_disjoint": true,
+      "recurrent_frobenius_norms_verified": true,
+      "fit_test_physical_paths_disjoint": true,
+      "initial_weights_match_across_experience_streams": true,
+      "maximum_coordinate_recount_error": 0.0,
+      "maximum_prediction_recount_error": 1.4901161193847656e-08
+    },
+    "source_hashes_verified": 1046,
+    "test_command": "/Users/manasvenkatasairavulapalli/Projects/maclab/.venv/bin/python -m pytest -q tests/project5_symmetry/test_local_world_learning.py tests/project5_symmetry/test_local_worlds.py tests/project5_symmetry/test_init_speed.py tests/project5_symmetry/test_initialization_development.py",
+    "test_result": "...........................................                              [100%]\n43 passed in 1.12s",
+    "lint": "New analysis and planted-control test module pass ruff check and format --check.",
+    "original_gru_and_current_input_checkpoint_compatibility": "Both reproduce four saved histories exactly after runner extension.",
+    "figures": "All four scientific PNGs inspected; final regeneration byte-identical. Desktop light and mobile dark chart inspected with no console errors.",
+    "figure_sha256": {
+      "learning.png": "7e15922da228cefa6eca88f657134099980d2c6be4eec22bd98bc89cee81a648",
+      "fields.png": "7021a311c17ccc5168a620ad3a977629a0f53bfdc9d47f729265ebe24c395c7f",
+      "occlusion.png": "fb5bf5440cfa67a7cc178c510d1b36ecee42bbb24fea047e2ebf77e6602e0bf3",
+      "acquisition.png": "754e5343cb1e4a870ec4b259d6a855dec536abe3001b6740df3dbc97de492b79"
+    },
+    "current_source_sha256": {
+      "project5_symmetry/experiments/local_world_training.py": "0588698540084c9a97d83d00846769344d27ea70abec0db03b7647abe4917e88",
+      "project5_symmetry/experiments/initialization_development.json": "d5ba817d9a84fcdc00952103c25436f503b56fda790d1bffa89fa5544dfcf7ab",
+      "project5_symmetry/analysis/initialization_development.py": "2f105b07321107446a9edfa7b7733a57fc528dd543be13fc6ea4610a9aeedbeb",
+      "project5_symmetry/analysis/init_speed.py": "4774ce8b5d9ba592437f64f89a06baf1e1444449a64b13b1ae217c03e6cbb5df"
+    },
+    "criterion_status": {
+      "prediction_reached": 36,
+      "sustained_coordinate_reached": 0
+    },
+    "pending": "Historical annulus speed CSVs require raw-log recount; no LIF, arena-factor, interference, or animal-data-fitting campaign executed.",
+    "engineering_correction": "Initial analysis used np.trapz, unavailable in the MLX lab NumPy. Explicit trapezoid integration replaced that call before any new scientific summary was emitted. No training repeated."
+  },
+  "initialization_dynamics_later_learning_20261101": {
+    "initialization_characterization": {
+      "models": 36,
+      "checkpoints": 216,
+      "verified_hashes": 529,
+      "source_hash_mismatches": [],
+      "maximum_cell_forward_error": 2.451802224356925e-06
+    },
+    "late_learning_analysis": {
+      "models": 108,
+      "checkpoints": 540,
+      "verified_hashes": 1297,
+      "source_hash_mismatches": [],
+      "maximum_cell_forward_error": 2.69739270408742e-06
+    },
+    "scope": "Read-only initialization characterization and paired later-learning intervention; not certification of the whole manuscript or animal mechanism.",
+    "test_commands": [
+      "/Users/manasvenkatasairavulapalli/Projects/maclab/.venv/bin/python -m pytest tests/project5_symmetry/test_local_world_learning.py tests/project5_symmetry/test_late_learning_rules.py tests/project5_symmetry/test_local_worlds.py tests/project5_symmetry/test_init_speed.py tests/project5_symmetry/test_initialization_development.py -q",
+      "python3 -m pytest tests/project5_symmetry/test_initialization_characterization.py -q"
+    ],
+    "test_results": [
+      "46 passed in 0.26s",
+      "7 passed in 1.61s"
+    ],
+    "current_source_sha256": {
+      "project5_symmetry/experiments/local_world_training.py": "2f22b2862ccb9f35207bfbae6b3c7ea69a90c1892c86a7de0a64e7ea1148032e",
+      "project5_symmetry/experiments/initialization_development.json": "d5ba817d9a84fcdc00952103c25436f503b56fda790d1bffa89fa5544dfcf7ab",
+      "project5_symmetry/experiments/initialization_characterization.json": "b048649f70e4f0f2bb19860287f48b09b395ec086767f0f4c4238e92de2f437e",
+      "project5_symmetry/experiments/late_learning_rules.json": "0d3cc5fd6eb099117769e0ca3e9f81969feea1cce4ce2737dbc69cdf4d553738",
+      "project5_symmetry/experiments/late_learning_characterization.json": "2f88da60fc5e33d06a76ae656937297fee2485f017b1b1e6d180f34c6b1f4deb",
+      "project5_symmetry/analysis/initialization_characterization.py": "887653e962b0e9e6413e3729867d8bbf3835511c3a04d69aa264bfe2d7b58423",
+      "project5_symmetry/analysis/late_learning_rules.py": "f50655a332a435fbbc36666c434df1d48acc7d30443730c41cb34fcc1801bed0",
+      "tests/project5_symmetry/test_late_learning_rules.py": "7f9422bb199e1e546c8c22fb6f931477e12e8f47af4beb805dca71792e3bcaf6",
+      "tests/project5_symmetry/test_initialization_characterization.py": "cdeb2ef6a7bba5548bb1dcde31e24e2fed5922e92d6f4f3ad25375a71df205f8"
+    },
+    "verification": "outputs/local_worlds/late_learning_analysis/verification.json",
+    "numerical_recount": "outputs/local_worlds/late_learning_analysis/numerical_recount.json",
+    "figures_inspected": [
+      "late_map_emergence.png",
+      "late_dynamics.png"
+    ],
+    "inline_visual": "Desktop light/dark and mobile dark inspected, no console errors. HTML preview only; not a published site.",
+    "main_manuscript": "Unchanged in this amendment"
+  },
+  "training_duration_trajectory_scope_20261101": {
+    "scope": "Read-only short-pilot stream reconstruction and interpretation correction, not new training.",
+    "source": "project5_symmetry/analysis/training_experience_audit.py",
+    "source_sha256": "43b475a7879facffb93dbda5ee45fa078ccbb9d426b2c2f9d3eb1eff334a20d4",
+    "result": "outputs/local_worlds/training_experience_audit/summary.json",
+    "actual_streams": 2,
+    "reconstructed_histories": 128000,
+    "terminal_rng_matches": true,
+    "source_hash_mismatches": [],
+    "long_run_status": "Proposed, not launched; no universal 60000-update minimum inferred."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "structure": "orthogonal",
+  "gain": 0.5,
+  "frobenius_norm": 3.4641016151377544,
+  "spectral_radius": 0.500000000000001,
+  "largest_singular_value": 0.5000000000000002,
+  "smallest_singular_value": 0.49999999999999983,
+  "other_parameter_hashes": {
+    "encoder.weight": "e03927dfb6d1ae1b2d43d5a5085a4ced4257698b5f6f56427693567aa974a246",
+    "encoder.bias": "879a8c247ecff4da720a26a5a054bc0672c99f5298309a3e5e562259b7280763",
+    "core.Wxh": "71db34869ffcaa91a70e4fa9a65338be494025a178cbf0399e038bafc681a8a3",
+    "core.bias": "52ffec29493c9e2b494137acd95c5e286ce7bbc2b1f25ac5129e6eab18f44c7c",
+    "forecast.weight": "0673040a49c4dad7b96c1e5dfc814db3fc7e27b3495a5f6760f10fed1956531a",
+    "forecast.bias": "e595f6f88c5aef565cf350b79a614881dc8142c34fb964af9f009a0a5740e90e",
+    "output.weight": "41db5c6dbf103c1cbee9bf03f51f13ace0fe322ff277c533183633af6b1fafb0",
+    "output.bias": "ff45ccdc0eda730a0c83c3a19cd216de8e3594de617fa3e7417c5ae64e460859"
+  },
+  "initial_activity": "zero state at each sampled sequence; no prior training"
+}

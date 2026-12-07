@@ -1,0 +1,44 @@
+{
+  "initialization_characterization": {
+    "models": 36,
+    "checkpoints": 216,
+    "verified_hashes": 529,
+    "source_hash_mismatches": [],
+    "maximum_cell_forward_error": 2.451802224356925e-06
+  },
+  "late_learning_analysis": {
+    "models": 108,
+    "checkpoints": 540,
+    "verified_hashes": 1297,
+    "source_hash_mismatches": [],
+    "maximum_cell_forward_error": 2.69739270408742e-06
+  },
+  "scope": "Read-only initialization characterization and paired later-learning intervention; not certification of the whole manuscript or animal mechanism.",
+  "test_commands": [
+    "/Users/manasvenkatasairavulapalli/Projects/maclab/.venv/bin/python -m pytest tests/project5_symmetry/test_local_world_learning.py tests/project5_symmetry/test_late_learning_rules.py tests/project5_symmetry/test_local_worlds.py tests/project5_symmetry/test_init_speed.py tests/project5_symmetry/test_initialization_development.py -q",
+    "python3 -m pytest tests/project5_symmetry/test_initialization_characterization.py -q"
+  ],
+  "test_results": [
+    "46 passed in 0.26s",
+    "7 passed in 1.61s"
+  ],
+  "current_source_sha256": {
+    "project5_symmetry/experiments/local_world_training.py": "2f22b2862ccb9f35207bfbae6b3c7ea69a90c1892c86a7de0a64e7ea1148032e",
+    "project5_symmetry/experiments/initialization_development.json": "d5ba817d9a84fcdc00952103c25436f503b56fda790d1bffa89fa5544dfcf7ab",
+    "project5_symmetry/experiments/initialization_characterization.json": "b048649f70e4f0f2bb19860287f48b09b395ec086767f0f4c4238e92de2f437e",
+    "project5_symmetry/experiments/late_learning_rules.json": "0d3cc5fd6eb099117769e0ca3e9f81969feea1cce4ce2737dbc69cdf4d553738",
+    "project5_symmetry/experiments/late_learning_characterization.json": "2f88da60fc5e33d06a76ae656937297fee2485f017b1b1e6d180f34c6b1f4deb",
+    "project5_symmetry/analysis/initialization_characterization.py": "887653e962b0e9e6413e3729867d8bbf3835511c3a04d69aa264bfe2d7b58423",
+    "project5_symmetry/analysis/late_learning_rules.py": "f50655a332a435fbbc36666c434df1d48acc7d30443730c41cb34fcc1801bed0",
+    "tests/project5_symmetry/test_late_learning_rules.py": "7f9422bb199e1e546c8c22fb6f931477e12e8f47af4beb805dca71792e3bcaf6",
+    "tests/project5_symmetry/test_initialization_characterization.py": "cdeb2ef6a7bba5548bb1dcde31e24e2fed5922e92d6f4f3ad25375a71df205f8"
+  },
+  "verification": "outputs/local_worlds/late_learning_analysis/verification.json",
+  "numerical_recount": "outputs/local_worlds/late_learning_analysis/numerical_recount.json",
+  "figures_inspected": [
+    "late_map_emergence.png",
+    "late_dynamics.png"
+  ],
+  "inline_visual": "Desktop light/dark and mobile dark inspected, no console errors. HTML preview only; not a published site.",
+  "main_manuscript": "Unchanged in this amendment"
+}

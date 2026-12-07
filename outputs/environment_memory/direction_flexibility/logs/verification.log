@@ -1,0 +1,61 @@
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:38: RuntimeWarning: divide by zero encountered in matmul
+  X = np.concatenate([b[labeled],d[unlabeled]]) @ V[:,ii]
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:38: RuntimeWarning: overflow encountered in matmul
+  X = np.concatenate([b[labeled],d[unlabeled]]) @ V[:,ii]
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:38: RuntimeWarning: invalid value encountered in matmul
+  X = np.concatenate([b[labeled],d[unlabeled]]) @ V[:,ii]
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:46: RuntimeWarning: divide by zero encountered in matmul
+  coeff = np.linalg.solve(Xt.T@Xt+denom*np.eye(Xt.shape[1]),
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:46: RuntimeWarning: overflow encountered in matmul
+  coeff = np.linalg.solve(Xt.T@Xt+denom*np.eye(Xt.shape[1]),
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:46: RuntimeWarning: invalid value encountered in matmul
+  coeff = np.linalg.solve(Xt.T@Xt+denom*np.eye(Xt.shape[1]),
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:47: RuntimeWarning: divide by zero encountered in matmul
+  Xt.T@(t-t.mean(0)))
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:47: RuntimeWarning: overflow encountered in matmul
+  Xt.T@(t-t.mean(0)))
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:47: RuntimeWarning: invalid value encountered in matmul
+  Xt.T@(t-t.mean(0)))
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:48: RuntimeWarning: divide by zero encountered in matmul
+  actual = old[unlabeled]+t.mean(0)+X[16:]@coeff
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:48: RuntimeWarning: overflow encountered in matmul
+  actual = old[unlabeled]+t.mean(0)+X[16:]@coeff
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:48: RuntimeWarning: invalid value encountered in matmul
+  actual = old[unlabeled]+t.mean(0)+X[16:]@coeff
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:78: RuntimeWarning: divide by zero encountered in matmul
+  p=float(np.mean(signs@a>=a.sum()-1e-12))
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:78: RuntimeWarning: overflow encountered in matmul
+  p=float(np.mean(signs@a>=a.sum()-1e-12))
+/private/tmp/representation-flexibility.apkAxx/verify_flexibility.py:78: RuntimeWarning: invalid value encountered in matmul
+  p=float(np.mean(signs@a>=a.sum()-1e-12))
+doorway_159
+zero_shot_band_cost 0.13156 8 0.003906 True
+added_band_change_gain 0.298806 8 0.003906 True
+rank_control 0.032688 8 0.003906 True
+random_rank_control 0.046563 8 0.003906 True
+open_control 0.001276 5 0.21875 False
+reservoir_control -0.049541 1 0.992188 False
+passes_use_dependent_sign True
+passes_band_specificity True
+passes_learned_advantage False
+doorway_158
+zero_shot_band_cost 0.125533 8 0.003906 True
+added_band_change_gain 0.236868 8 0.003906 True
+rank_control 0.033017 8 0.003906 True
+random_rank_control 0.042562 8 0.003906 True
+open_control 0.002642 6 0.074219 False
+reservoir_control -0.061826 0 1.0 False
+passes_use_dependent_sign True
+passes_band_specificity True
+passes_learned_advantage False
+end_detour_158
+zero_shot_band_cost 0.183636 8 0.003906 True
+added_band_change_gain 0.244918 8 0.003906 True
+rank_control 0.031667 8 0.003906 True
+random_rank_control 0.034817 7 0.007812 True
+open_control 0.001877 7 0.085938 False
+reservoir_control -0.045941 0 1.0 False
+passes_use_dependent_sign True
+passes_band_specificity True
+passes_learned_advantage False
+{'doorway_159': {'rows': 368640, 'fixture_max_error': 1.4430123762565472e-13}, 'doorway_158': {'rows': 368640, 'fixture_max_error': 2.4974466938942896e-13}, 'end_detour_158': {'rows': 368640, 'fixture_max_error': 1.5998313784848506e-13}}

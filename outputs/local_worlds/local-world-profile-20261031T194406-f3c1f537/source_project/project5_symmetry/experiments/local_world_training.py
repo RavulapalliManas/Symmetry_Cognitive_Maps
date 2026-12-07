@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Bounded sequential local MLX pilot with complete fixed-probe recordings.
+
+Use the existing Apple Silicon lab environment. --profile measures this model;
+--campaign launches the frozen JSON protocol, preserving failed/stopped arms.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+LAB = Path('/Users/manasvenkatasairavulapalli/Projects/maclab')
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(LAB))
+import maclab  # sets process precision before MLX
+import mlx.core as mx
+import mlx.nn as nn
+from mlx.utils import tree_flatten
+import numpy as np
+import psutil
+from maclab.optimizers import memory_optimizer
+from maclab.runtime import Run, set_limits
+from project5_symmetry.environments.local_worlds import (
+    ACTIONS, INPUT_DIM, N_STATES, OBS_DIM, make_world, sample, common_probes, adjacency_matrix,
+)
+
+CONFIG = Path(__file__).with_name('local_worlds_pilot.json')
+
+
+class Predictor(nn.Module):
+    def __init__(self, kind, hidden, horizon):
+        super().__init__(); self.kind = kind
+        width = hidden if kind == 'gru' else 2*hidden
+        self.encoder = nn.Linear(INPUT_DIM, width)
+        if kind == 'gru': self.core = nn.GRU(width, hidden)
+        else:
+            self.core = nn.Linear(width, width)
+            self.project = nn.Linear(width, hidden)
+        self.forecast = nn.Linear(hidden+horizon*ACTIONS, 64)
+        self.output = nn.Linear(64, horizon*OBS_DIM)
+
+    def encode(self, inputs, hidden=None):
+        x = mx.tanh(self.encoder(inputs))
+        if self.kind == 'gru': return self.core(x, hidden)
+        return mx.tanh(self.project(mx.tanh(self.core(x))))
+
+    def __call__(self, inputs, plans):
+        hidden = self.encode(inputs)
+        return self.output(mx.tanh(self.forecast(mx.concatenate([hidden, plans], axis=-1))))
+
+
+def resources(config, initial_swap):
+    values = {'available_bytes': psutil.virtual_memory().available,
+              'swap_growth_bytes': max(0, psutil.swap_memory().used-initial_swap),
+              'mlx_active_bytes': mx.get_active_memory(), 'mlx_peak_bytes': mx.get_peak_memory()}
+    if values['available_bytes'] < config['minimum_available_gib']*2**30:
+        raise RuntimeError('Available-RAM guard stopped this run')
+    if values['swap_growth_bytes'] > config['maximum_new_swap_mib']*2**20:
+        raise RuntimeError('New-swap guard stopped this run')
+    return values
+
+
+def distances(world):
+    result = np.full((N_STATES, N_STATES), 10000., dtype=np.float64)
+    np.fill_diagonal(result, 0.)
+    for i in range(N_STATES): result[i, world.next_state[i, :4]] = 1.; result[i, i] = 0.
+    for k in range(N_STATES): result = np.minimum(result, result[:, k, None]+result[None, k, :])
+    assert np.isfinite(result).all() and result.max() < 10000
+    return result
+
+
+def ridge_fit(x, y, penalty):
+    mean, scale = x.mean(0), x.std(0)
+    scale = np.maximum(scale, .01)
+    z = (x-mean)/scale; center = y.mean(0)
+    weights = np.linalg.solve(z.T@z/len(z)+penalty*np.eye(z.shape[1]), z.T@(y-center)/len(z))
+    return {'mean': mean, 'scale': scale, 'weights': weights, 'center': center}
+
+
+def ridge_predict(fit, x):
+    return (x-fit['mean'])/fit['scale'] @ fit['weights']+fit['center']
+
+
+def encode(model, inputs):
+    h = model.encode(mx.array(inputs)); mx.eval(h)
+    return np.asarray(h)
+
+
+def navigation(model, world, fit, config):
+    rng = np.random.default_rng(61000)
+    goals = np.array([0, 8, 72, 80])
+    goal_ids = np.arange(config['navigation_episodes']) % len(goals)
+    d = distances(world)
+    starts = np.array([rng.choice(np.flatnonzero(d[:, goals[g]] >= 6)) for g in goal_ids])
+    states, done = starts.copy(), np.zeros(len(starts), dtype=bool)
+    hidden = None; last_action = np.full(len(states), 4); last_move = np.zeros(len(states))
+    reached_at = np.full(len(states), -1)
+    for t in range(config['navigation_steps']):
+        x = np.zeros((len(states), 1, INPUT_DIM), dtype=np.float32)
+        x[:, 0, :OBS_DIM] = world.observation[states]
+        x[np.arange(len(states)), 0, OBS_DIM+last_action] = 1.
+        x[:, 0, -1] = last_move
+        h = model.encode(mx.array(x), hidden); mx.eval(h)
+        hidden = h[:, -1] if model.kind == 'gru' else None
+        q = ridge_predict(fit, np.asarray(h[:, -1])).reshape(len(states), len(goals), ACTIONS)
+        action = q[np.arange(len(states)), goal_ids].argmax(-1)
+        action[done] = 4
+        following = world.next_state[states, action]
+        now = following == goals[goal_ids]
+        reached_at[now & ~done] = t+1
+        done |= now
+        last_move = (following != states).astype(np.float32); last_action = action; states = following
+    return {'success': float(done.mean()), 'n': len(done), 'successful': int(done.sum()),
+            'steps_to_goal': reached_at.tolist(), 'starts': starts.tolist(), 'goals': goals[goal_ids].tolist()}
+
+
+def diagnostics(model, world, probes, config, nav=False):
+    fit_h, test_h = [encode(model, bank['inputs']) for bank in probes]
+    a, b = fit_h[:, -1].astype(float), test_h[:, -1].astype(float)
+    labels = [world.coordinates[bank['endpoints']].astype(float) for bank in probes]
+    position = ridge_fit(a, labels[0], config['ridge'])
+    pred = ridge_predict(position, b)
+    r2 = 1.-float(np.sum((pred-labels[1])**2)/np.sum((labels[1]-labels[1].mean(0))**2))
+    goals = np.array([0, 8, 72, 80]); d = distances(world)
+    target_q = -d[world.next_state[probes[0]['endpoints']], :][:, :, goals].transpose(0,2,1).reshape(len(a), -1)
+    controller = ridge_fit(a, target_q, config['ridge'])
+    means = np.stack([b[probes[1]['endpoints'] == s].mean(0) for s in range(N_STATES)])
+    result = {'coordinate_r2': r2}
+    if nav: result['navigation'] = navigation(model, world, controller, config)
+    return result, fit_h, test_h, means, controller
+
+
+def snapshot(run, model, optimizer, rng, step, probes, world, config, evaluate_nav):
+    path = run.path/f'checkpoint_{step:04d}'; path.mkdir()
+    model.save_weights(str(path/'model.safetensors'))
+    flat = {key: value if isinstance(value, mx.array) else mx.array(value)
+            for key, value in tree_flatten(optimizer.state)}
+    flat['mlx_random_state'] = mx.random.state[0]
+    mx.save_safetensors(str(path/'optimizer_and_rng.safetensors'), flat)
+    (path/'state.json').write_text(json.dumps({'step': step, 'numpy_rng': rng.bit_generator.state,
+                                               'config': config, 'optimizer_state_keys': list(flat)}, indent=2)+'\n')
+    result, fit_h, test_h, means, controller = diagnostics(model, world, probes, config, nav=evaluate_nav)
+    np.savez_compressed(path/'population.npz', fit_hidden=fit_h, test_hidden=test_h, position_means=means)
+    np.savez_compressed(path/'controller.npz', **controller)
+    (path/'metrics.json').write_text(json.dumps(result, indent=2)+'\n')
+    # Round-trip the saved model on a fixed subset; no test-set model selection.
+    reloaded = Predictor(model.kind, config['hidden'], config['horizon'])
+    reloaded.load_weights(str(path/'model.safetensors'))
+    reconstructed = encode(reloaded, probes[1]['inputs'][:4])
+    assert np.allclose(reconstructed, test_h[:4], atol=1e-6, rtol=1e-6)
+    result['checkpoint_roundtrip_passed'] = True
+    result['model_sha256'] = hashlib.sha256((path/'model.safetensors').read_bytes()).hexdigest()
+    return result
+
+
+def worker(config, destination, profile=False):
+    set_limits(config['mlx_memory_gib'])
+    run = Run('local-world-profile' if profile else 'local-world', config, root=destination)
+    try:
+        for source in (Path(__file__), CONFIG, ROOT/'project5_symmetry/environments/local_worlds.py'):
+            target = run.path/'source_project'/source.relative_to(ROOT); target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+        world = make_world(config['world']); mx.random.seed(config['seed'])
+        rng = np.random.default_rng(1000+config['seed'])
+        model = Predictor(config['model'], config['hidden'], config['horizon'])
+        optimizer = memory_optimizer('adamw', config['learning_rate'], weight_decay=0.)
+        optimizer.init(model.trainable_parameters())
+        mx.eval(model.parameters(), optimizer.state)
+        count = sum(v.size for _, v in tree_flatten(model.trainable_parameters()))
+        initial_swap = psutil.swap_memory().used
+        probes = [common_probes(world, config['probe_repeats'], config['frames'], seed)
+                  for seed in (config['fit_probe_seed'], config['test_probe_seed'])]
+        for role, bank in zip(('fitting','testing'), probes): np.savez_compressed(run.path/f'{role}_probes.npz', **bank)
+        np.savez_compressed(run.path/'world.npz', coordinates=world.coordinates, next_state=world.next_state,
+                            observations=world.observation, backbone=world.backbone)
+        (run.path/'world_contract.json').write_text(json.dumps(world.contract(), indent=2)+'\n')
+        validation = sample(world, 96, config['frames'], config['horizon'], np.random.default_rng(31000), config['mask_rate'])
+        np.savez_compressed(run.path/'validation.npz', **validation)
+        def loss_fn(net, x, plan, target): return mx.mean((net(x, plan)-target)**2)
+        gradients = nn.value_and_grad(model, loss_fn)
+        @mx.compile(inputs=[model.state, optimizer.state], outputs=[model.state, optimizer.state])
+        def update(x, plan, target):
+            loss, grad = gradients(model, x, plan, target)
+            grad, norm = nn.utils.clip_grad_norm(grad, 1.)
+            optimizer.update(model, grad)
+            return loss, norm
+        val_arrays = [mx.array(validation[k]) for k in ('inputs','plan','targets')]
+        def val_loss():
+            value = loss_fn(model, *val_arrays); mx.eval(value); return float(value.item())
+        initial_loss = val_loss(); checkpoints = {}; trace = []; monitor = []
+        if not profile: checkpoints['0'] = snapshot(run, model, optimizer, rng, 0, probes, world, config, True)
+        start = time.perf_counter(); durations = []
+        for step in range(1, (25 if profile else config['updates'])+1):
+            tick = time.perf_counter()
+            batch = sample(world, config['batch'], config['frames'], config['horizon'], rng, config['mask_rate'])
+            loss, norm = update(*[mx.array(batch[k]) for k in ('inputs','plan','targets')])
+            mx.eval(model.parameters(), optimizer.state, loss, norm)
+            value, gradient_norm = float(loss.item()), float(norm.item())
+            if not np.isfinite([value, gradient_norm]).all(): raise FloatingPointError('Nonfinite loss or gradient')
+            durations.append(time.perf_counter()-tick)
+            if step % 20 == 0:
+                monitor.append({'step': step, **resources(config, initial_swap)})
+                trace.append({'step': step, 'training_loss': value, 'gradient_norm': gradient_norm, 'validation_loss': val_loss()})
+                (run.path/'trace.json').write_text(json.dumps(trace, indent=2)+'\n')
+            if not profile and step in config['checkpoints']:
+                checkpoints[str(step)] = snapshot(run, model, optimizer, rng, step, probes, world, config, step == config['updates'])
+            if time.perf_counter()-start > config['worker_seconds']-10: raise TimeoutError('Worker soft deadline')
+        result = {'world': config['world'], 'model': config['model'], 'seed': config['seed'],
+                  'parameters': int(count), 'initial_validation_mse': initial_loss, 'final_validation_mse': val_loss(),
+                  'wall_training_seconds': time.perf_counter()-start,
+                  'median_update_seconds_after_warmup': float(np.median(durations[5:])),
+                  'resources': resources(config, initial_swap), 'checkpoints': checkpoints,
+                  'updates': 25 if profile else config['updates']}
+        (run.path/'monitor.json').write_text(json.dumps(monitor, indent=2)+'\n')
+        (run.path/'checkpoints.json').write_text(json.dumps(checkpoints, indent=2)+'\n')
+        run.finish(result)
+    except BaseException as exc:
+        run.fail(exc); raise
+
+
+def campaign(config, output):
+    run = Run('local-worlds-campaign', config, root=output)
+    (run.path/'protocol.json').write_text(json.dumps(config, indent=2)+'\n')
+    statuses=[]; start=time.perf_counter(); initial_swap=psutil.swap_memory().used
+    try:
+        for world in config['worlds']:
+            for seed in config['seeds']:
+                for kind in config['models']:
+                    if time.perf_counter()-start > config['campaign_seconds']: raise TimeoutError('Campaign deadline')
+                    arm={**config,'world':world,'seed':seed,'model':kind}
+                    tag=f'{world}-{kind}-{seed}'; folder=run.path/tag; folder.mkdir()
+                    cfg=folder/'config.json'; cfg.write_text(json.dumps(arm,indent=2)+'\n')
+                    with (folder/'worker.log').open('w') as log:
+                        proc=subprocess.Popen([sys.executable,str(Path(__file__)),'--worker','--config',str(cfg),'--out',str(folder)],stdout=log,stderr=subprocess.STDOUT)
+                        arm_start=time.perf_counter()
+                        try:
+                            while proc.poll() is None:
+                                if time.perf_counter()-arm_start>config['worker_seconds']: raise TimeoutError('Parent worker timeout')
+                                if psutil.virtual_memory().available < 512*2**20 or psutil.swap_memory().used-initial_swap > 512*2**20:
+                                    raise MemoryError('Parent resource stop')
+                                time.sleep(.25)
+                        except BaseException:
+                            proc.kill(); proc.wait(); raise
+                    statuses.append({'world':world,'model':kind,'seed':seed,'returncode':proc.returncode,'path':str(folder)})
+                    (run.path/'arms.json').write_text(json.dumps(statuses,indent=2)+'\n')
+                    print(json.dumps(statuses[-1]),flush=True)
+                    if proc.returncode != 0: raise RuntimeError(f'Worker failed; preserved log at {folder}')
+        run.finish({'arms':statuses,'n_completed':len(statuses)})
+    except BaseException as exc:
+        run.fail(exc); raise
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    group=parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--profile',action='store_true');group.add_argument('--worker',action='store_true');group.add_argument('--campaign',action='store_true')
+    parser.add_argument('--config',type=Path,default=CONFIG)
+    parser.add_argument('--out',type=Path,default=ROOT/'outputs/local_worlds')
+    args=parser.parse_args(); config=json.loads(args.config.read_text())
+    if args.campaign: campaign(config,args.out)
+    else: worker({**config,'world':config.get('world','one_door'),'model':config.get('model','gru'),'seed':config.get('seed',0)},args.out,args.profile)
+
+
+if __name__=='__main__': main()

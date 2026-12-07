@@ -1,0 +1,88 @@
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:143: RuntimeWarning: divide by zero encountered in matmul
+  return fit @ fit.T / scale, query @ fit.T / scale
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:143: RuntimeWarning: overflow encountered in matmul
+  return fit @ fit.T / scale, query @ fit.T / scale
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:143: RuntimeWarning: invalid value encountered in matmul
+  return fit @ fit.T / scale, query @ fit.T / scale
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:179: RuntimeWarning: divide by zero encountered in matmul
+  return (Q@V)[None] @ weights + labels.mean(0)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:179: RuntimeWarning: overflow encountered in matmul
+  return (Q@V)[None] @ weights + labels.mean(0)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:179: RuntimeWarning: invalid value encountered in matmul
+  return (Q@V)[None] @ weights + labels.mean(0)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: divide by zero encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: overflow encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: invalid value encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: divide by zero encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: overflow encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: invalid value encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:43: RuntimeWarning: divide by zero encountered in matmul
+  mats = [(x - train.mean(0)) @ vectors[:12].T for x in mats]
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:43: RuntimeWarning: overflow encountered in matmul
+  mats = [(x - train.mean(0)) @ vectors[:12].T for x in mats]
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:43: RuntimeWarning: invalid value encountered in matmul
+  mats = [(x - train.mean(0)) @ vectors[:12].T for x in mats]
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_directions/direction_score.py:63: RuntimeWarning: divide by zero encountered in matmul
+  return solve(a.T@a+rel*length*np.eye(x.shape[1]),a.T@cols_center(y),assume_a="pos")
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_directions/direction_score.py:63: RuntimeWarning: overflow encountered in matmul
+  return solve(a.T@a+rel*length*np.eye(x.shape[1]),a.T@cols_center(y),assume_a="pos")
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_directions/direction_score.py:63: RuntimeWarning: invalid value encountered in matmul
+  return solve(a.T@a+rel*length*np.eye(x.shape[1]),a.T@cols_center(y),assume_a="pos")
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:117: RuntimeWarning: divide by zero encountered in matmul
+  reconstruction = mu+f@coefs
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:117: RuntimeWarning: overflow encountered in matmul
+  reconstruction = mu+f@coefs
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:117: RuntimeWarning: invalid value encountered in matmul
+  reconstruction = mu+f@coefs
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:121: RuntimeWarning: divide by zero encountered in matmul
+  edited[TARGET] -= f[TARGET] @ band @ (band.T @ coefs)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:121: RuntimeWarning: overflow encountered in matmul
+  edited[TARGET] -= f[TARGET] @ band @ (band.T @ coefs)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:121: RuntimeWarning: invalid value encountered in matmul
+  edited[TARGET] -= f[TARGET] @ band @ (band.T @ coefs)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:157: RuntimeWarning: divide by zero encountered in matmul
+  random = U@mixing[:, :24]
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:157: RuntimeWarning: overflow encountered in matmul
+  random = U@mixing[:, :24]
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:157: RuntimeWarning: invalid value encountered in matmul
+  random = U@mixing[:, :24]
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:160: RuntimeWarning: divide by zero encountered in matmul
+  lead = (z_b@basis[:,:12], z_d@basis[:,:12])
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:160: RuntimeWarning: overflow encountered in matmul
+  lead = (z_b@basis[:,:12], z_d@basis[:,:12])
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:160: RuntimeWarning: invalid value encountered in matmul
+  lead = (z_b@basis[:,:12], z_d@basis[:,:12])
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:162: RuntimeWarning: divide by zero encountered in matmul
+  ans.update({key:(lead,(z_b@p,z_d@p)) for key,p in idx})
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:162: RuntimeWarning: overflow encountered in matmul
+  ans.update({key:(lead,(z_b@p,z_d@p)) for key,p in idx})
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:162: RuntimeWarning: invalid value encountered in matmul
+  ans.update({key:(lead,(z_b@p,z_d@p)) for key,p in idx})
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:163: RuntimeWarning: divide by zero encountered in matmul
+  ans["band_only"] = ((z_b@basis[:,16:40],z_d@basis[:,16:40]),)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:163: RuntimeWarning: overflow encountered in matmul
+  ans["band_only"] = ((z_b@basis[:,16:40],z_d@basis[:,16:40]),)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:163: RuntimeWarning: invalid value encountered in matmul
+  ans["band_only"] = ((z_b@basis[:,16:40],z_d@basis[:,16:40]),)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:177: RuntimeWarning: divide by zero encountered in matmul
+  coef = V.T @ cols_center(labels)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:177: RuntimeWarning: overflow encountered in matmul
+  coef = V.T @ cols_center(labels)
+/private/tmp/representation-flexibility.apkAxx/flexibility.py:177: RuntimeWarning: invalid value encountered in matmul
+  coef = V.T @ cols_center(labels)
+development doorway_159 1101 matched source True max source gap 0.009568443357357487
+development doorway_159 1102 matched source True max source gap 0.01153968906974459
+development doorway_159 1103 matched source True max source gap 0.007177712085596755
+development doorway_159 1104 matched source True max source gap 0.010821701769383463

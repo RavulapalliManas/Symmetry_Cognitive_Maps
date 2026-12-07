@@ -1,0 +1,28 @@
+{
+  "experiment": 158,
+  "device": "local Apple Silicon CPU",
+  "paid_cloud": false,
+  "checkpoints": "outputs/environment_memory/wall_manifold/checkpoints",
+  "python": "3.12",
+  "libraries": {
+    "torch": "2.6.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.1"
+  },
+  "feature_archive": "The trained banks, every development draw/recipe, and the held-out reservoir features for the selected recipe are archived. Unselected held-out recipe features were not used and can be regenerated from the source command.",
+  "reproducibility_commands": [
+    "export PYTHONPATH=.:project5_symmetry/analysis/wall_goal_transfer:project5_symmetry/analysis/wall_manifold:project5_symmetry/analysis/novel_goal_transfer:project5_symmetry/analysis/pca_copy_transfer:project5_symmetry/analysis/checkpoint_manifold:project5_symmetry/analysis/correspondence_objective:project5_symmetry/analysis/sensory_correspondence",
+    "python3 project5_symmetry/analysis/wall_goal_transfer/wall_goal_features.py outputs/environment_memory/wall_manifold/checkpoints SCRATCH/banks",
+    "python3 project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py SCRATCH/results/end_detour outputs/environment_memory/wall_goal_transfer/banks end_detour",
+    "python3 project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py SCRATCH/results/doorway outputs/environment_memory/wall_goal_transfer/banks doorway",
+    "python3 project5_symmetry/analysis/wall_goal_transfer/summarize_wall_goal.py SCRATCH/results",
+    "python3 project5_symmetry/analysis/wall_goal_transfer/compare_goal_methods.py SCRATCH/results outputs/environment_memory/wall_goal_transfer/banks",
+    "python3 project5_symmetry/analysis/wall_goal_transfer/kernel_transport.py SCRATCH/results outputs/environment_memory/wall_goal_transfer/banks",
+    "python3 project5_symmetry/analysis/wall_goal_transfer/independent/recount_transfer.py outputs/environment_memory/wall_goal_transfer SCRATCH/verification.json",
+    "python3 project5_symmetry/analysis/wall_goal_transfer/independent/recount_common_methods.py outputs/environment_memory/wall_goal_transfer SCRATCH/method_verification.json",
+    "python3 project5_symmetry/analysis/wall_goal_transfer/fig_wall_goal.py outputs/environment_memory/wall_goal_transfer/results outputs/environment_memory/wall_goal_transfer/banks SCRATCH/figures",
+    "python3 project5_symmetry/analysis/wall_goal_transfer/geometry/wall_local_geometry.py outputs/environment_memory/wall_manifold/checkpoints SCRATCH/geometry",
+    "python3 project5_symmetry/analysis/wall_goal_transfer/parity/parity_edit.py /Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/environment_memory/sensory_correspondence SCRATCH/parity"
+  ]
+}

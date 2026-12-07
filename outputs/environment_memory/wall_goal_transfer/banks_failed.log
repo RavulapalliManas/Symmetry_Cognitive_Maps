@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/private/tmp/wall-goals.UpSrIA/wall_goal_features.py", line 118, in <module>
+    extract(a.checkpoints, a.out)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/wall-goals.UpSrIA/wall_goal_features.py", line 77, in extract
+    spec = choice_design(layout)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/wall-goals.UpSrIA/wall_goal_features.py", line 36, in choice_design
+    assert np.all(np.max(open_field[TARGET] - wall[TARGET], axis=0) > .05)
+AssertionError

@@ -1,0 +1,6 @@
+{
+  "n_matrices": 540,
+  "commutator_independent_maximum_absolute_error": 2.7755575615628914e-16,
+  "maximum_absolute_recurrent_weight": 1.3448837995529175,
+  "note": "First scoring emitted NumPy matmul FP-status warnings after LAPACK despite bounded matrices. Explicit einsum recount matches; subsequent execution uses explicit contractions."
+}

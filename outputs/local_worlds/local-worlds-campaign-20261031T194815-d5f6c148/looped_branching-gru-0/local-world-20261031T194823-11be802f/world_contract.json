@@ -1,0 +1,19 @@
+{
+  "name": "looped_branching",
+  "states": 81,
+  "edges": 92,
+  "input_version": "local_edge_sensor_v1",
+  "obs_dim": 8,
+  "input_dim": 14,
+  "observation": "four allocentric blocked-edge bits; four one-hot tile colours",
+  "motion": "previous action one-hot (five); previous realized movement bit",
+  "actions": [
+    "east",
+    "north",
+    "west",
+    "south",
+    "stay"
+  ],
+  "policy": "uniform independent actions; symmetric transitions and uniform stationary occupancy",
+  "limits": "not egocentric vision, not legacy pRNN; no reward or coordinates supplied"
+}

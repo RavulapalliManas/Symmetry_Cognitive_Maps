@@ -1,0 +1,106 @@
+{
+  "row_count": 483840,
+  "case_count": 48,
+  "protocol_sha256": "91ed657726d8d81d2ae821d80ead090b1eecde8bdc648b7fc9a7fa3c27948d97",
+  "max_primal_error": 3.726852160212957e-12,
+  "max_registered_score_error": 3.5362823780360486e-12,
+  "largest_odor_change_null": 7.249468247961842e-16,
+  "primary_contrasts": [
+    {
+      "world": "s2",
+      "metric": "mse",
+      "reference": "native",
+      "median": -0.15690511516458477,
+      "wins": 8,
+      "n": 8
+    },
+    {
+      "world": "s2",
+      "metric": "mse",
+      "reference": "norm_rank_sham",
+      "median": -1.1306053520708268,
+      "wins": 8,
+      "n": 8
+    },
+    {
+      "world": "s2",
+      "metric": "pearson",
+      "reference": "native",
+      "median": 0.15473826312860672,
+      "wins": 8,
+      "n": 8
+    },
+    {
+      "world": "s2",
+      "metric": "pearson",
+      "reference": "norm_rank_sham",
+      "median": 0.3900019040464493,
+      "wins": 8,
+      "n": 8
+    },
+    {
+      "world": "s2",
+      "metric": "raw_mse",
+      "reference": "native",
+      "median": -0.18904399944911593,
+      "wins": 8,
+      "n": 8
+    },
+    {
+      "world": "s2",
+      "metric": "raw_mse",
+      "reference": "norm_rank_sham",
+      "median": -4.485774524197117,
+      "wins": 8,
+      "n": 8
+    },
+    {
+      "world": "s4",
+      "metric": "mse",
+      "reference": "native",
+      "median": -0.2763388661157574,
+      "wins": 8,
+      "n": 8
+    },
+    {
+      "world": "s4",
+      "metric": "mse",
+      "reference": "norm_rank_sham",
+      "median": -0.6042647261944457,
+      "wins": 8,
+      "n": 8
+    },
+    {
+      "world": "s4",
+      "metric": "pearson",
+      "reference": "native",
+      "median": 0.31298811265363574,
+      "wins": 8,
+      "n": 8
+    },
+    {
+      "world": "s4",
+      "metric": "pearson",
+      "reference": "norm_rank_sham",
+      "median": 0.4443527934146792,
+      "wins": 8,
+      "n": 8
+    },
+    {
+      "world": "s4",
+      "metric": "raw_mse",
+      "reference": "native",
+      "median": -0.5639919597410075,
+      "wins": 8,
+      "n": 8
+    },
+    {
+      "world": "s4",
+      "metric": "raw_mse",
+      "reference": "norm_rank_sham",
+      "median": -2.334679457993353,
+      "wins": 8,
+      "n": 8
+    }
+  ]
+}

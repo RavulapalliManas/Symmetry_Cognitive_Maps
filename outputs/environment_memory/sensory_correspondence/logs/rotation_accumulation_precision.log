@@ -1,0 +1,36 @@
+/private/tmp/sensory-copy.zgv667/rotation_modes.py:97: RuntimeWarning: divide by zero encountered in matmul
+  projected=energy(z@basis.T)
+/private/tmp/sensory-copy.zgv667/rotation_modes.py:97: RuntimeWarning: overflow encountered in matmul
+  projected=energy(z@basis.T)
+/private/tmp/sensory-copy.zgv667/rotation_modes.py:97: RuntimeWarning: invalid value encountered in matmul
+  projected=energy(z@basis.T)
+s4 981 rotation probes complete
+s4 982 rotation probes complete
+s4 983 rotation probes complete
+s4 984 rotation probes complete
+s4 985 rotation probes complete
+s4 986 rotation probes complete
+s4 987 rotation probes complete
+Traceback (most recent call last):
+  File "/private/tmp/sensory-copy.zgv667/rotation_modes.py", line 154, in <module>
+    run(p.parse_args())
+  File "/private/tmp/sensory-copy.zgv667/rotation_modes.py", line 141, in run
+    rows.extend(evaluate(model,x,pos,cues[sense],lag,dict(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/sensory-copy.zgv667/rotation_modes.py", line 90, in evaluate
+    np.testing.assert_allclose(energy(residual).sum(),np.square(head-target).sum(-1).mean(),rtol=3e-7)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1715, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 921, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=3e-07, atol=0
+
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference among violations: 7.1525574e-07
+Max relative difference among violations: 3.5237312e-07
+ ACTUAL: array(2.029824, dtype=float32)
+ DESIRED: array(2.029825, dtype=float32)

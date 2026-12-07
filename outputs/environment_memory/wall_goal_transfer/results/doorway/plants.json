@@ -1,0 +1,20 @@
+{
+  "open_graph": {
+    "target_wall": 3.6394435665358276,
+    "target_open": 2.4844284049288996,
+    "wall_coefficient": -0.6124446844511744
+  },
+  "wall_graph": {
+    "target_wall": 4.610964648564598,
+    "target_open": 3.5856386995185194,
+    "wall_coefficient": -0.3983832057149453
+  },
+  "open_bellman": {
+    "max_error": 2.220446049250313e-16,
+    "wall_coefficient": -5.575439590508604e-16
+  },
+  "wall_bellman": {
+    "max_error": 2.220446049250313e-16,
+    "wall_coefficient": 1.0000000000000002
+  }
+}

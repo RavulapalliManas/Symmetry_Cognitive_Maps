@@ -1,0 +1,46 @@
+{
+  "ledger_section": 160,
+  "compute": "local CPU",
+  "independent_parents": [
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111,
+    1112
+  ],
+  "python_packages": {
+    "torch": "2.6.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.1",
+    "pandas": "2.3.3"
+  },
+  "parent_checkpoint_directory": "outputs/environment_memory/wall_directions/checkpoints",
+  "registration_sha256": "82d70a438cb848fb9f7fdfd7070a4c2146199f6e868a5c8d35857b0de783a50a",
+  "reproduction_from_repo_root": {
+    "environment": {
+      "PYTHONPATH": ".:project5_symmetry/analysis/doorway_replay:project5_symmetry/analysis/wall_manifold:project5_symmetry/analysis/wall_directions:project5_symmetry/analysis/wall_goal_transfer:project5_symmetry/analysis/novel_goal_transfer:project5_symmetry/analysis/pca_copy_transfer:project5_symmetry/analysis/checkpoint_manifold:project5_symmetry/analysis/correspondence_objective:project5_symmetry/analysis/sensory_correspondence",
+      "MPLBACKEND": "Agg",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "note": "Choose a fresh RUN directory. Replace RUN and FIGDIR in the command strings with those paths. Train and decoder calibration accept --seeds for partitioning by parent. Final PDF was normalized with the existing print-figure pipeline.",
+    "commands": [
+      "python3 project5_symmetry/analysis/doorway_replay/train_replay.py outputs/environment_memory/wall_directions/checkpoints RUN/checkpoints",
+      "python3 project5_symmetry/analysis/doorway_replay/score_replay.py RUN/checkpoints RUN/scores",
+      "python3 project5_symmetry/analysis/doorway_replay/expectation.py RUN/checkpoints RUN/expectation",
+      "python3 project5_symmetry/analysis/doorway_replay/verify_replay.py RUN",
+      "python3 project5_symmetry/analysis/doorway_replay/decoder_repair.py RUN",
+      "python3 project5_symmetry/analysis/doorway_replay/sequence_evidence.py RUN",
+      "python3 project5_symmetry/analysis/doorway_replay/verify_secondary.py RUN",
+      "python3 project5_symmetry/analysis/doorway_replay/summarize_replay.py RUN",
+      "python3 project5_symmetry/analysis/doorway_replay/fig_input_free_replay.py RUN FIGDIR"
+    ]
+  },
+  "artifact_directory": "outputs/environment_memory/doorway_replay"
+}

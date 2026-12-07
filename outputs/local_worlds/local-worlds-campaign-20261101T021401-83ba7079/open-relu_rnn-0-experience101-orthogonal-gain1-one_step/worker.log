@@ -1,0 +1,57 @@
+{
+  "record": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain1-one_step/local-world-20261101T021419-f1d8e6e6/record.json",
+  "result": {
+    "world": "open",
+    "model": "relu_rnn",
+    "seed": 0,
+    "parameters": 11032,
+    "trainable_parameters": 11032,
+    "initial_validation_mse": 0.09868685156106949,
+    "final_validation_mse": 0.08256405591964722,
+    "wall_training_seconds": 1.3903884169994853,
+    "median_update_seconds_after_warmup": 0.0008077919483184814,
+    "resources": {
+      "available_bytes": 4043145216,
+      "swap_growth_bytes": 0,
+      "mlx_active_bytes": 2156920,
+      "mlx_peak_bytes": 10201464
+    },
+    "checkpoints": {
+      "600": {
+        "coordinate_r2": 0.7992083796957983,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "c4077f3a180d977ffadd78686c61e58ef7d66b82961c8388cecbc548e8e71d6b"
+      },
+      "800": {
+        "coordinate_r2": 0.7580812313579826,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "2d5f75653b99d728e15752de8afca85fdc70ea2b70af9db284a3f25dddc9a9f1"
+      },
+      "1200": {
+        "coordinate_r2": 0.7393884988826313,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "82134363011fa11a95d84085225bdc69db114f750bbe452774433812b4137dd6"
+      },
+      "1600": {
+        "coordinate_r2": 0.753022226263127,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "0db0bb91f03eeb636353e48bb5509249c65d60e7a391f3a95b7b28fbf44390ea"
+      },
+      "2000": {
+        "coordinate_r2": 0.7715443550896692,
+        "checkpoint_roundtrip_passed": true,
+        "model_sha256": "08d1c2ac2dca122f14e1eaf643a5a29349eb9f2e978aa425555f6f99b776839d"
+      }
+    },
+    "updates": 2000,
+    "updates_executed": 1400,
+    "initialization": {
+      "structure": "restored_parent",
+      "parent_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain1/local-world-20261101T013429-3486a081/checkpoint_0600",
+      "parent_model_sha256": "c4077f3a180d977ffadd78686c61e58ef7d66b82961c8388cecbc548e8e71d6b",
+      "optimizer_and_rng_restored": true
+    },
+    "experience_seed": 101,
+    "learning_rule": "one_step"
+  }
+}

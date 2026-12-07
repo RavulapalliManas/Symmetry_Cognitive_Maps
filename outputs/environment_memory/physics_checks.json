@@ -1,0 +1,113 @@
+{
+  "readers": "Computational neuroscience collaborators evaluating mechanisms of map formation, replay, memory, and animal action.",
+  "assumption_to_test": "Spatial geometry or clamped attractors alone identify the dynamical mechanism that supports behavior.",
+  "contribution": "Formulate a cue-to-decision dynamical account, distinguish density from directional flow, and derive controlled tests of internal-state and policy feedback mechanisms.",
+  "insight": "The relevant dynamical object depends on the cue, driving process, downstream output, and feedback protocol; state density alone does not specify transition flow.",
+  "argument": "Predictive learning can organize spatial states. Geometric organization and clamped dynamics leave causal memory transport and policy feedback unidentified. Controlled operator and intervention comparisons can distinguish the mechanisms.",
+  "mode": "User-authorized scientific extension; new hypotheses and exact examples distinguished from saved empirical observations; focused review only.",
+  "before_source_sha256": "ee11ece71530e4ffed5a775be6e00950578bd7b8d50942189bf2f2cb7ce946e9",
+  "historical_body_sha256": "2f5c6c70a7ae491a22929a5618052e1650c5f7a5ac3401916d1a1ea3eddd877e",
+  "prior_integrated_section_sha256": "32348354a434dccf8764ec5575abd80ece33f5ad1aab446a8c9c6af4a0927478",
+  "historical_dynamics_note": {
+    "pre_annotation_sha256": "ac76c8905dfb2e4f63f33ffff702310cdcf4c52a124b0d3439554379ae270c17",
+    "current_sha256": "14875259ed7340e2ab8241760b78d3738491b5ca30ecd7539e5fc031564e685e",
+    "historical_body_preserved_verbatim": true,
+    "change": "Added retrospective interpretation banner. Regenerated provenance after the annotation; no empirical data changed."
+  },
+  "historical_body_preserved_verbatim": true,
+  "prior_integrated_section_preserved_verbatim": true,
+  "duplicate_labels": [],
+  "undefined_refs": [],
+  "undefined_citations": [],
+  "uncited_bibliography": [],
+  "missing_figures": [],
+  "source_hash_mismatches": [],
+  "input_files_by_ledger": {
+    "provenance": 46,
+    "dynamics_provenance": 30
+  },
+  "previous_artifact_hash_mismatches": [],
+  "artifact_sha256": {
+    "project5_symmetry/Report/images/environment_memory/00_framework.pdf": "d9c6496e0e46f1c71a10362b92676cb6f5226c791eb8abca66f46e09ca5f1000",
+    "project5_symmetry/Report/images/environment_memory/00_framework.png": "2ed75a61a87b117c31ea8e126efca68a21746fdfe2c0497510fafdfb4db1ea02",
+    "project5_symmetry/Report/images/environment_memory/01_symmetry_and_transfer.pdf": "520ef5a879b326ad52b1fbec46ff2b7493c6363c9b81c1e697e2b11db9ce8669",
+    "project5_symmetry/Report/images/environment_memory/01_symmetry_and_transfer.png": "ab56347f0eef4576f2992f1e94d8902c7968c54023926d7e2475557d988ca110",
+    "project5_symmetry/Report/images/environment_memory/02_emergence.pdf": "7c1fbb21a2d21478f1403175c178c28df125d35feb99f86bc2a4fd34177c462d",
+    "project5_symmetry/Report/images/environment_memory/02_emergence.png": "8fbda8645c383c29623d5f1a471b983103707f118f0f71c50534d4cff965ffea",
+    "project5_symmetry/Report/images/environment_memory/03_value_and_interference.pdf": "41447b53edbd555311919455609240e17a7d2fb77d13e378f93c2bd7f69779af",
+    "project5_symmetry/Report/images/environment_memory/03_value_and_interference.png": "fa7751ce6e7f49022319cd16e40176ac7937b4919ce6743fd64b6631bd17f245",
+    "project5_symmetry/Report/images/environment_memory/04_navigation_and_failure.pdf": "ab56153b12b39db27f3e88d74001ce218b1489d43b25d98ff01e2c2d54e9983f",
+    "project5_symmetry/Report/images/environment_memory/04_navigation_and_failure.png": "07ea3b80209894fa49ee720398f8b8f6caa5f92f24e5b95a60b2a7cfa5ca460e",
+    "project5_symmetry/Report/images/environment_memory/05_retention_and_ceiling.pdf": "718a19406566179fbd46da8954b1ac2d620802f0aca336f3731a2fcbf5342c8a",
+    "project5_symmetry/Report/images/environment_memory/05_retention_and_ceiling.png": "54966cb05b9188210a8584c146df1bb371ade6cc71aa34b794fc78c3850e9329",
+    "project5_symmetry/Report/images/environment_memory/06_report_objective.pdf": "301320e834291a9efedce10b141999fddf717451f09518ab947c95d5a5db55c0",
+    "project5_symmetry/Report/images/environment_memory/06_report_objective.png": "ba9c28d37cd5e8f74ba6952bb73535ae03433d499e925d960ce7abe1d31f046f",
+    "project5_symmetry/Report/images/environment_memory/07_door_and_predictive_worth.pdf": "4f3a98ed7e2a4536fe366cfa2e262348a0b3d8963a332827c9259db3c3a66123",
+    "project5_symmetry/Report/images/environment_memory/07_door_and_predictive_worth.png": "91583c8ca78b0ea7a57a8377ecb51a2a1d931dca9341f15d0b128e0a91027a70",
+    "project5_symmetry/Report/images/environment_memory/08_policy_sampling_confounds.pdf": "68a94f90b6404625ccf0278cb41240517e1b192afe10647ed4e115c2198825b4",
+    "project5_symmetry/Report/images/environment_memory/08_policy_sampling_confounds.png": "e21a127556909bf6fa7dfdfc5404ccce19abb39c9636bc7850a1d057e8d15274",
+    "project5_symmetry/Report/images/environment_memory/09_extent_negative_control.pdf": "9c88d77ed695c22fc3c0e492d49c95c20f624ad6d703a4227a531fd9504739b2",
+    "project5_symmetry/Report/images/environment_memory/09_extent_negative_control.png": "ba4ccb1f06b04a6f3febd2d01553cc4c0295f803e66a800e2660cb04181e2789",
+    "project5_symmetry/Report/images/environment_memory/10_dynamical_evidence.pdf": "08adbd1f7abe496d3f6634b9df3214cd0c77648598e1533d82c0f89123bf2ae1",
+    "project5_symmetry/Report/images/environment_memory/10_dynamical_evidence.png": "b231d62427d046a8ee19c33f33eafdad41986e740ef6ecaf8f5b36343c88eea9",
+    "project5_symmetry/Report/images/environment_memory/11_operator_counterexamples.pdf": "939c868d41d7b269dd2b61322799511cdae5cd53de6b6f44b5ea273cb7b0a7ff",
+    "project5_symmetry/Report/images/environment_memory/11_operator_counterexamples.png": "dca981c6a351f46f55d4568c54263b21dcf9cc0e1638a0ade5e29edbcaf76669",
+    "project5_symmetry/Report/images/environment_memory/12_density_and_current.pdf": "73f5642c64cc82ef3d0c562b064e96f8cec1490e2f03e44ec9fb29bf47b63925",
+    "project5_symmetry/Report/images/environment_memory/12_density_and_current.png": "b8b1a5d75740aae3041833a5905a5569f46edee9189eda005f0677b30d8e0d0d"
+  },
+  "script_sha256": {
+    "project5_symmetry/analysis/replot_map_dynamics.py": "504755505dbb9ca5c1ab1283e13bd9b0e5b33699f2b53b75ff47aa2069bdaa4b",
+    "project5_symmetry/analysis/map_dynamics_physics.py": "51d42d964d7fdee3223edcfc56ec2dea7a8739c1ffb74f0030b02c88d779a05c"
+  },
+  "latex_warnings": [],
+  "overfull_boxes": [],
+  "underfull_box_count": 4,
+  "pages": 41,
+  "short_pages": [],
+  "new_section_pages": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "source_sha256": "0db6b1e993824eecc2316e9e8df78afeb4304abc0330724965c6e02c4e8624da",
+  "pdf_sha256": "00756461a02e23669bd95687bac9c9f54280703f44d3ca89af82af4e7dadbcf0",
+  "figure_count": 13,
+  "bibliography_count": 38,
+  "focused_review": {
+    "scope": "New physics section, exact examples, saved dynamics and primary-source claims; no whole-manuscript certification.",
+    "findings": [
+      {
+        "issue": "Reversible offline transients can retain directional initial-state bias",
+        "resolution": "Require stationary current after equilibration or a matched reversible transient-null comparison."
+      },
+      {
+        "issue": "Separate fixed policies can satisfy stationarity",
+        "resolution": "Distinguished adapting policies/changing state from separate stationary conditions."
+      },
+      {
+        "issue": "Krishna empirically observes partial directional offline transitions",
+        "resolution": "Acknowledged Figure C.5 and positioned proposal as a sharper controlled test."
+      }
+    ],
+    "remaining_reported_findings": []
+  },
+  "checks_run": [
+    "Saved-data reaggregation: exit 0, 30 input hashes verified",
+    "Exact linear/Markov examples: analytic checks passed",
+    "latexmk: exit 0",
+    "Historical and prior integrated body preservation",
+    "LaTeX references, citations, figure files",
+    "Current source and artifact hashes",
+    "All 41 PDF pages rendered and contact sheets inspected; new equations and section boundary inspected at full page size; all three new figures visually inspected",
+    "HTML preview: no console errors, 13 verified image paths"
+  ],
+  "current_report_checks": "outputs/local_worlds/analysis/report_checks.json",
+  "snapshot_status": "Historical validation snapshot; the report now also contains the local training pilot. Current checks are linked in current_report_checks."
+}

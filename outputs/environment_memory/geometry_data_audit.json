@@ -1,0 +1,1281 @@
+{
+  "schema": "geometry_data_audit.v1",
+  "created_utc": "2026-10-31T13:49:19.997384+00:00",
+  "scope": "Bounded local read-only inventory and saved-table aggregation; no training, checkpoint loading, inference, cloud, remote access or source edits.",
+  "inventory_bounds": [
+    {
+      "path": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps",
+      "max_relative_directory_depth": 3,
+      "skipped": [
+        ".git",
+        ".venv",
+        "__pycache__",
+        ".pytest_cache",
+        "node_modules",
+        "legacy_reference",
+        "scratch",
+        "Report",
+        "env_viz",
+        "figures",
+        ".mypy_cache"
+      ],
+      "array_checkpoint_matches": 0
+    },
+    {
+      "path": "project5_symmetry/Report/data",
+      "max_relative_directory_depth": 2,
+      "array_checkpoint_matches": [
+        "project5_symmetry/Report/data/rate_maps.npz"
+      ]
+    },
+    {
+      "path": "outputs",
+      "max_relative_directory_depth": 4,
+      "array_checkpoint_matches": 0
+    },
+    {
+      "path": "map_dynamics",
+      "max_relative_directory_depth": 3,
+      "array_checkpoint_matches": 0,
+      "note": "Excluded virtual environment, caches and pinned legacy source"
+    },
+    {
+      "path": "project7_retention",
+      "max_relative_directory_depth": 3,
+      "array_checkpoint_matches": 0
+    },
+    {
+      "path": "/Users/manasvenkatasairavulapalli/symm",
+      "exists": false
+    },
+    {
+      "path": "/Volumes",
+      "direct_entries": [
+        "Macintosh HD"
+      ],
+      "historical_Crucial_X6_mount_present": false
+    }
+  ],
+  "availability_conclusion": "No complete hidden-state recordings or model checkpoints were found in the bounded scopes. This is not a claim about every location on the laptop. Saved checkpoint path strings under /home/... or historical external-volume paths are provenance, not locally available files.",
+  "artifacts": [
+    {
+      "path": "project5_symmetry/Report/data/rate_maps.npz",
+      "bytes": 242589,
+      "sha256": "fa18624a94609175cf495d41a28bbbb855254cdb78624d97101af5021a3503de",
+      "arrays": {
+        "s1_full__maps": {
+          "shape": [
+            40,
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s1_full__si": {
+          "shape": [
+            40
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s1_full__occ": {
+          "shape": [
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s1_full__units": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "finite": true
+        },
+        "s1_axis__maps": {
+          "shape": [
+            40,
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s1_axis__si": {
+          "shape": [
+            40
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s1_axis__occ": {
+          "shape": [
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s1_axis__units": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "finite": true
+        },
+        "s2_full__maps": {
+          "shape": [
+            40,
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_full__si": {
+          "shape": [
+            40
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_full__occ": {
+          "shape": [
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_full__units": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "finite": true
+        },
+        "s2_parity__maps": {
+          "shape": [
+            40,
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_parity__si": {
+          "shape": [
+            40
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_parity__occ": {
+          "shape": [
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_parity__units": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "finite": true
+        },
+        "s2_axis__maps": {
+          "shape": [
+            40,
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_axis__si": {
+          "shape": [
+            40
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_axis__occ": {
+          "shape": [
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_axis__units": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "finite": true
+        },
+        "s2_const__maps": {
+          "shape": [
+            40,
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_const__si": {
+          "shape": [
+            40
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_const__occ": {
+          "shape": [
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s2_const__units": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "finite": true
+        },
+        "s4_full__maps": {
+          "shape": [
+            40,
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s4_full__si": {
+          "shape": [
+            40
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s4_full__occ": {
+          "shape": [
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s4_full__units": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "finite": true
+        },
+        "s4_const__maps": {
+          "shape": [
+            40,
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s4_const__si": {
+          "shape": [
+            40
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s4_const__occ": {
+          "shape": [
+            18,
+            18
+          ],
+          "dtype": "float32",
+          "finite": true
+        },
+        "s4_const__units": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "finite": true
+        }
+      }
+    },
+    {
+      "path": "project5_symmetry/Report/data/training_dynamics_rooms.csv",
+      "bytes": 51305,
+      "sha256": "bb0612b65bdeec9cded711b5ce13cc7d30d4d87fa0e0b2bc73a0c8c3ad8ed22c",
+      "rows": 176,
+      "columns": [
+        "arena",
+        "hd",
+        "seed",
+        "step",
+        "is_proxy",
+        "loss_at",
+        "loss_win",
+        "n_states",
+        "room_full",
+        "room_xhalf",
+        "room_n_cells",
+        "room_eff_dim",
+        "room_C_inv_10",
+        "room_Pth",
+        "room_Pmeas",
+        "room_C_spec_10",
+        "room_path_logit",
+        "room_block_logit",
+        "repetition",
+        "n_room_states",
+        "c2_full",
+        "c2_xhalf",
+        "c2_n_cells",
+        "c2_eff_dim",
+        "c2_C_inv_10",
+        "c2_Pth",
+        "c2_Pmeas",
+        "c2_C_spec_10",
+        "c2_phase",
+        "c2_phase_folds",
+        "c4_full",
+        "c4_xhalf",
+        "c4_n_cells",
+        "c4_eff_dim",
+        "c4_C_inv_10",
+        "c4_Pth",
+        "c4_Pmeas",
+        "c4_C_spec_10",
+        "c4_phase",
+        "c4_phase_folds"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/stage2_development_checkpoints.csv",
+      "bytes": 109658,
+      "sha256": "086273ed0c7482182232f4f5e936801647500226e4aaafbd6d258b379252566c",
+      "rows": 160,
+      "columns": [
+        "checkpoint",
+        "store",
+        "mode",
+        "seed",
+        "step",
+        "tint",
+        "d_prime",
+        "eval_pixel_noise",
+        "n_paths_read",
+        "n_elig",
+        "n_elig_paths",
+        "n_states",
+        "n_paths",
+        "n_room",
+        "silent_frac",
+        "frac_room_lag_ge0",
+        "n_all",
+        "n_pre",
+        "frac_room_B_ge099",
+        "B_room_mean",
+        "n_Bhi",
+        "n_Blo",
+        "Bhi_net_logit",
+        "Bhi_mem_logit",
+        "Bhi_path_logit",
+        "Blo_net_logit",
+        "Blo_mem_logit",
+        "Blo_path_logit",
+        "A_net_logit",
+        "A_mem_logit",
+        "A_path_logit",
+        "pre_net_logit",
+        "pre_mem_logit",
+        "pre_path_logit",
+        "Q",
+        "phi",
+        "phi_full",
+        "peak_rss_mb",
+        "Bhi_net_knn",
+        "Blo_net_knn",
+        "A_net_knn",
+        "pre_net_knn",
+        "min_room_lag",
+        "n_tail",
+        "F_tail",
+        "B_tail",
+        "tail_net_logit",
+        "tail_mem_logit",
+        "tail_path_logit",
+        "rho_tail_net_logit",
+        "rho_tail_memF_net_logit",
+        "rho_inf_net_logit",
+        "rho_0_net_logit",
+        "tau_m_net_logit",
+        "fit_rmse_net_logit",
+        "fit_status_net_logit",
+        "half_lag_net_logit",
+        "tail_own_net_logit",
+        "tail_own_mem_logit",
+        "tail_net_knn",
+        "tail_mem_knn",
+        "rho_tail_net_knn",
+        "rho_tail_memF_net_knn",
+        "rho_inf_net_knn",
+        "rho_0_net_knn",
+        "tau_m_net_knn",
+        "fit_rmse_net_knn",
+        "fit_status_net_knn",
+        "half_lag_net_knn",
+        "rho_tail_mem_knn",
+        "rho_tail_memF_mem_knn",
+        "rho_inf_mem_knn",
+        "rho_0_mem_knn",
+        "tau_m_mem_knn",
+        "fit_rmse_mem_knn",
+        "fit_status_mem_knn",
+        "half_lag_mem_knn",
+        "arm",
+        "step_n"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/stage2_development_fits.csv",
+      "bytes": 4164,
+      "sha256": "b04b3839944e46207b21fbbf2e95d122b5633ea48b0f2ec45d3c97eb78e92e8c",
+      "rows": 16,
+      "columns": [
+        "mode",
+        "seed",
+        "n_checkpoints",
+        "sigmoid_of",
+        "sig_t_u",
+        "sig_width_log10",
+        "sig_low",
+        "sig_amp",
+        "sig_status",
+        "max_rho_tail",
+        "max_rho_inf",
+        "Q90_step",
+        "A90_step",
+        "A90_rise_step",
+        "Q90_rise_step",
+        "A_max_drop",
+        "A_n_drops_gt_0p02",
+        "phi_0",
+        "phi_min",
+        "phi_min_step",
+        "phi_final",
+        "phi_shrink_then_grow"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/tda_topology.csv",
+      "bytes": 29058,
+      "sha256": "2e66c13479547c9555397a1d2abfc507ae356f91356f5d87a8fbeb39fe83e365",
+      "rows": 352,
+      "columns": [
+        "layout",
+        "variant",
+        "seed",
+        "step",
+        "b1_true",
+        "b1_hat",
+        "b1_conf",
+        "b1_correct",
+        "metric",
+        "decode_r2",
+        "n_cells"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/topology_robustness.csv",
+      "bytes": 450,
+      "sha256": "74d15e56b32fefa3dc5adac420f85a075b886964932440d31fd94df55abdaeaf",
+      "rows": 16,
+      "columns": [
+        "layout",
+        "seed",
+        "b1_true",
+        "n_cells",
+        "b1_pca6",
+        "b1_pca20",
+        "b1_isomap6",
+        "b1_spectral6"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/b1_readout_groundtruth.csv",
+      "bytes": 6265,
+      "sha256": "b11cfe24606a01c44644a0bef6a80527d8613256008e38f662006a97da0038ff",
+      "rows": 180,
+      "columns": [
+        "arena",
+        "b1_true",
+        "sigma",
+        "seed",
+        "embedding",
+        "b1_hat",
+        "b1_conf",
+        "correct"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/manifold_fold_ratio.csv",
+      "bytes": 769,
+      "sha256": "f3e0d4b166f5c3ad55e63cdf6f71d8f1fb0f8477618806be4dd5c8b500b436d7",
+      "rows": 40,
+      "columns": [
+        "condition",
+        "hd_mode",
+        "seed",
+        "fold_ratio"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/manifold_robustness.csv",
+      "bytes": 448,
+      "sha256": "45c247becf0ea5b8fc7b4006b69c2e37ce42983ee17ec56c46648aeb0f3d4fb4",
+      "rows": 4,
+      "columns": [
+        "condition",
+        "hd_mode",
+        "n_cells",
+        "fold_ratio_full",
+        "fold_ratio_pca3",
+        "fold_ratio_isomap3",
+        "fold_ratio_tsne2"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/manifold_coords.csv",
+      "bytes": 70936,
+      "sha256": "ccace1cca646fde00394f5f31def5e77c5eca3e92c43dae0a6c378ec6e3b1751",
+      "rows": 1296,
+      "columns": [
+        "condition",
+        "hd_mode",
+        "seed",
+        "x",
+        "y",
+        "phase",
+        "pc1",
+        "pc2",
+        "pc3",
+        "fold_ratio",
+        "var3"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/isometry_quotient.csv",
+      "bytes": 9806,
+      "sha256": "6df940773551437b755009ea7cfe32a292b097daa4b8ac39c7c6e2a92d4f6be5",
+      "rows": 112,
+      "columns": [
+        "condition",
+        "hd_mode",
+        "seed",
+        "n_cells",
+        "stress_X",
+        "stress_XG_c2",
+        "stress_XG_c4",
+        "stress_sham",
+        "stress_shuffled",
+        "fold_cos_c2",
+        "fold_cos_c4",
+        "gain_c2",
+        "gain_c4",
+        "gain_c2_vs_sham"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/isomap_manifold.csv",
+      "bytes": 654,
+      "sha256": "f22d8c610bf3de3b6730906f84ff97c61a5abd732dcd24784dd17a3f23772f6a",
+      "rows": 16,
+      "columns": [
+        "mode",
+        "seed",
+        "k",
+        "matched_cell_dist_norm",
+        "n_cells_matched"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/isomap_manifold_3d.csv",
+      "bytes": 658,
+      "sha256": "7d4608392ad1786f55543fc3faab1ee9be07bef8cc5534948f5d3af6144a3ec5",
+      "rows": 16,
+      "columns": [
+        "mode",
+        "seed",
+        "k",
+        "matched_cell_dist_norm",
+        "n_cells_matched"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/isomap_manifold_k01.csv",
+      "bytes": 1271,
+      "sha256": "eeed64a0bb74507a393276610071941a9461fbc1bcd48f86994665160d14a7bc",
+      "rows": 32,
+      "columns": [
+        "k",
+        "mode",
+        "seed",
+        "matched_cell_dist_norm",
+        "n_cells_matched"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/kernel_spectra.csv",
+      "bytes": 84533,
+      "sha256": "aec25ceed6338c8bc141cbc45113662b1a83ff0b32be49c0f271b200aee8d5e7",
+      "rows": 228,
+      "columns": [
+        "arena",
+        "kind",
+        "hd",
+        "seed",
+        "group",
+        "sym",
+        "n_cells",
+        "n_orbits",
+        "frac_nontriv_unc",
+        "frac_nontriv_cen",
+        "frac_nontriv_cen_xhalf",
+        "eff_dim",
+        "top1_frac",
+        "C_inv_1",
+        "C_inv_3",
+        "C_inv_10",
+        "C_inv_30",
+        "C_inv_100",
+        "C_inv_norb",
+        "inv_nontriv_G",
+        "inv_nontriv_C2",
+        "C_spec_1",
+        "C_spec_3",
+        "C_spec_10",
+        "C_spec_30",
+        "C_spec_100",
+        "C_spec_norb",
+        "spec_nontriv_G",
+        "spec_nontriv_C2"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/kernel_learning_curves_s2.csv",
+      "bytes": 103279,
+      "sha256": "bbab43771412a78d30f173fb36ecbc5ff1afcd1f290bb24b1fc665a8bc383094",
+      "rows": 720,
+      "columns": [
+        "arena",
+        "kind",
+        "hd",
+        "seed",
+        "n_states",
+        "min_count",
+        "group",
+        "sym",
+        "target",
+        "lam_rel",
+        "P",
+        "E_mean",
+        "E_min",
+        "E_max",
+        "E_theory",
+        "E_shuf_med"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/sr_alignment.csv",
+      "bytes": 37025,
+      "sha256": "4456de652c4158258fbc5e1d82c3a49eba9cc363e8c5ec86953b1cc68618c828",
+      "rows": 72,
+      "columns": [
+        "arena",
+        "hd",
+        "seed",
+        "sr_x",
+        "sr_g",
+        "sr_sham",
+        "gauss_x",
+        "gauss_g",
+        "g_over_x_all",
+        "x_over_g_all",
+        "g_over_sham_all",
+        "SR_X_0.5",
+        "SR_G_0.5",
+        "SR_sham_0.5",
+        "SR_X_0.8",
+        "SR_G_0.8",
+        "SR_sham_0.8",
+        "SR_X_0.9",
+        "SR_G_0.9",
+        "SR_sham_0.9",
+        "SR_X_0.95",
+        "SR_G_0.95",
+        "SR_sham_0.95",
+        "GAUSS_X_1.0",
+        "GAUSS_G_1.0",
+        "GAUSS_X_2.0",
+        "GAUSS_G_2.0",
+        "GAUSS_X_3.0",
+        "GAUSS_G_3.0",
+        "GAUSS_X_4.0",
+        "GAUSS_G_4.0"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/cka_pairs_axis.csv",
+      "bytes": 8692,
+      "sha256": "f776141c4a86f059b35458054e6640e4ee09e4dcf02e3abaec1a064d265ca47b",
+      "rows": 45,
+      "columns": [
+        "hd",
+        "seed_a",
+        "seed_b",
+        "n_cells",
+        "cka_S",
+        "cka_S_perm",
+        "cka_S_xhalf",
+        "cka_A",
+        "cka_A_perm",
+        "cka_A_xhalf",
+        "cka_M",
+        "cka_M_perm",
+        "cka_M_xhalf"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/cka_pairs_full.csv",
+      "bytes": 8633,
+      "sha256": "9c675e4651cb090e1cad5d1660a06523e70487445029725d8ded86d1bb7572a8",
+      "rows": 45,
+      "columns": [
+        "hd",
+        "seed_a",
+        "seed_b",
+        "n_cells",
+        "cka_S",
+        "cka_S_perm",
+        "cka_S_xhalf",
+        "cka_A",
+        "cka_A_perm",
+        "cka_A_xhalf",
+        "cka_M",
+        "cka_M_perm",
+        "cka_M_xhalf"
+      ]
+    },
+    {
+      "path": "project5_symmetry/Report/data/cka_pairs_parity.csv",
+      "bytes": 8735,
+      "sha256": "7ac13b9bd0a347ad71b7aa09b0eaf0c4b1f0eef44a10fa930b3d25a1532106d4",
+      "rows": 45,
+      "columns": [
+        "hd",
+        "seed_a",
+        "seed_b",
+        "n_cells",
+        "cka_S",
+        "cka_S_perm",
+        "cka_S_xhalf",
+        "cka_A",
+        "cka_A_perm",
+        "cka_A_xhalf",
+        "cka_M",
+        "cka_M_perm",
+        "cka_M_xhalf"
+      ]
+    }
+  ],
+  "method_sources": {
+    "project5_symmetry/analysis/rate_maps.py": {
+      "sha256": "9cba09aa47b2ec4283100e0df1c69e684a95281da2550d015733c2abe32f5e7d",
+      "bytes": 4058
+    },
+    "project5_symmetry/analysis/export_manifold.py": {
+      "sha256": "af45af60f2d25bb4e8e83fb60973ae46353909cada6ddbbb23f998ad0547231e",
+      "bytes": 5466
+    },
+    "project5_symmetry/analysis/manifold_robustness.py": {
+      "sha256": "3571533e8045352c8df37ec590f6344dd3e50d418c3a998a219d9ace6cbb2fc2",
+      "bytes": 4940
+    },
+    "project5_symmetry/analysis/run_tda.py": {
+      "sha256": "dacfa3136f8dfed7b8f70b31b56c510e2551a100936401d0e2c188a36c9dd93d",
+      "bytes": 8313
+    },
+    "project5_symmetry/analysis/tda.py": {
+      "sha256": "4bb3f0cf5058310e3e35807552d441610f06c979af7a844e457c5e37b9471f11",
+      "bytes": 7112
+    },
+    "project5_symmetry/analysis/topology_robustness.py": {
+      "sha256": "b3ae568f1e76ad0936efa52150b96f89d3c3afa0c80308ae90cac7b919193088",
+      "bytes": 5799
+    },
+    "project5_symmetry/analysis/b1_readout_groundtruth.py": {
+      "sha256": "a74f63cfa6e25eb9b13e914cd490c947a7410fa18536b68103a4e0538c0c42b1",
+      "bytes": 3245
+    },
+    "project5_symmetry/analysis/training_dynamics.py": {
+      "sha256": "d4e8431616a37705a765d3393dbd23cfbc4fd9680afceb37fb0273cc7cc86f68",
+      "bytes": 19780
+    },
+    "project5_symmetry/analysis/spectral_learning.py": {
+      "sha256": "c19ada1ffe9afded3c95ae26310995a4da15e445f0e177f0810430eed459b5fe",
+      "bytes": 32297
+    },
+    "map_dynamics/src/map_dynamics/map_geometry.py": {
+      "sha256": "e3f67e16b861d96c9747e779f51eae84825a455339fd274bd79c9dd6fd8e7361",
+      "bytes": 11124
+    },
+    "map_dynamics/src/map_dynamics/population_topology.py": {
+      "sha256": "aa5bd6577e6d4f41b1c2f9e8ecfcf5d3d4b832ba048d4baa55c443773ba821af",
+      "bytes": 23701
+    },
+    "map_dynamics/src/map_dynamics/population_dynamics.py": {
+      "sha256": "509dc9866497a5af88d83cb742ae7d9ba9ffbada114a07af82396648034e831f",
+      "bytes": 6687
+    }
+  },
+  "raw_or_near_raw_geometry": [
+    {
+      "path": "project5_symmetry/Report/data/rate_maps.npz",
+      "representation": "Eight conditions, each 40 selected units by18x18 cells, plus40 spatial-information scores,40 source unit IDs and18x18 occupancy counts.",
+      "scope": "Position-conditioned means only; units are selected by highest Skaggs spatial information. No frame time, heading, path IDs, history, checkpoint step or seed metadata in archive.",
+      "viable": "Replot selected unit maps and occupancy-aware per-unit spatial symmetries.",
+      "not_viable": "Unbiased population dimension/topology, trajectories, cross-checkpoint alignment or network-level replication."
+    },
+    {
+      "path": "project5_symmetry/Report/data/manifold_coords.csv",
+      "shape": [
+        1296,
+        11
+      ],
+      "representation": "Four conditions x324 position means projected to3 PCs, seed0 only; PC coordinates rounded to4 decimals.",
+      "variance_fraction_by_group": [
+        {
+          "condition": "s1",
+          "hd_mode": "axis",
+          "seed": 0,
+          "n_cells": 324,
+          "var3": 0.4971
+        },
+        {
+          "condition": "s2",
+          "hd_mode": "axis",
+          "seed": 0,
+          "n_cells": 324,
+          "var3": 0.5488
+        },
+        {
+          "condition": "s2",
+          "hd_mode": "full",
+          "seed": 0,
+          "n_cells": 324,
+          "var3": 0.4044
+        },
+        {
+          "condition": "s2",
+          "hd_mode": "parity",
+          "seed": 0,
+          "n_cells": 324,
+          "var3": 0.5607
+        }
+      ],
+      "viable": "Illustrative spatial map/PCA coordinate replot; projected twin-neighbor geometry with explicit loss-of-dimensions caveat.",
+      "not_viable": "Full500-unit reconstruction, individual temporal trajectories, learning trajectories or replicated geometry inference."
+    }
+  ],
+  "cross_checkpoint_summary_evidence": {
+    "training_dynamics_rooms": {
+      "rows": 176,
+      "true_checkpoint_rows": 160,
+      "proxy_rows": 16,
+      "modes": [
+        "rotation",
+        "translation"
+      ],
+      "seeds": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "steps": [
+        0,
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000,
+        16000,
+        32000,
+        80000
+      ],
+      "metrics": "Cross-half centered room-difference variance, uncentered effective dimension, task/kernel alignment, sample complexity, path/block room decoding, repetition, training loss.",
+      "unit": "network/checkpoint repeated measures",
+      "warning": "Exclude is_proxy==1 when assessing true initialization. These are scalar summaries; hidden eigenvectors/means/trajectories were not saved locally."
+    },
+    "stage2_development": {
+      "rows": 160,
+      "modes": [
+        "rotation",
+        "translation"
+      ],
+      "seeds": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "steps": [
+        0,
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000,
+        16000,
+        32000,
+        80000
+      ],
+      "metrics": "Q, phi, decoding, ceiling/floor, retention fits and half-lag.",
+      "checkpoint_path_example": "/home/manasvenkatasairavulapalli/symm/runs_l40s/j3_comp/compartment/rotation/seed_20/ckpt_0.pt",
+      "warning": "Checkpoint paths reference historical host. Retention and non-invariant-variance summaries do not identify rotation of representational axes or a circuit mechanism."
+    }
+  },
+  "topology_audit": {
+    "main_sweep": {
+      "path": "project5_symmetry/Report/data/tda_topology.csv",
+      "n_rows": 352,
+      "n_layouts": 4,
+      "n_networks_per_layout": 8,
+      "method": "Position means;30k states/checkpoint by source default; PCA6 whitening;cosine persistence;32-shuffle null by source default.",
+      "init_vs_80000": [
+        {
+          "layout": "annulus",
+          "n_networks": 8,
+          "n_metric_increased": 8,
+          "metric_init_mean": 0.24339183647757315,
+          "metric_trained_mean": 0.6092728493649601,
+          "metric_mean_gain": 0.36588101288738695,
+          "topology_init_correct": 2,
+          "topology_trained_correct": 4,
+          "decode_init_mean": 0.7547113835843184,
+          "decode_trained_mean": 0.9976416558404153
+        },
+        {
+          "layout": "figure8",
+          "n_networks": 8,
+          "n_metric_increased": 8,
+          "metric_init_mean": 0.23293194655605765,
+          "metric_trained_mean": 0.7024371936501626,
+          "metric_mean_gain": 0.46950524709410496,
+          "topology_init_correct": 0,
+          "topology_trained_correct": 0,
+          "decode_init_mean": 0.8059699137488293,
+          "decode_trained_mean": 0.9972087593356367
+        },
+        {
+          "layout": "open",
+          "n_networks": 8,
+          "n_metric_increased": 8,
+          "metric_init_mean": 0.4115350144356069,
+          "metric_trained_mean": 0.7985904964424678,
+          "metric_mean_gain": 0.38705548200686096,
+          "topology_init_correct": 1,
+          "topology_trained_correct": 7,
+          "decode_init_mean": 0.8327014493868026,
+          "decode_trained_mean": 0.9985293740096184
+        },
+        {
+          "layout": "theta",
+          "n_networks": 8,
+          "n_metric_increased": 8,
+          "metric_init_mean": 0.17909587826952944,
+          "metric_trained_mean": 0.6348839736630946,
+          "metric_mean_gain": 0.45578809539356513,
+          "topology_init_correct": 0,
+          "topology_trained_correct": 2,
+          "decode_init_mean": 0.7711703377113404,
+          "decode_trained_mean": 0.9977386116734754
+        }
+      ],
+      "warning": "final is an additional evaluation of the final checkpoint, not a new trained replicate. Do not pool final and80000 as independent checkpoints. No matched spectral-initialization rows are available."
+    },
+    "measurement_calibration": {
+      "path": "project5_symmetry/Report/data/b1_readout_groundtruth.csv",
+      "design": "45 ideal codes:5 arena/fold cases x3 Gaussian widths x3 field-center seeds;four methods evaluated on same codes.",
+      "accuracy": {
+        "isomap6": {
+          "correct": 39,
+          "n_codes": 45
+        },
+        "pca20": {
+          "correct": 40,
+          "n_codes": 45
+        },
+        "pca6": {
+          "correct": 15,
+          "n_codes": 45
+        },
+        "spectral6": {
+          "correct": 44,
+          "n_codes": 45
+        }
+      },
+      "accuracy_by_case": [
+        {
+          "arena": "annulus",
+          "embedding": "isomap6",
+          "correct": 9,
+          "n_codes": 9
+        },
+        {
+          "arena": "annulus",
+          "embedding": "pca20",
+          "correct": 9,
+          "n_codes": 9
+        },
+        {
+          "arena": "annulus",
+          "embedding": "pca6",
+          "correct": 3,
+          "n_codes": 9
+        },
+        {
+          "arena": "annulus",
+          "embedding": "spectral6",
+          "correct": 9,
+          "n_codes": 9
+        },
+        {
+          "arena": "annulus_folded",
+          "embedding": "isomap6",
+          "correct": 9,
+          "n_codes": 9
+        },
+        {
+          "arena": "annulus_folded",
+          "embedding": "pca20",
+          "correct": 9,
+          "n_codes": 9
+        },
+        {
+          "arena": "annulus_folded",
+          "embedding": "pca6",
+          "correct": 3,
+          "n_codes": 9
+        },
+        {
+          "arena": "annulus_folded",
+          "embedding": "spectral6",
+          "correct": 9,
+          "n_codes": 9
+        },
+        {
+          "arena": "figure8",
+          "embedding": "isomap6",
+          "correct": 6,
+          "n_codes": 9
+        },
+        {
+          "arena": "figure8",
+          "embedding": "pca20",
+          "correct": 9,
+          "n_codes": 9
+        },
+        {
+          "arena": "figure8",
+          "embedding": "pca6",
+          "correct": 6,
+          "n_codes": 9
+        },
+        {
+          "arena": "figure8",
+          "embedding": "spectral6",
+          "correct": 9,
+          "n_codes": 9
+        },
+        {
+          "arena": "open",
+          "embedding": "isomap6",
+          "correct": 8,
+          "n_codes": 9
+        },
+        {
+          "arena": "open",
+          "embedding": "pca20",
+          "correct": 4,
+          "n_codes": 9
+        },
+        {
+          "arena": "open",
+          "embedding": "pca6",
+          "correct": 0,
+          "n_codes": 9
+        },
+        {
+          "arena": "open",
+          "embedding": "spectral6",
+          "correct": 8,
+          "n_codes": 9
+        },
+        {
+          "arena": "theta",
+          "embedding": "isomap6",
+          "correct": 7,
+          "n_codes": 9
+        },
+        {
+          "arena": "theta",
+          "embedding": "pca20",
+          "correct": 9,
+          "n_codes": 9
+        },
+        {
+          "arena": "theta",
+          "embedding": "pca6",
+          "correct": 3,
+          "n_codes": 9
+        },
+        {
+          "arena": "theta",
+          "embedding": "spectral6",
+          "correct": 9,
+          "n_codes": 9
+        }
+      ],
+      "warning": "PCA6 fails30/45 known controls, so its negative neural result does not establish absent topology. Ideal smooth place fields do not validate recurrent-learning specificity. These are code instances, not45 trained networks."
+    },
+    "final_method_robustness": {
+      "path": "project5_symmetry/Report/data/topology_robustness.csv",
+      "n_networks": 16,
+      "n_per_layout": 4,
+      "correct_counts": {
+        "b1_pca6": 5,
+        "b1_pca20": 9,
+        "b1_isomap6": 8,
+        "b1_spectral6": 9
+      },
+      "warning": "Methods share the same16 networks. No init comparison in this table. Source defaults15k states and16 shuffles differ from main-sweep30k/32, so cross-table count differences are not a pure embedding intervention."
+    },
+    "contamination_and_failure_controls": [
+      "Position means pool temporal histories and headings; sampled passable-cell support can impart maze topology to any smooth spatial code.",
+      "Compare raw sensory input, matched untrained network, smooth place-code reference and shuffled/sham layouts before attributing topology to learned transition knowledge.",
+      "Marginal-coordinate shuffles are a conditional reference, not a full control for temporal dependence, occupancy, route structure or unit selection.",
+      "Legacy no-null largest-gap rule cannot return zero loops for a nondegenerate barcode; source records disk false positives and corrected shuffle-floor logic.",
+      "run_tda.decode_r2 fits StandardScaler before cross-validation; this uses held-out cell feature statistics. Neighboring cells and cell pairs are dependent; network seeds are the replication unit.",
+      "PCA6 whitening changes the metric and can distort topology; graph embeddings can inherit neighborhood support. Neither a2D picture nor loop count establishes an autonomous attractor."
+    ]
+  },
+  "fold_geometry_audit": {
+    "replicated_full_hidden_space": {
+      "path": "project5_symmetry/Report/data/manifold_fold_ratio.csv",
+      "n_per_group": 10,
+      "groups": [
+        {
+          "condition": "s1",
+          "hd_mode": "axis",
+          "n": 10,
+          "mean": 1.87184,
+          "min": 1.8476,
+          "max": 1.9136
+        },
+        {
+          "condition": "s2",
+          "hd_mode": "axis",
+          "n": 10,
+          "mean": 0.45679,
+          "min": 0.4484,
+          "max": 0.4635
+        },
+        {
+          "condition": "s2",
+          "hd_mode": "full",
+          "n": 10,
+          "mean": 2.67524,
+          "min": 2.5839,
+          "max": 2.7328
+        },
+        {
+          "condition": "s2",
+          "hd_mode": "parity",
+          "n": 10,
+          "mean": 2.08341,
+          "min": 2.0422,
+          "max": 2.1695
+        }
+      ],
+      "estimator": "Mean twin distance divided by mean distance to present+x/+y adjacent cells in full hidden space."
+    },
+    "embedding_robustness": {
+      "path": "project5_symmetry/Report/data/manifold_robustness.csv",
+      "n_rows": 4,
+      "warning": "One row per condition, no saved seed column; source default seed0 is not evidence that the actual command used0. Estimator differs:median of per-cell twin/nearest-neighbor distance ratios. Do not pool with manifold_fold_ratio.",
+      "qualitative_result": "Axis/s2<1 and full/s2,parity/s2,axis/s1>1 in full,PCA3,Isomap3,tSNE2.",
+      "projection_warning": "PCA3 retains only part of variance;tSNE is not globally metric-preserving. Qualitative agreement does not calibrate absolute distances."
+    }
+  },
+  "existing_population_modules": {
+    "map_geometry": "Computes sRSA, position means, true/sham quotient stress, fold cosine and optional spectral6 loop count. Requires hidden states or full population means plus cell coordinates. Source explicitly warns topology may be forced by spatial support.",
+    "population_topology": "analyze_population requires hidden[episode,time,unit],room[episode,time],local_rc[episode,time,2],heading[episode,time],path_id[episode],split[episode]. Fits preprocessing on training paths, samples test points by metadata, emits continuous lifetimes, shuffle references and population_arrays.npz. No locally saved output recordings found in bounded scopes.",
+    "population_dynamics": "local_response requires the actual recurrent model plus matched observation/signal/noise sequences, initial complete hidden state and perturbation. No locally available paired recordings/checkpoints found; cannot run from scalar tables."
+  },
+  "viable_local_reanalysis_ranked": [
+    {
+      "priority": 1,
+      "task": "Reaggregate geometry organization across10 true checkpoints in translation/rotation, using cross-half room-difference variance, effective dimension, target alignment and retention summaries.",
+      "can_do_now": true,
+      "limitation": "Describes scalar developmental organization; cannot recover state-space trajectories or rotations."
+    },
+    {
+      "priority": 2,
+      "task": "Build a calibration-aware topology plate comparing ideal-code method failures and paired final-network method outcomes; plot main-sweep geodesic fidelity gains against true initialization.",
+      "can_do_now": true,
+      "limitation": "Cannot claim spectral topology emerges during training without matched spectral init data.",
+      "best_controls": "Known groundtruth, raw input/untrained caveat, same-code method pairing."
+    },
+    {
+      "priority": 3,
+      "task": "Replot replicated full-hidden-space fold ratios and contrast true/sham quotient stress and full/population geometry with seed0 PCA illustrations.",
+      "can_do_now": true,
+      "limitation": "Final representations only; geometry illustrations have a single seed."
+    },
+    {
+      "priority": 4,
+      "task": "Occupancy-aware selected-unit map and symmetry replot.",
+      "can_do_now": true,
+      "limitation": "Top40 spatial-information units are selected; do not estimate unbiased population topology from them."
+    },
+    {
+      "priority": 5,
+      "task": "Cross-checkpoint RSA/CKA/Procrustes, trajectories through bottlenecks, cue-conditioned population topology and time-matched dynamical manifolds.",
+      "can_do_now": false,
+      "needed": "Complete saved hidden recordings on fixed common probe paths, or locally available checkpoints+trajectory files; no such artifacts found in bounded scopes."
+    }
+  ]
+}

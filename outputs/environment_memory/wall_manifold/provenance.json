@@ -1,0 +1,48 @@
+{
+  "experiment": 157,
+  "model_width": 128,
+  "replicate_seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "independent_unit": "parent training seed",
+  "parent_runs": 8,
+  "completed_forks": 64,
+  "excluded_forks": 0,
+  "source_root": "/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps",
+  "hardware": "Apple Silicon local CPU",
+  "versions": {
+    "torch": "2.6.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.1",
+    "pandas": "2.3.3",
+    "matplotlib": "3.9.2"
+  },
+  "script_sha256": {
+    "fig_wall_manifold.py": "3a27771bdc8915030913c9821fd654b89ba987e38b59371db934c5cf5a0d8543",
+    "replay_wall.py": "e5f940c2fcd79b5268175b3f962a12021b4fe34c8a8dedcae7f6529601318499",
+    "verify_wall.py": "d42442d2875b851e884d22df5d7fe9902225d4293f73399a298fe83fbb5dde22",
+    "wall_manifold.py": "a88e1ab26af7601c0f987437a332036759599aaec84777ddb23f5696136f7380",
+    "wall_train.py": "8327c0488732221c718d436ed0b302d9a7025178e4dd31292f637f1fbef4bcba"
+  },
+  "commands_from_repo_root": [
+    "export PYTHONPATH=.:project5_symmetry/analysis/wall_manifold:project5_symmetry/analysis/novel_goal_transfer:project5_symmetry/analysis/pca_copy_transfer:project5_symmetry/analysis/checkpoint_manifold:project5_symmetry/analysis/correspondence_objective:project5_symmetry/analysis/sensory_correspondence",
+    "python3 project5_symmetry/analysis/wall_manifold/wall_train.py parent outputs/environment_memory/wall_manifold/checkpoints",
+    "python3 project5_symmetry/analysis/wall_manifold/wall_train.py end_detour outputs/environment_memory/wall_manifold/checkpoints",
+    "python3 project5_symmetry/analysis/wall_manifold/wall_train.py doorway outputs/environment_memory/wall_manifold/checkpoints",
+    "python3 project5_symmetry/analysis/wall_manifold/wall_manifold.py outputs/environment_memory/wall_manifold/checkpoints outputs/environment_memory/wall_manifold/results",
+    "python3 project5_symmetry/analysis/wall_manifold/replay_wall.py outputs/environment_memory/wall_manifold/checkpoints outputs/environment_memory/wall_manifold/results",
+    "python3 project5_symmetry/analysis/wall_manifold/verify_wall.py outputs/environment_memory/wall_manifold/checkpoints outputs/environment_memory/wall_manifold/results > outputs/environment_memory/wall_manifold/results/verification.json",
+    "MPLBACKEND=Agg python3 project5_symmetry/analysis/sensory_correspondence/render_publication_sources.py project5_symmetry/analysis/wall_manifold/fig_wall_manifold.py outputs/environment_memory/wall_manifold/results FIGURE_SOURCE_DIR",
+    "python3 project5_symmetry/analysis/sensory_correspondence/normalize_publication.py FIGURE_SOURCE_DIR project5_symmetry/Report/elife/figures/publication FIGURE_DESTINATION AUDIT_DIR",
+    "cd project5_symmetry/Report/elife && latexmk -xelatex -interaction=nonstopmode -halt-on-error main_best.tex"
+  ],
+  "figure_rendering": "Use existing scratch directories for FIGURE_SOURCE_DIR and AUDIT_DIR. Replace figure with known manifest only after review.",
+  "adaptive_replay_protocol": "replay_protocol.txt"
+}

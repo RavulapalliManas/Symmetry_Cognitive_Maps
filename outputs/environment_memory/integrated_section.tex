@@ -1,0 +1,216 @@
+% BEGIN ENVIRONMENT MEMORY SYNTHESIS
+\section{Environment structure changes which distinctions matter}
+\label{sec:integrated}
+Two identical-looking rooms can contain different goals. An animal can distinguish them using its entry history, heading, smell, or an identifying landmark. A predictor can nevertheless make accurate short-range sensory forecasts without maintaining room identity. The same representation may therefore support local prediction while confusing the two goals. The scientific question is which distinctions the experienced process makes available, which learning preserves, and which a downstream circuit uses.
+
+The existing experiments support several links in this chain, with different evidential strength. Encoding-controlled symmetry tests constrain the available distinctions. Saved checkpoints show how room separation develops. Room-specific temporal-difference (TD) learning and a heading intervention measure consequences for a value readout. A fitted controller produces symmetry-structured navigation errors. Separate analyses show transient context retention, objective-dependent retention, and substantial effects of sampling policy on the apparent memory duration. These are not a single experiment establishing an end-to-end animal mechanism. Figure~\ref{fig:framework} states the distinctions used throughout this synthesis.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{images/environment_memory/00_framework.pdf}
+\caption{A framework for interpreting the experiments. Geometry and sensory access constrain experience; learning transforms that experience into a recurrent state; a downstream readout produces actions that change subsequent experience. The four diagnostic questions require different evidence. A decoder addresses accessibility to its fitted function class, whereas a content-specific intervention can test behavioral use. The arrows organize candidate dependencies, rather than certify that every link was isolated in these experiments.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Symmetry is a property of the experienced process}
+Let $S_t$ be the physical state, $A_t$ an action, and $X_t$ the complete agent-visible input. The input includes every supplied observation, movement signal, reward, reset cue, or other channel. Write the received history as $\mathcal H_t=X_{0:t}$ and a deterministic recurrent update as $h_{t+1}=f_\theta(h_t,X_{t+1})$. This notation is local to the integrated synthesis; the historical definitions below retain their original notation.
+
+\paragraph{Statement 1: identical histories cannot identify different contexts.}
+If two trajectories have the same $\mathcal H_t$ and initial recurrent state, induction on the recurrent update gives the same $h_t$. Any deterministic readout then produces the same output. Coupling the same internal noise gives the same pathwise result for a stochastic network; without coupling, the corresponding statement concerns distributions. Different random initial states do not provide physical room information unless initialization itself depends on the room.
+
+A geometrical transformation must preserve more than the walls to imply such indistinguishability. For a state transformation $g$ and consistently transformed action $\psi_g(a)$, transition equivariance requires
+\begin{equation}
+ T(gs'\mid gs,\psi_g(a))=T(s'\mid s,a).
+\end{equation}
+The actual input distribution must also remain invariant. An absolute heading channel can break that invariance despite identical views. A group-invariant prior and a compatible policy are additional conditions for an invariant trajectory distribution. Under those conditions, a free finite group action and balanced orbit membership imply an orbit-label accuracy ceiling of $1/|G|$. With fixed points or unequal priors, the ceiling must be computed for the relevant orbit and prior. This is an information bound, not a statement that a trained network attains it.
+
+The corridor-connected rooms require a different argument. Their interiors can be locally aliased while a previous corridor transit identifies the room. They therefore admit a memory problem, not a blanket application of the global indistinguishability theorem. State resemblance and equality of complete input histories must remain separate.
+
+\subsection{Sensory prediction and behavioral sufficiency define different quotients}
+Three equivalence relations matter. First, two histories can yield the same sensory forecast under a specified policy and finite horizon. Second, they can yield the same forecasts under every permitted future action sequence. Third, a distinction can be irrelevant to the actual reward or choice problem. Agreement under the first relation does not imply agreement under the other two.
+
+The prediction loss matters as well. Under squared error, the optimal forecast is the conditional mean. Different future distributions can have the same mean and therefore the same optimal forecast. A model trained on pixel MSE need not preserve every distinction between those distributions. Under a correctly specified probabilistic log loss, matching the complete predictive distribution is the relevant criterion.
+
+A standard sufficient condition for a control-preserving quotient of a Markov decision process is equality of rewards and transition probabilities into every quotient class $D$, for every action:
+\begin{equation}
+ r(s,a)=r(s',a),\qquad
+ \sum_{u\in D}T(u\mid s,a)=\sum_{u\in D}T(u\mid s',a).
+\end{equation}
+This connects the present problem to behavioral state abstraction and bisimulation~\cite{zhangbisim}. In a partially observed task, a belief over hidden states may be required; applying a quotient directly to current observations can conceal the memory demand. The successor-representation account supplies a further qualification: a useful predictive map can depend on the experienced policy rather than preserve an undistorted Euclidean metric~\cite{stachenfeld}.
+
+\paragraph{Statement 2: prediction alone does not force forgetting.}
+Suppose a recurrent representation $h_t$ and head $d$ achieve optimal sensory prediction. Append any recursively maintained memory $m_t$ and use the head $\widetilde d(h_t,m_t)=d(h_t)$. The predictive loss is unchanged. Therefore, zero predictive benefit does not imply that every optimal predictor discards a distinction. A normative compression claim needs a declared constraint, for example a finite code-rate cost, an update cost, limited capacity, or a noise-robustness requirement:
+\begin{equation}
+ \min_{e,d}\;\E[\ell(Y,d(Z))]+\lambda\mathcal C(e),\qquad Z=e(\mathcal H).
+\end{equation}
+Here $Y$ is the specified forecast target, $e$ the encoder, $d$ the predictor, $\lambda\geq0$ the trade-off weight, and $\mathcal C$ an operationally defined cost. Code entropy, hidden-unit count, metabolic expenditure, and decoder accuracy are not interchangeable costs. The historical finite benchmark below uses a declared encoder family; it does not establish neural energetic optimality~\cite{stillcausal,stillinteractive}.
+
+\paragraph{Statement 3: the value of a distinction is conditional on the target.}
+For squared-error target $Y$, information $Z$, and additional context $C$, the Bayes-risk improvement is
+\begin{equation}
+ \Delta_{\mathrm{pred}}=
+ \E\!\left[\left\|\E[Y\mid Z,C]-\E[Y\mid Z]\right\|^2\right]\geq0.
+\end{equation}
+The identity follows from the conditional-expectation projection and the law of total variance. The expectations must use the same target, policy, horizon, and side information. A finite-horizon context label can have negligible sensory value and substantial later reward value. A plug-in predictor formed by erasing a label from a belief is not automatically the Bayes-optimal predictor for the reduced information. The existing worth calculator explicitly records that distinction; its plug-in gap can upper-bound the general Bayes-risk gap.
+
+\paragraph{Statement 4: shared representations impose a target-dependent downstream cost.}
+If two contexts share the same representation and have scalar targets $y_A,y_B$ with probabilities $p$ and $1-p$, the best common squared-error prediction is $p y_A+(1-p)y_B$. Its minimum error within the shared class is
+\begin{equation}
+ p(1-p)(y_A-y_B)^2.
+\end{equation}
+This follows by minimizing the weighted quadratic in the common output. If the targets agree, there is no conflict of this form. When targets differ, a deterministic readout cannot represent both. Actual TD interference also depends on bootstrapping, trajectories, feature geometry, and the update rule; the expression is not a fitted theory of every empirical TD curve.
+
+\subsection{An exact example separates prediction, reward, and curiosity}
+Consider a balanced binary context $C$, revealed by an initial cue. All subsequent sensory targets are constant. At a final decision, action $A=C$ earns one reward unit. Independent binary noise $N$ is also observable. Both a context-blind representation and a cue-memory representation achieve zero future sensory MSE, but their control capabilities differ (Table~\ref{tab:toy}). Every value is obtained by enumerating the four equiprobable $(C,N)$ outcomes in \path{analysis/environment_memory_theory.py}. This is a mathematical illustration, not trained-network or animal evidence.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}\toprule
+Quantity & Context blind & Cue memory \\\midrule
+Optimal future sensory MSE & 0 & 0 \\
+Context memory, bits & 0 & 1 \\
+Best final expected reward & 0.5 & 1 \\
+MSE for the binary context-dependent target & 0.25 & 0 \\\bottomrule
+\end{tabular}
+\caption{Exact illustrative counterexample. The initial cue is available in both cases; the difference is retention. Removing the cue entirely creates an information limitation, and no history-based architecture then exceeds expected reward 0.5. The one-bit cost describes these two deterministic encoders only.}
+\label{tab:toy}
+\end{table}
+
+The revealing cue and independent noise both have observation entropy of one bit. Their information gain about context is one bit and zero bits, respectively. Thus observation novelty and useful information are different. A perfect checking action before the decision raises expected reward from $0.5$ to $1$; with checking cost $c$ and no discount, it is worthwhile when $c<0.5$. This threshold belongs to this example and its reward scale, not to a universal memory law.
+
+\section{What laboratory environments constrain and what they conceal}
+\label{sec:lab}
+Repeated rooms, constrained routes, and controlled cues make it possible to isolate ambiguity. They can also make different mechanisms behaviorally indistinguishable. A mouse that repeats a learned turn, recognizes an image sequence, or estimates distance may succeed in a restricted task without the relational flexibility sought in a cognitive-map account. Conversely, a poorly controlled sensory channel can make a supposedly memory-dependent task solvable from current input. These are design alternatives to distinguish, not reasons to dismiss laboratory tasks.
+
+Grieves and colleagues found poorer odor-location discrimination in parallel than radial compartments, alongside repeated CA1 fields in the parallel arrangement~\cite{grieves}. Recording and behavioral measurements used separate animal cohorts, so the study does not isolate a within-animal causal mediation from repetition to learning. Harland and colleagues showed that head-direction-system lesions restored repetition in otherwise differentiated radial compartments~\cite{harland}. That experiment constrains input dependence of spatial coding; it is not by itself the corresponding behavioral discrimination test. Smith and colleagues separately tested direction discrimination after head-direction-system lesions~\cite{smithdirection}.
+
+\begin{longtable}{p{.20\linewidth}p{.35\linewidth}p{.36\linewidth}}
+\toprule Design feature & Inference risk & Informative comparison \\\midrule\endhead
+Repeated local views & Current observations alias different places; history may still identify them. & Exact observer on the full received history; matched twin paths. \\
+Heading and self-motion & A compass or body-motion cue can resolve visual ambiguity; removing it can also degrade other computations. & Matched heading encodings; sensory and local-position controls. \\
+Corridors and resets & Entry history, reset state, or trial phase can identify context independently of intended cues. & Hold out complete paths; audit all agent-visible channels. \\
+Forced routes & Position, time, action history, and trial identity can covary. & Change route or speed; compare common probes and path-identity nulls. \\
+Head restraint and VR & Visual translation can be dissociated from vestibular and body-motion inputs. & Match modalities and movement affordances; do not assume free navigation transfers unchanged. \\
+Reward and engagement & Reward expectation can change both neural reliability and sampling. & Separate reward removal, expectation, movement, and cue exposure. \\
+Limited choices & A fixed response can solve a task without flexible relational use. & New goals, changed connectivity, and held-out cue bindings tested separately. \\
+Training history & Shaping changes available subskills and the solution reached. & Match exposure and report acquisition trajectories, not only endpoints. \\\bottomrule
+\end{longtable}
+
+The VR qualification has direct experimental support. Aghajan and colleagues found impaired spatial selectivity but intact phase precession under two-dimensional VR conditions, showing that neural consequences can differ across environmental implementations~\cite{aghajan}. Aronov and Tank's freely moving two-dimensional VR retained natural angular movements and supported spatial coding~\cite{aronov}. These studies do not imply that every VR design lacks a map; they motivate specifying the available sensory and motor signals.
+
+Task demands can reorganize an existing code. Chiossi and colleagues found locally enhanced context representation where context mattered for rats' decisions~\cite{chiossi}. Sun and colleagues tracked the separation of ambiguous task states during mouse learning; successful sequence prediction alone did not determine the observed hippocampal geometry or learning trajectory~\cite{sun}. Krishnan and colleagues linked degradation of CA1 maps to extinguished reward expectation, with a dopaminergic intervention reproducing important effects~\cite{krishnan}. These results support task- and state-dependent organization, not a rule that all unrewarded information disappears.
+
+\section{Replotted results connect representation, memory, and downstream consequences}
+\label{sec:replots}
+These panels reaggregate saved result tables. They do not rerun checkpoint inference, retrain a network, or increase independent replication. A network seed is the replicate for trained-network comparisons. Where a panel describes an exact observer, a trajectory sample, or a single ground-truth controller, its caption uses that denominator instead. Original tables, including nulls and failed arms, remain unchanged.
+
+\subsection{Encoding invariance predicts which places generalize}
+Figure~\ref{fig:encodings} uses the fresh path-held-out phase-decoding tables rather than silently substituting the older decoder pipeline. Matched one-bit axis and parity signals differ in their relation to the arena symmetry. The corresponding goal-value readout generalizes to particular symmetry partners. Generalization can be useful for a shared goal and inappropriate for a context-specific goal; these are different target alignments on the same representation.
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{images/environment_memory/01_symmetry_and_transfer.pdf}
+\caption{Symmetry, input encoding, and downstream generalization. Phase accuracy and carried goal value are distinct metrics. Fresh phase tables hold out complete paths; goal transfer uses a fitted readout on frozen states. Dots denote networks and summaries are identified in the panels. The panel-specific denominators and filters are retained in the plotting provenance. The group floor is an information constraint under the stated invariance assumptions, not a universal training prediction.}
+\label{fig:encodings}\end{figure}
+
+\subsection{Room distinctions develop after an initial shared representation}
+Figure~\ref{fig:emergence} follows eight saved networks per compartment arrangement. Actual initial checkpoints are used; proxy initializations are excluded. Rotated rooms initially become more similar before their distinguishing variance grows. Translated rooms remain highly shared. This is a developmental observation within these training conditions. It does not establish that every arena learns geometry before context: the broader arena comparisons already disagree on that ordering.
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{images/environment_memory/02_emergence.pdf}
+\caption{Emergence across true saved checkpoints. Room-distinguishing variance is a cross-half estimate of non-invariant variance, not decoding accuracy or mutual information. Repetition and prediction loss are separate measurements. Curves across stages repeatedly measure the same networks; stages are not independent replicates. Early and full training views prevent a selected early interval from standing in for the complete trajectory.}
+\label{fig:emergence}\end{figure}
+
+\subsection{Shared codes constrain room-specific value learning}
+Figure~\ref{fig:td} links representational sharing to TD learning on a frozen code. The rotated-room networks attain the room-specific criterion, whereas the translated-room networks do not. Masking learning updates from the second room reduces interference with the first. Removing heading input during hidden-state collection disrupts the rotated-room advantage. The masking and input interventions address different links in the causal chain. Neither is an in-vivo lesion.
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{images/environment_memory/03_value_and_interference.pdf}
+\caption{Value learning, interference, and an input intervention. Cross-room AUC ranks the rewarded zone in one room against its counterpart in the other. Within-room discrimination is a positive control. Interference is the peak-to-final within-room AUC drop under the specified update schedule; it is not a reward deficit. Paired lines retain seed identity for interventions. AUC is a ranking statistic and is not numerically interchangeable with the history-based classification ceiling. The recurrent networks remain frozen.}
+\label{fig:td}\end{figure}
+
+\subsection{The code predicts structured navigation errors, with a failed harder control}
+Figure~\ref{fig:nav} shows actual closed-loop evaluation, but the controller is fitted using shortest-path action-value targets on a frozen predictive representation. It is not a policy learned solely through reward. During the intermittent-view assay, decisions occur after the view is blanked. Full heading supports substantially more correct-goal endpoints; axis heading produces balanced confusion with a half-turn partner. The no-heading condition also contains substantial failures to reach any goal image. Those failures must remain visible rather than renormalizing every condition over successful trials.
+
+The far two-goal test is a material limitation. Full-heading networks reach both correct goals on only 0.319 of trials in the twofold arena and 0.457 in the fourfold arena, below the declared 0.80 target. The first task therefore does not establish reliable multigoal planning. A visible-view assay also admitted strong untrained performance, motivating the intermittent-view control rather than a map-specific interpretation of that earlier assay.
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{images/environment_memory/04_navigation_and_failure.pdf}
+\caption{Closed-loop behavior and its limits. Endpoint fractions include the correct goal, each rotated image, and failure to reach an image. Each trained network contributes 200 trials; trained ensembles have ten networks in the twofold arena and eight in the fourfold arena. Untrained ensembles have four networks per arena. Ground-truth controllers are controls, not additional trained seeds. The paired-goal panel retains the failed positive control and its declared target. Means across networks do not imply independent trials across all matched starts.}
+\label{fig:nav}\end{figure}
+
+\subsection{Identifiable context can become inaccessible while local position remains strong}
+Figure~\ref{fig:memory} separates the exact observer's history-based information from a fitted decoder's use of the network state. In translated rooms, informative entry history can identify context even when the current room-interior input is silent. The saved networks show declining room decoding over subsequent silent steps while local position remains well represented. A nonlinear comparison and memoryless/path-identity controls constrain the interpretation, but a failed decoder is not a proof of zero information.
+
+The normalized excess $\rho$ defined in the historical programme compares a chosen decoder against its floor and the observer ceiling. It is not a fraction of all stored information. The reported decay scale depends on the lag clock and sampling. Rotated rooms with continuous identifying heading input have no eligible silent-step retention curve of the same kind; an absent curve there is not zero memory.
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{images/environment_memory/05_retention_and_ceiling.pdf}
+\caption{Retention relative to evidence and decoder controls. Only eligible, historically identifiable silent states enter the retention assay. Accuracy, observer ceiling, nonlinear decoding, and normalized excess are labeled separately. Missing long-lag support and undefined fits remain missing. Clock-specific summaries must not be treated as interchangeable memory constants.}
+\label{fig:memory}\end{figure}
+
+\subsection{Report supervision changes retention but does not establish a graded law}
+The report-rate experiment adds an explicit room-report objective to sensory prediction. Figure~\ref{fig:objective} retains every available rate and seed, including the prediction-only parent. The results show that the objective can change measured retention. The declared graded predictions failed, however, and the response saturated over the tested range. It is not evidence for a universal function of report frequency or predictive worth. A report target is also not equivalent to an extrinsic reward signal optimized by a behavioral policy.
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{images/environment_memory/06_report_objective.pdf}
+\caption{Objective-dependent retention. Five report rates and their available paired seeds are retained. The panel reports the saved normalized tail-decoding statistic, rather than a new estimate of information or an independently fitted universal law. Rate zero is prediction-only. Positive rates alter training supervision; no intrinsic exploration policy was trained in this comparison.}
+\label{fig:objective}\end{figure}
+
+\subsection{Spatially localized relevance survives some controls}
+Figure~\ref{fig:door} connects door proximity with retention and shows the dependence of predictive worth on horizon and conditioning. The registered movement-matched door confirmation reports a positive near-minus-far contrast at intermediate lags. Available local lag-cell tables support replotting a related lag-binned comparison, but they do not contain every per-state matching record. The replotted contrast and the archived matched result must therefore remain distinct.
+
+The worth curves are also conditional. Future actions marginalized under a random-walk policy and future movement supplied to a rollout are different forecasting problems. Their gap must not be described as a horizon-only effect. The historical long-lag null, the retracted early door-emergence interpretation, and the unresolved next-move-control residual remain in the evidence record. These qualifications prevent the localized result from becoming an explanation of every retention curve.
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{images/environment_memory/07_door_and_predictive_worth.pdf}
+\caption{Door-localized retention and predictive worth. The near/far plot uses the available local lag-cell summaries; it is not a reconstruction of the movement-matched confirmation. Horizon curves distinguish policy-marginalized and movement-conditioned plug-in prediction gaps. Trajectories or analytic world summaries are their sampling units, not independent trained-network seeds. Worth depends on the specified pixel loss and can be an upper bound on the reduced-information Bayes-risk improvement.}
+\label{fig:door}\end{figure}
+
+\subsection{Policy changes apparent retention even without learning}
+The phase-zero retention study keeps the networks unchanged and changes only their paths. Figure~\ref{fig:policy} shows that inferred memory duration and long-lag decoding can shift under wall-following, home-base, and prescribed alternation. Some short-visit conditions do not expose the lag range needed to estimate a half-life. A room-correlated visit schedule can also inflate a context decoder through timing. These are direct sampling effects, not evidence that training on those policies improved memory.
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{images/environment_memory/08_policy_sampling_confounds.pdf}
+\caption{The same networks under different sampling policies. Eight unchanged translation networks are compared with their common probe evaluation. Paired differences isolate the consequence of the path set for the measurement; they do not identify learned policy adaptation. Undefined or unsupported half-life estimates are marked rather than converted to zeros or finite successes. Prescribed policies are not learned intrinsic or extrinsic policies.}
+\label{fig:policy}\end{figure}
+
+\subsection{Larger rooms do not yet establish an environment-size memory law}
+Figure~\ref{fig:extent} preserves a negative control. The same networks are evaluated in larger rooms without retraining, and sensory prediction deteriorates strongly. Similar fitted half-lives outside the training distribution therefore cannot establish a size-invariant retention mechanism. The environment-size question remains open under converged, matched training.
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{images/environment_memory/09_extent_negative_control.pdf}
+\caption{An out-of-distribution failure limits the size interpretation. Larger-room evaluations change extent without retraining the source networks. Prediction loss and position quality expose substantial distribution shift. Retention estimates in those conditions are descriptive and cannot support a general scaling law. All tested extents remain visible.}
+\label{fig:extent}\end{figure}
+\clearpage
+
+\section{Intrinsic and extrinsic value can favor different distinctions}
+\label{sec:motivation}
+Three roles must be separated: the predictor's training target, a policy's intrinsic reward, and an extrinsic reward supplied by the task. Predicting observations on stored random walks supplies self-supervised learning but does not, by itself, implement intrinsic motivation. Adding a room-report head changes a representation objective. Rewarding a landmark visit changes action selection. These changes can interact, but they are different interventions.
+
+Curiosity based on prediction error can direct exploration, especially when learned features discount uncontrollable details~\cite{pathak}. Information-gain objectives instead value updates to uncertain beliefs about dynamics~\cite{vime}. For the present context problem, a proposed intrinsic signal is the expected reduction in context uncertainty after action $a$:
+\begin{equation}
+ r^{\mathrm{IG}}(\mathcal h,a)=H(C\mid\mathcal h)
+ -\E_{O'\mid\mathcal h,\operatorname{do}(a)}[H(C\mid\mathcal h,a,O')].
+\end{equation}
+Here $H$ denotes discrete Shannon entropy, $\mathcal h$ a realized history, and $O'$ the next observation under a controlled action. Entropy reduction about current context differs from information gain about unknown dynamics parameters. It also differs from raw surprise, learning progress, or mismatch with an ecological prior. The exact example above shows why independent noise can be surprising without resolving context.
+
+A candidate policy objective is
+\begin{equation}
+ J(\pi)=\E_\pi\!\left[\sum_{t\geq0}\gamma^t
+ (r_t^{\mathrm{ext}}+\eta r_t^{\mathrm{int}}-c_t^{\mathrm{action}})\right],
+ \quad 0\leq\gamma<1,\quad\eta\geq0.
+\end{equation}
+The coefficient $\eta$ sets intrinsic relative to extrinsic value, and $c_t^{\mathrm{action}}$ includes any checking cost in the same utility units. The representation-learning loss must be specified separately. Changing $\eta$ can alter paths and therefore the future evidence distribution even when the sensory renderer is unchanged. Any comparison attributing memory changes to the learning objective must distinguish this sampling effect from a change in the representation under matched experience.
+
+Nayebi and collaborators provide a concrete comparison. Their virtual-zebrafish model uses a world-model/prior mismatch to generate intrinsic reward and compares behavior and neural--glial responses with biological recordings~\cite{keller}. The world model supplies the intrinsic signal; it is not used for explicit planning. Rajan and collaborators' ForageWorld work shows structured exploration and planning-like behavior in recurrent model-free agents, motivating detailed behavioral analysis rather than an inference from reward curves alone~\cite{forage}. Neither study validates the proposed context-information reward for these mazes.
+
+The current data contain objective manipulations, predictive-worth estimates, downstream value learning, and imposed-policy comparisons. They do not contain a matched trained comparison of intrinsic and extrinsic navigation objectives. Intrinsic motivation is therefore a theoretically motivated extension with relevant animal evidence, not an established explanation of these RNN outcomes.
+
+\section{Mechanistic models should predict errors, recovery, and evidence seeking}
+\label{sec:next}
+A useful architecture comparison should instantiate distinguishable mechanisms. A recurrent baseline can be compared with an explicit context-and-pose belief model, a separate slower context state, or a structured relational memory. A joint belief must preserve correlations between context, position, and heading; an arbitrary factorization can destroy information. No architecture can reconstruct an unavailable initial cue in the exact balanced example.
+
+Structured models supply constructive alternatives. The Tolman--Eichenbaum machine separates reusable structure from sensory content~\cite{tem}; clone-structured models distinguish latent states sharing the same observation~\cite{cscg}. Richards and collaborators' sequential-prediction model links particular forecasting conditions to offline simulations~\cite{levenstein}. These are competing computational commitments, not a justification for combining every component into a single model. Hocker and colleagues further show that a targeted curriculum can alter both learning and rat-like inference strategies~\cite{hocker}. Training history belongs in the comparison alongside architecture.
+
+Four contrasts would resolve different uncertainties. First, hold the sensory ambiguity fixed while changing whether the two contexts require the same or opposite actions. This tests behavioral relevance without equating reward with a sensory-prediction target. Second, compare the original controller with a replacement readout and a content-specific state swap. A predicted wrong-context action is more diagnostic than nonspecific impairment. Third, change the cost or reliability of a checking action and test whether uncertainty changes landmark revisits. Fourth, evaluate every trained condition on both its own paths and a common probe set, separating altered sampling from altered representation.
+
+Animal evidence makes these targets concrete. Targeted activation of task-relevant place cells can bias spatial behavior~\cite{robinson}. Ripple interruption can impair spatial memory while place fields remain intact~\cite{jadhav}. These interventions constrain stronger claims than decoding alone. Mice also change active visual sampling under manipulated visibility and task demands~\cite{benquet}. That supports measuring information-seeking behavior directly; it does not establish that hippocampal context uncertainty is the causal signal in that task.
+
+The strongest present synthesis is conditional: the experienced process limits available distinctions; the target and explicit constraints determine which distinctions are useful; learning selects an attainable representation; and downstream access determines which distinctions affect behavior. The available evidence does not identify a universal predictive-worth threshold, a universal memory duration, or an intrinsic-value explanation of every fold. A model that predicts the specific confusion, the learning sequence, and the response to a selective intervention would materially improve that account.
+
+\subsection{Reproduction and evidence status of this extension}
+Run \path{python3 project5_symmetry/analysis/replot_environment_memory.py} from the repository root to regenerate the empirical plates, and \path{python3 project5_symmetry/analysis/environment_memory_theory.py} for the exact example and framework. Input hashes, filters, denominators, derived summaries, and output paths are stored under \path{outputs/environment_memory/}. New scientific analyses selected after seeing the earlier results remain exploratory. The replot does not create new independent confirmatory evidence.
+
+The source tables are available locally; some original checkpoint and per-state records remain remote or on an unmounted backup drive. Unavailable matched-door records and later campaign outcomes are not fabricated. The bibliography distinguishes animal measurements, computational constructions, and preprints. The earlier approximate-symmetry report begins below and preserves its historical results and limitations. Its statements about what was completed refer to that earlier pilot, not to the expanded cross-study replot.
+\clearpage
+% END ENVIRONMENT MEMORY SYNTHESIS

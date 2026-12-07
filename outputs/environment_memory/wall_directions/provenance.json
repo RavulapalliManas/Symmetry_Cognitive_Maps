@@ -1,0 +1,38 @@
+{
+  "experiment": 159,
+  "device": "local Apple Silicon CPU",
+  "paid_cloud": false,
+  "assay_seeds": [
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111,
+    1112
+  ],
+  "registration_sha": "9ceaadb853c5f8425acd6e3eb74ccb70cb8996b73815fc957315d16c1deb51d4",
+  "dependencies": {
+    "torch": "2.6.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.1",
+    "pandas": "2.3.3"
+  },
+  "command_setup": "export PYTHONPATH=.:project5_symmetry/analysis/wall_directions:project5_symmetry/analysis/wall_manifold:project5_symmetry/analysis/wall_goal_transfer:project5_symmetry/analysis/novel_goal_transfer:project5_symmetry/analysis/pca_copy_transfer:project5_symmetry/analysis/checkpoint_manifold:project5_symmetry/analysis/correspondence_objective:project5_symmetry/analysis/sensory_correspondence:project5_symmetry/analysis/wall_goal_transfer/independent",
+  "commands_from_repo_root": [
+    "python3 project5_symmetry/analysis/wall_directions/fresh_wall.py SCRATCH/checkpoints",
+    "python3 project5_symmetry/analysis/wall_directions/direction_banks.py SCRATCH/banks SCRATCH/checkpoints outputs/environment_memory/wall_goal_transfer/banks/doorway_design.npz",
+    "python3 project5_symmetry/analysis/wall_directions/direction_score.py SCRATCH/banks outputs/environment_memory/wall_goal_transfer SCRATCH/results",
+    "python3 project5_symmetry/analysis/wall_directions/direction_sensitivity.py SCRATCH/banks outputs/environment_memory/wall_goal_transfer/banks/doorway_design.npz SCRATCH/results",
+    "python3 project5_symmetry/analysis/wall_directions/wall_trajectories.py SCRATCH/checkpoints SCRATCH/banks SCRATCH/trajectories",
+    "python3 project5_symmetry/analysis/wall_directions/verify_directions.py SCRATCH/banks SCRATCH/results SCRATCH/checkpoints",
+    "python3 project5_symmetry/analysis/wall_directions/summarize_directions.py SCRATCH/results SCRATCH/trajectories",
+    "MPLBACKEND=Agg python3 project5_symmetry/analysis/sensory_correspondence/render_publication_sources.py project5_symmetry/analysis/wall_directions/fig_wall_directions.py SCRATCH/results SCRATCH/trajectories SCRATCH/figures"
+  ],
+  "notes": "SCRATCH is an existing writable directory. Saved feature banks and keyed tables are in outputs/environment_memory/wall_directions"
+}

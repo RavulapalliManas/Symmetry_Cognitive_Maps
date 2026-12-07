@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "maclab"
+version = "0.1.0"
+description = "Local Apple Silicon training and meta-learning experiments"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "mlx==0.32.4",
+  "numpy==2.4.6",
+  "psutil>=7,<8",
+  "torch>=2.8,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.17.2",
+]
+
+[project.scripts]
+maclab = "maclab.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

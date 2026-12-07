@@ -1,0 +1,179 @@
+{
+  "empirical": {
+    "scope": "Exploratory saved-summary reanalysis; networks are replicates, cell pairs are not.",
+    "metric": "Spearman correlation of full-population position-mean Euclidean distances with maze BFS distances.",
+    "checkpoints": {
+      "initial": 0,
+      "final": 80000,
+      "excluded": "Text final rows duplicate endpoint labels; not an additional replicate."
+    },
+    "n_paired_networks": 32,
+    "n_improved_metric": 32,
+    "metric_by_layout": {
+      "annulus": {
+        "n": 8,
+        "initial_mean": 0.24339183647757315,
+        "final_mean": 0.6092728493649601
+      },
+      "figure8": {
+        "n": 8,
+        "initial_mean": 0.23293194655605765,
+        "final_mean": 0.7024371936501626
+      },
+      "open": {
+        "n": 8,
+        "initial_mean": 0.4115350144356069,
+        "final_mean": 0.7985904964424678
+      },
+      "theta": {
+        "n": 8,
+        "initial_mean": 0.17909587826952944,
+        "final_mean": 0.6348839736630946
+      }
+    },
+    "fold_ratio": {
+      "s1/axis": {
+        "n": 10,
+        "mean": 1.87184
+      },
+      "s2/axis": {
+        "n": 10,
+        "mean": 0.45679
+      },
+      "s2/full": {
+        "n": 10,
+        "mean": 2.67524
+      },
+      "s2/parity": {
+        "n": 10,
+        "mean": 2.08341
+      }
+    },
+    "calibration": {
+      "pca6": {
+        "correct": 15,
+        "n": 45
+      },
+      "pca20": {
+        "correct": 40,
+        "n": 45
+      },
+      "isomap6": {
+        "correct": 39,
+        "n": 45
+      },
+      "spectral6": {
+        "correct": 44,
+        "n": 45
+      }
+    },
+    "topology_final_same_networks": {
+      "n": 16,
+      "correct_by_method": {
+        "pca6": 5,
+        "pca20": 9,
+        "isomap6": 8,
+        "spectral6": 9
+      }
+    },
+    "original_pca6_correct": {
+      "initial": 3,
+      "final": 13,
+      "n": 32
+    },
+    "limitations": [
+      "Position means pool heading, history, and internal state; geometry is conditional on that marginalization.",
+      "Input, Euclidean, and sham controls are needed beyond the available initialization comparison to attribute metric improvement to learned transition geometry.",
+      "Calibration samples are five geometries by three field widths by three center seeds, not trained networks.",
+      "Embedding AND distance metric differ among topology methods; do not attribute all changes to dimensionality alone.",
+      "Final robustness has 16 paired networks, not the 32-network learning ensemble; no matched spectral-init table exists.",
+      "A continuous code over sampled maze support can inherit topology without autonomous recurrent map dynamics."
+    ],
+    "inputs": {
+      "project5_symmetry/Report/data/manifold_fold_ratio.csv": {
+        "sha256": "f3e0d4b166f5c3ad55e63cdf6f71d8f1fb0f8477618806be4dd5c8b500b436d7",
+        "rows": 40
+      },
+      "project5_symmetry/Report/data/tda_topology.csv": {
+        "sha256": "2e66c13479547c9555397a1d2abfc507ae356f91356f5d87a8fbeb39fe83e365",
+        "rows": 352
+      },
+      "project5_symmetry/Report/data/b1_readout_groundtruth.csv": {
+        "sha256": "b11cfe24606a01c44644a0bef6a80527d8613256008e38f662006a97da0038ff",
+        "rows": 180
+      },
+      "project5_symmetry/Report/data/topology_robustness.csv": {
+        "sha256": "74d15e56b32fefa3dc5adac420f85a075b886964932440d31fd94df55abdaeaf",
+        "rows": 16
+      }
+    }
+  },
+  "reference": {
+    "scope": "Exact constructed Markov reference; no RNN fit, sensory-access claim, or animal result.",
+    "states": 144,
+    "policy": "Symmetric transition weight 1/8 per edge; unused probability is self-transition.",
+    "stationary_distribution_both": "Uniform over 144 states; exact occupancy matching.",
+    "features": "(1-gamma) (I-gamma P)^(-1), using analyst-only full-state indicator targets.",
+    "pair": {
+      "indices": [
+        29,
+        30
+      ],
+      "euclidean_both": 1.0,
+      "shortest_path_open": 1.0,
+      "shortest_path_closed": 15.0,
+      "gamma": 0.95,
+      "predictive_distance_open": 0.19587273125823917,
+      "predictive_distance_closed": 0.3746375587463318
+    },
+    "checks": "Stochasticity, symmetry, uniform stationarity, shortest paths, feature normalization, backup mass and convergence bound passed.",
+    "limitations": [
+      "Bellman backup index is not a measured optimizer or neural timescale.",
+      "Full-state targets are analyst references; partial-observation predictions require an explicit observation matrix/belief state.",
+      "Normalized successor differences vanish as gamma approaches one in this finite ergodic chain; longer horizon is not uniformly better.",
+      "Uniform occupancy does not match self-transition or action statistics; connectivity is the intended manipulation."
+    ]
+  },
+  "development": {
+    "input": "project5_symmetry/Report/data/training_dynamics_rooms.csv",
+    "sha256": "bb0612b65bdeec9cded711b5ce13cc7d30d4d87fa0e0b2bc73a0c8c3ad8ed22c",
+    "true_rows": 160,
+    "excluded_proxy_rows": 16,
+    "replicates_per_arrangement": 8,
+    "checkpoints_per_network": 10,
+    "endpoint_means": {
+      "rotation": {
+        "room_eff_dim": 3.433720195058932,
+        "room_xhalf": 0.43513222086278597,
+        "room_C_inv_10": 0.9587484994832459
+      },
+      "translation": {
+        "room_eff_dim": 3.3261984647444165,
+        "room_xhalf": 0.00028856385220893746,
+        "room_C_inv_10": 0.9712028900981986
+      }
+    },
+    "limitations": [
+      "Uncentered kernel participation ratio is not local intrinsic dimension or count of encoded variables.",
+      "These scalar summaries do not identify hidden axes, aligned trajectories, or causal learning order.",
+      "Target alignment concerns the specified invariant goal target, not general behavioral competence."
+    ]
+  },
+  "update_identity_check": {
+    "scope": "Analytic two-probe tanh response; not trained RNN evidence.",
+    "directional_distance_derivative": -0.3398337766514387,
+    "central_finite_difference": -0.33983377664970055,
+    "step": 1e-05,
+    "absolute_error": 1.738165167353145e-12,
+    "status": "passed"
+  },
+  "script_sha256": "cdef5dd00e3f2c324c468242bb3dbcb21e41735f4c14f423cbb734b3d74d9c6e",
+  "artifact_sha256": {
+    "project5_symmetry/Report/images/environment_memory/13_geometry_evidence.pdf": "722322cf0cea658538b2a59aa77371b33161ac2cd240e07e74df8abc5993430b",
+    "project5_symmetry/Report/images/environment_memory/13_geometry_evidence.png": "67f9e9d78c0e28877ca9c8e8c38cd636f61b4ca5e432e10e605c205884e4fe05",
+    "project5_symmetry/Report/images/environment_memory/14_transition_geometry.pdf": "99846c839455d7fd71c0bf94e752d5edb780709e5541a2a490753125f1dc601d",
+    "project5_symmetry/Report/images/environment_memory/14_transition_geometry.png": "04dd0f08ef6a2cbfc108d916de7f874f65e3300c539adb9dbc5777fcd217c2ca",
+    "project5_symmetry/Report/images/environment_memory/15_geometry_development.pdf": "f1ad5c165d605212f580c9633f0e37e5e67ab621b52cf0937d76742c02a5640e",
+    "project5_symmetry/Report/images/environment_memory/15_geometry_development.png": "ca8d46541026c07bb8d8b834028d852aa462bf1d0f91be612e672febd2676d99"
+  }
+}

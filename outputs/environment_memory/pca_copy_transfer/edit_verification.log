@@ -1,0 +1,55 @@
+nice: setpriority: Operation not permitted
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:31: RuntimeWarning: divide by zero encountered in matmul
+  regularized = [(x.T @ x + r * vari * np.eye(x.shape[1])) for r in PENALTIES]
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:31: RuntimeWarning: overflow encountered in matmul
+  regularized = [(x.T @ x + r * vari * np.eye(x.shape[1])) for r in PENALTIES]
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:31: RuntimeWarning: invalid value encountered in matmul
+  regularized = [(x.T @ x + r * vari * np.eye(x.shape[1])) for r in PENALTIES]
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:32: RuntimeWarning: divide by zero encountered in matmul
+  weights = [solve(h, x.T @ (y[train]-y0), assume_a="pos") for h in regularized]
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:32: RuntimeWarning: overflow encountered in matmul
+  weights = [solve(h, x.T @ (y[train]-y0), assume_a="pos") for h in regularized]
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:32: RuntimeWarning: invalid value encountered in matmul
+  weights = [solve(h, x.T @ (y[train]-y0), assume_a="pos") for h in regularized]
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:33: RuntimeWarning: divide by zero encountered in matmul
+  cal_prediction = (c[ids[cal, 0]]-m) @ np.stack(weights).T + y0
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:33: RuntimeWarning: overflow encountered in matmul
+  cal_prediction = (c[ids[cal, 0]]-m) @ np.stack(weights).T + y0
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:33: RuntimeWarning: invalid value encountered in matmul
+  cal_prediction = (c[ids[cal, 0]]-m) @ np.stack(weights).T + y0
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:38: RuntimeWarning: divide by zero encountered in matmul
+  t = (fit_target-fit_target.mean(0)) @ proj
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:38: RuntimeWarning: overflow encountered in matmul
+  t = (fit_target-fit_target.mean(0)) @ proj
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:38: RuntimeWarning: invalid value encountered in matmul
+  t = (fit_target-fit_target.mean(0)) @ proj
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:39: RuntimeWarning: divide by zero encountered in matmul
+  s = (fit_source-fit_source.mean(0)) @ proj
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:39: RuntimeWarning: overflow encountered in matmul
+  s = (fit_source-fit_source.mean(0)) @ proj
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:39: RuntimeWarning: invalid value encountered in matmul
+  s = (fit_source-fit_source.mean(0)) @ proj
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:108: RuntimeWarning: divide by zero encountered in matmul
+  u, w, vt = svd((B.T @ np.conjugate(A)).T)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:108: RuntimeWarning: overflow encountered in matmul
+  u, w, vt = svd((B.T @ np.conjugate(A)).T)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:108: RuntimeWarning: invalid value encountered in matmul
+  u, w, vt = svd((B.T @ np.conjugate(A)).T)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:109: RuntimeWarning: divide by zero encountered in matmul
+  R = u @ vt
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:109: RuntimeWarning: overflow encountered in matmul
+  R = u @ vt
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/scipy/linalg/_procrustes.py:109: RuntimeWarning: invalid value encountered in matmul
+  R = u @ vt
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:41: RuntimeWarning: divide by zero encountered in matmul
+  patch = ((d[ids[held, ph]] - fit_target.mean(0)) @ proj) @ (q-np.eye(12))
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:41: RuntimeWarning: overflow encountered in matmul
+  patch = ((d[ids[held, ph]] - fit_target.mean(0)) @ proj) @ (q-np.eye(12))
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:41: RuntimeWarning: invalid value encountered in matmul
+  patch = ((d[ids[held, ph]] - fit_target.mean(0)) @ proj) @ (q-np.eye(12))
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:42: RuntimeWarning: divide by zero encountered in matmul
+  direct = y0 + (d[ids[held, ph]] - m) @ w + patch @ (proj.T @ w)
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:42: RuntimeWarning: overflow encountered in matmul
+  direct = y0 + (d[ids[held, ph]] - m) @ w + patch @ (proj.T @ w)
+/private/tmp/pca-copy.FM7wzJ/verify_pca_edit.py:42: RuntimeWarning: invalid value encountered in matmul
+  direct = y0 + (d[ids[held, ph]] - m) @ w + patch @ (proj.T @ w)

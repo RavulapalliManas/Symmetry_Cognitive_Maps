@@ -1,0 +1,80 @@
+{
+  "training_streams": [
+    {
+      "experience_seed": 101,
+      "terminal_rng_matches_saved": true,
+      "action_fractions": [
+        0.20001970108695652,
+        0.19986277173913045,
+        0.199890625,
+        0.2008084239130435,
+        0.19941847826086956
+      ],
+      "trajectories": 64000,
+      "frames": 24,
+      "mean_unique_locations": 10.458921875,
+      "unique_location_quartiles": [
+        9.0,
+        10.0,
+        12.0
+      ],
+      "stationary_transition_fraction": 0.2878070652173913,
+      "globally_visited_locations": 81,
+      "occupancy_maximum_to_minimum_ratio": 1.0688245872159556,
+      "mean_endpoint_euclidean_displacement": 2.9797203497045612
+    },
+    {
+      "experience_seed": 102,
+      "terminal_rng_matches_saved": true,
+      "action_fractions": [
+        0.2001827445652174,
+        0.20006589673913044,
+        0.19993070652173914,
+        0.20003804347826087,
+        0.19978260869565218
+      ],
+      "trajectories": 64000,
+      "frames": 24,
+      "mean_unique_locations": 10.453015625,
+      "unique_location_quartiles": [
+        8.0,
+        10.0,
+        12.0
+      ],
+      "stationary_transition_fraction": 0.28850271739130434,
+      "globally_visited_locations": 81,
+      "occupancy_maximum_to_minimum_ratio": 1.0671580671580672,
+      "mean_endpoint_euclidean_displacement": 2.983471362709081
+    }
+  ],
+  "probe_distributions": {
+    "common_backbone_testing": {
+      "trajectories": 324,
+      "frames": 24,
+      "mean_unique_locations": 4.8765432098765435,
+      "unique_location_quartiles": [
+        4.0,
+        5.0,
+        6.0
+      ],
+      "stationary_transition_fraction": 0.6037305421363393,
+      "globally_visited_locations": 81,
+      "occupancy_maximum_to_minimum_ratio": 3.5,
+      "mean_endpoint_euclidean_displacement": 1.5899545456615711
+    },
+    "uniform_action_testing": {
+      "trajectories": 1024,
+      "frames": 24,
+      "mean_unique_locations": 10.330078125,
+      "unique_location_quartiles": [
+        8.0,
+        10.0,
+        12.0
+      ],
+      "stationary_transition_fraction": 0.29194972826086957,
+      "globally_visited_locations": 81,
+      "occupancy_maximum_to_minimum_ratio": 1.91324200913242,
+      "mean_endpoint_euclidean_displacement": 2.990452536127491
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "prototype_med_gates": [
+    {
+      "topology": "doorway",
+      "horizon": 1,
+      "decoder": "prototype",
+      "exact": 0.5755718954248366,
+      "within_one": 0.7281454248366013,
+      "maze_valid": 0.0069444444444444,
+      "passes": false
+    },
+    {
+      "topology": "doorway",
+      "horizon": 1,
+      "decoder": "ridge",
+      "exact": 0.018586601307189497,
+      "within_one": 0.0835375816993464,
+      "maze_valid": 0.0,
+      "passes": false
+    },
+    {
+      "topology": "doorway",
+      "horizon": 5,
+      "decoder": "prototype",
+      "exact": 0.6174428104575163,
+      "within_one": 0.7640931372549019,
+      "maze_valid": 0.0243055555555555,
+      "passes": false
+    },
+    {
+      "topology": "doorway",
+      "horizon": 5,
+      "decoder": "ridge",
+      "exact": 0.0222630718954248,
+      "within_one": 0.1027369281045751,
+      "maze_valid": 0.0,
+      "passes": false
+    },
+    {
+      "topology": "open",
+      "horizon": 1,
+      "decoder": "prototype",
+      "exact": 0.5933415032679739,
+      "within_one": 0.7365196078431373,
+      "maze_valid": 0.0138888888888888,
+      "passes": false
+    },
+    {
+      "topology": "open",
+      "horizon": 1,
+      "decoder": "ridge",
+      "exact": 0.0151143790849673,
+      "within_one": 0.0774101307189542,
+      "maze_valid": 0.0,
+      "passes": false
+    },
+    {
+      "topology": "open",
+      "horizon": 5,
+      "decoder": "prototype",
+      "exact": 0.6074346405228759,
+      "within_one": 0.7593954248366013,
+      "maze_valid": 0.027777777777777752,
+      "passes": false
+    },
+    {
+      "topology": "open",
+      "horizon": 5,
+      "decoder": "ridge",
+      "exact": 0.0236928104575163,
+      "within_one": 0.1086601307189542,
+      "maze_valid": 0.0,
+      "passes": false
+    }
+  ],
+  "zero_drive_5_minus_1": 0.0,
+  "zero_drive_positive_pairs": 0,
+  "exact_p": 1.0,
+  "n_seed": 12,
+  "strict_five_mobile": 0.0,
+  "strict_five_cross": 0.0,
+  "primary": false,
+  "hard_decoder_gate": false,
+  "cross_condition_pass": false,
+  "episodes_total": 41472
+}

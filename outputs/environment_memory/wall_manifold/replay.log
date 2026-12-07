@@ -1,0 +1,6 @@
+/private/tmp/wall-manifold.WyAxx8/wall_manifold.py:46: RuntimeWarning: divide by zero encountered in matmul
+  return y-x@np.linalg.lstsq(x,y,rcond=None)[0]
+/private/tmp/wall-manifold.WyAxx8/wall_manifold.py:46: RuntimeWarning: overflow encountered in matmul
+  return y-x@np.linalg.lstsq(x,y,rcond=None)[0]
+/private/tmp/wall-manifold.WyAxx8/wall_manifold.py:46: RuntimeWarning: invalid value encountered in matmul
+  return y-x@np.linalg.lstsq(x,y,rcond=None)[0]

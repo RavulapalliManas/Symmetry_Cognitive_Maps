@@ -1,0 +1,82 @@
+[
+  {
+    "layout": "doorway",
+    "model": "wall oracle",
+    "source": 0.002462005331465542,
+    "wall": 0.2873344886375428,
+    "shared": 0.29333340172559536,
+    "wall_preference": 0.0059989130880525945,
+    "residual_gain": 0.7466852841299134,
+    "informative_goals": 24
+  },
+  {
+    "layout": "doorway",
+    "model": "open oracle",
+    "source": 0.002462005331465542,
+    "wall": 0.5947378370342158,
+    "shared": 0.19742086085514265,
+    "wall_preference": -0.39731697617907313,
+    "residual_gain": -0.08737127888877588,
+    "informative_goals": 24
+  },
+  {
+    "layout": "doorway",
+    "model": "mean-only control",
+    "source": null,
+    "wall": 1.822639271776805,
+    "shared": 1.3574715100573103,
+    "wall_preference": -0.465167761719495,
+    "residual_gain": 5.1185152294551793e-17,
+    "informative_goals": 24
+  },
+  {
+    "layout": "doorway",
+    "model": "global suppression",
+    "source": null,
+    "wall": 0.30069951914909715,
+    "shared": 0.7294867931377157,
+    "wall_preference": 0.4287872739886185,
+    "residual_gain": 0.0,
+    "informative_goals": 24
+  },
+  {
+    "layout": "end_detour",
+    "model": "wall oracle",
+    "source": 0.0025029291133737146,
+    "wall": 0.27252943196961005,
+    "shared": 0.2945435190796368,
+    "wall_preference": 0.022014087110026694,
+    "residual_gain": 0.7760184909351076,
+    "informative_goals": 23
+  },
+  {
+    "layout": "end_detour",
+    "model": "open oracle",
+    "source": 0.0025029291133737146,
+    "wall": 0.6033141971192278,
+    "shared": 0.19392126366028797,
+    "wall_preference": -0.4093929334589399,
+    "residual_gain": -0.030849819718860545,
+    "informative_goals": 23
+  },
+  {
+    "layout": "end_detour",
+    "model": "mean-only control",
+    "source": null,
+    "wall": 1.8807886740578832,
+    "shared": 1.33053093106468,
+    "wall_preference": -0.5502577429932031,
+    "residual_gain": -1.1885214498236046e-16,
+    "informative_goals": 23
+  },
+  {
+    "layout": "end_detour",
+    "model": "global suppression",
+    "source": null,
+    "wall": 0.26124234894346493,
+    "shared": 0.7199187232623246,
+    "wall_preference": 0.45867637431885977,
+    "residual_gain": 0.0,
+    "informative_goals": 23
+  }
+]

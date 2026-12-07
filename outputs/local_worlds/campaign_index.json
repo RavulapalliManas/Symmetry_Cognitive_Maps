@@ -1,0 +1,88 @@
+{
+  "campaigns": [
+    {
+      "path": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194543-ca1a4dc0",
+      "protocol": "local_worlds_L0_exploratory_v1",
+      "models": 24,
+      "record_sha256": "f832cbed27e1d7c53f2f569be1d59624803448039713d76c703149529dd7e559"
+    },
+    {
+      "path": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T194815-d5f6c148",
+      "protocol": "local_worlds_L0_remaining_worlds_v1.1",
+      "models": 18,
+      "record_sha256": "a65c46a995b6682cc0b10c1945861829e4e587599f17fd03e3a05cbdb531fa84"
+    },
+    {
+      "path": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261031T195102-d779d87f",
+      "protocol": "local_worlds_L0_visual_transition_factorial_v1.1",
+      "models": 12,
+      "record_sha256": "3e44676616374f7bb1cf09c8092e0994d674f5c678f6382562d568af5ef1ac9b"
+    }
+  ],
+  "total_trained_models": 54,
+  "checkpoints_per_model": 4,
+  "readout_audit": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-readout-audit-20261031T195826-7ec7e021",
+  "analysis": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/analysis",
+  "engineering_runs": [
+    {
+      "path": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-world-20261031T194446-e11effa5/record.json",
+      "status": "failed",
+      "kind": "local-world",
+      "error": "Five-update smoke produced an empty post-warmup timing slice; nonfinite median rejected by strict JSON serializer."
+    },
+    {
+      "path": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-world-20261031T194519-0cc419d5/record.json",
+      "status": "completed",
+      "kind": "local-world",
+      "error": null
+    },
+    {
+      "path": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-world-profile-20261031T194406-f3c1f537/record.json",
+      "status": "failed",
+      "kind": "local-world-profile",
+      "error": "compile(): incompatible function arguments. The following argument types are supported:\n    1. compile(fun: Callable[P, R], inputs: object | None = None, outputs: object | None = None, shapeless: bool = False) -> Callable[P, R]\n\nInvoked with types: kwargs = { inputs: list, outputs: list }"
+    },
+    {
+      "path": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-world-profile-20261031T194417-d6a8e0e3/record.json",
+      "status": "failed",
+      "kind": "local-world-profile",
+      "error": "module 'mlx.nn.utils' has no attribute 'clip_grad_norm'"
+    },
+    {
+      "path": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-world-profile-20261031T194433-06df4a98/record.json",
+      "status": "completed",
+      "kind": "local-world-profile",
+      "error": null
+    }
+  ],
+  "replay_protocol": "project5_symmetry/experiments/local_worlds_pilot.json",
+  "authorization": "User explicitly authorized local training in this conversation; no cloud resources used.",
+  "scope": "The campaigns and total_trained_models above describe the original 54-model local-world pilot; later studies are listed separately.",
+  "additional_studies": {
+    "initialization_development": {
+      "campaign": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427",
+      "models": 36,
+      "checkpoints": 216,
+      "protocol": "project5_symmetry/experiments/initialization_development.json",
+      "analysis": "outputs/local_worlds/initialization_analysis",
+      "engineering_profile": "outputs/local_worlds/local-world-profile-20261101T013358-4231297e/record.json",
+      "srsa_dynamics_analysis": "outputs/local_worlds/initialization_characterization"
+    },
+    "late_learning_rules": {
+      "campaign": "outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079",
+      "parent_instances": 36,
+      "dependent_branches": 108,
+      "saved_checkpoints_including_shared_start": 540,
+      "protocol": "project5_symmetry/experiments/late_learning_rules.json",
+      "evaluation_protocol": "project5_symmetry/experiments/late_learning_characterization.json",
+      "analysis": "outputs/local_worlds/late_learning_analysis",
+      "map_criterion": "strict sRSA > 0.6 on declared unaveraged held-out states",
+      "final_primary_passes": {
+        "bptt": 1,
+        "one_step": 0,
+        "head_only": 2
+      },
+      "previously_failing_parents_crossing_later": 0
+    }
+  }
+}

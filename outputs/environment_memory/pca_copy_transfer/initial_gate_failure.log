@@ -1,0 +1,34 @@
+nice: setpriority: Operation not permitted
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:222: RuntimeWarning: divide by zero encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:222: RuntimeWarning: overflow encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:222: RuntimeWarning: invalid value encountered in matmul
+  actual=fit_from_grams(a@a.T,c@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:227: RuntimeWarning: divide by zero encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:227: RuntimeWarning: overflow encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:227: RuntimeWarning: invalid value encountered in matmul
+  prediction=fit_from_grams(a@a.T,doubled@a.T,y)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:232: RuntimeWarning: divide by zero encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:232: RuntimeWarning: overflow encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/novel_goal_transfer/goal_transfer_checkpoint.py:232: RuntimeWarning: invalid value encountered in matmul
+  np.testing.assert_array_equal(prediction,fit_from_grams(a@a.T,doubled@a.T,y))
+Traceback (most recent call last):
+  File "/private/tmp/pca-copy.FM7wzJ/pca_copy.py", line 249, in <module>
+    run(parser.parse_args())
+  File "/private/tmp/pca-copy.FM7wzJ/pca_copy.py", line 201, in run
+    gates()
+  File "/private/tmp/pca-copy.FM7wzJ/pca_copy.py", line 156, in gates
+    sc = goal_alignment(a, ids, goal)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/pca-copy.FM7wzJ/pca_copy.py", line 70, in goal_alignment
+    return cosine_weights(loads[0], loads[1:], axis=1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/pca-copy.FM7wzJ/pca_copy.py", line 48, in cosine_weights
+    denom = np.linalg.norm(a, axis=axis) * np.linalg.norm(b, axis=axis)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (16,) (1,3) 

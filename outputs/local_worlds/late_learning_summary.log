@@ -1,0 +1,21 @@
+learning_rule  parents  initial_pass_count  final_pass_count  new_final_pass_count  initially_passing_retained_count  ever_pass_count  confirmed_pass_count  mean_final_srsa  minimum_final_srsa  maximum_final_srsa  mean_final_coordinate_r2  balanced_assay_final_pass_count  position_mean_assay_final_pass_count  mean_clamped_confirmed_fraction  mean_driven_final_perturbation_ratio  mean_driven_peak_operator_gain  mean_final_prediction_mse
+         bptt       36                   2                 1                     0                                 1                2                     2         0.494618            0.383773            0.600478                  0.821520                                1                                     6                         0.942515                              0.014864                        2.744564                   0.081908
+     one_step       36                   2                 0                     0                                 0                2                     0         0.428702            0.295253            0.537417                  0.763037                                0                                     0                         0.913580                              0.014690                        2.454914                   0.082572
+    head_only       36                   2                 2                     0                                 2                2                     2         0.520154            0.409086            0.624076                  0.776467                                0                                     7                         0.969522                              0.008791                        1.965369                   0.087398
+{
+  "paired_final_srsa_differences": {
+    "one_step": {
+      "mean": -0.06591685861048964,
+      "minimum": -0.1690907006817346,
+      "maximum": 0.005008987241175711,
+      "positive_count": 1
+    },
+    "head_only": {
+      "mean": 0.02553545632709798,
+      "minimum": -0.05637941959505127,
+      "maximum": 0.08782016964849487,
+      "positive_count": 26
+    }
+  },
+  "maximum_recorded_new_swap_bytes": 0
+}

@@ -1,0 +1,136 @@
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: divide by zero encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: overflow encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:50: RuntimeWarning: invalid value encountered in matmul
+  return (x @ x.T, c @ x.T, d @ x.T), "ok"
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: divide by zero encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: overflow encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:68: RuntimeWarning: invalid value encountered in matmul
+  weights = basis.T @ cols_center(labels)
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: divide by zero encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: overflow encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:70: RuntimeWarning: invalid value encountered in matmul
+  return labels.mean(0) + (kq @ basis)[None] @ alpha
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:43: RuntimeWarning: divide by zero encountered in matmul
+  mats = [(x - train.mean(0)) @ vectors[:12].T for x in mats]
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:43: RuntimeWarning: overflow encountered in matmul
+  mats = [(x - train.mean(0)) @ vectors[:12].T for x in mats]
+/Users/manasvenkatasairavulapalli/Desktop/Research_Work/NeuroAI/Symmetry_Cognitive_Maps/project5_symmetry/analysis/wall_goal_transfer/wall_goal_score.py:43: RuntimeWarning: invalid value encountered in matmul
+  mats = [(x - train.mean(0)) @ vectors[:12].T for x in mats]
+/private/tmp/wall-directions.BdR9fi/direction_score.py:108: RuntimeWarning: divide by zero encountered in matmul
+  var_T=np.square(cols_center(d[TARGET]@roots.T)).mean(0)
+/private/tmp/wall-directions.BdR9fi/direction_score.py:108: RuntimeWarning: overflow encountered in matmul
+  var_T=np.square(cols_center(d[TARGET]@roots.T)).mean(0)
+/private/tmp/wall-directions.BdR9fi/direction_score.py:108: RuntimeWarning: invalid value encountered in matmul
+  var_T=np.square(cols_center(d[TARGET]@roots.T)).mean(0)
+/private/tmp/wall-directions.BdR9fi/direction_score.py:122: RuntimeWarning: divide by zero encountered in matmul
+  centered=(d-b[fit].mean(0))@roots.T
+/private/tmp/wall-directions.BdR9fi/direction_score.py:122: RuntimeWarning: overflow encountered in matmul
+  centered=(d-b[fit].mean(0))@roots.T
+/private/tmp/wall-directions.BdR9fi/direction_score.py:122: RuntimeWarning: invalid value encountered in matmul
+  centered=(d-b[fit].mean(0))@roots.T
+/private/tmp/wall-directions.BdR9fi/direction_score.py:63: RuntimeWarning: divide by zero encountered in matmul
+  return solve(a.T@a+rel*length*np.eye(x.shape[1]),a.T@cols_center(y),assume_a="pos")
+/private/tmp/wall-directions.BdR9fi/direction_score.py:63: RuntimeWarning: overflow encountered in matmul
+  return solve(a.T@a+rel*length*np.eye(x.shape[1]),a.T@cols_center(y),assume_a="pos")
+/private/tmp/wall-directions.BdR9fi/direction_score.py:63: RuntimeWarning: invalid value encountered in matmul
+  return solve(a.T@a+rel*length*np.eye(x.shape[1]),a.T@cols_center(y),assume_a="pos")
+/private/tmp/wall-directions.BdR9fi/direction_score.py:123: RuntimeWarning: divide by zero encountered in matmul
+  weights=roots@primal(b[fit],truth[fit],PENALTIES[full["ridge"]])*g
+/private/tmp/wall-directions.BdR9fi/direction_score.py:123: RuntimeWarning: overflow encountered in matmul
+  weights=roots@primal(b[fit],truth[fit],PENALTIES[full["ridge"]])*g
+/private/tmp/wall-directions.BdR9fi/direction_score.py:123: RuntimeWarning: invalid value encountered in matmul
+  weights=roots@primal(b[fit],truth[fit],PENALTIES[full["ridge"]])*g
+/private/tmp/wall-directions.BdR9fi/direction_score.py:124: RuntimeWarning: divide by zero encountered in matmul
+  comp=primal(b[fit]@roots[:12].T,truth[fit],PENALTIES[small["ridge"]])*s
+/private/tmp/wall-directions.BdR9fi/direction_score.py:124: RuntimeWarning: overflow encountered in matmul
+  comp=primal(b[fit]@roots[:12].T,truth[fit],PENALTIES[small["ridge"]])*s
+/private/tmp/wall-directions.BdR9fi/direction_score.py:124: RuntimeWarning: invalid value encountered in matmul
+  comp=primal(b[fit]@roots[:12].T,truth[fit],PENALTIES[small["ridge"]])*s
+/private/tmp/wall-directions.BdR9fi/direction_score.py:125: RuntimeWarning: divide by zero encountered in matmul
+  reconstructed=mu+centered@weights
+/private/tmp/wall-directions.BdR9fi/direction_score.py:125: RuntimeWarning: overflow encountered in matmul
+  reconstructed=mu+centered@weights
+/private/tmp/wall-directions.BdR9fi/direction_score.py:125: RuntimeWarning: invalid value encountered in matmul
+  reconstructed=mu+centered@weights
+/private/tmp/wall-directions.BdR9fi/direction_score.py:126: RuntimeWarning: divide by zero encountered in matmul
+  alt=mu+centered[:,:12]@comp
+/private/tmp/wall-directions.BdR9fi/direction_score.py:126: RuntimeWarning: overflow encountered in matmul
+  alt=mu+centered[:,:12]@comp
+/private/tmp/wall-directions.BdR9fi/direction_score.py:126: RuntimeWarning: invalid value encountered in matmul
+  alt=mu+centered[:,:12]@comp
+/private/tmp/wall-directions.BdR9fi/direction_score.py:134: RuntimeWarning: divide by zero encountered in matmul
+  ed=2*(-(t.T@var_error)*weights)/len(t) + (t**2).mean(0)[:,None]*(weights**2)
+/private/tmp/wall-directions.BdR9fi/direction_score.py:134: RuntimeWarning: overflow encountered in matmul
+  ed=2*(-(t.T@var_error)*weights)/len(t) + (t**2).mean(0)[:,None]*(weights**2)
+/private/tmp/wall-directions.BdR9fi/direction_score.py:134: RuntimeWarning: invalid value encountered in matmul
+  ed=2*(-(t.T@var_error)*weights)/len(t) + (t**2).mean(0)[:,None]*(weights**2)
+/private/tmp/wall-directions.BdR9fi/direction_score.py:139: RuntimeWarning: divide by zero encountered in matmul
+  change=t[:,lo:hi]@weights[lo:hi]
+/private/tmp/wall-directions.BdR9fi/direction_score.py:139: RuntimeWarning: overflow encountered in matmul
+  change=t[:,lo:hi]@weights[lo:hi]
+/private/tmp/wall-directions.BdR9fi/direction_score.py:139: RuntimeWarning: invalid value encountered in matmul
+  change=t[:,lo:hi]@weights[lo:hi]
+/private/tmp/wall-directions.BdR9fi/direction_score.py:167: RuntimeWarning: divide by zero encountered in matmul
+  top=mu+t[:,:12]@weights[:12]
+/private/tmp/wall-directions.BdR9fi/direction_score.py:167: RuntimeWarning: overflow encountered in matmul
+  top=mu+t[:,:12]@weights[:12]
+/private/tmp/wall-directions.BdR9fi/direction_score.py:167: RuntimeWarning: invalid value encountered in matmul
+  top=mu+t[:,:12]@weights[:12]
+fresh_centers verified
+fresh_mixtures verified
+original_fields verified
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: divide by zero encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: overflow encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: invalid value encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: divide by zero encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: overflow encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: invalid value encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: divide by zero encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: overflow encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: invalid value encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: divide by zero encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: overflow encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: invalid value encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: divide by zero encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: overflow encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: invalid value encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: divide by zero encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: overflow encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: invalid value encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: divide by zero encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: overflow encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: invalid value encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: divide by zero encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: overflow encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+/private/tmp/wall-directions.BdR9fi/direction_score.py:177: RuntimeWarning: invalid value encountered in matmul
+  return float(np.mean(signs@v >= v.sum()-1e-12))
+scored 92160 rows with primal check to 1.864952636765338e-12

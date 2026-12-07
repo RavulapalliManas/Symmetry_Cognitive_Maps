@@ -1,0 +1,201 @@
+{
+  "bands": [
+    {
+      "pc_first": 1,
+      "pc_last": 4,
+      "median": 0.03758093091786918,
+      "seeds_with_lower_error": 0
+    },
+    {
+      "pc_first": 5,
+      "pc_last": 8,
+      "median": -0.04111034944819347,
+      "seeds_with_lower_error": 12
+    },
+    {
+      "pc_first": 9,
+      "pc_last": 12,
+      "median": -0.08580444305867835,
+      "seeds_with_lower_error": 12
+    },
+    {
+      "pc_first": 13,
+      "pc_last": 16,
+      "median": 0.00827616698724572,
+      "seeds_with_lower_error": 5
+    },
+    {
+      "pc_first": 13,
+      "pc_last": 128,
+      "median": -0.6440611731126511,
+      "seeds_with_lower_error": 12
+    },
+    {
+      "pc_first": 17,
+      "pc_last": 24,
+      "median": -0.3175355290858275,
+      "seeds_with_lower_error": 12
+    },
+    {
+      "pc_first": 25,
+      "pc_last": 40,
+      "median": -0.3196284720654492,
+      "seeds_with_lower_error": 12
+    },
+    {
+      "pc_first": 41,
+      "pc_last": 64,
+      "median": 0.0017726579856631461,
+      "seeds_with_lower_error": 5
+    },
+    {
+      "pc_first": 65,
+      "pc_last": 128,
+      "median": 0.01862311751098339,
+      "seeds_with_lower_error": 2
+    }
+  ],
+  "tail": {
+    "add_to_pca": 0.7187866733689791,
+    "remove_from_full": -0.6440611731126511,
+    "reverse_on_pca": 0.17773174508784187,
+    "shuffle_add": 0.6642652757464518,
+    "shuffle_remove": 0.1445549755176831
+  },
+  "both_bands_source_variance": 0.0145759517219806,
+  "stable_variance": [
+    {
+      "pc_first": 1,
+      "pc_last": 4,
+      "ratio": 0.7878610588801602
+    },
+    {
+      "pc_first": 5,
+      "pc_last": 8,
+      "ratio": 1.0723066790404991
+    },
+    {
+      "pc_first": 9,
+      "pc_last": 12,
+      "ratio": 0.9505918051110869
+    },
+    {
+      "pc_first": 13,
+      "pc_last": 16,
+      "ratio": 1.8254530150928683
+    },
+    {
+      "pc_first": 13,
+      "pc_last": 128,
+      "ratio": 4.294644968040682
+    },
+    {
+      "pc_first": 17,
+      "pc_last": 24,
+      "ratio": 3.3902086178959543
+    },
+    {
+      "pc_first": 25,
+      "pc_last": 40,
+      "ratio": 6.597762970676525
+    },
+    {
+      "pc_first": 41,
+      "pc_last": 64,
+      "ratio": 7.962200120673821
+    },
+    {
+      "pc_first": 65,
+      "pc_last": 128,
+      "ratio": 12.28493704324722
+    }
+  ],
+  "lower_error_both_target_banks": 12,
+  "independent_banks_effect": {
+    "C": -0.5657795334454612,
+    "D": -0.564239985051135
+  },
+  "shift": {
+    "max_source": 0.6493522463173311,
+    "max_gap": 0.050906180043907234,
+    "near": -0.56209666938721,
+    "far": 1.2072510584773166,
+    "strict_reversals": 12,
+    "near_coef": 0.08802386103681453,
+    "far_coef": -0.1482613674726283
+  },
+  "memory": {
+    "omitted_fraction": 0.7597013625227529,
+    "one_step_fraction": 0.032496602219576884
+  },
+  "stop_preference_gain": 0.25781524243315546,
+  "stop_gain_positive": 12,
+  "forecast_horizon8": [
+    {
+      "mode": "feedback",
+      "blocked": false,
+      "accuracy": 0.0
+    },
+    {
+      "mode": "feedback",
+      "blocked": true,
+      "accuracy": 0.10714285714285714
+    },
+    {
+      "mode": "held",
+      "blocked": false,
+      "accuracy": 0.0
+    },
+    {
+      "mode": "held",
+      "blocked": true,
+      "accuracy": 0.9642857142857143
+    },
+    {
+      "mode": "shuffle",
+      "blocked": false,
+      "accuracy": 0.0
+    },
+    {
+      "mode": "shuffle",
+      "blocked": true,
+      "accuracy": 0.07142857142857142
+    },
+    {
+      "mode": "teacher",
+      "blocked": false,
+      "accuracy": 1.0
+    },
+    {
+      "mode": "teacher",
+      "blocked": true,
+      "accuracy": 0.9642857142857143
+    }
+  ],
+  "projection": [
+    {
+      "method": "Kernel PCA",
+      "dimension": 2,
+      "rho": 0.7745716508752244,
+      "neighbor_recall": 0.5511067708333333
+    },
+    {
+      "method": "Kernel PCA",
+      "dimension": 12,
+      "rho": 0.9567053315315126,
+      "neighbor_recall": 0.7786458333333334
+    },
+    {
+      "method": "PCA",
+      "dimension": 2,
+      "rho": 0.8365514596882345,
+      "neighbor_recall": 0.55322265625
+    },
+    {
+      "method": "PCA",
+      "dimension": 12,
+      "rho": 0.9909503985524768,
+      "neighbor_recall": 0.8250325520833333
+    }
+  ]
+}

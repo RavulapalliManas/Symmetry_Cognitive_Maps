@@ -1,0 +1,24 @@
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:39: RuntimeWarning: divide by zero encountered in matmul
+  gram = b @ b.T
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:39: RuntimeWarning: overflow encountered in matmul
+  gram = b @ b.T
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:39: RuntimeWarning: invalid value encountered in matmul
+  gram = b @ b.T
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:40: RuntimeWarning: divide by zero encountered in matmul
+  c = t @ b.T
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:40: RuntimeWarning: overflow encountered in matmul
+  c = t @ b.T
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:40: RuntimeWarning: invalid value encountered in matmul
+  c = t @ b.T
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:61: RuntimeWarning: divide by zero encountered in matmul
+  changed_cross = (c1-c0) @ ((a0+a1)/2)
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:61: RuntimeWarning: overflow encountered in matmul
+  changed_cross = (c1-c0) @ ((a0+a1)/2)
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:61: RuntimeWarning: invalid value encountered in matmul
+  changed_cross = (c1-c0) @ ((a0+a1)/2)
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:62: RuntimeWarning: divide by zero encountered in matmul
+  changed_fit = ((c0+c1)/2) @ (a1-a0)
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:62: RuntimeWarning: overflow encountered in matmul
+  changed_fit = ((c0+c1)/2) @ (a1-a0)
+/private/tmp/wall-goals.UpSrIA/kernel_transport.py:62: RuntimeWarning: invalid value encountered in matmul
+  changed_fit = ((c0+c1)/2) @ (a1-a0)

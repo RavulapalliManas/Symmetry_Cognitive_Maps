@@ -1,0 +1,127 @@
+{
+  "step": 600,
+  "numpy_rng": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": 335181474260619093358799359586921035598,
+      "inc": 99899682932297841526903930334913964403
+    },
+    "has_uint32": 0,
+    "uinteger": 629351591
+  },
+  "config": {
+    "protocol": "flat_arena_late_credit_assignment_exploratory_v1",
+    "question": "Does later map emergence or maintenance require temporal credit assignment or plasticity in the recurrent representation, from identical parent circuits and subsequent experience?",
+    "worlds": [
+      "open"
+    ],
+    "models": [
+      "relu_rnn"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "experience_seeds": [
+      101,
+      102
+    ],
+    "initialization_structures": [
+      "iid",
+      "orthogonal",
+      "identity"
+    ],
+    "initialization_gains": [
+      0.5,
+      1.0
+    ],
+    "updates": 2000,
+    "checkpoints": [
+      600,
+      800,
+      1200,
+      1600,
+      2000
+    ],
+    "batch": 32,
+    "frames": 24,
+    "horizon": 3,
+    "hidden": 48,
+    "learning_rate": 0.002,
+    "mask_rate": 0.15,
+    "fit_probe_seed": 41000,
+    "test_probe_seed": 51000,
+    "probe_repeats": 4,
+    "ridge": 0.01,
+    "navigation_episodes": 32,
+    "navigation_steps": 128,
+    "evaluate_navigation": false,
+    "worker_seconds": 120,
+    "campaign_seconds": 900,
+    "mlx_memory_gib": 1,
+    "minimum_available_gib": 1,
+    "maximum_new_swap_mib": 256,
+    "selection": "All 36 parents, including failures, branch into all three rules; fixed absolute endpoint 2000. No selection, stopping at success, or overwrite of the original 600-update protocol.",
+    "splits": "Weights, Adam moments, optimizer clock and both random states restored at 600. The next 1400 minibatches are identical within every parent triplet. Probe/validation histories are unchanged.",
+    "replication_unit": "36 paired parents: 3 weight seeds crossed with 2 experience streams in each of 6 initialization conditions; 108 dependent continuations are not 108 independent seeds.",
+    "hypotheses": [
+      "If delayed map acquisition needs temporal credit, full BPTT should differ from one-step credit under matched experience.",
+      "If changing representations matters, head-only plasticity cannot change the fixed-bank hidden-state sRSA.",
+      "A settled dynamical response need not imply sRSA>0.6, nor does map geometry imply behavioral usefulness."
+    ],
+    "resource_estimate": "108 sequential continuations, each 1400 new updates and 5 saved checkpoints. Existing 1GiB MLX, RAM/swap, 120s worker and 900s campaign limits remain. No cloud compute.",
+    "claim_limits": "One-step credit is not e-prop, Hebbian, STDP or a biologically local rule: instantaneous errors still backpropagate through the head and encoder. Head-only changes plasticity locus. This later-phase intervention does not test which rule acquires the first 600 updates from naive initialization. One arena/texture and exploratory crossed seeds; no animal mechanism or policy claim.",
+    "parent_campaign": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427",
+    "expected_parents": 36,
+    "start_step": 600,
+    "learning_rules": [
+      "bptt",
+      "one_step",
+      "head_only"
+    ],
+    "primary_metrics": [
+      "Canonical unaveraged held-out sRSA; strict >0.6 criterion",
+      "First recorded crossing and two-consecutive-checkpoint confirmation",
+      "Paired parent-wise sRSA changes and retention of initial passes"
+    ],
+    "secondary_metrics": [
+      "Held-out sensory prediction loss",
+      "Clamped fixed-point residual and finite-time confirmation",
+      "Same-driven-input perturbation recovery and finite-time Jacobian amplification",
+      "Recurrent matrix spectra, non-normality and learned-change rank"
+    ],
+    "source_protocol": "/Users/manasvenkatasairavulapalli/Desktop/Research Work/NeuroAI/Symmetry_Cognitive_Maps/outputs/local_worlds/local-worlds-campaign-20261101T021401-83ba7079/open-relu_rnn-0-experience101-orthogonal-gain1-head_only/config.json",
+    "world": "open",
+    "seed": 0,
+    "model": "relu_rnn",
+    "experience_seed": 101,
+    "initialization_structure": "orthogonal",
+    "initialization_gain": 1.0,
+    "learning_rule": "head_only",
+    "resume_checkpoint": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427/open-relu_rnn-0-experience101-orthogonal-gain1/local-world-20261101T013429-3486a081/checkpoint_0600"
+  },
+  "optimizer_state_keys": [
+    "output.weight.m",
+    "output.weight.v",
+    "output.bias.m",
+    "output.bias.v",
+    "learning_rate",
+    "forecast.weight.v",
+    "forecast.weight.m",
+    "forecast.bias.m",
+    "forecast.bias.v",
+    "step",
+    "encoder.weight.v",
+    "encoder.weight.m",
+    "encoder.bias.v",
+    "encoder.bias.m",
+    "core.bias.v",
+    "core.bias.m",
+    "core.Whh.v",
+    "core.Whh.m",
+    "core.Wxh.m",
+    "core.Wxh.v",
+    "mlx_random_state"
+  ]
+}
