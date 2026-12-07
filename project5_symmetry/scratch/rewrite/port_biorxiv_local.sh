@@ -1,14 +1,10 @@
 #!/bin/bash
-# Regenerate Report/biorxiv/main.tex from Report/elife/main_best.tex in THIS repo (the committed port script
-# hard-codes the Crucial drive). Reproduces the two tweaks the committed port carries beyond the script's output:
+# Regenerate Report/biorxiv/main.tex from Report/elife/main_best.tex in THIS repo. Reproduces the two tweaks the committed port carries beyond the script's output:
 # [t] placement on figure*/table* and \noindent at the abstract (checked 2026-10-04: these were the only diffs).
 set -e
 cd "$(dirname "$0")/../.."
 R=$(pwd)
-sed -e "s#/Volumes/Crucial X6/Thesis_work/project5_symmetry/Report/elife/main_best.tex#$R/Report/elife/main_best.tex#" \
-    -e "s#/Volumes/Crucial X6/Thesis_work/project5_symmetry/Report/biorxiv/main.tex#$R/Report/biorxiv/main.tex#" \
-    Report/biorxiv/port_from_elife.py > /tmp/port_local.py
-python3 /tmp/port_local.py
+python3 Report/biorxiv/port_from_elife.py
 python3 - "$R/Report/biorxiv/main.tex" <<'PY'
 import sys, re
 p = sys.argv[1]; s = open(p).read()

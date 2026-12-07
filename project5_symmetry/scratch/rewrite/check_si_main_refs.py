@@ -1,25 +1,19 @@
-"""Set and check the main-text float numbers that supplementary.tex cites.
+"""Check cross-document references after building the eLife main text and supplement."""
 
-Reads Report/elife/main_best.aux, writes the four \\newcommand values in supplementary.tex (and in the
-apply_si_v5.py template), and prints them. Run from project5_symmetry/ after the main text compiles.
-"""
 import re
 from pathlib import Path
 
-aux = Path('Report/elife/main_best.aux').read_text(errors='replace')
-want = {'mainFigOverview': 'fig:overview', 'mainFigRooms': 'fig:rooms', 'mainFigMatched': 'fig:matched',
-        'mainTabPhase': 'tab:phase', 'mainFigFoldmap': 'fig:foldmap', 'mainFigLesion': 'fig:lesion',
-        'mainFigLearning': 'fig:learning', 'mainFigRecordings': 'fig:recordings', 'mainTabModels': 'tab:models',
-        'mainTabSignals': 'tab:encodings', 'mainFigOverfold': 'fig:overfold'}
-num = {}
-for macro, label in want.items():
-    m = re.search(r'\\newlabel\{' + re.escape(label) + r'\}\{\{([^}]*)\}', aux)
-    assert m, f'label {label} not in main_best.aux'
-    num[macro] = m.group(1)
-for path in (Path('Report/elife/supplementary.tex'),):  # the SI is edited in place since v6
-    s = path.read_text()
-    for macro, n in num.items():
-        s, k = re.subn(r'(\\\\?newcommand\{\\\\?' + macro + r'\}\{)[^}]*(\})', lambda m: m.group(1) + n + m.group(2), s)
-        assert k == 1, (path, macro, k)
-    path.write_text(s)
-print(num)
+REPORT = Path(__file__).resolve().parents[2] / "Report" / "elife"
+documents = ("main_best", "supplementary")
+labels = {
+    document: set(re.findall(r"\\newlabel\{([^}]+)\}", (REPORT / f"{document}.aux").read_text()))
+    for document in documents
+}
+
+for document, other in (documents, documents[::-1]):
+    source = (REPORT / f"{document}.tex").read_text()
+    references = set(re.findall(r"\\(?:ref|eqref|pageref)\{X-([^}]+)\}", source))
+    missing = references - labels[other]
+    if missing:
+        raise SystemExit(f"{document}: labels missing in {other}.aux: {', '.join(sorted(missing))}")
+    print(f"{document}: {len(references)} cross-document references resolved")
