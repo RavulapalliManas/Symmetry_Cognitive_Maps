@@ -93,8 +93,11 @@ outputs/gpu_runs/symmetry_sweep/
 *.npz
 
 # Large data / compute artifacts kept aside on local drive, never in the repo
-outputs/
 runs/
+# outputs/ holds the run records. Git tracks its tables, logs, figures and source snapshots.
+# Checkpoints and arrays stay out of git (*.pt, *.npz, *.npy above, and the two rules below).
+*.safetensors
+outputs/gpu_runs/
 *.pt
 *.npz
 prnn_backup/
@@ -116,3 +119,9 @@ prnn_backup/
 
 # XeTeX intermediate
 *.xdv
+
+# Run records inside outputs/ that the general rules above would ignore
+!outputs/**/results/
+!outputs/**/trajectories/
+!outputs/**/*.log
+!outputs/**/*.zip

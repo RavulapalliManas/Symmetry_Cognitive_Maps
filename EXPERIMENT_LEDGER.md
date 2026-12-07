@@ -578,7 +578,8 @@ partner, 0.176 against 0.097, on 529 tests across 7 rats
 An analysis that failed validation twice `[confirmed]`. The twin distance S(lag) measure failed
 validation twice. Pooled sheet means mix lags, which shortens the half-life by 49% to 67%, and
 per-key projection shrinks with lag because the direction error grows as the separation falls
-(`project5_symmetry/HANDOFF.md:107`). The measure is parked and no S value is cited.
+(`project5_symmetry/HANDOFF_ARCHIVE.md:4773`; cited as `HANDOFF.md:107` before 8 December 2026).
+The measure is parked and no S value is cited.
 
 ### 2.16 The cue-aware training pilot, and what it settled
 
@@ -1582,7 +1583,7 @@ reason they exist.
 6. The B1 annulus topology failure. Folded networks read b1 = 3 to 4 and the cause is unknown
    (`project5_symmetry/RESULTS_AND_IDEAS.md:128`).
 7. The information-bottleneck merge report. A subagent was running it and had not been checked
-   (`project5_symmetry/HANDOFF.md:102`).
+   (`project5_symmetry/HANDOFF_ARCHIVE.md:8945`; cited as `HANDOFF.md:102` before 8 December 2026).
 8. Final billing. No campaign in this record reconciled its actual invoice. The USD50
    programme cap, the USD20 cue-relocation cap and the USD20 expansion cap are authorisations, not
    measured spending.
@@ -7955,3 +7956,15 @@ Outcome (3 December 2026). The eight reflected-target lineages achieved affected
 The correction had a cost when the source reader already transferred. In the reflected arm's spared copy the native/paired odd cosines were 0.9287/0.7915, and in the shared arm's affected copies 0.9244/0.8015 (all eight fell in each check). The source-copy reflected control also fell 0.9287→0.7609. The reservoir's affected-copy odd cosine rose 0.3746→0.5628, while the sensory arm fell 0.6208→0.2920 (all eight in each direction). The mean-only predictor is constant inside a fold; its constant changes between folds and can produce negative out-of-fold correlations. Shuffled partner scores were averaged after independent evaluation. No degenerate whole-map cosine was encountered.
 
 Checks and artifacts. All 46,080 expected endpoint CSV keys passed uniqueness and coverage; original B-source/D predictions (4,976,640) independently reconstructed to maximum absolute discrepancy 3.25e-12. Explicit dual mapping of features then frozen goal readout agrees to 9.58e-14 with separate primal SVD ridge on the frozen source reader's predictions at the paired anchors; this affine identity also limits interpretation: the same output can be obtained by interpolating those source predictions across paired positions. Recoverable transform, shuffled-partner, independent unseen feature and constant-input fixtures passed. The first execution stopped before emitted scores because Apple NumPy flagged a finite matrix multiply under warnings-as-errors; explicit contraction replaced this and the warnings-as-errors rerun succeeded without changing comparison or data. Files in the poster workspace: output/reanalysis/paired_locations.py (SHA256 eeb24c8df6456755f6717aa37215929b460905837ef3d21f6a4a9478d485eb1e) and 512-row output/reanalysis/paired_locations.csv (SHA256 bc40ad07e459051059e0e77c505802889e89acb0680a4061c6675718d5b8e8d9). Command: python3 -W error output/reanalysis/paired_locations.py ARCHIVE output/reanalysis/paired_locations.csv, with ARCHIVE the §152 replication directory. No new lineages, target goal calibration, cloud compute or poster edits.
+
+## 169. Record correction: script locations for sections 165 to 168, handoff citations, tracked run records (8 December 2026; no new analysis)
+
+Scripts. Sections 165 to 168 cite scripts and tables in the poster workspace, which is outside this repository. Copies are now in the repository. The scripts `goal_maps.py`, `reflection_failure.py`, `local_readout.py` and `paired_locations.py` are in `project5_symmetry/analysis/archive_reanalysis/`. The tables with the same names and the extension `.csv` are in `outputs/environment_memory/archive_reanalysis/`. `cmp` found each of the eight copies identical to its poster-workspace file. In the recorded commands, read `output/reanalysis/` as these two folders. The original files stay in the poster workspace.
+
+Check. The section 168 command ran from the repository copy: `python3 -W error project5_symmetry/analysis/archive_reanalysis/paired_locations.py outputs/environment_memory/correspondence_objective/replication OUT.csv`. The 512-row output has SHA-256 bc40ad07e459051059e0e77c505802889e89acb0680a4061c6675718d5b8e8d9, equal to the value in section 168. The run took 2.4 s with 83 MB peak resident memory on the Mac. Sections 165, 166 and 167 were copied and were not run again.
+
+Handoff citations. On 8 December 2026 the handoff history moved to `project5_symmetry/HANDOFF_ARCHIVE.md`. The two line citations of `HANDOFF.md` in sections 2 and 8 of this file pointed to text that had moved before that date. They now cite the archive lines that hold the cited text (4773 and 8945).
+
+Run records. Git now tracks the tables, logs, figures and source snapshots in `outputs/`. Checkpoints and arrays (`.pt`, `.npz`, `.npy`, `.safetensors`) stay out of git. `EXPERIMENT_INDEX.csv` has one row for each section of this file; `python3 audit/ledger_index.py` builds it.
+
+Preprint build. `./compile_report.sh full` builds `project5_symmetry/Report/biorxiv_full/`. A build on a scratch copy exited 0 and gave 30, 97 and 127 pages, equal to the page counts of the PDFs of 2 December. The links inside the supplement pages of the combined PDF do not work, because the two documents share 78 link names.
