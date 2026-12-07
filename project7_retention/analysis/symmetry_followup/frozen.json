@@ -1,0 +1,47 @@
+{
+ "ledger": "EXPERIMENT_LEDGER.md section 41, workstream P, plus the parent's addition of 24 November 2026 (reference codes on two clocks)",
+ "written": "2026-11-24, before any P score was computed; the Fig. 5 reproduction (side_retention.py rerun) was running",
+ "known_before_freezing": "causal_rooms_20261120 (same 8 networks, value anchors, all side cells pooled): full twin swap F by lag 0.87 (1) 0.82 (10) 0.80 (11-15) 0.70 (16-20) 0.49 (21-30) 0.08 (31-50) 0.02 (51-100); decoding half-lag 16.7; position control passes there (Zd_pos1 1.89 against Zd_side1 0.02) and fails on the cohort",
+ "P1": {
+  "networks": "j3_comp/compartment/translation seeds 20-27, ckpt_80000 (trained) and ckpt_0 (step 0); n = 8",
+  "paths": "held-out generator (bridge.HELDOUT_STREAM) paths 0-1999 donors, 2000-19999 recipients",
+  "eligible": "side cell, view equal to the twin's view (silent), oracle bound on side >= 0.99, lag_discriminating >= 1",
+  "groups": {"interior": "room cells", "door": "door cell", "arm": "corridor arm cells"},
+  "bins": "stage2_retention.BINS (1..10, 11-15, 16-20, 21-30, 31-50, 51-100, 101+)",
+  "natural_quota": {"interior": 3000, "door": 1500, "arm": 1500},
+  "value_quota": 1500,
+  "value_rule": "mean over 5 horizons x 147 pixels of (q_twin - q)^2 > 1e-12; otherwise the ratio is undefined (counted); sensitivity > 1e-4",
+  "causal": "F = sum(dp.dq)/sum(dq.dq) over value anchors; dq = q_twin - q; primary contrast F(twin donor, same state image, same lag bin, whole state) - F(same-room donor, same state, same lag bin)",
+  "controls": ["random direction, iso, norm equal to the twin swap", "random direction from N(0, activity covariance), norm equal", "same-room donor", "position-matched fresh donors (lag <= 10): twin and same room", "twin-donor swap of sidek / posk / random k-dim subspaces", "step 0"],
+  "implied": "G = sum((p - (q+q_twin)/2).(q - q_twin)) / (sum(dq.dq)/2): 1 = the prediction carries the room as the ideal does, 0 = it does not",
+  "decoders": ["logit (Fig. 5: pooled over lags, cell-balanced, GroupKFold(5) by path)", "logit on (cell, heading)-centred state", "logit per lag bin C=0.01", "per-bin centred logit C=0.01", "kNN-15 pooled", "kNN-15 per bin"],
+  "floor": "F = mean(memoryless logit, 5-draw path-code logit), scored on the same balanced states",
+  "min_scored": 200,
+  "lag_ranges": [[4,10],[11,15],[16,20],[21,30],[31,50],[51,100],[101,1000000]],
+  "verdict": "per range, 95% t interval over the 8 networks. information present: at least one decoder with rho lower limit > 0.1 on the scored set (6 decoders: the limit uses the 99.17% interval, Bonferroni); absent: every decoder's upper 95% limit < 0.1; else undecided. used: lower limit of F_twin - F_same > 0.1; unused: upper limit < 0.1 ; else undecided. 'absent' requires the causal contrast not to be 'used' (absent decoders with a used swap = probe failure).",
+  "half_lag": "stage2_retention.half_lag on rho; causal_geometry.half_life_rel on the causal contrast (relative to its first reported bin) and absolute crossing of 0.5; paired per network",
+  "planted": ["hold with probability exp(-lag/tau), half-life 14: rho, F and G half-lags within 12-16 and rho-F within 0.05 per bin", "present and unused: rho >= 0.95, |F| <= 0.02", "room stored as XOR with a random (cell, heading) sign: pooled logit rho <= 0.1 while kNN rho >= 0.5 is REPORTED (kNN recovery is not required)", "no room code: |rho| <= 0.1 for every decoder and |F| <= 0.05"]
+ },
+ "P1_clocks": {
+  "procedure": "side_retention.collect_side eligibility and estimator (sets lag_discriminating:all and lag_moved:all, 5000 store paths, quota 3000, path order of seed 20-27), twoclock_split",
+  "codes": ["trained (check: equal to the repro run)", "leaky integrator h = lam h + W x, W iid N(0,1/152) 500 x 152, lam chosen on seeds 20, 21 with store paths 5000-9999 of the order so that the half-lag on lag_discriminating:all is nearest 16.68", "window m = 5, 10, 15, 20: h = sum_i W_i x_{t-i}, independent W_i", "step 0", "echo state h = tanh(W h + 0.1 U x), W iid N scaled to spectral radius 0.9 and 0.99"],
+  "separation": "a reference does NOT separate from the trained networks if its ratio half_moved/half_discriminating and its no-later-view half-lag minus its discriminating half-lag have the same sign and its two-way table gives the same clock verdict",
+  "stat": "median and range over 8 seeds; per-seed values reported"
+ },
+ "P2": {
+  "networks": "replicate sweep j1_main ckpt_final, 112; step 0 rebuilt from run_hd_invariance.init_seed",
+  "states": "phase_decoding_block.collect_with_ids (20,000 states, seed 0) and block_decode folds (seed 0); identical test states for networks and observers",
+  "input_limit": "max_y P(y | view, heading symbol) under the stationary distribution of the random walk, evaluated on the decoder's test states: realised accuracy of the MAP label, ties scored 0.5; the expected maximum is also reported",
+  "ceiling": "exact filter from step 0 (ceiling_exact.run_filter), same states",
+  "window": "m = 1, 2, 3, 5, 10, 20 last inputs, prior stationary (uniform start prior when the window reaches step 0)",
+  "fraction": "(network - input limit) / (ceiling - input limit), only where ceiling - input limit > 0.02",
+  "also": "linear decoder on the current input through the same folds"
+ },
+ "P3": {
+  "step0": "replicate networks j3_comp translation/rotation (8 each) and c4r four-room (8), ckpt_0 and final; the original Fig. 2 networks are not on cpu-angad",
+  "rebuild_proof": "rebuild each stored ckpt_0 from run_multi.torch_seed; exact equality of every tensor. For j1_main (no stored step 0): correlation of the rebuilt initial recurrent weights with the final recurrent weights, right seed against every other seed",
+  "silence": {"networks": "j3_comp translation, rotation (8 each); j1_main full s1 (10), s2 (10), s4 (8)", "fractions": [0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0], "randomise": [0.2,0.4,0.6,0.8,1.0], "n_states": 20000},
+  "measures": "repetition (mazes: run_compartments.repetition_index; open arenas: median over the 100 most variable units of corr(map, half-turned map)); disambiguation (mazes: logistic, paths and cells both split in halves, 2x2, balanced; also GroupKFold by path; open arenas: phase_decoding_block.block_decode c2); fields per unit and spatial information (cell_properties definitions, all units with SI >= 0.3 and >= 1 field); position-controlled mean vector length over 4 headings against a within-path circular-shift shuffle (20 shuffles, 95th centile)"
+ },
+ "unit": "the network; 95% intervals are Student t over networks unless stated"
+}

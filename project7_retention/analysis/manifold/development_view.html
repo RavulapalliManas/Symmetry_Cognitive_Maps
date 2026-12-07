@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Population maps across training</title>
+<style>
+:root{font:15px system-ui,sans-serif;color:var(--foreground,#253549)}body{margin:0}main{max-width:900px;margin:auto}label,small{font-size:.83rem}p{margin:.5em 0;line-height:1.4}select,button{color:inherit;font:inherit;background:var(--card,Canvas);border:1px solid var(--border,#a7aeb5);border-radius:4px;padding:3px}header,footer,.controls,.scrub{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.scrub{margin-top:8px}.scrub input{flex:1;min-width:130px;accent-color:#5085ac}.scrub output{font-weight:650;font-variant-numeric:tabular-nums;min-width:7.2em}#map{display:block;width:100%;height:290px;touch-action:none;cursor:grab}#timeline{display:block;width:100%;height:110px;touch-action:manipulation;cursor:pointer}svg text{fill:currentColor;font:11px system-ui,sans-serif}h3{font-size:1em;margin:.55em 0 .1em}.legend{font-size:.82rem;display:flex;gap:14px;flex-wrap:wrap}.legend b{font-size:1.1em}.note{color:var(--muted-foreground,#616b70);font-size:.83rem}.symbol{color:#a64f1f}.blue{color:#337fb2}
+</style><main>
+<div class="controls"><label>Training <select id="room"><option value="1">Prediction + room report</option><option value="0">Prediction only</option></select></label><label>Seed <select id="seed"><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option></select></label><label>Read activity <select id="stage"><option value="turn16">After 16 turns</option><option value="arrival">On arrival</option></select></label></div>
+<div class="scrub"><button id="play" aria-label="Play or pause checkpoints">Play</button><input id="step" type="range" min="0" max="23" value="22" aria-label="Training checkpoint"><output id="number"></output></div>
+<h3>Two rooms in the same population coordinates</h3><div class="legend"><span class="blue"><b>●</b> Room A</span><span class="symbol"><b>○</b> Room B</span><span>Lines join physical neighbors. Drag to rotate.</span></div>
+<svg id="map" tabindex="0" aria-label="Room maps in the first three population principal components; arrow keys rotate" role="img"></svg>
+<p id="scale" class="note"></p>
+<h3>Similarity to this network’s final map</h3><div class="legend"><span style="color:#23795e">━ Place-distance ranks</span><span style="color:#96549a">━ Spatial edge directions</span></div>
+<svg id="timeline" role="img" aria-label="Cross-history similarity to final checkpoint, equally spaced saved updates"></svg>
+<p id="statistics"></p><p class="note">The projection shows 36 locations at one fixed heading. Its axes and scale stay fixed across training within each selection. Each frame removes the two rooms’ joint mean. The similarity curves use all 500 units, four headings and opposite halves of the replayed walks. Checkpoints are equally spaced on the slider.</p>
+<h3>What additional movement does to map similarity at 1,000 units</h3>
+<p class="note">Each line is one network. The vertical axis compares its 19,356- and 49,850-update place-distance ranks at the same delay. Both drives stay on one maze cell. The highlighted line is the selected seed.</p>
+<label>After arrival <select id="motion"><option value="turn">Turn right repeatedly</option><option value="stay">Stay facing the same way</option></select></label>
+<svg id="delaychart" style="width:100%;height:130px;display:block" role="img" aria-label="Spatial geometry across elapsed recurrent steps for five width-1000 networks"></svg><p class="note" id="delaystat"></p>
+</main><script>
+const data=/*DATA*/, stats=/*STATS*/, delays=/*DELAYS*/;
+const get=id=>document.getElementById(id), svg=get('map'), line=get('timeline'), slider=get('step'), times=data.times;
+const edges=[]; data.xy.forEach(([x,y],i)=>data.xy.forEach(([u,v],j)=>{if(j>i&&Math.abs(x-u)+Math.abs(y-v)===1)edges.push([i,j])}));
+let angle=.78,tilt=.46,drag,timer;
+function draw(){
+ const t=Number(slider.value),key=[get('room').value,get('seed').value,get('stage').value].join('_'),source=data.maps[key],series=stats[key],cur=source.coords[t],w=svg.clientWidth||650,h=svg.clientHeight||290;
+ const radius=Math.max(...source.coords.flat(2).map(p=>Math.hypot(...p))), zoom=.46*Math.min(w,h)/radius, c=Math.cos(angle),s=Math.sin(angle),e=Math.cos(tilt),b=Math.sin(tilt);
+ const pts=cur.map(room=>room.map(([x,y,z])=>{const u=x*c+y*s,v=y*c-x*s;return [w/2+zoom*u,h/2-zoom*(v*e-z*b)]}));
+ let html='';
+ pts.forEach((p,r)=>{const color=r?'#bc6030':'#3988b8';edges.forEach(([i,j])=>html+='<line x1="'+p[i][0]+'" y1="'+p[i][1]+'" x2="'+p[j][0]+'" y2="'+p[j][1]+'" stroke="'+color+'" stroke-opacity=".65" stroke-width="1.15" '+(r?'stroke-dasharray="3 2"':'')+'/>')});
+ pts.forEach((p,r)=>p.forEach(([x,y],i)=>html+='<circle cx="'+x+'" cy="'+y+'" r="'+(r?3.4:2.5)+'" fill="'+(r?'none':'#3988b8')+'" stroke="'+(r?'#bc6030':'#3988b8')+'"><title>Room '+(r?'B':'A')+' · maze cell '+data.xy[i].join(', ')+'</title></circle>'));
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=html;get('number').textContent=times[t].toLocaleString()+' updates';
+ get('scale').textContent='Three plotted components capture '+(source.captured[t]*100).toFixed(0)+'% of the centered activity variance in this frame.';
+ const lw=line.clientWidth||650,lh=110,left=30,right=32,top=10,bottom=85,x=i=>left+i*(lw-left-right)/(times.length-1),y=n=>bottom-n*(bottom-top);
+ let axes=[0,.5,1].map(a=>'<line x1="'+left+'" x2="'+(lw-right)+'" y1="'+y(a)+'" y2="'+y(a)+'" stroke="currentColor" opacity=".14"/><text x="0" y="'+(y(a)+4)+'">'+a+'</text>').join('');
+ const path=(series,color)=>'<polyline points="'+series.map((v,i)=>x(i)+','+y(v)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
+ axes+='<line x1="'+x(t)+'" x2="'+x(t)+'" y1="4" y2="'+bottom+'" stroke="currentColor" opacity=".5"/>';
+ [0,9,15,19,23].forEach(i=>axes+='<text text-anchor="middle" x="'+x(i)+'" y="103">'+times[i].toLocaleString()+'</text>');
+ line.setAttribute('viewBox','0 0 '+lw+' '+lh);line.innerHTML=axes+path(series.shape,'#23795e')+path(series.axis,'#96549a');
+ get('statistics').textContent='At this checkpoint, distance-rank correlation is '+series.shape[t].toFixed(2)+', edge-direction cosine is '+series.axis[t].toFixed(2)+', and the room gap is '+series.gap[t].toFixed(2)+' neighboring-cell distances.';
+ const delay=get('delaychart'),motion=get('motion').value,weight=get('room').value,seed=get('seed').value,ww=delay.clientWidth||650;
+ const dx=t=>30+(ww-62)*t/32,lo=Math.min(.8,Math.floor(Math.min(...Object.values(delays).flat())*20)/20),dy=a=>103-(a-lo)/(1-lo)*89;
+ let plot=[lo,.9,1].map(v=>'<line x1="30" x2="'+(ww-32)+'" y1="'+dy(v)+'" y2="'+dy(v)+'" stroke="currentColor" opacity=".18"/><text x="0" y="'+(dy(v)+3)+'">'+v.toFixed(2)+'</text>').join('');
+ const dtime=[0,4,8,12,16,24,32];[0,8,16,24,32].forEach(v=>plot+='<text text-anchor="middle" x="'+dx(v)+'" y="121">'+v+'</text>');
+ const seeds=['20','21','22','23','24'].filter(s=>s!==seed).concat(seed);
+ seeds.forEach(n=>{const values=delays[[weight,n,motion].join('_')], ink=n===seed?'#23795e':'#94a5b3'; plot+='<polyline points="'+values.map((v,i)=>dx(dtime[i])+','+dy(v)).join(' ')+'" fill="none" stroke="'+ink+'" stroke-width="'+(n===seed?3:1.4)+'"><title>Seed '+n+'</title></polyline>'});
+ delay.setAttribute('viewBox','0 0 '+ww+' 130');delay.innerHTML=plot;
+ const dv=delays[[weight,seed,motion].join('_')];get('delaystat').textContent='Additional recurrent steps after arrival. Seed '+seed+' goes from '+dv[0].toFixed(3)+' on arrival to '+dv[4].toFixed(3)+' at 16 steps and '+dv[6].toFixed(3)+' at 32.';
+
+}
+function pause(){clearInterval(timer);timer=null;get('play').textContent='Play'}
+get('play').onclick=()=>{if(timer){pause();return}if(+slider.value===23)slider.value=0;draw();get('play').textContent='Pause';timer=setInterval(()=>{if(+slider.value===23){pause();return}slider.value=+slider.value+1;draw()},600)};
+slider.oninput=()=>{pause();draw()};['room','seed','stage','motion'].forEach(id=>get(id).onchange=draw);
+line.onclick=ev=>{pause();slider.value=Math.min(23,Math.max(0,Math.round((ev.clientX-line.getBoundingClientRect().left-30)/(line.clientWidth-62)*23)));draw()};
+svg.onpointerdown=ev=>{drag=[ev.clientX,ev.clientY];svg.setPointerCapture(ev.pointerId)};svg.onpointerup=svg.onpointercancel=()=>drag=null;
+svg.onpointermove=ev=>{if(!drag)return;angle+=(ev.clientX-drag[0])*.012;tilt+=(ev.clientY-drag[1])*.012;drag=[ev.clientX,ev.clientY];draw()};
+svg.onkeydown=ev=>{if(!ev.key.startsWith('Arrow'))return;ev.preventDefault();if(ev.key==='ArrowLeft')angle-=.1;if(ev.key==='ArrowRight')angle+=.1;if(ev.key==='ArrowUp')tilt+=.1;if(ev.key==='ArrowDown')tilt-=.1;draw()};
+window.addEventListener('resize',draw);draw();
+</script></html>

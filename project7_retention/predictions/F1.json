@@ -1,0 +1,295 @@
+{
+ "experiment": "F1",
+ "status": "exploratory, predictions in EXPERIMENT_LEDGER.md section 86, written before training",
+ "entries": {
+  "N7_tau200": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "shift",
+     "water_mean": 500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 200.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour",
+      "intero"
+     ],
+     "invisible": false,
+     "store": "shift_tau200"
+    },
+    "spec_hash": "bc09d5fabd81f7269e63f8f8ade225b47935f4076e3c46b0d464170307676faf",
+    "tag": "N7_tau200"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "N7_tau600": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "shift",
+     "water_mean": 1500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 600.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour",
+      "intero"
+     ],
+     "invisible": false,
+     "store": "shift_tau600"
+    },
+    "spec_hash": "8152e729b86ab25619b1c82781c439ee946642cd63479bcbfe3297ecbd798a9b",
+    "tag": "N7_tau600"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "N7_tau1800": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "shift",
+     "water_mean": 4500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 1800.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour",
+      "intero"
+     ],
+     "invisible": false,
+     "store": "shift_tau1800"
+    },
+    "spec_hash": "39f2b5a79fde462bc260232b6011136e5066574be6f192b49c37ba7bfa1a573e",
+    "tag": "N7_tau1800"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "F1_yoked": {
+   "document": {
+    "params": {
+     "family": "forage",
+     "size": 12,
+     "alcove_w": 3,
+     "alcove_d": 3,
+     "alcove_cols": [
+      3,
+      8
+     ],
+     "patches": [
+      [
+       5,
+       9
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "water_mode": "shift",
+     "water_mean": 1500.0,
+     "regrow_mean": 60.0,
+     "predator": false,
+     "p_pred": 0.0025,
+     "pred_mean": 40.0,
+     "tau_hunger": 800.0,
+     "tau_thirst": 600.0,
+     "tau_fatigue": 1200.0,
+     "need_noise": 0.005,
+     "eat_gain": 0.08,
+     "drink_gain": 0.12,
+     "rest_gain": 0.03,
+     "go": 0.6,
+     "done": 0.15,
+     "thirst_driven": true,
+     "drink_steps": 8,
+     "cheat_water": false,
+     "seed": 0,
+     "channels": [
+      "vision",
+      "touch",
+      "odour",
+      "intero"
+     ],
+     "invisible": false,
+     "store": "shift_tau600",
+     "yoked_needs": true
+    },
+    "spec_hash": "8152e729b86ab25619b1c82781c439ee946642cd63479bcbfe3297ecbd798a9b",
+    "tag": "F1_yoked"
+   },
+   "training": {
+    "hidden": 500,
+    "k": 5,
+    "n_steps": 80000,
+    "log_ckpts": 20,
+    "init": "seed",
+    "source": "forage_store",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  }
+ }
+}

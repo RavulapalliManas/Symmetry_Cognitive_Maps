@@ -245,7 +245,7 @@ def load_network(run_dir: Path, step='final'):
     lay = cfg['layout']
     obs_dim = sum(c['width'] for c in lay['obs'])
     act_dim = sum(c['width'] for c in lay['act'])
-    net = train.build_net(obs_dim, act_dim, cfg['k'], cfg['hidden'], 0)
+    net = train.build_net(obs_dim, act_dim, cfg['k'], cfg['hidden'], 0, cell=cfg.get('cell', train.DEFAULT_CELL))
     ck = torch.load(run_dir / f'ckpt_{step}.pt', map_location='cpu', weights_only=False)
     net.core.load_state_dict(ck['model']) if hasattr(net, 'core') else net.load_state_dict(ck['model'])
     core = net.core if hasattr(net, 'core') else net

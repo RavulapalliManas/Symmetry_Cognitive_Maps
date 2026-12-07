@@ -118,7 +118,16 @@ def init_seed(rule, seed):
     raise ValueError(rule)
 
 
+class NoRolloutActions(pRNN_th):
+    """pRNN_th whose rollout steps 2 to k+1 receive zero actions (--rollout-actions zero): step 1 still
+    has the action taken, inside the main-trajectory state. Parameters, shapes and draws are unchanged."""
+
+    def _rollout_from_anchors(self, h_all, act, anchor_idx, noise_roll=torch.tensor([])):
+        return super()._rollout_from_anchors(h_all, torch.zeros_like(act), anchor_idx, noise_roll=noise_roll)
+
+
 CELLS = {'layernorm_rnn': LayerNormRNNCellEager, 'layernorm_gru': None}    # gru: training/cells.py (imported lazily)
+CELLS.update(dict.fromkeys(('layernorm_leak02', 'layernorm_leak05', 'relu_rnn', 'relu_leak02')))   # leaky cells, section 105 (cells.py)
 DEFAULT_CELL = 'layernorm_rnn'
 
 
@@ -126,24 +135,28 @@ def cell_class(name):
     if name == 'layernorm_gru':
         from project7_retention.training.cells import LayerNormGRUCell
         return LayerNormGRUCell
+    if CELLS[name] is None:
+        from project7_retention.training.cells import LEAKY_CELLS
+        return LEAKY_CELLS[name]
     return CELLS[name]
 
 
 def trainable(cell=DEFAULT_CELL):
     """Stacked parameter keys that train: r3.TRAINABLE, plus the GRU's gate parameters."""
-    if cell == DEFAULT_CELL:
+    if cell != 'layernorm_gru':      # the leaky cells have the current cell's parameters
         return r3.TRAINABLE
     from project7_retention.training.cells import GATE_KEYS
     return r3.TRAINABLE + tuple('core.' + k for k in GATE_KEYS)
 
 
-def build_net(obs_dim, act_dim, k, hidden, seed, device='cpu', n_out=2, trunc=None, cell=DEFAULT_CELL):
+def build_net(obs_dim, act_dim, k, hidden, seed, device='cpu', n_out=2, trunc=None, cell=DEFAULT_CELL,
+              rollout_actions='given'):
     """r3.build with the sizes as arguments: manual_seed, the core, then the readout from the same
     stream. At (147, 5, 5, 500) with seed torch_seed(...) it equals r3.build('base_tr', s) (tested).
     n_out: readout classes (2: the room readout). trunc: BPTT window (None: T, the full path).
     cell: 'layernorm_rnn' (default) or 'layernorm_gru' (architecture control B; training/cells.py)."""
     torch.manual_seed(seed)
-    core = pRNN_th(obs_size=obs_dim, act_size=act_dim, k=k, hidden_size=hidden, cell=cell_class(cell),
+    core = (pRNN_th if rollout_actions == 'given' else NoRolloutActions)(obs_size=obs_dim, act_size=act_dim, k=k, hidden_size=hidden, cell=cell_class(cell),
                    dropp=DROPOUT_P, trunc=T if trunc is None else int(trunc), neuralTimescale=2, predOffset=PRED_OFFSET,
                    hidden_init_sigma=HIDDEN_INIT_SIGMA).to('cpu')
     return r3.R3Net(core, nn.Linear(hidden, n_out)).to(device)
@@ -265,10 +278,14 @@ def parse_weights(items, default):
     return out
 
 
+OPTIMIZERS = dict(sgd='sgd, momentum 0.9 (stacked_rmsprop groups and learning rates)',
+                  adam='adam, betas 0.9 and 0.999, eps of rmsprop (stacked_rmsprop groups and learning rates)')
+
+
 def config_of(a, tag, world, lay, cols, schedule=None, extra=None, room_weight=None):
     """The network's configuration; `schedule` and `extra` add keys only when given, so a
     network without them keeps its config hash."""
-    c = dict(world=tag, spec_hash=world.spec_hash(), world_params=world.params, layout=lay.describe(),
+    c = dict(world=tag, spec_hash=world.spec_hash(), world_params=getattr(world, 'entry_params', world.params), layout=lay.describe(),
                 loss_mask=cols is not None, k=a.k, hidden=a.hidden, batch_size=a.paths_per_update or a.batch_size,
                 path_len=a.path_len,
                 anchors=a.anchors, n_steps=a.n_steps, init=a.init, source=a.source, amp=a.amp, policy='random_walk',
@@ -305,7 +322,12 @@ def train(a):
     wts = parse_weights(a.nets, a.report_weight)
     PT = a.path_len
     tags = sorted({t for t, _ in nets})
-    worlds = bridge.worlds_from_predictions(a.predictions, tags)
+    worlds = bridge.worlds_from_predictions(a.predictions, tags, a.forage_stores)
+    if (a.source == 'forage_store') != all(hasattr(w, 'forage_store') for w in worlds.values()) or \
+            (a.source != 'forage_store') == any(hasattr(w, 'forage_store') for w in worlds.values()):
+        raise ValueError('--source forage_store takes forage worlds only, and they need it')
+    if a.source == 'forage_store' and not a.forage_stores:
+        raise ValueError('--source forage_store needs --forage-stores')
     lays = {t: bridge.layout(worlds[t]) for t in tags}
     lay = lays[tags[0]]
     if len({bridge.graph_key(l) for l in lays.values()}) != 1:
@@ -343,6 +365,16 @@ def train(a):
             store = {(t, s): save_store(worlds[t], a.store_paths, s + a.store_seed_offset, sdir, PT) for t, s in nets}
     if a.cell != DEFAULT_CELL:
         extra['cell'] = a.cell
+    if a.rollout_actions != 'given':
+        extra['rollout_actions'] = a.rollout_actions
+    if a.lr_scale != 1.0:
+        extra['lr_scale'] = a.lr_scale
+    if a.optimizer != 'rmsprop':
+        extra['optimizer'] = OPTIMIZERS[a.optimizer]
+    if a.parents:
+        extra['parents'] = dict(json.load(open(a.parents)), data_offset=a.data_offset)
+    if a.source == 'forage_store':
+        extra['forage'] = dict(burn_in=500, sha256=bridge.file_sha256('project7_retention/forage.py'))
     if a.tbptt:
         extra['tbptt'] = int(a.tbptt)
     replay = None
@@ -357,7 +389,7 @@ def train(a):
         replay = dict(mode='compress' if a.replay_compress else 'sham', p=float(a.replay_compress or a.replay_sham))
         extra['replay'] = dict(replay, stream=bridge.REPLAY_STREAM, pick=bridge.REPLAY_PICK,
                                paths='paths holding a cue', match='window with the cue count of the replaced path')
-    if a.source in ('online', 'fixed'):           # fork the workers before CUDA starts
+    if a.source in ('online', 'fixed', 'forage_store'):           # fork the workers before CUDA starts
         from project7_retention.training.sampler import OnlineSource
         src = OnlineSource(worlds, nets, B, PT, a.workers, a.prefetch, pin=a.pin, schedules=schedules,
                            labels=labels, store=store, store_seed=a.store_seed or 0, replay=replay, policies=policies,
@@ -389,20 +421,29 @@ def train(a):
         for o in outs:
             if (o.exists() and not resume) or (o / 'ckpt_final.pt').exists():
                 raise FileExistsError(f'{o}: refusing to overwrite (one writer per output)')
+    parents = json.load(open(a.parents)) if a.parents else None
     A, k, H = a.anchors, a.k, a.hidden
     print(f'ensemble S={S} B={B} T={PT} k={k} hidden={H} obs={lay.obs_dim} act={lay.act_dim} '
           f'mask={"on" if cols is not None else "off"} source={a.source} compile={a.compile} amp={a.amp} '
           f'device={device}', flush=True)
     if a.cell != DEFAULT_CELL and a.init != 'seed':
         raise ValueError(f'--cell {a.cell} needs --init seed (j3_comp loads the RNN cell\'s reference weights)')
-    models = [build_net(lay.obs_dim, lay.act_dim, k, H, init_seed(a.init, s), device, n_out, a.tbptt or PT, a.cell)
+    models = [build_net(lay.obs_dim, lay.act_dim, k, H, init_seed(a.init, s), device, n_out, a.tbptt or PT, a.cell,
+                        a.rollout_actions)
               for _, s in nets]
+    if parents:                                        # continue from a checkpoint with an empty optimiser state
+        for m, (t, s) in zip(models, nets):
+            ck = torch.load(parents[f'{t}:{s}'], map_location=device, weights_only=False)
+            miss, unexp = m.core.load_state_dict(ck['model'], strict=False)
+            if unexp or set(x for x, _ in m.core.named_parameters()) & set(miss):
+                raise ValueError(f'parent of {t}:{s}: missing {miss}, unexpected {unexp}')
+            m.head.load_state_dict(ck['room_readout'])
     if a.init == 'j3_comp' and not lay.legacy:
         raise ValueError('--init j3_comp needs the legacy layout')
     TRAIN = trainable(a.cell)
     torch.manual_seed(r3.TRAIN_STREAM + min(s for _, s in nets))
     weights = torch.tensor(wts, dtype=torch.float32, device=device)
-    obs, act, room = src.get(0, device)
+    obs, act, room = src.get(a.data_offset, device)
     Tlen = act.shape[2]
     state, nm, nr, aidx = draw_noise(S, B, Tlen, A, k, H, device)
     for i, m in enumerate(models):                   # materialise the lazy Toeplitz buffers
@@ -425,11 +466,17 @@ def train(a):
         opt.add_param_group(dict(params=[leaves['core.rnn.cell.gate_ih']], lr=g_io['lr'], weight_decay=0.0))
         opt.add_param_group(dict(params=[leaves['core.rnn.cell.gate_bias']], lr=g_b['lr'],
                                  weight_decay=g_b['weight_decay']))
+    if a.optimizer != 'rmsprop':     # same parameter groups, learning rates and weight decay; only the update rule changes
+        groups = [{kk: g[kk] for kk in ('params', 'lr', 'weight_decay')} for g in opt.param_groups]
+        opt = (torch.optim.SGD(groups, momentum=0.9) if a.optimizer == 'sgd'
+               else torch.optim.Adam(groups, betas=(0.9, 0.999), eps=ens.RMSPROP_EPS))
     gfn = make_grad_fn(base, buffers, cols, amp)
     held = HeldOut(worlds, lays, nets, a.heldout_paths, B, PT) if a.source == 'fixed' else None
     efn = make_eval_fn(base, buffers, cols) if held is not None else None
     if a.compile != 'none':
         gfn = torch.compile(gfn, mode=a.compile)
+    for g in opt.param_groups:
+        g['lr'] *= a.lr_scale
     lrs = dict(lr_batch=lr_batch, lr=[g['lr'] for g in opt.param_groups])   # recorded, not hashed
     metas = [c | lrs | {'seed': s, 'config_hash': h, 'runner': 'project7_retention.training.train',
                         'policy_record': precs[t]}
@@ -498,7 +545,7 @@ def train(a):
     t0 = time.perf_counter()
     t_first = None
     for step in range(start + 1, a.n_steps + 1):
-        obs, act, room = src.get(step, device)
+        obs, act, room = src.get(step + a.data_offset, device)
         state, nm, nr, aidx = draw_noise(S, B, Tlen, A, k, H, device)
         if a.compile == 'reduce-overhead':      # CUDA graphs: this step's outputs replace the last step's
             torch.compiler.cudagraph_mark_step_begin()
@@ -562,7 +609,15 @@ def parser():
     ap.add_argument('--nets', nargs='+', required=True, help='tag:lo-hi ... (tags of the prediction file)')
     ap.add_argument('--predictions', default=PREDICTIONS)
     ap.add_argument('--out', required=True)
-    ap.add_argument('--source', default='online', choices=['online', 'store', 'fixed'])
+    ap.add_argument('--source', default='online', choices=['online', 'store', 'fixed', 'forage_store'])
+    ap.add_argument('--forage-stores', default=None, help='--source forage_store: folder of the stores (forage.generate_store)')
+    ap.add_argument('--optimizer', choices=('rmsprop', 'sgd', 'adam'), default='rmsprop',
+                    help='update rule over the same parameter groups (hashed only if not rmsprop)')
+    ap.add_argument('--lr-scale', type=float, default=1.0, help='multiplies every learning rate (hashed only if not 1)')
+    ap.add_argument('--parents', default=None, help='json {tag:seed -> checkpoint}: start from these weights, empty optimiser')
+    ap.add_argument('--data-offset', type=int, default=0, help='--parents: batch b + offset (disjoint from the parent run)')
+    ap.add_argument('--rollout-actions', default='given', choices=['given', 'zero'],
+                    help='zero: rollout steps after the first receive no action (hashed only if set)')
     ap.add_argument('--store-paths', type=int, default=0, help='--source fixed: paths in the store (L4d)')
     ap.add_argument('--store-seed', type=int, default=None, help='--source fixed: key of the store paths')
     ap.add_argument('--heldout-paths', type=int, default=1000, help='--source fixed: held-out paths per world')

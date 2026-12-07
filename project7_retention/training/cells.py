@@ -62,3 +62,45 @@ class LayerNormGRUCell(nn.Module):
         n = self.actfun(_ln(input @ self.weight_ih.t() + r * (h @ self.weight_hh.t())) + self.bias + internal)
         hy = (1.0 - z) * n + z * h
         return hy, (hy, 0)
+
+
+class LeakyLayerNormRNNCell(nn.Module):
+    """Continuous-time (leaky) version of utils.thetaRNN.LayerNormRNNCellEager (ledger section 105, part B):
+
+        n  = ReLU(LN(W_ih x + W_hh h) + bias + internal)      the current cell's update (LN as in the current cell)
+        h' = (1 - alpha) h + alpha n                          Euler step of tau dh/dt = -h + n with alpha = dt / tau
+
+    LN = False drops the normalisation: n = ReLU(W_ih x + W_hh h + bias + internal). Parameters, names, shapes and the
+    order of draws are the current cell's, so a network of one seed starts from the same weights in every arm; alpha = 1
+    with LN = True is the current cell. Subclasses fix ALPHA and LN (train.py --cell)."""
+    ALPHA = 1.0
+    LN = True
+
+    def __init__(self, input_size: int, hidden_size: int, musig: List[float] = [0.0, 1.0]):
+        super().__init__()
+        self.input_size = input_size
+        self.hidden_size = hidden_size
+        rootk_h = np.sqrt(1.0 / hidden_size)
+        rootk_i = np.sqrt(1.0 / input_size)
+        self.weight_ih = Parameter(torch.rand(hidden_size, input_size) * 2 * rootk_i - rootk_i)
+        self.weight_hh = Parameter(torch.rand(hidden_size, hidden_size) * 2 * rootk_h - rootk_h)
+        self.bias = Parameter(torch.zeros(hidden_size))
+        self.scale = Parameter(torch.ones(hidden_size), requires_grad=False)
+        self.actfun = nn.ReLU()
+
+    def forward(self, input: Tensor, internal: Tensor, state: Tuple[Tensor, int]) -> Tuple[Tensor, Tuple[Tensor, int]]:
+        h = state[0]
+        x = input @ self.weight_ih.t() + h @ self.weight_hh.t()
+        n = self.actfun((_ln(x) if self.LN else x) + self.bias + internal)
+        hy = n if self.ALPHA == 1.0 else (1.0 - self.ALPHA) * h + self.ALPHA * n
+        return hy, (hy, 0)
+
+
+def _leaky(name, alpha, ln):
+    return type(name, (LeakyLayerNormRNNCell,), dict(ALPHA=alpha, LN=ln))
+
+
+LEAKY_CELLS = {'layernorm_leak02': _leaky('LayerNormLeak02', 0.2, True),
+               'layernorm_leak05': _leaky('LayerNormLeak05', 0.5, True),
+               'relu_rnn': _leaky('ReluRNN', 1.0, False),
+               'relu_leak02': _leaky('ReluLeak02', 0.2, False)}

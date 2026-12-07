@@ -1,0 +1,95 @@
+{
+ "shift_tau600_1": {
+  "entropy_pose": 0.7689769806068384,
+  "gain_need": 0.054636448729336706,
+  "gain_shuffled": 0.003925350623847246,
+  "gain_mode": 0.08068155539247579
+ },
+ "shift_tau600_5": {
+  "entropy_pose": 3.4339755871564814,
+  "gain_need": 0.2498238940804356,
+  "gain_shuffled": -0.019167232284930336,
+  "gain_mode": 0.33373320405559825
+ },
+ "shift_tau600_10": {
+  "entropy_pose": 4.754705015232557,
+  "gain_need": 0.24278844278543854,
+  "gain_shuffled": -0.08730533850604871,
+  "gain_mode": 0.3125048836038742
+ },
+ "shift_tau600_20": {
+  "entropy_pose": 5.868154310611268,
+  "gain_need": 0.12251323852666562,
+  "gain_shuffled": -0.16909017615581767,
+  "gain_mode": 0.1430267016613076
+ },
+ "shift_tau600_40": {
+  "entropy_pose": 6.731569300613015,
+  "gain_need": -0.06309429587910209,
+  "gain_shuffled": -0.23098541228406688,
+  "gain_mode": -0.06755550179126857
+ },
+ "shift_tau600_actions_determine_pose": true,
+ "not_driven_1": {
+  "entropy_pose": 0.7596535003251664,
+  "gain_need": 0.024672083888459873,
+  "gain_shuffled": 0.0035751797196794666,
+  "gain_mode": 0.08070648712195261
+ },
+ "not_driven_5": {
+  "entropy_pose": 3.3970736656163156,
+  "gain_need": 0.08090672497351248,
+  "gain_shuffled": -0.02852311499739324,
+  "gain_mode": 0.3193922815652308
+ },
+ "not_driven_10": {
+  "entropy_pose": 4.694820527175194,
+  "gain_need": 0.01752698880767234,
+  "gain_shuffled": -0.11489957614953017,
+  "gain_mode": 0.2959797385691205
+ },
+ "not_driven_20": {
+  "entropy_pose": 5.7549342296412656,
+  "gain_need": -0.12579882400690945,
+  "gain_shuffled": -0.23445762036307105,
+  "gain_mode": 0.1254567333255041
+ },
+ "not_driven_40": {
+  "entropy_pose": 6.551661836587266,
+  "gain_need": -0.28909760469183077,
+  "gain_shuffled": -0.33249089356112993,
+  "gain_mode": -0.060717585951535646
+ },
+ "not_driven_actions_determine_pose": true,
+ "base_1": {
+  "entropy_pose": 0.7640364162419249,
+  "gain_need": 0.052694158219574794,
+  "gain_shuffled": 0.004138348399428282,
+  "gain_mode": 0.07919000563591738
+ },
+ "base_5": {
+  "entropy_pose": 3.414961097711549,
+  "gain_need": 0.2357178045413013,
+  "gain_shuffled": -0.018221248671192125,
+  "gain_mode": 0.32087522976679184
+ },
+ "base_10": {
+  "entropy_pose": 4.722349691649373,
+  "gain_need": 0.2243306785046899,
+  "gain_shuffled": -0.07954567123267342,
+  "gain_mode": 0.2948959938409068
+ },
+ "base_20": {
+  "entropy_pose": 5.807839674165775,
+  "gain_need": 0.1092626544765416,
+  "gain_shuffled": -0.16009369649137017,
+  "gain_mode": 0.13140050272210324
+ },
+ "base_40": {
+  "entropy_pose": 6.6102090120233115,
+  "gain_need": -0.05878450633896648,
+  "gain_shuffled": -0.20965990931025047,
+  "gain_mode": -0.06276884056463317
+ },
+ "base_actions_determine_pose": true
+}

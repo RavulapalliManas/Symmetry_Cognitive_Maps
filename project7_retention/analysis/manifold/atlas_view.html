@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Room maps in recurrent population activity</title>
+<style>
+:root{font:15px system-ui,sans-serif;color:var(--foreground,#26343f)}body{margin:0}main{max-width:900px;margin:auto}h2{font-size:1.35rem;margin:.45em 0}p{line-height:1.45;margin:.4em 0 .7em}fieldset{border:none;padding:0;margin:0}#filters,fieldset{display:flex;flex-wrap:wrap;gap:7px 16px}label{font-size:.85rem}select{font:inherit;color:inherit;background:var(--card,Canvas);border:1px solid var(--border,#aab4bb);border-radius:4px;padding:3px}#chart{display:block;width:100%;height:335px;touch-action:none;cursor:grab}#chart:active{cursor:grabbing}#detail{font-size:.86rem;min-height:1.5em}small{color:var(--muted-foreground,#697682)}@media(max-width:500px){#chart{height:275px}}
+</style><main>
+<h2>Room maps in recurrent population activity</h2><p>Each dot is one of 36 locations at the selected heading. Lines connect physical neighbors. Drag to rotate, or focus the plot and use the arrow keys.</p>
+<div id="filters">
+<label>Objective <select id="loss"><option value="1">Prediction + room report</option><option value="0">Prediction only</option></select></label>
+<label>Seed <select id="seed"><option>20</option><option>21</option><option selected>22</option><option>23</option><option>24</option></select></label>
+<label>Movement <select id="stage"><option value="0">Arrival</option><option value="1">64 walk steps</option><option value="2" selected>256 walk steps</option></select></label>
+<label>Heading <select id="head"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<label>Centering <select id="basis"><option value="0">All maps together</option><option value="1">Remove each map’s mean</option></select></label>
+</div>
+<svg id="chart" tabindex="0" role="img" aria-label="Rotatable three-dimensional projection of room activity maps"></svg>
+<fieldset aria-label="Visible histories"><label style="color:#397fb8"><input class="show" type="checkbox" checked>Room A history</label><label style="color:#d66a30"><input class="show" type="checkbox" checked>Room B history</label><label style="color:#159570"><input class="show" type="checkbox" checked>No room cue</label></fieldset>
+<p id="detail"></p><small>Joint three-component PCA of 500-unit states. Each point averages two matched walks. The projection is refitted for each selection. Hover over a dot for its maze coordinates.</small>
+</main><script>
+const charts=/*DATA*/, edges=/*EDGES*/, poses=/*POSES*/;
+const colors=['#397fb8','#d66a30','#159570'], labels=['Room A','Room B','No room cue'];
+const svg=document.querySelector('#chart'), boxes=[...document.querySelectorAll('.show')], selectors=['loss','seed','stage','head','basis'].map(x=>document.getElementById(x));
+let az=-1.5,el=.8,drag=null;
+function draw(){
+ const [z,pct]=charts[selectors.map(x=>x.value).join('/')], W=svg.clientWidth||700,H=svg.clientHeight||335;
+ const scale=.43*Math.min(W,H)/Math.max(...z.flat().map(p=>Math.hypot(...p)));
+ const co=Math.cos(az),si=Math.sin(az),ce=Math.cos(el),se=Math.sin(el),items=[];
+ for(let k=0;k<3;k++){if(!boxes[k].checked)continue;
+  const points=z[k].map(([x,y,v])=>{let a=x*co-y*si,b=x*si+y*co;return [W/2+scale*a,H/2-scale*(v*ce-b*se),b*ce+v*se]});
+  for(const [i,j] of edges){const a=points[i],b=points[j];items.push([(a[2]+b[2])/2,'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+colors[k]+'" stroke-opacity=".76" stroke-width="1.65"/>'])}
+  points.forEach(([x,y,t],i)=>items.push([t+.01,'<circle cx="'+x+'" cy="'+y+'" r="3.2" fill="'+colors[k]+'"><title>'+labels[k]+' · maze ('+poses[i].join(', ')+')</title></circle>']));
+ }
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=items.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
+ document.querySelector('#detail').textContent='The displayed axes capture '+pct+'% of '+(selectors[4].value==='1'?'the variance after subtracting each map’s centroid.':'the population variance across the three histories.');
+}
+selectors.concat(boxes).forEach(x=>x.addEventListener('change',draw));
+svg.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;az+=(e.clientX-drag[0])*.008;el+=(e.clientY-drag[1])*.008;drag=[e.clientX,e.clientY];draw()});
+svg.addEventListener('pointerup',()=>drag=null);svg.addEventListener('pointercancel',()=>drag=null);
+svg.addEventListener('keydown',e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();az+=({'ArrowLeft':-.13,'ArrowRight':.13}[e.key]||0);el+=({'ArrowUp':-.13,'ArrowDown':.13}[e.key]||0);draw()});
+new ResizeObserver(draw).observe(svg);draw();
+</script></html>

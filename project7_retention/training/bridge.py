@@ -102,6 +102,7 @@ STORE_STREAM = 0x5702           # first entry of the path key of a fixed-data st
 HELDOUT_STREAM = 0x4E1D         # path key and obs_seed of the held-out paths of a fixed-data run
 DRAW_STREAM = 0x5703            # first entry of the key of a fixed-data minibatch draw
 REPLAY_STREAM = 0x5EE5          # first entry of the key of a compressed replay path
+YOKE_SEED = 1_000_000           # added to the network seed for the window that supplies yoked needs (forage)
 REPLAY_PICK = 0x5EE6            # first entry of the key of the per-path replay decision
 DECODE = 1.0 / 255.0            # the old store's decode factor (PackedTrajectoryStore, LeanStore)
 HD_SYMBOL = ('full', 'axis', 'parity', 'const')
@@ -183,6 +184,9 @@ def _hd_table(world: World) -> np.ndarray:
 
 
 def layout(world: World) -> Layout:
+    if hasattr(world, 'forage_store'):                # forage.py episodes (--source forage_store)
+        from project7_retention import forage
+        return forage.layout(world)
     obs, act, table = [], [], None
     names = sorted(world.channels)
     if 'vision' in names:
@@ -353,6 +357,13 @@ def online_batch(world: World, lay: Layout, B: int, T: int, net_seed: int, b: in
     `replayed` (replaced paths) and `jumps` (position jumps in the replaced windows). policy: the
     movement policy of the paths; 'random_walk' is `paths` itself (every existing batch unchanged),
     any other name is rodent.policy_paths (Part 4 workstream) with the same key."""
+    if hasattr(world, 'forage_store'):
+        from project7_retention import forage
+        rec = forage.draw_windows(forage._open_store(world.forage_store), B, T, net_seed, b, world.burn_in)
+        if world.yoked_needs:          # needs of an unrelated window: same process, no relation to this path
+            rec['needs'] = forage.draw_windows(forage._open_store(world.forage_store), B, T, net_seed + YOKE_SEED, b,
+                                               world.burn_in)['needs']
+        return forage.encode(world, rec, net_seed, b, None)
     if policy == 'random_walk':
         st, ac = paths(world, B, T, (ONLINE_STREAM, net_seed, b))
     else:
@@ -511,7 +522,7 @@ def store_draw(n_store: int, B: int, net_seed: int, b: int) -> np.ndarray:
 
 
 # ---------------------------------------------------------------- worlds
-def world_from_entry(document: dict) -> World:
+def world_from_entry(document: dict, store_root: str | None = None) -> World:
     """The World of one prediction-file entry document; its spec_hash must equal the stored one."""
     from project7_retention.pomdp import lagged, layouts, matched
     p = dict(document['params'])
@@ -519,6 +530,13 @@ def world_from_entry(document: dict) -> World:
         w = lagged.make_lagged(**p['lagged'])
     elif p.get('family') == 'matched':
         w = matched.make_matched(**p['matched'])
+    elif p.get('family') == 'forage':                 # Part 4, N4 to N7: episodes come from a store
+        from project7_retention import forage
+        yoked = bool(p.get('yoked_needs', False))
+        w, store = forage.from_document({k: v for k, v in p.items() if k != 'yoked_needs'}, store_root or '')
+        w.yoked_needs = yoked
+        w.forage_store, w.burn_in, w.name = store, 500, document.get('tag', 'forage')
+        w.entry_params = dict(p)                      # with channels, invisible and store name; params is hashed
     elif p.get('family') == 'ridged':                 # Part 2, G6: terrain.make_ridged
         from project7_retention.pomdp import terrain
         p.pop('family')
@@ -541,9 +559,9 @@ def training_blocks(path: str, tags=None) -> dict:
     return {t: entries[t].get('training') for t in (list(entries) if tags is None else tags)}
 
 
-def worlds_from_predictions(path: str, tags=None) -> dict:
+def worlds_from_predictions(path: str, tags=None, store_root: str | None = None) -> dict:
     """tag -> World for the entries of a prediction file (all, or `tags`)."""
     import json
     entries = json.load(open(path))['entries']
     tags = list(entries) if tags is None else list(tags)
-    return {t: world_from_entry(entries[t]['document']) for t in tags}
+    return {t: world_from_entry(entries[t]['document'], store_root) for t in tags}
