@@ -1,0 +1,1654 @@
+% Full preprint edition of the manuscript in ../elife/main_best.tex.
+% Build supplementary.tex and main.tex with latexmk -pdf, then repeat
+% to resolve links between the two documents.
+\RequirePackage{xr-hyper}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=176mm,top=20mm,bottom=22mm]{geometry}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,xcolor}
+\definecolor{eLifeMediumGrey}{HTML}{57585A}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[round]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../elife/}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\captionsetup{labelfont={bf,sf},font=small,labelsep=period}
+\titleformat{\section}{\sffamily\Large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries}{\thesubsection}{0.65em}{}
+\renewcommand{\bibfont}{\small}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\footnotesize What a predictive map keeps}
+\fancyhead[R]{\sffamily\footnotesize Preprint}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}
+\setlength{\headheight}{14pt}
+
+\title{\sffamily\bfseries What a predictive map keeps}
+\author{\sffamily Manas Venkata Sai Ravulapalli\\[2pt]
+  \small Ashoka University, Sonipat, India\\
+  \small \href{mailto:manasvenkatasai.ravulapalli_ug2023@ashoka.edu.in}{%
+    manasvenkatasai.ravulapalli\_ug2023@ashoka.edu.in}}
+\date{}
+\hypersetup{pdftitle={What a predictive map keeps},
+  pdfauthor={Manas Venkata Sai Ravulapalli}}
+\externaldocument[X-]{supplementary}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage
+  \null\vskip 0.7em
+  \noindent
+  \begin{minipage}[c]{0.15\textwidth}
+    \centering
+    \includegraphics[height=22mm]{../branding/ashoka-university.png}
+  \end{minipage}%
+  \begin{minipage}[c]{0.70\textwidth}
+    \centering
+    {\LARGE\@title\par}
+    \vskip 0.75em
+    {\normalsize\lineskip 0.4em
+     \begin{tabular}[t]{c}\@author\end{tabular}\par}
+  \end{minipage}%
+  \begin{minipage}[c]{0.15\textwidth}
+    \centering
+    \includegraphics[height=13.5mm]{../branding/efficient-comp.png}\par
+    \vskip 2pt
+    {\sffamily\scriptsize Efficient Comp\par}
+  \end{minipage}\par
+  \vskip 1em
+}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Learning to predict sensory inputs can improve a local spatial map while
+making a new goal harder to reuse elsewhere. We study this dissociation in
+recurrent networks, separating what the input history permits, what training
+retains and what a fixed readout can reuse. Exact symmetry limits which
+positions the history identifies. In connected rooms, an earlier identifying
+cue can remain informative even as room decoding declines.
+
+\noindent
+In the original checkpoint comparison, local spatial order improved during
+learning, while late networks transferred goals less accurately than wider,
+tuned reservoirs at matched source error. Rotating target states using
+supplied position pairs recovered goal shape while preserving distances within
+the target and keeping the readout fixed. Training corresponding positions to
+predict shared future features improved transfer from the unedited states.
+
+\noindent
+With identical sensory inputs, adding an odor forecast that conflicted with
+visual correspondence strengthened a specific alternating rotation mode and
+impaired transfer of visually aligned goals in the affected regions. Editing
+that mode using supplied correspondences improved transfer with the original
+readout. Current-view reconstruction also supported transfer. Together, the
+interventions and a readout analysis link the distinctions imposed during
+learning to the cross-region geometry available for new goal predictions.
+\end{abstract}
+
+\section{Introduction}
+
+In predictive accounts of cognitive maps, learning what comes next can organize
+the neural representation of space \citep{stachenfeld2017,levenstein2024}. An
+agent that learns a goal in one part of an environment may need to use it in a
+matching region before receiving new feedback. Both regions can have orderly
+maps while their population states vary along different directions. Goal
+transfer tests whether the same readout can use the spatial pattern in both
+regions, an instance of cross-condition generalisation
+\citep{bernardi2020abstraction,tang2023geometric,low2023remapping}.
+
+Symmetry sets a limit on the distinctions the inputs permit. An orbit is the
+set of positions related by the arena's rotations. The quotient treats each
+orbit as one location, and a fundamental domain contains one position from
+each orbit. Connected rooms provide a case in which an earlier view can
+identify the room while the current view is ambiguous. These cases distinguish
+what the input history permits from what the network retains.
+
+At matched error where the readout is fitted, predictive maps transfer goals
+less accurately than wider tuned reservoirs. Realignment with supplied
+position pairs recovers goal shape, showing that useful spatial structure
+remains in the map. Training corresponding positions to predict shared future
+features improves transfer from the learned states themselves. Reflecting
+the targets weakens transfer selectively where the training correspondence
+changes.
+
+We test the mechanism with a conflicting odor signal. Its identity alternates
+across successive rotated regions, while the visual target is shared.
+Decomposing the forecasts into rotation modes specifies the distinction the
+odor head must read. We measure that distinction in the population states
+and intervene on it with the goal readout fixed. The same decomposition
+connects to the kernel that governs learning and transfer from the measured code.
+
+\section{Results}
+\subsection{What the input history permits}
+
+When rotations leave the landmark layout, starting distribution, movement
+policy and heading cue unchanged, each member of an orbit is equally likely
+conditional on the complete input history. Position identification within the
+orbit is then bounded by chance for any history-dependent code. A heading cue
+that changes under the rotation can distinguish the paired histories
+(Fig.~\ref{fig:symmetry-setup}). A shared current view is a weaker condition.
+In connected rooms, a view at the junction can identify the room even after
+the agent moves into an otherwise identical interior, where linear decoding
+of the room declines. The formal result, cue comparisons and room controls
+are given in Supplementary Information (Sections~\ref{X-sec:theory} and
+\ref{X-sec:rooms}).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=176mm]{figures/publication/fig_symmetry_setup.pdf}
+\caption{\textbf{Symmetry sets a limit on position identification.}
+The asymmetric, half-turn and quarter-turn layouts have symmetry groups
+$C_1$, $C_2$ and $C_4$. Dashed outlines mark fundamental domains.
+An orbit in the physical arena $X$ gives one point in the quotient $X/G$.
+A heading cue that changes under a rotation can distinguish histories that
+the layout alone leaves ambiguous.}
+\label{fig:symmetry-setup}
+\end{figure}
+
+
+\subsection{Predictive training improves local goal learning and can leave a transfer deficit}
+
+Training made population states more orderly in space and reduced goal error
+on held-out locations when labels covered the arena
+(Figs.~\ref{X-fig:latent-geometry} and \ref{X-fig:novel-goals}). To test whether
+this improvement carries over to a new region, we fitted a goal readout only
+in a source region and withheld all goal labels from the rotated target
+regions. Independent source errors were matched between checkpoints and the
+wider tuned reservoirs. Every late trained network had higher target error
+than every reservoir draw in its arena (Fig.~\ref{fig:matched-pca-transfer}a--d).
+Goal-shape correlation increased during training in the half-turn arena and
+decreased in the quarter-turn arena. Both remained below the tuned reservoirs
+at the final checkpoint.
+
+An orthogonal realignment using experimenter-supplied position pairs recovered
+goal shape in every trained network in both arenas. It held the goal readout
+and distances within the target region fixed. Median shape correlations rose
+from $0.313$ to $0.907$ in the half-turn arena and from $0.044$ to $0.930$ in the
+quarter-turn arena (Fig.~\ref{X-fig:target-realignment}). This identifies
+structure retained in the trained states that the readout can use once the
+correspondence is supplied. The training interventions below test reuse from
+the learned states directly.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=176mm]{figures/publication/fig_matched_pca_transfer.pdf}
+\caption{\textbf{Late trained states transfer less accurately than the tuned reservoir at matched source error.}
+(\textbf{a}) One evaluation field in the quarter-turn arena. Lines outline the four
+rotated regions. Only the source points marked for fitting or calibration supply labels.
+(\textbf{b}--\textbf{d}) Independent source loss, target loss and target shape. Thin
+lines join checkpoints of one training run. Thick lines show medians over the three half-turn
+and five quarter-turn training runs. Open diamonds show individual tuned reservoirs. The source-mean predictor has target error near one. $R$ denotes the tuned reservoir.
+(\textbf{e}) Mean partition of the variance in the top $12$ components. The partition groups ordinary variation shared across rotated regions,
+differences in region means and the remaining region-by-position interaction.
+(\textbf{f}) Improvement over the baseline for held-out goal-shape prediction. Each
+point is one held-out training run, with the corresponding seed label excluded across both
+arenas. The within-region permutation acts on the signed PCA statistic.}
+\label{fig:matched-pca-transfer}
+\end{figure}
+
+\subsection{Shared future-feature targets improve transfer from unedited states}
+\label{sec:objective-transfer}
+
+We changed which positions predict the same future features to test whether
+training can improve transfer from unedited states. We trained width-matched recurrent predictors
+with identical initialization and input streams within each seed. All predicted the next
+view. An auxiliary loss in two arms asked for four smooth features of position three
+steps ahead. The shared target used the same source-region coordinate for each set of
+corresponding positions. The reflected target reversed the horizontal coordinate
+in the region a half-turn from the source in the half-turn arena, and in the
+regions a quarter-turn from the source in the quarter-turn arena (Fig.~\ref{fig:objective-transfer}a). Reflection
+preserves local distances and the marginal target distribution in each region under
+uniform sampling. The sensory-only arm set the auxiliary weight to zero. A tuned
+untrained reservoir had the same number of hidden units. The experimenter supplied
+the future-feature correspondence during prediction training. We introduced the
+new goal functions only after training, with labels restricted to the source region.
+
+Balanced source splits and pooled calibration matched held-out source error
+across all controls at $0$, $250$ and $1{,}000$ updates, in every matched set of
+networks in both arenas (Methods).
+The largest final source loss gap for any pair was $0.032$ in the quarter-turn arena
+and $0.009$ in the half-turn arena. All $240$ evaluation goal-by-split cases remained
+in each block. The readout used unedited full-dimensional states.
+
+At $1{,}000$ updates, median target shape correlation in the quarter-turn arena was
+$0.957$ with the shared target, $0.691$ for sensory-only, $0.309$ for reflected and
+$0.438$ for the reservoir. The half-turn medians were $0.965$, $0.653$, $0.411$ and
+$0.315$. The shared objective improved shape against each control in every seed.
+The paired median reductions in matched target squared error relative to sensory-only
+were $0.019$ and $0.004$, compared with $0.423$ and $0.353$ relative to reflected.
+Unscaled reductions were larger. In the quarter-turn arena, the median shape
+advantage over the reflected arm was $0.643$ and $0.648$ in the two affected regions
+and $-0.012$ in the half-turn region where the training targets agreed
+(Fig.~\ref{fig:objective-transfer}e). On a separate specificity check the reflected
+readout favored the reflected goal in eight half-turn seeds and four quarter-turn seeds.
+In the quarter-turn arena, the effect of the reflected target follows where the
+training targets differ, while transfer of the reflected goal varies across runs. The auxiliary arms had higher held-out
+view error than sensory-only in both arenas (Fig.~\ref{fig:objective-transfer}f).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=176mm]{figures/publication/fig_objective_transfer.pdf}
+\caption{\textbf{Shared future-feature targets improve goal transfer.}
+Quarter-turn arena. Eight sets of networks shared initialization and input streams within each comparison. (\textbf{a}) One of four auxiliary
+features used to form the training target three steps ahead. The lower-left quadrant
+is the source in both maps. (\textbf{b}, \textbf{c}) Held-out source loss and
+target loss in the affected regions after source calibration. Points are seed means
+and bars are medians. Dashed line, unit error (close to the source-mean error).
+(\textbf{d}) Goal-shape correlation over checkpoints, with the tuned reservoir as a dashed
+reference. (\textbf{e}) Final shape across the three unlabelled regions. Supervision
+differs in the $90^\circ$ and $270^\circ$ regions and agrees in the $180^\circ$
+region. (\textbf{f}) Held-out sensory forecast error. Thin lines are seeds and
+thick lines are medians.}
+\label{fig:objective-transfer}
+\end{figure}
+
+The nonlinear geometry and the results of fitting compression on source states
+are given in Supplementary Information (Sections~\ref{X-si:objective-geometry}
+and~\ref{X-si:source-compression}).
+
+
+\subsection{A conflicting odor forecast recruits an alternating rotation mode}
+\label{sec:modality-conflict}
+
+The shared-feature experiment changes the correspondence in an auxiliary
+target. To test the same idea with sensory targets, we supplied identical
+vision and odor inputs to networks trained either to forecast vision alone or
+to forecast both modalities. In the quarter-turn arena, the conflicting odor
+identities alternate across successive rotated regions and agree after a
+half-turn. The loss decomposition predicts which distinction the joint
+forecast requires. If the goal readout uses that component, the harm to
+transfer should be concentrated in the regions where odor and vision disagree.
+
+\label{sec:rotation-mode-loss}
+
+To identify the distinction required by the forecast, we evaluated trajectories
+related by exact rotations. For the hidden state $h_g$ in region $g$, the mode is
+$z_k = n^{-1}\sum_{g=0}^{n-1} h_g\exp(-2\pi i kg/n)$. Let $y_{m,k}$
+be the same transform of sensory target $m$. Each forecast is linear in the state with
+weights $W_m$ and bias $b_m$. Parseval's identity gives the exact loss on
+the coupled trajectories, with the normalization absorbed into modality weight
+$\alpha_m$,
+\begin{equation}
+\mathcal{L} = \sum_{m,k} \alpha_m
+\left\|W_m z_k + b_m\,\mathbf 1_{\{k=0\}} - y_{m,k}\right\|^2 .
+\label{eq:rotation-mode-loss}
+\end{equation}
+The visual target and aligned odor have only the rotation-invariant mode.
+The conflict exchanges identities after each quarter-turn and restores them
+after a half-turn. It adds only the alternating mode $k=2$ in the quarter-turn
+arena. The compass distinguishes the inputs even though the view is identical
+across the coupled paths. For an invariant target, exact prediction only
+requires that its head annihilate nonshared state modes. A conflicting target
+requires a nonzero readout of the alternating mode when its forecast error is sufficiently small. In particular,
+$\|z_k\| \geq (\|y_{m,k}\|-\|e_{m,k}\|)_+/\|W_m\|_{\mathrm{op}}$ when
+$k\ne 0$, with $e_{m,k}$ the forecast residual. The bound applies at fixed
+head weights and leaves the null-space activity free. This decomposition
+identifies the target modes driving the forecast objective, while the shared
+parameters may couple their learning dynamics \citep{saxe2014dynamics,kunin2021mechanics}.
+
+
+\paragraph{From code geometry to readout learning.}
+The forecasts constrain the projections of each rotation mode seen by their
+heads. Readout learning depends on the corresponding modes of the code itself.
+For a position-averaged state $h(x)$ of width $D$, define the linear kernel
+$K(x,x')=h(x)^{\mathsf T}h(x')/D$. Let $S$ and $T$ index labelled source and
+unlabelled target positions. For ridge regression with zero intercept in these coordinates, centered labels
+$y_S$ and penalty $\lambda$, the target predictions are
+\begin{equation}
+\hat y_T=K_{TS}(K_{SS}+\lambda I)^{-1}y_S.
+\label{eq:source-target-kernel}
+\end{equation}
+For position means from paired paths, let $z_k(x)$ be their rotation modes,
+with $x$ indexing positions in one fundamental domain. The inverse transform
+gives the entry between $(x,g)$ and $(x',g')$ as
+\begin{equation}
+K_{g,g'}(x,x') = D^{-1} \sum_{k,\ell}
+e^{2\pi i(kg-\ell g')/n} z_k(x)^{\mathsf T}\overline{z_\ell(x')}.
+\end{equation}
+These inner products include the shared mode, the modes that vary across
+regions and their cross terms.
+With uniform sampling from the arena, the kernel eigenvalues and the goal's
+projections onto its eigenvectors predict the few-label learning curve
+\citep{canatar2021}. Label restriction to a source region also requires the
+cross-region block in Eq.~\ref{eq:source-target-kernel}.
+
+The measured-kernel theory, with its ridge fixed in advance, outperformed
+all $20$ eigenvalue shuffles on $591$ of $592$ trained-code learning curves.
+The advantage was smaller at the lower ridge (Methods). Averaging states over
+their orbits improved few-label learning of a shared goal and worsened
+learning of a goal confined to one region in every tested network in both
+arenas (Fig.~\ref{X-fig:learning}b,c; Supplementary Information). These
+predictions use the measured code. The prediction loss constrains only
+the part of the state seen by its heads, and activity orthogonal to their
+weights can change the kernel without changing the forecasts. The same
+target can therefore admit codes with different spectra and transfer
+(Section~\ref{X-si:target-kernel-limit}).
+
+We added four locally sensed, categorical plume signals. The plume footprints
+and category frequencies were the same across conditions. In the conflict
+condition we exchanged horizontal partner identities in affected regions while
+leaving the source and regions where the targets agree unchanged (Fig.~\ref{fig:sensory-transfer}a).
+The same paired histories trained a forecast of either vision alone or vision
+and odor. All matched source comparisons passed, using all $240$ evaluation
+goal-by-split cases in each seed. The largest final paired source gap was $0.048$
+in the quarter-turn arena and $0.024$ in the half-turn arena.
+
+In affected regions, adding the conflicting odor to the loss lowered median goal
+shape by a paired $0.279$ in the quarter-turn arena and $0.154$ in the half-turn
+arena (every seed). Matching rather than conflicting odors produced a larger
+advantage when odor was forecast. The paired interaction in shape was $0.303$
+and $0.182$, respectively, with the same sign in all eight seeds in each arena
+(exact one-sided sign-flip $p=0.0039$ separately). In the half-turn region of the quarter-turn arena,
+where the modality agreed, the paired aligned-versus-conflict joint shape gap
+was $0.009$, compared with $0.379$ in the affected regions. This tests the weight
+given to a modality with the observed input held fixed, and identifies a cost
+of forecasting conflicting cues at comparable source fit
+(Fig.~\ref{fig:sensory-transfer}c--e).
+
+Current-view reconstruction was sufficient for transfer on these goal fields.
+At matched source error, visual reconstruction gave lower target squared error
+than next-view prediction in all eight seeds in both arenas. The paired median
+error reduction was $0.017$ in the quarter-turn arena and $0.011$ in the
+half-turn arena. Next-view prediction gave higher shape correlation in all
+eight quarter-turn seeds, with a paired median advantage of $0.054$.
+Goal shape and squared error therefore ranked the two objectives differently
+in the quarter-turn arena. This comparison uses the vision-only arms. A
+matched-input comparison with conflicting odor requires its own reconstruction arm.
+
+The geometric change was concentrated at plumes. In the quarter-turn arena,
+the median fraction of target cells closer than the corresponding position was $0.578$ at
+plumes under joint conflict training and $0.024$ in background cells. With
+the same conflicting odor as input and only visual forecast loss these values
+were $0.034$ and $0.025$. The second modality can drive a local mismatch in
+the map even as other positions retain their cross-region correspondence
+(Fig.~\ref{fig:sensory-transfer}f). The result concerns these simulated
+modalities and complements experiments in which behavioral demands alter
+hippocampal coding of visual and odor reference frames \citep{radvansky2021modalities}.
+
+The coupled-path measurements give the corresponding hidden-state change.
+At the final checkpoint, the alternating mode held a median $11.9\%$ of
+total centered state variance when the network predicted both vision and conflicting odor and $0.028\%$
+with the same conflicting input and visual-only forecast loss. It accounted
+for $99.7\%$ of the between-region variance in states trained to predict vision and conflicting odor of
+the quarter-turn arena. The trained odor readout explained $80.2\%$ of the
+alternating odor target power. A median $13.6\%$ of the alternating latent
+energy lay in the row span of that readout. Under the half-turn the single
+nontrivial mode held $9.2\%$ of centered variance when the network predicted both vision and conflicting odor,
+versus $0.043\%$ for vision-only prediction of the same inputs. Shape and mode power were
+measured separately. The transfer assay shows where reuse fails, and the
+coupled paths show which distinction the added loss requires the network to
+retain (Fig.~\ref{fig:rotation-modes}a--d).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=176mm]{figures/publication/fig_sensory_transfer.pdf}
+\caption{\textbf{Predicting conflicting odor selectively reduces goal transfer.}
+(\textbf{a}) Plume identities in the fourfold arena. The source is the lower-left
+quadrant. Colors are odor identities and pale gray is background.
+(\textbf{b}) Target goal-shape correlation from unedited states from vision-only training,
+with no coordinates among the inputs or forecast targets.
+(\textbf{c}) Final held-out source loss relative to the visual-next arm.
+(\textbf{d}) Paired difference in target shape between aligned and conflicting
+modalities, with vision loss or joint loss.
+(\textbf{e}) Joint-loss difference in the half-turn region and the two affected regions in the
+fourfold arena. (\textbf{f}) Fraction of target cells closer than the rotation partner in the unedited states,
+shown separately for plume and background cells. Smaller values
+indicate a closer partner. Points and thin lines are paired seeds. Bars and
+thick lines show medians.}
+\label{fig:sensory-transfer}
+\end{figure}
+
+\label{sec:parity-edit}
+
+We tested whether the position-averaged alternating component can alter reuse
+under the same goal readout. From two independent unlabelled banks with supplied
+physical counterparts, we estimated the alternating component $z$ of each
+position across regions. In a third bank we added $2z$ to states in the affected regions.
+The source states, the fitted weights and their calibration were fixed. In the quarter-turn arena, the edit also leaves the half-turn region unchanged. It adjusts the matched positions' alternating
+component toward the source and changes distances within the target in general.
+
+When the network predicted both vision and conflicting odor, the edit improved target goal-shape correlation by
+a paired median $0.313$ in the quarter-turn arena and $0.155$ in the half-turn arena
+(all eight seeds in both). Matched squared error fell by $0.276$ and $0.157$,
+respectively. Both comparisons favored the edit in every seed against the within-seed
+median of sixteen random orthogonal rotations of the same edit vectors, which
+preserve their norms, singular values and rank. Reversing its sign worsened shape
+and error. The correction reduced shape in the two controls: predicting vision and matching odor,
+and predicting vision alone from conflicting inputs, in every seed. Editing only the component orthogonal to the
+odor readout improved shape while leaving its immediate outputs unchanged.
+In the half-turn arena this partial edit increased uncalibrated error.
+These effects identify a contribution of this component to the frozen goal
+readout under the intervention. The edit uses supplied position correspondences and position means
+(Fig.~\ref{fig:rotation-modes}e--g). The loss intervention above changes
+transfer directly from the learned states.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=176mm]{figures/publication/fig_rotation_modes.pdf}\par
+\includegraphics[width=176mm]{figures/publication/fig_parity_edit_panel_efg.pdf}
+\caption{\textbf{The conflicting forecast recruits a rotation mode that affects goal reuse.}
+(\textbf{a}) Quarter-turn target power by character, relative to each target's
+total power. (\textbf{b}) Explained target power in the alternating odor mode
+on coupled conflict paths. (\textbf{c}) Alternating power relative to centered
+hidden-state variance in the quarter-turn arena.
+(\textbf{d}) Fraction of this mode's state power lying in the row span of the
+odor head. Dashed lines denote vision-only supervision, for which the odor
+head supplies a diagnostic projection. Thin lines are seeds and thick lines
+are medians.
+(\textbf{e}) Source states and, in the quarter-turn arena, half-turn region states are unchanged. States in the affected regions receive a
+position-specific correction estimated from independent physically paired positions.
+(\textbf{f,g}) Changes from unedited predictions in the affected regions after full correction,
+correction confined to the odor readout's null space, a random orthogonal control,
+or the reverse correction. The random-orientation control gives the median over sixteen rotations within each seed.
+Points are independent paired training seeds and lines show medians.}
+\label{fig:rotation-modes}
+\end{figure}
+
+\section{Discussion}
+
+The inputs set a bound on which distinctions a predictive map can make. Training
+shapes which of those distinctions it retains. A readout's fit determines which
+spatial relationships can be reused. In the symmetric arenas, identical input histories put a
+bound on the first. In the connected rooms, an earlier view can identify the
+room, and decoding can still decline as the agent moves through an ambiguous
+interior. In the rotated arenas, a fixed readout can miss useful spatial
+structure that remains in the recurrent states. These are different outcomes,
+even when each produces low decoding or transfer accuracy.
+
+\subsection*{What the inputs permit}
+
+A heading signal helps distinguish locations when its value changes under the
+same transformation that leaves the views unchanged. Two cues with equal marginal entropy can therefore differ in which distinctions they permit. For an animal, the
+prediction concerns the heading signal available to the map, together with the
+views and movements in its history. An animal with an identifying prior or
+different movements in the two halves need not encounter the ambiguity tested
+by the theorem. Symmetric fields or bidirectional tuning can coexist with
+position identification by the population. Recordings should therefore test
+population identity across corresponding locations, in addition to measuring
+single-cell repetition.
+
+\subsection*{What training retains}
+
+A view at a junction can supply evidence that remains valid after the animal
+leaves it. A room-report objective gives the model a reason to retain that
+identity, and an earlier cue can still affect a later forecast even when the
+immediate report is unchanged (Fig.~\ref{X-fig:cue-edit}). A squared-error
+forecast constrains the conditional mean of the target. A room distinction can
+change reward, alter later outcomes beyond the forecast horizon, or change the
+distribution of possible outcomes while leaving that mean fixed. Even a
+distinction the loss does not require can remain in the state.
+
+In animals, a room difference that changes an expected outcome could increase
+the persistence of population separation across otherwise identical interiors.
+An exposure-matched comparison would vary when room identity affects the
+outcome, track trajectories, and measure both decoding and behavior. A delayed
+effect could depend on the time to the outcome, how often a useful target falls
+inside the forecast horizon, or both. Matching cue evidence and measuring both
+quantities would distinguish these explanations. Compartment discrimination
+without a change in CA1 field repetition would put a limit on that population
+account.
+
+
+The proposed local memory subspace failed its prespecified comparison with
+matched random directions. A cue's later effect depends on where it enters
+the state, how a sequence of updates carries it forward and which output is
+read. An exact construction and a finite cue edit support these separate roles
+(Figs.~\ref{X-fig:cue-response} and \ref{X-fig:cue-edit}). The trajectory-specific
+response remains to be tested against held-out cue perturbations.
+
+\subsection*{What a new readout can reuse}
+
+The odor-conflict experiment connects what prediction requires to what a
+new readout can reuse. The odor head needs access to the distinction that
+alternates across regions, while a shared goal benefits from a code whose
+position-dependent activity agrees across those regions. The change in
+forecast loss acts on the learned representation. The state intervention
+isolates a contribution of the alternating component to the readout under
+supplied correspondence. A linear readout fitted in one region predicts in another through
+the inner products between labelled source states and target states. An
+orthogonal realignment can change those inner products while keeping the
+distances among the target states fixed. A model can therefore learn a more
+orderly local map and still place corresponding spatial patterns in directions
+that a fixed readout cannot reuse. A global distance score or an embedding that
+retains local lengths gives an incomplete prediction of that transfer.
+
+Prediction training can change these directions by changing which positions
+share targets. A linear head that predicts the same features at two positions
+constrains the part of their state difference that it reads. The states can
+still differ in directions outside this head. In another model, the same
+forecast accuracy could therefore accompany different transfer. The reflected
+future-feature targets give a specific prediction: changing the correspondence
+in selected regions should reduce transfer there. The odor experiment further
+predicts that giving a conflicting cue weight in the forecast can make the
+joint code less reusable, even when both cues are available to the network.
+
+\citet{bernardi2020abstraction} distinguish generalization across conditions
+from the capacity for flexible readout, and \citet{bordelon2022population}
+show how population geometry determines learning from few examples.
+Our wall assay identifies a set of directions that have opposite effects
+under these two uses of a fixed population. Their weights from one region
+hurt a prediction in the next, while new labels allow a readout to use
+their variation there. This follows from the two sets of relationships involved:
+the frozen prediction compares target states with source states, while the
+learned change compares held-out target states with newly labeled target states.
+Reflecting the target band changed the frozen prediction and preserved the
+learned change (Supplementary Information). This predicts a dissociation across
+two measurements
+on the same population, the initial spread of learned value across a
+boundary and the recovery of a local value change after new feedback.
+Whether an animal selects those directions under either condition requires
+measuring its behavior and the associated readouts.
+
+We tested whether a cost to visually aligned goals could accompany a benefit
+for odor-aligned goals. We used 24 fresh evaluation fields on the eight
+archived quarter-turn lineages. The visual and odor rules gave identical
+labels in the source. In the two conflicting copies the odor rule reflected
+the visual field, preserving its value distribution and spatial smoothness.
+A single frozen source readout gave the prediction scored under both rules.
+
+All six arms passed the source-error matching criterion in every lineage at
+1,000 updates. Relative to vision-only prediction with the same conflicting
+inputs, joint forecasting increased visually aligned normalized mean squared
+error by a median paired $0.410$ and reduced odor-aligned error by $0.480$.
+Both directions held in all eight lineages. In the half-turn copy where the
+rules agreed, the paired error difference was $0.009$. Joint forecasting
+gave similar median errors for the visual and odor rules in the conflicting
+copies ($0.901$ and $0.930$). Its odor error was comparable to that of a tuned
+reservoir with the same inputs ($0.924$). The result shows a reduction in
+visual preference relative to vision-only prediction. Evidence for a learned
+preference for odor-aligned goals would require a consistent advantage for
+the odor rule and a comparison with reconstruction under the same inputs
+on fresh lineages.
+
+In mice, switching between visually guided and odor-guided navigation
+reorganized CA1 activity in the same multisensory environment
+\citep{radvansky2021modalities}. Lateral and medial entorhinal populations
+preferentially represented different sensory frames under both task demands
+\citep{davoudi2026frames}. These observations allow both a change in the
+representation acquired through experience and selection among available
+frames when a goal is used. An exposure-matched experiment could vary which
+cue predicts a future observation during exploration, then train a goal where
+the cues agree. On the first unrewarded probe where those cues disagree,
+measure where the animal searches and which source-trained population
+readout predicts that choice. Holding the retrieval instruction fixed would
+test whether prior sensory experience biases transfer independently of an
+explicit change in goal.
+
+\subsection*{Limitations}
+
+The comparisons use grid arenas, a small set of heading cues, and particular
+training budgets and architectures. Direction is supplied in the main models,
+and test-time silencing tests the immediate effect of cue loss. Room decoding
+and the transfer assays measure what specified readouts can recover. The
+matched-source transfer comparison uses smooth goals, a wider reservoir, and
+position means, and realignment uses experimenter-supplied position pairs.
+The shared and reflected feature targets can differ in difficulty on paths
+that cross a region boundary. The room-report objective adds a head as well as
+changing the teaching signal, and temporal credit assignment can still limit
+prediction alone \citep{bengio1994}. The architecture comparisons depend on
+the training budgets tested. Matched convergence across architectures, size
+scaling, continuous-space environments and policies that select actions
+remain to be tested. Low decoding restricts what the fitted decoder can
+recover. Animal predictions depend on which cues and
+histories the animal can use, and on whether the tested population supplies the
+readout used in the task.
+
+\section{Methods}
+
+Two sets of networks were trained with the same design and independent seeds ($n = 10$ networks per signal in the asymmetric and half-turn arenas, $n = 8$ in
+the quarter-turn arena; $112$ networks each). Table~\ref{tab:provenance} lists, for every figure and table,
+which networks and which decoder or readout produced it. The rotations that leave the landmark layout unchanged form the group
+$G$ ($C_1$, $C_2$, $C_4$ for the asymmetric, half-turn and quarter-turn arenas). An orbit is the set of positions obtained by applying $G$ to one position.
+A fundamental domain has one position per orbit, and $X/G$ is the quotient. We write $\rho$ for the quarter-turn, so that $\rho^2 x$ is the half-turn partner of $x$.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Networks and decoders behind each figure and table. Original and replicate sweeps: same design,
+different seeds. Path-held-out decoder: whole trajectories and whole orbits held out of training.
+Orbit-held-out decoder: whole orbits held out; it can partly recognise paths and reads $0.55$--$0.58$ on a
+code with one state per orbit (position-identity decoding accuracy, below).}
+\label{tab:provenance}
+\begin{tabular}{p{0.24\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+\toprule
+figure or table & networks ($n$) & decoder or readout \\
+\midrule
+Fig.~\ref{X-fig:latent-geometry}a & half-turn arena, four-direction heading cue ($5$) & joint distance regression \\
+Fig.~\ref{X-fig:latent-geometry}b & separate square-arena set of networks ($5$ per condition) & joint distance regression \\
+Fig.~\ref{X-fig:latent-geometry}c & six layouts ($5$ per layout) & paired partial rank correlation \\
+Fig.~\ref{X-fig:barrier-development} & barrier added ($5$) & decoded displacement and spatial rate-map correlation \\
+Fig.~\ref{X-fig:cue-edit} & room-report networks ($5$) & trained room report and five-view forecast \\
+Fig.~\ref{X-fig:cue-response}c,d & open-arena ($40$) and translated-room networks ($8$) & leading exponents and room decoding \\
+Fig.~\ref{X-fig:rooms}a & original two-room networks ($8$ per maze) & room at seen and unseen cells; position within a room (ridge) \\
+Fig.~\ref{X-fig:rooms}b & original four-room networks ($8$) & as in (a) \\
+Room decoding on held-out paths (Results) & replicate two- and four-room networks ($8$ per maze) & path-held-out (Table~\ref{tab:rooms}) \\
+Table~\ref{X-tab:phase}, Fig.~\ref{X-fig:matched}c, d & replicate sweep & path-held-out \\
+Fig.~\ref{X-fig:matched}b & replicate sweep, one network per condition & none (rate maps) \\
+Fig.~\ref{X-fig:foldmap}a & replicate sweep, quarter-turn arena ($8$ per signal) & path-held-out, four-way \\
+Fig.~\ref{X-fig:foldmap}b--e & original sweep & none (geometry of the code) \\
+Fig.~\ref{X-fig:lesion}a, b, d & original sweep, subsets ($6$, $6$, $4$) & orbit-held-out (a) \\
+Fig.~\ref{X-fig:lesion}c & original two-room networks, separate evaluation trajectories ($8$ per maze) & repetition; position within a room \\
+Heading silencing in two rooms (Supplementary Information) & replicate cue-sweep networks trained without a cue ($6$ per maze) & path-held-out room decoder \\
+Fig.~\ref{X-fig:learning}a & replicate sweep and learned-signal networks & ridge readout \\
+Fig.~\ref{X-fig:learning}b, c & replicate sweep, half-turn arena ($10$ per signal) & ridge readout; kernel theory \\
+Fig.~\ref{X-fig:learning}d--f & replicate two-room networks ($8$ per maze) & TD(0) value readout \\
+Navigation (Results) & replicate sweep; $4$ untrained networks & ridge steering readout \\
+Other learners (Results) & GRU, LSTM, transformer ($5$ per signal) & path-held-out \\
+Fig.~\ref{X-fig:recordings}a & original sweep, subsets ($6$, $6$, $4$) & none (single units) \\
+Fig.~\ref{X-fig:recordings}b, c & city-block networks ($8$) & none (single fields) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Population distances across checkpoints.}
+For each cell, we estimated a heading-averaged population state independently in each
+path half. The distance estimate for a pair of cells was the inner product of the
+between-cell displacement in one half with the displacement in the other. This
+cross-product estimates squared distance without the additive noise term from squaring
+one noisy mean. For the square arenas we ranked and standardized these dissimilarities
+and regressed them on standardized ranks of ordinary distance, the minimum distance
+allowing a half-turn, and the minimum distance allowing quarter-turns about the arena
+center. Covariates were the ranked current-view dissimilarity and its squared rank term,
+and ranks of differences in distance from the center and wall. The future-view
+sensitivity fit added rank terms of the same form for dissimilarity of averaged by position
+views at lags one through five. The time course uses five original four-direction heading
+networks, evaluated at every archived checkpoint. The factorial analysis compared
+initialization and $80{,}000$ updates for five networks per cell in each of two set of networkss,
+crossing three square layouts with four heading conditions. The figure shows the second
+set of networks for the two selected layouts and two heading conditions. The sampling unit is a
+trained network. Position pairs supply distances within a fit and share observations.
+
+\paragraph{Predictive-distance and field-shape controls.}
+The six-layout comparison pairs initialization and the trained checkpoint of the same
+network. Predictive distance is the dissimilarity of the expected concatenated observation-channel
+vector, including heading where present, five steps ahead under the random-walk
+transition operator. We computed the partial rank
+correlation of predictive distance and Euclidean population distance after adjusting
+for the current view, Euclidean spatial distance and geodesic spatial distance. A sensitivity analysis also controlled for successor-representation distance,
+the Euclidean distance between rows of the discounted future-occupancy matrix. The prespecified endpoint comparison used the difference in rank correlation between five-step
+predictive distance and the best tested baseline, aggregated by condition.
+For the stretched-box and barrier experiments, we calculated the median log-base-two
+elongation of the largest field per tuned unit and the fraction of tuned units with
+fields on both sides of the barrier location. The paired comparisons used the same
+seed label in each layout. The stretch comparison used a $12\times48$ rectangle and a
+$12\times12$ square. The barrier comparison used two $18\times18$ arenas, one open and
+one with a barrier. Effects of training on the original-seed field contrasts were
+assessed retrospectively.
+
+\paragraph{Checkpoint alignment.}
+We used linear centered kernel alignment \citep{kornblith2019} to compare hidden-state
+features at each checkpoint with features on the same held-out inputs at initialization.
+The prespecified criterion for lazy learning required final CKA of at least $0.9$
+and a gain of at most $0.05$ in linear kernel-target alignment to the next view.
+We also measured recurrent-weight change. The comparison used five networks per condition. Some
+initial weights were shared across conditions, yielding $25$ distinct initializations
+in the $85$ networks. The peak in target alignment is the median of the peaks of the
+individual trajectories. The history-to-future comparison used the balanced hidden
+space of a fitted linear map from past inputs to future targets and compared its
+alignment to input-history baselines.
+
+\paragraph{Barrier continuation.}
+For each seed, training continued from an $80{,}000$-update parent after adding or
+removing the inner barrier. The no-change arm continued from a parent in its original
+arena. Both continuations reset the optimizer. In the displacement probe we started
+from recurrent states on held-out trajectories and supplied four forward inputs without
+visual input. Displacement is the component of the change in decoded cell along the
+supplied heading, in grid cells. The near and far rate-map correlations are medians of
+per-unit spatial correlations with the continuation's initial map, within two cells
+or at least five cells from the barrier site. For each readout the halfway checkpoint
+is the first saved checkpoint at which the change reaches half the endpoint
+difference. In the addition and removal comparison the held-out loss criterion was
+$99\%$ of the reduction in one-step view error from initialization to the independent
+network's final checkpoint. Time to criterion was interpolated from the stored
+checkpoint losses. Population distances for the conservation comparison were
+cosine dissimilarities between cell means, compared by rank correlation over the
+shared cells.
+
+\paragraph{Report heads and matched-position-and-heading geometry.}
+The later control used five networks trained from initialization per report or loss-weight setting. The
+pose bank reaches $144$ poses after a cue and matched walks with identical post-cue
+input. The gap is the root-mean-squared state displacement between contexts in units of the root-mean-squared
+neighboring-pose edge length. A common offset fitted on alternate poses predicts
+held-out pose displacements. We report the fraction of squared displacement energy
+explained by that offset. The declared minimum gap for a held distinction was
+$0.5$ edge lengths. A fraction explained by a common offset of at least $0.95$ was the prespecified criterion
+for a near-rigid offset. The known-answer checks included an exact translation and
+a localist code. Room-dependent view losses were increased by factors of $10$, $100$
+or $338$ in networks without a report head.
+
+\paragraph{Cue-aligned state edits.}
+For each report-trained network we crossed the previous room and presented cue on
+$80$ fitting paths. The one- and four-view schedules were matched for elapsed time,
+number of moves, final pose and latest view. For the one-view schedule, the extra
+waits preceded the cue. We projected the paired state differences orthogonally
+to the difference of the report weights and fit a cue contrast across the two prior
+rooms. The same signed vector was added to the one-view state on a separate bank of
+$80$ held-out paths. Adding its negative gave the reversed control. The projected
+control used the component along the old-room direction after also projecting that
+direction into the report-null space. After shared inputs, the report readout was
+scored without refitting. At the doorway, we applied the same five forward inputs
+to the network's own rollout. The signed contrast is twice the projection of the
+five-view prediction relative to the midpoint of the two true futures onto their
+difference, divided by the squared length of that difference. It assigns $+1$ and
+$-1$ to exact cued- and previous-room forecasts, respectively. We scored both
+directions of cue conflict and aggregated paths within each network.
+
+\paragraph{Finite-time perturbations at fixed weights.}
+The open-arena analysis used four conditions (asymmetric and half-turn arenas,
+each with full or axis heading) with ten networks per condition. We used local
+principal-component directions of mean activity at each position as an estimated
+tangent and equal-dimensional perturbations in its normal space. Starting
+from an orthonormal basis in either subspace, we propagated it through the
+product of the full hidden-state Jacobians along the next ten driven steps.
+The leading exponent is the logarithm of the largest singular value of
+the product restricted to that initial basis, divided by ten.
+Figure~\ref{X-fig:cue-response}c shows the medians across sampled anchors in each
+network. The translated-room analysis used the estimated room-difference subspace and
+a matched random subspace in eight networks. E-fold time is the reciprocal of
+the magnitude of the median leading negative exponent. Decoder half-lag is
+the first crossing below $0.5$ on the normalized room-decoding scale, interpolated
+between lag-bin values. The local exponential account used a reference half-lag
+of $14.6$ steps and required a memory-subspace e-fold time within a factor of two
+of $14.6/\ln 2$ steps. The tests use the network as the sampling unit.
+
+\paragraph{Novel goal readouts.}
+All $11$ original four-direction heading arena lineages were evaluated at $5{,}000$,
+$10{,}000$, $20{,}000$, $40{,}000$, $60{,}000$, and $80{,}000$ updates. We generated
+three disjoint banks of $128$ random walks of $96$ steps per arena, using the
+archived observation and movement conventions. The first $20$ steps were
+discarded. States were averaged by cell independently in each bank.
+Fifty distinct rotation orbits of possible goal locations were sampled before
+scoring. For each goal, we used the maximum of Gaussian fields across regions for
+the shared target and the field at the canonical center for the region-specific
+target, with a two-cell width. The first $20$ locations were reserved for
+development. In each of four draws, the two targets used the same $24$ labelled
+cells. The readout fit an intercept and linear ridge using the second path
+bank and evaluated unlabelled cells using the third. Ridge strength was $0.001$
+times the mean centered squared feature norm on fitted cells. Error was divided
+by the mean squared target on test cells. The first path bank supplied a centered
+Gram matrix with mean diagonal one. After centering the goal vector, alignment
+was its Rayleigh quotient under that matrix divided by the number of cells.
+The shuffle jointly permuted rows and columns within rotated-region bins without
+changing the spectrum.
+
+A recurrent reservoir used Gaussian input and recurrent matrices, a tanh update,
+and explicit leak. Settings for $500$ and $2{,}000$ units were selected separately
+for each layout using development goals and one reservoir draw, then scored on
+new goals with three other weights drawn from the same distribution. We also
+evaluated one $8{,}000$-unit reservoir from the previous parity-tuned recipe.
+The Euclidean reference used a Gaussian kernel of width two cells on the true
+coordinates. A regression on the change in readout error included alignment to
+the physical kernel, current input, an eight-input delay line, the tuned
+$2{,}000$-unit reservoir, and the early trained code, plus the arena and goal family.
+We added change in alignment from $5{,}000$ to $80{,}000$ updates or the same
+quantity after shuffling. We trained this regression on development goals of
+other seed labels and scored held-out goals on the excluded seed label.
+
+\paragraph{Matched source fit and unlabelled-region transfer.}
+We evaluated the $5{,}000$, $20{,}000$ and $80{,}000$ update checkpoints of the
+three half-turn and five quarter-turn lineages from the original four-direction heading sweep.
+Three $2{,}000$-unit untrained leaky reservoirs per arena used the same input and
+the recipe selected on separate development goals in the few-shot assay. Four new
+banks of $128$ walks of $96$ steps supplied position-mean features after discarding
+the first $20$ steps. The first bank supplied geometry; the other three supplied
+source training, source calibration and independent evaluation. Each target was a
+convex mixture of two Gaussian fields of width $2.8$ cells and with centers at least
+four cells apart. The goal repeated by exact rotation. There were $24$ development
+and $24$ evaluation fields per arena. For each of four fixed partitions, the
+source fit, calibration and independent evaluation used $105$, $28$ and $29$
+positions in the half-turn arena and $52$, $14$ and $15$ in the quarter-turn arena.
+The target scoring positions were the rotated partners of the source test set.
+No target position supplied a label to fitting or calibration.
+
+Each source readout used all features, an intercept and a linear ridge with penalty selected on the
+calibration split from $\{10^{-4},10^{-3},10^{-2},10^{-1}\}$ times the mean centered
+training feature norm squared. Error was normalized by the variance of the goal
+across canonical positions. The common source loss was the maximum of the selected
+calibration losses across checkpoints and reservoir draws, provided it was at most
+$0.70$ and no larger than the smallest source-mean error. The matched prediction
+was the fitted intercept plus a gain between zero and one times the centered ridge
+prediction. We solved the scalar quadratic for the first gain reaching the common
+loss on calibration data and used it in both evaluation domains. The independent
+source-matching criterion required mean absolute lineage-level source loss difference from the
+tuned reservoir mean at most $0.08$, with every model's mean source loss at most $0.75$.
+Pearson correlation between the target predictions and targets measures shape;
+positive gain and mean offset leave it unchanged. The unexplained error was also
+partitioned into squared mean bias, squared spread difference and
+$2\sigma_{\hat y}\sigma_y(1-\operatorname{corr}(\hat y,y))$, divided by the
+canonical target variance. The rotation-aware coordinate baseline puts rotated partners on the same
+canonical coordinate; both coordinate baselines used a Gaussian kernel of width
+two cells.
+
+\paragraph{Cue weighting and retention.}
+The wall and odour comparisons used paired seeds $23$ through $31$ at
+$80{,}000$ updates. Seeds $20$--$22$ informed the contrast directions and were
+excluded from the prespecified comparison. The score at the lag defined by each
+world is the ratio of the network's cue-sensitive forecast measure to that of
+an ideal reference. The reference used the finite subset of matched anchors,
+so its denominator and the network numerator have different sample coverage.
+A synthetic series with known memory decay gave the correct ordering across wall-cue
+conditions but underestimated the known decay. The paired comparisons therefore
+use this measure for within-world ordering. One-sided exact sign-flip tests
+with Holm correction evaluate the three registered directions. Ledger section
+98 and \path{retention_inputs/confirm_score.json} record the endpoints and
+per-network rows.
+
+\paragraph{Principal-component measurements and target-only intervention.}
+We computed the first $12$ principal component scores from the first bank.
+For a centered array of scores indexed by orbit and rotated region, three orthogonal
+components are the mean over copies at each orbit, the mean over orbits at each region
+and the remaining interaction. The shared-position and region-mean terms each
+have zero global mean. Smooth spatial energy is the squared projection onto the
+$12$ lowest nonconstant separable cosine modes of the square grid. To assess a
+particular goal, we measured its squared projection onto the full top-$12$ span and
+the cosine between the cross-covariance vectors of the centered goal with each region's
+PCA scores. The signed statistic was computed from the geometry bank independently of the held-out predictions. The
+shuffle reassigned correspondence within target regions and retained their points and
+variances. A standardized ridge prediction of shape (penalty $1$) was trained on
+the development goals of other seed labels, omitting that label across both arenas.
+The baseline used arena, log checkpoint, independent source shape, source goal
+projection and the rotated alignment based on current inputs. We report RMSE across
+held-out goals and checkpoints for each held-out training run. Goal, path, split and copy
+measurements served as repeated measures of the archived lineages.
+
+The second experiment used the eight final checkpoints and six reservoir instances,
+$24$ further goal fields per arena from disjoint Gaussian center pairs, and one
+independent evaluation set per arena. For each source split and target region we fitted
+an orthogonal Procrustes map in the top-$12$ feature subspace from paired source
+and target geometry positions belonging to the source fit split. The edit acted
+around the target mean of those same geometry positions and as the identity in
+the complementary subspace. The random-orientation control conjugated that map by a seeded random
+orthogonal matrix, preserving its spectrum and its Frobenius distance to identity.
+The same source-only fitting, calibration and scoring were used for the three
+conditions. We checked all target pair distances before and after editing (maximum
+fractional change $8.8 \times 10^{-15}$) and checked the source predictions for exact
+agreement up to numerical precision. Synthetic validation codes included equal and oppositely
+directed target features at equal source fit and known orthogonal maps. The model
+comparisons are exploratory on archived training histories.
+
+\paragraph{Manipulating predictive correspondence.}
+The new $128$-unit LayerNorm/ReLU predictor used the earlier four-direction heading square
+arena renderer. The $147$-channel sensory forecast predicted the next view, and
+four auxiliary channels predicted the first two separable cosines along each
+canonical rectangle axis three steps ahead. Each auxiliary function was standardized
+on the uniform grid. The reflected target reverses the canonical horizontal axis in
+affected regions and preserves it in regions where the targets agree. Inputs were the same pixels, movement
+signals and categorical heading across arms. Goal labels and position were absent
+from these inputs. We minimized pixel MSE plus $0.10$ times auxiliary MSE
+(zero for the sensory-only arm). Training used $1{,}000$ Adam updates at learning
+rate $0.002$, batches of $24$ paths of $24$ steps and gradient norm clipped at one.
+The first four and last three steps were excluded from the loss. Initialization
+and input streams were matched across arms. The reservoir recipe was selected
+on source-only calibration using two development draws and the earlier six recipes.
+Its width was $128$, and it used its original activation and leak.
+
+\paragraph{Matching source error for the future-feature objectives.}
+The first comparison showed better raw transfer with the shared target and
+failed the prespecified source-matching criterion. The comparison reported in Results used eight independent paired seeds per arena. Two random
+five-fold source partitions yielded ten readout fits with three folds for ridge,
+one for calibration and one for independent evaluation. Each orbit occurred once
+in calibration and once in evaluation per partition. Each model's penalty was
+selected from the earlier four on $24$ development goals. For the $24$ evaluation
+goals, we applied one gain per code to match the worst normalized source
+calibration error pooled across goals and folds, accepting common loss at most
+$0.70$. Independent banks supplied fitting, calibration and evaluation, each
+formed by averaging four banks of $128$ walks. The held-out source-matching criterion
+required mean absolute loss difference at most $0.08$, largest seed difference
+at most $0.12$, and model error at most $0.75$. Goal labels remained confined to
+the source. The median paired target error reduction before gain matching was
+$0.444$ in the quarter-turn and $0.504$ in the half-turn arena against sensory-only.
+The residual-goal assay subtracts the orthogonal projection onto the constant
+and all four auxiliary functions from each new goal.
+
+\paragraph{Geometry of the objective intervention.}
+We independently estimated full-state distances, $12$-component PCA,
+diffusion maps \citep{coifman2006diffusion} and Isomap \citep{tenenbaum2000isomap}
+on two further path banks. The primary diffusion analysis used a symmetric
+nearest-neighbor graph with locally scaled affinities, a lazy random walk and
+graph scale $12$. Isomap used graph edges at the same neighborhood size with
+Euclidean lengths, graph shortest paths and the leading positive modes of
+classical multidimensional scaling. Disconnected graphs are reported. Curved,
+patch-shuffled and cell-shuffled sheets tested spatial rank recovery. Folded and
+falsely paired sheets tested paired-position ranks. We omitted reflection-fixed cells
+when comparing corresponding with reflected positions and used signed cosines between
+corresponding one-grid-step differences. Geometry predicted goal shape from unedited states
+from a separate bank, using fixed regularization and holding out both goal
+functions and seed labels. Controls included arena, arm, source shape and
+source projections. On the common connected cases we compared the incremental
+effect of a shared-goal projection into each basis. The geometry diagnostic
+uses analyst-specified goal rotations and does not enter the readout from unedited states.
+
+\paragraph{Source-only manifold readouts.}
+For each fit split, the features of only the source fitting cells set the PCA basis
+or the eight-neighbor diffusion or Isomap graph. We retained $12$ components.
+We extended the frozen diffusion basis to each query with the Nyström formula
+for the locally scaled, lazy graph. For Isomap, the query enters the fixed
+anchor graph through its eight nearest anchors. Classical distance centering
+then extends the embedding into its fixed eigenbasis. Neither graph added
+edges between target states. A Gaussian kernel on the full features used the
+median source distance as its bandwidth. All readouts selected ridge on
+development goals and used the earlier pooled source calibration on the common
+finite splits. We required at least eight valid splits per seed. A reduction
+retained goal shape from unedited states if median loss was at most $0.025$ and no seed lost more
+than $0.05$, subject to the independent source-matching criterion. The axis analysis
+used one-grid-step horizontal and vertical differences. We averaged the signed
+cosines for source bank A with target bank E and source bank E with target bank A.
+We calculated length correlation on the same paired edges. Folded and reflected
+known-answer sheets tested the feature extensions and direction signs.
+
+\paragraph{Sensory-only and modality-conflict training.}
+We kept the same recurrent architecture and balanced-split readout protocol,
+with independent initialization seeds and new goal center pairs. Inputs were pixels, movement, the
+absolute compass, and either four local plume channels or zeros. At a plume
+the agent received a one-hot category. The background was all zeros. The
+conflict arm permuted identities in the affected regions, preserving the marginal
+distribution and the distances between odor inputs within each region.
+Next-frame training forecast the actual next received view, optionally with
+the next received plume signal. Reconstruction used the current observations.
+No positions or goal labels were prediction targets. The joint loss added
+$0.05$ times the odor MSE divided by the mean individual channel variance
+over the uniform grid. Fit, calibration and test used the same number of paths
+as the earlier balanced-split study. Reservoirs of width $128$ were tuned
+separately for each set of input channels using only source development goals.
+
+\paragraph{Rotation modes of coupled sensory histories.}
+Three independent banks per arena used $128$ trajectories per bank, $96$ steps
+each, and identical relative turn and movement streams under each rotation.
+We used the rotated absolute head direction and the actual modality observation
+at the transformed position. We discarded the first $20$ steps and kept the
+same one-step or current-time target as in training. We verified equality
+of the visual target across rotations and exact support of the conflicting
+odor target in the invariant and alternating modes. We normalized latent
+power by total centered hidden variance, and projected the alternating
+state onto the row span of the odor head using its singular vectors.
+Closed-form differences across two and four rotations checked the Fourier coefficients.
+Forecast residuals verified Eq.~\ref{eq:rotation-mode-loss} through Parseval's
+identity. Goals and their labels are absent from this analysis.
+
+\paragraph{Wall visibility and blocked movement.}
+In an asymmetric $18\times18$ arena, the seam at $x=9.5$ either blocked rows
+$3$--$16$ or rows $1$--$7$ and $12$--$18$. The visible condition supplied a
+scalar egocentric range cue at one of four levels when facing the wall segment
+within four cells. The pixel renderer and all legal locations were unchanged.
+The next range value was predicted with weight $0.05$ relative to image MSE;
+the invisible condition received and predicted a zero-valued channel. Blocked
+forward commands left the pose fixed and supplied no collision flag. We trained
+eight width-$128$ parents for $1{,}000$ updates in the open arena, then continued
+each from the same weights and a reset Adam state. The branches shared starting
+poses, commanded actions, optimizer settings and $600$-update budgets.
+We evaluated each checkpoint on two independent banks of $128$ paths of $96$
+steps and discarded the first $20$ steps. For approaches to potentially blocked
+edges, the normalized move-versus-stay forecast-error difference was the difference between next-view squared
+error for a forward step and for staying, divided by the squared difference
+between those two views. We averaged only approaches with distinguishable
+views. For each bank we averaged states by position. We compared the mean
+distance across blocked edges with that across open seam edges, normalizing
+their difference by the median distance across an adjacent pair within either
+half. We also computed the Spearman correlation across the $18$ seam pairs
+with the counterfactual shortest path in the blocking condition. Whole-grid
+partial rank associations controlled Euclidean and uniformly pose-averaged
+current input distances. We fit PCA with $12$ components, diffusion maps and
+Isomap at neighborhood size $12$ independently by bank and checkpoint. We
+averaged available banks before calculating contrasts across paired parent
+seeds. Two sets of evaluation trajectories used the same inputs within each visibility level. In one replay the paths included blocked move commands.
+In the other we replaced each such command with a stationary action, leaving
+the pose sequence valid under both dynamics and unchanged across replays.
+
+\paragraph{Source-only transfer after a wall change.}
+We froze all four saved checkpoints of the two wall visibility and movement comparisons. Four
+independent $384$-path banks of $96$ steps supplied unlabelled geometry,
+fit, calibration and evaluation, respectively. We averaged each bank's
+states by location after $20$ burn-in steps. The histories included blocked
+forward attempts in the primary analysis. A second version replaced those
+commands with waits without changing poses. Within each visibility and
+layout, each representation received the same probe tensors. The equal-width
+tanh reservoir used the same inputs. We chose its leak, recurrence radius
+and input scale from six fixed configurations using only source performance
+on development goals in two independent reservoir draws. We evaluated eight
+different draws. Each source site received a value $\exp(-0.1d)$, where $d$
+is shortest-path grid distance to a new goal in that half. The two graph
+conditions give exactly the same source labels for each goal. There were
+$24$ development and $24$ evaluation center locations in columns $5$--$9$
+and in rows blocked in both layouts. Source positions were partitioned
+twice into five folds. The fit, calibration and test folds were disjoint.
+We selected one ridge penalty on development goals, then matched evaluation
+source loss on the independent calibration bank by a gain toward the
+fit-label mean. The held-out source-matching criterion required mean paired loss
+differences at most $0.08$ and loss at most $0.75$. No target label entered
+selection, fitting or calibration. Errors are divided by the source
+variance of the goal field. Seed pairs are the replication units. For the
+target shape specific to walls, we removed the intercept and open field
+from the true wall field, and projected the prediction onto the remainder,
+dividing by its squared norm. Kernel baselines used all features with a
+Gaussian kernel or a $12$-dimensional source-only fit. Diffusion and Isomap
+used $12$ neighbors and transferred to each query independently, with no
+target-to-target edges. We retained graph failures in the denominator.
+
+\paragraph{Alternating-component perturbation.}
+We estimated the signed rotation component of position mean activity using
+the two unlabelled geometry banks and known physical counterparts. We added
+twice that component to the quarter-turn-region states of the independent test bank.
+The fit features, source state means, ridge, gain and held-out source and
+predictions in the half-turn region were kept fixed. The random-orientation controls apply sixteen seeded random
+orthogonal rotations in state space to the same edit vectors. The odor-null
+edit projects onto the null space of the model's odor readout. We evaluated
+the prespecified contrasts on archived evaluation goals and matched folds.
+This is an intervention on frozen representations and readouts.
+
+\paragraph{Disjoint goal sets and spectral perturbations.}
+We used twelve independently trained open-arena networks. Each network
+continued with transparent doorway geometry or stayed in an open arena.
+We retained the $0$, $50$, $150$ and $600$ update checkpoints, with final
+weights prespecified for transfer. Independent 384-path feature sets
+and reservoir draws calibrated on source labels repeated the six-way fit across full
+linear, twelve-PC and Gaussian readouts. The primary $24$ development and
+$24$ evaluation goal centers excluded all earlier single-goal centers.
+The second goal set contained new convex mixtures of two separated
+centers, and the third reapplied the original fields to the independently trained
+networks and path sets. The confirmatory rule required the held-out source-matching
+criterion in all twelve pairs, median improvements of at least $0.05$ on
+both target error and wall-specific coefficient, at least ten favorable
+pairs for each and one-sided seed-level sign-flip tests at $0.05$.
+
+For the spectral comparisons we fitted a full PCA basis to independent
+source position means, then expressed the calibrated coefficient of
+the full source fit in that basis. Bands were fixed at ranks $1$--$4$,
+$5$--$8$, $9$--$12$, $13$--$16$, $17$--$24$, $25$--$40$, $41$--$64$
+and $65$--$128$. We manipulated the target-side contributions only.
+Sixteen within-column permutations held the edit's norms, means and
+cross-goal inner products fixed. Projecting the full head and refitting
+a rank-12 head were evaluated separately. Cross-products of centered
+position means from two independent banks estimate stable spatial
+variance in each band. In the goal-translation sensitivity analysis,
+we held both target shapes fixed and used one common source calibration
+across the original and shifted variants. These are readout
+interventions on already recorded states, without editing the
+recurrent dynamics.
+
+From a target position $(x,y)$ to a goal
+$(x_g,y_g)$ in the source, shortest-path distance is
+\begin{equation}
+d_G((x,y),g)=x-x_g+\min_{r\in\mathcal O}(|y-r|+|y_g-r|),
+\end{equation}
+where $\mathcal O$ contains the rows open to crossing. Moving both goal centers
+three cells to the left scales the true target field by $\exp(-0.3)$ and
+preserves its shape.
+
+For a group of directions with projection $P_B$, the fitted coefficient
+vector $w$ contributes $d_B=(X_T-\bar X_S)P_Bw$ to the target predictions.
+If $p$ is the full prediction and $y$ the true target field, the change in
+squared error upon subtracting $d_B$ is
+\begin{equation}
+\lVert p-y-d_B\rVert^2-\lVert p-y\rVert^2
+=\lVert d_B\rVert^2-2(p-y)^{\mathsf T}d_B.
+\end{equation}
+The cross term makes error depend on the direction of an edit as well as
+its size. In particular, the contributions to squared error from different
+bands need not add.
+
+\paragraph{Time-resolved projections and recurrent forecast probes.}
+We aligned two straight approaches six movement commands from the
+seam and scored both headings for all blocked and open rows. In the
+common-input memory test, a blocked attempt or a wait was followed
+by twelve identical stationary observations and actions. We
+compared the difference between unedited states and projected it into the leading
+source PCs and their complement. For the test with predicted-image feedback, the first
+event image was real and subsequent images came from the previous
+forecast, clipped to the sensor's range. Controls supplied the true
+next image, the fixed event image, or a fixed within-heading row
+permutation of the real frames. The commands and absolute heading
+were supplied throughout. Row-template accuracy uses the nearest
+exact renderer frame over positions in the specified row and
+heading. Positive and negative stop templates, input equality, replay with the exact renderer frames and identifiability of the rendered frame were checked
+before interpretation. A separate path set supplied $384$ uniformly
+sampled elapsed-time states to fit PCA and Gaussian kernel PCA with
+median-distance bandwidth. Another supplied $256$ states for rank
+and twelve-neighbor recovery checks. Neither path set contains
+the displayed approach trials.
+
+\paragraph{Cross-copy geometry edit.}
+Sixteen additional goals used source-region labels only. Orbits with a labelled
+source location were excluded from testing in every region. The protected ridge
+readouts predicted position and rotation-region label from the geometry bank.
+Readout fits used $80\%$ of the orbits, with testing on the other orbits in the
+readout test bank. For a feature $h$ in a target region, we applied
+$h \mapsto h - 2P(h-\mu)$, where $P$ is the orthogonal projection onto the
+null space of the protected readouts and $\mu$ is the target-region mean from
+the geometry bank. This changes the cross-region inner products and preserves
+within-region distances. The source features and labels were fixed. We scored the
+same source fit with and without the edit. Both other-region losses were
+normalized by the mean squared source goal on the matched test orbits.
+Refitting and evaluating within the target region after applying the same
+coordinate transformation to both banks gives an independent invariance
+check. The source criterion was mean normalized error below $0.50$ over the
+new goals.
+
+\paragraph{Architecture and training.} We use the pRNN$_{\mathrm{th}}$ architecture of \citet{levenstein2024} with the following inputs and training settings:
+a layer-normalised recurrent cell, hidden size 500, truncation $T = 200$, rollout horizon $k=5$
+unless stated, observation size 147 ($7\times7\times3$), action size 5. Training uses RMSprop
+($\alpha = 0.95$, $\epsilon = 10^{-6}$) with four parameter groups at per-group learning rates
+$\lambda\sqrt{1/H}$ for $W_{\text{rec}}, W_{\text{out}}$, $\lambda\sqrt{1/(n_{\text{obs}} +
+n_{\text{act}})}$ for $W_{\text{in}}$ and $0.1\lambda$ for the bias, with bias-only weight decay;
+$\lambda = 2\times10^{-3}$, batch size 8, gradient clipped per model to norm 1, 80{,}000 steps.
+
+\paragraph{The theorem, formally.} Let a finite group $G$ act freely on the arena's positions $X$, with a
+$G$-invariant start distribution, a $G$-equivariant observation likelihood $p(o \mid x)$, and a policy
+measurable with respect to the agent's belief. If the head-direction signal $\phi$ is $G$-invariant,
+$\phi(h + g) = \phi(h)$ for every $g \in G$, then the posterior over position given any history of
+observations and movement signals is $G$-invariant, and any decoder of the member of an orbit has
+accuracy at most $1/|G|$.
+
+\noindent\emph{Proof.} The action of $g \in G$ on trajectories, $\gamma \mapsto g\cdot\gamma$, is a
+measure-preserving bijection: it fixes the invariant start distribution and the equivariant transition
+and policy, and it leaves the sequence of observations and movement signals unchanged, because
+$G$-related positions are observationally identical and $\phi$ is $G$-invariant. Histories ending at $x$
+and at $g\cdot x$ therefore induce the same input sequence, so the network, a fixed function of that
+sequence, assigns them the same state, and the position posterior is constant on each orbit. No function
+of the state separates positions in one orbit, so a decoder that must choose among the $|G|$ positions of
+an orbit is bounded by $1/|G|$. This is the belief invariance of group-invariant partially observable
+processes \citep[][Lemma~1]{nguyen2023equivariant}, specialised to a group under which every input is
+unchanged. The arena side is even, so no rotation fixes a cell and every orbit has exactly $|G|$
+positions. If the action is not free, the same posterior-invariance argument gives the conditional
+bound $1/|G\!\cdot\!x|$ on the distinct positions in each orbit, rather than $1/|G|$; a point fixed by
+all of $G$ has a singleton orbit and no positional ambiguity from that symmetry.
+The random walk used here (below) is the same at every position and heading, so it satisfies
+the condition on the policy.
+
+\paragraph{Relation to state abstraction.} Identifiability depends on the observation model,
+including the head-direction signal, the available history and the prior. A symmetry-induced
+homomorphism of a fully observed decision process \citep{ravindran2004, vanderpol2020} does not by
+itself specify which states an observer can distinguish. Causal states group histories with the
+same conditional distribution over future observations \citep{shalizi2001computational}; their
+connections to learned history representations and bisimulation provide useful reference concepts
+\citep{zhang2019causal, ferns2004, li2006}. We do not establish that the learned code equals this
+minimal sufficient representation. Our finite-horizon squared-error objective constrains conditional
+means, not complete future distributions, and does not require hidden states to discard unused memory.
+Under the theorem's assumptions, the axis and constant heading cues in the half-turn arena leave
+symmetry-related histories indistinguishable. This establishes an information bound without determining
+every distinction retained by the learned network.
+
+\paragraph{Arenas.} $18\times18$ MiniGrid arenas (324 positions) with asymmetric, half-turn and quarter-turn landmark layouts. The observational discriminability index (ODI; the Spearman
+correlation between heading-averaged observation distance and spatial distance across all pairs
+of positions) is \emph{not} matched across the three arenas, and cannot be: symmetric landmarks
+make distinct positions observationally identical, so discriminability necessarily falls with
+symmetry order. Measured over all 324 positions, $\mathrm{ODI} = 0.336$, $0.288$
+and $0.262$ for the asymmetric, half-turn and quarter-turn arenas, respectively. A fourth arena tests the result outside the square: an annulus (the $18\times18$
+grid with a central hole) carrying the half-turn-symmetric landmark layout of the half-turn arena, with six
+networks per head-direction signal.
+
+This does not confound the results, for two reasons. The central contrast, axis cue vs.\ flip cue, is made \emph{within} one arena, on the same trajectories, so the observation
+stream and its ODI are identical between the two arms; the only difference is a $4\times4$ matrix
+on the heading block. And across arenas, ODI does not predict the readout: under the four-direction heading cue,
+position-identity decoding accuracy (orbit-held-out decoder, original networks) is $0.981$, $0.978$ and $0.984$ for the asymmetric, half-turn and quarter-turn arenas, respectively, with the least discriminable arena scoring highest; three arenas are too few for a correlation, so we report the values only. Trajectories:
+10{,}000 per arena, 200 steps, random start position and heading. The policy is a fixed-probability
+random walk (forward $0.60$, turn left $0.15$, turn right $0.15$, stop $0.10$), identical at every
+position, heading, and arena; nothing about it depends on which fundamental domain the
+agent occupies, which is what makes it measurable with respect to the agent's belief (Theorem). The prediction horizon $k$ is the number of future views predicted at each step: after each step the network is run $k$ steps forward with a zero view and the true movement signals, and its predictions are scored against the next $k$ views.
+
+\paragraph{Heading cues.} The heading block of the action vector is left-multiplied
+by a fixed $4\times4$ matrix: identity (four-direction heading cue); $\tfrac12(I + P^2)$ where $P$ is the
+cyclic shift (axis cue); the block-averaging matrix pairing $\{E,S\}$ and $\{W,N\}$
+(flip cue); and $\tfrac14\mathbf{1}\mathbf{1}^\top$ (constant heading cue). Column sums are
+preserved, so activation magnitude is unchanged. Entropies under a uniform heading prior are
+$2, 1, 1, 0$ bits.
+
+\paragraph{Ensemble training.} All networks sharing a computation graph (arena, signal and seed
+all leave it unchanged; the horizon $k$ does not) are trained as a single batched job, which lowers every per-model matrix multiply to one batched multiply and makes the number of GPU operations independent of the number of models. Forward passes are bit-exact against separate runs; gradients are
+bit-exact with noise disabled and agree to $2.3\times10^{-10}$ absolute with the production noise
+on (reordering of floating-point sums in batched multiplies). Per-model gradient clipping, the four-group RMSprop and the
+sum-of-per-model-means loss are all preserved; each is checked against the reference
+implementation by test.
+
+Ensemble sizes differ across analyses, and Table~\ref{tab:provenance} gives each.
+
+\paragraph{Position-identity decoding accuracy.} Hidden states are collected over 20{,}000 raw timesteps (no
+per-position averaging); repeated visits to one position therefore contribute multiple, slightly
+different rows. Orbits are $\{x, \rho^2x\}$ under the $180^\circ$
+rotation (or the four-position orbits in the quarter-turn arena where stated); the arena side is even, so no rotation
+has an integer fixed point and every orbit has exactly $|G|$ cells (162 orbits in the half-turn arena, 81 in the
+quarter-turn arena). Each state is labelled by which position of its orbit the agent occupies, that is, by its
+fundamental domain, and the decoder must report that label. Labels are balanced. For the asymmetric control, the half-turn pairs serve as evaluation groups.
+In the \emph{orbit-held-out decoder}, every row from an orbit's positions is assigned to the same split, regardless of how many visits each contributed, and cross-validation splits hold out whole orbits, so the
+decoder must generalise the distinction between paired positions rather than memorise orbits or exploit a
+repeated visit to the same position appearing on both sides of a split. We report the accuracy of a
+logistic decoder, together with the $R^2$ of ridge decoders for the raw position and for the position
+within the fundamental domain. Codes that separate paired positions also carry the within-domain coordinate linearly ($R^2_{\text{domain}} = 0.916$ under the four-direction heading cue in the half-turn arena), and quotient codes carry only it, so the check that a code still represents space is $\max(R^2_{\text{raw}}, R^2_{\text{domain}})$.
+
+Holding out orbits is not enough when the code carries the identity of a trajectory. A trajectory
+stays in one half of the arena for long stretches (the agent is in the same fundamental domain $25$ steps later
+with probability $0.797$), and a recurrent state carries a fingerprint of its own history, so a decoder can
+learn which trajectory a state came from and carry that trajectory's usual label to held-out orbits.
+The standardiser is fit on the training fold only. The excess above chance comes from trajectory
+identity. Two codes with no position information at all, a one-hot trajectory label and a
+slowly drifting random vector per trajectory, read $0.771$ and $0.871$ under the orbit-held-out
+decoder. Untrained networks whose rotated hidden states are identical read $0.550$--$0.584$. The \emph{path-held-out decoder} therefore also holds out trajectories. Trajectories and orbits are each split into two halves; the decoder is trained on one trajectory half restricted to one orbit
+half and tested on the other trajectory half restricted to the other orbit half, and accuracy is
+averaged over the four assignments. Under the path-held-out decoder the two position-free codes read $0.500$ and
+$0.483$, and the untrained networks $0.488$--$0.500$. Table~\ref{X-tab:phase} and Figs.~\ref{X-fig:matched} and~\ref{X-fig:foldmap}a use the path-held-out decoder on the replicate sweep. The other estimates of position-identity decoding accuracy in the paper come from the orbit-held-out
+decoder on the original networks. On quotient codes in the replicate sweep, that decoder reads
+$0.02$--$0.04$ above the leak-free value ($0.540$ against $0.501$ under the axis cue in half-turn arena), so
+we compare values only within one decoder, and the Results name the decoder behind every value.
+
+The path-held-out decoder has low power for weak signals. On the asymmetric arena networks, where paired positions are decodable, we
+flipped each label with probability $0.446$ in training and test alike, which leaves an
+expected accuracy near $0.55$; it read $0.505$--$0.514$ ($n = 4$ networks). A reading near
+$0.5$ is therefore not, by itself, evidence that states are identical for identical input histories. Nor is a small departure from $0.5$
+evidence against it: on codes whose rotated states are identical, it reads between $0.477$ and
+$0.507$ across trajectory samples (untrained networks, and networks trained with the axis cue or the constant heading cue in both symmetric arenas). The evidence is the input identity.
+Under the axis cue and constant heading cue in the half-turn arena, a trajectory replayed from the position a half-turn from its start, with the same egocentric actions, produces identical views and identical encoded
+actions, and from the same initial state identical hidden states (largest difference $0.000$ in every trained network, $n = 10$ per signal). The same holds for the
+half-turn in the quarter-turn arena ($n = 8$ per signal). The trajectory
+generator is itself symmetric under the half-turn (start cell and heading uniform, actions independent
+of position), so the states at a position and at its rotation partner follow the same distribution, and no
+decoder can exceed chance in expectation. All networks are decoded on one sample of trajectories, so
+the one-sample tests against a floor take the network as the unit and do not include trajectory
+sampling.
+
+\paragraph{Delayed reconstruction.} To test an objective that needs memory without prediction, the
+target at step $t$ is the view at step $t-d$ ($d = 1$ or $3$, $k = 0$), so the network must hold a past
+view but never infers one it has not seen. Data, signals,
+seeds and training are those of the half-turn arena sweep ($n = 6$ per signal and delay); for $t < d$ the target
+is the first view. Map quality is the spatial representational similarity, the correlation between
+neural and Euclidean distance (Supplementary Information): $0.164$--$0.180$ across signals and delays,
+against $0.243$ for untrained networks in the same arena ($n = 5$). Position-identity decoding accuracy, with trajectories held out, is $0.500$--$0.506$ for every signal at both delays.
+
+\paragraph{Position relative to the start of an episode.} Folded networks cannot report which
+fundamental domain the agent occupies, but they can carry a label that the symmetry leaves unchanged:
+whether the agent is still in the domain in which the episode began. We decoded
+$z(t) = \text{domain}(t) \oplus \text{domain}(0)$ with a logistic model under cross-validation grouped by episode and balanced class weights, and report balanced accuracy
+(chance $=0.5$ regardless of $z$'s base rate) as a function of the time since the episode started. Raw
+accuracy cannot be used here: under a random walk, $P(z=1)$ rises from about $0.08$ near episode start
+to about $0.46$ by $100+$ steps purely from position continuity, independent of the hidden state, so a
+majority-class-only classifier scores about $0.93$ at $0$--$10$ steps with no information from the code.
+For $n=10$ seeds each of \textit{learned}, axis cue and constant heading cue in
+the half-turn arena, balanced accuracy is nominally above chance (Wilcoxon signed-rank against $0.5$, exact two-sided,
+uncorrected) at every time bin tested for all three signals, decaying from
+$0.66$--$0.74$ near episode start toward the across-episode baseline ($0.52$--$0.53$) by
+$100+$ steps. The effect at the longest bin is markedly weaker for \textit{learned}
+($p=0.049$, at the edge of detection) than for axis cue/constant heading cue ($p \le 0.0098$),
+though none actually falls to non-significance. The label $z$ is unchanged when a trajectory is
+turned by a half-turn, so decoding it does not conflict with an exact state equality on rotation-matched paths: it reads whether
+the agent is still in the half of the arena where the episode began, a property of the path rather
+than of the absolute position. The network keeps this relative frame for a window after an episode
+starts, and the frame attenuates toward the steady-state floor rather than vanishing at the first step
+or never appearing at all.
+
+\paragraph{Geometry of the code.} For each network we averaged the population state at every arena cell
+and computed geodesic distances between those states on a nearest-neighbour graph. We asked which metric
+these distances reproduce better: the arena's own metric $d_X$, or the quotient metric
+$d_{X/G}(x,y) = \min_{g \in G} \lVert x - g\!\cdot\!y \rVert$. Fit is Kruskal stress-1 at the best scale. In
+the half-turn arena, the code trained with the axis cue fits the quotient metric at stress $0.190$ and the arena metric at
+$0.468$; the code trained with the four-direction heading cue fits the arena at $0.097$ and the quotient metric at $0.485$. Because quotient
+metric is never larger than the arena metric, a code whose distances stop growing at long range would favour
+it for a reason unrelated to symmetry; a sham group of the same order, a translation by half the arena, which
+shortens distances as the half-turn does, controls for this. The code trained with the axis cue prefers the true symmetry
+over the sham by $0.343$, and the codes that separate paired positions prefer neither. Assigning each
+network to whichever of $d_X$, $d_{X/G}$ and $d_{X/C_4}$ fits best, $103$ of $112$ networks are assigned by
+their signal alone; eight of the nine exceptions are the axis cue networks in the quarter-turn arena, fitted
+better by $X/C_4$ although the decoder places them just under the half-turn ceiling ($0.472$). A larger group
+always compresses a code more, so the stress comparison is biased toward it in this nested case; no claim rests
+on the geometry where it and the decoder disagree. In a nonlinear Isomap embedding, a position and its
+paired-position lie at $0.17$--$0.18$ of the distance between a random pair under the axis cue, against
+$0.85$--$0.89$ under the four-direction heading cue (Supplementary Information).
+
+\paragraph{Single units.} A unit's rate map is its mean activation at each arena cell. A field is a contiguous region above $50\%$ of the unit's peak rate covering at least $3$ cells; a unit is a place cell if its Skaggs spatial information is at least $0.3$ bits per unit of activation and it has at least one field. Directional tuning is summarised by the strength of one-peaked ($m_1$) and two-peaked ($m_2$) modulation of the tuning curve over the four headings, the amplitudes of its first and second circular harmonics relative to its mean. The two-peaked share of a unit's tuning is $|F_2|^2/(|F_1|^2+|F_2|^2)$, averaged over units with $m_1 + m_2 > 0.10$ (about $409$ of $500$ per network under the axis cue in the asymmetric arena). The example rate maps of
+Fig.~\ref{X-fig:matched}b come from one network of the replicate sweep per condition (seed 20): we stored
+the $40$ units with the highest spatial information, computed for each the Pearson correlation $r$ between
+its unsmoothed rate map and the map turned by a half-turn (by a quarter-turn for the fourfold value), and
+show the three place cells whose $r$ lies closest to the median of the $40$ ($36$ to $40$ of the $40$ are
+place cells in every condition). The symmetry index of Fig.~\ref{X-fig:recordings}a is the same correlation
+computed on smoothed maps of all units, so the two are not directly comparable.
+
+\paragraph{Isotypic spectrum.} Each unit's rate map is decomposed into the four characters of
+the quarter-turn arena; $P_k$ is the normalised power in character $k$, $\sum_k P_k = 1$, and $P_1 = P_3$ for real
+maps. $\mathrm{RA} = P_0 - P_2$ and $\mathrm{odd} = P_1 + P_3$.
+
+\paragraph{Readouts on frozen codes.} Readouts are trained on the hidden states of frozen networks,
+standardised on training states only. \emph{Goal transfer} (replicate sweep and learned-signal networks): the target is a Gaussian goal field (width $3$ cells)
+on the within-domain coordinate, placed in one fundamental domain and zero in the others, and a ridge
+readout is trained on states from all domains. The spread into domain $k$ is the mean prediction in
+domain $k$'s goal region over the mean prediction in the goal's own region. Training and test states are disjoint in trajectories and in orbits (two halves of
+each, four assignments, three random splits). \emph{Value learning} (replicate two-room networks, $n = 8$ per arrangement): a linear TD(0) value function on standardised
+states ($\gamma = 0.9$, step size $0.1$ divided by the number of units), rewarded while the agent is in a
+$3\times3$ goal zone of room A, trained on $1{,}000$ trajectories presented once each. On $200$ held-out
+trajectories, room discrimination is the AUC of value for the goal zone against the matching zone of
+room B, the within-room control is the AUC for the goal zone against cells of room A at least three
+cells away, and criterion is the first evaluation with AUC $\ge 0.8$. The value carried into room B is
+$(\bar V_{B} - \bar V_{\mathrm{far}})/(\bar V_{A} - \bar V_{\mathrm{far}})$ over the two zones and the
+far cells. Interference is the peak within-room AUC minus its final value. The masking test skips every
+TD update at a room-B state. The lesion silences the heading block of the action input on a fraction
+$p$ of steps ($p = 0.5$ or $1$) at test time, in networks trained with an intact head-direction signal. Repetition and room decoding
+under full silencing (Results) use the replicate cue-sweep networks trained with no cue ($n = 6$ per arrangement).
+
+\emph{Navigation in closed loop} (replicate sweep): a readout steers
+the agent toward a goal cell. For each action, a ridge regression from the hidden state predicts
+$\gamma^{d}$, where $d$ is the distance to the goal after that action ($\gamma = 0.9$), and the agent takes
+the action with the largest prediction. The view is shown on every sixth step, on which the agent stops;
+on the five steps between, the view is replaced by zeros, the input the networks receive during their own
+five-step rollout, and the readout chooses the action. Readouts are fitted on $90$ random-walk
+trajectories and the same trajectories turned by each rotation and tested on $30$ held-out ones. Each of $50$ starts is run
+together with its three rotated starts, from one shared initial state ($200$ trials per network, $60$
+decisions each). A trial is scored by where it ends: at the goal, at one of the goal's rotation partners, or
+at none of them. With these symmetric starts a agent using the quotient code reaches the goal and its rotation partners equally
+often by construction. On ground-truth codes, a readout of the true state ends at the goal in $0.97$ of
+trials, a memoryless policy on the current view and the head-direction signal in $0.07$, and random actions in $0.025$. A second test steers the agent to one goal and then, with a second readout, to another; its design, ground truth and prespecified predictions are in the Supplementary Information.
+
+\paragraph{Kernel theory.} The kernel is linear on position-conditioned mean states (the mean hidden
+state at each cell visited at least $8$ times), $K(x,x') = h(x)\cdot h(x')/D$, with positions drawn
+uniformly from cells whose orbit is complete. Eq.~4 of \citet{canatar2021} gives the generalisation error
+of kernel ridge regression from the kernel's eigenvalues and the target's power in each eigenmode. The
+ridge is set to $10^{-3}$ times the mean of $K(x,x)$ and the label noise to zero, so nothing is fitted.
+The share of variance that differs between paired positions is the part of the centred sum of squares of the
+mean states that lies outside the $G$-invariant subspace (each state minus the mean over its orbit),
+divided by the total; both are computed as products between two independent halves of the trajectories,
+so that noise in the mean states does not inflate the share. The number of training positions needed,
+$P^*$, is the value of $P$ at which the relative error first reaches $0.1$ (log--log interpolation). The
+gain from imposing invariance on a code is $P^*$ for the code divided by $P^*$ for the same code with
+each mean state replaced by the average over its orbit.
+Measured curves draw $P = 2$ to $512$ training cells with replacement ($20$ draws per $P$). For the frozen-code intervention we compared the stored unedited and
+orbit-averaged fits on the same four-direction heading network and target at $P=16$. For the
+fourfold and twofold arenas, all eligible stored networks were included. We report
+mean normalized error and verify the direction in each network at relative ridges
+$10^{-3}$ and $10^{-5}$. Error is measured over the eligible cells. A fit passes
+when the mean absolute $\log_{10}$ difference between the predicted and the measured curve is smaller
+than for each of $20$ shuffles of the eigenvalues. At a near-ridgeless $10^{-5}$ the theory passes $495$
+of $592$ fits, and $206$ of $296$ for the goal confined to one domain. For TD, the projected fixed point is the
+least-squares TD solution on the states of the TD readout.
+
+\paragraph{Offline replay.} Offline rollouts follow \citet{levenstein2024}: the network is driven by
+its own predicted observation and a random-walk action sequence. Coverage and
+sequenceness decode position with a ridge readout fit on waking states, in raw arena coordinates and,
+separately, in the fundamental domain; coverage is the number of distinct cells a rollout visits over
+the number a waking path of equal length visits. These rollouts pass the heading to every network as a
+one-hot code, including networks trained on an encoded heading. The replicate analysis passes the heading through each network's own head-direction signal,
+decodes the within-domain cell with a multinomial classifier and the domain with a binary classifier, both
+fit on waking states of training paths, and divides the within-domain coverage of offline rollouts by
+that of held-out waking paths; domain confidence is the mean $|p - 0.5|$ of the domain classifier. Passing
+the heading as a one-hot code instead changes the mean within-domain coverage of a signal by at most
+$0.010$ and its mean domain confidence by at most $0.007$ (single networks: $0.023$ and $0.015$). Before any network was scored, a rollout whose within-domain coverage is below $0.25$ of the waking coverage was declared a rollout that does not move. The ridge readouts were also run on the replicate networks and scored against decoded held-out waking paths. The reference waking path of the first replay analysis is a single path, the same for every network.
+
+\paragraph{Room mazes: construction.} Two (or four) closed $6\times6$ rooms with identical landmarks
+open onto one corridor. Rendering every room-interior cell and heading and comparing the images across rooms
+gives zero mismatch ($0$ of $144$ pairs with two rooms, $0$ of $432$ with four), so inside the rooms every view
+occurs at the matching spot of every room. A network's repetition score is the median, over its $100$ most
+variable units, of the Pearson correlation between a unit's mean activity map in one room and in the other,
+over matched room-interior cells visited at least five times in both rooms. Room identity is decoded from
+room-interior states only. Every translation network differs from every rotation network in repetition,
+room decoding and within-room $R^2$ ($0.95$ and $0.79$; Mann--Whitney $p = 1.6\times10^{-4}$, the floor for
+$8$ against $8$).
+
+\paragraph{Room mazes: the corridor.} The corridor breaks the symmetry in two ways, so the room mazes test the
+principle empirically rather than instantiating the theorem. First, every door opens onto one shared junction,
+and a room at either end of the junction's span sees it truncated on one side; once the forward view reaches
+the junction, the difference is visible (largest single-channel pixel difference $5/255$). Second, the two-room
+corridors differ in length: the translated rooms are joined by a direct link of $27$ cells, and the rotated
+rooms by a link of $57$ cells that runs around three edges of the arena. A longer corridor could let memory of
+the transit, rather than the head-direction signal, carry the room's identity into the room. Decoding by time
+since entry argues against this (Table~\ref{tab:rooms}). Under translation, decoding is highest just after
+entry and decays to chance within about ten steps. Under rotation it is lowest just after entry and rises to
+its ceiling, the opposite of what a corridor memory predicts and what a network that needs a few steps of
+movement to resolve the room would show. The corridor trace makes the translation value a slightly
+conservative estimate of state sharing across the orbit and does not touch the rotation result.
+
+\paragraph{Room mazes: decoding the room.} A decoder trained and tested on states from the same paths can win
+by recognising the path, because a path stays in one room for long stretches. The main text therefore uses
+replicate networks ($n = 8$ per maze) decoded with whole paths held out and local position balanced between
+rooms, and compares them with reference codes that carry no room information, analysed on the same states
+(Table~\ref{tab:rooms}). After the entry bin, the two-room translation networks still exceed a memoryless code
+($+0.044$ in steps $3$--$9$ and $+0.016$ from step $10$; Wilcoxon $p = 0.0078$ each), so a small trace of the
+last entry persists. In the four-room maze, a declared test, held-out-path decoding within $0.25 \pm 0.01$, was
+inconclusive ($0.238$, every network below $0.25$), because a code with no room information reads
+$0.235 \pm 0.015$ over $32$ samples of paths; we therefore compared the networks, post hoc, with reference
+codes. In the first steps after entry the four-room networks decode the room above a memoryless code in every
+network ($0.273$ against $0.236$).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Room decoding in the room mazes, by code and decoder (two rooms: chance $0.5$; four rooms: chance
+$0.25$). Replicate networks, $n = 8$ per maze, unless marked as original.}
+\label{tab:rooms}
+\begin{tabular}{@{}p{0.18\textwidth}p{0.18\textwidth}p{0.33\textwidth}p{0.20\textwidth}@{}}
+\toprule
+maze & code & decoder & room decoded \\
+\midrule
+two rooms, translation & networks & paths held out, all room states & $0.497$ \\
+ & networks & paths held out, steps $0$--$2$ / $3$--$9$ / $10+$ after entry & $0.645$ / $0.506$ / $0.477$ \\
+ & memoryless code & paths held out, steps $0$--$2$ / $3$--$9$ / $10+$ & $0.473$ / $0.462$ / $0.461$ \\
+ & networks & two decoders that share paths & $0.512$, $0.509$ \\
+ & original networks & nearest neighbour at seen positions & $0.515$ \\
+two rooms, rotation & original networks & steps $0$--$1$ / $2$--$4$ / $5$--$9$ / $10+$ after entry & $0.71$ / $0.92$ / $0.98$ / $0.99$ \\
+four rooms, translation & networks & paths held out & $0.238$ \\
+ & memoryless code & paths held out & $0.228$ \\
+ & path-identity code & paths held out & $0.244$ \\
+ & networks / original & generalising decoder & $0.260$ / $0.262$ \\
+ & networks / original & nearest neighbour & $0.264$ / $0.268$ \\
+ & memoryless code & generalising / nearest neighbour & $0.247$ / $0.261$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The entry-conditioned accuracy in Table~\ref{tab:rooms} averages over room entries without requiring that the corridor junction was observed. It therefore includes histories on which room identity remains unknowable. The high early retention in Fig.~\ref{X-fig:overfold} instead conditions on the history ceiling and measures lag from the last distinguishing input, not from entry. The two accuracies have different denominators and clocks; they are not competing estimates of the same memory.
+
+\paragraph{Graded-cue sweep.} Room B's views carry a tint $\epsilon$ against fixed per-pixel Gaussian
+noise ($\sigma = 0.05$), so a single view separates the rooms with $d' = \epsilon\sqrt{N}/\sigma$ for
+$N$ view pixels; eight nominal levels span $d' = 0$ to $3$, with $n = 8$ networks per level.
+Training reads views from a store that holds them as 8-bit integers ($\mathrm{round}(255\,o)$), so
+the tint a network trained on is $\mathrm{round}(255\epsilon)/255$ and the effective training cue is
+$d'\,\mathrm{round}(255\epsilon)/(255\epsilon)$: the nominal levels $0$, $0.43$, $0.86$, $1.29$, $1.71$,
+$2.14$, $2.57$ and $3.00$ train at $0$, $0$, $0.95$, $0.95$, $1.90$, $1.90$, $2.85$ and $2.85$.
+Evaluation renders views in floating point with the nominal tint. We report the sweep against the
+effective training cue, and the paired difference between the two nominal levels of each effective
+level isolates the evaluation cue. A replicate sweep ($6$ seeds
+per nominal level, $12$ networks per effective level) was decoded with whole paths and local cells held
+out. To separate learned from
+input-driven room information, networks trained with no cue were evaluated with the cue at $2/255$, and networks trained with the cue at $2/255$ were evaluated without it.
+
+\paragraph{Statistics.} Contrasts between groups of networks are two-sided exact Mann--Whitney $U$ tests on per-network values, and paired contrasts within networks are exact Wilcoxon signed-rank tests, unless stated otherwise. Other tests are named where they are used: one-sample $t$-tests against a chance floor, an $F$-test across three arenas for the orbit variance under silencing, and Spearman or Pearson correlations. The planned contrasts are axis cue vs.\ flip cue within each arena, at
+$n = 10$ per cell for the asymmetric arena and the half-turn arena and $n = 8$ for the quarter-turn arena; at $n = 10$ vs.\ $10$ the exact two-sided
+floor is $2/\binom{20}{10} = 1.1\times10^{-5}$, and a $p$-value at that floor indicates complete
+separation (every network in one group above every network in the other). Bonferroni correction
+across the three planned arena contrasts is applied where stated. Secondary experiments carry
+their own $n$: the prediction-horizon and noisy-signal sweeps use $n = 6$ per cell (floor
+$0.00216$), the isotypic re-run $n = 5$ (floor $0.0079$). Accuracies of quotient codes are compared
+to their $1/|G|$ floor by a one-sample $t$-test. No results were
+excluded; models failing a criterion are reported as such rather than dropped.
+
+\paragraph{The exact ceiling.} Views and movement signals are deterministic functions of the state (cell,
+heading and room) and the action, so the posterior over states given the history of inputs can be computed
+exactly by a forward filter over the enumerated states, under the random-walk policy and the uniform start
+of the training data. The ceiling for a label (the position within an orbit, or the room) is the expected largest
+posterior probability of the label at each step, averaged over $2{,}000$ sampled paths of $200$ steps. The
+filter was validated on a toy arena with an exact half-turn symmetry and no heading signal (ceiling $0.500$
+at every step) and on one with a unique landmark (ceiling $1.000$). Training added input dropout and
+hidden-state noise, which the filter does not model, so the ceiling is an upper bound.
+
+\paragraph{Retention and its lag.} A room step is silent when the rendered view and the movement signal at
+the state equal those at the matched state of the other room; the lag is the number of steps since the last
+step that was not silent. The corridor arms render identically in both arrangements and so count as silent:
+the lag clock starts at the junction view, not at room entry. Retention at each lag is room decoding with the
+path-held-out decoder, on steps where the ceiling is at least $0.99$, scaled between a memoryless code run
+through the same pipeline and the ceiling; the decoding half-lag is the lag at which this scaled value
+first falls below one half. The forecast benefit of knowing the room is the expected reduction in the
+squared error of the next $k = 5$ views when the Bayes-optimal predictor knows the room, against one that
+holds the room at its prior on steps with no identifying input, conditioned on the actual future movement inputs as in the
+network's own rollout; it is reported relative to the networks' converged loss and is an upper bound.
+The payoff comparison sets this against the room report. Per knowable step, a report kept at rate $p$ can
+lower its loss by at most $p \ln 2 / r$, where $r = 0.753$ is the fraction of training steps inside a room,
+against $V = 2.18\times10^{-5}$ for prediction ($0.061$ of the converged loss); at $p = 0.008$ the ratio is
+$338$. Both are bounds on loss reduction, not measured gradients.
+
+\paragraph{Saved-network reanalysis and exact-observer calibration.} The position-balanced
+reanalysis uses the same eight saved translation networks and the retention estimator described above.
+For the exact-observer calibration we simulated $200$ paths of $1{,}000$ steps per condition with a common
+path seed. The cue that identified side was supplied as input and excluded from the prediction targets. The reported delay uses the first prediction step before
+the payoff observation. The timing and feature calibrations are calculated at the declared world
+parameters and do not supply uncertainty across independently sampled path sets.
+
+\paragraph{The room-difference subspace.} For each network, paths that passed the junction were paired with the
+same action sequence entering the other room; the room-difference subspace is spanned by the principal
+directions holding $95\%$ of the variance of the difference between paired states over lags $0$ to $30$.
+Ablation projects this subspace out of the hidden state at every step from the last informative step on,
+inside the network's own forward pass; the control projects out a random subspace of equal dimension and
+variance, orthogonal to it. For the ablation result, the room decoder is refitted separately on each condition's states, with whole paths held out. A decoder fitted on intact states is also reported; the state-swap analysis uses this fixed decoder (Supplementary Information).
+
+\paragraph{Retrained controls.} Two-room translation networks were retrained from the initial weights of
+the original networks (seeds $20$ to $25$), each arm differing from a same-seed baseline in one change, as
+verified by unit tests: (i) an added loss, weight $1$, on a linear readout of the room from the hidden
+state at every room-interior step; (ii) training paths and truncated backpropagation of $600$ steps instead
+of $200$, with $96$ loss positions per path instead of $32$, so that loss positions per step are unchanged;
+(iii) the loss of (i) kept on a random fraction $p$ of room-interior steps ($p = 0.008$, $0.04$, $0.2$) and
+divided by the count of all room steps, so that the expected report gradient scales with $p$. Arm (iii)
+was trained in one ensemble with reruns of the baseline and of (i).
+Training ran on one L40S GPU; all arms were evaluated on the same $200$-step data.
+
+\paragraph{Door analysis.} The states were $120{,}000$ room states after the junction with a ceiling of at
+least $0.99$, read from the stored paths in a fixed order. Each state was scored $1$ if the path-held-out
+decoder named its room and $0$ otherwise, minus the same score for the memoryless code on the same state
+and folds. Near states lie within two cells of a door, far states five or more. The near-minus-far
+difference was computed within strata of exact lag and number of moves since the informative input, weighted
+by the smaller count of each stratum, for each network, and tested across networks with the Wilcoxon
+signed-rank test. Validation codes recovered a known synthetic door effect ($0.491$) and a known synthetic effect of the
+realized future ($0.511$). The confirmation used the retrained baseline networks of two runs (seeds $20$ to
+$25$ each; Wilcoxon $p = 4.9\times10^{-4}$), which share initial weights with the original networks; its
+predictions were fixed before the analysis.
+
+\paragraph{Tests behind the Results.} Statistical tests and additional controls are given below. \emph{Matched pair:} in the half-turn arena every flip cue network
+scores above every axis cue network (Mann--Whitney $U = 0$, $p = 1.1\times10^{-5}$, the floor for $10$
+against $10$; $p = 3.2\times10^{-5}$ after Bonferroni correction across the three arenas); in the asymmetric
+arena two do not differ ($\Delta = -0.001$, $p = 0.39$). \emph{Ceilings:} constant heading cue in the
+quarter-turn arena reads $0.248$ against the $1/4$ ceiling (one-sample $t(7) = -1.36$, $p = 0.22$, $n = 8$). Read
+with a half-turn decoder, the code trained with the constant heading cue of that arena seems to carry no spatial information, yet
+position within one quarter of the arena is decodable from it ($R^2 = 0.646$, minimum $0.535$, $n = 4$ networks
+of a first quarter-turn sweep). \emph{Similarity of mean states at rotation partners:} the cosine between states at rotation partners is higher under
+axis cue than under the flip cue in every network ($U = 100$, $p = 1.1\times10^{-5}$). \emph{Silencing:} silencing sets the heading block of the action input to zero, at test time, in networks trained with the four-direction heading cue; the unsilenced network is labelled intact in Fig.~\ref{X-fig:lesion}. The map of the quotient of the arena is measured as the variance of each unit explained by the orbit the agent is in, averaged over units, and reported as a change from the unsilenced network. It falls by $37.6\%$, $30.9\%$ and $38.1\%$ in the asymmetric, half-turn
+and quarter-turn arenas; the falls are not identical ($F = 10.78$, $p = 0.002$) but are not ordered by
+symmetry (asymmetric against quarter-turn, $U = 15$, $p = 0.61$; half-turn against quarter-turn, $U = 24$,
+$p = 0.010$). Position-identity decoding accuracy under full silencing is higher in every asymmetric-arena network than in
+every symmetric-arena network ($U = 60$, $p = 2.5\times10^{-4}$, $n = 6$ against $10$). The partial-silencing panel (Fig.~\ref{X-fig:lesion}c) uses the original two-room networks on a separate evaluation trajectories, on which their intact rotated-room repetition is $-0.198$ (against $-0.080$ in Fig.~\ref{X-fig:rooms}a). With the signal silenced on every step in two rooms, a value readout still discriminates positions within a room (area under the ROC
+curve $0.943$). \emph{Learning:} under rotation the TD readout reaches criterion after $3.5$ episodes on
+average; under translation no network reaches it ($0/8$). Its within-room control reaches $0.976$ and $0.997$
+under translation and rotation. The projected TD fixed point predicts the value carried into room B ($0.999$
+against a measured $1.001$ under translation; $-0.125$ against $-0.092$ under rotation). The interference fall
+differs between arrangements (Mann--Whitney $p = 0.0047$, $n = 8$ each), and blocking room B reduces it in every
+translation network (Wilcoxon $p = 0.0078$). The effect of full silencing on room discrimination (rotation $0.521$, translation
+$0.499$) separates the two arrangements completely ($p = 1.6\times10^{-4}$, $n = 8$ each); silencing half of the steps has a
+smaller effect (rotation $0.938$ on average: seven networks end above $0.99$, and one ends at $0.52$ after reaching criterion at episode $5$). \emph{Spectrum:} axis cue needs fewer
+training positions than four-direction heading cue in every network ($p = 1.1\times10^{-5}$); flip cue needs $35.8$
+(predicted $36.6$) and constant heading cue $29.6$ (predicted $29.9$). \emph{Navigation:} the four-direction heading cue agent
+beats untrained networks ($0.904$ against $0.50$, $n = 10$ against $4$, $p = 0.002$); under the constant heading cue in the
+quarter-turn arena agent ends at each of the four positions in the orbit equally often ($0.123$ each). \emph{Single units:}
+under the axis cue in the half-turn arena $93.1\%$ of units have a symmetry index above $0.8$ (median $0.94$);
+under the four-direction heading cue, $54.3\%$ score below $0.2$, so the index can return the negative answer. \emph{City-block
+maze:} the same-orientation correlation exceeds the orthogonal one in all $8$ networks (Wilcoxon $p = 0.0078$).
+
+\section*{Data and code availability}
+
+The novel-goal scoring code is in
+\path{project5_symmetry/analysis/novel_goal_transfer}. Source hashes, settings
+and per-goal outputs are in \path{outputs/environment_memory/novel_goal_transfer}.
+Experiment ledger section 146 records the two assay designs and verification.
+
+The diffusion analysis and its known-answer results are in
+\path{outputs/environment_memory/checkpoint_manifold} (ledger section 147).
+The matched-source and realignment analyses are in
+\path{project5_symmetry/analysis/pca_copy_transfer}, with source-bank features,
+goal definitions, keyed predictions and verification in
+\path{outputs/environment_memory/pca_copy_transfer} (ledger sections 148 and 149).
+The objective experiments, graph analyses, residual-goal diagnostic and source-only manifold readouts use code in
+\path{project5_symmetry/analysis/correspondence_objective} and artifacts in
+\path{outputs/environment_memory/correspondence_objective} (ledger sections 151--154).
+The sensory-only experiments and the coupled-path rotation analysis use
+\path{project5_symmetry/analysis/sensory_correspondence}, with outputs in
+\path{outputs/environment_memory/sensory_correspondence} (ledger sections 155--156).
+The wall visibility and passability factorial uses
+\path{project5_symmetry/analysis/wall_manifold}. Checkpoints, replay banks' state
+metrics, seam-pair distances, control results and rebuild provenance are in
+\path{outputs/environment_memory/wall_manifold} (ledger section 157).
+
+The wall-goal comparison, independent geometry diagnostics and archived sensory
+edit use \path{project5_symmetry/analysis/wall_goal_transfer}. The corresponding
+banks, per-goal scores, code settings and reconstructions are in
+\path{outputs/environment_memory/wall_goal_transfer} (ledger section 158).
+
+Independent doorway checkpoints, source-error matching, principal-component interventions and matched
+trajectory probes are in \path{outputs/environment_memory/wall_directions}.
+Generators are in \path{project5_symmetry/analysis/wall_directions}
+(ledger section 159). The records include the single-goal confirmation,
+forecast-template scores and projection fidelity checks.
+
+The input-free doorway experiment is recorded in ledger section 160.
+Checkpoints, decoded states, validation, conditional-mean controls and
+figure provenance are in \path{outputs/environment_memory/doorway_replay},
+with code in \path{project5_symmetry/analysis/doorway_replay}.
+
+The value-correction experiment (ledger section 161) includes task fields,
+labeled and held-out cells, predictions and verified scores in
+\path{outputs/environment_memory/direction_flexibility}. Code is in
+\path{project5_symmetry/analysis/direction_flexibility}.
+
+The main spatial-code data and their analysis index are in \path{project5_symmetry/Report/data}.
+The checkpoint and factorial distance fits are archived as \path{symmetry_metric_joint.csv}
+and \path{symmetry_metric_factorial.csv} under \path{project7_retention/reports/data}.
+The same directory contains the paired layout records under
+\path{retention_inputs/geometry_parts} and the provenance index in
+\path{retention_inputs/MANIFEST.json}. The geometry figure is generated by
+\path{project5_symmetry/analysis/fig_latent_geometry.py}. Barrier continuation rows
+are in \path{wall_change_boundary.csv}, \path{wall_change_codes.csv} and
+\path{map_flex.csv} in the same data directory. Ledger sections 31, 62, 81,
+86, 89 and 117 record the distance and continuation analyses. Sections
+136--142 contain the checkpoint alignment, measurement, report and reservoir
+results, with the available independent recounts. The original matched-position-and-heading atlas is
+in \path{pose_atlas.csv}. Section 143 records the
+frozen-readout intervention. The fixed-weight perturbation summaries are in
+\path{outputs/environment_memory/dynamics_open_networks.csv} and the associated
+overfolding study report. The cue-edit experiment uses
+\path{project7_retention/reports/data/cue_evidence_rows.csv}, with source arrays in
+\path{cue_revision_source.tar.gz} (ledger section 67). The cue-response figure also uses
+\path{dynamics_translation_memory.csv} and the exact example in
+\path{operator_counterexamples.json} from the same directory. The physics and cue-edit
+figures are generated by \path{project5_symmetry/analysis/fig_learning_physics.py}.
+The code repository is available at
+\url{https://github.com/RavulapalliManas/Thesis_work}, and will
+be archived on Software Heritage on acceptance. The test suite pins the claims that fail
+silently: the bit-exactness of the batched ensemble against per-model training, that the $k=0$
+target is exactly the anchor observation, that a synthetic code with exact half-turn invariance reads chance position-identity decoding accuracy
+while a code with no spatial signal is distinguishable from it, and that the isotypic identity
+$\mathrm{RA} = P_0 - P_2$ holds. Trained checkpoints of the replicate sweep and the raw trajectories are
+available from the author on request. Original symmetry results are documented in the accompanying result files.
+
+\section*{Author contributions}
+M.V.S.R. designed the study, implemented the models and analyses, ran the experiments and wrote
+the manuscript.
+
+\section*{Competing interests}
+The author declares no competing interests.
+
+\section*{Use of AI tools}
+The author used Claude (Anthropic), a large language model, to write and review analysis and
+figure code, to draft and edit the text of this manuscript, and to check numbers and citations against
+their sources. The author designed the study, directed every analysis, reviewed the code and the text,
+and takes full responsibility for the content. Every number reported here is produced by the archived
+analysis scripts.
+
+\bibliographystyle{../elife/vancouver-elife}
+\bibliography{../references}
+
+\end{document}

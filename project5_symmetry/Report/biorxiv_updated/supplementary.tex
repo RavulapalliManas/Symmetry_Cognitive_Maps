@@ -1,0 +1,418 @@
+\documentclass[10pt, letterpaper]{article}
+\usepackage[letterpaper, top=2.2cm, bottom=2.4cm, left=2.3cm, right=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{newtxtext}
+\usepackage[scaled=0.92]{helvet}
+\let\Bbbk\relax
+\usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[round]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand*{\HyperDestNameFilter}[1]{supp.#1}
+
+\definecolor{sec}{RGB}{22,45,74}
+\titleformat{\section}{\sffamily\large\bfseries\color{sec}}{\thesection}{0.6em}{}
+\renewcommand{\thesection}{S\arabic{section}}
+\captionsetup{labelfont={bf,sf}, font=small, labelsep=period}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\footnotesize\color{sec}Supplementary Information}
+\fancyfoot[C]{\sffamily\footnotesize S\thepage}
+
+% Supplementary figures are made in a separate step and copied to figures/ as v3_ed1.pdf ... v3_ed5.pdf.
+% A figure that is not in the folder yet prints a visible placeholder box instead of failing the build.
+\newcommand{\vthreefig}[2]{\IfFileExists{figures/v3_#1.pdf}%
+  {\includegraphics[width=#2]{figures/v3_#1.pdf}}%
+  {\fbox{\parbox[c][4.5cm][c]{0.94#2}{\centering\sffamily\small PLACEHOLDER: figures/v3\_#1.pdf is not in the repository yet.}}}}
+
+\title{\sffamily\bfseries\color{sec}Supplementary Information\\[2pt]
+\large\mdseries What predictive learning adds to a cognitive map beyond its input}
+\author{\sffamily Manas Venkata Sai Ravulapalli}
+\date{}
+
+\begin{document}
+\maketitle\thispagestyle{fancy}
+
+\noindent This document gives the registration record of every test in the main text, the known-answer
+tests of every instrument, the full values behind each result, and the statements of the previous version
+of this paper that are withdrawn. Section numbers of the form ``ledger $N$'' refer to the project ledger
+(EXPERIMENT\_LEDGER.md in the code repository), which names the result file behind each number.
+
+\section{Registrations, decision rules and deviations}
+
+Each rule in Table~\ref{tab:reg} was appended to the ledger before its score was computed. A test is
+confirmatory only when the rule was fixed before the data existed and the data were fresh; by that standard
+only ledgers 140 (H6) and 76 (H7) qualify. The world set of H1 was registered before its networks were trained,
+but its scoring rule was not. Every other test is exploratory, because the trained networks or the rat data had been analysed in
+earlier sections. Deviations are listed as they were recorded, including those found by the independent
+recount of ledger 142.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Predictions, rules, outcomes and deviations. UTC times are those in the ledger headers.}
+\label{tab:reg}
+\begin{tabularx}{\textwidth}{@{}p{0.04\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+& registration & rule & outcome & deviations \\
+\midrule
+H1 & Y1.json, 2026-11-20T13:35:55Z, before training; scored by ledger 139 (2026-11-29T22:36:55Z) &
+Off-quotient mass $\le 0.1$ in every world; $F_q \ge 0.5$ where $|G_q| > 1$. Ledger 139: the model
+reproduces the property if it matches in at least 8 of 9 noise-free worlds. &
+FAILED as registered: noisy world $0.283$. RNN $0.0076$--$0.085$ in 8 of 8 gated noise-free worlds; fold mass
+$0.975$--$1.038$ in 12 worlds with nontrivial $G_q$. Stored scores cover 18 of 35 registered worlds. Observer and
+CSCG match in 8 of 8; SF on inputs over-folds; an 8{,}000-unit LESN matches in 4 of 9 (ledger 141 am.\ 3). &
+Gate G1 failed in one hexagonal world ($0.0504$ against $0.05$); that world was excluded and the rule changed
+to ``every gated world'' after the failure. Gate G2 failed as worded in 7 hexagonal worlds and was read as an
+instrument floor. \\
+H2 & ledger 137, 2026-11-29T22:30:43Z &
+SURVIVES if trained minus best baseline exceeds 2 SD; primary verdict against all baselines, secondary against
+input-driven models only. &
+Primary INPUT (BVC bank, given position, $1.000$). Secondary SURVIVES ($0.141$ against bar $0.006$). &
+Random ReLU features added post hoc; 120 of 400 paths used; one process peaked at 3.0 GB (bar 2 GB). \\
+H3 & ledger 141, 2026-11-30T07:34:23Z &
+C1 KILLED if the best tuned untrained model on held-out paths reaches $T - 2\,\mathrm{SD}$; else SURVIVES. &
+SURVIVES up to 2{,}000 units (LESN $0.937$, bar $0.950$). Am.\ 2, paths 200--319: KILLED (LESN 8{,}000 units
+$0.961$, bar $0.948$). Am.\ 3, fresh paths 320--399: NOT CONFIRMED (LESN $0.944$, bar $0.947$). Undecided. &
+Grid extended post hoc after the optimum fell on its edge (amendment 1, 07:46:08Z, before any held-out row);
+width-matched run added after stage-3 rows were seen; decoder states in float32. Amendment 2 used a streaming
+ridge decoder (logistic dropped) and selected its best cell on held-out paths; amendment 3 used 80 paths. \\
+H4 & ledger 136, 2026-11-29T22:25:48Z &
+P3a: predictive-kernel CKA rises by $\ge 0.1$ and exceeds the best history CKA in $\ge 75\%$ of networks. P3b:
+predictive-mode decodability rises more than non-predictive in $\ge 75\%$. &
+P3a 6 of 85: FAIL. P3b 1 of 85: FAIL. Q1: lazy 0, rich 26, intermediate 59. Q4 order test: not
+discriminating. &
+Amendment 1 fixed the prediction target (rollout step 1) before any score. Amendment 2 (E1--E3) was written
+after the verdicts and is exploratory; two E1 sentences were corrected. The 85 networks hold 25 distinct
+initialisations, not 80 (ledger 142). \\
+H5 & ledgers 137 and 138 B, 2026-11-29T22:30--22:35Z &
+Training raises the coefficient above the input fails if trained minus raw $\le 0$ in more than 20\% of
+worlds; instrument gates as in Table~\ref{tab:ka}. &
+Trained $\le$ raw in 36 of 36: FAIL. Instrument failed two gates. &
+A 37th world added after ledger 82 was not scored. \\
+H6 & ledger 140, header 2026-11-29T22:50Z &
+(a) random bit held and rigid in $\ge 4$ of 5: falsifier of room specificity fires. (b) any view-loss weight
+with $\ge 4$ of 5 held and rigid: the head is not needed. Validity: room report $\ge 4$ of 5. &
+Validity 5 of 5. (a) 5 of 5: fires. (b) 0 of 15 held: payment alone does not hold. &
+Header time 22:50Z is after the instance start (22:46:52Z); the rule file was written at 22:46:17Z. GRU
+stopped at 49{,}850 updates. Spend \$2.13. \\
+H7 & ledger 76, 25 November 2026, before launch &
+A: report-installed room kept by continued prediction (RP $\ge 0.3$ in $\ge 5$ of 6). B: removed (RP $< 0.1$ in
+$\ge 5$ of 6). &
+B: RP $0.001$ (6 of 6 below $0.1$); RR $0.619$; PP $0.004$. &
+Report removal also removes the head's gradient; one maze; $k = 20$. \\
+H8 & ledger 138 C, 2026-11-29T22:35Z &
+Repetition falsifier: fewer than 7 of 9 rats above their own shuffle. Holding falsifier: fewer than 5 of 7
+parallel-trajectory rats above their permutation limit. &
+8 of 9; 7 of 7: neither falsifier met. &
+Matched rat-network estimator not read (gate failed). Geometry processes of the same section peaked at 2.16 to
+2.67 GB. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Known-answer tests of every instrument}
+
+An instrument enters a claim only after it recovers planted positive and negative cases. Table~\ref{tab:ka}
+lists each test and its outcome; failed instruments are the reason the main text makes no claim about global
+geometry and reports local spacing as a null.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Known-answer tests. P, planted positive; N, planted negative.}
+\label{tab:ka}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}@{}}
+\toprule
+instrument & test and value & outcome & ledger \\
+\midrule
+Twin decoder & N: every model under \textit{axis} and \textit{const} $\le 0.55$ (largest of 120: $0.528$). P: BVC bank
+$\ge 0.95$ ($1.000$). Reproduction of stored trained values within $0.03$ (largest difference $0.019$). & pass & 137 \\
+Tuned reservoir readout & Reproduction of LEAK ($0.8272$ against $0.8272$). P: raw input plus true label $1.000$. N:
+17 \textit{axis} rows $\le 0.55$ (largest $0.510$). & pass & 141 \\
+Off-quotient mass & P: planted quotient code $\le 0.05$ in 9 of 10 worlds; $0.0504$ in hexagonal $C_6$, $n = 3$
+harmonic. Observer gate G2 failed as worded in 7 hexagonal worlds. Perfect cell code reads $0.006$--$0.030$ in
+hexagonal arenas (floor). & fail in 1 world; floor & 139 \\
+Lazy and rich classification & KA1 lazy student: recurrent change $0.0021$--$0.0024$, CKA to init $1.000$; rich:
+$0.161$--$0.175$, $0.340$--$0.389$. KA2 input-fixed cross-seed CKA $0.932$, seed-fixed $0.019$. KA3 rich predictive
+kernel $0.379$ to $1.000$, lazy unchanged. KA4 Saxe plant Spearman $-1.0$; kernel plant $-1.0$. The KA1 learning rate
+was chosen from a scan after a first plant failed; bars unchanged. & pass & 136 \\
+Global geometry (eight candidates) & No candidate passes every case. Geodesic correlation ($k = 30$) fails only the
+patch-shuffled sheet ($0.216$ against bar $0.2$); $k = 10$ also fails the attractor loop. Isomap undefined on cylinder,
+torus and loop. Decoding reads the shuffled sheet as positive ($0.922$, $0.833$). RSA fails the sheet ($0.798$). &
+fail & 138 A \\
+View-change coefficient & Uniform code $-0.006$ (35 of 36 within $0.1$): pass. Random density $-0.035$: pass.
+Mixtures $-0.016$, $0.252$, $0.876$, $0.981$, $0.988$: pass. View-density code $0.216$ (bar $0.3$), positive in 28 of
+36 (bar 90\%): fail. Planted place code $|$value$| < 0.1$ in 24 of 36 (largest $0.229$): fail. & fail (2 of 5) &
+137 K4, 138 B \\
+Pose atlas & Planted translation, merger and deformation checks pass; planted rigid code $1.000$; planted one-hot
+code $-0.0139$ (analytic $-0.014$); reproduction of a ledger 68 atlas, difference $0.0$. & pass & 139, 140 \\
+Door decoder & Exact filter $1.0$; memoryless input $0.062$; recount of 24 EM fits equal to the stored table. & pass &
+139 \\
+Matched rat-network estimator & Identical-field plant $\ge 0.994$ in 16 of 16; independent-field plant inside its
+cell-shuffle 95\% interval in 7 of 16. & fail; not read & 138 C4 \\
+Harland partner fields & Pooled fraction reproduces the earlier value ($0.3066$ against $0.307$). & pass & 138 C1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Input-driven baselines and the tuned reservoir test}
+
+\paragraph{Untuned baselines (ledger 137).} On the twin decoder under \textit{flip} the values were: trained
+$0.968$ (SD $0.003$, $n = 10$), LEAK $0.827$ ($n = 3$), leaky integrator ($l = 0.95$) $0.660$, random ReLU
+features $0.639$, ESN $0.626$, step 0 $0.607$ ($n = 10$), raw input $0.536$, BVC bank $1.000$ (given position).
+Trained exceeded LEAK under every decoder, from logistic regression ($0.968$ against $0.824$) to ridge at $\alpha =
+10{,}000$ ($0.922$ against $0.715$). The share of distinct pose states (distinct share) under \textit{flip} was
+$0.257$ (SD $0.006$) against $0.052$ for the best input-driven model, and under \textit{full} $0.373$ against
+$0.097$; under \textit{axis} and \textit{const} every model was near 0, as the input forces. Against
+input-driven models, the forbidden-merge index survived in 7 of 9 worlds, was undecided in 1 (the registered
+decisive hexagonal world, trained $0.0078$ against LEAK $0.0078$) and favoured the input in 1 (LEAK $0.0014$
+against trained $0.0036$). The quotient-distance coefficient of the factorial rank regression of ledger 81
+survived in 10 of 12 cells (primary cell: trained $0.425$, SD $0.010$, against $0.058$ for the best
+input-driven model and $0.189$ for a hand-built continuous attractor given position).
+
+\paragraph{Tuned sweep (ledger 141).} The development sweep held 637 rows of untrained models. Selected
+configurations and their held-out values ($n = 3$ seeds unless stated): LESN ($a = 0.1$, $\rho = 0.3$, $s =
+30$, 2{,}000 units) $0.937$ (seeds $0.937$, $0.945$, $0.936$); LEAK ($a = 0.1$, $s = 30$, 2{,}000 units) $0.908$;
+linear integrator ($a = 0.02$) $0.708$ ($n = 1$); delay line ($k = 16$) $0.620$ ($n = 1$). Width-matched at 500
+units: LESN ($a = 0.1$, $\rho = 0.3$, $s = 10$) $0.891$; LEAK ($a = 0.05$, $s = 30$) $0.862$. With 2{,}000 random
+ReLU features on top: LESN $0.926$, LEAK $0.898$, delay line $0.660$. After the grid extension, the largest
+input scaling ($s = 30$) was still optimal at 2{,}000 units, and larger values were not tried. The held-out
+trained value ($0.963$, SD $0.0065$) is lower and more variable than the earlier figure ($0.968$, SD $0.003$),
+which moved the bar from $0.962$ to $0.950$; the verdict is the same under both.
+
+\paragraph{Wide test (ledger 141, amendment 2).} LESN ($a = 0.1$, $\rho = 0.3$) and LEAK ($a = 0.1$) at 500 to
+8{,}000 units and input scaling 30, 100 and 300, held-out paths, seeds 10--12, streaming ridge decoder (best of
+4; gate W1 matched the stored ridge values exactly). Trained $0.961$ (SD $0.0066$), bar $0.948$. LESN medians
+at scaling 30/100/300: 500 units $0.881$/$0.881$/$0.883$; 1{,}000 $0.909$/$0.913$/$0.916$; 2{,}000
+$0.937$/$0.939$/$0.939$; 4{,}000 $0.951$/$0.953$/$0.952$; 8{,}000 $0.958$/$0.961$/$0.960$. LEAK: 8{,}000 units
+$0.930$/$0.928$/$0.928$, below the bar at every width. Input scaling above 30 changed any median by at most
+$0.007$. Verdict: KILLED (best cell $0.961$; lowest of the 18 LESN rows at 4{,}000 and 8{,}000 units $0.950$).
+The kill was selected on these paths.
+
+\paragraph{Fresh paths, compression and quotient (ledger 141, amendment 3).} LESN ($a = 0.1$, $\rho = 0.3$, $s =
+100$), seeds 10--12. Fresh paths 320--399 (80 paths, streaming ridge): trained $0.957$ (SD $0.0048$, $n = 10$), bar
+$0.947$; LESN 8{,}000 units $0.944$ (seeds $0.940$, $0.944$, $0.946$), 4{,}000 units $0.936$: NOT CONFIRMED.
+Compression (paths 200--319, best of five, reference $0.963$, bar $0.950$): principal components of the 8{,}000-unit
+LESN fitted per fold, 500 components (0.997 of training variance), $0.948$ (seeds $0.948$, $0.944$, $0.949$); random
+projection to 500 dimensions $0.905$; gate D1 (randomized against exact PCA) passed ($0.0002$). Quotient (8{,}000
+units, nearest-centroid rule of ledger 139): matches in 4 of 9 noise-free worlds ($0.020$ to $0.095$); fails in the
+four $C_6$ worlds ($0.144$ to $0.364$) and the square $C_4$ world with first-harmonic heading ($0.1003$); fold mass
+$1.03$ to $1.06$; exact-cell accuracy $0.10$ to $0.48$; noisy worlds $0.984$ and $0.223$. Best-decoder rule of ledger
+137: trained-like in 7 of 9 worlds, failing in the two noisy worlds. Gate Q1 (reproduction of stored ESN values)
+passed with difference $0.0$.
+
+\section{Learning dynamics}
+
+All values are over the 85 networks of ledger 136 unless stated. At 80{,}000 updates the relative weight
+change was $1.22$ for the recurrent weights (range $1.13$--$1.27$), $2.15$ for the input weights and $14.3$ for
+the readout. Kernel-target alignment with the next view rose from $0.279$ to a per-network peak with median
+$0.521$ (median step 1{,}133) and returned to $0.278$; the predictive-kernel CKA rose from $0.404$ to $0.719$
+(median step 1{,}818) and returned to $0.461$; both rises exceeded $0.1$ in 85 of 85 networks. This rise and
+fall was observed after the registered verdicts and is not a tested result. By the registered rule on step-0
+cross-seed similarity, 0 of 17 conditions were input-fixed, 12 mixed and 5 seed-fixed; the 5 seed-fixed
+conditions are the three room conditions and the two hexagonal worlds (cross-seed CKA $0.236$--$0.397$).
+
+Exploratory follow-ups (amendment 2 of ledger 136, written after the verdicts). The two predictors below are
+correlated across modes (Spearman $0.84$) and the networks use RMSprop, so this regression identifies little. In a joint regression of log
+half-time on log singular value and log input variance, the coefficients had medians $b_s = -0.15$ and $b_l =
+-0.70$, with $|b_l| > |b_s|$ in 64 of 85 networks; on planted calibrations with independent singular values and
+variances, a Saxe-order plant gave $b_s = -0.90$, $b_l = -0.08$ and a kernel-order plant $b_s = 0.00$, $b_l =
+-1.01$. The gain in decodability from the network state was larger for predictive directions of the past
+(median $0.278$) than for non-predictive directions ($0.027$) in 85 of 85 networks; the registered ratio test
+failed because of a ceiling and a floor in the ratio, not because the gain was absent. The independent unit
+for every count in this section is the initialisation (25), not the network (85): conditions in one group share
+step-0 weights and differ only in input.
+
+\section{Report-head controls}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Report-head arms in the two-room maze (ledger 140; $n = 5$ fresh networks per arm, 80{,}000 updates
+unless stated; held: gap $> 0.5$ edge lengths; rigid: translation fraction $\ge 0.95$).}
+\label{tab:arms}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+arm & held & rigid & gap (edge lengths) & translation fraction \\
+\midrule
+room report, every room step & 5 of 5 & 5 of 5 & $3.05$--$3.65$ & $0.972$--$0.979$ \\
+random bit (bit contrast) & 5 of 5 & 5 of 5 & $0.62$--$0.77$ & $0.985$--$0.993$ \\
+random bit (room contrast) & 0 of 5 & -- & $0.000$ & -- \\
+room report, door states only & 5 of 5 & 0 of 5 & $2.46$--$4.15$ & $0.776$--$0.945$ \\
+room-local position report & 0 of 5 & -- & $0.000$ & -- \\
+prediction only & 0 of 5 & -- & $0.000$ & -- \\
+view-loss weight 10, 100, 338, no head & 0 of 15 & -- & $\le 0.001$ & -- \\
+leaky cell, room report & 5 of 5 & 5 of 5 & $5.65$--$6.69$ & $0.967$--$0.979$ \\
+leaky cell, prediction only & 0 of 5 & -- & $0.08$--$0.10$ & -- \\
+leaky cell at step 0 & held & rigid & $4.09$--$4.83$ & $0.988$--$0.991$ \\
+GRU, room report (49{,}850 updates) & 5 of 5 & 5 of 5 & $1.71$--$4.32$ & $0.989$--$0.999$ \\
+GRU, prediction only (49{,}850 updates) & 0 of 5 & -- & $0.02$--$0.23$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The untrained plain networks of the bit arm gave a bit gap of $0.07$--$0.28$ and a translation fraction of
+$0.82$--$0.90$; across the plain arms at step 0 the translation fraction was $0.82$--$0.89$ at gaps of
+$0.28$--$1.70$. The untrained GRU held the room in 5 of 5 networks (gap $0.74$--$1.55$) with translation
+fraction $0.921$--$0.941$ (0 of 5 rigid). At 49{,}850 updates the plain network gave the same readings as at
+80{,}000 (room report translation $0.965$--$0.976$; bit $0.982$--$0.990$, gap $0.76$--$0.90$; prediction only 0 of
+5 held). Report accuracy over the last 10 logged batches was $0.989$--$1.000$ for the bit, $0.573$--$0.680$ for the
+room and $0.549$--$0.736$ for the GRU room head. Not run: a second maze, LSTM and transformer cells, a second
+optimiser and reinforcement-learning agents; no implementation existed for this maze in the time available.
+
+\section{Competing learners}
+
+The exact observer is the Bayesian forward filter of each world under the random walk with the network's
+inputs; it is not learned and shows what the inputs allow. The CSCG used the authors' code with two clones per
+pose of each symbol, a pseudocount of $2\times10^{-3}$, and expectation maximisation stopped at a change in bits
+per step below $2\times10^{-4}$ over 50 iterations, 1{,}500 iterations or 45 minutes; all fits converged. In the
+rooms the stored graphs (uniform 10 clones, 8{,}000 paths) were used. Successor features of the input and the
+tabular successor representation were trained by TD(0) for 20{,}000 batches, a quarter of the networks'
+updates; successor features of the input did not converge (reads differed by up to $1.27$), and the over-fold
+held under every read and under the least-squares fixed point (smallest $0.183$). In the noisy world the CSCG
+is not computable (continuous heading noise has no discrete symbol). At the 1{,}322 door anchors scored for the
+room, successor features with one map per room carry the room label ``neither'' and apply the shared corridor
+map, so they equal successor features of the input there ($-0.086$). In the rooms, the report-trained networks
+of ledger 68 gave translation fractions $0.971$, $0.978$ and $0.972$ at widths 250, 500 and 1{,}000 ($n = 5$
+each).
+
+\section{Rat analyses}
+
+Harland et al.\ (2017) repetition: the rat-level interval of the excess over shuffle was $[0.146, 0.342]$ by
+bootstrap over rats, $[0.115, 0.360]$ by $t$ and $[0.128, 0.370]$ by a two-stage bootstrap (rats, then tests).
+Rats 5405 (8 tests) and 5411 (3 tests) carry one session each and were kept. Holding: only rats 5409 and 5414
+carry a group label (sham). Duvelle et al.\ (2021): the recount equals the ledger 131 values (largest
+difference 0). The registered statistic (40\,s or more minus 0--2\,s) read decay: $-0.062$, $t$ $[-0.109, -0.014]$,
+negative in 5 of 5 rats. Post hoc, the shuffle null falls from $0.228$ to $0.193$ over the same bins, and the
+null-corrected change from first to last bin was $-0.026$ (bootstrap over rats $[-0.065,
+0.013]$, $t$ $[-0.088, 0.037]$), negative in 3 of 5 rats. Descriptive only, because its gate failed: the matched
+estimator read a median $0.889$ for trained networks and $0.861$ at step 0, with 12 to 14 place cells per
+pseudo-session.
+
+\section{Statements of the previous version that are withdrawn or corrected}
+
+The previous version of this paper (version B) made the statements below. None of them appears in this
+version as a claim. Each is withdrawn or corrected for the reason given.
+\begin{enumerate}
+\item ``Much of the geometry is present at step 0.'' Withdrawn: on the local measures, the step-0 network adds
+nothing over the raw input (ledger 137).
+\item Training makes the global geometry of the map. Withdrawn: no instrument of global geometry passed its
+known answers (ledger 138 A).
+\item Local spacing (local magnification) follows the rate of view change, and training raises it. Reported as
+a null: the trained value is at or below the raw input in 36 of 36 worlds and the instrument failed two
+known answers (ledgers 137, 138 B).
+\item The held room is a rigid translation that is specific to the room report. Withdrawn: a held random bit
+gives the same geometry (ledger 140).
+\item Sentences of version B that contradicted the record (planning list R1\_R5\_program.txt, section d): that
+neither two-cue condition had been tested for place cells (\citet{sharp1990} tested it); that \citet{keinath2017}
+used two orientations (they used four); that repetition is a distinction available and not kept, and that it has a learning explanation
+in the networks; promised lesion comparisons; an upper limit for current-input decoders that the networks
+exceed, and its value $1.000$ where the correct limit is $0.750$; ``the theorem forces a fold'', where it forces
+chance across paths only; a pre-junction share of $0.794$ where the record gives $0.8133$; fold wording on
+path-averaged or decoder statistics; ``the network's internal state cannot tell them apart'' for translated
+rooms; payoff, delay and gradient-reach accounts of retention, which failed their tests; a retention value from
+one run ($0.990$) where the rerun median is $0.954$; offline sequenceness and coverage claims that fail the
+untrained control; and ``predictive networks develop boundary-vector cells''. This version does not use any of
+these statements.
+\item Statements of the first rewrite (version 3) withdrawn after four blind reviews and ledger 141 amendments 2
+and 3: that prediction merges poses with identical input histories (forced for any filter of the input); that the
+twin separation shows predictive learning beyond input-driven models (undecided after the reservoir tests); that
+training is rich (the registered majority is intermediate; we state ``not lazy''); that the step-0 code is a long
+unweighted input history (the registered measure picked an exponential history with $g = 0.8$, and the post hoc
+optimum is a grid edge); that the input gives the local spacing (the instrument failed); that holding a context
+needs a further signal (untrained leaky cells hold it and prediction erases it); that any held variable sits as a
+rigid translation (one bit arm); and that successor features with one map per room are given the room at the
+door (ledger 139 check note).
+\end{enumerate}
+
+\section{Supplementary figures}
+
+\begin{figure}[h]
+\centering
+\vthreefig{ed1}{\textwidth}
+\caption{\textbf{Input-driven baselines on the twin decoding test, for all four heading signals.}
+\textbf{a--d}, Twin-label accuracy on held-out paths (best of five block-cross-validated decoders) for the
+\textit{full}, \textit{flip}, \textit{axis} and \textit{const} heading signals in the $C_2$ arena; one point per
+network or model instance (trained RNN and step 0 $n = 10$ each; LEAK, ESN, ReLU features $n = 3$; integrators,
+raw input, BVC $n = 1$); bar, median. Under \textit{axis} and \textit{const} no learner separates the twins
+(chance $0.5$). The BVC bank is given position. \textbf{e}, Accuracy per decoder for the \textit{flip} signal
+(trained $n = 10$, step 0 $n = 10$, LEAK $n = 3$, ESN $n = 3$). \textbf{f}, Distinct share per heading signal and
+model (same $n$ as a--d). ReLU features were added post hoc. Ledger 137.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\vthreefig{ed2}{\textwidth}
+\caption{\textbf{Training dynamics behind main Fig.~3, and the untrained network adds nothing over its
+input.} \textbf{a}, Relative Frobenius change of the input, recurrent and readout weights (median and
+interquartile range, $n = 75$ networks on the common 21-checkpoint grid). \textbf{b}, Kernel-target alignment
+(CKA to the next view; thin lines, $n = 85$ networks; thick line, median over the common grid): $0.279$ at step
+0, median-curve peak $0.538$, $0.278$ at 80{,}000 updates (post hoc observation). \textbf{c, d}, Place retrieval
+and sRSA per world for the trained RNN, the RNN
+at step 0 (medians over 5 networks) and the best input-driven model. Step 0 exceeds the best input model by more
+than 2 SD in 0 of 20 worlds (retrieval) and 0 of 20 (sRSA). The 85 networks come from 25 distinct
+initialisations. Ledgers 136 and 137.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\vthreefig{ed3}{\textwidth}
+\caption{\textbf{Controls for main Fig.~4.} \textbf{a}, Gap at arrival per arm at step 0 (grey) and after
+80{,}000 updates (colour), $n = 5$ networks per arm. At step 0 the room-contrast gap is at or above $0.5$ in 4 of
+5 networks of the room arm, and no layer-normalised RNN arm is rigid at step 0. \textbf{b}, Layer-normalised
+cells with a leak of $0.2$: the untrained network already holds the room (step 0, 5 of 5 held), so this cell is
+uninformative; after training, prediction alone loses it (0 of 5 held) and the room report keeps it (5 of 5).
+GRU cells were stopped at 49{,}850 updates and are not scored here. \textbf{c}, Report accuracy at the end of
+training (mean of the last 10 logged values, $n = 5$ per arm). The room arm reads $0.573$ to $0.680$; what the
+logged value averages over was not checked. Ledger 140.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\vthreefig{ed4}{\textwidth}
+\caption{\textbf{Known-answer tests of the geometry instruments; failures are why main Fig.~3 carries no
+global-geometry panel and main Fig.~3e is a null.} \textbf{a}, Score of eight candidate measures on planted
+codes ($n = 9$ planted cases; P, positives; N, negatives; n/d, undefined). No candidate passes every planted
+positive and negative: geo30 fails only the patch-shuffled sheet ($0.216$ against the bar $0.2$); decoding reads
+the patch-shuffled sheet as positive. \textbf{b}, View-change coefficient of planted codes per world ($n = 36$
+census worlds; bar, median). The view-density code fails its bar $0.3$; the mixture saturates near $\lambda =
+0.5$. Ledger 138 A and B.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\vthreefig{ed5}{\textwidth}
+\caption{\textbf{Time course of holding in rats.} \textbf{a}, \citet{harland2017}: room identity strength early
+and late after entry for the parallel-trajectory rats ($n = 7$); early-minus-late contrast $0.075$, bootstrap
+$-0.036$ to $0.173$. \textbf{b}, \citet{duvelle2021}: null-corrected change from the first to the last time bin
+per rat ($n = 5$); band, bootstrap 95\% interval of the rat mean. The change is undecided. Ledger 138 C2, C3.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\vthreefig{ed6}{\textwidth}
+\caption{\textbf{Room decodability against lag since the door cue, for the prediction-only networks whose
+per-lag rows exist.} \textbf{a}, At the door; \textbf{b}, in the room interior. Scaled logistic decoder accuracy
+(0 = chance, 1 = perfect), median over networks per lag bin; dashed, $0.1$. Prediction-only networks of ledger 50
+(horizon not re-read here; $n = 8$, at 80{,}000 updates and at step 0; ledgers 41 and 50) and the prediction-only horizon arms with $k = 5$,
+13 and 20 ($n = 6$ each; ledger 64). Per-lag rows for the ledger 140 arms (room report, random bit, door-only and
+position reports, view-loss reweighting, leaky and GRU cells) are not on disk; their outputs hold geometry at
+arrival, 8 and 32 steps only. No new analysis was run for this figure.}
+\end{figure}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{../references,references}
+
+\end{document}

@@ -1,0 +1,119 @@
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+/home/manasvenkatasairavulapalli/symm/results/round3_eval/scripts/r3_eval_summarize.py:106: RuntimeWarning: All-NaN slice encountered
+  median_boot_lo=mlo, median_boot_hi=mhi, min=np.nanmin(v), max=np.nanmax(v)))
+         arm   ckpt          quantity  n_networks  n_finite  n_inf     mean  boot_lo  boot_hi   median  median_boot_lo  median_boot_hi      min      max
+0   base_rot  final    half_lag_logit           6         0      0      NaN      NaN      NaN      NaN             NaN             NaN      NaN      NaN
+1   base_rot  final      half_lag_knn           6         0      0      NaN      NaN      NaN      NaN             NaN             NaN      NaN      NaN
+2   base_rot  final    rho_tail_logit           6         0      0      NaN      NaN      NaN      NaN             NaN             NaN      NaN      NaN
+3   base_rot  final  Omega_tail_logit           6         0      0      NaN      NaN      NaN      NaN             NaN             NaN      NaN      NaN
+7   base_rot  final                 Q           6         6      0   0.9821   0.9778   0.9858   0.9847          0.9753          0.9863   0.9732   0.9868
+8   base_rot  final      A_room_logit           6         6      0   0.9952   0.9938   0.9962   0.9960          0.9934          0.9963   0.9919   0.9964
+10   base_tr  32000    half_lag_logit           6         6      0  14.0697  13.3483  14.7012  14.3526         12.9811         14.8755  12.5355  15.0122
+11   base_tr  32000      half_lag_knn           6         6      0  13.0880  12.6759  13.5885  12.8815         12.5520         13.8303  12.4708  14.1786
+12   base_tr  32000    rho_tail_logit           6         6      0   0.0075  -0.0118   0.0261   0.0107         -0.0220          0.0338  -0.0230   0.0350
+13   base_tr  32000  Omega_tail_logit           6         6      0   0.9925   0.9739   1.0118   0.9893          0.9662          1.0220   0.9650   1.0230
+17   base_tr  32000                 Q           6         6      0   0.9978   0.9977   0.9980   0.9978          0.9976          0.9981   0.9976   0.9981
+18   base_tr  32000      A_room_logit           6         6      0   0.4960   0.4898   0.5021   0.4961          0.4878          0.5040   0.4835   0.5084
+20   base_tr  final    half_lag_logit           6         6      0  14.8414  14.0618  15.6777  14.8190         13.6883         16.0169  13.5093  16.5286
+21   base_tr  final      half_lag_knn           6         6      0  14.3733  13.9985  14.9067  14.2424         13.8770         15.0004  13.8180  15.6190
+22   base_tr  final    rho_tail_logit           6         6      0   0.0210   0.0021   0.0382   0.0263         -0.0074          0.0441  -0.0174   0.0544
+23   base_tr  final  Omega_tail_logit           6         6      0   0.9790   0.9618   0.9979   0.9737          0.9559          1.0074   0.9456   1.0174
+27   base_tr  final                 Q           6         6      0   0.9983   0.9982   0.9985   0.9983          0.9981          0.9986   0.9981   0.9987
+28   base_tr  final      A_room_logit           6         6      0   0.4989   0.4951   0.5028   0.4968          0.4943          0.5056   0.4928   0.5060
+30    hdwalk  final    half_lag_logit           6         0      0      NaN      NaN      NaN      NaN             NaN             NaN      NaN      NaN
+31    hdwalk  final      half_lag_knn           6         0      0      NaN      NaN      NaN      NaN             NaN             NaN      NaN      NaN
+32    hdwalk  final    rho_tail_logit           6         0      0      NaN      NaN      NaN      NaN             NaN             NaN      NaN      NaN
+33    hdwalk  final  Omega_tail_logit           6         0      0      NaN      NaN      NaN      NaN             NaN             NaN      NaN      NaN
+37    hdwalk  final                 Q           6         6      0   0.9776   0.9733   0.9807   0.9791          0.9724          0.9814   0.9675   0.9821
+38    hdwalk  final      A_room_logit           6         6      0   0.5179   0.5109   0.5248   0.5182          0.5073          0.5282   0.5062   0.5285
+40   roomaux  32000    half_lag_logit           6         0      6      NaN      NaN      NaN      inf             NaN             NaN      inf      inf
+41   roomaux  32000      half_lag_knn           6         0      6      NaN      NaN      NaN      inf             NaN             NaN      inf      inf
+42   roomaux  32000    rho_tail_logit           6         6      0   0.8297   0.7108   0.9409   0.8456          0.6550          0.9885   0.6343   0.9983
+43   roomaux  32000  Omega_tail_logit           6         6      0   0.1703   0.0591   0.2892   0.1544          0.0115          0.3450   0.0017   0.3657
+47   roomaux  32000                 Q           6         6      0   0.9913   0.9890   0.9930   0.9923          0.9881          0.9934   0.9864   0.9934
+48   roomaux  32000      A_room_logit           6         6      0   0.5733   0.5490   0.5964   0.5834          0.5328          0.6038   0.5281   0.6063
+50   roomaux  final    half_lag_logit           6         0      6      NaN      NaN      NaN      inf             NaN             NaN      inf      inf
+51   roomaux  final      half_lag_knn           6         0      6      NaN      NaN      NaN      inf             NaN             NaN      inf      inf
+52   roomaux  final    rho_tail_logit           6         6      0   0.9899   0.9792   0.9999   0.9998          0.9698          1.0000   0.9682   1.0000
+53   roomaux  final  Omega_tail_logit           6         6      0   0.0101   0.0001   0.0208   0.0002          0.0000          0.0302   0.0000   0.0318
+57   roomaux  final                 Q           6         6      0   0.9950   0.9947   0.9952   0.9950          0.9946          0.9953   0.9944   0.9954
+58   roomaux  final      A_room_logit           6         6      0   0.5799   0.5726   0.5885   0.5800          0.5689          0.5906   0.5688   0.6001
+60      t600  32000    half_lag_logit           6         6      0  14.9560  14.5953  15.3433  14.8435         14.4712         15.5534  14.2697  15.6799
+61      t600  32000      half_lag_knn           6         6      0  13.7091  13.4688  13.9868  13.6687         13.4089         14.0497  13.2379  14.3095
+62      t600  32000    rho_tail_logit           6         6      0   0.0063  -0.0123   0.0222   0.0071         -0.0170          0.0288  -0.0359   0.0341
+63      t600  32000  Omega_tail_logit           6         6      0   0.9937   0.9778   1.0123   0.9929          0.9712          1.0170   0.9659   1.0359
+67      t600  32000                 Q           6         6      0   0.9977   0.9976   0.9977   0.9976          0.9975          0.9978   0.9975   0.9978
+68      t600  32000      A_room_logit           6         6      0   0.5004   0.4948   0.5070   0.4977          0.4931          0.5104   0.4920   0.5143
+70      t600  final    half_lag_logit           6         6      0  14.9874  14.4084  15.5663  14.9503         14.1375         15.8742  13.9422  16.0161
+71      t600  final      half_lag_knn           6         6      0  14.6498  14.2985  14.9805  14.6902         14.2216         15.0376  13.8961  15.2972
+72      t600  final    rho_tail_logit           6         6      0   0.0166  -0.0015   0.0349   0.0174         -0.0086          0.0411  -0.0159   0.0493
+73      t600  final  Omega_tail_logit           6         6      0   0.9834   0.9651   1.0015   0.9826          0.9589          1.0086   0.9507   1.0159
+77      t600  final                 Q           6         6      0   0.9979   0.9977   0.9980   0.9979          0.9977          0.9980   0.9975   0.9981
+78      t600  final      A_room_logit           6         6      0   0.5042   0.5013   0.5078   0.5027          0.5006          0.5094   0.5003   0.5120
+        arm  baseline   ckpt          quantity  n_pairs  mean_arm  mean_base  median_diff  n_arm_greater  ratio_of_means  ratio_boot_lo  ratio_boot_hi  wilcoxon_W  wilcoxon_p_exact
+0   roomaux   base_tr  32000    half_lag_logit        6       inf    14.0697          inf              6             inf            NaN            NaN         NaN               NaN
+3   roomaux   base_tr  32000  Omega_tail_logit        6    0.1703     0.9925      -0.8313              0          0.1716         0.0593         0.2917         0.0            0.0312
+7   roomaux   base_tr  32000                 Q        6    0.9913     0.9978      -0.0056              0          0.9934         0.9913         0.9951         0.0            0.0312
+8   roomaux   base_tr  32000      A_room_logit        6    0.5733     0.4960       0.0853              6          1.1560         1.1129         1.1948         0.0            0.0312
+10  roomaux   base_tr  final    half_lag_logit        6       inf    14.8414          inf              6             inf            NaN            NaN         NaN               NaN
+13  roomaux   base_tr  final  Omega_tail_logit        6    0.0101     0.9790      -0.9708              0          0.0104         0.0001         0.0214         0.0            0.0312
+17  roomaux   base_tr  final                 Q        6    0.9950     0.9983      -0.0033              0          0.9966         0.9964         0.9969         0.0            0.0312
+18  roomaux   base_tr  final      A_room_logit        6    0.5799     0.4989       0.0796              6          1.1623         1.1498         1.1759         0.0            0.0312
+20     t600   base_tr  32000    half_lag_logit        6   14.9560    14.0697       0.4115              5          1.0630         1.0100         1.1260         1.0            0.0625
+23     t600   base_tr  32000  Omega_tail_logit        6    0.9937     0.9925       0.0050              4          1.0012         0.9885         1.0129         9.0            0.8438
+27     t600   base_tr  32000                 Q        6    0.9977     0.9978      -0.0002              0          0.9998         0.9997         0.9999         0.0            0.0312
+28     t600   base_tr  32000      A_room_logit        6    0.5004     0.4960       0.0044              4          1.0090         0.9963         1.0218         5.0            0.3125
+30     t600   base_tr  final    half_lag_logit        6   14.9874    14.8414       0.4157              4          1.0098         0.9562         1.0596         8.0            0.6875
+33     t600   base_tr  final  Omega_tail_logit        6    0.9834     0.9790      -0.0001              3          1.0045         0.9972         1.0153        10.0            1.0000
+37     t600   base_tr  final                 Q        6    0.9979     0.9983      -0.0005              0          0.9995         0.9994         0.9996         0.0            0.0312
+38     t600   base_tr  final      A_room_logit        6    0.5042     0.4989       0.0062              5          1.0107         1.0028         1.0173         1.0            0.0625
+40   hdwalk  base_rot  final                 Q        6    0.9776     0.9821      -0.0064              1          0.9955         0.9917         1.0012         5.0            0.3125
+41   hdwalk  base_rot  final      A_room_logit        6    0.5179     0.9952      -0.4772              0          0.5204         0.5130         0.5277         0.0            0.0312
+         arm   seed  n_positions  n_ge2  n_room_pure  frac_inits_converged  paired_wilcoxon_p_exact_n_ge2
+0   base_rot     20           20      7            5                   1.0                            NaN
+1   base_rot     21           20      8            7                   1.0                            NaN
+2   base_rot     22           20      4            4                   1.0                            NaN
+3   base_rot     23           20      5            2                   1.0                            NaN
+4   base_rot     24           20      4            3                   1.0                            NaN
+5   base_rot     25           20      3            2                   1.0                            NaN
+6     hdwalk     20           20      0            0                   1.0                            NaN
+7     hdwalk     21           20      0            0                   1.0                            NaN
+8     hdwalk     22           20      0            0                   1.0                            NaN
+9     hdwalk     23           20      0            0                   1.0                            NaN
+10    hdwalk     24           20      1            0                   1.0                            NaN
+11    hdwalk     25           20      0            0                   1.0                            NaN
+12  base_rot  total          120     31           23                   NaN                        0.03125
+13    hdwalk  total          120      1            0                   NaN                        0.03125
+  prediction   ckpt     value     ci_lo     ci_hi                                                                     bar verdict   Q_ratio  n_positions
+0        T6a  final  0.009835 -0.043804  0.059569                                               growth of half-lag < 0.50    HELD       NaN          NaN
+1        T6b  final  0.009835 -0.043804  0.059569                                               growth of half-lag > 1.00  FAILED       NaN          NaN
+2         K5  final  0.989864  0.979191  0.999940  rho_tail >= 0.8 and Q >= 0.9 x baseline; rho <= 0.2 -> capacity limits    HELD  0.996647          NaN
+3        T6a  32000  0.062994  0.010048  0.125986                                               growth of half-lag < 0.50    HELD       NaN          NaN
+4        T6b  32000  0.062994  0.010048  0.125986                                               growth of half-lag > 1.00  FAILED       NaN          NaN
+5         K5  32000  0.829703  0.710761  0.940891  rho_tail >= 0.8 and Q >= 0.9 x baseline; rho <= 0.2 -> capacity limits    HELD  0.993398          NaN
+6         H7  final  1.000000       NaN       NaN                                                 <= 6/120 (8/160 scaled)    HELD       NaN        120.0

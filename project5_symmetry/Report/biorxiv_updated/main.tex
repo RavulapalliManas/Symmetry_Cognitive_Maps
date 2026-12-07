@@ -1,0 +1,627 @@
+% catoptions (2014) and xwatermark (2012), both pulled in by the class, patch \begin{document}
+% in a way that conflicts with LaTeX's 2020 hook system ("Extra \endgroup" on modern TeX Live)
+% -- pin the format to pre-hook behaviour.
+\RequirePackage[2020-01-01]{latexrelease}
+\documentclass[times, twoside]{zHenriquesLab-StyleBioRxiv}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\graphicspath{{figures/}}
+\leadauthor{Ravulapalli}
+
+% Version-3 figures are made in a separate step and copied to figures/ as v3_fig1.pdf ... v3_fig5.pdf.
+% A figure that is not in the folder yet prints a visible placeholder box instead of failing the build.
+\newcommand{\vthreefig}[2]{\IfFileExists{figures/v3_#1.pdf}%
+  {\includegraphics[width=#2]{figures/v3_#1.pdf}}%
+  {\fbox{\parbox[c][4.5cm][c]{0.94#2}{\centering\sffamily\small PLACEHOLDER: figures/v3\_#1.pdf is not in the repository yet.}}}}
+
+\begin{document}
+
+\title{What predictive learning adds to a cognitive map beyond its input}
+\shorttitle{What predictive learning adds to a cognitive map}
+
+\author[1,\Letter]{Manas Venkata Sai Ravulapalli}
+\affil[1]{Ashoka University, Sonipat, Haryana, India}
+
+\maketitle
+\makeatletter
+% The 2020 kernel rollback this class needs breaks hyperref's \ref (it printed the caption text and the
+% anchor name). Print the number from the label record {number}{page}{title}{anchor}{}, linked to its anchor.
+\def\bx@reffive#1#2#3#4#5{\hyperlink{#4}{#1}}
+\DeclareRobustCommand{\ref}[1]{\@ifundefined{r@#1}{\textbf{??}}%
+  {\expandafter\expandafter\expandafter\bx@reffive\csname r@#1\endcsname}}
+\makeatother
+\setlength{\floatsep}{16pt plus 4pt minus 2pt}
+\setlength{\dblfloatsep}{16pt plus 4pt minus 2pt}
+
+\begin{abstract}
+\noindent
+Recurrent networks trained to predict their next views are used as models of how the hippocampus learns a
+cognitive map, and their trained geometry is usually credited to learning. Part of that geometry may instead
+be given by the input and by an untrained recurrent filter of it. We trained such networks in aliased worlds
+where an exact observer states what the inputs can distinguish, and compared them with untrained and tuned
+reservoirs and with other learners of hippocampal maps. Two expected contributions of learning were not
+found. Merging poses with identical input histories holds for any filter of the input, and an untrained leaky
+echo state network of 8{,}000 units reached the trained separation of such poses on one set of held-out paths
+and fell $0.013$ short on fresh paths, so whether learning is needed for the separation is undecided. We found
+no evidence that training sets local spacing beyond the input. Four contributions remained. Prediction
+compressed the separation into 500 units, where untrained models of equal width read at most $0.891$ against
+$0.963$. Training was not lazy (0 of 85 networks). Prediction erased a context whose forecast value is small
+and rare: a room held by untrained leaky networks, or installed by a report head, was removed by
+prediction-only training although the exact observer keeps it, and a 10- to 338-fold larger view loss at the
+room-dependent states held it in 0 of 15 networks. A report objective made networks hold a room or a random
+bit, each near a rigid translation of the map. Only the report-head and continuation tests were registered before their networks were trained.
+\end{abstract}
+
+\begin{keywords}
+predictive learning | cognitive map | hippocampus | causal states | recurrent neural network | reservoir computing
+\end{keywords}
+
+\begin{corrauthor}
+manasvenkatasai.ravulapalli\_ug2023\at ashoka.edu.in
+\end{corrauthor}
+
+\section*{Introduction}
+
+A map of the world has to decide which situations share a representation. In the hippocampus, place fields
+recur at matching positions in visually identical compartments \citep{spiers2015}, more when the compartments
+are arranged in parallel than radially \citep{grieves2016}, and lesions of the head-direction system increase
+this repetition \citep{harland2017}. Yet place cells in four geometrically identical boxes used a different
+map for each box \citep{duvelle2021}, and CA1 ensembles failed to distinguish task states when the distinction
+was not behaviourally necessary \citep{zhou2019complementary}. Remapping has been described as inference about
+a hidden state of the environment \citep{sanders2020remapping}. Models that learn from sequences reproduce
+parts of this picture: the successor representation \citep{stachenfeld2017}, the Tolman--Eichenbaum machine
+\citep{whittington2020tolman}, clone-structured cognitive graphs \citep{george2021,raju2024} and recurrent
+networks trained to predict their inputs \citep{recanatesi2021predictive,levenstein2024}.
+
+What a predictive learner should represent has a precise answer. The minimal sufficient statistic of the past
+for the future, the causal state, groups histories with identical conditional futures
+\citep{crutchfield1989inferring,shalizi2001computational}, and predictive state representations define state
+by predictions of future observations \citep{littman2002predictive}. Transformers trained on next-token
+prediction represent the geometry of belief states linearly \citep{shai2024belief}. Whether a trained
+recurrent network approaches this object, and which parts of its geometry it owes to learning, is a separate
+question, because part of a trained geometry can be given without learning. Identical input histories map to
+identical states in any deterministic filter of the input; untrained recurrent networks organise their states
+by the recent input \citep{tino2004markovian}; and a random nonlinear expansion separates conjunctions of
+inputs more often as its width grows \citep{cover1965geometrical,barak2013sparseness,litwinkumar2017optimal}.
+Machine learning asks the same question as lazy against rich learning: whether training leaves the initial
+representation nearly fixed \citep{chizat2018lazy}. Without these controls, a geometry measured in a trained
+network cannot be credited to the predictive objective.
+
+We ask what predictive learning adds to the geometry of a map beyond the input and an untrained recurrent
+filter. The networks follow \citet{levenstein2024} and learn to predict their next egocentric views. The worlds
+are discrete and the movement policy is known, so an exact Bayesian observer states which poses the inputs can
+tell apart (Fig.~\ref{fig:setup}). We use two partitions of poses. Input-history equivalence groups poses
+whose input histories have the same distribution; we call the network's merging of such poses the fold and the
+resulting map the quotient. Causal-state equivalence groups histories whose futures have the same
+distribution; it is coarser, and a learner that compresses toward causal states may merge histories that the
+input does separate. Each property is compared, on the same paths and readouts, with input-driven models
+without learning, including leaky echo state networks tuned for the readout and widened to 8{,}000 units; the
+same network at step 0; other learners (an exact observer, a clone-structured cognitive graph and successor
+representations); and, qualitatively, two public rat data sets \citep{harland2017,duvelle2021}. Each decision
+rule was written in the project ledger before its score was computed.
+
+Two expected answers failed. The quotient is not a product of learning: the merge is forced by the input, and a
+wide untrained reservoir separates the remaining poses about as well as the trained network, with a verdict
+that depends on the path set (Fig.~\ref{fig:quotient}). We found no evidence that training sets local spacing
+beyond the input (Fig.~\ref{fig:learning}e). Four answers survive. Prediction compresses the separation into
+fewer units and lays out the quotient as the geometry of class means (Fig.~\ref{fig:quotient}). Training is not
+lazy, and networks trained from different seeds converge (Fig.~\ref{fig:learning}a--d). Prediction erases a
+context whose forecast value is small and rare, consistent with compression toward causal states
+(Figs.~\ref{fig:report}b and \ref{fig:rats}d). A report objective makes the network hold a room or a random bit near a rigid
+translation of the map (Fig.~\ref{fig:report}). Rats keep compartment identity after entry, a qualitative
+contrast with every learner we trained on the inputs alone.
+
+\subsection*{Predictions and decision rules fixed before the scores}
+
+Only H6 and H7 were tested on networks that did not exist when their rules were written. H1 was registered
+with its world set before training, but its scoring rule was written after the networks existed and was
+changed after a gate failed. The other rules were fixed before their scores but after the networks or the rat
+data had been seen, so those tests are exploratory. Table~S1 gives the time stamp, rule, outcome and every
+deviation.
+\begin{enumerate}
+\item[H1.] In every registered world, off-quotient mass is at most $0.1$ and fold mass is at least $0.5$ where
+the quotient group is nontrivial (registered 20 November 2026). Failed as registered.
+\item[H2.] Trained twin separation under \textit{flip} exceeds the best untuned input-driven model by more than
+two standard deviations (ledger 137). Held.
+\item[H3.] No untrained recurrent filter, tuned on separate paths, reaches the trained value minus two standard
+deviations on held-out paths (ledger 141). Held to 2{,}000 units; killed at 8{,}000 units on one path set; the
+kill did not replicate on fresh paths. Undecided.
+\item[H4.] Training moves the code toward the balanced hidden layer of the optimal linear past-to-future map
+(prediction P3a, ledger 136). Failed.
+\item[H5.] Training raises the view-change coefficient of local spacing above that of the raw input (ledgers
+137, 138). Failed, with a failed instrument.
+\item[H6.] (a) A held random bit gives the same rigid translation as a held room; (b) a larger view-loss weight
+at room-dependent steps, with no report head, holds the room (ledger 140; confirmatory). (a) held; (b) failed.
+\item[H7.] Continued prediction-only training keeps a room that a report head installed (bar A) or removes it
+(bar B) (ledger 76, before training). Outcome B.
+\item[H8.] Rats show field repetition and hold compartment identity after entry (ledger 138; exploratory).
+Held.
+\end{enumerate}
+
+\section*{Results}
+
+\subsection*{Worlds with an exact observer separate the sources of a learned geometry}
+
+\begin{figure*}[t]
+\centering
+\vthreefig{fig1}{\textwidth}
+\caption{\textbf{Which parts of a learned map come from the input, the untrained network, the predictive
+objective and a report objective.} \textbf{a}, The two world types. Top: the $C_2$ arena ($18\times18$ cells).
+A half-turn maps the landmarks onto themselves, so the poses $p$ and $p'$ receive identical views. Bottom: two
+identical rooms joined by a corridor (schematic; not to scale); the two door cues differ and every view inside
+the rooms is shared. \textbf{b}, Input stream and model. At each step the network receives the egocentric view
+$o(t)$, a heading signal and the movement $a(t)$; it is trained to predict the next views. In
+Fig.~\ref{fig:report} an optional report head asks for a variable (room or random bit). Views drawn here are
+schematic. \textbf{c}, The four sources of representational geometry that the paper compares, with the colour of
+each model family used in every figure, and the comparison learners. \textbf{d}, The fold. Two paths related by
+the half-turn give identical input histories, so any filter of the input maps $p$ and $p'$ to one state; poses
+whose histories differ ($q$, $q'$) can take two states. The quotient is the map of space up to what the input
+histories cannot separate. Schematic panel; no data.}
+\label{fig:setup}
+\end{figure*}
+
+The networks have 500 layer-normalised recurrent units that receive a $7\times7\times3$ egocentric view, a
+heading signal and the movement. They are trained for 80{,}000 updates to reconstruct the current view and
+predict the next five views from their own state with the view input masked (Methods). In the $C_2$ arena, an
+$18\times18$ grid with landmarks that a half-turn maps onto themselves, every pose has a twin with identical
+views. Four heading signals differ only in how the half-turn acts on them: \textit{full} and \textit{flip} change
+under the half-turn, \textit{axis} and \textit{const} do not. Under \textit{axis} and \textit{const} the input
+stream is invariant under the half-turn, so no decoder that is not fitted to the path names the twin above
+chance \citep{nguyen2023equivariant}; under \textit{flip} the twins have different input histories. In a second
+world set of square and hexagonal arenas, the heading signal is absent, full, noisy or an $n$-fold harmonic of
+the heading, and the rotations that neither the arena nor the heading signal can distinguish form a group
+$G_q$. The third world is two $6\times6$ rooms with identical interior views, joined by a corridor whose cue
+tells them apart. In the arenas, poses that are not input-history equivalent also differ in their coming heading
+input, so the two partitions agree on the poses we score; in the rooms they differ, because almost every interior
+step has the same ideal forecast in both rooms.
+
+\subsection*{Prediction compresses the separation of poses with different input histories; it does not create the quotient}
+
+\begin{figure*}[t]
+\centering
+\vthreefig{fig2}{\textwidth}
+\caption{\textbf{Prediction compresses; it does not create, the quotient.} Merging poses with identical input
+histories holds for any filter of the input history, trained or not. On paths 200--319 a wide untrained leaky echo state
+network (LESN) reaches the trained separation of poses whose histories differ; on fresh paths 320--399 it does not, so
+that comparison is undecided. The trained network reaches the separation in 500 units.
+\textbf{a}, First two principal components of the state of one example network in the $C_2$ arena (324 states per
+panel; dark and light grey, the two arena halves; lines join every sixth pair of half-turn twins). Median
+twin/neighbour distance ratio over networks: \textit{axis} $0.46$ (range $0.45$ to $0.46$, $n = 10$), as the input
+forces; \textit{full} $2.69$ ($2.58$ to $2.73$, $n = 10$). \textbf{b}, Untuned models, \textit{flip}, held-out
+paths, best of five block-cross-validated decoders (bar, median). Trained $0.968$ (SD $0.003$, $n = 10$); LEAK
+$0.827$ ($n = 3$); step 0 $0.607$ ($n = 10$); integrators, raw input and BVC $n = 1$; ESN and ReLU features $n = 3$.
+The BVC bank is given position (right of the divider; $1.000$); because of it the registered primary verdict of
+ledger 137 was INPUT. Grey ticks, \textit{axis} (trained $0.482$). Dashed, chance. \textbf{c}, Width needed by
+untrained models, one decoder throughout (streaming ridge, best of four penalties). Lines, median over 3 seeds per
+width (LESN and LEAK; thick $s = 100$, thin $s = 30$ and $300$). Grey band, trained median $\pm$ 2 SD on paths
+200--319 ($0.961$, SD $0.0066$, $n = 10$); dashed, bar $0.948$. LESN at $s = 100$: $0.881$ at 500 units, $0.953$ at
+4{,}000, $0.961$ at 8{,}000; LEAK $0.868$ at 500 units. Open symbols, fresh paths 320--399: trained $0.957$ (SD
+$0.0048$), dotted bar $0.947$; LESN $0.936$ at 4{,}000 and $0.944$ at 8{,}000 ($n = 3$ each): not confirmed.
+Crosses at 500 units, the 8{,}000-unit LESN compressed to 500 dimensions: PCA $0.948$, random projection $0.904$
+($n = 3$); under the best-of-five decoder these read $0.948$ and $0.905$ against bar $0.950$. \textbf{d},
+Off-quotient mass, nearest-centroid decoder, per world (a ratio to correct decoding). Predictive RNN $n = 5$;
+untrained LESN of 8{,}000 units $n = 3$; exact observer $n = 1$; CSCG $n = 3$ fits; SF on inputs $n = 3$. Grey bar,
+perfect cell code (instrument floor; hexagonal RNN, observer and CSCG values lie near it). Dashed, registered bar
+$0.1$. Gated noise-free worlds: RNN $0.0076$ to $0.085$, observer $0$ to $0.047$, CSCG $0$ to $0.053$, SF $0.18$ to
+$3.10$; LESN passes in 4 of 9 and lies above the RNN median in 9 of 9. Fold mass of the RNN in the four worlds drawn
+with a nontrivial quotient group: $1.009$ to $1.038$ ($n = 5$ each). Noisy world: RNN $0.283$, observer $0.030$, so
+H1 failed as registered. Shaded column, world whose planted-code gate failed; the rule was then changed from 8 of 9
+to every gated world. \textbf{e}, Off-quotient mass under the best linear decoder (ledger 137 rule), medians per
+world: trained and step-0 RNN ($n = 5$), LEAK and ReLU features ($n = 3$), LESN of 8{,}000 units ($n = 3$). Under
+this decoder the LESN is trained-like in 7 of 9 worlds and fails in the two noisy worlds. Zeros drawn at $10^{-4}$.
+Ledgers 137, 139 and 141.}
+\label{fig:quotient}
+\end{figure*}
+
+Which part of the quotient needs learning? The merge half does not. Under \textit{axis} every model stayed at
+chance, trained networks included ($0.482$; largest of 120 \textit{axis} and \textit{const} values $0.528$), as
+the input forces for any filter. The separation half is the question. Under \textit{flip}, a decoder trained on
+held-out paths named the twin from trained networks with accuracy $0.968$ (SD $0.003$, $n = 10$; best of five
+decoders; Fig.~\ref{fig:quotient}b), against $0.827$ for the best untuned input-driven model (a leaky random
+network, $n = 3$) and $0.607$ at step 0 ($n = 10$). On a corrected decoder the trained networks recover $0.754$
+(interval $0.737$ to $0.770$) of the gap between the best decoder of the current input and the exact history
+ceiling (ledger 53).
+
+A tuned and widened untrained filter closes most of the remaining gap (Fig.~\ref{fig:quotient}c). Leaky echo
+state networks \citep[LESN;][]{jaeger2007leaky} were tuned on development paths and scored on held-out paths
+200--319 (best of five decoders; trained $0.963$, SD $0.0065$, bar $0.950$). Up to 2{,}000 units no untrained
+model reached the bar (LESN $0.937$, $n = 3$; leaky random network $0.908$; delay line of 16 inputs $0.620$).
+LESN accuracy rose with width. With a streaming ridge decoder (trained $0.961$, SD $0.0066$, bar $0.948$), the
+LESN read $0.951$ to $0.953$ at 4{,}000 units, above the bar and below the trained value, and $0.961$ at 8{,}000
+units with input scaling 100 ($n = 3$). That cell was selected on these paths. On fresh paths 320--399 the kill
+did not replicate: trained $0.957$ (SD $0.0048$, bar $0.947$), LESN $0.944$ at 8{,}000 units and $0.936$ at
+4{,}000 ($n = 3$ each). The difference between the two path sets is as large as the remaining gap, so whether
+learning is needed for the separation is undecided (H3). The width effect is what random expansion theory
+predicts for a label that is a conjunction of view and heading
+\citep{cover1965geometrical,barak2013sparseness,litwinkumar2017optimal}.
+
+What survives is compression. At 500 units, the trained network read $0.963$ and the best untrained model of
+equal width $0.891$ (best of five decoders, paths 200--319). Projections of the 8{,}000-unit LESN onto 500
+dimensions read $0.948$ by principal components fitted on the training rows ($n = 3$; seeds $0.944$ to $0.949$)
+and $0.905$ by random projection, both below the bar of that decoder ($0.950$). The trained code exceeds the best
+500-dimensional linear compression by $0.015$ at the median, but that compression misses the bar by only $0.002$,
+less than its seed range, and under the ridge decoders of the width test it reaches that test's bar ($0.948$;
+Fig.~\ref{fig:quotient}c). The width gap is therefore mostly a gap of dimension selection, and the remaining
+advantage of learning is weak and decoder-dependent.
+
+Prediction also lays out the quotient in the geometry of class means. Off-quotient mass measures how often a
+nearest-centroid position decoder confuses a pose with a rotation of it that the input histories separate,
+relative to correct decoding; it can exceed 1 (Methods). In the 8 noise-free worlds whose planted-code gate
+passed, trained networks read $0.0076$ to $0.085$ ($n = 5$ per world; Fig.~\ref{fig:quotient}d), an exact
+observer $0$ to $0.047$ and a clone-structured cognitive graph \citep[CSCG;][]{george2021} fitted by
+expectation maximisation $0$ to $0.053$ ($n = 3$ fits). Fold mass of the trained networks was $0.975$ to $1.038$
+in the 12 scored worlds with a nontrivial quotient group (one of them with a single network). The 8{,}000-unit
+LESN met the same rule in 4 of 9 noise-free worlds, failed in the four $C_6$ worlds and one square world ($0.1003$
+to $0.364$), and was above the trained median in all 9, with fold mass $1.03$ to $1.06$. Under the best linear
+decoder instead (Fig.~\ref{fig:quotient}e), the LESN was at or below the trained median in all 7 noise-free worlds
+of that analysis and failed in the 2 noisy worlds ($0.223$ against $0.026$; $0.328$ against $0.094$). The
+information that separates the poses is therefore linearly present in the wide untrained filter; what training
+adds is a compact code in which the class means carry the quotient, and robustness to heading noise. This reading
+depends on the decoder and is not a tested mechanism. The strongest alternative is that the centroid failure
+reflects the LESN's low exact-cell accuracy ($0.10$ to $0.48$), which we did not test. Successor features of the
+current input over-folded ($0.18$ to $3.10$), but this is a property of successor averaging, not of memorylessness:
+random ReLU features of the current input read $0.0030$ to $0.096$ under the best decoder in three of these worlds.
+
+H1 failed as registered. In the noisy world the networks over-folded ($0.283$ against the observer's $0.030$;
+LESN $0.984$). The gated pass rests on a rule written after scoring and changed after a gate failed in one
+hexagonal world ($0.0504$ against $0.05$). The stored scores cover 18 of the 35 registered worlds, and some
+worlds where the measure is defined were trained but not scored (for example the square $C_2$ world with full
+heading). In the hexagonal worlds the trained values lie within $0.06$ of an instrument floor of $0.006$ to
+$0.030$, so the measure resolves little there.
+
+\subsection*{Training is not lazy, and networks trained from different seeds converge}
+
+\begin{figure*}[t]
+\centering
+\vthreefig{fig3}{\textwidth}
+\caption{\textbf{Training is not lazy and networks trained from different seeds converge; local spacing shows no
+effect of training beyond the input.} The 85 networks in 17 conditions come from 25 distinct step-0
+initialisations; counts are given per condition. \textbf{a}, Linear CKA between the state at each checkpoint and
+at step 0 (thin lines, 85 networks; thick line, median over the 75 networks on the common 21-checkpoint grid; the
+two rooms conditions use 10 checkpoints). Median at 80{,}000 updates $0.364$; condition median below $0.7$ (dashed)
+in 17 of 17. Registered classification: lazy in 0 of 85 networks and 0 of 17 conditions. Kernel-target alignment
+did not rise (Fig.~S2b). \textbf{b}, Cross-seed CKA per condition (median of 10 seed pairs; 17 conditions) at step 0
+and at 80{,}000 updates: median of condition medians $0.661$ to $0.977$ ($0.647$ pooled over 170 pairs at step 0).
+Points are paired by condition, not joined; only the end points were stored. No untrained-reservoir control was
+run, and a planted untrained contracting linear network reads $0.932$, so convergence alone is not evidence of
+learning. \textbf{c}, CKA between the state and the balanced hidden layer of the optimal linear past-to-future map:
+$0.404$ at step 0, per-network peak $0.719$ (median at 1{,}818 updates), $0.461$ at 80{,}000; the median curve peaks
+at $0.753$ (1{,}133 updates). Post hoc; the registered prediction P3a failed (6 of 85). \textbf{d}, CKA between the
+state and each registered input-history embedding (windows of the last 1, 2, 4 or 8 inputs; exponential histories
+with decay $0.5$, $0.8$, $0.95$; thin lines, median over 5 networks per condition; thick, median over 17
+conditions). Best at step 0: decay $0.8$ in 17; at 80{,}000 updates: window of 1 in 4, decay $0.5$ in 13.
+\textbf{e}, Null result. View-change coefficient per world (36 census worlds; medians over 5 networks; lines join
+one world). Raw input $0.999$, step 0 $0.691$, trained $0.834$; trained at or below raw input in 36 of 36. The
+instrument failed its planted view-density case ($0.216$ against $0.3$) and its planted place-code check (24 of 36
+worlds), so it cannot say what sets the spacing. Ledgers 136, 137 and 138.}
+\label{fig:learning}
+\end{figure*}
+
+Does training rewrite the untrained code or only read it out? On local measures the step-0 network added
+nothing over its input: it exceeded the better of the raw input and a leaky integrator in 0 of 20 worlds for
+nearest-neighbour place retrieval and 0 of 20 for spatial representational similarity (Fig.~S2c, d). The 85
+stored networks of the dynamics analysis come from 25 distinct initialisations. At 80{,}000 updates the
+recurrent weights had changed by a median $1.22$ times their initial norm, and the linear centred kernel
+alignment \citep[CKA;][]{kornblith2019} between final and initial states was $0.364$ (range $0.184$ to $0.563$),
+below $0.7$ in all 85 networks. By the registered rule, 0 of 85 networks were lazy; 26 were rich and 59
+intermediate (per condition: 0, 4 and 13 of 17). Intermediate means that the kernel moved far but its linear
+alignment with the next view did not rise ($0.279$ to $0.278$; \citealp{cristianini2002}). The training loss is
+a five-step rollout, so this one-step target may be the wrong reference. We therefore state only that training
+is not lazy (Fig.~\ref{fig:learning}a).
+
+Networks trained from different seeds converged: median cross-seed CKA rose from $0.661$ at step 0 (median of 17
+condition medians; $0.647$ over 170 pooled pairs) to $0.977$ (Fig.~\ref{fig:learning}b). This has no
+untrained control. Seeds of one condition see the same paths, and a contracting untrained filter driven by the
+same inputs converges across seeds by construction (a planted contracting linear network read $0.932$ in the
+known-answer test); linear CKA also weights the leading components. We did not compute cross-seed CKA for tuned
+reservoirs, so convergence may reflect a shared input-driven code. Among the registered input-history embeddings
+(windows of the last 1 to 8 inputs and exponential histories), the one closest to the step-0 state was the
+exponential history with decay $0.8$ in 17 of 17 conditions; after training it was the window of the current input
+in 4 and the exponential history with decay $0.5$ in 13 (Fig.~\ref{fig:learning}d). A post hoc lag-weighted family
+read a flat history at step 0, but its optimum lies on the edge of its grid and conflicts with the registered
+measure, so we do not use it.
+
+The registered linear theory failed (H4; Fig.~\ref{fig:learning}c): CKA with the balanced hidden layer of the
+optimal linear past-to-future map rose from $0.404$ to a per-network peak of $0.719$ (median step 1{,}818) and
+fell to $0.461$; P3a held in 6 of 85 networks against a bar of 75\%. We make no claim about the global geometry of
+the code, because none of eight candidate measures passed its planted known answers (Table~S2).
+
+We also found no evidence that training sets local spacing beyond the input (H5; Fig.~\ref{fig:learning}e). A
+view-change coefficient (the rank-regression coefficient of neighbour neural distance on view change, with
+covariates) read $0.834$ in trained networks, $0.691$ at step 0 and $0.999$ for the raw input across 36 worlds;
+the trained value was at or below the raw input in 36 of 36. The instrument failed a planted view-density code
+($0.216$ against a bar of $0.3$) and a planted place code ($|$coefficient$| < 0.1$ in 24 of 36 worlds), and it
+saturates ($0.876$ for an equal mixture of view and uniform codes). It cannot say what sets the spacing.
+
+\subsection*{Prediction erases a context whose forecast value is small and rare}
+
+\begin{figure*}[t]
+\centering
+\vthreefig{fig4}{\textwidth}
+\caption{\textbf{A report objective makes the network hold a room or a random bit near a rigid translation of the
+map; prediction alone holds neither.} \textbf{a}, Schematic. In the RNN the two rooms (or bit values) occupy two
+copies of one map offset by a single vector (room B dashed); hidden-state models store the room as a separate map.
+No data. \textbf{b}, Gap between the two rooms (or bit values) at arrival, per network, after 80{,}000 updates
+(layer-normalised RNN, $n = 5$ fresh networks per arm). Dashed, registered bar $0.5$ edge lengths. Room report 5 of
+5 held; random bit 5 of 5 (bit contrast) and 0 of 5 for the room; door-only report 5 of 5; position report 0 of 5;
+prediction only 0 of 5; view-loss weight 10, 100 and 338 with no head 0 of 5 each. \textbf{c}, Translation share
+against gap, held networks only. Room report $0.972$ to $0.979$; random bit $0.985$ to $0.993$ (gap $0.62$ to
+$0.77$); door-only report $0.776$ to $0.945$. Dashed, registered bar $0.95$. One bit arm, gap small, not
+input-matched to the room. \textbf{d}, Dynamic range of the translation share ($n = 5$ per group). Untrained
+layer-normalised RNNs, room arm: $0.822$ to $0.893$ (4 of 5 with gap at or above $0.5$). Leaky cells at step 0:
+$0.988$ to $0.991$ (5 of 5 held); after prediction-only training they hold the room in 0 of 5. Open symbols, gap
+below $0.5$ (share not interpretable). \textbf{e}, Translation share in models given the true states: exact observer
+$-0.014$ ($n = 1$), SR on true states $0.479$ ($n = 5$), against earlier RNNs with a room report ($0.964$ to
+$0.981$, $n = 15$ over three widths). Ledgers 68, 139 and 140.}
+\label{fig:report}
+\end{figure*}
+
+In the two-room maze every interior view is shared and a corridor cue tells the rooms apart. The exact observer
+of the same inputs keeps the room at the door 51 to 100 steps after the cue (scaled accuracy $1.0$ on a scale
+from a null floor to the observer bound; Fig.~\ref{fig:rats}d), so the room is carried by the input history.
+The objective also rewards it, but rarely: on $99.2\%$ of interior steps the two rooms give the same ideal
+forecast (ledger 41). In causal-state terms, the two rooms are almost one state inside the rooms.
+
+Prediction-only networks lost the room. They read $0.021$ at the door (8 of 8 lose), as at step 0 ($0.019$), and
+the room faded with lag: door decoding read $0.997$, $0.984$, $0.928$, $0.750$ and $0.264$ at lags 4--10,
+11--15, 16--20, 21--30 and 31--50, and interior decoding fell from $0.974$ to $-0.014$ over the same lags (ledger
+41; Fig.~S6). Per-lag rows do not exist for the report, bit, leaky and GRU arms. Fresh networks trained only to
+predict held the room in 0 of 5 (gap at arrival $0.000$; Fig.~\ref{fig:report}b). Prediction-only training also
+removed a held room in two settings where it was present. Untrained leaky cells hold the room before any training
+(gap $4.09$ to $4.83$ edge lengths, 5 of 5); after prediction-only training they held it in 0 of 5 (gap $0.08$ to
+$0.10$; Fig.~\ref{fig:report}d). Networks that had learned to hold the room with a report head lost it when
+training continued with prediction only (H7): scaled door accuracy fell to $0.001$ (6 of 6 below $0.1$; bar B),
+against $0.619$ when the report continued and $0.004$ for continued prediction from a prediction-only start; it
+read $0.158$ 440 updates after removal and $-0.002$ after 2{,}918. A larger payment did not help: weighting the
+view loss by 10, 100 and 338 at the 108 states where the ideal forecast depends on the room, with no head, held the
+room in 0 of 15 fresh networks (H6b, confirmatory).
+
+Other learners from the inputs lost it too. CSCG graphs fitted from random starts read a median $0.062$ and lost
+the room in 23 of 24 fits; started at the true graph they kept it at perturbations $\epsilon = 0.001$ and $0.03$
+($1.0$) and lost it at $0.3$ ($0.102$). Successor features of the input read $-0.086$, and so did successor
+features with one map per room, which at the door anchors apply the shared corridor map. A successor
+representation over the true states kept it ($1.0$).
+
+Is the erasure the optimum of the loss under finite capacity, or a failure of search? A tested account of the
+choice is open. Report-trained networks lower the view loss on the $0.81\%$ of steps where the room matters and
+raise it on the rest, and their total loss is higher than that of prediction-only networks in every arm, so
+search failure is not supported (ledger 52); that cost mixes the report head with the memory. A gradient-reach
+account was falsified (ledger 133). The basin test that would separate the two readings, training from a
+held-room start at longer horizons, was not run. The defensible statement is that a predictive learner of
+limited capacity, trained by gradient descent, drops information whose forecast value is small and rare, and
+that the exact observer keeps it.
+
+\subsection*{A report objective makes the network hold a room or a random bit, near a rigid translation of the map}
+
+Recurrent networks trained to path-integrate and report a transiently cued binary context remap between aligned
+ring manifolds \citep{low2023remapping}; we asked whether that geometry depends on the variable. The measure has a
+small dynamic range, which we state first. A pose atlas brings the network to each of the 144 room poses with
+identical post-cue input and reads the gap between the two conditions in units of the neighbouring-pose edge
+length, and the share of cross-room displacement energy that one translation explains (Methods). At step 0, plain
+networks already read $0.82$ to $0.89$ at gaps of $0.28$ to $1.70$, and leaky cells $0.988$ to $0.991$
+(Fig.~\ref{fig:report}d). A network holds a variable when the gap exceeds $0.5$, and the held map is rigid when
+the translation share is at least $0.95$ (ledger 140, before training).
+
+A head reporting the room on every room step held it in 5 of 5 fresh networks (gap $3.05$ to $3.65$; translation
+$0.972$ to $0.979$; Fig.~\ref{fig:report}b, c). A head reporting the room-local position was learned (accuracy
+$0.9995$ to $1.000$) and held no room. A head reporting the room only at the six door states held it in 5 of 5,
+rigidly in 0 of 5 ($0.776$ to $0.945$). A head reporting a random bit, shown as an input pulse on entry, held the
+bit in 5 of 5 as a rigid translation (gap $0.62$ to $0.77$; translation $0.985$ to $0.993$), so the registered
+falsifier of room specificity fired (H6a). The bit arm is one arm of 5 networks; its gap is about five times
+smaller than the room gap and near the bar; the bit is not input-matched to the room; and the bit is known on
+every room step (accuracy $0.989$ to $1.000$) whereas the room is not (accuracy $0.573$ to $0.680$). Gated
+recurrent units with the room head, stopped at 49{,}850 updates, held the room in 5 of 5 (translation $0.989$ to
+$0.999$). Hidden-state models gave separate maps: the exact observer $-0.014$ and a successor representation over
+true states $0.479$ (Fig.~\ref{fig:report}e); this separates distributed from localist codes, not learning rules.
+
+In this maze and cell, a report objective is needed to hold a variable that prediction erases, and a room and a
+random bit both sit near a rigid translation of the map. Given the high step-0 values, the translation tells
+that a variable is held more than how it is held.
+
+\subsection*{Rats keep compartment identity after entry}
+
+\begin{figure*}[t]
+\centering
+\vthreefig{fig5}{\textwidth}
+\caption{\textbf{Rats keep compartment identity after entry; every learner from the inputs alone that we trained
+loses the room at the door.} A qualitative contrast in different worlds, not a matched comparison: panels a--c and e
+use rat data, each with its own world and estimator; panel d uses models in the two-room world. No network ran in
+the rat layouts, and the matched estimator failed its gate. \textbf{a}, Fraction of place cells with a repeated
+field in the parallel compartments of \citet{harland2017}, per rat (line, Wilson 95\% interval on the number of
+tests printed at the top; grey tick, the rat's own cell-shuffle 95th percentile). 8 of 9 rats above their shuffle.
+Rat mean $0.323$ (interval $0.239$ to $0.425$) against shuffle $0.086$; excess $0.237$ (bootstrap $0.146$ to
+$0.342$); 9 rats, 711 tests. \textbf{b}, Compartment identity strength after entry, per rat and layout (filled,
+parallel; open, radial; grey tick, 97.5th percentile of the label permutation). 7 of 7 parallel-trajectory rats
+above their limit; mean $0.973$ (bootstrap $0.915$ to $1.024$). 12 rat-layout rows (5 radial); rats 5405 and 5411
+carry one session each and have no interval. \textbf{c}, Box decoding by time since entry in \citet{duvelle2021},
+per rat (5 rats, 29 days; dashed, each rat's shuffle 95th percentile; dotted, chance $0.25$). 5 of 5 rats above
+their shuffle in every bin. \textbf{d}, Room at the door 51 to 100 steps after the cue (best scaled decoder; 0 =
+null floor, 1 = exact-observer bound; bar, median; $n$ in brackets). Dashed $0.1$ (below = loses); dotted $0.5$
+(above = keeps). Predictive RNN $0.021$ (8 of 8 lose); SF on inputs $-0.086$; CSCG fits from random starts $0.062$
+(23 of 24 lose). Exact observer and SR on true states $1.00$. CSCG started at the true graph: $1.000$ at $\epsilon
+= 0.001$ and $0.03$, $0.102$ at $0.3$. Asterisk: the SF code with one map per room applies the shared corridor map at the
+door anchors (room label ``neither''), so it is not given the room and is grouped with the learners from inputs. \textbf{e}, Duvelle time
+dependence, accuracy at 40\,s or more minus 0--2\,s, per rat ($n = 5$). Registered statistic: $-0.062$ ($t$
+interval $-0.109$ to $-0.014$), negative in 5 of 5: decay by the registered rule. Post hoc, after subtracting the
+shuffle null, which itself falls with time since entry: $-0.026$ ($t$ interval $-0.088$ to $0.037$), negative in 3
+of 5: undecided. Ledgers 41, 131, 138 and 139.}
+\label{fig:rats}
+\end{figure*}
+
+Rats repeated fields across look-alike compartments: in the parallel layout of \citet{harland2017}, 8 of 9 rats
+had a partner-field fraction above their own cell-shuffle 95th percentile (rat mean $0.323$, 95\% interval
+$0.239$ to $0.425$, against a shuffle of $0.086$; 711 tests; Fig.~\ref{fig:rats}a), although two of these rats
+carry 8 and 3 tests and the lesion status of several is unknown. All 7 parallel-trajectory rats had a compartment
+identity strength above their label-permutation limit (mean $0.973$, bootstrap $0.915$ to $1.024$;
+Fig.~\ref{fig:rats}b). In the four identical boxes of \citet{duvelle2021}, all 5 rats decoded the box above their
+own shuffle in every time bin after entry (29 days; Fig.~\ref{fig:rats}c). The registered time-dependence
+statistic read decay (Fig.~\ref{fig:rats}e): accuracy at 40\,s or more minus 0--2\,s was $-0.062$ ($t$ interval
+$-0.109$ to $-0.014$), negative in 5 of 5 rats. A post hoc check found that the shuffle null itself falls with time
+since entry; after subtracting it the change was $-0.026$ ($t$ interval $-0.088$ to $0.037$), undecided.
+
+This is a qualitative contrast in different worlds, not a matched comparison. No network ran in the rat layouts,
+the rats are read by time since entry and the networks by lag since the last differing view, the rats may receive
+distal and odour cues that separate the compartments, and a matched estimator failed its known answer (a planted
+code with independent fields fell inside its shuffle interval in 7 of 16 runs). We therefore do not compare
+magnitudes.
+
+\section*{Discussion}
+
+What does predictive learning add to a map beyond its input and an untrained filter? Not the quotient: the merge
+is forced by the input, and a wide untrained reservoir carries the separation in its linear readout. Not, as far
+as we can measure, the local spacing. What it adds is a compact code in which class means lay out the quotient,
+a code that moves far from its initialisation, the erasure of a context whose forecast value is small and rare,
+and, when a report asks for a variable, holding near a rigid translation of the map.
+
+These results fit the theory of predictive states. A predictive learner should approach the causal states of its
+input process \citep{shalizi2001computational,littman2002predictive}, and \citet{shai2024belief} found belief-state
+geometry in trained transformers. In our arenas, input-history and causal-state equivalence coincide and the
+trained networks merge what the exact observer merges. In the rooms they differ, and the networks drop the
+distinction that the forecast almost never uses, which a learner compressing toward causal states under limited
+capacity would do. CSCG fitted from random starts behaved the same, although \citet{raju2024} report that clone
+graphs separate aliased contexts with enough experience; we did not vary clone budget or data size. The
+Tolman--Eichenbaum machine separates identical observations by learned structure \citep{whittington2020tolman},
+and \citet{levenstein2024} showed in this network family that the horizon and masking decide which map forms; we
+hold the horizon fixed and compare against controls for each source. \citet{kanitscheider2016training} trained
+networks to localise in an ambiguous world; their objective pays for position, which in our terms is a report.
+\citet{low2023remapping} own the aligned-manifold geometry of a reported context; our random-bit arm suggests the
+geometry does not identify the variable. Remapping as hidden-state inference \citep{sanders2020remapping} and the
+finding that CA1 ignores distinctions a task does not need \citep{zhou2019complementary} are compatible with
+erasure under prediction and holding under a task, but our rat data cannot decide which signal rats use.
+
+\subsection*{Limits}
+
+Most tests are exploratory; only the report-head controls (H6) and the continuation test (H7) were confirmatory.
+The separation verdict depends on the path set, the decoders differ between the first sweep (best of five) and the
+wide test (ridge only), and we did not train networks narrower than 500 units, so compression has no trained width
+curve. Reservoirs were tuned only on the twin separation, with one input scaling for the quotient worlds, and were not
+scored on the door test; no model with a working path integrator was scored there either. Seed
+convergence has no reservoir control. No instrument of global geometry passed its known answers, and the spacing
+coefficient failed two. The erasure results come from one maze and one optimiser; room decodability by lag is
+reported only for prediction-only networks, and the dynamics of holding (time constants, attractors) are not
+analysed. Report arms are not input-matched and the bit gap is small; LSTM and transformer cells were not trained.
+The policy is a random walk and the heading signals are idealised inputs. The rat comparison is unmatched in world,
+input, estimator and time base. In the two labelled Harland rats a four-way compartment decoder falls with time
+since entry (from $0.53$ to $0.45$ and from $0.76$ to $0.57$) while identity strength does not (ledger 41 H).
+
+\subsection*{Predictions for animal experiments}
+
+\begin{enumerate}
+\item Erasure without a task. In compartments matched for every cue, odour included, with no task that depends on
+compartment identity, CA1 identity after entry should decline across days of exposure. Falsifier: identity after
+entry stays at the same strength across days. The 29 days of \citet{duvelle2021} allow a first test, with the
+caveat that those boxes differ in global position.
+\item Holding under a task. If compartment identity is made to predict reward in the same compartments, identity
+after entry should persist across days. Falsifier: identity follows the same course with and without the task.
+\end{enumerate}
+
+\section*{Methods}
+
+\paragraph{Networks and training.} We use the pRNN$_{\mathrm{th}}$ architecture of \citet{levenstein2024}: a
+layer-normalised recurrent cell with 500 hidden units, a 147-dimensional egocentric view ($7\times7\times3$) and an
+action vector that holds the movement and the heading signal. The loss reconstructs the current view at rollout
+step 0 and predicts the next five views from the network's own state, with the view input masked and the true
+movement given ($k = 5$). RMSprop ($\alpha = 0.95$, $\epsilon = 10^{-6}$), four parameter groups at learning rates
+$\lambda\sqrt{1/H}$ (recurrent, output), $\lambda\sqrt{1/(n_{\mathrm{obs}}+n_{\mathrm{act}})}$ (input) and
+$0.1\lambda$ (bias), $\lambda = 2\times10^{-3}$, batch 8, truncation 200, gradient norm clipped to 1, 80{,}000
+updates, online random-walk paths. The two-room networks use noise $0.03$ and dropout $0.15$.
+
+\paragraph{Worlds.} The $C_2$ arena is an $18\times18$ grid with half-turn-symmetric landmarks; the policy moves
+forward with probability $0.60$, turns left or right with $0.15$ each and stops with $0.10$. The heading block is
+multiplied by identity (\textit{full}), $\tfrac12(I+P^2)$ with $P$ the cyclic shift (\textit{axis}), the block
+average pairing east with south and west with north (\textit{flip}), or $\tfrac14\mathbf{1}\mathbf{1}^\top$
+(\textit{const}); ten networks per signal. The second world set (35 registered worlds; Y1.json, 20 November 2026)
+holds square arenas ($C_1$, $C_2$, $C_4$) and hexagonal arenas of radius 4 ($C_2$, $C_3$, $C_6$) with heading
+absent, full, an $n$-fold harmonic $(\cos n\theta, \sin n\theta)$, or a harmonic with Gaussian noise; five networks
+per world. $G_q = G_{\mathrm{arena}} \cap G_{\mathrm{hd}}$ is the group of rotations that no input history
+separates. The two-room maze has two closed $6\times6$ rooms with identical interior views (zero mismatch over
+every cell and heading) on one corridor whose cue identifies the room. The geometry census has 36 worlds.
+
+\paragraph{Equivalences.} Two poses are input-history equivalent when the distribution of input histories that end
+in them is invariant under the map between them; for the rotations here this is the group $G_q$. Two histories are
+causal-state equivalent when their conditional distributions of future inputs are equal
+\citep{shalizi2001computational}; we use the share of steps whose ideal five-step forecast is equal in both rooms
+(ledger 41) to show where the two partitions differ.
+
+\paragraph{Twin decoder and reservoirs.} The twin label is read from states at steps 20 to 189 of held-out paths,
+with whole paths and cell orbits held out (block split). Each model is read by its best of five decoders (logistic
+regression $C = 1$; ridge classifiers $\alpha = 0.01, 1, 100, 10{,}000$; standardised units), or, in the wide test,
+by the four ridge decoders computed by streaming. Input-driven models receive the network's inputs: raw input,
+leaky integrators, a leaky random ReLU network (LEAK, 500 units), an echo state network, random ReLU features of the
+current input, and a boundary-vector bank given position. Tuned sweep (ledger 141): LEAK $h' = (1-a)h +
+a\,\mathrm{ReLU}(sPx)$, LESN $h' = (1-a)h + a\tanh(\rho Wh + sUx)$ \citep{jaeger2007leaky}, linear integrators and
+delay lines, selected on paths 0--119 (seed 0) and scored on paths 200--319 (seeds 10--12). The wide test (amendment
+2) used LESN and LEAK ($a = 0.1$, $\rho = 0.3$) at 500 to 8{,}000 units and input scaling 30, 100 and 300; the fresh-path
+test (amendment 3) used paths 320--399 and LESN at 4{,}000 and 8{,}000 units, $s = 100$. Compression: principal
+components fitted on each fold's training rows (500 components; 0.997 of variance) or a Gaussian random projection to
+500 dimensions, then the five decoders.
+
+\paragraph{Off-quotient mass and other learners.} A nearest-centroid decoder of the cell is fitted on even held-out
+paths and scored on odd ones. With $P(g)$ the probability that the decoded cell is the rotation $g$ of the true cell,
+off-quotient mass is $\sum_{g \notin G_q} P(g)/P(e)$ and fold mass is the mean of $P(g)/P(e)$ over $g \in G_q$ other
+than the identity; both are ratios to correct decoding. The best-decoder reading uses the forbidden-merge index of
+ledger 137. Competitors (ledger 139): the exact Bayesian forward filter; a CSCG with two clones per pose of each
+symbol, fitted by expectation maximisation to 800 paths (3 seeds); successor features of the input and a tabular
+successor representation over true states, trained by TD(0) ($\gamma = 0.95$) for 20{,}000 batches.
+
+\paragraph{Learning dynamics.} For 85 stored networks (17 conditions, 25 initialisations; ledger 136), states at steps
+20 to 194 of 200 held-out paths were read at every checkpoint: relative weight change, linear CKA with step 0,
+kernel-target alignment with the next view, cross-seed CKA, CKA with exponential input histories ($g \in \{0.5, 0.8,
+0.95\}$; post hoc, lag-weighted windows) and CKA with the balanced hidden layer of the optimal linear map from the last
+8 inputs to the next view. Lazy: CKA to step 0 $\ge 0.9$ and alignment change $\le 0.05$; rich: CKA $< 0.7$ and change
+$\ge 0.1$; intermediate otherwise. Every measure recovered planted known answers first (Table~S2).
+
+\paragraph{The room at the door and continuation.} At door anchors 51 to 100 steps after the last view that differs
+between rooms, a decoder's accuracy $R$ is scaled as $(R - F)/(B - F)$, with $F$ the floor from null decoders and $B$
+the exact observer's bound (1{,}260 anchors; ledgers 41 P1 and 47). A model keeps the room if its best decoder reads at
+least $0.5$ and loses it if every decoder reads below $0.1$. The continuation test (ledger 76; $k = 20$, 6 seeds)
+trained networks with a room report for 80{,}000 updates, then for 80{,}000 more with the report removed, kept, or with
+prediction only from a prediction-only start, with a fresh optimiser state.
+
+\paragraph{Report heads and the pose atlas.} Fresh networks (5 seeds per arm; ledger 140) were trained with: a room
+report on every room step; a random bit shown as $2b-1$ on the entry step and reported on every room step; a room
+report at the six door states; a room-local position report (37 classes); prediction only; and view losses weighted
+by 10, 100 or 338 at the 108 room-dependent states with no head. Every network received one extra input column. The
+pose atlas walks the network through the cue and along matched 16-step walks to each of 144 room poses (12 walks per
+pose), with identical post-cue input in the two rooms; the translation share is the share of cross-fold room
+displacement energy explained by one translation fitted on alternate poses. Planted checks: a rigid code reads
+$1.000$; a one-hot code reads $-0.014$.
+
+\paragraph{Rat data.} \citet{harland2017}: partner fields at the translated position (threshold $0.5$) against a
+within-rat cell shuffle (1{,}000 draws), with bootstrap over rats; identity strength ($\alpha$ of ledger 41 H) per
+bin of time since entry against a 100-draw label permutation (planted constant codes read $0.7$ to $1.1$, the null
+within $0.15$ of zero). \citet{duvelle2021}: four-way box decoding by time since entry, per rat and day, against
+each rat's shuffle (ledger 131).
+
+\paragraph{Units and statistics.} The unit is the trained network (25 initialisations in the dynamics set), the model
+instance for baselines and competitors, and the rat for animal data. Bars of the form $T - 2\,\mathrm{SD}$ use the
+trained networks' SD only; they are decision rules, not tests, and ignore baseline seed variance. The best decoder is chosen on the scored
+folds, an optimistic maximum applied to every model alike.
+
+\section*{Data and code availability}
+
+Every number traces to a result file named in the project ledger (EXPERIMENT\_LEDGER.md in the code repository):
+sections 136 (learning dynamics), 137 (baselines), 138 (instrument gates, rat recounts), 139 (competing learners),
+140 (report heads), 141 with amendments 1 to 3 (reservoirs) and 142 (independent recount of 136 to 140); earlier
+sections 41 (rooms lag profile, rat holding), 47, 52 (loss by step type), 53 (history ceiling), 68 (pose atlas), 76
+(continuation), 82 (census), 131 (Duvelle) and 133 (gradient reach); and project7\_retention/predictions/Y1.json.
+Code: \url{https://github.com/RavulapalliManas/Thesis_work}. Checkpoints and per-item rows are available on request.
+
+\section*{Author contributions}
+M.V.S.R. designed the study, implemented the models and analyses, ran the experiments and wrote
+the manuscript.
+
+\section*{Competing interests}
+The author declares no competing interests.
+
+\section*{Use of AI tools}
+The author used Claude (Anthropic), a large language model, to write and review analysis and
+figure code, to draft and edit the text of this manuscript, and to check numbers and citations against
+their sources. The author designed the study, directed every analysis, reviewed the code and the text,
+and takes full responsibility for the content. Every number reported here is produced by the archived
+analysis scripts.
+
+\bibliography{../references,references}
+
+\end{document}

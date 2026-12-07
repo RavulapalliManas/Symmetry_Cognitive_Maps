@@ -11,13 +11,13 @@
 
 @article{leutgeb2005,
   author  = {Leutgeb, Stefan and Leutgeb, Jill K. and Barnes, Carol A. and Moser, Edvard I. and McNaughton, Bruce L. and Moser, May-Britt},
-  title   = {Independent codes for spatial context and spatial location in the hippocampal formation},
+  title   = {Independent codes for spatial and episodic memory in hippocampal neuronal ensembles},
   journal = {Science},
   year    = {2005},
   volume  = {309},
   number  = {5734},
   pages   = {619--623},
-  doi     = {10.1126/science.1110711}
+  doi     = {10.1126/science.1114037}
 }
 
 @article{stachenfeld2017,
@@ -280,8 +280,8 @@
 
 @article{rich2014,
   title={Large environments reveal the statistical structure governing hippocampal representations},
-  author={Rich, Patrick D and Liaw, Hua-Peng and Lee, Albert K},
-  journal={Science}, volume={345}, number={6198}, pages={814--817}, year={2014}}
+  author={Rich, P. Dylan and Liaw, Hua-Peng and Lee, Albert K},
+  journal={Science}, volume={345}, number={6198}, pages={814--817}, year={2014}, doi={10.1126/science.1255635}}
 
 @article{kjelstrup2008,
   title={Finite scale of spatial representation in the hippocampus},
@@ -319,7 +319,7 @@
   doi     = {10.1523/JNEUROSCI.19-15-06673.1999}}
 
 @article{bassett2007,
-  author  = {Bassett, Joshua P. and Tullman, Mark L. and Taube, Jeffrey S.},
+  author  = {Bassett, Joshua P. and Tullman, Matthew L. and Taube, Jeffrey S.},
   title   = {Lesions of the tegmentomammillary circuit in the head direction system disrupt the head direction signal in the anterior thalamus},
   journal = {Journal of Neuroscience}, volume = {27}, number = {28}, pages = {7564--7577}, year = {2007},
   doi     = {10.1523/JNEUROSCI.0268-07.2007}}
@@ -472,12 +472,15 @@
 }
 
 @inproceedings{nguyen2023equivariant,
-  author    = {Nguyen, Hai and Baisero, Andrea and Klee, David and Wang, Dian and Platt, Robert and
+  author    = {Nguyen, Hai Huu and Baisero, Andrea and Klee, David and Wang, Dian and Platt, Robert and
                Amato, Christopher},
   title     = {Equivariant Reinforcement Learning under Partial Observability},
-  booktitle = {Conference on Robot Learning (CoRL)},
+  booktitle = {Proceedings of the 7th Conference on Robot Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {229},
+  pages     = {3309--3320},
   year      = {2023},
-  note      = {arXiv:2408.14336}
+  url       = {https://proceedings.mlr.press/v229/nguyen23a.html}
 }
 
 @article{shalizi2001computational,
@@ -632,6 +635,24 @@
   title   = {Similarity of neural network representations revisited},
   journal = {arXiv preprint arXiv:1905.00414}, year = {2019}}
 
+
+@inproceedings{shai2024belief,
+  author = {Shai, Adam S. and Marzen, Sarah E. and Teixeira, Lucas and Oldenziel, Alexander Gietelink and Riechers, Paul M.},
+  title = {Transformers Represent Belief State Geometry in their Residual Stream},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {37},
+  year = {2024},
+  url = {https://arxiv.org/abs/2405.15943}
+}
+
+@article{grieves2017local,
+  author = {Grieves, Roddy M. and Duvelle, {\'{E}}l{\'{e}}onore and Wood, Emma R. and Dudchenko, Paul A.},
+  title = {Field repetition and local mapping in the hippocampus and medial entorhinal cortex},
+  journal = {Journal of Neurophysiology},
+  year = {2017},
+  doi = {10.1152/jn.00933.2016}
+}
+
 @article{bengio1994,
   author={Bengio, Yoshua and Simard, Patrice and Frasconi, Paolo},
   title={Learning long-term dependencies with gradient descent is difficult},
@@ -641,4 +662,287 @@
   pages={157--166},
   year={1994},
   doi={10.1109/72.279181}
+}
+
+@article{duvelle2021,
+  author = {Duvelle, {\'E}l{\'e}onore and Grieves, Roddy M. and Liu, Anyi and Jedidi-Ayoub, Selim and Holeniewska, Joanna and Wood, Emma R. and Dudchenko, Paul A. and Jeffery, Kate J. and Summerfield, Christopher and Pezzulo, Giovanni and Spiers, Hugo J.},
+  title = {Hippocampal place cells encode global location but not connectivity in a complex space},
+  journal = {Current Biology},
+  year = {2021},
+  volume = {31},
+  pages = {1221--1233.e9},
+  doi = {10.1016/j.cub.2021.01.005}
+}
+
+@article{plittgiocomo2021,
+  author = {Plitt, Mark H. and Giocomo, Lisa M.},
+  title = {Experience-dependent contextual codes in the hippocampus},
+  journal = {Nature Neuroscience},
+  volume = {24},
+  pages = {705--714},
+  year = {2021},
+  doi = {10.1038/s41593-021-00816-6}
+}
+
+@article{sanders2020remapping,
+  author = {Sanders, Honi and Wilson, Matthew A. and Gershman, Samuel J.},
+  title = {Hippocampal remapping as hidden state inference},
+  journal = {eLife},
+  volume = {9},
+  pages = {e51140},
+  year = {2020},
+  doi = {10.7554/eLife.51140}
+}
+
+@article{barnett2015transducer,
+  author  = {Barnett, Nix and Crutchfield, James P.},
+  title   = {Computational Mechanics of Input--Output Processes: Structured Transformations and the $\epsilon$-Transducer},
+  journal = {Journal of Statistical Physics},
+  year    = {2015},
+  volume  = {161},
+  pages   = {404--451},
+  note    = {arXiv:1412.2690}
+}
+@article{recanatesi2021predictive,
+  author  = {Recanatesi, Stefano and Farrell, Matthew and Lajoie, Guillaume and Deneve, Sophie and Rigotti, Mattia and Shea-Brown, Eric},
+  title   = {Predictive learning as a network mechanism for extracting low-dimensional latent space representations},
+  journal = {Nature Communications},
+  year    = {2021},
+  volume  = {12},
+  pages   = {1417}
+}
+@article{low2023remapping,
+  author  = {Low, Isabel I. C. and Giocomo, Lisa M. and Williams, Alex H.},
+  title   = {Remapping in a recurrent neural network model of navigation and context inference},
+  journal = {eLife},
+  year    = {2023},
+  volume  = {12},
+  pages   = {RP86943}
+}
+@article{sun2025orthogonalized,
+  author  = {Sun, Weinan and Winnubst, Johan and Natrajan, Maanasa and others},
+  title   = {Learning produces an orthogonalized state machine in the hippocampus},
+  journal = {Nature},
+  year    = {2025},
+  volume  = {640},
+  pages   = {165--175}
+}
+
+@misc{elhage2022superposition,
+  author = {Elhage, Nelson and Hume, Tristan and Olsson, Catherine and Schiefer, Nicholas and Henighan, Tom and Kravec, Shauna and Hatfield-Dodds, Zac and Lasenby, Robert and Drain, Dawn and Chen, Carol and Grosse, Roger and McCandlish, Sam and Kaplan, Jared and Amodei, Dario and Wattenberg, Martin and Olah, Christopher},
+  title = {Toy Models of Superposition},
+  year = {2022},
+  eprint = {2209.10652},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2209.10652}
+}
+
+@inproceedings{makhzani2014ksparse,
+  author = {Makhzani, Alireza and Frey, Brendan},
+  title = {k-Sparse Autoencoders},
+  booktitle = {International Conference on Learning Representations},
+  year = {2014},
+  eprint = {1312.5663},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/1312.5663}
+}
+
+@inproceedings{saxe2014dynamics,
+  title = {Exact solutions to the nonlinear dynamics of learning in deep linear neural networks},
+  author = {Saxe, Andrew M. and McClelland, James L. and Ganguli, Surya},
+  booktitle = {International Conference on Learning Representations},
+  year = {2014},
+  url = {https://arxiv.org/abs/1312.6120}
+}
+
+@inproceedings{bordelon2022kernel,
+  title = {Self-consistent dynamical field theory of kernel evolution in wide neural networks},
+  author = {Bordelon, Blake and Pehlevan, Cengiz},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {35},
+  year = {2022},
+  url = {https://arxiv.org/abs/2205.09653}
+}
+
+@article{ganguli2008memory,
+  title = {Memory traces in dynamical systems},
+  author = {Ganguli, Surya and Huh, Dongsung and Sompolinsky, Haim},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume = {105},
+  number = {48},
+  pages = {18970--18975},
+  year = {2008},
+  doi = {10.1073/pnas.0804451105}
+}
+
+@article{bernardi2020abstraction,
+  author = {Bernardi, Silvia and Benna, Marcus K. and Rigotti, Mattia and Munuera, J{\'e}r{\^o}me and Fusi, Stefano and Salzman, C. Daniel},
+  title = {The Geometry of Abstraction in the Hippocampus and Prefrontal Cortex},
+  journal = {Cell},
+  year = {2020},
+  volume = {183},
+  number = {4},
+  pages = {954--967.e21},
+  doi = {10.1016/j.cell.2020.09.031}
+}
+
+@article{tang2023geometric,
+  author = {Tang, Wenbo and Shin, Justin D. and Jadhav, Shantanu P.},
+  title = {Geometric transformation of cognitive maps for generalization across hippocampal-prefrontal circuits},
+  journal = {Cell Reports},
+  year = {2023},
+  volume = {42},
+  number = {3},
+  pages = {112246},
+  doi = {10.1016/j.celrep.2023.112246}
+}
+
+@article{rajan2016sequence,
+  author = {Rajan, Kanaka and Harvey, Christopher D. and Tank, David W.},
+  title = {Recurrent Network Models of Sequence Generation and Memory},
+  journal = {Neuron},
+  year = {2016},
+  volume = {90},
+  number = {1},
+  pages = {128--142},
+  doi = {10.1016/j.neuron.2016.02.009}
+}
+
+@article{coifman2006diffusion,
+  author = {Coifman, Ronald R. and Lafon, St{\'e}phane},
+  title = {Diffusion maps},
+  journal = {Applied and Computational Harmonic Analysis},
+  volume = {21},
+  number = {1},
+  pages = {5--30},
+  year = {2006},
+  doi = {10.1016/j.acha.2006.04.006}
+}
+@article{tenenbaum2000isomap,
+  author = {Tenenbaum, Joshua B. and de Silva, Vin and Langford, John C.},
+  title = {A global geometric framework for nonlinear dimensionality reduction},
+  journal = {Science},
+  volume = {290},
+  number = {5500},
+  pages = {2319--2323},
+  year = {2000},
+  doi = {10.1126/science.290.5500.2319}
+}
+
+@article{radvansky2021modalities,
+  author = {Radvansky, Brad A. and Oh, Jun Young and Climer, Jason R. and Dombeck, Daniel A.},
+  title = {Behavior determines the hippocampal spatial mapping of a multisensory environment},
+  journal = {Cell Reports},
+  year = {2021},
+  volume = {36},
+  pages = {109444},
+  doi = {10.1016/j.celrep.2021.109444}
+}
+@inproceedings{kunin2021mechanics,
+  author = {Kunin, Daniel and Sagastuy-Bre{\~n}a, Javier and Ganguli, Surya and Yamins, Daniel L. K. and Tanaka, Hidenori},
+  title = {Neural mechanics: symmetry and broken conservation laws in deep learning dynamics},
+  booktitle = {Proceedings of the International Conference on Learning Representations},
+  year = {2021}
+}
+
+@article{alvernhe2011detour,
+  author = {Alvernhe, Alice and Save, Etienne and Poucet, Bruno},
+  title = {Local remapping of place cell firing in the {Tolman} detour task},
+  journal = {European Journal of Neuroscience},
+  year = {2011},
+  volume = {33},
+  number = {9},
+  pages = {1696--1705},
+  doi = {10.1111/j.1460-9568.2011.07653.x}
+}
+
+@article{widloski2022rerouting,
+  author = {Widloski, John and Foster, David J.},
+  title = {Flexible rerouting of hippocampal replay sequences around changing barriers in the absence of global place field remapping},
+  journal = {Neuron},
+  year = {2022},
+  volume = {110},
+  number = {9},
+  pages = {1547--1558.e8},
+  doi = {10.1016/j.neuron.2022.02.002}
+}
+
+@article{piray2025compositional,
+  author = {Piray, Payam and Daw, Nathaniel D.},
+  title = {Reconciling flexibility and efficiency: medial entorhinal cortex represents a compositional cognitive map},
+  journal = {Nature Communications},
+  year = {2025},
+  volume = {16},
+  pages = {7444},
+  doi = {10.1038/s41467-025-62733-7}
+}
+
+@article{kobak2016demixed,
+  author = {Kobak, Dmitry and Brendel, Wieland and Constantinidis, Christos and Feierstein, Claudia E. and Kepecs, Adam and Mainen, Zachary F. and Qi, Xue-Lian and Romo, Ranulfo and Uchida, Naoshige and Machens, Christian K.},
+  title = {Demixed principal component analysis of neural population data},
+  journal = {eLife},
+  volume = {5},
+  pages = {e10989},
+  year = {2016},
+  doi = {10.7554/eLife.10989}
+}
+
+@article{yoon2013attractor,
+  author = {Yoon, KiJung and Buice, Michael A. and Barry, Caswell and Hayman, Robin and Burgess, Neil and Fiete, Ila R.},
+  title = {Specific evidence of low-dimensional continuous attractor dynamics in grid cells},
+  journal = {Nature Neuroscience},
+  volume = {16},
+  pages = {1077--1084},
+  year = {2013},
+  doi = {10.1038/nn.3450}
+}
+
+@article{mattar2018prioritized,
+  author = {Mattar, Marcelo G. and Daw, Nathaniel D.},
+  title = {Prioritized memory access explains planning and hippocampal replay},
+  journal = {Nature Neuroscience},
+  volume = {21},
+  pages = {1609--1617},
+  year = {2018},
+  doi = {10.1038/s41593-018-0232-z}
+}
+
+@article{bordelon2022population,
+  author = {Bordelon, Blake and Pehlevan, Cengiz},
+  title = {Population codes enable learning from few examples by shaping inductive bias},
+  journal = {eLife},
+  volume = {11},
+  pages = {e78606},
+  year = {2022},
+  doi = {10.7554/eLife.78606}
+}
+
+@misc{adams2007changepoint,
+  author = {Adams, Ryan Prescott and MacKay, David J. C.},
+  title = {Bayesian Online Changepoint Detection},
+  year = {2007},
+  eprint = {0710.3742},
+  archivePrefix = {arXiv},
+  howpublished = {arXiv:0710.3742}
+}
+@article{gershman2010context,
+  author = {Gershman, Samuel J. and Blei, David M. and Niv, Yael},
+  title = {Context, learning, and extinction},
+  journal = {Psychological Review},
+  year = {2010},
+  volume = {117},
+  number = {1},
+  pages = {197--209},
+  doi = {10.1037/a0017806}
+}
+
+@article{davoudi2026frames,
+  author = {Davoudi, Heydar and Climer, Jason R. and Issa, John B. and Dombeck, Daniel A.},
+  title = {Distinct brain regions map olfactory and visual spaces},
+  journal = {Neuron},
+  year = {2026},
+  volume = {114},
+  number = {15},
+  pages = {2868--2883.e6},
+  doi = {10.1016/j.neuron.2026.03.008}
 }

@@ -1,0 +1,244 @@
+% Build with latexmk -xelatex neur-reps-2026-poster.tex
+% Physical size is the NeurIPS 2026 workshop specification.
+\documentclass{article}
+\usepackage[paperwidth=610mm,paperheight=850mm,margin=0mm]{geometry}
+\usepackage{fontspec}
+\setmainfont[Path=/System/Library/Fonts/Supplemental/,
+  UprightFont=Arial.ttf,BoldFont=Arial Bold.ttf,ItalicFont=Arial Italic.ttf]{Arial}
+\newfontfamily\titleface[Path=/System/Library/Fonts/Supplemental/,
+  UprightFont=Comic Sans MS.ttf,BoldFont=Comic Sans MS Bold.ttf]{Comic Sans MS}
+\usepackage{graphicx,tikz,pgfplots,qrcode}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What a predictive map keeps},
+  pdfauthor={Manas Venkata Sai Ravulapalli},
+  pdfsubject={NeurReps 2026, NeurIPS workshop, Sydney}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{ink}{HTML}{17262B}
+\definecolor{navy}{HTML}{315F8C}
+\definecolor{teal}{HTML}{117367}
+\definecolor{rust}{HTML}{A94129}
+\definecolor{slate}{HTML}{58646E}
+\definecolor{muted}{HTML}{37484F}
+\definecolor{rule}{HTML}{D7DDDA}
+\definecolor{tint}{HTML}{E8EFED}
+\pagecolor{paper}
+
+\newcommand{\sz}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\labelat}[5]{\node[anchor=north west,text=#4,font={\sz{#3}{#3}}] at (#1,-#2) {#5};}
+% Explicit line height for running text on the canvas.
+\newcommand{\parat}[7]{\node[anchor=north west,text=#6] at (#1,-#2)
+  {\parbox[t]{#3mm}{\raggedright\sz{#4}{#5}#7}};}
+\newcommand{\result}[4]{%
+  \draw[ink,line width=1.5bp] (#1,-#2) -- ++(281,0);
+  \labelat{#1}{\the\numexpr#2+6\relax}{34}{ink}{\textbf{#3.\enspace #4}}}
+\newcommand{\centreat}[5]{%
+  \node[anchor=north,text=#4,font={\sz{#3}{#3}}] at (#1,-#2) {#5};}
+\newcommand{\keydot}[2]{\textcolor{#1}{\rule[.22ex]{12bp}{4bp}}\hspace{5bp}#2}
+
+\pgfplotsset{
+  compat=1.18,
+  poster axis/.style={
+    scale only axis, axis lines=left, axis line style={muted,line width=1.1bp,-},
+    tick style={muted,line width=1bp}, tick align=outside,
+    tick label style={font=\sz{22}{27},text=muted},
+    grid=major, xmajorgrids=false,
+    major grid style={rule,line width=1bp}, clip=false, enlarge x limits=false,
+    scaled y ticks=false, yticklabel style={/pgf/number format/fixed},
+  },
+  run/.style={draw=#1!32!paper,line width=1.5bp,mark=none},
+  medtrace/.style={draw=#1,line width=4.3bp,mark=*,mark size=4.2bp,mark options={fill=#1,draw=#1}},
+  points/.style={draw=#1,only marks,mark=*,mark size=4.3bp,
+    mark options={fill=#1!70!paper,draw=#1,thin}},
+  medline/.style={draw=#1,line width=4.1bp,mark=none},
+}
+
+\input{poster-data.tex}
+\newcommand{\matchedplot}{%
+ \begin{tikzpicture}
+ \begin{axis}[poster axis,width=113mm,height=88mm,
+   xmin=-.35,xmax=1.35,ymin=0,ymax=1.5,
+   xtick={0,1},xticklabels={Half-turn,Quarter-turn},ytick={0,.5,1,1.5}]
+ \MatchedData
+ \end{axis}
+ \end{tikzpicture}}
+\newcommand{\manifoldplot}{%
+ \begin{tikzpicture}
+ \begin{axis}[poster axis,width=108mm,height=88mm,
+   xmin=-.24,xmax=2.24,ymin=0,ymax=1,
+   xtick={0,1,2},xticklabels={5k,20k,80k},ytick={0,.5,1}]
+ \ManifoldData
+ \end{axis}
+ \end{tikzpicture}}
+\newcommand{\alignmentplot}{%
+ \begin{tikzpicture}
+ \begin{axis}[poster axis,width=234mm,height=54mm,
+   xmin=-.28,xmax=2.28,ymin=-.12,ymax=1.02,
+   xtick={0,1,2},xticklabels={Before,Random orientation,Realigned},ytick={0,.5,1}]
+ \AlignmentData
+ \end{axis}
+ \end{tikzpicture}}
+\newcommand{\targetplot}{%
+ \begin{tikzpicture}
+ \begin{axis}[poster axis,width=234mm,height=82mm,
+   xmin=-.27,xmax=2.27,ymin=0,ymax=1.04,
+   xtick={0,1,2},xticklabels={90°,180°,270°},ytick={0,.25,.5,.75,1}]
+ \addplot[draw=none,fill=tint,forget plot] coordinates
+   {(.91,0) (1.09,0) (1.09,1.04) (.91,1.04)} \closedcycle;
+ \TargetData
+ \end{axis}
+ \end{tikzpicture}}
+\newcommand{\interventionplot}{%
+ \begin{tikzpicture}
+ \begin{axis}[poster axis,width=234mm,height=72mm,xmin=-.35,xmax=2.35,
+   ymin=-.4,ymax=.4,xtick={0,1,2},xticklabels={Correction,Sham,Reversed},
+   ytick={-.4,-.2,0,.2,.4}]
+ \addplot[muted,line width=1.3bp] coordinates {(-.35,0) (2.35,0)};
+ \InterventionData
+ \end{axis}
+ \end{tikzpicture}}
+
+% Original schematics. Figure sequencing follows Fig1-Atlas's problem-setup,
+% before-after and analysis-finding roles.
+\newcommand{\arenasquare}[3]{%
+  \begin{scope}[shift={(#1,-#2)}]
+    \fill[teal!22!white] (0,0) rectangle (31,-31);
+    \ifnum#3=0
+      \fill[tint!50!white] (0,0) rectangle (31,-31);
+      \fill[navy!26!white] (0,0) -- (15.5,-15.5) -- (0,-31) -- cycle;
+      \foreach \px/\py in {3.8/11,5.8/17.6,3.8/24}
+        \fill[navy] (\px,-\py) circle (.9mm);
+    \else
+      \fill[tint!50!white] (0,0) -- (15.5,-15.5) -- (0,-31) -- cycle;
+      \foreach \px/\py in {13.4/5.8,25.2/13.4,17.6/25.2}
+        \draw[teal,line width=1.4bp] (\px,-\py) circle (1.45mm);
+    \fi
+    \draw[muted,line width=1bp] (0,0) rectangle (31,-31)
+      (0,0)--(31,-31) (0,-31)--(31,0);
+  \end{scope}}
+\newcommand{\featurearrow}[4]{%
+  \ifnum#3=0
+    \draw[-{Latex[length=2.6mm]},#4,line width=2.1bp]
+      ({#1-5.5},-#2)--({#1+5.5},-#2);
+  \else
+    \draw[-{Latex[length=2.6mm]},#4,line width=2.1bp]
+      ({#1+5.5},-#2)--({#1-5.5},-#2);
+  \fi}
+\newcommand{\headingarrow}[4]{%
+  \draw[-{Latex[length=3.2mm]},#4,line width=1.25bp] (#1,-#3)--(#2,-#3);}
+
+\begin{document}
+\noindent\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm,
+  every node/.style={inner sep=0pt,outer sep=0pt}]
+\begin{scope}[shift={(current page.north west)}]
+
+% Masthead
+\labelat{18}{17}{23}{muted}{\textbf{NeurReps 2026}\qquad NeurIPS Workshop}
+\node[anchor=north east] at (549,-11) {\includegraphics[height=31mm]{../branding/ashoka-university.png}};
+\node[anchor=north] at (574,-11) {\includegraphics[height=24mm]{../branding/efficient-comp.png}};
+\centreat{574}{37}{14}{muted}{Efficient Comp}
+\labelat{16}{42}{91}{ink}{{\titleface\bfseries What a predictive map keeps}}
+\labelat{19}{86}{27}{ink}{\textbf{Manas Venkata Sai Ravulapalli}\qquad\textcolor{muted}{Ashoka University, Sonipat, India}}
+\draw[ink,line width=2bp] (18,-108)--(592,-108);
+
+% Problem setup
+\parat{18}{120}{300}{27}{35}{ink}{\textbf{Can a map learned by predicting future views support a new goal in a region where that goal has never been labelled?} We train recurrent networks to predict views, then test whether a goal readout fitted in one region works at rotated positions.}
+\parat{18}{182}{300}{21}{27}{muted}{\textbf{Symmetry bound.} When rotations produce identical histories, history alone cannot distinguish the corresponding positions.}
+\draw[rule,line width=1.2bp] (332,-119)--(332,-210);
+\labelat{344}{120}{20}{muted}{\textbf{Goal transfer test in a quarter-turn arena}}
+\arenasquare{360}{139}{0}
+\arenasquare{539}{139}{1}
+\headingarrow{409}{522}{154}{muted}
+\centreat{466}{142}{21}{ink}{Freeze the readout}
+\centreat{375.5}{176}{22}{navy}{\textbf{Fit on source}}
+\centreat{554.5}{176}{22}{teal}{\textbf{Test on targets}}
+\centreat{375.5}{190}{18}{muted}{Source goal labels}
+\centreat{554.5}{190}{18}{muted}{No target labels used for fitting}
+
+% Figure 1. Geometry and transfer are separate measurements.
+\result{18}{220}{1}{Spatial order and transfer diverge}
+\parat{18}{246}{281}{22}{27}{ink}{Training improved goal learning when labels covered the arena. At matched source error, every late-trained network transferred worse than every sampled wider reservoir tuned on separate development goals.}
+\labelat{18}{286}{21}{ink}{\textbf{a}\enspace Diffusion vs physical distance}
+\labelat{164}{286}{21}{ink}{\textbf{b}\enspace Normalised target error}
+\labelat{18}{298}{18}{muted}{Rank correlation}
+\labelat{164}{298}{18}{muted}{Lower is better}
+\node[anchor=north west] at (20,-313) {\manifoldplot};
+\node[anchor=north west] at (163,-313) {\matchedplot};
+\centreat{85}{413}{18}{muted}{Training updates}
+\labelat{23}{429}{18}{muted}{\keydot{navy}{Half-turn}\quad\keydot{teal}{Quarter-turn}}
+\labelat{168}{429}{18}{muted}{\textcolor{navy}{\textbullet}\enspace Trained\quad\textcolor{slate}{\(\circ\)}\enspace Reservoir}
+\parat{18}{451}{281}{21}{26}{muted}{From 5k to 80k updates, median distance rank correlation rose from \textbf{0.48 to 0.73} in the half-turn arena and \textbf{0.40 to 0.56} in the quarter-turn arena. Mean absolute source-error gaps in (b) were \textbf{0.004--0.022}.}
+
+% Figure 2. Compare the actual output before and after an edit to the same states.
+\result{311}{220}{2}{Realignment recovers goal shape}
+\parat{311}{246}{281}{23}{29}{ink}{We realigned target states using supplied position pairs, keeping the fitted readout and within-region distances fixed.}
+\labelat{313}{280}{20}{ink}{\textbf{a}\enspace Quarter-turn example}
+\centreat{347}{295}{19}{muted}{True goal}
+\centreat{443}{295}{19}{muted}{Original states}
+\centreat{535}{295}{19}{muted}{Realigned states}
+\TruthMap{315}{307}
+\OriginalMap{411}{307}
+\RealignedMap{503}{307}
+\GoalValueScale{573}{307}
+\headingarrow{481}{499}{324}{muted}
+\draw[rule,line width=1.1bp] (411,-347)--(568,-347);
+\centreat{490}{351}{18}{muted}{Same fitted readout}
+\labelat{311}{371}{21}{ink}{\textbf{b}\enspace Goal-shape correlation}
+\labelat{444}{371}{18}{muted}{\keydot{navy}{Half-turn}\quad\keydot{teal}{Quarter-turn}}
+\node[anchor=north west] at (322,-387) {\alignmentplot};
+\parat{311}{457}{281}{21}{26}{muted}{Median correlation rose from \textbf{0.313 to 0.907} in the half-turn arena and from \textbf{0.044 to 0.930} in the quarter-turn arena.}
+
+% Figure 3. Hold the readout test fixed and change only the training targets.
+\result{18}{497}{3}{Shared targets improve reuse}
+\parat{18}{523}{281}{23}{29}{ink}{With inputs and initial weights matched, we train with shared or reflected future position features. New goals are tested at matched source error on unedited states.}
+\labelat{18}{563}{18}{muted}{\textbf{One forecast feature in the same frame across regions}}
+\fill[tint] (201,-578) rectangle (229,-612);
+\labelat{18}{580}{17}{muted}{Region rotation}
+\labelat{18}{591}{17}{teal}{Shared target}
+\labelat{18}{603}{17}{rust}{Reflected target}
+\foreach \x/\angle/\flip in {107/0/0,161/90/1,215/180/0,269/270/1}{
+  \centreat{\x}{580}{17}{muted}{\angle°}
+  \featurearrow{\x}{594}{0}{teal}
+  \featurearrow{\x}{606}{\flip}{rust}
+}
+\labelat{18}{624}{21}{ink}{Target goal-shape correlation}
+\labelat{149}{624}{18}{muted}{\keydot{teal}{Shared}\qquad\keydot{rust}{Reflected}}
+\node[anchor=north west] at (29,-641) {\targetplot};
+\centreat{162}{737}{18}{muted}{Training targets agree at 180°}
+\parat{18}{756}{281}{21}{27}{ink}{Reflection weakens transfer at \textbf{90° and 270°}, where the targets differ. Thin lines show eight matched training seeds. Thick lines are medians.}
+
+% Figure 4. Put the mode prediction, measurement and intervention in sequence.
+\result{311}{497}{4}{Conflicting forecasts reduce transfer}
+\parat{311}{523}{281}{22}{28}{ink}{Both models saw the same inputs. Only one had to forecast conflicting odour. To predict that conflict, a linear head needs an alternating component.}
+\labelat{311}{560}{18}{muted}{\textbf{Quarter-turn example at matched plume locations}}
+\draw[rule,line width=1.1bp] (311,-583)--(592,-583) (311,-607)--(592,-607);
+\labelat{311}{574}{17}{muted}{Region rotation}
+\labelat{311}{588}{17}{muted}{Shared view}
+\labelat{311}{600}{17}{muted}{Odour identity}
+\foreach \x/\angle/\id/\shade in {437/0/A/teal,480/90/B/rust,523/180/A/teal,566/270/B/rust}{
+  \centreat{\x}{574}{17}{muted}{\angle°}
+  \fill[muted] (\x,-591) circle (1.35mm);
+  \centreat{\x}{599}{20}{\shade}{\textbf{\id}}
+}
+\parat{311}{615}{281}{20}{25}{ink}{The alternating mode went from \textbf{0.028\% to 11.9\%} of centred state variance in the quarter-turn arena. At matched source error, goal-shape correlation fell by a paired median of \textbf{0.279} in affected quarter-turn regions.}
+\labelat{311}{651}{20}{ink}{Change in goal-shape correlation}
+\labelat{444}{665}{18}{muted}{\keydot{navy}{Half-turn}\quad\keydot{teal}{Quarter-turn}}
+\node[anchor=north west] at (322,-677) {\interventionplot};
+\parat{311}{769}{281}{19}{24}{ink}{With supplied pairs and the readout fixed, the correction improved shape in \textbf{8/8 runs per arena}. Sham and reversed edits reduced it.}
+
+% Footer
+\draw[ink,line width=1.5bp] (18,-801)--(592,-801);
+\parat{18}{810}{505}{25}{29}{ink}{\textbf{Goals transfer better where corresponding locations predict the same future features.}}
+\labelat{18}{829}{19}{muted}{\href{mailto:manasvenkatasai.ravulapalli_ug2023@ashoka.edu.in}{manasvenkatasai.ravulapalli\_ug2023@ashoka.edu.in}}
+\labelat{307}{829}{19}{muted}{Companion preprint, Figs. 2--5 and S9}
+\node[anchor=north east,fill=white,inner sep=1.5mm] at (592,-803)
+  {\qrcode[height=29mm]{https://openreview.net/forum?id=QVDEF2Z585}};
+\centreat{576}{837}{13}{muted}{Workshop abstract}
+\end{scope}
+\end{tikzpicture}
+\end{document}
