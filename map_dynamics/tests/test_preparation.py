@@ -1,8 +1,10 @@
 """Preparation contracts. These tests do not establish scientific validity."""
 from __future__ import annotations
 
+import hashlib
 import importlib
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -96,6 +98,29 @@ def test_source_inventory_distinguishes_present_and_missing_assets(tmp_path):
     assert len(inventory[0]["sha256"]) == 64
     assert any(row["availability"] == "missing" for row in inventory)
     assert all(row["model_loaded"] is False for row in inventory)
+
+
+def test_supplied_input_extension_is_recorded_and_bounded(tmp_path):
+    module = api()
+    manifest = json.loads((ROOT / "PACKAGE_MANIFEST.json").read_text())
+    original = json.loads((ROOT / "docs/PACKAGE_MANIFEST.json").read_text())
+    assert manifest["extended_inputs"]["SOURCES.md"]["original_sha256"] == original["files"]["SOURCES.md"]["sha256"]
+    for name in ("docs", "registries", "configs"):
+        shutil.copytree(ROOT / name, tmp_path / name)
+    shutil.copy(ROOT / "PACKAGE_MANIFEST.json", tmp_path / "PACKAGE_MANIFEST.json")
+    assert module.validate(tmp_path)["status"] == "preparation_consistent"
+    tampered = json.loads((tmp_path / "PACKAGE_MANIFEST.json").read_text())
+    tampered["extended_inputs"]["SOURCES.md"]["original_sha256"] = "0" * 64
+    (tmp_path / "PACKAGE_MANIFEST.json").write_text(json.dumps(tampered, indent=2))
+    with pytest.raises(ValueError, match="supplied original"):
+        module.validate(tmp_path)
+    changed = json.loads((ROOT / "PACKAGE_MANIFEST.json").read_text())
+    spec = tmp_path / "docs/RESEARCH_SPEC.md"
+    spec.write_text(spec.read_text() + "\nadded after the package was supplied\n")
+    changed["inputs"]["RESEARCH_SPEC.md"]["sha256"] = hashlib.sha256(spec.read_bytes()).hexdigest()
+    (tmp_path / "PACKAGE_MANIFEST.json").write_text(json.dumps(changed, indent=2))
+    with pytest.raises(ValueError, match="Original checksum mismatch"):
+        module.validate(tmp_path)
 
 
 def test_cli_has_no_scientific_launch_command():

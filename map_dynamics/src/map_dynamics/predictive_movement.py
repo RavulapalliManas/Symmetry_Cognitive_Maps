@@ -160,13 +160,21 @@ def geometry_metrics(activity, future, current):
     """Descriptive rank RSA, controlling current visual distances; no pairwise p-value."""
     neural, upcoming, visible = [rankdata(pdist(np.asarray(x, dtype=np.float64), 'sqeuclidean'))
                                 for x in (activity, future, current)]
+    def residual(vector, control):
+        centred_control = control-control.mean()
+        variance = np.dot(centred_control, centred_control)
+        centred_vector = vector-vector.mean()
+        if variance == 0:
+            return centred_vector
+        return centred_vector-(np.dot(centred_control, centred_vector)/variance)*centred_control
     def correlation(x, y):
         x, y = x-x.mean(), y-y.mean()
-        norm = np.linalg.norm(x)*np.linalg.norm(y)
-        return None if norm < 1e-8 else float(np.dot(x, y)/norm)
-    design = np.column_stack([np.ones(len(visible)), visible])
-    neural_residual = neural-design@np.linalg.lstsq(design, neural, rcond=None)[0]
-    future_residual = upcoming-design@np.linalg.lstsq(design, upcoming, rcond=None)[0]
+        norm_x, norm_y = np.linalg.norm(x), np.linalg.norm(y)
+        if norm_x < 1e-8 or norm_y < 1e-8 or norm_x*norm_y < 1e-8:
+            return None
+        return float(np.dot(x, y)/(norm_x*norm_y))
+    neural_residual = residual(neural, visible)
+    future_residual = residual(upcoming, visible)
     return {'n_trajectories':len(activity), 'n_correlated_pairs':len(neural),
         'future_rank_correlation':correlation(neural, upcoming),
         'current_view_rank_correlation':correlation(neural, visible),

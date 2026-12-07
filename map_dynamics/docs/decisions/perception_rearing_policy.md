@@ -8,7 +8,60 @@ The README owns current implementation status. `registries/preparation.yaml` own
 
 ## Scientific question
 
-Current execution direction, 18 October 2026: the owner stops the query and memory-access branch.
+New authorization, 18 October 2026: the owner requests completion of the supplied X0–X5 program and approves a separate USD50 campaign.
+This request reactivates the original memory, checking, experience-order and prospective-transfer aims below.
+The earlier movement-only direction remains the record of that completed campaign; its source, results, budget and deadlines remain unchanged.
+`full_program_campaign` in the preparation registry owns new implementation, execution and result status.
+The first new comparison adds pure supervised response learning to the existing matched-objective assay.
+Current-X1 dynamics reuse the parent Jacobian and intervention methods rather than rebuilding them.
+Active checking requires successful task learning and controlled future evidence; transfer requires predictions frozen before new outcomes.
+The independent scale axes require physical units, not a relabeling of room-side changes.
+All new findings remain exploratory unless their selection, split and evaluation were fixed before inspecting the corresponding outcomes.
+The executable exploratory protocol is `configs/protocols/X0_X5_campaign.yaml`.
+The source passes the bounded AWS engineering profile before allocation. The campaign uses one dedicated L4 and preserves every registered execution status.
+Initial zonal allocation requests failed because AWS lacked capacity. Regional placement succeeds without changing the scientific source, budget or original stop.
+
+### X0–X5 evaluation closeout, 18 October 2026
+
+The broader question concerns task relevance, population dynamics, active checking, experience order, and transfer under symmetry.
+The campaign completes its permitted executions and bounded AWS recount without extending the original deadline.
+The historical replay remains blocked. Execution success does not establish the proposed mechanisms.
+
+| Branch | Execution denominator | Evaluated finding and boundary |
+|---|---:|---|
+| X0 historical replay | 1 blocked | Exact original checkpoints remain unavailable; no substitute replay is scored. |
+| X1 task relevance | 21 complete | Shared-rule actors meet competence. Context-dependent actors and the context-supervision control fail the frozen criterion. |
+| X2 population dynamics | 21 complete | Initial, final, and zero-input measurements are retained. Saved topology scalars do not establish spatial attractors or grid cells. |
+| X3 active checking | 48 complete | Every learner fails the competence criterion. Prescribed-history axes and prediction-only feedback cannot rescue a behavioral-use claim. |
+| X4 experience order | 45 complete | None of the 36 common-phase branches meets criterion. The 9 prediction-only pretraining records have no applicable behavioral criterion. |
+| X5 physical transfer | 414 complete | Every 405 adaptation curve ends at chance. The 9 prospective predictor records are separate from those curves. |
+
+0.003731 is the predictive parent's mean stored sensory MSE at cue age 64, across three network seeds.
+0.041346 is the repeat-observation comparator in the same cells.
+The loss includes current-observation reconstruction and future offsets; this is not evidence for long-delay room memory.
+0.5 is the final physical response accuracy for every adaptation curve.
+1.0 is the saved history observer accuracy on those same evaluations.
+The history filter is not independently replayed by this recount.
+
+Prospective predictions precede untouched outcomes and match recorded descriptors and initialization hashes.
+Every untouched outcome has the same adaptation error, so low prediction MSE cannot establish useful outcome discrimination.
+Size, path length, and cue-age predictors are constant-input baselines in this layout split.
+Scale cases use a separate landmark seed and omit the baseline-valued scale arm.
+A comparison against development baselines therefore changes layout as well as scale.
+
+Population topology retains initialization, marginal-shuffle, and zero-input comparisons.
+Full time-matched spatial nulls and time-mean residual controls remain absent.
+The independent recount aggregates saved topology scalars; it does not independently replay the topology estimator.
+X1/X3 differences also change population size, actions, and training procedure, so they do not isolate autonomous experience.
+
+The maintained paper notes, section10.10 of `project5_symmetry/RESULTS_AND_IDEAS.md`, record measured values and the next scientific decision.
+The AWS source is `/var/tmp/manas-map-program-20261018-bf7a/analysis_evidence_v1/summarize_v1.py`.
+Its output is `analysis_results_v1/interpretation_v1/summary.json` under that root.
+`summarize_limits_v1.py` separates common-phase criterion failures from inapplicable pretraining criterion fields.
+The registry owns exact recount commands and the verified `analysis/evaluated_v1.tgz` archive.
+No new training, protocol revision, seed retry, or allocation follows from this interpretation.
+
+Earlier execution direction, 18 October 2026: the owner stops the query and memory-access branch.
 The active experiment studies predictive representations through movement statistics with matched spatial exposure.
 Earlier query protocols and results remain historical. They are not prerequisites for further predictive-learning experiments.
 The active question is how experience, environmental structure and prediction horizon shape predictive spatial representations.
@@ -1334,3 +1387,65 @@ These are proposals, not new launches under the closed allocation.
 
 The dedicated instance terminates after successful recount and archival. AWS confirms root deletion.
 The temporary security group and termination schedule are removed. The USD20 cap is an authorization; final billing is not reconciled.
+
+
+## Symmetry causal follow-up, 18 October 2026
+
+The owner authorizes the experiments in [the central paper plan](../../../project5_symmetry/RESULTS_AND_IDEAS.md#109-strengthening-the-central-symmetry-contribution-2026-10-18).
+The [CPU protocol](../../configs/protocols/symmetry_causal_followup_CPU.yaml) reuses original connected-room endpoints and failed transfer-arm parents.
+It separates native-output interventions, optimizer-reset report withdrawal, and corrected output-only adaptation.
+The fixed report head and a training-fitted room decoder answer different questions.
+The preparation registry's `symmetry_causal_followup.refitted_decoding` records the latter contract before endpoint inspection.
+
+Execution uses the existing shared AWS CPU host without another allocation.
+The first worker fails because its S3 request header differs from its signed value.
+The failed attempt remains archived; a separate transport-corrected attempt continues execution-status pending cases without scientific tuning.
+The original execution deadline remains binding.
+[The preparation registry](../../registries/preparation.yaml) owns commands, statuses, failures, archive paths, and the completion monitor.
+No result from an unidentifiable native query establishes absence of memory use.
+Population persistence and generated predictions do not establish biological attractors or hippocampal replay.
+
+### Evaluated follow-up
+
+The [evaluated results](../../../project5_symmetry/RESULTS_AND_IDEAS.md#evaluated-results-18-october-2026)
+report objective withdrawal, corrected transfer, and the native assay's identifiability failure.
+The raw recount verifies all registered records without removing original failed attempts.
+Refitted long-lag room decoding falls after report withdrawal; continued report supervision retains higher decoding with variable seed outcomes.
+Shorter-lag decoding remains above the current-input baseline under the registered assay.
+The result concerns linear accessibility after bounded optimizer-reset continuation, not complete information loss or irreversible development.
+
+Corrected output-only adaptation improves the measured forecast curves relative to the reused full-adaptation and scratch comparators.
+The network seed is the replicate; fixed worlds, paths, and checkpoints remain repeated measurements.
+The native query bank lacks differing futures at the frozen prediction horizon, so it cannot connect that context code to native predictive use.
+The next proposed priority is an identifiable native-output assay, followed by independent arenas and richer readouts.
+The existing campaign closes without another allocation or deadline extension. The shared CPU host remains available to its other owners.
+
+## Package code organization and input provenance, 19 October 2026
+
+The owner asks for the new code to be cleaned up and organized. The request changes no hypothesis, no denominator, and no measurement.
+Three defects blocked that work, and each one is recorded here with its boundary.
+
+The withdrawal decoder imported the parent-repository analysis packages at module import time.
+That bound the parent copies of `utils` and `project5_symmetry` in the interpreter, so the pinned tree in `legacy_reference/` failed its own integrity check for every later test.
+The suite therefore passed or failed on import order alone.
+The decoder now loads those modules inside a private view of the path and the module table, and it restores both afterwards.
+`analysis/stage2_subspace.py` and `analysis/teleport_jezek.py` exist only in the parent repository, so that dependency stays and the decoder still reads the same analysis code.
+The modules shared with the pinned tree are byte-identical, so the decoding result is unchanged.
+A future run records a different digest for the decoder script itself, because the script changed.
+
+The preparation validator rejected the package because the supplied source ledger grew after the package was supplied.
+The validator now accepts a supplied input that the maintained manifest records as extended, and it still rejects every other supplied file that does not match its original checksum.
+The source ledger is the only extended input, and the supplied original stays unchanged as a record.
+
+The descriptive geometry metric guarded the product of two residual norms, so a visual-only control returned a number computed from a near-zero residual.
+The control now reports no value, and the projection uses a closed form that raises no numerical warning.
+No recount recomputes that metric, and the archived value stays as recorded.
+The well-defined values keep their values, and the partial correlation changes only in its last digits.
+
+The X0-X5 campaign runner is now a package, and the campaign tools are grouped under `scripts/full_program/`.
+The move changes no identifier, default, message, or output key.
+The campaign's own source manifest lists the package files instead of the former single module, so the archived source bundle remains the record of the code that produced the closed campaign.
+The engineering profile completes the same seven selected cases and returns exit code 0, and the suite returns 351 passed and 2 skipped.
+
+The required regression tests are the legacy-pin isolation check, the geometry control, the supplied-input extension check, and the manifest, schedule, and dependency checks.
+These checks establish implementation properties. They do not support any hypothesis in this document.

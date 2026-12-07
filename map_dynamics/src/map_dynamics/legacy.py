@@ -15,7 +15,10 @@ class LegacyModules:
         self.root = root.resolve()
         if not (self.root / "utils/Architectures.py").is_file():
             raise ValueError(f"Not a legacy checkout: {self.root}")
-        sys.path.insert(0, str(self.root))
+        root = str(self.root)
+        while root in sys.path:
+            sys.path.remove(root)
+        sys.path.insert(0, root)
         self.architectures = self._import("utils.Architectures")
         self.cells = self._import("utils.thetaRNN")
         self.headings = self._import("project5_symmetry.environments.hd_encodings")

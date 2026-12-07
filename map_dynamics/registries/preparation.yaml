@@ -1,9 +1,639 @@
 schema_version: 1
+full_program_campaign:
+  date: '2026-10-18'
+  owner: root_agent
+  authorization: Owner requests the remaining X0-X5 program and approves a NEW USD50 total campaign. This does not extend any previous campaign deadline or budget.
+  status: closed_execution_and_evaluation_verified_scientific_limits_recorded
+  mode: exploratory_development_then_frozen_prospective_evaluation
+  approved_total_USD: 50
+  archive: s3://pythia-fork-experiments-434457397267/capstate/acq/overfolding/full_program_20261018_bf7a
+  preparation_archive: s3://pythia-fork-experiments-434457397267/capstate/acq/map_dynamics/full_program_20261018_bf7a/preparation
+  preparation_host: {instance: i-0ff587abd9c055629, region: us-east-1, root: /var/tmp/manas-map-program-20261018-bf7a}
+  preparation_limits: {MemoryMax_GiB: 2, CPUQuota_percent: 100, RuntimeMaxSec_per_test_service: 120}
+  allocation: {status: terminated_verified, instance: i-03280a24835436c9f, region: us-east-1, zone: us-east-1d, type: g6.2xlarge, deadline_epoch: 1792396471, absolute_stop_UTC: '2026-10-19T07:54:31+00:00', rate_USD_hour: 0.9776}
+  planned_allocation: {type: g6.2xlarge, GPU: L4, region: us-east-1, max_hours: 16, new_instances_max: 1, automatic_replacement: false}
+  budget_reservations_USD: {compute: 24, storage_transport: 10, CPU_preparation: 5, uncommitted: 11}
+  launcher: scripts/full_program/launch_full_program_AWS.py
+  bootstrap: scripts/full_program/start_full_program_AWS.sh
+  independent_stop: Existing us-east-1 Scheduler role can terminate only the newly recorded instance with the required project tag. A guest timer is armed before setup. Neither extends any old deadline.
+  boundary: Preserve the legacy reference, original templates, closed experiments, all historical failures and the shared CPU host. New runs use new outputs and prospective banks.
+  source_audit:
+    X0: Reuse the checked adapter and reference replay; do not infer complete historical provenance from checkpoint loading.
+    X1: Reuse matched streams and the existing selected-checkpoint actor rescue. Add a pure response cross-entropy control; selected-checkpoint rescue is not reliable training across initializations.
+    X2: Reuse parent dynamics_jacobian.py and r3_memory_ablation.py methods. Missing work is current-X1 integration and held-out reduced-model prediction, not absence of all Jacobian or perturbation code.
+    X3: Reuse ActiveArena and ActiveLearner. Add a shared-rule control, declared future-evidence schedules, diagnostic event logs and complete frozen-policy branch state. Historical full-arena learning failed.
+    X4: Reuse equal-multiset AB/BA/interleaved P6 schedules and optimizer continuation/reset. Predictive exposure-order results do not establish later context-task learnability.
+    X5: Reuse corrected transfer_followup.py. Prospective prediction and independent physical/context/resolution scales need new contracts; side length alone is not a resolution control.
+  dependency_order:
+    - Establish forced-task competence and available-evidence controls on fresh development banks.
+    - Integrate dynamics and active evidence assays; preserve unsuccessful learning as a result.
+    - Run matched experience schedules and common adaptation with optimizer controls.
+    - Freeze population-based transfer predictions before opening new layout-family outcomes.
+    - Reconcile all planned, completed, failed, censored and dependency-blocked records.
+  scientific_status: Bounded core and transfer recounts verified available artifacts and all denominators. Long-delay positive controls and physical transfer learning fail under the fixed protocol. Prospective outcomes are constant, so prediction accuracy does not establish useful discrimination. No causal-memory, attractor, grid-cell or prospective-transfer mechanism claim is established.
+  frozen_protocol: configs/protocols/X0_X5_campaign.yaml
+  registered_manifest: {X0: 1, X1: 21, X2: 21, X3: 48, X4: 45, X5: 414, total: 550}
+  claim_boundaries:
+    - The physical renderer is analytic local RGB without occlusion; it does not establish natural vision.
+    - The physical response requires room parity. Full room identity is measured separately by refitted decoding.
+    - X2 predicts finite perturbation gain; this does not establish information loss, attractors or behavioral memory use.
+    - X3 prediction-only feedback uses frozen-policy experience; it does not establish full joint policy development.
+    - Network initializations are paired replicate units. Frames, branches and layout conditions are not independent networks.
+  current_checkpoint: Campaign execution and bounded evaluation are closed. All 550 manifest rows are terminal, with 549 complete and one historical replay blocked. Core and transfer recounts exit 0 without missing raw statuses or score disagreements. All 405 physical adaptation curves end at chance; all 81 untouched outcomes have the same error. No common-phase X4 branch reaches competence; pretraining criterion fields remain inapplicable. The evaluated archive passes signed upload and readback with matching hashes. Dedicated instance termination and root-volume removal are verified; the shared CPU remains running. No new allocation, training restart, seed retry, setting change or deadline extension occurred. Canonical results record the measured failures and scientific limits. The document check passed, and this campaign monitor was deleted.
+
+  terminal_verification:
+    SSM: 24b0a83c-007d-4451-b866-b507ae2690f4
+    command: analysis_evidence_v1/terminal_verify.py
+    checked_epoch: 1792350870.0894268
+    service_exit: 0
+    raw_counts: {registered: 550, complete: 549, running: 0, failed: 0, censored: 0, blocked: 1, notstarted: 0}
+    stages: {X0: {blocked: 1}, X1: {complete: 21}, X2: {complete: 21}, X3: {complete: 48}, X4: {complete: 45}, X5: {complete: 414}}
+    source: {files_checked: 88, hash_mismatches: 0, effective_config_matches_frozen_protocol: true}
+    training: {files: 1095, rows: 131520, nonfinite_numeric_values: 0}
+    archive_exits: {original_exit_code: 0, periodic_sync_failed: 0, final_sync_exit_code: 0, exit_code: 0, train_exit_code: 0}
+    original_worker: {SubState: dead, Result: success, ExecMainStatus: 0}
+    report: /var/tmp/manas-map-program-20261018-bf7a/analysis_evidence_v1/terminal_verification.json
+    cleanup: {instance: terminated, root_volume: vol-0454a0137234416ae, DescribeVolumes: InvalidVolume.NotFound, shared_CPU: running_preserved}
+  analysis_v1:
+    status: verified_terminal_no_score_disagreements
+    host: i-0ff587abd9c055629
+    root: /var/tmp/manas-map-program-20261018-bf7a
+    transport: {service: manas-map-program-archive-stage-v1, SSM: 0c608029-9fb7-431c-b7df-974181da248a, exit_code: 0, expected_files: 15278, copied: 15278, failed: 0, retry_count: 0, bytes: 5165185601, manifest_sha256: eddcf51f98822cc8749ef12d70026566dd91862039f950b9b21c3a7bf329e649}
+    transport_evidence: campaign_archive_v1/transport_status.json and transport.jsonl
+    frozen_source: frozen_source_v1/map_dynamics
+    analysis_source: analysis_source_v1/map_dynamics
+    evidence: analysis_evidence_v1
+    outputs: [analysis_results_v1/core_v1, analysis_results_v1/transfer_v1]
+    service: manas-map-program-analysis-v1
+    launch_SSM: 017aab7e-b046-4c4c-a953-e69b96339517
+    limits: {MemoryMax_GiB: 2, CPUQuota_percent: 200, RuntimeMaxSec: 1800, absolute_stop_epoch: 1792396471, one_writer: true}
+    wrapper: analysis_evidence_v1/run_analysis_v1.py
+    status_file: analysis_results_v1/status.json
+    log: analysis_evidence_v1/analysis-v1.log
+    streaming_archive: analysis/progress_v1.tgz and analysis/final_v1.tgz with explicitly signed and sent ContentType application/gzip
+    source_green2_sha256: 04056c2dae8b6b9b7be7e61f0c4da172aff84c564ab9f181d5fa5493ab98f854
+    validation_history:
+      - {stage: red1, SSM: db72ae10-0004-41f2-8dcf-454ccc8011ef, failed: 14, exit: 1, reason: missing_recounters_expected, log: analysis_evidence_v1/red.log}
+      - {stage: red2, SSM: dbc6fe50-c587-4db1-8578-f3d85a59c3f0, failed: 3, deselected: 14, exit: 1, reason: missing_topology_contrasts_X4_endpoint_labels_and_X5_exit_gate, log: analysis_evidence_v1/red2.log}
+      - {stage: green1, SSM: 305fd91d-fdf9-4b74-b7af-e7651e05ed4a, failed: 1, passed: 16, exit: 1, reason: incorrect_synthetic_expected_values_across_different_topology_metrics, log: analysis_evidence_v1/green.log}
+      - {stage: green2, SSM: 127e2d42-aeff-4a17-ac70-febeb3aeb646, failed: 0, passed: 17, seconds: 0.67, exit: 0, log: analysis_evidence_v1/green2.log, correction: explicit_signed_per_metric_known_answers_no_scorer_change}
+    operational_failures: CPU role S3 ListBucket denied; explicitly signed transport replaces that read route without IAM changes. One local read-only EC2 request timed out; later live EC2 verification succeeded. No scientific worker restart.
+
+  evaluated_results:
+    analysis_state: terminal
+    analysis_readback_SSM: fe2880ba-5e84-45d2-98e1-e1d6624f8f37
+    service: {name: manas-map-program-analysis-v1, ActiveState: inactive, SubState: dead, ExecMainStatus: 0}
+    branches:
+      core: {exit_code: 0, start_epoch: 1792351253.6198525, finish_epoch: 1792351299.6279542, source_sha256: be66227222d4d43a93ba0b58f134da21a0bdfe927353c370f397866395e0234f, out: analysis_results_v1/core_v1, failures: 0, score_disagreements: 0}
+      transfer: {exit_code: 0, start_epoch: 1792351300.9954953, finish_epoch: 1792351310.9993057, source_sha256: e6e60b521213eba215543776305fa5c63915aabc45b8cbecd41b5498bd583950, out: analysis_results_v1/transfer_v1, registered: 414, adaptation_curves: 405, prospective_predictors: 9, evaluations: 1620, score_disagreements: 0}
+    decoder_source: {matches_frozen: true, sha256: 7f08ad3da8c2338b35d6cc90a6669473faeb3cb79e39338541fb0842ba0a94fc, preprocessing: training_only_StandardScaler, model: fixed_LogisticRegression_C1_maxiter1000}
+    summary: {SSM: 47716ef5-ceac-4c82-835d-56851d3c8c4d, exit_code: 0, script: analysis_evidence_v1/summarize_v1.py, output: analysis_results_v1/interpretation_v1/summary.json, all_condition_seed_tables: true}
+    applicability_audit: {SSM: 1e0a9344-fa25-4bb1-bf5e-5f4710383025, exit_code: 0, script: analysis_evidence_v1/summarize_limits_v1.py, output: analysis_results_v1/interpretation_v1/limitations_audit.json, sha256: 9ee9b735efdbcd62fa6ce47e2a10e4097fec44b37a92664e984dbc93de8625e5}
+    recomputation_recipe: Both recounter commands are stored verbatim in analysis_results_v1/status.json. They use the existing symmetry-settings venv and PYTHONPATH frozen_source_v1/map_dynamics/src; input campaign_archive_v1/artifacts/results, fresh outputs core_v1 and transfer_v1, stop_epoch 1792352948.6196096 within the original 1792396471. Core plus transfer execute serially in one 2 GiB CPU2 managed service. No checkpoint reconstruction or scientific setting changes.
+    replicate_unit: paired_network_seed
+    seeds: [61, 62, 63]
+    X1:
+      cases: 21
+      competence: {passed: 6, failed: 12, predictive_only_not_applicable: 3}
+      age64: {shared_joint_actor: 1.0, shared_task_actor: 0.9947916666666666, context_joint_actor: 0.5, context_task_actor: 0.5, direct_response_actor: 0.5, direct_context_head: 0.5, predictive_refitted_shared_response: 0.875, predictive_linear_context: 0.5, current_input_context: 0.5}
+      sensory_age64: {predictive_stored_MSE: 0.003730709986181561, repeat_observation_MSE: 0.04134643595898524, n_networks: 3}
+      limits: Stored sensory errors include current reconstruction and future offsets. Failed direct supervision does not validate long-delay capacity rescue or architectural incapacity. X1 initialization probes and a dedicated context-blind trained baseline are not recorded.
+    X2:
+      cases: 21
+      topology_status_counts: {initial_complete: 21, final_complete: 21, zero_input_recurrence_complete: 21}
+      predictive_H1_lifetime: {final_mean: 0.2687271038691203, initial_mean: 0.10174500942230225, final_marginal_shuffle_mean: 0.0389984130859375, n_networks: 3}
+      predictive_reduced_model_MSE: {population_dynamics: 4.885415244112385, cue_age_interference: 4.250409215317573, n_networks: 3}
+      limits: Seed contrasts aggregate saved topology scalars without independent estimator replay. Missing time-matched spatial null and time-mean residual controls prevent spatial mechanism claims. Finite perturbation log gain is not information loss or behavioral memory use.
+    X3:
+      cases: 48
+      competence_failed: 48
+      axis_counts: {identified_fitting_axis: 24, assay_unidentifiable: 24}
+      saved_feedback_interactions_recounted: 144
+      limits: Axis identification uses prescribed histories. Prediction-only feedback on frozen-policy experience does not establish policy-representation co-development. Population size, action space and actor-critic procedure differ from X1.
+    X4:
+      cases: 45
+      pretrain_behavioral_criterion_not_applicable: 9
+      common_phase: {registered: 36, criterion: 0.9, criterion_reached: 0, criterion_unmet: 36, final_age64_actor_accuracy: 0.5}
+      limits: Pretraining emits no original_actor, so its censored criterion fields are not behavioral failures. Common validation_0 contains pretrained weights, not random initialization. No critical-period or irreversibility result.
+    X5:
+      registered: 414
+      adaptation_curves: 405
+      prospective_predictor_records: 9
+      final_response: {accuracy: 0.5, majority_baseline: 0.5, saved_history_Bayes_accuracy: 1.0, criterion: 0.9, criterion_failed: 405}
+      untouched: {rows: 81, valid_recorded_order_hash_descriptor_and_split: 81, invalid: 0, actual_error_AUC_min: 0.5, actual_error_AUC_max: 0.5}
+      limits: Constant untouched outcomes cannot validate population-based discrimination. Size, path length and cue-age predictors are constant-input baselines in this split. Scale cases change landmark seed relative to development and omit baseline-valued scale cases. Parity response differs from full-room decoding. Recorded hashes match without independent checkpoint reconstruction; saved Bayes choices are rescored without filter replay. Scratch also fails, so pretraining-specific harm is unestablished.
+    archive:
+      SSM: 7757c473-8b5b-47a5-b569-c8d676ae1025
+      service_exit: 0
+      object: analysis/evaluated_v1.tgz
+      receipt: analysis/evaluated_v1_receipt.json
+      PUT_HTTP: 200
+      GET_HTTP: 200
+      receipt_PUT_HTTP: 200
+      bytes: 3715181
+      readback_bytes: 3715181
+      sha256: f9315652b4f095d9292ad50443c6a2f8549647a7c3ea08ffdc3e6a9f729ec2fb
+      readback_sha256: f9315652b4f095d9292ad50443c6a2f8549647a7c3ea08ffdc3e6a9f729ec2fb
+      members: 62
+      missing_required_members: []
+      earlier_progress_and_final_uploads_HTTP: [200, 200, 200]
+    billing: Final AWS billing not reconciled; no new allocation or deadline extension. Original USD50 ceiling and original stop remain unchanged.
+    manuscript_boundary: These exploratory measurements do not establish a new causal-memory mechanism, full joint policy development, social cognition, attractors or grid cells. Existing closed campaign results are unchanged. Three network seeds are the replicate units.
+    next_scientific_decision: Establish a successful long-delay positive control in a separately registered competence study before another large matrix. Arena replication and time-controlled population analysis follow successful competence. These proposals authorize no new launch.
+  launch_history:
+    - {attempt: 1, exit_code: 254, stage: RunInstances, zone: us-east-1a, stderr: not_retained_by_original_wrapper, artifact: launch-attempt-01-failure.json}
+    - {attempt: 2, exit_code: 254, zone: us-east-1a, error: InsufficientInstanceCapacity, identical_client_token_and_request: true, artifact: launch-attempt-02-response.json}
+    - {attempt: 3, zone: us-east-1b, error: InsufficientInstanceCapacity, artifact: launch-attempt-03-failure.json}
+    - {attempt: 4, status: first_instance_allocated, zone: us-east-1d, correction: AWS_recommended_automatic_regional_placement, request: launch-request-regional-placement.json, response: launch-attempt-04-response.json}
+  launch_boundary: All earlier allocation requests returned errors and had no campaign instance. Regional placement allocates the first instance, not a replacement. Original source, budget, instance type and absolute deadline remain fixed. No further allocation or automatic restart.
+  actual_launch_command: boto3 ec2.run_instances using archived launch-request-regional-placement.json and archived bootstrap.sh as UserData; create the recorded Scheduler termination target immediately.
+  launch_record: launch-record.json
+  termination_schedule: {name: map-program-stop-20261018-bf7a, region: us-east-1, state: ENABLED, target_instance: i-03280a24835436c9f, at_UTC: '2026-10-19T07:53:01', ActionAfterCompletion: DELETE}
+  runtime: {root: /opt/map-program, service: map-program.service, results: /opt/map-program/artifacts/results, train_log: /opt/map-program/artifacts/train.log, bootstrap_log: /opt/map-program/artifacts/bootstrap.log, GPU_log: /opt/map-program/artifacts/gpu-utilization.csv}
+  root_volume: {id: vol-0454a0137234416ae, DeleteOnTermination: true, status: removed, removal_verified: true}
+  startup_evidence:
+    bootstrap_identity_SSM: 2fe4fd8f-aada-4f0c-9f74-46cfe025fc78
+    bootstrap_matches_archive: true
+    bootstrap_sha256: e92c84ffcba14fe97eaac7906fcab2878e027bb43f04e5f5d7c3562d5ffa5290
+    dependency_install: completed
+    guest_budget_timer: active
+    worker_state: active_running
+    process_check_SSM: 62f6d618-5ab5-4bc8-a9b6-e84b15590d05
+    first_logged_case: {id: X0_reference, status: blocked, reason: Missing_original_reference_checkpoints}
+    first_training_record: verified_finite
+    finite_training_SSM: 40c01994-b39d-4549-a850-3da1d4b47f02
+    raw_status_snapshot: {registered: 550, blocked: 1, running: 1, notstarted: 548, complete: 0, failed: 0, censored: 0}
+    training_snapshot: {case: X1_predictive_s61, logged_updates: 600, finite_logged_numeric_values: true, latest_row_epoch: 1792339545.4062166, updates_per_second: 9.825986785284599, transitions_per_second: 20438.052513391965, CUDA_peak_allocated_bytes: 542958080, CUDA_peak_reserved_bytes: 822083584, process_RSS_highwater_bytes: 2010497024}
+    throughput_boundary: These are measured update-level rates; validation and archive time remain outside this rate. A GPU utilization snapshot does not establish sustained utilization. Do not fill memory or perform dummy work to raise utilization.
+    S3_artifacts_list_HTTP: 200
+    S3_observed: [bootstrap.log, deployment.json, gpu-monitor.log, gpu-utilization.csv, gpu.txt, train.log]
+    scientific_artifact_transport: {manifest_HTTP: 200, training_JSONL_HTTP: 200, checkpoint_600_HTTP: 200, source_case: X1_predictive_s61, archive_prefix: artifacts/results/}
+    verification_failure: Startup inspection SSM984da15e-9d01-45ec-aad1-761f112b262a returned1 because manifest did not yet exist. Later process/log inspection confirms the manifest directory and X0 status; worker was not restarted.
+  completion_monitor:
+    task: scheduled-task:command:mcp:689351fe-5dd8-4780-9cef-2ac756ba7802:schedule-task:full-program-20261018-bf7a-monitor-v1
+    enabled: false
+    interval_seconds: 900
+    next_run_UTC: null
+    status: deleted_after_verified_closeout
+    deletion_tool_result: deleted_true
+    stop_rule: Disable/delete after raw recount, archive verification, interpretation and dedicated-instance/root-volume closeout, or when further authorized progress is impossible.
+  parallel_work:
+    request: Owner asks to parallelize work. Independent agent work executes concurrently; existing instance, budget, deadline and no-relaunch restriction remain fixed.
+    completed_agents:
+      - {owner: /root/parallel_execution_audit, output: source_backed_scheduling_constraints, status: complete, source_edits: false, AWS_actions: false}
+      - {owner: /root/parallel_resource_profile, output: verified_live_resource_envelope, status: complete, source_edits: false, AWS_actions: read_only_SSM}
+      - {owner: /root/parallel_evaluation_preparation, output: reusable_final_evaluation_recipe, status: complete, source_edits: false, AWS_actions: false}
+    root_verification: Read the cited coordinator, bootstrap, learner initialization and scoring functions; independently fetched both resource SSM outputs with exit0.
+    training_concurrency: serial_unchanged
+    concurrency_blocker: The active coordinator creates all case outputs, keeps statuses in process memory and unconditionally visits every case. It has no case-claim, resume, worker-count or hot-control API. A second training worker would duplicate registered cases or conflict with owned outputs. Bootstrap shuts down this VM after the single service exits. Coordinator replacement is required for concurrent scientific workers; the prior explicit no-relaunch restriction blocks that action.
+    scheduling_sources: [src/map_dynamics/full_program/runner.py:50, src/map_dynamics/full_program/runner.py:73, src/map_dynamics/full_program/runner.py:82, src/map_dynamics/full_program/runner.py:143, src/map_dynamics/full_program/runner.py:169, scripts/full_program/start_full_program_AWS.sh:97, src/map_dynamics/learning.py:111]
+    resource_evidence:
+      SSM: [bc51f644-5f96-447f-a083-7c8f5cfe7518, b6939364-9bdd-4d94-9284-16a21d242014]
+      inspection_exit_codes: [0, 0]
+      checked_epoch: 1792341427.8823524
+      worker: {ActiveState: active, SubState: running, MainPID: 2127}
+      raw_counts: {registered: 550, complete: 14, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 534}
+      active: X1_predictive_s63
+      training: {updates: 1200, final_diagnostics_pending: true, finite_numeric_values: true, updates_per_second: 9.525725101763552, transitions_per_second: 19813.508211668188}
+      capacity: {host_total_bytes: 32377225216, host_available_bytes: 29249925120, service_MemoryCurrent_bytes: 2805903360, service_MemoryMax_bytes: 17179869184, host_CPU_idle_percent: 86, GPU_total_MiB: 23034, GPU_samples: 60, GPU_mean_percent: 22.133333333333333, GPU_peak_memory_MiB: 1570, CPU_throttled_periods: 0, OOM_events: 0}
+      interpretation: Observed resource headroom does not establish throughput improvement from concurrent training. No additional scientific worker or new instance starts.
+    evaluation_preparation:
+      status: recipe_mapped_no_results_scored
+      reusable_functions: [scripts/summarize_objective_comparison.py:classification, scripts/summarize_objective_comparison.py:spatial_scores, scripts/summarize_objective_comparison.py:calibrate]
+      adapter: A campaign-specific manifest/status adapter remains pending. Existing older recounter entrypoints must not run unchanged on this campaign.
+      denominator: Read every registered raw status, retaining incomplete cases. Inspect nested X2 topology/reduced-model and X3 axis/branch statuses even when the case returns complete.
+      X5_order: Independently verify frozen prediction timestamps precede untouched case starts and match archived initial-model hashes/descriptors. Preserve paired network seeds as replicate units.
+      boundaries: Compact X1 arrays permit aggregation checks, not independent forecast-MSE reconstruction. X2 temporal summaries lack trial-level predictions; reconstructing them requires authorized checkpoint replay. No final evaluation ran during this preparation.
+  monitor_checks:
+    - id: monitor_01
+      SSM: 3cb6bb79-f8d9-4f62-be38-285d95d0d3dc
+      command: systemctl show map-program.service; AWS Python reads manifest.json, every raw status.json, active training.jsonl, source_manifest.json and last60 GPU CSV samples; tail train.log and bootstrap.log.
+      inspection_exit_code: 0
+      worker: {ActiveState: active, SubState: running, MainPID: 2127, ExecMainStatus_while_active: 0}
+      raw_counts: {registered: 550, complete: 6, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 542}
+      stages:
+        X0: {blocked: 1}
+        X1: {complete: 6, running: 1, notstarted: 14}
+        X2: {notstarted: 21}
+        X3: {notstarted: 48}
+        X4: {notstarted: 45}
+        X5: {notstarted: 414}
+      active: X1_responseCE_s61
+      training_snapshot: {logged_updates: 696, latest_row_epoch: 1792340334.3049679, finite_logged_numeric_values: true, updates_per_second: 9.415588010629628, transitions_per_second: 19584.42306210963, CUDA_peak_allocated_bytes: 542088704, CUDA_peak_reserved_bytes: 799014912, process_RSS_highwater_bytes: 2094886912}
+      resources: {MemoryCurrent_bytes: 2412265472, MemoryPeak_bytes: 2486644736, GPU_samples: 60, GPU_mean_percent: 20.133333333333333, GPU_peak_percent: 32, GPU_memory_peak_MiB: 1548}
+      resource_boundary: GPU utilization is below full utilization in this window. Update rates exclude validation and archive time. No dummy work, memory filling, source changes or protocol tuning.
+      source: {files_checked: 88, hash_mismatches: 0, manifest: artifacts/results/source_manifest.json}
+      S3: {campaign_status_HTTP: 200, train_log_HTTP: 200, active_training_JSONL_HTTP: 200, completed_contextCE_results_HTTP: 200, completed_contextCE_checkpoint_1200_HTTP: 200, last_observed_update_UTC: '2026-10-18T16:20:03+00:00', final_exit_marker: not_created_while_worker_active}
+      budget_controls: {independent_schedule: ENABLED, target_instance: i-03280a24835436c9f, stop_UTC: '2026-10-19T07:53:01', guest_timer: active, deadline_unchanged: true}
+      inspection_failure: First EC2 read timed out during TLS handshake with connect10/read30 and automatic retries disabled. No remote command was issued by that failed inspection. Separate bounded EC2, SSM, Scheduler and S3 reads then succeeded without changing limits or restarting the worker.
+      interpretation: Execution progress only. Final seed-level comparisons, archive exit verification and dedicated-instance/root-volume removal remain pending. The shared CPU host receives no action.
+    - id: monitor_02
+      SSM: b523e168-2652-4bdc-a9bd-1612c391d9a1
+      checked_epoch: 1792341089.8914268
+      command: systemctl show map-program.service; AWS Python reads manifest.json, every raw status.json, active training.jsonl, source_manifest.json and last60 GPU CSV samples; tail train.log and bootstrap.log.
+      inspection_exit_code: 0
+      worker: {ActiveState: active, SubState: running, MainPID: 2127, ExecMainStatus_while_active: 0}
+      raw_counts: {registered: 550, complete: 12, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 536}
+      stages:
+        X0: {blocked: 1}
+        X1: {complete: 12, running: 1, notstarted: 8}
+        X2: {notstarted: 21}
+        X3: {notstarted: 48}
+        X4: {notstarted: 45}
+        X5: {notstarted: 414}
+      active: X1_contextCE_s62
+      training_snapshot: {logged_updates: 529, latest_row_epoch: 1792341089.814298, finite_logged_numeric_values: true, updates_per_second: 9.081255798550917, transitions_per_second: 18889.012060985908, CUDA_peak_allocated_bytes: 542088704, CUDA_peak_reserved_bytes: 799014912, process_RSS_highwater_bytes: 2097684480}
+      resources: {MemoryCurrent_bytes: 2658066432, MemoryPeak_bytes: 2733690880, GPU_samples: 60, GPU_mean_percent: 21.116666666666667, GPU_peak_percent: 40, GPU_memory_peak_MiB: 1544}
+      resource_boundary: Update rates exclude validation and archive time. GPU use remains below full utilization; source, protocol and resource limits remain unchanged.
+      source: {files_checked: 88, hash_mismatches: 0, manifest: artifacts/results/source_manifest.json}
+      S3: {campaign_status_HTTP: 200, train_log_HTTP: 200, GPU_log_HTTP: 200, active_training_JSONL_HTTP: 200, completed_task_context_results_HTTP: 200, completed_task_context_checkpoint_1200_HTTP: 200, last_observed_update_UTC: '2026-10-18T16:32:26+00:00', final_exit_marker: not_created_while_worker_active}
+      budget_controls: {independent_schedule: ENABLED, target_instance: i-03280a24835436c9f, stop_UTC: '2026-10-19T07:53:01', guest_timer: active, deadline_unchanged: true}
+      interpretation: Partial raw outputs are archived. Execution completion does not establish task competence or scientific support. Final paired-seed comparisons, archive exits and dedicated-instance/root-volume closeout remain pending. No worker restart, new allocation or shared-CPU action.
+    - id: monitor_03
+      SSM: da9bb279-4c4e-4886-aae3-5c9af7e48b20
+      checked_epoch: 1792342002.3885853
+      command: systemctl show map-program.service; AWS Python reads manifest.json, every raw status.json, active training.jsonl, source_manifest.json and last60 GPU CSV samples; tail train.log and bootstrap.log.
+      inspection_exit_code: 0
+      worker: {ActiveState: active, SubState: running, MainPID: 2127, ExecMainStatus_while_active: 0}
+      raw_counts: {registered: 550, complete: 19, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 529}
+      stages:
+        X0: {blocked: 1}
+        X1: {complete: 19, running: 1, notstarted: 1}
+        X2: {notstarted: 21}
+        X3: {notstarted: 48}
+        X4: {notstarted: 45}
+        X5: {notstarted: 414}
+      active: X1_contextCE_s63
+      training_snapshot: {logged_updates: 591, latest_row_epoch: 1792342002.3754683, finite_logged_numeric_values: true, updates_per_second: 8.798424659644976, transitions_per_second: 18300.72329206155, CUDA_peak_allocated_bytes: 542088704, CUDA_peak_reserved_bytes: 799014912, process_RSS_highwater_bytes: 2099355648}
+      resources: {MemoryCurrent_bytes: 2956283904, MemoryPeak_bytes: 3032887296, GPU_samples: 60, GPU_mean_percent: 19.833333333333332, GPU_peak_percent: 25, GPU_memory_peak_MiB: 1544}
+      resource_boundary: Update rates exclude validation and archive time. No source, scientific setting, timer or resource-limit changes; no additional scientific worker.
+      source: {files_checked: 88, hash_mismatches: 0, manifest: artifacts/results/source_manifest.json}
+      S3: {campaign_status_HTTP: 200, train_log_HTTP: 200, GPU_log_HTTP: 200, active_training_JSONL_HTTP: 200, completed_task_context_results_HTTP: 200, completed_task_context_checkpoint_1200_HTTP: 200, last_observed_update_UTC: '2026-10-18T16:47:11+00:00', final_exit_marker: not_created_while_worker_active}
+      budget_controls: {independent_schedule: ENABLED, target_instance: i-03280a24835436c9f, stop_UTC: '2026-10-19T07:53:01', guest_timer: active, deadline_unchanged: true}
+      interpretation: Execution progress only. Final seed-level comparisons, nested analysis reconciliation, terminal archive exits and dedicated-instance/root-volume removal remain pending. Shared CPU host receives no action.
+    - id: monitor_04
+      SSM: 28f36344-66b0-4850-bc3e-57c76ed841f1
+      checked_epoch: 1792342910.0359008
+      command: systemctl show map-program.service; AWS Python reads manifest.json, every raw status.json, active training.jsonl, source_manifest.json and last60 GPU CSV samples; tail train.log and bootstrap.log.
+      inspection_exit_code: 0
+      worker: {ActiveState: active, SubState: running, MainPID: 2127, ExecMainStatus_while_active: 0}
+      raw_counts: {registered: 550, complete: 53, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 495}
+      stages:
+        X0: {blocked: 1}
+        X1: {complete: 21}
+        X2: {complete: 21}
+        X3: {complete: 11, running: 1, notstarted: 36}
+        X4: {notstarted: 45}
+        X5: {notstarted: 414}
+      active: X3_predictive_stop_gradient_actor_far_uninformative_s61
+      training_snapshot: {logged_updates: 26, latest_row_epoch: 1792342909.9597917, finite_logged_numeric_values: true, updates_per_second: 10.27196981485876, transitions_per_second: 657.4060681509607, CUDA_peak_allocated_bytes: 17481216, CUDA_peak_reserved_bytes: 44040192, process_RSS_highwater_bytes: 2158780416}
+      resources: {MemoryCurrent_bytes: 3358502912, MemoryPeak_bytes: 3377987584, GPU_samples: 60, GPU_mean_percent: 13.8, GPU_peak_percent: 15, GPU_memory_peak_MiB: 532}
+      resource_boundary: Rates refer to active checking and exclude diagnostics and archival time. No configuration, model, seed, timeout or resource-limit change; no additional scientific worker.
+      source: {files_checked: 88, hash_mismatches: 0, manifest: artifacts/results/source_manifest.json}
+      S3: {campaign_status_HTTP: 200, train_log_HTTP: 200, GPU_log_HTTP: 200, last_observed_update_UTC: '2026-10-18T17:02:05+00:00', final_exit_marker: not_created_while_worker_active}
+      nested_artifact_check:
+        SSM: 6bf32eda-9193-45a8-b988-93e8511c3d7a
+        checked_epoch: 1792343018.9161384
+        inspection_exit_code: 0
+        X2_completed_cases_checked: 21
+        topology_status_counts: {complete: 63}
+        topology_artifacts_present: 63
+        reduced_model_status_counts: {complete: 63}
+        X2_parent_updates: 1200
+        X2_parent_execution_status: complete
+        X3_completed_cases_checked: 15
+        X3_axis_status_counts: {identified_fitting_axis: 8, assay_unidentifiable: 7}
+        X3_branch_recordings_present: 46
+        missing_declared_artifacts: []
+        nested_failures: []
+        S3_topology_artifact_count: 63
+        S3_topology_source_count: 63
+        S3_empty_topology_or_source_objects: []
+        boundary: The nested check follows the full status snapshot, so X3 progresses between checks. Artifact presence and execution status do not validate topology mechanisms, task competence or full joint policy development. Unidentifiable axes remain explicit outcomes.
+      budget_controls: {independent_schedule: ENABLED, target_instance: i-03280a24835436c9f, stop_UTC: '2026-10-19T07:53:01', guest_timer: active, deadline_unchanged: true}
+      interpretation: X1 and X2 execution finishes while active checking continues. Independent seed-level scientific evaluation, final exit-code reconciliation and dedicated-instance/root-volume closeout remain pending. Shared CPU host receives no action.
+    - id: monitor_05
+      SSM: 1f690472-0942-46b3-a445-07850da1afda
+      checked_epoch: 1792343800.2050402
+      command: systemctl show map-program.service; AWS Python reads manifest.json, every raw status.json, active training.jsonl, source_manifest.json and last60 GPU CSV samples; nvidia-smi; tail train.log and bootstrap.log.
+      inspection_exit_code: 0
+      worker: {ActiveState: active, SubState: running, MainPID: 2127, ExecMainStatus_while_active: 0}
+      raw_counts: {registered: 550, complete: 86, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 462}
+      stages:
+        X0: {blocked: 1}
+        X1: {complete: 21}
+        X2: {complete: 21}
+        X3: {complete: 44, running: 1, notstarted: 3}
+        X4: {notstarted: 45}
+        X5: {notstarted: 414}
+      active: X3_joint_shared_near_informative_s63
+      training_snapshot: {logged_updates: 143, latest_row_epoch: 1792343800.1291387, finite_logged_numeric_values: true, updates_per_second: 13.036037630606497, transitions_per_second: 599.6577310078989, CUDA_peak_allocated_bytes: 17481216, CUDA_peak_reserved_bytes: 44040192, process_RSS_highwater_bytes: 2158780416}
+      resources: {MemoryCurrent_bytes: 3508793344, MemoryPeak_bytes: 3509604352, GPU_samples: 60, GPU_mean_percent: 14.166666666666666, GPU_peak_percent: 15, GPU_memory_peak_MiB: 288}
+      resource_boundary: GPU remains underused in this sample window. Update rates exclude diagnostics and archival time. Frozen source and resource limits remain unchanged; no additional scientific worker.
+      source: {files_checked: 88, hash_mismatches: 0, manifest: artifacts/results/source_manifest.json}
+      S3: {campaign_status_HTTP: 200, train_log_HTTP: 200, GPU_log_HTTP: 200, last_observed_update_UTC: '2026-10-18T17:16:34+00:00', original_exit_code_HTTP: 404, periodic_sync_failed_HTTP: 404, final_sync_exit_code_HTTP: 404, exit_code_HTTP: 404}
+      archive_boundary: Terminal markers are absent while the worker is active. This does not verify final transport or scientific completion.
+      budget_controls: {independent_schedule: ENABLED, target_instance: i-03280a24835436c9f, stop_UTC: '2026-10-19T07:53:01', guest_timer: active, deadline_unchanged: true}
+      infrastructure: {dedicated_instance: running, root_volume: vol-0454a0137234416ae, root_volume_state: attached, DeleteOnTermination: true, shared_CPU_instance: running, removal_verified: false}
+      inspection_failure: The first local EC2 metadata print failed to serialize AttachTime datetime values. A separate bounded read printed the metadata with explicit datetime encoding. Neither read changed the worker or cloud resources.
+      interpretation: Execution progress only. All scientific comparisons, nested terminal reconciliation, final archive exits and dedicated-instance/root-volume closeout remain pending. Existing monitor stays enabled; the shared CPU host receives no action.
+    - id: monitor_06
+      SSM: 58412597-7eed-4e73-a60c-0ff4a4d232c2
+      checked_epoch: 1792344697.6606655
+      command: systemctl show map-program.service; AWS Python reads manifest.json, every raw status.json, active training.jsonl, source_manifest.json and last60 GPU CSV samples; nvidia-smi; tail train.log and bootstrap.log.
+      inspection_exit_code: 0
+      worker: {ActiveState: active, SubState: running, MainPID: 2127, ExecMainStatus_while_active: 0}
+      raw_counts: {registered: 550, complete: 101, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 447}
+      stages:
+        X0: {blocked: 1}
+        X1: {complete: 21}
+        X2: {complete: 21}
+        X3: {complete: 48}
+        X4: {complete: 11, running: 1, notstarted: 33}
+        X5: {notstarted: 414}
+      active: X4_interleaved_task_only_continued_s61
+      training_snapshot: {logged_updates: 118, latest_row_epoch: 1792344697.6567807, finite_logged_numeric_values: true, updates_per_second: 9.77792063975942, transitions_per_second: 20338.074930699597, CUDA_peak_allocated_bytes: 540732416, CUDA_peak_reserved_bytes: 792723456, process_RSS_highwater_bytes: 2158780416}
+      resources: {MemoryCurrent_bytes: 4049014784, MemoryPeak_bytes: 4049014784, GPU_samples: 60, GPU_mean_percent: 19.516666666666666, GPU_peak_percent: 28, GPU_memory_peak_MiB: 1546}
+      resource_boundary: GPU remains underused. Training update rates exclude diagnostics and archival time. Scientific source, settings, timers and resource limits remain fixed; no additional worker.
+      source: {files_checked: 88, hash_mismatches: 0, manifest: artifacts/results/source_manifest.json}
+      S3: {campaign_status_HTTP: 200, train_log_HTTP: 200, GPU_log_HTTP: 200, last_observed_update_UTC: '2026-10-18T17:31:12+00:00', original_exit_code_HTTP: 404, periodic_sync_failed_HTTP: 404, final_sync_exit_code_HTTP: 404, exit_code_HTTP: 404}
+      archive_boundary: Terminal markers remain absent while the worker is active. Final archive exit verification remains pending.
+      nested_X3_artifact_check:
+        SSM: a45e309c-a756-49b5-8759-35fc4c651019
+        checked_epoch: 1792344743.6356182
+        inspection_exit_code: 0
+        completed_cases_checked: 48
+        axis_status_counts: {identified_fitting_axis: 24, assay_unidentifiable: 24}
+        branch_status_counts: {recorded: 144, zero_fitted_direction: 24}
+        feedback_recordings: 576
+        missing_or_empty_declared_files: []
+        checked_files: Results and fitting metadata, paired fitting NPZ, initial/final checkpoints, episode NPZ, common-before populations, declared branch recordings and feedback training/checkpoint/common-after populations.
+        boundary: Presence checks do not independently reconstruct outcomes or validate a mechanism. Zero fitted context directions and unidentifiable assays remain explicit. Prediction-only updates on frozen-policy experience are not full joint policy development.
+      budget_controls: {independent_schedule: ENABLED, target_instance: i-03280a24835436c9f, stop_UTC: '2026-10-19T07:53:01', guest_timer: active, deadline_unchanged: true}
+      infrastructure: {dedicated_instance: running, root_volume: vol-0454a0137234416ae, root_volume_state: attached, DeleteOnTermination: true, shared_CPU_instance: running, removal_verified: false}
+      interpretation: X3 execution ends and X4 experience-order comparisons begin. Independent scientific recount, terminal archival verification and dedicated-instance/root-volume closeout remain pending. Existing monitor stays enabled. No worker restart, new allocation or shared-CPU action.
+    - id: monitor_07
+      SSM: 98166409-c5ea-4043-badc-896d4aa9480c
+      reused_inspection_command_SSM: 58412597-7eed-4e73-a60c-0ff4a4d232c2
+      checked_epoch: 1792345588.7542021
+      command: Reuse the previous read-only SSM command; systemctl state, manifest and every raw status, active training.jsonl, source hashes, last60 GPU samples, nvidia-smi and log tails.
+      inspection_exit_code: 0
+      worker: {ActiveState: active, SubState: running, MainPID: 2127, ExecMainStatus_while_active: 0}
+      raw_counts: {registered: 550, complete: 113, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 435}
+      stages:
+        X0: {blocked: 1}
+        X1: {complete: 21}
+        X2: {complete: 21}
+        X3: {complete: 48}
+        X4: {complete: 23, running: 1, notstarted: 21}
+        X5: {notstarted: 414}
+      active: X4_BA_response_supervision_only_continued_s62
+      training_snapshot: {logged_updates: 380, latest_row_epoch: 1792345588.7171886, finite_logged_numeric_values: true, updates_per_second: 8.587697793134645, transitions_per_second: 17862.41140972006, CUDA_peak_allocated_bytes: 542063104, CUDA_peak_reserved_bytes: 794820608, process_RSS_highwater_bytes: 2158780416}
+      resources: {MemoryCurrent_bytes: 4563570688, MemoryPeak_bytes: 4563570688, GPU_samples: 60, GPU_mean_percent: 21.066666666666666, GPU_peak_percent: 39, GPU_memory_peak_MiB: 1544}
+      resource_boundary: GPU remains underused in this window. Update rates exclude diagnostics and archival time. No scientific source, protocol, timer, resource-limit or worker changes.
+      source: {files_checked: 88, hash_mismatches: 0, manifest: artifacts/results/source_manifest.json}
+      S3: {campaign_status_HTTP: 200, train_log_HTTP: 200, GPU_log_HTTP: 200, last_observed_update_UTC: '2026-10-18T17:46:04+00:00', original_exit_code_HTTP: 404, periodic_sync_failed_HTTP: 404, final_sync_exit_code_HTTP: 404, exit_code_HTTP: 404}
+      archive_boundary: Terminal markers remain absent while the worker is active; final archive transport and exits are unverified.
+      budget_controls: {independent_schedule: ENABLED, target_instance: i-03280a24835436c9f, stop_UTC: '2026-10-19T07:53:01', guest_timer: active, deadline_unchanged: true}
+      infrastructure: {dedicated_instance: running, root_volume: vol-0454a0137234416ae, root_volume_state: attached, DeleteOnTermination: true, shared_CPU_instance: running, removal_verified: false}
+      interpretation: Execution progress only. No independent seed-level result or scientific mechanism claim. Monitor remains enabled until terminal analysis and infrastructure closeout, or further authorized progress becomes impossible.
+    - id: monitor_08
+      SSM: 0688dc46-a803-4fc8-9982-800412511758
+      reused_inspection_command_SSM: 58412597-7eed-4e73-a60c-0ff4a4d232c2
+      checked_epoch: 1792346511.248722
+      command: Reuse the previous read-only SSM command; systemctl state, manifest and every raw status, active training.jsonl, source hashes, last60 GPU samples, nvidia-smi and log tails.
+      inspection_exit_code: 0
+      worker: {ActiveState: active, SubState: running, MainPID: 2127, ExecMainStatus_while_active: 0}
+      raw_counts: {registered: 550, complete: 126, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 422}
+      stages:
+        X0: {blocked: 1}
+        X1: {complete: 21}
+        X2: {complete: 21}
+        X3: {complete: 48}
+        X4: {complete: 36, running: 1, notstarted: 8}
+        X5: {notstarted: 414}
+      active: X4_BA_task_only_continued_s63
+      training_snapshot: {logged_updates: 248, latest_row_epoch: 1792346511.1708436, finite_logged_numeric_values: true, updates_per_second: 9.671558608750788, transitions_per_second: 20116.841906201636, CUDA_peak_allocated_bytes: 542070784, CUDA_peak_reserved_bytes: 794820608, process_RSS_highwater_bytes: 2158780416}
+      resources: {MemoryCurrent_bytes: 5104226304, MemoryPeak_bytes: 5104226304, GPU_samples: 60, GPU_mean_percent: 18.966666666666665, GPU_peak_percent: 40, GPU_memory_peak_MiB: 1546}
+      resource_boundary: GPU remains underused in this window. Update rates exclude diagnostics and archival time. Scientific source, protocol, timers and resource limits remain fixed. No additional worker.
+      source: {files_checked: 88, hash_mismatches: 0, manifest: artifacts/results/source_manifest.json}
+      S3: {campaign_status_HTTP: 200, train_log_HTTP: 200, GPU_log_HTTP: 200, last_observed_update_UTC: '2026-10-18T18:01:49+00:00', original_exit_code_HTTP: 404, periodic_sync_failed_HTTP: 404, final_sync_exit_code_HTTP: 404, exit_code_HTTP: 404}
+      archive_boundary: Terminal markers remain absent while the worker is active; final archive transport and exits are unverified.
+      budget_controls: {independent_schedule: ENABLED, target_instance: i-03280a24835436c9f, stop_UTC: '2026-10-19T07:53:01', guest_timer: active, deadline_unchanged: true}
+      infrastructure: {dedicated_instance: running, root_volume: vol-0454a0137234416ae, root_volume_state: attached, DeleteOnTermination: true, shared_CPU_instance: running, removal_verified: false}
+      interpretation: X4 execution continues; X5 is entirely notstarted in this snapshot. No independent seed-level scientific finding. Keep the existing monitor enabled for terminal recount and closeout; do not infer completion from live service exit fields or archived partial statuses.
+    - id: monitor_09
+      SSM: 32809f69-aac7-44fa-a41c-8bb0d7904ef4
+      reused_inspection_command_SSM: 58412597-7eed-4e73-a60c-0ff4a4d232c2
+      checked_epoch: 1792347383.1924427
+      command: Reuse the previous read-only SSM command; systemctl state, manifest and every raw status, active training.jsonl, source hashes, last60 GPU samples, nvidia-smi and log tails.
+      inspection_exit_code: 0
+      worker: {ActiveState: active, SubState: running, MainPID: 2127, ExecMainStatus_while_active: 0}
+      raw_counts: {registered: 550, complete: 171, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 377}
+      stages:
+        X0: {blocked: 1}
+        X1: {complete: 21}
+        X2: {complete: 21}
+        X3: {complete: 48}
+        X4: {complete: 45}
+        X5: {complete: 36, running: 1, notstarted: 377}
+      active: X5_predictive_scratch_rooms4_s61
+      training_snapshot: {logged_updates: 20, latest_row_epoch: 1792347383.1585116, finite_logged_numeric_values: true, updates_per_second: 15.522389245901099, transitions_per_second: 32286.569631474285, CUDA_peak_allocated_bytes: 59067904, CUDA_peak_reserved_bytes: 83886080, process_RSS_highwater_bytes: 2158780416}
+      resources: {MemoryCurrent_bytes: 5653872640, MemoryPeak_bytes: 5654102016, GPU_samples: 60, GPU_mean_percent: 11.466666666666667, GPU_peak_percent: 20, GPU_memory_peak_MiB: 1544}
+      resource_boundary: GPU remains underused. This sample spans the stage transition; training update rates exclude diagnostics and archival time. No scientific source, protocol, timer, resource-limit or worker changes.
+      source: {files_checked: 88, hash_mismatches: 0, manifest: artifacts/results/source_manifest.json}
+      S3: {campaign_status_HTTP: 200, train_log_HTTP: 200, GPU_log_HTTP: 200, last_observed_update_UTC: '2026-10-18T18:16:11+00:00', original_exit_code_HTTP: 404, periodic_sync_failed_HTTP: 404, final_sync_exit_code_HTTP: 404, exit_code_HTTP: 404}
+      archive_boundary: Worker remains active; terminal exit markers and final transport are unverified.
+      prospective_metadata_check:
+        SSM: dd31602f-6432-4e4e-b38c-2ef75ae79eda
+        checked_epoch: 1792347437.7834508
+        inspection_exit_code: 0
+        command: Read all X5 raw statuses; compare frozen prediction keys/timestamps with untouched started_epoch, descriptor values and recorded initial_model_sha256; hash frozen prediction file. No scientific endpoint scoring.
+        phase_statuses:
+          development: {complete: 18, notstarted: 144}
+          prospective: {complete: 1, notstarted: 8}
+          untouched: {complete: 9, notstarted: 72}
+          scale: {complete: 14, running: 1, notstarted: 147}
+        predictor: X5_predictive_prospective_s61
+        predictions_saved_epoch: 1792347259.207453
+        prediction_file_sha256: fc50296f92fa2333b06185871c1dac7fb5c67aa2d6acab6ad2f0951d38a696d0
+        untouched_metadata_checks: 9
+        pending_active_descriptors: []
+        issues: []
+        S3: {untouched_predictions_HTTP: 200, frozen_predictor_HTTP: 200, example_untouched_descriptor_HTTP: 200}
+        boundary: This later snapshot includes additional scale progress. Exact matches refer to saved descriptors and initialization hashes, not independent checkpoint replay. Prediction accuracy remains unevaluated. Physical response uses room parity; room identity decoding remains a separate endpoint.
+      budget_controls: {independent_schedule: ENABLED, target_instance: i-03280a24835436c9f, stop_UTC: '2026-10-19T07:53:01', guest_timer: active, deadline_unchanged: true}
+      infrastructure: {dedicated_instance: running, root_volume: vol-0454a0137234416ae, root_volume_state: attached, DeleteOnTermination: true, shared_CPU_instance: running, removal_verified: false}
+      interpretation: X4 execution ends and X5 transfer/scale experiments begin. Prospective metadata checks do not establish predictive validity or task learning. Terminal scientific recount, archive exits and infrastructure closeout remain pending; monitor remains enabled.
+    - id: monitor_10
+      SSM: 4b91c39c-27dd-43cc-bea3-43276312e70c
+      reused_inspection_command_SSM: 58412597-7eed-4e73-a60c-0ff4a4d232c2
+      checked_epoch: 1792348294.3320456
+      command: Reuse the previous read-only SSM command; systemctl state, manifest and every raw status, active training.jsonl, source hashes, last60 GPU samples, nvidia-smi and log tails.
+      inspection_exit_code: 0
+      worker: {ActiveState: active, SubState: running, MainPID: 2127, ExecMainStatus_while_active: 0}
+      raw_counts: {registered: 550, complete: 298, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 250}
+      stages:
+        X0: {blocked: 1}
+        X1: {complete: 21}
+        X2: {complete: 21}
+        X3: {complete: 48}
+        X4: {complete: 45}
+        X5: {complete: 163, running: 1, notstarted: 250}
+      active: X5_predictive_head_layout8_s62
+      training_snapshot: {logged_updates: 16, latest_row_epoch: 1792348294.305727, finite_logged_numeric_values: true, updates_per_second: 29.857456621799805, transitions_per_second: 31051.754886671795, CUDA_peak_allocated_bytes: 33156608, CUDA_peak_reserved_bytes: 50331648, process_RSS_highwater_bytes: 2158780416}
+      resources: {MemoryCurrent_bytes: 6323351552, MemoryPeak_bytes: 6324121600, GPU_samples: 60, GPU_mean_percent: 10.95, GPU_peak_percent: 20, GPU_memory_peak_MiB: 386}
+      resource_boundary: GPU remains underused. Update rates exclude diagnostics and archival time. Scientific source, protocol, timers and resource limits remain fixed; no additional worker.
+      source: {files_checked: 88, hash_mismatches: 0, manifest: artifacts/results/source_manifest.json}
+      S3: {campaign_status_HTTP: 200, train_log_HTTP: 200, GPU_log_HTTP: 200, last_observed_update_UTC: '2026-10-18T18:31:32+00:00', original_exit_code_HTTP: 404, periodic_sync_failed_HTTP: 404, final_sync_exit_code_HTTP: 404, exit_code_HTTP: 404}
+      archive_boundary: Worker remains active; terminal exit markers and final transport are unverified.
+      prospective_metadata_check:
+        SSM: 8a911d43-fd11-4d9a-a337-6bfa1c474c49
+        reused_inspection_command_SSM: dd31602f-6432-4e4e-b38c-2ef75ae79eda
+        checked_epoch: 1792348317.5576713
+        inspection_exit_code: 0
+        phase_statuses:
+          development: {complete: 72, notstarted: 90}
+          prospective: {complete: 4, notstarted: 5}
+          untouched: {complete: 36, notstarted: 45}
+          scale: {complete: 54, running: 1, notstarted: 107}
+        frozen_predictions:
+          - {id: X5_predictive_prospective_s61, predictions: 9, saved_epoch: 1792347259.207453, sha256: fc50296f92fa2333b06185871c1dac7fb5c67aa2d6acab6ad2f0951d38a696d0}
+          - {id: X5_joint_context_prospective_s61, predictions: 9, saved_epoch: 1792347590.8241918, sha256: 7408852e8e70b0f4ea4cd9d0911fbaf5b0d82ea2752ffa6659d38bc84a9c522c}
+          - {id: X5_responseCE_prospective_s61, predictions: 9, saved_epoch: 1792347920.476207, sha256: 54db3820e0856ba117fa2164501366766db21b1157b58f39880d4ea5eeba76db}
+          - {id: X5_predictive_prospective_s62, predictions: 9, saved_epoch: 1792348250.8265743, sha256: 6430cccdfea5af6acb3f3d2ae52eedad06c98be3b8789000bdcea4855db100ab}
+        untouched_metadata_checks: 36
+        pending_active_descriptors: []
+        issues: []
+        boundary: Metadata checks follow the full snapshot and include further progress. Matches compare saved descriptors and recorded initialization hashes; no independent checkpoint replay or endpoint scoring. Physical parity and full room decoding remain separate endpoints.
+      budget_controls: {independent_schedule: ENABLED, target_instance: i-03280a24835436c9f, stop_UTC: '2026-10-19T07:53:01', guest_timer: active, deadline_unchanged: true}
+      infrastructure: {dedicated_instance: running, root_volume: vol-0454a0137234416ae, root_volume_state: attached, DeleteOnTermination: true, shared_CPU_instance: running, removal_verified: false}
+      interpretation: Transfer execution continues with prospective metadata checks passing on started untouched cases. Predictive validity, task competence and seed-level contrasts remain unevaluated. Keep the existing monitor enabled for terminal recount, archive verification and infrastructure closeout.
+    - id: monitor_11
+      SSM: 41a0c523-45d2-4916-b8c0-93a27e20ee27
+      reused_inspection_command_SSM: 58412597-7eed-4e73-a60c-0ff4a4d232c2
+      checked_epoch: 1792349187.2839785
+      command: Reuse the previous read-only SSM command; systemctl state, manifest and every raw status, active training.jsonl, source hashes, last60 GPU samples, nvidia-smi and log tails.
+      inspection_exit_code: 0
+      worker: {ActiveState: active, SubState: running, MainPID: 2127, ExecMainStatus_while_active: 0}
+      raw_counts: {registered: 550, complete: 421, running: 1, failed: 0, censored: 0, blocked: 1, notstarted: 127}
+      stages:
+        X0: {blocked: 1}
+        X1: {complete: 21}
+        X2: {complete: 21}
+        X3: {complete: 48}
+        X4: {complete: 45}
+        X5: {complete: 286, running: 1, notstarted: 127}
+      active: X5_predictive_full_layout3_s63
+      training_snapshot: {logged_updates: 119, latest_row_epoch: 1792349187.259328, finite_logged_numeric_values: true, updates_per_second: 16.863660927145865, transitions_per_second: 17538.207364231697, CUDA_peak_allocated_bytes: 42979328, CUDA_peak_reserved_bytes: 58720256, process_RSS_highwater_bytes: 2158780416}
+      resources: {MemoryCurrent_bytes: 6974857216, MemoryPeak_bytes: 6975619072, GPU_samples: 60, GPU_mean_percent: 10.783333333333333, GPU_peak_percent: 19, GPU_memory_peak_MiB: 386}
+      resource_boundary: GPU remains underused. Update rates exclude diagnostics and archival time. Scientific source, protocol, timers and resource limits remain fixed; no additional worker.
+      source: {files_checked: 88, hash_mismatches: 0, manifest: artifacts/results/source_manifest.json}
+      S3: {campaign_status_HTTP: 200, train_log_HTTP: 200, GPU_log_HTTP: 200, last_observed_update_UTC: '2026-10-18T18:46:11+00:00', original_exit_code_HTTP: 404, periodic_sync_failed_HTTP: 404, final_sync_exit_code_HTTP: 404, exit_code_HTTP: 404}
+      archive_boundary: Worker remains active; terminal exit markers and final transport are unverified.
+      prospective_metadata_check:
+        SSM: b3701d5a-16a7-4536-a117-8279255accac
+        reused_inspection_command_SSM: dd31602f-6432-4e4e-b38c-2ef75ae79eda
+        checked_epoch: 1792349210.6356304
+        inspection_exit_code: 0
+        phase_statuses:
+          development: {complete: 122, running: 1, notstarted: 39}
+          prospective: {complete: 6, notstarted: 3}
+          untouched: {complete: 54, notstarted: 27}
+          scale: {complete: 108, notstarted: 54}
+        frozen_predictor_records_checked: 6
+        previously_recorded_prediction_hashes: monitor_10.prospective_metadata_check.frozen_predictions
+        additional_frozen_predictions:
+          - {id: X5_joint_context_prospective_s62, predictions: 9, saved_epoch: 1792348578.955939, sha256: f46017f93885af0ab095e5282f37b9b3184a7712874ade6ede91eb8d3343f4df}
+          - {id: X5_responseCE_prospective_s62, predictions: 9, saved_epoch: 1792348908.684667, sha256: b90a4a57b3afc65a4938486ebd2bc3965f2bef8235fc0190bbf56509c0037169}
+        untouched_metadata_checks: 54
+        pending_active_descriptors: []
+        issues: []
+        boundary: Metadata checks follow the full snapshot and include further progress. Matches compare saved descriptors and recorded initialization hashes; no independent checkpoint replay or endpoint scoring. Physical parity and full room decoding remain separate endpoints.
+      budget_controls: {independent_schedule: ENABLED, target_instance: i-03280a24835436c9f, stop_UTC: '2026-10-19T07:53:01', guest_timer: active, deadline_unchanged: true}
+      infrastructure: {dedicated_instance: running, root_volume: vol-0454a0137234416ae, root_volume_state: attached, DeleteOnTermination: true, shared_CPU_instance: running, removal_verified: false}
+      interpretation: Transfer execution continues without failed or censored cases in the full snapshot. Metadata checks do not establish predictive validity, task competence or a mechanism. Keep the existing monitor enabled for terminal scientific recount, archive verification and infrastructure closeout.
+  preparation_attempts:
+    - id: red_01_transport
+      SSM: bfcff3dd-ae24-4fd7-87de-268a619ed160
+      exit_code: 2
+      stage: before_pytest
+      failure: Presigned source URL used the default region; S3 returned an XML PermanentRedirect instead of gzip. No test or training executed.
+      diagnosis_SSM: 523bc3ca-bfea-4022-af0a-f9be85ca4d87
+      retained: /var/tmp/manas-map-program-20261018-bf7a/evidence/source-download-01.xml
+      correction: Sign source GET explicitly in the bucket region us-east-1 and require HTTP200. Scientific source and test assertions unchanged.
+    - id: red_02
+      SSM: 24a8c26a-5800-4fbb-8771-5f07909b82cc
+      readback_SSM: e3b15ffc-32e5-4267-925d-c09969cc7efa
+      source_HTTP: 200
+      service: manas-map-program-red-02
+      exit_code: 1
+      result: {failed: 15, deselected: 15, warnings: 1, seconds: 4.78}
+      interpretation: Expected missing response-supervision routing, dynamics module, active rule/evidence options and branch evaluator before implementation.
+    - id: green_03
+      SSM: 63a79d70-ac3e-4a11-b539-10e9b1a76d92
+      readback_SSM: c0b3d8ab-3071-47ef-b40b-5c3641c59293
+      service: manas-map-program-green-03
+      exit_code: 0
+      result: {passed: 29, skipped: 1, warnings: 2, seconds: 13.36}
+      command: MAP_DYNAMICS_LEGACY_ROOT=legacy_reference PYTHONPATH=src python -m pytest -q tests/test_objective_comparison.py tests/test_population_dynamics.py tests/test_series.py
+      interpretation: Focused software checks pass; inherited warnings and the existing CUDA-only skip remain recorded. No scientific training result.
+    - id: red_03
+      SSM: 63a79d70-ac3e-4a11-b539-10e9b1a76d92
+      readback_SSM: c0b3d8ab-3071-47ef-b40b-5c3641c59293
+      service: manas-map-program-red-03
+      exit_code: 1
+      result: {failed: 15, seconds: 0.16}
+      interpretation: Expected missing physical-room, prospective-transfer and full-program modules before implementation.
+    - id: green_04
+      SSM: ec32515d-9c0c-409d-8429-6a721c5fc207
+      readback_SSM: 8bdff679-2595-40a9-8582-1aacd802a085
+      exit_code: 1
+      result: {failed: 1, passed: 10, seconds: 1.15}
+      interpretation: A physical portal transition failed. The corrected transition preserves physical trajectories across resolutions; failed evidence remains.
+    - id: red_05
+      SSM: d2d51166-5c69-4f8c-b238-31818d1a85c1
+      readback_SSM: 6a321a8b-b4a6-418f-9b49-da48b16ce6c2
+      exit_code: 1
+      result: {failed: 4, deselected: 14, warnings: 1, seconds: 3.72}
+      interpretation: Physical observer and endpoint recording tests fail before implementation.
+    - id: green_06
+      SSM: 97cd303f-8d66-4408-8b1e-8a47f451e550
+      exit_code: 0
+      result: {passed: 18, warnings: 1, seconds: 4.01}
+      command: python -m pytest -q tests/test_physical_rooms.py tests/test_objective_comparison.py --tb=short
+    - id: green_07_and_profile_07
+      SSM: a7967735-3d43-4ea1-b701-36355649ccfc
+      exit_code: 0
+      focused_result: {passed: 26, warnings: 1, seconds: 4.49}
+      command: python -m pytest -q tests/test_full_program.py tests/test_physical_rooms.py tests/test_prospective_transfer.py tests/test_objective_comparison.py --tb=short
+      profile_output: /var/tmp/manas-map-program-20261018-bf7a/profile_07
+      profile_selected_complete: 7
+      registered_notstarted: 543
+      artifact_check_SSM: 1812176b-827c-4589-9050-86d25f017bcb
+      NPZ_artifacts_loaded: 75
+      archive: preparation/evidence-07.tgz
+      archive_HTTP: 200
+      interpretation: Engineering execution only. Separate profile randomness prevents use as new scientific seed evidence.
+    - id: profile_08
+      SSM: cd25fbc5-e2af-4a9e-a2f7-95de8b4230f7
+      service: manas-map-program-profile-08
+      output: /var/tmp/manas-map-program-20261018-bf7a/profile_08
+      status: verified_and_archived
+      exit_code: 0
+      selected_complete: 7
+      registered_notstarted: 543
+      NPZ_artifacts_loaded: 76
+      archive_HTTP: 200
+      archive: preparation/evidence-08.tgz
+      lifecycle_diagnosis: Completed profile service remained active because RemainAfterExit conflicted with systemd-run --wait. Confirmed exited with status0, then stopped completed service to release wrapper. No rerun or scientific setting change.
+      lifecycle_release_SSM: 2e6530c2-5eff-4d63-8a54-e5d7bbbc6837
+      command: python -m map_dynamics.full_program --root source/map_dynamics --config configs/protocols/X0_X5_campaign.yaml --out profile_08 --device cpu --stop-epoch now_plus_115 --profile
 symmetry_causal_followup:
   date: '2026-10-18'
   owner: root_agent
   authorization: Owner requests all experiments in project5_symmetry/RESULTS_AND_IDEAS.md section10.9. Use the existing bounded CPU host; no new allocation or old deadline extension.
-  status: transport_recovery_running_on_existing_bounded_CPU
+  status: evaluated_raw_verified_archived_interpreted
   protocol: configs/protocols/symmetry_causal_followup_CPU.yaml
   design: ../project5_symmetry/RESULTS_AND_IDEAS.md#109-strengthening-the-central-symmetry-contribution-2026-10-18
   question: Does inferable room identity change native predictions, persist after report withdrawal, and support output-only transfer?
@@ -23,7 +653,7 @@ symmetry_causal_followup:
   protocol_sha256: 676492e833152ede9457363d2eff9646cb9c8781dd2f5cbb483289f0bdeb8186
   first_live_evidence_SSM: ad6546ad-2c75-4439-955c-4e6919edfd98
   log: /var/tmp/manas-symmetry-causal-20261018/worker.log
-  current_checkpoint: First worker stops at an S3 signature error. Its partial outputs are preserved and archived. A separate transport-corrected attempt continues execution-only pending cases under the same deadline and scientific settings.
+  current_checkpoint: Recovery worker and all evaluation services exit0. All registered records pass recount. All decoder endpoints are analyzed. Canonical results separate objective withdrawal, transfer and native-assay unidentifiability; no causal predictive-use claim.
   attempts:
     original:
       service: manas-symmetry-causal-followup
@@ -47,7 +677,31 @@ symmetry_causal_followup:
       correction: Sign ContentType application/gzip and send the identical header. No model, split, horizon, window, seed, or update change.
       archive_prefix: attempt_02/
       lineage: attempt_02/preserved_attempt_01.json
-      status: running_pending_live_readout
+      status: terminal_all_stages_exit0
+      latest_evidence_SSM: d4fa9cf2-7f74-4456-b525-f9152b42b3b2
+      latest_stage_exits: {native: 0, transfer: 0, withdrawal: 0}
+      latest_withdrawal_counts: {completed: 18, running: 0, failed: 0, censored: 0, notstarted: 0}
+      latest_archive_HTTP: 200
+      final_archive_object: {key: attempt_02/final.tgz, bytes: 956322567, last_modified_UTC: '2026-10-18T14:28:57+00:00', HEAD_HTTP: 200}
+      terminal_service: {SubState: exited, ExecMainStatus: 0}
+      service_memory_at_prior_check: {current_bytes: 2147254272, peak_bytes: 2147483648, cap_bytes: 2147483648}
+      memory_components_at_prior_check: {anonymous_bytes: 457945088, file_cache_bytes: 1326166016, oom_events: 0, oom_kills: 0, evidence_SSM: 00f8284e-cc94-424b-982a-9dc8088d0c83}
+  postprocess:
+    service: manas-symmetry-causal-postprocess
+    source: /var/tmp/manas-symmetry-causal-20261018/postprocess.py
+    status: terminal_all_analyses_exit0
+    launch_SSM: 7b2455c6-8c5b-4c19-bcfb-03613d484a43
+    evidence_SSM: 2cc2521d-72f4-488e-9b14-97501c3ad736
+    limits: {MemoryMax_bytes: 2147483648, CPUQuota_percent: 200, absolute_stop_epoch: 1792338078}
+    sole_outputs: [merged_results, analysis/recount_v1, analysis/decoding_v1]
+    status_artifact: analysis/status.json
+    logs: [postprocess.log, postprocess.err]
+    order: Wait for worker terminal; compare native bank arrays and frozen settings; preserve attempt histories; merge metadata; recount; decode; archive.
+    archive_prefix: analysis/
+    duplicate_rule: Inspect this service before any merge, recount or decoder launch. It owns these outputs.
+    terminal_service: {SubState: exited, ExecMainStatus: 0}
+    stage_exits: {recount: 0, decoding: 0}
+    final_archive: {key: analysis/final.tgz, bytes: 98896284, last_modified_UTC: '2026-10-18T14:31:43+00:00', HEAD_HTTP: 200}
   transport_check:
     command: AWS urllib PUT with original signed empty header, then explicitly signed application/gzip; archive failed attempt with its signed header.
     result: Both controls return HTTP200; failed-attempt archive returns HTTP200.
@@ -55,8 +709,10 @@ symmetry_causal_followup:
   completion_monitor:
     task: scheduled-task:command:mcp:689351fe-5dd8-4780-9cef-2ac756ba7802:schedule-task:symmetry-causal-followup-20261018-monitor-v1
     cadence_seconds: 300
-    next_run_UTC: '2026-10-18T13:56:31.152Z'
-    enabled: true
+    next_run_UTC: null
+    enabled: false
+    deleted: true
+    closeout: Disabled after raw verification, archive checks and canonical interpretation, then deleted. The live scheduler confirms this monitor is absent. No further campaign compute is scheduled.
     stop_rule: Disable after verified recount, archival and interpretation, or when further authorized progress is impossible. Do not terminate the shared CPU host.
   branches:
     native:
@@ -106,7 +762,85 @@ symmetry_causal_followup:
     recounter_green_evidence_SSM: d4025f22-aa9c-4325-8176-b3501d4fe951
   selection: Every seed and fixed endpoint; no test selection, horizon extension, successful-arm filter, or replacement allocation.
   recounter: scripts/recount_symmetry_causal_followup.py
-  next_action: Monitor the live worker and S3 transport, recount raw outputs, interpret all statuses, and stop this campaign's services within the existing bound.
+  refitted_decoding:
+    status: evaluated_all_endpoints_and_raw_probabilities_verified
+    source: scripts/decode_room_withdrawal.py
+    unit: All registered seed/arm/checkpoint rows; do not treat paths or repeated stages as network replication.
+    selection: First64 training paths and all128 held-out test paths, fixed before inspecting these outputs.
+    estimator: Training-only StandardScaler and balanced LogisticRegression C1 max_iter1000 random_state74184.
+    controls: Complete current observation/movement and independently permuted train/test path-label vectors.
+    null_seeds: {train: 74185, test: 74186}
+    initial_state_seed: 74184 plus split offset plus path index; train offset0, test offset100000.
+    prior_audit: Source starts uniformly over passable position and heading. The exact reference uses that product prior and source action probabilities.
+    control_check: python -m pytest -c /dev/null --import-mode=importlib -q map_dynamics/tests/test_room_withdrawal_decoding.py
+    control_result: 5 passed, 1 inherited TorchScript warning in 1.81s; service exit0.
+    control_evidence_SSM: 3a609017-eeb2-441a-bffc-aa970c227d55
+    preserved_red: 4 failed because the implementation was missing; exit1 in attempt_02/decoder-red.log.
+    transport_failure: First decoder-source GET returned HTTP400 under an incorrect signing region; no test or analysis started. Explicit bucket-region signing corrected transport.
+    history: Uniform-prior exact reference observer with posterior>=0.99; inspect actual generator prior before calling it an agent ceiling.
+    lags: [1_to_10, 11_to_20, 21_plus]
+    cap: One checkpoint, chunks16 paths, at most20000 training states, MemoryMax2GiB and remaining unchanged execution deadline.
+    boundary: Linear accessibility, not complete information, causal use, optimal compression or attractor dynamics.
+  evaluation:
+    evidence_SSM: [2cc2521d-72f4-488e-9b14-97501c3ad736, a4bb843c-883e-43c5-b98c-c602ba3a7eba, d4fa9cf2-7f74-4456-b525-f9152b42b3b2, 4d5d0f54-0c63-47be-bc07-3838eeebea4e]
+    summary: analysis/evaluation_summary.json
+    summary_sha256: ff2e15264871a6a4c75647d5b4deaa2e21b894e35c734bbf2a8b1102f7cfd95f
+    source: analysis/summarize.py
+    source_sha256: 5bb1d6dd2055573f7c0f69d649ac4ad906390a02aef7a0a9432a18245899769f
+    summary_service: {name: manas-symmetry-causal-summary, SubState: exited, ExecMainStatus: 0}
+    recount_command: /var/tmp/manas-symmetry-settings-20261018/venv/bin/python /var/tmp/manas-symmetry-causal-20261018/attempt_02/source/map_dynamics/scripts/recount_symmetry_causal_followup.py --root /var/tmp/manas-symmetry-causal-20261018/merged_results --out /var/tmp/manas-symmetry-causal-20261018/analysis/recount_v1 --stop-epoch 1792338078
+    decoder_command: /var/tmp/manas-symmetry-settings-20261018/venv/bin/python /var/tmp/manas-symmetry-causal-20261018/attempt_02/source/map_dynamics/scripts/decode_room_withdrawal.py --withdrawal /var/tmp/manas-symmetry-causal-20261018/attempt_02/results/withdrawal --out /var/tmp/manas-symmetry-causal-20261018/analysis/decoding_v1 --stop-epoch 1792338078
+    summary_command: /var/tmp/manas-symmetry-settings-20261018/venv/bin/python /var/tmp/manas-symmetry-causal-20261018/analysis/summarize.py
+    summary_result: EVALUATION_SUMMARY_RAW_CHECK_PASS; service exit0.
+    native: {registered: 24, verified: 24, assay_unidentifiable: 24, different_future_metrics: 0}
+    withdrawal: {registered: 18, completed: 18, verified: 18, failed: 0, censored: 0, notstarted: 0, paired_seed_n: 6}
+    transfer: {corrected_registered: 15, corrected_verified: 15, original_registered: 90, original_complete: 75, original_failed_preserved: 15, paired_seed_n: 3}
+    decoding: {registered_endpoints: 36, analyzed: 36, converged_fits: 144, nonconverged_fits: 0, raw_score_cells_verified: 540}
+    bank_comparison:
+      arrays_equal_before_merge: true
+      NPZ_sha256_both_attempts: ecb245e138b3ce6402f3a213925e7c63ecd21457620b5c84e85481452c622551
+      array_hashes_equal: true
+      history: merged_results/attempt_history.json
+      hash_evidence_SSM: d4fa9cf2-7f74-4456-b525-f9152b42b3b2
+    main_result:
+      unit: Six paired network seeds; same trajectory bank, repeated continuation arms and endpoints.
+      metric: Balanced room-decoding accuracy at inferable room-interior states, lag21+ since the latest twin-distinguishing input.
+      R_to_P_initial: {mean: 1.0, sample_SD: 0.0}
+      R_to_P_final: {mean: 0.5195237797088458, sample_SD: 0.008157984084485006}
+      R_to_R_final: {mean: 0.8880774118854057, sample_SD: 0.1450727873478162}
+      P_to_P_final: {mean: 0.5173535478525196, sample_SD: 0.0070379314888020785}
+      current_input: 0.5429492397105814
+      R_to_P_path_label_control: 0.4862669988093
+      interpretation: Long-lag linear accessibility falls after report withdrawal. The continued-report control remains higher with variable seed outcomes. Shorter-lag decoding remains; no complete-information-loss claim.
+    prediction_MSE:
+      n: 6
+      P_to_P_final: 0.0003895501657275862
+      R_to_P_final: 0.001657162803787289
+      R_to_R_final: 0.0035882245105580755
+      repeat_observation: 0.05615557104158946
+    transfer_adaptation_average_MSE_differences:
+      unit: Three paired seeds, after equal averaging of fixed worlds within each seed.
+      corrected_head_minus_full: {mean: -0.0013149332790013534, sample_SD: 0.001006999500217636}
+      corrected_head_minus_scratch: {mean: -0.00924849047266142, sample_SD: 0.00010053775127748941}
+      limitation: Original completed comparators reuse their earlier raw-verified scores. No independent-world replication claim.
+    probability_warning:
+      source: Saved float32 fixed-head probabilities assigned to float64 arrays.
+      max_probability_sum_error: 0.00000008940696716308594
+      result: All saved scores reproduce without renormalization or changed tolerance. Warnings remain in decoding.log.
+      evidence_SSM: a4bb843c-883e-43c5-b98c-c602ba3a7eba
+    archive:
+      key: analysis/evaluated.tgz
+      HTTP: 200
+      HEAD_HTTP: 200
+      bytes: 98910259
+      sha256: 6adf731fb4ca28c63f38a3d0d4a8dd9c11eb4ed7c53454f918021fad8f4c0362
+      raw_decoder_NPZ_members: 36
+      last_modified_UTC: '2026-10-18T14:34:41+00:00'
+      receipt: analysis/evaluated_archive_receipt.json
+      verification_SSM: 0b28c53b-4317-4ec6-9103-a68fd0441e8e
+    allocation_closeout: All campaign workers are exited. No new allocation occurred; the shared m7i.8xlarge host remains running for its other owners.
+  record_verification: CANONICAL_EVALUATION_RECORD_CHECK_PASS and git diff --check; both exit0.
+  next_action: Closed. Preserve the shared CPU host; future scientific directions require a new prospective protocol and authorization.
 cue_relocation_campaign:
   date: '2026-10-18'
   owner: root_agent

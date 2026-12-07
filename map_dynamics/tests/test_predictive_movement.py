@@ -2,6 +2,7 @@
 import importlib.util
 import os
 from pathlib import Path
+import warnings
 
 import numpy as np
 import torch
@@ -84,3 +85,23 @@ def test_future_geometry_calibration_and_visual_only_negative_control():
     assert good['future_partial_rank_correlation_given_current_view'] > .999
     nuisance = m.geometry_metrics(current, future, current)
     assert nuisance['future_partial_rank_correlation_given_current_view'] is None
+
+
+def test_geometry_metrics_are_warning_free_and_keep_every_other_metric():
+    m = api()
+    rng = np.random.default_rng(2031)
+    activity, future, current = rng.normal(size=(48, 4)), rng.normal(size=(48, 4)), rng.normal(size=(48, 4))
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter('always')
+        defined = m.geometry_metrics(activity, future, current)
+        nuisance = m.geometry_metrics(current, future, current)
+    assert not [w for w in caught if issubclass(w.category, RuntimeWarning)]
+    partial = defined['future_partial_rank_correlation_given_current_view']
+    assert isinstance(partial, float) and -1. <= partial <= 1.
+    assert nuisance['future_partial_rank_correlation_given_current_view'] is None
+    for result in (defined, nuisance):
+        assert result['n_trajectories'] == 48
+        assert result['n_correlated_pairs'] == 48*47//2
+        assert -1. <= result['future_rank_correlation'] <= 1.
+        assert -1. <= result['current_view_rank_correlation'] <= 1.
+        assert result['boundary']

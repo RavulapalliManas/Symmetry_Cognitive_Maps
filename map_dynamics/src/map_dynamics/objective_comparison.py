@@ -61,7 +61,7 @@ def make_learner(legacy, world, config, arm, pair_seed, device):
         cue_contrast=config["task"]["cue_contrast"], heading=config["task"]["heading"],
         rule=arm.get("rule", "context_specific_rule"))
     model, learning = config["model"], config["learning"]
-    mode = "task_only" if arm["mode"] == "context_supervision_only" else arm["mode"]
+    mode = "task_only" if arm["mode"] in {"context_supervision_only", "response_supervision_only"} else arm["mode"]
     learner = ForcedRouteLearner(legacy, task, mode=mode, device=device,
         hidden_size=model["hidden_size"], prediction_horizon=model["prediction_horizon"],
         seed=seed_value(config, "model", pair_seed), noise_std=model["noise_std"],
@@ -87,13 +87,14 @@ def collect_matched(learner, config, pair_seed):
 def step(learner, config, arm, pair_seed):
     age = training_age(config, learner.updates)
     rollout = collect_matched(learner, config, pair_seed)
-    if arm["mode"] == "context_supervision_only":
-        targets = torch.as_tensor(learner.task.batch(config["learning"]["batch_families"],
-            age, rollout["data_seed"]).analyst.context, device=learner.device)
+    if arm["mode"] in {"context_supervision_only", "response_supervision_only"}:
+        metadata = learner.task.batch(config["learning"]["batch_families"], age, rollout["data_seed"]).analyst
+        targets = torch.as_tensor(metadata.context if arm["mode"] == "context_supervision_only"
+                                  else metadata.target, device=learner.device)
     learner.model.train()
     for _ in range(config["learning"]["epochs_per_rollout"]):
         learner.optimizer.zero_grad(set_to_none=True)
-        if arm["mode"] == "context_supervision_only":
+        if arm["mode"] in {"context_supervision_only", "response_supervision_only"}:
             population = learner.model.activity(rollout["obs"], rollout["signals"],
                 rollout["initial"], rollout["noise"])[:, -1]
             total = F.cross_entropy(learner.model.actor(population), targets)
@@ -175,9 +176,20 @@ def _classifier(features, target, roles, kind="linear"):
 
 
 @torch.no_grad()
-def probe(learner, config, arm, pair_seed, output, *, final, ages=None):
+def probe(learner, config, arm, pair_seed, output, *, final, ages=None, recording="full"):
     """Stream complete activity banks; retain pooled endpoint features, not trajectories."""
+    if recording not in {"full", "endpoints"}:
+        raise ValueError("Unknown population recording mode")
     output.mkdir(parents=True, exist_ok=False)
+    if recording == "endpoints":
+        write_json(output/"recording_contract.json", {
+            "schema_version": 2, "noise_storage": "reconstruct_from_role_seeds",
+            "complete_trajectory_recorded": False, "pair_seed": pair_seed,
+            "config": config, "learner_contract": learner.contract, "final": final,
+            "recipe": "objective_comparison.diagnostic_inputs(learner,config,pair_seed,age,final=final)",
+            "source_sha256": file_hash(Path(__file__)),
+            "recorded_frames": "sorted unique reset,cue,prequery,response frames",
+        })
     evaluation_role = "testing" if final else "validation"
     pooled, rows = [], []
     learner.model.eval()
@@ -195,8 +207,15 @@ def probe(learner, config, arm, pair_seed, output, *, final, ages=None):
             "arena_RGB_MSE": error[..., 6:].mean((1, 2, 3)).cpu().numpy(),
             "repeat_raw_RGB_MSE": baseline.mean((1, 2, 3)).cpu().numpy(),
             "repeat_arena_RGB_MSE": baseline[..., 6:].mean((1, 2, 3)).cpu().numpy()}
-        np.savez_compressed(output/f"population_age_{age}.npz", activity=activity.cpu().numpy(),
-            initial=initial.cpu().numpy(), noise=noise.cpu().numpy(), logits=logits.cpu().numpy(), **prediction_errors)
+        if recording == "full":
+            recorded = {"activity": activity.cpu().numpy(), "noise": noise.cpu().numpy()}
+        else:
+            frames = sorted({0, config["task"]["horizon_transitions"]-age,
+                             activity.shape[1]-2, activity.shape[1]-1})
+            recorded = {"activity": activity[:, frames].cpu().numpy(),
+                        "recorded_frames": np.asarray(frames), "recording_schema": np.asarray(2)}
+        np.savez_compressed(output/f"population_age_{age}.npz", **recorded,
+            initial=initial.cpu().numpy(), logits=logits.cpu().numpy(), **prediction_errors)
         coordinate = learner.task.world.states[batch.analyst.state_ids[:, -2], :2].copy()
         coordinate[batch.analyst.context == 1] = 19-coordinate[batch.analyst.context == 1]
         pooled.append({"age": np.full(len(roles), age), "roles": roles,

@@ -1,0 +1,118 @@
+schema_version: 1
+experiment_id: X0-X5-new-exploratory-program
+execution_authorized: true
+scientific_status: exploratory_not_confirmatory
+campaign:
+  budget_usd: 50
+  max_wall_seconds: 57600
+  max_case_seconds: {X0: 180, X1: 900, X2: 120, X3: 90, X4: 300, X5: 45}
+  CPU_threads: 2
+  host_memory_GiB: 8
+  cuda_memory_GiB: 8
+  profile_memory_GiB: 2
+  profile_seconds: 120
+  old_campaigns: immutable_no_resume_or_deadline_extension
+  selection: all_registered_cases_no_retry_no_best_seed_no_test_tuning
+  replicate_unit: independently_initialized_network_paired_by_seed
+design:
+  initialization_seeds: [61, 62, 63]
+  arms:
+    - {id: predictive, mode: predictive_only, rule: shared_rule}
+    - {id: joint_shared, mode: joint, rule: shared_rule}
+    - {id: joint_context, mode: joint, rule: context_specific_rule}
+    - {id: task_shared, mode: task_only, rule: shared_rule}
+    - {id: task_context, mode: task_only, rule: context_specific_rule}
+    - {id: contextCE, mode: context_supervision_only, rule: context_specific_rule, prediction_weight: 0.0, value_weight: 0.0, entropy_weight: 0.0}
+    - {id: responseCE, mode: response_supervision_only, rule: context_specific_rule, prediction_weight: 0.0, value_weight: 0.0, entropy_weight: 0.0}
+task:
+  horizon_transitions: 64
+  frames: 65
+  cue_reliability: 0.95
+  cue_contrast: 1.0
+  heading: axis
+  cue_age_steps: [4, 8, 16, 32, 64]
+  information_contract: RGB_speed_axis_heading_previous_action_only_no_true_context_or_future_labels
+model:
+  cell: pinned_legacy_LayerNormRNNCellEager
+  hidden_size: 500
+  prediction_horizon: 5
+  visual_encoder: identity
+  noise_std: 0.03
+  hidden_init_sigma: 0.1
+learning:
+  learning_rate: 0.001
+  rollout_updates: 1200
+  epochs_per_rollout: 2
+  batch_families: 8
+  prediction_weight: 1.0
+  value_weight: 0.5
+  entropy_weight: 0.01
+  ppo_clip: 0.2
+  gradient_clip: 1.0
+  checkpoints_at_updates: [0, 300, 600, 1200]
+randomness_and_splits:
+  root_seed: 2026101801
+  stream_ids: {model: 1, training_route: 2, training_noise: 3, action: 4, diagnostic_route: 5, diagnostic_noise: 6, family_split: 7, delay_order: 8, analysis: 9}
+  role_ids: {training: 0, fitting: 1, validation: 2, testing: 3}
+  diagnostic_families_per_age: 96
+  final_testing: sealed_until_fixed_training_endpoint_or_censoring_stop
+proposed_resources:
+  max_spatial_states_per_split: 4096
+X0:
+  reference_config: configs/protocols/X0_replay.yaml
+  checkpoint_paths: []
+  boundary: Missing_original_assets_are_blocked_not_replaced_by_new_weights
+X2:
+  doses: [0.0, 0.001, 0.01]
+  test_trajectories_per_age: 2
+  topology_age: 32
+  reduced_models: [cue_age_decay, cue_age_interference, population_dynamics]
+  missing_component_policy: record_notstarted_with_reason_never_mark_full_mechanism_complete
+X3:
+  modes: [joint, task_only, predictive_stop_gradient_actor, joint_shared]
+  hidden_size: 32
+  rollout_updates: 256
+  episodes_per_update: 4
+  evaluation_episodes: 16
+  max_steps: 16
+  start_state: [4, 4, 0]
+  decision_position: [7, 4]
+  cue_positions: {near: [5, 4], far: [5, 6]}
+  reliabilities: {informative: 1.0, uninformative: 0.5}
+  step_cost: 0.005
+  checking_cost: 0.005
+  intervention_relative_norm: 0.01
+  prediction_feedback_updates: 32
+  competence_criterion: 0.9
+  boundary: Scripted_continuations_are_frozen_diagnostics_not_learned_checking
+X4:
+  schedules: [AB, BA, interleaved]
+  pretrain_updates_per_regime: 300
+  regimes: {A: 0.95, B: 0.5}
+  common_updates: 600
+  objectives: [task_only, response_supervision_only]
+  optimizer_modes: [continued, reset]
+  criterion: 0.9
+  validation_every: 150
+  matching: identical_regime_and_route_bank_multisets_noise_stream_keyed_by_bank_not_schedule_position
+X5:
+  parents: [predictive, joint_context, responseCE]
+  modes: [head, full, scratch]
+  development_layout_families: 6
+  heldout_layout_families: 3
+  layout_seed_base: 2026101900
+  scale_layout_seed: 2026101999
+  scale_axes: {extent: [18, 36, 72], rooms: [2, 4, 8], cell_size: [1.0, 0.5, 0.25]}
+  baseline: {extent: 18, rooms: 2, cell_size: 1.0}
+  adaptation_updates: 120
+  checkpoints_at_updates: [0, 30, 60, 120]
+  train_families: 4
+  evaluation_families: 6
+  extent72_array_limit_MiB: 1024
+  criterion: 0.9
+  cue_reliability: 1.0
+  primary_target: fixed_budget_error_AUC_with_failed_learning_retained
+  predictor: grouped_nested_Ridge_training_only_scaler
+  prediction_order: write_untouched_predictions_before_any_untouched_adaptation_outcomes
+  task_boundary: query_XOR_room_parity_does_not_require_full_room_identity
+  resolution_control: physically_identical_paths_inputs_and_durations_at_different_cell_sizes

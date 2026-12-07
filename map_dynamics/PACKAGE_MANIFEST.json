@@ -21,7 +21,7 @@
     },
     "SOURCES.md": {
       "path": "docs/SOURCES.md",
-      "sha256": "d88da766170dbdee17247684bb0d19414a7c958e439757ff28b6402d87bd7472"
+      "sha256": "eaedfecc478ab7552c23cf733b5ca588825902f83c924850e8597ec7a4ec3f6c"
     },
     "CLAIMS.yaml": {
       "path": "registries/claims.yaml",
@@ -44,6 +44,12 @@
     "revision": "d89dfd732d612dd8648052eda5189d511e1e2a75",
     "worktree_clean": false,
     "compatibility_verified": false
+  },
+  "extended_inputs": {
+    "SOURCES.md": {
+      "original_sha256": "d88da766170dbdee17247684bb0d19414a7c958e439757ff28b6402d87bd7472",
+      "reason": "The verified source ledger grew in commits 61c712d7, 1ea9af5b and 87c9b734. The supplied original stays unchanged as a record and the maintained pin follows the ledger. Every other supplied input still has to match its original checksum."
+    }
   },
   "verification": {
     "host": "cpu-angad",

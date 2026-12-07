@@ -200,7 +200,9 @@ class ActiveArena:
     def __init__(self, world, *, cue_position=(7, 4), decision_position=(15, 8),
                  start_state=(10, 8, 0), cue_reliability=1., step_cost=.005,
                  checking_cost=0., max_steps=64, energy=1., goal_mode="checking",
-                 food_position=(5, 8), other_position=(15, 5)):
+                 food_position=(5, 8), other_position=(15, 5),
+                 rule="context_specific_rule", evidence_after_step=None,
+                 future_evidence="available"):
         if (not 0 <= cue_reliability <= 1 or not 0 <= energy <= 1
                 or not 0 <= step_cost <= 1 or not 0 <= checking_cost <= 1
                 or type(max_steps) is not int or not 1 <= max_steps <= 128
@@ -211,6 +213,13 @@ class ActiveArena:
         self.food_position, self.other_position = tuple(food_position), tuple(other_position)
         self.cue_reliability, self.step_cost, self.checking_cost = cue_reliability, step_cost, checking_cost
         self.max_steps, self.energy, self.goal_mode = max_steps, energy, goal_mode
+        if (rule not in {"shared_rule", "context_specific_rule"}
+                or future_evidence not in {"available", "absent"}
+                or (evidence_after_step is not None and
+                    (type(evidence_after_step) is not int or not 0 <= evidence_after_step <= max_steps))
+                or (future_evidence == "absent" and evidence_after_step is None)):
+            raise ValueError("Invalid active rule or evidence schedule")
+        self.rule, self.evidence_after_step, self.future_evidence = rule, evidence_after_step, future_evidence
         self.start = self.index(self.start_state)
         if world.context[self.start] != 0:
             raise ValueError("Reference start must be in the upper domain")
@@ -231,11 +240,30 @@ class ActiveArena:
         return coordinates in {position, (19-position[0], 19-position[1])}
 
     def contract(self):
-        return {"version": "active_cue_goal_energy_v1", "layout": self.world.layout,
+        contract = {"version": "active_cue_goal_energy_v1", "layout": self.world.layout,
                 **{key: getattr(self, key) for key in ("start_state", "cue_position", "decision_position",
                    "food_position", "other_position", "cue_reliability", "step_cost", "checking_cost",
                    "max_steps", "energy", "goal_mode")}, "actions": 7, "signals": 14,
                 "energy_dynamics": "fixed_within_episode", "cue_sampling": "independent_at_reset_or_position_entry"}
+        if self.rule != "context_specific_rule" or self.evidence_after_step is not None:
+            contract.update(version="active_cue_goal_energy_evidence_v2", rule=self.rule,
+                            evidence_after_step=self.evidence_after_step, future_evidence=self.future_evidence)
+        return contract
+
+    def cue_available(self, time):
+        """A declared arrival-time gate, independent of latent state and actions."""
+        return (self.future_evidence == "available" or self.evidence_after_step is None
+                or time < self.evidence_after_step)
+
+    def cue_event(self, time, encounter):
+        cue = self._sample_cue() if encounter and self.cue_available(time) else None
+        informative = cue is not None and self.cue_reliability != .5
+        if informative:
+            self.last_cue_time = time
+        self.event = {"cue_encounter": bool(encounter),
+                      "cue_encounter_time": time if encounter else None,
+                      "cue_value": cue, "cue_informative": informative}
+        return cue
 
     def emission(self, state, query, cue, action=None, speed=0., reward=0.):
         obs = self.world.views[state].copy()
@@ -266,7 +294,8 @@ class ActiveArena:
             raise ValueError("Context and query are binary")
         self.state = self.start if context == 0 else int(self.world.twin[self.start])
         self.time, self.checks, self.done = 0, 0, False
-        cue = self._sample_cue() if self.at(self.state, self.cue_position) else None
+        self.path_cost, self.last_cue_time = 0., None
+        cue = self.cue_event(0, self.at(self.state, self.cue_position))
         return self.emission(self.state, self.query, cue), self.metadata()
 
     def _sample_cue(self):
@@ -280,7 +309,8 @@ class ActiveArena:
         reward = -self.step_cost-self.checking_cost*cue_entry
         terminal = False
         if self.goal_mode == "checking" and action in (4, 5) and self.at(state, self.decision_position):
-            reward += float(action-4 == (self.query ^ int(self.world.context[state])))
+            target = self.query if self.rule == "shared_rule" else self.query ^ int(self.world.context[state])
+            reward += float(action-4 == target)
             terminal = True
         elif self.goal_mode == "needs" and action == 6:
             if self.at(state, self.food_position):
@@ -300,8 +330,9 @@ class ActiveArena:
         self.state = self.transition(previous, action)
         moved = not np.array_equal(self.world.states[previous, :2], self.world.states[self.state, :2])
         cue_entry = moved and self.at(self.state, self.cue_position)
-        cue = self._sample_cue() if cue_entry else None
+        cue = self.cue_event(self.time+1, cue_entry)
         reward, terminated = self.payoff(self.state, action, cue_entry)
+        self.path_cost += self.step_cost+self.checking_cost*cue_entry
         self.time += 1
         truncated = self.time >= self.max_steps and not terminated
         self.done = terminated or truncated
@@ -309,18 +340,22 @@ class ActiveArena:
 
     def metadata(self):
         return {"state_id": self.state, "context": int(self.world.context[self.state]),
-                "query": self.query, "steps": self.time, "checks": self.checks}
+                "query": self.query, "steps": self.time, "checks": self.checks,
+                **self.event, "path_cost": self.path_cost,
+                "cue_age": None if self.last_cue_time is None else self.time-self.last_cue_time}
 
     def clone_state(self):
         return copy.deepcopy({"contract": self.contract(), "state": self.state, "query": self.query,
                               "time": self.time, "checks": self.checks, "done": self.done,
+                              "path_cost": self.path_cost, "last_cue_time": self.last_cue_time,
+                              "event": self.event,
                               "rng": self.rng.bit_generator.state})
 
     def restore_state(self, snapshot):
         if snapshot["contract"] != self.contract():
             raise ValueError("Active state contract differs")
-        for key in ("state", "query", "time", "checks", "done"):
-            setattr(self, key, snapshot[key])
+        for key in ("state", "query", "time", "checks", "done", "path_cost", "last_cue_time", "event"):
+            setattr(self, key, copy.deepcopy(snapshot[key]))
         self.rng.bit_generator.state = copy.deepcopy(snapshot["rng"])
 
 
@@ -334,9 +369,11 @@ class ActiveObserver:
     def __init__(self, environment):
         self.env = ActiveArena(environment.world, **{key: value for key, value in environment.contract().items()
             if key in {"start_state", "cue_position", "decision_position", "food_position", "other_position",
-                       "cue_reliability", "step_cost", "checking_cost", "max_steps", "energy", "goal_mode"}})
+                       "cue_reliability", "step_cost", "checking_cost", "max_steps", "energy", "goal_mode",
+                       "rule", "evidence_after_step", "future_evidence"}})
 
     def reset(self, observation):
+        self.time = 0
         self.belief = np.zeros(len(self.env.world.states))
         self.belief[[self.env.start, self.env.world.twin[self.env.start]]] = .5
         self._condition(observation, None)
@@ -350,10 +387,10 @@ class ActiveObserver:
             state = previous if action is None else self.env.transition(previous, action)
             moved = not np.array_equal(self.env.world.states[previous, :2], self.env.world.states[state, :2])
             entry = self.env.at(state, self.env.cue_position) and (action is None or moved)
-            if entry != (cue is not None):
+            if (entry and self.env.cue_available(self.time)) != (cue is not None):
                 continue
             likelihood = 1.
-            if entry:
+            if cue is not None:
                 likelihood = (self.env.cue_reliability if cue == self.env.world.context[state]
                               else 1-self.env.cue_reliability)
             reward = 0. if action is None else self.env.payoff(state, action, entry)[0]
@@ -366,6 +403,7 @@ class ActiveObserver:
         self.belief = updated/mass
 
     def step(self, action, observation):
+        self.time += 1
         self._condition(observation, action)
 
     def context_belief(self):

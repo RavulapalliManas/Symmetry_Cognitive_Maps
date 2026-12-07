@@ -155,6 +155,90 @@ def test_active_actor_gradient_matches_discounted_episode_return():
     assert baseline.grad is None, "The actor must not backpropagate through its baseline"
 
 
+def test_active_shared_rule_changes_payoff_without_changing_inputs(world):
+    from map_dynamics.series_tasks import ActiveArena
+    options = dict(start_state=(4, 4, 0), cue_position=(7, 4), decision_position=(4, 4))
+    for context in (0, 1):
+        shared = ActiveArena(world, rule="shared_rule", **options)
+        specific = ActiveArena(world, **options)
+        a, _ = shared.reset(seed=8, context=context, query=1)
+        b, _ = specific.reset(seed=8, context=context, query=1)
+        np.testing.assert_array_equal(a.obs, b.obs)
+        np.testing.assert_array_equal(a.motion, b.motion)
+        assert shared.step(5)[1] == 1-shared.step_cost
+        assert specific.step(5)[1] == (1-context)-specific.step_cost
+    assert ActiveArena(world).contract()["version"] == "active_cue_goal_energy_v1"
+    assert "rule" not in ActiveArena(world).contract(), "Preserve historical default contracts"
+
+
+def test_active_evidence_gate_and_observer_use_the_declared_schedule(world):
+    from map_dynamics.series_tasks import ActiveArena, ActiveObserver
+    options = dict(start_state=(4, 4, 0), cue_position=(5, 4), decision_position=(7, 4),
+                   evidence_after_step=1, checking_cost=.1)
+    available = ActiveArena(world, future_evidence="available", **options)
+    absent = ActiveArena(world, future_evidence="absent", **options)
+    a, _ = available.reset(seed=8, context=0, query=1)
+    b, _ = absent.reset(seed=8, context=0, query=1)
+    np.testing.assert_array_equal(a.obs, b.obs)
+    np.testing.assert_array_equal(a.motion, b.motion)
+    observer = ActiveObserver(absent)
+    observer.reset(b)
+    a, b = available.step(2), absent.step(2)
+    observer.step(2, b[0])
+    np.testing.assert_allclose(observer.context_belief(), [.5, .5])
+    assert a[0].obs[2] == 1 and b[0].obs[2] == 0
+    assert a[1:4] == b[1:4], "Evidence suppression must retain route costs and timing"
+    assert b[4]["cue_encounter"] and b[4]["cue_encounter_time"] == 1
+    assert b[4]["cue_value"] is None and not b[4]["cue_informative"]
+    assert a[4]["cue_age"] == 0 and b[4]["cue_age"] is None
+    assert b[4]["path_cost"] == absent.step_cost+absent.checking_cost
+    available.step(2)
+    assert available.metadata()["cue_age"] == 1
+    assert set(b[0].__dataclass_fields__) == {"obs", "motion"}
+    with pytest.raises(ValueError, match="evidence"):
+        ActiveArena(world, evidence_after_step=-1)
+
+
+def test_active_frozen_branches_replay_full_state_and_keep_input_contract(legacy, world):
+    from map_dynamics.active_learning import ActiveLearner
+    from map_dynamics.series_tasks import ActiveArena
+    env = ActiveArena(world, start_state=(4, 4, 0), cue_position=(5, 4),
+                      decision_position=(7, 4), max_steps=6)
+    learner = ActiveLearner(legacy, env, hidden_size=8, seed=4, noise_std=.03)
+    parameters = {key: value.clone() for key, value in learner.model.state_dict().items()}
+    torch_rng = torch.get_rng_state().clone()
+    data_rng = learner.rng.bit_generator.state.copy()
+    delta = np.full((1, 8), .2, dtype=np.float32)
+    result = learner.evaluate_branches([], seed=41, perturbation=delta,
+                                      continuation_actions=[2, 2, 2, 5])
+    repeated = learner.evaluate_branches([], seed=41, perturbation=delta,
+                                        continuation_actions=[2, 2, 2, 5])
+    assert set(result["branches"]) == {"sham_available", "sham_absent", "perturbed_available", "perturbed_absent"}
+    snapshot = result["snapshot"]
+    assert set(snapshot) >= {"environment", "hidden", "observation", "noise_rng", "action_rng", "history"}
+    for name, branch in result["branches"].items():
+        for key in ("obs", "signals", "actions", "noise", "activity"):
+            np.testing.assert_array_equal(branch[key], repeated["branches"][name][key])
+        assert branch["terminated"] and not branch["truncated"]
+        assert branch["events"][0]["cue_encounter"]
+        assert branch["events"][0]["cue_informative"] == name.endswith("available")
+    for evidence in ("available", "absent"):
+        sham, perturbed = [result["branches"][prefix+"_"+evidence] for prefix in ("sham", "perturbed")]
+        np.testing.assert_array_equal(sham["obs"], perturbed["obs"])
+        np.testing.assert_array_equal(sham["signals"], perturbed["signals"])
+        np.testing.assert_array_equal(sham["noise"], perturbed["noise"])
+        assert not np.array_equal(sham["initial_hidden"], perturbed["initial_hidden"])
+    torch.testing.assert_close(torch.get_rng_state(), torch_rng, rtol=0, atol=0)
+    assert learner.rng.bit_generator.state == data_rng and env.done
+    for key, value in learner.model.state_dict().items():
+        torch.testing.assert_close(value, parameters[key], rtol=0, atol=0)
+    sampled = learner.evaluate_branches([3], seed=45, perturbation=np.zeros((1, 8), np.float32))
+    for evidence in ("available", "absent"):
+        a, b = [sampled["branches"][prefix+"_"+evidence] for prefix in ("sham", "perturbed")]
+        np.testing.assert_array_equal(a["actions"], b["actions"])
+        np.testing.assert_array_equal(a["activity"], b["activity"])
+
+
 def test_series_runs_every_experiment_in_bounded_cpu_smoke(tmp_path):
     from map_dynamics.series import run
     config = yaml.safe_load((ROOT / "configs/protocols/series_L4_pilot.yaml").read_text())

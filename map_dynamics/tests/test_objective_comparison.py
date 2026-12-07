@@ -68,6 +68,90 @@ def test_context_control_has_no_critic_or_prediction_gradient_and_resumes(world,
     assert all(torch.equal(v, restored.model.state_dict()[k]) for k, v in learner.model.state_dict().items())
 
 
+def test_endpoint_recording_preserves_scores_and_declares_reconstruction(world, tmp_path):
+    m, c = api(), config()
+    arm = c["design"]["main_arms"][0]
+    learner = m.make_learner(world.legacy, world, c, arm, 21, "cpu")
+    full = m.probe(learner, c, arm, 21, tmp_path/"full", final=True)
+    compact = m.probe(learner, c, arm, 21, tmp_path/"compact", final=True, recording="endpoints")
+    assert full == compact
+    for age in c["task"]["cue_age_steps"]:
+        with np.load(tmp_path/"full"/f"population_age_{age}.npz") as original, np.load(
+                tmp_path/"compact"/f"population_age_{age}.npz") as saved:
+            frames = saved["recorded_frames"]
+            np.testing.assert_array_equal(saved["activity"], original["activity"][:, frames])
+            np.testing.assert_array_equal(saved["initial"], original["initial"])
+            assert "noise" not in saved.files
+            assert int(saved["recording_schema"]) == 2
+    import json
+    reconstruction = json.loads((tmp_path/"compact"/"recording_contract.json").read_text())
+    assert reconstruction["noise_storage"] == "reconstruct_from_role_seeds"
+    assert reconstruction["pair_seed"] == 21
+    assert reconstruction["complete_trajectory_recorded"] is False
+
+
+def test_response_supervision_uses_xor_targets_and_cross_entropy_only(world):
+    m, c = api(), config()
+    c["learning"]["epochs_per_rollout"] = 1
+    arm = {"id": "response_supervised", "mode": "response_supervision_only",
+           "rule": "context_specific_rule"}
+    learner = m.make_learner(world.legacy, world, c, arm, 21, "cpu")
+    reference_arm = {"id": "task_context", "mode": "task_only", "rule": "context_specific_rule"}
+    reference = m.make_learner(world.legacy, world, c, reference_arm, 21, "cpu")
+    rollout = m.collect_matched(reference, c, 21)
+    batch = reference.task.batch(c["learning"]["batch_families"],
+                                m.training_age(c, 0), rollout["data_seed"])
+    np.testing.assert_array_equal(batch.analyst.target, batch.analyst.context ^ batch.analyst.query)
+    assert np.count_nonzero(batch.analyst.target != batch.analyst.context) == len(batch.analyst.target)//2
+    targets = torch.as_tensor(batch.analyst.target)
+    activity = reference.model.activity(rollout["obs"], rollout["signals"],
+                                        rollout["initial"], rollout["noise"])
+    loss = torch.nn.functional.cross_entropy(reference.model.actor(activity[:, -1]), targets)
+    reference.optimizer.zero_grad(set_to_none=True)
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(reference.model.parameters(), c["learning"]["gradient_clip"],
+                                   error_if_nonfinite=True)
+    reference.optimizer.step()
+    before_critic = {k: v.clone() for k, v in learner.model.critic.state_dict().items()}
+    before_prediction = {k: v.clone() for k, v in learner.model.backbone.outlayer.state_dict().items()}
+    actual = m.step(learner, c, arm, 21)
+    assert learner.mode == "task_only"
+    assert actual["total"] == pytest.approx(float(loss.detach()))
+    assert actual["actor"] == actual["total"]
+    assert actual["prediction"] == actual["critic"] == actual["entropy"] == 0.
+    assert all(torch.equal(v, learner.model.critic.state_dict()[k]) for k, v in before_critic.items())
+    assert all(torch.equal(v, learner.model.backbone.outlayer.state_dict()[k])
+               for k, v in before_prediction.items())
+    assert all(p.grad is None for p in learner.model.critic.parameters())
+    assert all(p.grad is None for p in learner.model.backbone.outlayer.parameters())
+    assert any(p.grad is not None and torch.count_nonzero(p.grad) for p in learner.model.backbone.parameters())
+    assert all(torch.equal(v, reference.model.state_dict()[k]) for k, v in learner.model.state_dict().items())
+
+
+def test_response_supervision_keeps_matched_streams_and_exact_continuation(world, tmp_path):
+    m, c = api(), config()
+    arm = {"id": "response_supervised", "mode": "response_supervision_only",
+           "rule": "context_specific_rule"}
+    learner = m.make_learner(world.legacy, world, c, arm, 21, "cpu")
+    comparator_arm = {"id": "task_context", "mode": "task_only", "rule": "context_specific_rule"}
+    comparator = m.make_learner(world.legacy, world, c, comparator_arm, 21, "cpu")
+    for update in range(2):
+        actual, other = m.collect_matched(learner, c, 21), m.collect_matched(comparator, c, 21)
+        for key in ("obs", "signals", "initial", "noise"):
+            assert torch.equal(actual[key], other[key])
+        if update == 0:
+            m.step(learner, c, arm, 21)
+            m.step(comparator, c, comparator_arm, 21)
+    path = tmp_path/"response_checkpoint.pt"
+    learner.save(path)
+    expected = m.step(learner, c, arm, 21)
+    restored = m.make_learner(world.legacy, world, c, arm, 21, "cpu")
+    restored.load(path)
+    actual = m.step(restored, c, arm, 21)
+    assert expected == actual
+    assert all(torch.equal(v, restored.model.state_dict()[k]) for k, v in learner.model.state_dict().items())
+
+
 def test_diagnostic_roles_seal_testing_and_use_new_noise(world):
     m, c = api(), config()
     learner = m.make_learner(world.legacy, world, c, c["design"]["main_arms"][0], 21, "cpu")

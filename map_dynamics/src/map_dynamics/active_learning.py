@@ -180,6 +180,102 @@ class ActiveLearner:
         finally:
             self.rng.bit_generator.state = before
 
+    @torch.no_grad()
+    def evaluate_branches(self, prefix_actions, *, seed=1701, perturbation=None,
+                          continuation_actions=None, greedy=False):
+        """Frozen-policy diagnostic, never an actor update or learned checking claim.
+
+        Four branches share one pre-input recurrent/environment snapshot. The
+        evidence gate applies to future arrivals, after the common observation.
+        Prescribed actions control experience; None follows the fixed policy.
+        Recording bound: 5*(max_steps+1)*(2*H+192)*8 bytes plus a 2 MiB
+        container reserve and the existing model/world, with max_steps<=128.
+        """
+        width = self.contract["hidden_size"]
+        prefix_actions = list(prefix_actions)
+        continuation_actions = None if continuation_actions is None else list(continuation_actions)
+        if len(prefix_actions) >= self.env.max_steps:
+            raise ValueError("Branch prefix must end before the episode deadline")
+        delta = torch.zeros(1, width) if perturbation is None else torch.as_tensor(perturbation)
+        if delta.shape != (1, width) or not torch.isfinite(delta).all():
+            raise ValueError("Perturbation must match the complete recurrent state")
+        delta = delta.to(device=self.device, dtype=next(self.model.parameters()).dtype)
+        env = copy.copy(self.env)
+        env.rng = np.random.default_rng(seed)
+        original_schedule = (env.evidence_after_step, env.future_evidence)
+        noise_rng = torch.Generator().manual_seed(seed)
+        action_rng = torch.Generator().manual_seed(seed+1)
+        devices = [self.device.index or 0] if self.device.type == "cuda" else []
+        with torch.random.fork_rng(devices=devices):
+            observation, info = env.reset(seed=seed)
+            state = (torch.rand(1, width, generator=noise_rng)*.1).to(self.device)
+            history = []
+
+            def advance(observed, hidden, prescribed):
+                noise = (torch.randn(1, width, generator=noise_rng)*self.contract["noise_std"]).to(self.device)
+                inputs = torch.as_tensor(np.concatenate([observed.obs, observed.motion]), device=self.device).unsqueeze(0)
+                activity, complete = self.model.backbone.rnn.cell(inputs, noise, (hidden, 0))
+                if complete[1] != 0:
+                    raise ValueError("Unrecorded recurrent state")
+                probabilities = self.model.actor(activity).softmax(-1)[0].cpu()
+                if prescribed is None:
+                    action = int(probabilities.argmax() if greedy else torch.multinomial(probabilities, 1, generator=action_rng))
+                else:
+                    action = prescribed
+                return action, complete[0], noise[0].cpu().numpy(), probabilities.numpy()
+
+            for action in prefix_actions:
+                chosen, state, noise, probabilities = advance(observation, state, action)
+                previous = observation
+                observation, reward, terminal, truncated, info = env.step(chosen)
+                history.append({"obs": previous.obs.copy(), "signals": previous.motion.copy(),
+                                "action": chosen, "noise": noise, "probabilities": probabilities,
+                                "reward": reward, "event": info})
+                if terminal or truncated:
+                    raise ValueError("Branch prefix reaches a terminal or truncated state")
+            snapshot = {"environment": env.clone_state(), "hidden": state.cpu().clone(),
+                        "observation": {"obs": observation.obs.copy(), "signals": observation.motion.copy()},
+                        "noise_rng": noise_rng.get_state().clone(), "action_rng": action_rng.get_state().clone(),
+                        "history": history, "state_timing": "before_common_observation_update"}
+            branches = {}
+            for intervention, shift in (("sham", torch.zeros_like(delta)), ("perturbed", delta)):
+                for evidence in ("available", "absent"):
+                    env.evidence_after_step, env.future_evidence = original_schedule
+                    env.restore_state(snapshot["environment"])
+                    env.evidence_after_step, env.future_evidence = env.time+1, evidence
+                    noise_rng.set_state(snapshot["noise_rng"])
+                    action_rng.set_state(snapshot["action_rng"])
+                    state = snapshot["hidden"].to(self.device)+shift
+                    observed = type(observation)(snapshot["observation"]["obs"].copy(),
+                                                 snapshot["observation"]["signals"].copy())
+                    row = {"obs": [observed.obs.copy()], "signals": [observed.motion.copy()],
+                           "initial_hidden": state.cpu().numpy().copy(), "actions": [], "rewards": [],
+                           "noise": [], "probabilities": [], "activity": [], "events": [],
+                           "evidence_after_step": env.evidence_after_step,
+                           "continuation": "fixed_policy" if continuation_actions is None else "scripted_diagnostic"}
+                    terminal = truncated = False
+                    while not (terminal or truncated):
+                        index = len(row["actions"])
+                        if continuation_actions is not None and index >= len(continuation_actions):
+                            raise ValueError("Scripted continuation ends before episode termination")
+                        prescribed = None if continuation_actions is None else continuation_actions[index]
+                        action, state, noise, probabilities = advance(observed, state, prescribed)
+                        observed, reward, terminal, truncated, info = env.step(action)
+                        row["actions"].append(action)
+                        row["rewards"].append(reward)
+                        row["noise"].append(noise)
+                        row["probabilities"].append(probabilities)
+                        row["activity"].append(state.cpu().numpy()[0].copy())
+                        row["events"].append(info)
+                        row["obs"].append(observed.obs.copy())
+                        row["signals"].append(observed.motion.copy())
+                    for key in ("obs", "signals", "actions", "rewards", "noise", "probabilities", "activity"):
+                        row[key] = np.asarray(row[key])
+                    row.update(terminated=terminal, truncated=truncated)
+                    branches[intervention+"_"+evidence] = row
+            return {"snapshot": snapshot, "branches": branches,
+                    "scientific_boundary": "acute_frozen_policy_diagnostic_not_learning_feedback"}
+
     def save(self, path):
         path = Path(path)
         if path.exists():

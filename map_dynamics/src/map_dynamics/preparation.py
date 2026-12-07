@@ -103,7 +103,15 @@ def validate(root: Path) -> dict[str, Any]:
         if file_hash(root / record["path"]) != record["sha256"]:
             raise ValueError(f"Supplied input changed: {name}")
     original = json.loads((root / "docs/PACKAGE_MANIFEST.json").read_text())
+    extended = manifest.get("extended_inputs", {})
+    for name in extended:
+        if name not in original["files"] or name not in manifest["inputs"]:
+            raise ValueError(f"Extended input has no supplied original: {name}")
     for name, record in original["files"].items():
+        if name in extended:
+            if extended[name]["original_sha256"] != record["sha256"]:
+                raise ValueError(f"Extended input does not match the supplied original: {name}")
+            continue
         if manifest["inputs"][name]["sha256"] != record["sha256"]:
             raise ValueError(f"Original checksum mismatch: {name}")
 

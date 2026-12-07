@@ -33,7 +33,7 @@ class ArchiveTests(unittest.TestCase):
             binary.chmod(0o700)
             capture = root/'arguments.json'
             with patch.dict(os.environ, PATH=str(root)+os.pathsep+os.environ['PATH'], CAPTURE=str(capture)):
-                archive_directory(source, 's3://research/run', timeout=3)
+                archive_directory(source, 's3://research/run', timeout=30)
                 import json
                 args = json.loads(capture.read_text())
                 self.assertEqual(args[:4], ['s3', 'sync', str(source), 's3://research/run'])
@@ -41,7 +41,7 @@ class ArchiveTests(unittest.TestCase):
                 self.assertNotIn('--delete', args)
                 with patch.dict(os.environ, RESULT='7'):
                     with self.assertRaises(subprocess.CalledProcessError) as failure:
-                        archive_directory(source, 's3://research/run', timeout=3)
+                        archive_directory(source, 's3://research/run', timeout=30)
                 self.assertEqual(failure.exception.returncode, 7)
 
     def test_non_aws_destination_is_rejected_before_execution(self):

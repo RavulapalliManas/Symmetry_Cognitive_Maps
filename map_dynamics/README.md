@@ -6,6 +6,17 @@ The X1 forced-route task and a bounded CPU development learner are implemented.
 The frozen exploratory X1 spatial pilot and the visually approved series pilot completed on authorized spot L4 allocations.
 The original confirmatory campaign remains unexecuted. Exploratory versions of the dynamics, checking, rearing, and transfer tasks now run in the series.
 
+The separate USD50 X0–X5 campaign is closed after bounded AWS evaluation.
+549 records complete execution; the remaining historical replay record is blocked by unavailable original checkpoints.
+No records remain active, failed, censored, or unstarted. These statuses describe execution, not successful learning.
+The independent core and transfer recounts return exit0 without raw-score disagreements.
+Shared-rule responses learn, but long-delay context controls fail the registered competence criterion.
+Every physical transfer curve ends at chance. The campaign does not establish a transferable context-memory mechanism.
+The dedicated L4 instance is terminated and its root volume is removed. The shared CPU host remains running.
+`full_program_campaign` in [preparation.yaml](registries/preparation.yaml) owns commands, complete denominators, archive verification, and the analysis failures.
+The [evaluated paper notes](../project5_symmetry/RESULTS_AND_IDEAS.md#1010-x0x5-evaluation-and-paper-boundary-2026-10-18) separate measurements from unsupported mechanisms.
+Final AWS billing is not reconciled. Closed campaigns retain their original budgets, deadlines, and results.
+
 The maintained [perception, rearing, and policy design](docs/decisions/perception_rearing_policy.md)
 records the discussion, biological interpretation, novelty limits, and ordered experiment amendments.
 The [approved arena gallery](docs/arena_gallery.html) preserves the layouts reviewed before implementation. Current implementation and run status appear below.
@@ -13,17 +24,23 @@ It retains direct sensory prediction and optional visual encoding within the sam
 Current amendments and source evidence live in `discussion_checkpoint` in
 [preparation.yaml](registries/preparation.yaml); the supplied specification remains unchanged.
 
-## Setup
+## Symmetry causal follow-up
 
 The [symmetry causal follow-up protocol](configs/protocols/symmetry_causal_followup_CPU.yaml)
 implements the native-output intervention, report-withdrawal continuation, and corrected output-only transfer comparisons.
-The existing AWS CPU host runs the serial worker under a fixed deadline and memory cap.
+The existing AWS CPU host completed the serial worker under the fixed deadline and memory cap.
 An archive-header failure interrupted the first attempt; its outputs and failure remain preserved.
 The transport-corrected attempt keeps the original experiment settings and deadline.
 Current status, commands, artifacts, and the completion monitor belong to `symmetry_causal_followup` in
 [preparation.yaml](registries/preparation.yaml).
 The [paper plan](../project5_symmetry/RESULTS_AND_IDEAS.md#109-strengthening-the-central-symmetry-contribution-2026-10-18)
-defines the claim boundaries. Execution is not a scientific result until raw recount and interpretation finish.
+defines the claim boundaries. Independent recount verified every registered native, withdrawal, and corrected-transfer record.
+At long lags, refitted room decoding falls after report supervision is removed; continued supervision retains higher decoding.
+The native-output assay remains unidentifiable at its frozen horizon. Corrected output-only adaptation improves the measured transfer curves.
+The [evaluated results](../project5_symmetry/RESULTS_AND_IDEAS.md#evaluated-results-18-october-2026)
+separate prediction error, fixed heads, refitted decoding, controls, and seed replication.
+
+## Setup
 
 Run installation and model checks on an approved AWS host. The Mac holds source files and orchestrates transport.
 From this package directory on AWS:
@@ -67,6 +84,30 @@ It records complete recurrent states for the selected legacy cell and uses fitti
 The observer sees legacy SpeedHD inputs and marginalizes hidden turns.
 It does not receive analyst action identities.
 Policy use remains unavailable because these checkpoints have no trained policy head.
+
+## Code organization
+
+The X0–X5 campaign runner is the package `map_dynamics.full_program`.
+Its manifest and scheduling live in `manifest.py`, the shared training utilities in `support.py`,
+the six stage implementations in `stages/`, and the driver in `runner.py`.
+`python -m map_dynamics.full_program` still starts the campaign with the same arguments.
+
+The campaign tools live in `scripts/full_program/`: the AWS launcher, the instance bootstrap, and the two recount scripts.
+The recount scripts share the hashing, atomic write, and deadline helpers in `recount_common.py`.
+Each recounter keeps its own provenance record shape, output names, exit codes, and error strings.
+`scripts/decode_room_withdrawal.py` stays in `scripts/` because the symmetry causal follow-up owns that recipe.
+
+The withdrawal decoder imports the parent-repository analysis modules without binding them in the interpreter.
+The pinned tree in `legacy_reference/` keeps its integrity check, and the decode of the follow-up is unchanged.
+`tests/test_legacy_pin_isolation.py` holds that boundary.
+
+The preparation validator accepts a supplied input that the maintained manifest records as extended.
+It still rejects any change to the other supplied design files, and it still rejects a file that does not match its pin.
+`docs/SOURCES.md` is the one extended input; the source ledger grew, and the supplied original stays unchanged as a record.
+
+The descriptive geometry metric in `src/map_dynamics/predictive_movement.py` reports no value for a degenerate control.
+The visual-only control returns `None` instead of a number computed from a near-zero residual.
+The other metrics keep their values, and the well-defined partial correlation changes only in its last digits.
 
 ## Current status
 
@@ -540,3 +581,21 @@ The matrix report and per-arm checkpoints, diagnostics, banks, and population fi
 Completed artifacts are archived at `gs://perseus-swe-rl/scratch/map_dynamics/perception_development_20261017/`.
 The source/config snapshots, failed tests, final tests, and matrix driver are retained with those artifacts.
 The preparation validator returned `preparation_consistent` with exit code 0; scientific launchability remains false.
+
+### Package code organization milestone, 19 October 2026
+
+The reorganization and the two defect fixes ran on the Mac checkout. No training, allocation, or scientific analysis ran.
+Before the change, the suite reported 10 failures: the withdrawal decoder, the preparation validator, the legacy import, and the geometry control.
+The withdrawal failures were order-dependent; the suite passed or failed on import order alone.
+
+The focused command `MAP_DYNAMICS_LEGACY_ROOT="$PWD/legacy_reference" .venv/bin/python -m pytest -q tests`
+returns `351 passed, 2 skipped` and exit code 0.
+`PYTHONPATH=src .venv/bin/python -m map_dynamics.cli --root . validate` returns `preparation_consistent`.
+The engineering profile `python -m map_dynamics.full_program --root . --config configs/protocols/X0_X5_campaign.yaml --out <new path> --device cpu --profile`
+completes its 7 selected cases and returns exit code 0.
+The profile is an engineering check. It does not establish a scientific result.
+
+The recorded source bundle in the campaign archive remains the record of the code that produced the closed campaign.
+The current tree reproduces the campaign's execution behaviour, not its byte-for-byte source manifest.
+No hypothesis status, denominator, archived result, or scientific limit changes.
+`docs/decisions/perception_rearing_policy.md` records the rationale, the affected boundaries, and the regression tests.
