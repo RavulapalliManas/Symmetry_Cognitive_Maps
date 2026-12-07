@@ -1,5 +1,97 @@
 # NUMBER → SOURCE MAP (eLife `main_best.tex`)
 
+## Preprint audit, 19 November 2026
+
+The central symmetry, history and frozen-readout results were recounted independently of the
+manuscript table generator using the committed CSV blobs at revisions through `758020e8`.
+Cohort counts were checked before aggregation. The repo's
+`python3 project5_symmetry/analysis/si_round3_numbers.py` also ran successfully.
+
+| Contrast and denominator | Source rows | Recount |
+|---|---|---|
+| Half-turn decoding with trajectories and orbits held out. Ten independent trained networks per signal. | [phase_block_fresh.csv](Report/data/phase_block_fresh.csv), `s2`, `axis` and `parity` | 0.500525 and 0.951687, respectively. Exact two-sided Mann–Whitney p = 0.0000108251. The analogous asymmetric control gives 0.963515 and 0.962556 (p = 0.3930). |
+| Exact observer in translated rooms. Use the complete simulated input history. | [ceiling_tworoom_flag.csv](Report/data/ceiling_tworoom_flag.csv), translation/full. The combined no-junction row already includes its two subcategories. | 239,314 of 301,357 room steps before a junction observation. The other 62,043 steps have bound 1. Independently regenerated from 2,000 paths with `test_recount_of_the_stored_two_room_result`; the stored totals and the checked conditional means matched. |
+| Linear room decoding half-lag, original clock. Eight trained translation networks at 80,000 updates. | [stage2_retention_bins.csv](Report/data/stage2_retention_bins.csv), zero tint. Within each seed, calculate (R−F)/(B−F), interpolate the first crossing of 0.5 from the lag-bin means, and calculate a Student interval over seeds. | Mean 14.61845, 95% interval 14.03077–15.20614. |
+| Reanalysis by position and clock. Same eight saved networks. | [side_retention_per_network.csv](../project7_retention/reports/data/side_retention_per_network.csv), fields `half_celltype_room_room`, `half_side_discriminating_all`, `half_side_moved_all`, `half_twoclock_no_later_view`. | Medians 14.44609, 16.68313, 32.59225, 14.11313. Per-cell label balancing and path splits verified in the evaluator. These are different probes and clocks on reused networks. |
+| Room-report and prediction-only objectives, six paired seeds. | [r3eval_networks.csv](Report/data/r3eval_networks.csv), `ckpt=final`, `roomaux` and `base_tr`, `rho_tail_logit`. | Means 0.989864 and 0.021040. All six paired differences favor report training (exact signed rank p = 0.03125). The report supplies additional targets and changes the gradient. |
+| Frozen TD readout across eight networks per arrangement. | [td_value_readout.csv](Report/data/td_value_readout.csv), `network`, `unmasked`, final cross-room AUC and criterion episode. | Translation: 0/8, mean AUC 0.498625. Rotation: 8/8, mean AUC 0.999713. |
+| Five-step forecast gap in timed calibration, 200 paths of 1,000 steps per condition, one shared path seed. | [Feature-count table](../project7_retention/reports/data/payoff_views_sigma0.65625.csv), length 1, features 1 and 16. [Cue-timing table](../project7_retention/reports/data/cue_lag_refractory_sigma0.65625.csv), L = 2, 4, 8, 16, 32. | Feature ratio 14.52761 at fixed cue accuracy 0.897830 and median latency 7. Cue timing: endpoint forecast gap ratio 1.02169 at the prediction step, versus a roughly fivefold range over all steps. The latter is a confound for a pure delay interpretation. |
+
+Evidence status: the main symmetry, room- and objective-decoding, and final value-readout rows above
+are from committed data. The two later calibration CSVs are preserved copies of the results on
+`cpu-angad:~/symm/results/project7/sweeps_20261119/`, and the position-balanced result is from the
+saved network reanalysis. Those newer files were present in the working tree during this audit.
+The audit does not establish that every auxiliary number in the supplement can be regenerated
+from public files or replace training from raw trajectories and initial weights. The full L4
+training outcome was not located in the current results mirror. Keep delay as a hypothesis.
+
+## Initialization-speed status, 1 November 2026
+
+`speed_init.csv` and `speed_kaiming.csv` are historical outputs of an estimator with a
+zero-padding boundary artifact. `analysis/init_speed.py` is now corrected, with a planted
+constant-loss regression test. Correcting the source does not correct those saved CSVs.
+Their speed rankings and dependent manuscript statements require a recount from raw logs;
+that recount is not completed locally. The spectra themselves were not changed. Results
+register 10.16 records a separate, newly executed flat-arena initialization pilot with
+unsmoothed validation AUC and explicitly declared criteria. Do not substitute its numbers
+for the historical annulus experiment.
+
+## Reviewer dispersion and ceiling revision, 2026-10-06
+
+Main Table 2 now reports mean [min, max], counted n, and the separately sampled
+exact-history benchmark B. The Results also report the matched-path gaps from
+`gap_networks.csv`, not differences between the independent samples in Table 2.
+
+Recomputation on cpu-angad:
+`~/symm/results/manuscript_overfold_revision/reviewer_tables/reviewer_tables.py`.
+Outputs: `numbers.json` and `table2_rows.tex` beside the script. Inputs are the
+unchanged `phase_block_fresh.csv`, `ceiling_open_curves.csv`,
+`ceiling_validation_curves.csv`, and `gap_networks.csv` copied into `input/`.
+Aggregation reuses `analysis/si_round3_numbers.py` sections 1–2.
+The run checks duplicate keys, expected cohort counts, aggregation on planted
+values, and saved exact-filter validation curves for ambiguous and unique worlds.
+No decoder or filter was changed or rerun. Ranges describe seed dispersion, not
+confidence intervals. The observer excludes training noise. Printed B is rounded;
+1.000 in this table need not mean exact equality at every early step.
+
+
+## Over-folding revision, checked 2026-10-06
+
+The finite tail statistic in `stage2_retention.py` uses lag >= 20, not > 30.
+This applies to legacy `rho_tail_net_logit` and retrained `rho_tail_logit`.
+Corrected the Results descriptor, room-report caption, and `fig_overfold.py` label.
+No saved measurements changed. A non-crossing half-life is censored by evaluation,
+not proof of indefinite memory.
+
+Recomputation script on cpu-angad:
+`~/symm/results/manuscript_overfold_revision/verify_manuscript_numbers.py`.
+Output: `verified_numbers.json` in the same directory. Inputs are copied existing
+CSV results under `input/` and `figure_source/Report/data/` there.
+Source rows: translation, step `80000` in `stage2_retention_networks.csv`;
+translation/full/rollout/k=5/post_junction_B>=0.99 in `worth_summary.csv`;
+final checkpoint, arms base_tr/roomaux/t600 in `r3eval_networks.csv`.
+The payoff frequency is a model statistic, not an animal statistic or a graded
+manipulation of predictive value. Existing source intervals are not newly estimated.
+
+
+## Normative extension and pilot supplement, checked 2026-10-06
+
+New tables `tabS:normative` and `tabS:pilotinformation` are reproduced by
+`analysis/predictive_benchmark.py --pilot-root ../results --out <new-output.json>`
+on cpu-angad from `~/symm/overfolding_dev`. Immutable output:
+`~/symm/results/overfolding_information_v1/normative_manuscript.json`.
+Source snapshot: `normative_manuscript_source.py` in the same directory.
+The JSON is backed up under the optimized pilot S3 prefix, `information_v1/`.
+
+The illustrative frontier uses declared model parameters, not measured animal
+or network values. Every deterministic observation partition is enumerated.
+The pilot rows take network-equal means of final-checkpoint view loss and position
+R² from `overfolding_review40k/per_network.csv`, and nonlinear room cross entropy
+from `overfolding_information_v1/report.json`. Each condition contains four
+networks. The final corner long-delay CE pair uses lag lower bound 41 in the same
+information report. Repeated checkpoints and path banks do not increase n.
+No numerical optimality gap between the illustrative process and pilot is claimed.
+
 Every reported number recomputed from the saved CSV at audit time (2026-07-15), per CLAUDE.md §5.
 Recompute script pattern in `AUDIT_PHASE_A.md`. "✓" = reproduced to the digit (or within seed
 rounding). Aggregation is mean over seeds per (condition, encoding) unless noted.
@@ -8,7 +100,7 @@ rounding). Aggregation is mean over seeds per (condition, encoding) unless noted
 
 | claim | paper | recomputed | source | verdict |
 |---|---|---|---|---|
-| Table 2 orbit-phase, all 12 cells | see tab:phase | identical | `phase_full_n10.csv` | ✓ exact |
+| Table 2 half-turn identity, all 12 cells | mean [min, max], n and B | recomputed | `phase_block_fresh.csv`, `ceiling_open_curves.csv` | reviewer_tables.py, see above |
 | axis vs parity separation | s2 complete (p=1.1e-5), s1 chance (p=0.97), s4 complete | U=100 (s2), U=49 (s1), U=64 (s4) | `phase_full_n10.csv` | ✓ |
 | Table 3 C4 four-way (0.918/0.860/0.482/0.275) | tab:c4 | 0.918/0.860/0.482/0.275 | `phase_s4_c4.csv` | ✓ exact |
 | Table 5 horizon k=0,1,3 | tab:horizon | identical | `phase_horizon_k{0,1,3}.csv` | ✓ exact |
