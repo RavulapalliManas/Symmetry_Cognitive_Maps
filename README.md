@@ -19,7 +19,49 @@ over the delays tested. Value transfer and interference were measured with reado
 representations. The trained-network effects of independently varying forecast benefit and delay remain
 open. Observer calibrations specify the manipulations.
 
-[Current preprint with Supplementary Information](project5_symmetry/Report/biorxiv_updated/main_with_supplement.pdf)
+## Start here
+
+| To find | Open |
+|---|---|
+| The current question and scope | [Research program](project5_symmetry/program/PROGRAM.md) |
+| The current state and the next test | [Handoff](project5_symmetry/HANDOFF.md) |
+| Each experiment, its design and its result | [Experiment ledger](EXPERIMENT_LEDGER.md) |
+| The ledger section, code and outputs for one experiment | [Experiment index](EXPERIMENT_INDEX.csv) |
+| The research standards for this project | [Project instructions](AGENTS.md) |
+| Earlier handoffs | [Handoff archive](project5_symmetry/HANDOFF_ARCHIVE.md) |
+
+The experiment index has one row for each `##` section of the ledger. `python3 audit/ledger_index.py`
+builds it from the ledger text. The index finds a section and its files. It does not state a verdict.
+Some section numbers occur twice in the ledger, so use the `ledger_line` column to identify a section.
+
+## Manuscripts
+
+All manuscript folders are in `project5_symmetry/Report/`. The status column follows the handoff of
+2 December 2026.
+
+| Folder | Contents | Status |
+|---|---|---|
+| `elife/` | `main_best.tex`, the editable source of *What a Predictive Map Keeps* | Current |
+| `biorxiv_full/` | [Full preprint with Supplementary Information](project5_symmetry/Report/biorxiv_full/main_with_supplement.pdf) | Current. No build command is recorded for this folder. |
+| `neurreps/` | Workshop poster | Current |
+| `biorxiv_updated/` | Preprint build of 30 November 2026 | Superseded by `biorxiv_full/`. `compile_report.sh preprint` still writes here. |
+| `biorxiv/` | Manuscript of October 2026 and the bioRxiv template | Historical. The build uses `port_from_elife.py` from this folder. |
+| `cosyne/` | Abstract of October 2026 | Historical |
+| `slides/`, `archive/` | Talk and backup of September 2026 | Historical |
+
+## Where new work goes
+
+One study answers one question. Each study has one name, and the name is the same in each location.
+
+1. Register the study in the [experiment ledger](EXPERIMENT_LEDGER.md) before you compute a number.
+2. Put the code in `project5_symmetry/analysis/<study>/`.
+3. Put the tests in `tests/project5_symmetry/`.
+4. Put the run artifacts in `outputs/environment_memory/<study>/`. Git ignores this folder.
+5. Put each table that a manuscript cites in `project5_symmetry/Report/data/`.
+6. Run `python3 audit/ledger_index.py` after you add the ledger section.
+
+The studies of ledger sections 143 to 168 use this layout. The files at the top level of
+`project5_symmetry/analysis/` are older. They stay in place because the ledger cites their paths.
 
 ---
 
@@ -51,8 +93,8 @@ project5_symmetry/          the study
   experiments/              training drivers (vmap ensemble)
   analysis/                 read-out scripts (one per result) + the figure generator
   evaluation/metrics.py     sRSA, isotypic power, place-field coherence, ...
-  Report/biorxiv/           earlier manuscript and bioRxiv template
-  Report/biorxiv_updated/   current bioRxiv build and combined PDF
+  analysis/<study>/         one folder per study since ledger section 143
+  Report/                   manuscripts (see the Manuscripts table above)
   Report/data/              every result CSV behind the paper (see its README)
 utils/                      the model: pRNN_th (Architectures.py), the cell (thetaRNN.py),
                             checkpoint (de)serialisation, the trajectory data layer
@@ -60,7 +102,9 @@ project7_retention/         follow-up: what sets the retention time of room iden
                             (imports project5_symmetry unchanged; see its README)
 docs/                       plan for the extension: what_a_predictive_map_keeps.md (science),
                             build_prompts.md (staged build)
-tests/                      pytest suite (210 tests) pinning the correctness-critical pieces
+map_dynamics/               follow-up package: design and experiment preparation tools
+audit/                      ledger_index.py builds the experiment index
+tests/                      pytest suite (1,901 tests collected on 8 December 2026)
 ```
 
 Large data (trained checkpoints, raw trajectory `.npz`) is **not** in the repo; it is kept
@@ -89,7 +133,7 @@ Third-party code outside `requirements.txt` (commit, licence, where it is used):
 ### 0. Sanity check
 
 ```bash
-python3 -m pytest tests/ -q          # 210 tests; pins the ensemble, metrics, and readouts
+python3 -m pytest tests/ -q          # pins the ensemble, metrics, and readouts
 ```
 
 ### 1. Train (GPU)
