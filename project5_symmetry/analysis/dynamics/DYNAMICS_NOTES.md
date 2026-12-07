@@ -1,5 +1,18 @@
 # Dynamical-systems probe of the fold — internal note
 
+**Interpretation audit, 31 October 2026.** The July record below is preserved. Its claims of
+meaningless clamps, universal near-criticality, and exclusion of integrating mechanisms are too
+broad. A constant-input probe describes that declared map. Blank observations occur in finite
+predictive rollouts, although a permanent fixed blank/action clamp is a different regime.
+`jac_along_traj.py` combines post-input hidden states with the input already consumed, so its
+advertised next-input trajectory alignment is unsupported. One-step eigenvalues do not establish
+contraction of nonnormal matrices, stability of their products, or absence of transient memory.
+Fitted state alignment does not establish full dynamical equivariance. Later probes use different
+horizons, seeds, and environments and are not matched replications of these numbers. See the
+[maintained report, section 6](../../Report/overfolding_study_report.tex) and the source-backed
+`outputs/environment_memory/dynamics_summary.json` for the corrected interpretation and later
+finite-time tests. No numerical observation in the historical record below has been changed.
+
 **Status: exploratory, not for the paper.** This records a dynamical-systems (fixed-point /
 Jacobian / equivariance) analysis of the symmetry pRNN run on 2026-07-15, so the numbers and the
 reasoning are not lost. It is a lab record, not a manuscript section. The conclusion is largely a

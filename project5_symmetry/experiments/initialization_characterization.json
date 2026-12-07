@@ -1,0 +1,23 @@
+{
+  "protocol": "initialization_characterization_srsa_amendment_v1",
+  "question": "Which initial circuit properties predict spatial-map emergence and input-dependent settling, rather than coordinate decodability alone?",
+  "parent_protocol": "flat_arena_initialization_development_exploratory_v1",
+  "parent_campaign": "outputs/local_worlds/local-worlds-campaign-20261101T013425-388f9427",
+  "status": "Evaluation amendment requested after the initial training pilot; no original training protocol or result is overwritten.",
+  "map_quality_criterion": {"metric": "sRSA", "threshold": 0.6, "comparison": "strictly_greater", "source": "User-specified operational criterion", "neural_distance": "cosine", "spatial_distance": "euclidean", "association": "Spearman rank correlation", "primary_aggregation": "Unaveraged held-out activity at 1024 fixed timepoints after eight reset frames", "checkpoint_selection": "All216 saved checkpoints; first recorded crossing and separately two-consecutive-checkpoint confirmation"},
+  "primary_timepoint_seed": 93000,
+  "primary_timepoints": 1024,
+  "burn_in_frames": 8,
+  "balanced_timepoints_per_location": 8,
+  "secondary_assays": ["648 position-balanced unaveraged timepoints", "324 balanced endpoint states without history averaging", "81 position-conditioned mean states"],
+  "controls": ["Current observation geometry on identical samples", "Ideal Gaussian place code as assay calibration, not a trained model", "Matched random code", "Initialization and all later checkpoints"],
+  "dynamics": {"clamped_locations": [0,10,20,30,40,50,60,70,80], "clamped_steps": 128, "relative_fixed_point_residual_tolerance": 0.00001, "confirmation_steps": 5, "divergence_state_norm": 1000000.0, "same_input_perturbation_rows": 16, "perturbation_frame": 8, "perturbation_relative_rms": 0.01, "perturbation_rms_floor": 0.001, "jacobian_trajectories": 4},
+  "reference_families": {"world": "open", "models": ["gru", "current_input"], "seeds": [0,1,2], "purpose": "Same-assay reference scores only; not a controlled architecture or learning-rule comparison"},
+  "cpu_threads": 1,
+  "analysis_seconds": 900,
+  "minimum_available_mib": 512,
+  "forward_parity": {"relative_tolerance": 0.00005, "absolute_tolerance": 0.000005, "reference": "Float64 mathematical cell evaluated with saved FP32 weights versus saved MLX FP32 trajectories"},
+  "selection": "No learning, resampling, threshold adjustment, or best-assay selection after outcome inspection. Secondary assays do not replace a failed primary criterion.",
+  "memory": "Canonical sRSA is evaluated on at most1024 samples, not5000; pairwise FP32 matrices are about4MiB each. One checkpoint at a time; dynamics use at most72x129x48 float64 values. CPU threads bounded; inference is read-only.",
+  "limits": "A positive sRSA at initialization is preconfigured geometry, not learned emergence. Clamped fixed points, driven perturbation recovery, training convergence, and persistent spatial geometry are separate phenomena. No learning-rule intervention is represented by this characterization."
+}

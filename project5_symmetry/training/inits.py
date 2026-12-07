@@ -15,13 +15,14 @@ The optimiser is unaffected: `_build_optimizer` sets lr = lambda * sqrt(1/H), a 
 of hidden size alone, not of the init's magnitude. So the init can be varied freely
 without perturbing the learning rates.
 
-Matching the orthogonal variant
+Approximate scale matching of the orthogonal variant
 -------------------------------
 An orthogonal Q has ||Q||_F^2 = H and every singular value 1. The uniform draw has entry
 std a/sqrt(3) with a = 1/sqrt(H), hence ||R||_F^2 = H^2 a^2/3 = H/3 and spectral radius
-~ sqrt(H) * a/sqrt(3) = 1/sqrt(3). Scaling Q by 1/sqrt(3) matches BOTH the Frobenius norm
-and the spectral radius, so `orth` differs from `uniform` in structure only -- not in size.
-Without that scaling the comparison would confound structure with gain.
+~ sqrt(H) * a/sqrt(3) = 1/sqrt(3). Scaling Q by 1/sqrt(3) matches the expected squared
+Frobenius norm and the asymptotic random-part spectral radius, not both statistics exactly
+for each finite draw. Adding the diagonal changes the full spectrum. Driven nonlinear
+memory cannot be inferred from the raw recurrent spectral radius alone.
 """
 from __future__ import annotations
 
@@ -33,7 +34,8 @@ import torch
 # `kaiming` and `kaiming_noid` reproduce the initialisation the original authors tried and
 # abandoned. thetaRNN.py still carries their commented-out code and the note
 # "(kaiming he initialization - blows up :'( )", with the uniform draw that replaced it
-# labelled "goodbug". The spectral radii explain the sad face:
+# labelled "goodbug". This historical comment does not identify instability in the
+# current driven layer-normalized model. Representative raw-weight spectral radii are:
 #
 #   Kaiming alone                       rho = 1.442
 #   Kaiming + the 0.5*I pRNN_th adds    rho = 1.942   <- what actually ran
@@ -41,8 +43,8 @@ import torch
 #   uniform + 0.5*I  (the default)      rho = 1.079   <- barely supercritical
 #
 # Kaiming's std is sqrt(2/H) against the uniform draw's sqrt(1/(3H)): a factor sqrt(6) = 2.45
-# in spectral radius. The "goodbug" is not luck. It is the only draw that lands near rho = 1
-# once the leak term is added.
+# in the asymptotic random-part spectral radius. These raw-weight measurements motivate
+# a controlled comparison; they do not by themselves explain nonlinear driven stability.
 VARIANTS: dict[str, tuple[float, float, str]] = {
     'tau1':     (1.0, 1.0, 'uniform'),    # no identity component at all
     'baseline': (2.0, 1.0, 'uniform'),    # the paper: 0.5 * I
@@ -50,7 +52,7 @@ VARIANTS: dict[str, tuple[float, float, str]] = {
     'tau8':     (8.0, 1.0, 'uniform'),    # 0.875 * I
     'gain_lo':  (2.0, 0.5, 'uniform'),
     'gain_hi':  (2.0, 2.0, 'uniform'),
-    'orth':     (2.0, 1.0, 'orthogonal'), # matched spectral radius, different structure
+    'orth':     (2.0, 1.0, 'orthogonal'), # approximate random-part scale matching
     'zero_rec': (2.0, 0.0, 'uniform'),    # pure leak: W = 0.5 * I, no random recurrence
     # the abandoned initialisation, and it without the leak term that pushes it over
     'kaiming':      (2.0, 1.0, 'gaussian'),   # rho ~ 1.94  -- the one that "blows up"

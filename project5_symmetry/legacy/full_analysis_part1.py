@@ -137,6 +137,37 @@ def compute_ra(H, positions, symmetry_order=4, grid_size=18):
             ra_vals.append(r)
     return float(np.nanmean(ra_vals)) if ra_vals else np.nan
 
+def compute_ra_corrected(H, positions, symmetry_order=4, grid_size=None):
+    """compute_ra with the binning fixed (added 2026-11-19, X0.2; compute_ra is unchanged).
+
+    compute_ra bins with floor((p - min) / (max - min + 1e-8) * (grid_size - 1)); on an integer grid the
+    epsilon puts the first two cells in bin 0 and leaves the last bin empty, so its rotation about the
+    array centre is misaligned (a C4-invariant code reads 0.566). Here every integer cell gets its own bin,
+    the grid is the occupied span, the rotation is the exact quarter-turn permutation (np.rot90, k turns),
+    and only cells occupied both before and after the rotation are compared. Same statistic otherwise:
+    per-unit Spearman r, at most 200 units, mean over units.
+    """
+    if H is None or positions is None: return np.nan
+    if symmetry_order not in (1, 2, 4):
+        raise ValueError('exact rotation needs symmetry_order 1, 2 or 4')
+    cells = np.rint(positions - positions.min(0)).astype(int)
+    n = int(cells.max()) + 1 if grid_size is None else grid_size
+    k = 4 // symmetry_order
+    ra_vals = []
+    for u in range(min(H.shape[1], 200)):
+        rmap = np.zeros((n, n)); cmap = np.zeros((n, n))
+        np.add.at(rmap, (cells[:, 1], cells[:, 0]), H[:, u])
+        np.add.at(cmap, (cells[:, 1], cells[:, 0]), 1)
+        occ = cmap > 0
+        rmap[occ] /= cmap[occ]
+        rotated, rot_occ = np.rot90(rmap, k), np.rot90(occ, k)
+        mask = occ & rot_occ
+        flat, flat_rot = rmap[mask], rotated[mask]
+        if flat.std() > 1e-6 and flat_rot.std() > 1e-6:
+            r, _ = spearmanr(flat, flat_rot)
+            ra_vals.append(r)
+    return float(np.nanmean(ra_vals)) if ra_vals else np.nan
+
 def compute_sci(H, positions, symmetry_order=4):
     if H is None or positions is None: return None
     try:

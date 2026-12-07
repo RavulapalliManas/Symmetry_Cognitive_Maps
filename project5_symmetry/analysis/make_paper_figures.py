@@ -669,8 +669,8 @@ def fig2_fold(data: Path, figs: Path):
     _draw_crossseed(axD, mr, mconds); _panel(axD, 'd')
     handles = [plt.Rectangle((0, 0), 1, 1, color=COND_SHADE[c]) for c in fconds]
     fig.legend(handles, [COND_CN[c] for c in fconds], loc='lower center', ncol=3,
-               title='arena', title_fontsize=6.5, bbox_to_anchor=(0.5, -0.02))
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+               title='arena', title_fontsize=6.5, bbox_to_anchor=(0.5, 0.012))
+    fig.subplots_adjust(bottom=0.16)
     out = figs / 'fig2_fold.pdf'; fig.savefig(out); plt.close(fig)
     print(f'  wrote {out.name}')
 
@@ -773,7 +773,7 @@ def fig4_geometry(data: Path, figs: Path):
     caw.set_yticks([]); caw.set_xticks([0, np.pi / 2, np.pi, 3 * np.pi / 2])
     caw.set_xticklabels([]); caw.set_title('angle', fontsize=6, pad=1); caw.set_ylim(0, 1.2)
     caw.spines['polar'].set_visible(False)
-    out = figs / 'fig4_geometry.pdf'; fig.savefig(out, dpi=350); plt.close(fig)
+    out = figs / 'fig4_geometry.pdf'; fig.savefig(out, dpi=350, bbox_inches='tight', pad_inches=.07); plt.close(fig)
     print(f'  wrote {out.name}')
 
 
@@ -885,8 +885,9 @@ def figS_celltypes(data: Path, figs: Path):
         ax[0].bar(x + off, m, w, yerr=e, capsize=1.5, color=col, edgecolor='k', lw=0.4,
                   error_kw={'lw': 0.6}, label=lab)
     ax[0].set_xticks(x); ax[0].set_xticklabels(HD_ORDER, rotation=20)
-    ax[0].set_ylabel('fraction of units'); ax[0].set_ylim(0, 1.05)
-    ax[0].legend(fontsize=6, loc='lower left'); _panel(ax[0], 'a')
+    ax[0].set_ylabel('fraction of units'); ax[0].set_ylim(0, 1.2)
+    ax[0].set_yticks(np.linspace(0, 1, 6))
+    ax[0].legend(fontsize=6, loc='upper left', ncol=2, columnspacing=.85); _panel(ax[0], 'a')
     # (b) fields per place cell by encoding x arena -- the fold multiplies fields
     ww = 0.8 / len(conds)
     for i, c in enumerate(conds):
@@ -1003,13 +1004,13 @@ def fig_population(data: Path, figs: Path):
              for hd in HD_ORDER]
         axB.bar(x + off, m, w * 0.92, color=cshade[ci], label=comp, edgecolor='none')
     axB.set_xticks(x); axB.set_xticklabels(HD_ORDER)
-    axB.set_ylabel('isotypic power ($C_2$ arena)'); axB.set_ylim(0, 0.45)
+    axB.set_ylabel('isotypic power ($C_2$ arena)'); axB.set_ylim(0, 0.85)
     axB.legend(fontsize=5.5, ncol=4, loc='upper center', columnspacing=0.8, handlelength=0.9)
     _panel(axB, 'b')
     # (c) odd-power (C2-odd content) collapses under the invariant encodings (descriptive)
     axC = fig.add_subplot(gs[1, 1])
     hleg = _dots_by_arena(axC, iso, 'odd')
-    axC.set_ylabel('$C_2$-odd power ($P_1{+}P_3$)'); axC.set_ylim(0.25, 0.55)
+    axC.set_ylabel('$C_2$-odd power ($P_1{+}P_3$)'); axC.set_ylim(0, 0.55)
     axC.legend(handles=hleg, fontsize=6, loc='lower left', title='arena', title_fontsize=6)
     _panel(axC, 'c')
     fig.tight_layout()

@@ -195,6 +195,28 @@ def compute_PAA_gain(H1, H2, arena_size=18):
     except KeyError:
         return 0.0
 
+def compute_PAA_gain_corrected(H1, H2, positions):
+    """compute_PAA_gain about the centre of the occupied grid (added 2026-11-19, X0.2; the original is
+    unchanged).
+
+    compute_PAA_gain assumes rows ordered over (x, y) in 1..N-2 and turns them about (N-1)/2, the centre of a
+    walled N x N MiniGrid whose interior is 1..N-2. SymmetryArena(size=18) has interior cells 1..18, centre 9.5,
+    so the original turns the 16 x 16 corner block about 8.5, which is not a symmetry of the arena. Here
+    `positions` (n, 2) gives each row's (x, y), the quarter turn is taken about the centre of their bounding
+    box, and the statistic is unchanged: srsa(H1, H2 turned) - srsa(H1, H2).
+    What this does not fix: for an isotropic place code a quarter turn of seed 2 is (nearly) a fresh
+    seed in the same frame, so no seed-to-seed statistic can see it
+    (tests/project7_retention/test_metrics_synthetic.py::test_paa_isotropic_turn_is_indistinguishable_from_an_independent_seed).
+    """
+    pos = np.rint(np.asarray(positions, dtype=float)).astype(int)
+    lo, hi = pos.min(0), pos.max(0)
+    idx = {tuple(p): i for i, p in enumerate(pos)}
+    turned = [(lo[0] + hi[1] - y, lo[1] + x - lo[0]) for x, y in pos]   # (x, y) -> (x0 + y1 - y, y0 + x - x0)
+    if any(t not in idx for t in turned):
+        raise ValueError('positions are not closed under the quarter turn')
+    perm = [idx[t] for t in turned]
+    return srsa(H1, H2[perm]) - srsa(H1, H2)
+
 def run_metrics_and_figures(out_dir):
     print("\n--- Running Post-Hoc Metrics & Generating Figures ---")
     modes = ['full', 'ablated', 'degraded']

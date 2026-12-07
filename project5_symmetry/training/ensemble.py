@@ -142,8 +142,26 @@ def unstack_state_dict(params: dict, index: int) -> dict:
 _IN_DIMS = (0, 0, 0, 0, 0, 0, None)
 
 
-def make_loss_fn(base: pRNN_th, buffers: dict) -> Callable:
-    """Per-model scalar loss."""
+def loss_columns(loss_mask: torch.Tensor | None) -> torch.Tensor | None:
+    """(obs_size,) bool loss mask, True where the column enters the loss -> the indices of those
+    columns, or None for no mask. A masked column (False) still enters the network's input."""
+    if loss_mask is None:
+        return None
+    return torch.nonzero(torch.as_tensor(loss_mask, dtype=torch.bool)).flatten()
+
+
+def masked_mse(pred: torch.Tensor, target: torch.Tensor, cols: torch.Tensor | None = None) -> torch.Tensor:
+    """F.mse_loss over the observation columns `cols` (last dimension) only. cols None is
+    F.mse_loss(pred, target) itself, so the default path is unchanged bit for bit. A column left
+    out gets exactly zero gradient (index_select scatters no gradient to it)."""
+    if cols is None:
+        return F.mse_loss(pred, target)
+    return F.mse_loss(pred.index_select(-1, cols), target.index_select(-1, cols))
+
+
+def make_loss_fn(base: pRNN_th, buffers: dict, loss_mask: torch.Tensor | None = None) -> Callable:
+    """Per-model scalar loss. loss_mask: see loss_columns; None (the default) is the full loss."""
+    cols = loss_columns(loss_mask)
 
     def loss_fn(params, obs, act, state, noise_main, noise_roll, anchor_idx):
         pred, _, target = functional_call(
@@ -151,12 +169,13 @@ def make_loss_fn(base: pRNN_th, buffers: dict) -> Callable:
             {'anchor_idx': anchor_idx, 'state': state,
              'noise_main': noise_main, 'noise_roll': noise_roll},
         )
-        return F.mse_loss(pred, target)
+        return masked_mse(pred, target, cols)
 
     return loss_fn
 
 
-def make_grad_fn(base: pRNN_th, buffers: dict, randomness: str = 'different') -> Callable:
+def make_grad_fn(base: pRNN_th, buffers: dict, randomness: str = 'different',
+                 loss_mask: torch.Tensor | None = None) -> Callable:
     """vmap(grad(per-model loss)) -> stacked per-model gradients.
 
     Each model's loss is differentiated independently, so the result equals
@@ -168,16 +187,17 @@ def make_grad_fn(base: pRNN_th, buffers: dict, randomness: str = 'different') ->
     raw observation and only then drops the *input* (Architectures.py), so a
     pre-dropped `obs` silently corrupts the target.
     """
-    loss_fn = make_loss_fn(base, buffers)
+    loss_fn = make_loss_fn(base, buffers, loss_mask)
     return vmap(grad(loss_fn), in_dims=_IN_DIMS, randomness=randomness)
 
 
 def make_loss_and_grad_fn(base: pRNN_th, buffers: dict,
-                          randomness: str = 'different') -> Callable:
+                          randomness: str = 'different',
+                          loss_mask: torch.Tensor | None = None) -> Callable:
     """As make_grad_fn, but returns (grads, per-model loss of shape (S,))."""
     from torch.func import grad_and_value
 
-    loss_fn = make_loss_fn(base, buffers)
+    loss_fn = make_loss_fn(base, buffers, loss_mask)
     return vmap(grad_and_value(loss_fn), in_dims=_IN_DIMS, randomness=randomness)
 
 

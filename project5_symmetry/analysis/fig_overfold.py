@@ -65,7 +65,7 @@ for i, (arm, lab, col) in enumerate(arms):
     a.bar(i, v.mean(), color=col, width=0.6, alpha=0.85)
     a.scatter(np.full(len(v), i) + np.linspace(-0.15, 0.15, len(v)), v, s=6, color='k', zorder=3, lw=0)
 a.set_xticks(range(3), [x[1] for x in arms]); a.axhline(0, color='k', lw=0.6)
-a.set_ylabel('room kept beyond 30 steps\n(fraction of ceiling)'); a.set_ylim(-0.1, 1.1)
+a.set_ylabel('room kept at lag >= 20 steps\n(fraction of ceiling)'); a.set_ylim(-0.1, 1.1)
 for i, t in enumerate('abcd'):
     ax[i].text(-0.14, 1.04, t, transform=ax[i].transAxes, fontsize=8, fontweight='bold')
 out = ROOT / 'Report/elife/figures/fig_overfold.pdf'

@@ -1,0 +1,244 @@
+{
+  "protocol": "map_development_duration_context_credit_v1",
+  "status": "Superseded engineering draft: 48-unit model. Owner requests a new 500/1000/10000-unit, literature-grounded design. Do not launch this protocol.",
+  "question": "Do recurrent initialization effects persist through extended learning, and are apparent map failures explained by limited recurrent history, temporal credit, or exploration statistics?",
+  "owner": "Repository owner; git identity is recorded by the package builder.",
+  "models_per_cohort": 36,
+  "initializations": {
+    "structures": [
+      "iid",
+      "orthogonal",
+      "identity"
+    ],
+    "gains": [
+      0.5,
+      1.0
+    ],
+    "weight_seeds": [
+      0,
+      1,
+      2
+    ],
+    "experience_seeds": [
+      101,
+      102
+    ]
+  },
+  "model": {
+    "hidden": 48,
+    "inputs": 14,
+    "horizon": 3,
+    "observation_channels": 8,
+    "forecast_width": 64,
+    "initial_activity": "zero at episode start",
+    "all_weights_plastic_unless_explicitly_frozen": true
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "learning_rate": 0.002,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "bias_correction": false,
+    "clip_norm": 1.0,
+    "clip_denominator_epsilon": 1e-06
+  },
+  "updates": 80000,
+  "checkpoints": [
+    0,
+    600,
+    2000,
+    4000,
+    8000,
+    16000,
+    32000,
+    60000,
+    80000
+  ],
+  "trace_every": 200,
+  "recovery_every": 1000,
+  "mask_rate": 0.15,
+  "world": "open",
+  "world_seed": 1729,
+  "cohorts": [
+    {
+      "id": "duration_24",
+      "start_step": 0,
+      "parent": "initialization_0",
+      "frames": 24,
+      "batch": 32,
+      "policy": "uniform",
+      "rule": "bptt",
+      "purpose": "Repeat the original sampler from the exact archived naive weights on one GPU runtime through 80000 updates; compare early and late checkpoints within that run."
+    },
+    {
+      "id": "history_192",
+      "start_step": 0,
+      "parent": "initialization_0",
+      "frames": 192,
+      "batch": 4,
+      "policy": "uniform",
+      "rule": "bptt",
+      "purpose": "Eightfold longer episodes at the same 768 observed frames per update."
+    },
+    {
+      "id": "history_detach24",
+      "start_step": 0,
+      "parent": "initialization_0",
+      "frames": 192,
+      "batch": 4,
+      "policy": "uniform",
+      "rule": "detach24",
+      "purpose": "Identical long histories and forward state, with temporal credit truncated every 24 frames."
+    },
+    {
+      "id": "history_reset24",
+      "start_step": 0,
+      "parent": "initialization_0",
+      "frames": 192,
+      "batch": 4,
+      "policy": "uniform",
+      "rule": "reset24",
+      "purpose": "Identical long-history inputs, with recurrent activity reset every 24 frames; weights are never reinitialized."
+    },
+    {
+      "id": "persistent_full",
+      "start_step": 0,
+      "parent": "initialization_0",
+      "frames": 192,
+      "batch": 4,
+      "policy": "persistent",
+      "rule": "bptt",
+      "purpose": "Persistent exploration with a uniform stationary position distribution and matched one-step motion control."
+    },
+    {
+      "id": "motion_matched_iid",
+      "start_step": 0,
+      "parent": "initialization_0",
+      "frames": 192,
+      "batch": 4,
+      "policy": "motion_matched",
+      "rule": "bptt",
+      "purpose": "Match persistent policy's stationary one-step position transition kernel while removing heading persistence."
+    },
+    {
+      "id": "persistent_one_step",
+      "start_step": 0,
+      "parent": "initialization_0",
+      "frames": 192,
+      "batch": 4,
+      "policy": "persistent",
+      "rule": "one_step",
+      "purpose": "Same persistent experience from naive weights, with only one-step temporal credit."
+    },
+    {
+      "id": "persistent_head_only",
+      "start_step": 0,
+      "parent": "initialization_0",
+      "frames": 192,
+      "batch": 4,
+      "policy": "persistent",
+      "rule": "head_only",
+      "purpose": "Frozen initial encoder and recurrent reservoir; prediction head remains plastic."
+    },
+    {
+      "id": "persistent_no_history",
+      "start_step": 0,
+      "parent": "initialization_0",
+      "frames": 192,
+      "batch": 4,
+      "policy": "persistent",
+      "rule": "reset1",
+      "purpose": "Matched current-input control: reset recurrent activity every frame, using the same encoder, sensory inputs, prediction head and experience."
+    }
+  ],
+  "experience": {
+    "uniform": "Original sample() unchanged: five iid actions, each probability 0.2.",
+    "persistent": "At each step: forward 0.60, turn-left-and-move 0.15, turn-right-and-move 0.15, stay 0.10. A blocked proposed move flips latent heading and remains in place. Initial heading is uniform. The augmented transition is doubly stochastic.",
+    "motion_matched": "Independent cardinal actions each probability 0.225 and stay probability 0.10. This matches the stationary one-step position kernel of the persistent sampler.",
+    "claim_limit": "This is a controlled persistent walk with the same 14-channel interface, not the legacy egocentric mouse-like sampler or a learned policy.",
+    "matching": "Full/detach24/reset24 histories match exactly. Persistent full/one-step/head-only histories match exactly. Motion controls use matched RNG calls but intentionally different paths. Every cohort presents 768 observed frames per update."
+  },
+  "evaluation": {
+    "primary": "Strict sRSA > 0.6 on the original 1024 fixed unaveraged common-backbone states; retain the earlier assay unchanged.",
+    "secondary": [
+      "Fixed uniform-action short histories",
+      "Fixed uniform-action long histories",
+      "Fixed persistent long histories",
+      "Cross-history field reliability and field-size/count threshold sensitivity",
+      "Within-unit map stability and population geometry across checkpoints",
+      "Cue occlusion and sensor-noise stress tests",
+      "Clamped settling and same-driven-input perturbation recovery from saved weights"
+    ],
+    "timepoints": 1024,
+    "burn_in_frames": 8,
+    "sample_seed": 93000,
+    "field_peak_fractions": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "sensor_noise_sd": 0.1,
+    "occlusion_start": 8,
+    "noise_seed": 95000,
+    "minimum_reliability": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "selection": "All networks, all declared checkpoints, all failed and incomplete arms. Secondary probe scores do not replace a failed primary score.",
+    "forward_convention": "Primary and common comparison probes use the uninterrupted learned recurrence for every model. Also save operating-rule long-history scores for reset24/reset1; report these separately from common-forward geometry."
+  },
+  "validation": {
+    "seed": 31000,
+    "trajectories": 96,
+    "probe_seed_long_uniform": 83000,
+    "probe_seed_long_persistent": 84000,
+    "probe_trajectories": 1024,
+    "chunk_trajectories": 32
+  },
+  "replication": "Three initial-weight seeds crossed with two experience streams within six recurrent conditions. Cohorts reuse parent circuits. Units, checkpoints and dependent cohorts are not independent network replicates. One fixed arena and texture.",
+  "gates": {
+    "require_cpu_tests": true,
+    "require_mlx_fixture": true,
+    "forward_atol": 5e-06,
+    "forward_rtol": 5e-05,
+    "update_atol": 3e-06,
+    "update_rtol": 5e-05,
+    "cuda_calibration_updates": 200,
+    "cuda_parity_updates": 5,
+    "require_batched_independent_update_parity": true,
+    "require_exact_resume": true,
+    "require_stationary_and_motion_control": true,
+    "require_complete_parent_manifest": true,
+    "runtime_projection_margin": 1.5,
+    "on_failure": "Preserve diagnostics and stop. Do not silently change learning rule, precision, batch, seeds, data or budget.",
+    "trained_parent_fixture": "Import the original update-2000 weights and moments as a numerical transfer fixture. Main scientific cohorts all start from the same archived initialization to avoid a platform switch inside their learning curves."
+  },
+  "resources": {
+    "gpu_memory_gib": 2,
+    "worker_rss_gib": 4,
+    "minimum_host_available_gib": 2,
+    "minimum_disk_free_gib": 3,
+    "maximum_output_gib": 5,
+    "cpu_threads": 2,
+    "compiler_threads": 1,
+    "maximum_wall_hours": 8,
+    "calibration_maximum_minutes": 30,
+    "recovery_minutes_max": 10,
+    "disk_gib": 25,
+    "billable_idle_policy": "Controller exports verified outputs to cpu-angad, then destroys the single rented instance. No credentials are sent to rented hardware."
+  },
+  "limits": [
+    "No animal-data fit, learned behavior, LIF, Hebbian learning or e-prop is claimed.",
+    "One-step credit still uses instantaneous backpropagation.",
+    "No forecast-loss threshold is used to stop or select successful networks.",
+    "A fixed-point residual probe is not proof of an attractor or durable memory.",
+    "Matching frame presentations does not equate independent information or gradient variance.",
+    "GPU runtime is unmeasured until the paid calibration. The controller must stop if projected completion exceeds the approved limit.",
+    "All nine experimental cohorts start from archived naive weights on PyTorch; existing trained MLX checkpoints are numerical controls, not mixed into the scientific learning curves."
+  ]
+}

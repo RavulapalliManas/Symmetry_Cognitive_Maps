@@ -235,15 +235,16 @@ def panel_a(ax, h):
                                  shrinkA=0, shrinkB=0, zorder=5))
     arrow(ax, (vx + vs + 2, y_mid + 4), (bx - 1.5, y_mid + 4))
     # movement input
-    cx0, cy0, cw = bx + 3.5, 3.0, 4.4
+    cx0, cy0, cw = bx + 3.5, 4.45, 4.4
     names = ['speed', 'E', 'S', 'W', 'N']
     for i, nm in enumerate(names):
         on = nm in ('speed', 'N')
         fc = (ORANGE if nm == 'N' else '#5C6B7C') if on else 'white'
-        ax.add_patch(Rectangle((cx0 + i * cw, cy0), cw * 0.9, cw * 0.9, facecolor=fc, edgecolor=WALL, lw=0.4, zorder=3))
-        ax.text(cx0 + i * cw + cw * 0.45, cy0 - 1.0, nm, fontsize=FS_CITE, color=MUTE, ha='center', va='top',
+        x = cx0 + i * cw - (1.5 if nm == 'speed' else 0)
+        ax.add_patch(Rectangle((x, cy0), cw * 0.9, cw * 0.9, facecolor=fc, edgecolor=WALL, lw=0.4, zorder=3))
+        ax.text(x + cw * 0.45, cy0 - 1.0, nm, fontsize=FS_CITE, color=MUTE, ha='center', va='top',
                 style='normal' if nm == 'speed' else 'italic')
-    ax.text(cx0 - 1.5, cy0 + cw * 0.45, r'movement $a_t$', fontsize=FS_SUB, color=MUTE, ha='right', va='center')
+    ax.text(cx0 - 3, cy0 + cw * 0.45, r'movement $a_t$', fontsize=FS_SUB, color=MUTE, ha='right', va='center')
     arrow(ax, (cx0 + 2.5 * cw, cy0 + cw + 0.6), (cx0 + 2.5 * cw, by - 0.8))
     # prediction
     px, pvs = 140, 17; py = y_mid - pvs / 2 + 4

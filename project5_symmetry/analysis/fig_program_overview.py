@@ -3,6 +3,7 @@
     python3 analysis/fig_program_overview.py   -> program/figures/program_overview.{pdf,png}
 Each panel states its n in the title. No value is entered by hand.
 """
+import argparse
 from pathlib import Path
 
 import matplotlib
@@ -12,9 +13,14 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-D = ROOT / 'Report/data'
-OUT = ROOT / 'program/figures'; OUT.mkdir(parents=True, exist_ok=True)
-plt.rcParams.update({'font.size': 7, 'axes.spines.top': False, 'axes.spines.right': False, 'pdf.fonttype': 42})
+args = argparse.ArgumentParser(description=__doc__)
+args.add_argument('--data', type=Path, default=ROOT / 'Report/data')
+args.add_argument('--figs', type=Path, default=ROOT / 'program/figures')
+opts = args.parse_args()
+D = opts.data
+OUT = opts.figs
+OUT.mkdir(parents=True, exist_ok=True)
+plt.rcParams.update({'font.size': 7, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.titlesize': 7, 'pdf.fonttype': 42})
 NAVY, RUST, GREY, TEAL = '#1F3B5C', '#9C4A2F', '#8A8A8A', '#3A6B6B'
 fig, ax = plt.subplots(2, 3, figsize=(7.4, 5.4), constrained_layout=True)
 ax = ax.ravel()
@@ -67,9 +73,10 @@ for grp, col, lab in [('d5=0 & since_junction_last', GREY, 'room does NOT change
 mem = s[s.group == 'd5=0 & since_junction_last'].groupby('bin').mem_logit.mean().reindex(order)
 a.plot(range(len(order)), mem, '--', color='k', lw=0.7, label='floor')
 a.set_xticks(range(len(order)), ['6-10', '11-20', '21-50', '>50'])
-a.set_xlabel('steps since the junction was seen'); a.set_ylabel('room decoded'); a.set_ylim(0.35, 1.05)
-a.legend(frameon=False, fontsize=5.5, loc='upper right')
-a.set_title(f'c  Kept by recency, not usefulness\nn = {s.network.nunique()} networks', loc='left')
+a.set_xlabel('steps since the junction was seen'); a.set_ylabel('room decoded'); a.set_ylim(0.30, 1.05)
+a.set_yticks([.4, .5, .6, .7, .8, .9, 1.0])
+a.legend(frameon=False, fontsize=5.5, loc='lower left')
+a.set_title(f'c  Retention by future-view relevance\nn = {s.network.nunique()} networks', loc='left')
 
 # d. memory ablation (causal)
 m = pd.read_csv(D / 'r3causal_memory_bins.csv')
@@ -108,7 +115,7 @@ a.axhline(1, color=GREY, ls=':', lw=0.8)
 a.set_xscale('log'); a.set_yscale('log')
 a.set_xlabel('steps since last informative input'); a.set_ylabel('room separation / within-room spread')
 a.legend(frameon=False, fontsize=6)
-a.set_title(f'f  Room clouds: merge or apart\nmedian of n = {sp.seed.nunique()} networks each', loc='left')
+a.set_title(f'f  Separation of room states\nmedian of n = {sp.seed.nunique()} networks each', loc='left')
 
 for ext in ('pdf', 'png'):
     fig.savefig(OUT / f'program_overview.{ext}', dpi=220)

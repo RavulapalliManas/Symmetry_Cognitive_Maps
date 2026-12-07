@@ -56,3 +56,22 @@ def test_a_single_noise_spike_does_not_trigger_an_early_crossing():
 def test_smooth_preserves_length():
     assert len(smooth([1.0] * 10, w=5)) == 10
     assert len(smooth([1.0, 2.0], w=5)) == 2
+
+
+def test_constant_loss_is_preserved_at_both_boundaries():
+    assert np.allclose(smooth([1.0] * 11, w=5), 1.0)
+    assert np.isnan(steps_to_threshold(np.arange(11), [1.0] * 11, .7, w=5))
+
+
+@pytest.mark.parametrize('steps,loss', [([0, 0], [1., 1.]), ([1, 0], [1., 1.]),
+                                      ([0], [1., 1.]), ([], [])])
+def test_invalid_learning_clocks_fail_explicitly(steps, loss):
+    with pytest.raises(ValueError):
+        steps_to_threshold(steps, loss, .5)
+
+
+def test_smoothing_rejects_nonfinite_loss_and_even_windows():
+    with pytest.raises(ValueError):
+        smooth([1., float('nan')])
+    with pytest.raises(ValueError):
+        smooth([1.] * 10, w=4)
